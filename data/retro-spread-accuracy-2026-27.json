@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-11-28T20:01:48+00:00",
+  "updated_at_utc": "2026-11-28T22:49:49+00:00",
   "archived_predictions": 660,
-  "pending_finals": 38,
+  "pending_finals": 33,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -22,11 +22,11 @@
     "espn:401918972"
   ],
   "summary": {
-    "games": 608,
-    "correct_winners": 428,
-    "winner_accuracy": 0.70395,
-    "margin_mae": 12.9243,
-    "brier": 0.194705
+    "games": 613,
+    "correct_winners": 431,
+    "winner_accuracy": 0.7031,
+    "margin_mae": 12.8874,
+    "brier": 0.194931
   },
   "by_date": {
     "2026-11-06": {
@@ -147,6 +147,13 @@
       "winner_accuracy": 0.625,
       "margin_mae": 4.875,
       "brier": 0.2142
+    },
+    "2026-11-28": {
+      "games": 5,
+      "correct_winners": 3,
+      "winner_accuracy": 0.6,
+      "margin_mae": 8.4,
+      "brier": 0.222413
     }
   },
   "games": [
@@ -8661,6 +8668,76 @@
       "brier": 0.32488632,
       "forecast_model": "retro-central-elo-uncapped-v2",
       "captured_at_utc": "2026-11-25T11:37:12+00:00"
+    },
+    {
+      "date": "2026-11-28",
+      "id": "espn:401911032",
+      "home_id": "ncaa:609498",
+      "away_id": "ncaa:609642",
+      "predicted_home_margin": 3.0,
+      "actual_home_margin": 4,
+      "absolute_margin_error": 1.0,
+      "predicted_home_win_probability": 0.571814,
+      "winner_correct": true,
+      "brier": 0.18334325,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-28T20:01:24.299Z"
+    },
+    {
+      "date": "2026-11-28",
+      "id": "espn:401917549",
+      "home_id": "ncaa:609871",
+      "away_id": "ncaa:609790",
+      "predicted_home_margin": 18.5,
+      "actual_home_margin": 12,
+      "absolute_margin_error": 6.5,
+      "predicted_home_win_probability": 0.86929,
+      "winner_correct": true,
+      "brier": 0.0170851,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-28T20:01:24.299Z"
+    },
+    {
+      "date": "2026-11-28",
+      "id": "espn:401920436",
+      "home_id": "ncaa:609612",
+      "away_id": "ncaa:609876",
+      "predicted_home_margin": 9.0,
+      "actual_home_margin": -15,
+      "absolute_margin_error": 24.0,
+      "predicted_home_win_probability": 0.716313,
+      "winner_correct": false,
+      "brier": 0.51310431,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-28T20:01:24.299Z"
+    },
+    {
+      "date": "2026-11-28",
+      "id": "espn:401920906",
+      "home_id": "ncaa:609481",
+      "away_id": "ncaa:609716",
+      "predicted_home_margin": -1.0,
+      "actual_home_margin": 5,
+      "absolute_margin_error": 6.0,
+      "predicted_home_win_probability": 0.469091,
+      "winner_correct": false,
+      "brier": 0.28186437,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-28T20:01:24.299Z"
+    },
+    {
+      "date": "2026-11-28",
+      "id": "espn:401924811",
+      "home_id": "ncaa:609748",
+      "away_id": "ncaa:609880",
+      "predicted_home_margin": -6.5,
+      "actual_home_margin": -11,
+      "absolute_margin_error": 4.5,
+      "predicted_home_win_probability": 0.341565,
+      "winner_correct": true,
+      "brier": 0.11666665,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-28T20:01:24.299Z"
     }
   ]
 }
