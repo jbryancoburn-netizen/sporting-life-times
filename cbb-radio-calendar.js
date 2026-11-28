@@ -23,6 +23,7 @@
  const montanaState = 'https://msubobcats.com/sports/2026/11/17/fan-central';
  const affiliates = {
   men: {
+   '2057': ["Belmont Bruins Radio · iHeartRadio","https://belmontbruins.com/news/2026/11/22/mens-basketball-heads-to-orlando-for-espn-events-invitational.aspx"],
    '2737': ["94.3 FM · WGNC 1450 AM","https://winthropeagles.com/news/2026/11/20/mens-basketball-in-action-at-wofford-saturday-evening.aspx"],
    '2272': ['Triad Talk Network · live audio', 'https://highpointpanthers.com/sports/2009/8/24/MBB_0824092137.aspx?tab=liveaudio-mbb'],
    '12': ['Wildcats Radio 1290 AM', 'https://arizonawildcats.com/coverage?path=mten'],
