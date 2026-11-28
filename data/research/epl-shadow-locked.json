@@ -1,6 +1,22 @@
 {
   "competition": "EPL",
   "graded": {
+    "401878752": {
+      "away": "Aston Villa",
+      "away_score": 2,
+      "baseline": {
+        "brier": 0.8479107735293666,
+        "log_loss": 1.3862943611198906
+      },
+      "fixture_id": "401878752",
+      "home": "Ipswich",
+      "home_score": 2,
+      "outcome": "draw",
+      "research": {
+        "brier": 0.8407589696109595,
+        "log_loss": 1.3659090275098287
+      }
+    },
     "401878754": {
       "away": "Ipswich",
       "away_score": 0,
@@ -175,6 +191,38 @@
       "research": {
         "brier": 0.4848616438074752,
         "log_loss": 0.8384278052085038
+      }
+    },
+    "401879226": {
+      "away": "Brentford",
+      "away_score": 4,
+      "baseline": {
+        "brier": 0.651326990854196,
+        "log_loss": 1.0584427671683858
+      },
+      "fixture_id": "401879226",
+      "home": "Manchester United",
+      "home_score": 0,
+      "outcome": "away",
+      "research": {
+        "brier": 0.7206706341190784,
+        "log_loss": 1.1577498646904405
+      }
+    },
+    "401879227": {
+      "away": "Coventry",
+      "away_score": 0,
+      "baseline": {
+        "brier": 0.3588369879753371,
+        "log_loss": 0.6715133547527686
+      },
+      "fixture_id": "401879227",
+      "home": "Leeds United",
+      "home_score": 3,
+      "outcome": "home",
+      "research": {
+        "brier": 0.4065379248660752,
+        "log_loss": 0.7349619219596998
       }
     },
     "401879232": {
@@ -1693,19 +1741,19 @@
   "schema_version": 1,
   "status": "research_only_not_for_live_promotion",
   "summary": {
-    "graded_count": 31,
+    "graded_count": 34,
     "locked_count": 70,
-    "new_grades": 1,
+    "new_grades": 3,
     "new_locks": 0,
     "note": "Paired pregame outcomes only; a small sample cannot validate superiority.",
     "scores": {
       "baseline": {
-        "brier": 0.595377,
-        "log_loss": 0.99691
+        "brier": 0.597493,
+        "log_loss": 1.000602
       },
       "research": {
-        "brier": 0.59745,
-        "log_loss": 1.001213
+        "brier": 0.602616,
+        "log_loss": 1.008712
       }
     }
   }
