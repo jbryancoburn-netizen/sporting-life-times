@@ -1,9 +1,34 @@
 {
   "source_type": "attributed_nba_boxscores",
   "source_url": "Attribution retained per game",
-  "updated_at": "2026-11-28T20:23:35.946372+00:00",
+  "updated_at": "2026-11-29T01:26:51.460362+00:00",
   "coverage": "captured completed games, not necessarily full NBA season",
   "games": [
+    {
+      "id": "espn-nba-401910046",
+      "date": "2026-11-28T22:00Z",
+      "minutes": 48,
+      "final": true,
+      "regular_season": true,
+      "source": "ESPN completed-game team box score",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910046",
+      "home": {
+        "code": "WAS",
+        "points": 91,
+        "fga": 79,
+        "oreb": 8,
+        "tov": 9,
+        "fta": 28
+      },
+      "away": {
+        "code": "ORL",
+        "points": 116,
+        "fga": 84,
+        "oreb": 10,
+        "tov": 12,
+        "fta": 16
+      }
+    },
     {
       "id": "espn-nba-401909336",
       "date": "2026-11-28T02:30Z",
