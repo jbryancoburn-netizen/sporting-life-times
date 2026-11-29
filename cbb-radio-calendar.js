@@ -23,6 +23,8 @@
  const montanaState = 'https://msubobcats.com/sports/2026/11/17/fan-central';
  const affiliates = {
   men: {
+   '41': ["UConn Sports Network","https://uconnhuskies.com/sports/mens-basketball/schedule/"],
+   '158': ["Huskers Radio Network · KLIN 1400 AM / 99.3 FM · KRVN 880 AM","https://huskers.com/listen"],
    '2057': ["Belmont Bruins Radio · iHeartRadio","https://belmontbruins.com/news/2026/11/22/mens-basketball-heads-to-orlando-for-espn-events-invitational.aspx"],
    '2737': ["94.3 FM · WGNC 1450 AM","https://winthropeagles.com/news/2026/11/20/mens-basketball-in-action-at-wofford-saturday-evening.aspx"],
    '2272': ['Triad Talk Network · live audio', 'https://highpointpanthers.com/sports/2009/8/24/MBB_0824092137.aspx?tab=liveaudio-mbb'],
@@ -93,7 +95,7 @@
    '2633': ['Lady Vol Network', 'https://utsports.com/sports/2017/6/14/volnetwork-affiliates'],
    '41': ['ESPN 97.9 FM', 'https://uconnhuskies.com/documents/download/2026/11/10/2026-27_UConn_WBB_Media_Guide.pdf'],
    '96': ['UK Sports Network affiliates', 'https://ukathletics.com/UK-Sports-Network/'],
-   '158': ['KBBK 107.3 FM · KXSP 590 AM · KRVN 880 AM', 'https://huskers.com/nebraska-womens-basketball-radio-affiliates'],
+   '158': ['Huskers Radio Network · KBBK 107.3 FM · KRVN 880 AM', 'https://huskers.com/listen'],
    '2509': ['WBPE 95.3 FM · Purdue affiliates', purdue],
    '84': ['96.7 FM WBWB', indiana],
    '87': ['106.1 FM WQYQ / 960 AM WSBT', 'https://fightingirish.com/radioaffiliates']
