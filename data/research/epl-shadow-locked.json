@@ -17,6 +17,22 @@
         "log_loss": 1.3659090275098287
       }
     },
+    "401878753": {
+      "away": "Manchester City",
+      "away_score": 2,
+      "baseline": {
+        "brier": 0.8813350999749093,
+        "log_loss": 1.3862943611198906
+      },
+      "fixture_id": "401878753",
+      "home": "Arsenal",
+      "home_score": 2,
+      "outcome": "draw",
+      "research": {
+        "brier": 0.865228772119704,
+        "log_loss": 1.3851087308061385
+      }
+    },
     "401878754": {
       "away": "Ipswich",
       "away_score": 0,
@@ -177,6 +193,22 @@
         "log_loss": 1.3734857910951361
       }
     },
+    "401879224": {
+      "away": "Tottenham",
+      "away_score": 2,
+      "baseline": {
+        "brier": 0.6795011743716353,
+        "log_loss": 1.0971527854646896
+      },
+      "fixture_id": "401879224",
+      "home": "Sunderland",
+      "home_score": 0,
+      "outcome": "away",
+      "research": {
+        "brier": 0.7328694430943328,
+        "log_loss": 1.1749650648607326
+      }
+    },
     "401879225": {
       "away": "Chelsea",
       "away_score": 2,
@@ -223,6 +255,70 @@
       "research": {
         "brier": 0.4065379248660752,
         "log_loss": 0.7349619219596998
+      }
+    },
+    "401879228": {
+      "away": "Bournemouth",
+      "away_score": 2,
+      "baseline": {
+        "brier": 0.6726221961910865,
+        "log_loss": 1.0876505570942196
+      },
+      "fixture_id": "401879228",
+      "home": "Fulham",
+      "home_score": 1,
+      "outcome": "away",
+      "research": {
+        "brier": 0.729907735160505,
+        "log_loss": 1.170776724125586
+      }
+    },
+    "401879229": {
+      "away": "Liverpool",
+      "away_score": 1,
+      "baseline": {
+        "brier": 0.8517888642436924,
+        "log_loss": 1.3862943611198906
+      },
+      "fixture_id": "401879229",
+      "home": "Everton",
+      "home_score": 1,
+      "outcome": "draw",
+      "research": {
+        "brier": 0.8445354344974032,
+        "log_loss": 1.3688456359728691
+      }
+    },
+    "401879230": {
+      "away": "Hull",
+      "away_score": 3,
+      "baseline": {
+        "brier": 0.656423935220754,
+        "log_loss": 1.065405991491002
+      },
+      "fixture_id": "401879230",
+      "home": "Crystal Palace",
+      "home_score": 2,
+      "outcome": "away",
+      "research": {
+        "brier": 0.722891362487176,
+        "log_loss": 1.1608767946125933
+      }
+    },
+    "401879231": {
+      "away": "Newcastle United",
+      "away_score": 1,
+      "baseline": {
+        "brier": 0.9625714332452251,
+        "log_loss": 1.5329325859562073
+      },
+      "fixture_id": "401879231",
+      "home": "Brighton",
+      "home_score": 0,
+      "outcome": "away",
+      "research": {
+        "brier": 0.8498186995884357,
+        "log_loss": 1.3455079580201372
       }
     },
     "401879232": {
@@ -1741,19 +1837,19 @@
   "schema_version": 1,
   "status": "research_only_not_for_live_promotion",
   "summary": {
-    "graded_count": 34,
+    "graded_count": 40,
     "locked_count": 70,
-    "new_grades": 3,
+    "new_grades": 6,
     "new_locks": 0,
     "note": "Paired pregame outcomes only; a small sample cannot validate superiority.",
     "scores": {
       "baseline": {
-        "brier": 0.597493,
-        "log_loss": 1.000602
+        "brier": 0.625475,
+        "log_loss": 1.039405
       },
       "research": {
-        "brier": 0.602616,
-        "log_loss": 1.008712
+        "brier": 0.630855,
+        "log_loss": 1.047558
       }
     }
   }
