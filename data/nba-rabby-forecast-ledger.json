@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-11-29T09:05:00.625Z",
+  "updated_at": "2026-11-29T23:20:29.128Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -6439,17 +6439,25 @@
       "home_score": 131,
       "verified_at": "2026-11-29T09:05:00.625Z",
       "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401910054": {
+      "away": "MIA",
+      "home": "CLE",
+      "away_score": 124,
+      "home_score": 119,
+      "verified_at": "2026-11-29T23:20:29.128Z",
+      "source": "USRS 1500-reset earned Elo verified final"
     }
   },
   "metrics": {
     "early": {
-      "sample": 150,
-      "team_score_mae": 9.567,
-      "margin_mae": 10.313,
-      "total_mae": 15.517,
-      "league_total_baseline_mae": 15.895,
+      "sample": 151,
+      "team_score_mae": 9.533,
+      "margin_mae": 10.29,
+      "total_mae": 15.47,
+      "league_total_baseline_mae": 15.911,
       "elo_brier": 0.219,
-      "elo_winner_accuracy": 0.66
+      "elo_winner_accuracy": 0.662
     },
     "near_tipoff": {
       "sample": 49,
@@ -6464,13 +6472,13 @@
       "6c0d5fb8196929fa50c7": {
         "forecasts": 209,
         "early": {
-          "sample": 150,
-          "team_score_mae": 9.567,
-          "margin_mae": 10.313,
-          "total_mae": 15.517,
-          "league_total_baseline_mae": 15.895,
+          "sample": 151,
+          "team_score_mae": 9.533,
+          "margin_mae": 10.29,
+          "total_mae": 15.47,
+          "league_total_baseline_mae": 15.911,
           "elo_brier": 0.219,
-          "elo_winner_accuracy": 0.66
+          "elo_winner_accuracy": 0.662
         },
         "near_tipoff": {
           "sample": 49,
