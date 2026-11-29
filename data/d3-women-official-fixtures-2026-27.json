@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-11-28T16:56:30.738266+00:00",
+  "generated_utc": "2026-11-29T01:20:53.346211+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
@@ -14,8 +14,8 @@
   "school_calendars_unresolved": 17,
   "source_status_counts": {
     "parsed": 365,
-    "parsed_conference": 33,
-    "failed": 17
+    "failed": 17,
+    "parsed_conference": 33
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -4811,9 +4811,9 @@
       "owner_org_id": 755,
       "source_url": "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 22,
+      "verified_member_opponents": 23,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 4,
+        "identity_not_d3_matched_but_posted": 3,
         "conditional_or_ambiguous_opponent": 1
       },
       "status": "parsed",
@@ -7300,10 +7300,9 @@
       "owner_org_id": 30037,
       "source_url": "https://trinethunder.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 21,
+      "verified_member_opponents": 22,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 5,
-        "conditional_or_ambiguous_opponent": 1
+        "identity_not_d3_matched_but_posted": 5
       },
       "status": "parsed",
       "calendar_origin": "pinned_official_url",
@@ -8381,9 +8380,9 @@
       ]
     }
   ],
-  "fixture_count": 4558,
-  "reciprocal_fixtures": 2723,
-  "unresolved_opponent_fixture_count": 1569,
+  "fixture_count": 4559,
+  "reciprocal_fixtures": 2724,
+  "unresolved_opponent_fixture_count": 1567,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-women-2026-11-06-73-other-3415eb321a6f",
@@ -14491,25 +14490,10 @@
       "venue_location": "Claremont, CA / Voelkel Gymnasium"
     },
     {
-      "id": "d3-women-2026-11-29-177-other-1adc0a8aa630",
-      "date": "2026-11-29",
-      "source_owner_org_id": 177,
-      "external_opponent_label": "Trine/WashU",
-      "placement": "home",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "2 or 4 p.m.",
-      "venue_location": "Greencastle, Ind. / Neal Fieldhouse"
-    },
-    {
-      "id": "d3-women-2026-11-29-300-other-a0b615c5a65e",
+      "id": "d3-women-2026-11-29-300-other-2777165d6cf6",
       "date": "2026-11-29",
       "source_owner_org_id": 300,
-      "external_opponent_label": "Trine / WashU",
+      "external_opponent_label": "WashU",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -14517,7 +14501,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "2 or 4 p.m.",
+      "tipoff_as_posted": "4 p.m. ET",
       "venue_location": "Greencastle, Ind. / Neal Fieldhouse"
     },
     {
@@ -14549,21 +14533,6 @@
       "source_url": "https://www.thielathletics.com/sports/womens-basketball/schedule?grid=true",
       "tipoff_as_posted": "2 p.m.",
       "venue_location": "Erie, Pa."
-    },
-    {
-      "id": "d3-women-2026-11-29-755-other-53f680230a3d",
-      "date": "2026-11-29",
-      "source_owner_org_id": 755,
-      "external_opponent_label": "DePauw / Illinois Wesleyan",
-      "placement": "neutral",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "2 or 4 p.m. ET",
-      "venue_location": "Greencastle, Ind. / Neal Fieldhouse"
     },
     {
       "id": "d3-women-2026-11-29-795-other-b4ff5f704f58",
@@ -56735,7 +56704,7 @@
       "venue_location": "Pasadena, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 49-53",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -57031,7 +57000,7 @@
       "venue_location": "Old Westbury, NY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 31-78",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -57337,6 +57306,30 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-women-2026-11-29-177-30037",
+      "date": "2026-11-29",
+      "away_org_id": 30037,
+      "home_org_id": 177,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://trinethunder.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://trinethunder.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "verified_by_org_ids": [
+        30037
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "2:00 p.m.",
+      "venue": "",
+      "venue_location": "Greencastle, IN",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "DePauw Midwest Challenge",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-women-2026-11-29-272-11036",
       "date": "2026-11-29",
       "away_org_id": 11036,
@@ -57359,6 +57352,30 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-women-2026-11-29-300-755",
+      "date": "2026-11-29",
+      "away_org_id": 300,
+      "home_org_id": 755,
+      "neutral": true,
+      "status": "scheduled",
+      "source_url": "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "verified_by_org_ids": [
+        755
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "4 p.m. ET",
+      "venue": "Neal Fieldhouse",
+      "venue_location": "Greencastle, Ind.",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "Midwest Challenge",
+      "neutral_home_designation_unconfirmed": true
     },
     {
       "id": "d3-women-2026-11-29-329-679",
@@ -60007,30 +60024,6 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
-      "id": "d3-women-2026-12-02-263-409",
-      "date": "2026-12-02",
-      "away_org_id": 263,
-      "home_org_id": 409,
-      "neutral": false,
-      "status": "scheduled",
-      "source_url": "https://www.greensborocollegesports.com/sports/womens-basketball/schedule?grid=true",
-      "official_schedule_sources": [
-        "https://www.greensborocollegesports.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "verified_by_org_ids": [
-        263
-      ],
-      "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "6:00 PM",
-      "venue": "",
-      "venue_location": "Raleigh, N.C.",
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "",
-      "neutral_home_designation_unconfirmed": false
-    },
-    {
       "id": "d3-women-2026-12-02-268-595",
       "date": "2026-12-02",
       "away_org_id": 595,
@@ -61747,13 +61740,15 @@
       "status": "scheduled",
       "source_url": "https://www.goavengingangels.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.goavengingangels.com/sports/womens-basketball/schedule?grid=true"
+        "https://www.goavengingangels.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.greensborocollegesports.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
+        263,
         409
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "Weatherspoon Athletic Center",
       "venue_location": "Raleigh, N.C.",
