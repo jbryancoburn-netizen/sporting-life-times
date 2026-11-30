@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-11-30T02:34:20+00:00",
+  "updated_at_utc": "2026-11-30T03:43:38+00:00",
   "archived_predictions": 677,
-  "pending_finals": 9,
+  "pending_finals": 8,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -24,11 +24,11 @@
     "espn:401925830"
   ],
   "summary": {
-    "games": 652,
-    "correct_winners": 460,
-    "winner_accuracy": 0.70552,
-    "margin_mae": 12.6526,
-    "brier": 0.193468
+    "games": 653,
+    "correct_winners": 461,
+    "winner_accuracy": 0.70597,
+    "margin_mae": 12.6462,
+    "brier": 0.193176
   },
   "by_date": {
     "2026-11-06": {
@@ -158,11 +158,11 @@
       "brier": 0.188839
     },
     "2026-11-29": {
-      "games": 15,
-      "correct_winners": 12,
-      "winner_accuracy": 0.8,
-      "margin_mae": 8.8667,
-      "brier": 0.152256
+      "games": 16,
+      "correct_winners": 13,
+      "winner_accuracy": 0.8125,
+      "margin_mae": 8.8438,
+      "brier": 0.142916
     }
   },
   "games": [
@@ -9083,6 +9083,20 @@
       "brier": 0.32737279,
       "forecast_model": "retro-central-elo-uncapped-v2",
       "captured_at_utc": "2026-11-28T20:01:24.299Z"
+    },
+    {
+      "date": "2026-11-29",
+      "id": "espn:401911348",
+      "home_id": "ncaa:609540",
+      "away_id": "ncaa:609604",
+      "predicted_home_margin": 28.5,
+      "actual_home_margin": 20,
+      "absolute_margin_error": 8.5,
+      "predicted_home_win_probability": 0.947007,
+      "winner_correct": true,
+      "brier": 0.00280826,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-29T20:30:30.784Z"
     },
     {
       "date": "2026-11-29",
