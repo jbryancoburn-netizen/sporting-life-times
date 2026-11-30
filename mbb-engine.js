@@ -163,7 +163,28 @@ function field(teams,games=[]){
  if(!assign(0))violations.push('Site assignment impossible under the currently modeled pod restrictions.');
  pods.forEach((pod,i)=>{const site=assignments.get(i);if(site)pod.slots.forEach(slot=>slot.site=site);});
  opening.forEach((o,i)=>{const target=Object.values(bracket).flatMap(r=>Object.values(r)).find(s=>s.teams[0].team_id===o.teams[0].team_id);Object.assign(o,{seed:target.seed,region:regions.find(r=>Object.values(bracket[r]).includes(target)),site:target.site,openingSite:i%2?'Wichita':'Dayton',openingDate:target.site?.fri?'March 17':'March 16'});});
- return {selected,auto,at,bubble:ranked.filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites};
+ // Audit every generated field, including lower-seed assignments, before publication.
+ const flat=regions.flatMap(r=>Object.values(bracket[r]));
+ const placed=flat.flatMap(s=>s.teams);
+ const actualOpening=flat.filter(s=>s.opening);
+ const expectedAQ=auto.slice(-12).map(t=>t.team_id),expectedAL=at.slice(-12).map(t=>t.team_id);
+ const sameSet=(a,b)=>a.length===b.length&&new Set(a).size===a.length&&a.every(v=>b.includes(v));
+ const check=(label,pass)=>({label,pass:!!pass});
+ const audit=[
+  check('76 unique teams in 64 bracket slots',placed.length===76&&flat.length===64&&sameSet(placed.map(t=>t.team_id),selected.map(t=>t.team_id))),
+  check('32 automatic qualifiers and 44 at-large teams',auto.length===32&&at.length===44&&new Set(auto.map(t=>t.conference)).size===32),
+  check('Four slots on each of the 16 seed lines',Array.from({length:16},(_,i)=>flat.filter(s=>s.seed===i+1).length===4).every(Boolean)),
+  check('12 Opening Round games, two teams per game, no bid-type crossover',actualOpening.length===12&&actualOpening.every(s=>s.teams.length===2&&s.teams.every(t=>t.bid===(s.bid==='AQ'?'Projected AQ':'At-large')))&&flat.filter(s=>!s.opening).every(s=>s.teams.length===1)),
+  check('Exactly the 12 lowest AQs and 12 lowest at-large teams in Opening Round',sameSet(actualOpening.filter(s=>s.bid==='AQ').flatMap(s=>s.teams.map(t=>t.team_id)),expectedAQ)&&sameSet(actualOpening.filter(s=>s.bid==='At-large').flatMap(s=>s.teams.map(t=>t.team_id)),expectedAL)),
+  check('Two AQ games on seed 15; four AQ games on seed 16',actualOpening.filter(s=>s.bid==='AQ'&&s.seed===15).length===2&&actualOpening.filter(s=>s.bid==='AQ'&&s.seed===16).length===4),
+  check('AQ pairings follow true seeds 65–76 in adjacent pairs',actualOpening.filter(s=>s.bid==='AQ').every(s=>{const a=s.teams.map(t=>t.trueSeed).sort((a,b)=>a-b);return a[0]>=65&&a[0]%2===1&&a[1]===a[0]+1})),
+  check('All placements within one line of initial bracket slot',regions.every((r,j)=>Object.values(bracket[r]).every(s=>Math.abs(s.seed-original.get(grid[j][s.seed-1]))<=1))),
+  check('Opening Round site/date capacity and next-round turnaround',opening.every(o=>o.site&&o.openingDate===(o.site.fri?'March 17':'March 16'))&&['Dayton','Wichita'].every(city=>['March 16','March 17'].every(d=>opening.filter(o=>o.openingSite===city&&o.openingDate===d).length===3))),
+  check('Top-four regional true-seed totals differ by no more than six',Math.max(...sums)-Math.min(...sums)<=6),
+  check('No detected conference separation or known rematch conflicts',violations.length===0)
+ ];
+ for(const a of audit)if(!a.pass)violations.push('Audit: '+a.label);
+ return {selected,auto,at,bubble:ranked.filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites};
 }
 const api={resume,field,verifiedGames,regions,pairs,sites,regionSites};if(typeof module!=='undefined')module.exports=api;root.MBBEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
