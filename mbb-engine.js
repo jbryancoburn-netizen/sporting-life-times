@@ -54,8 +54,10 @@ function resume(teams,games,net={}){
  const n=w+l;return {...t,resume:{w,l,road,wab,n,sos:n?sos/n:null,quadrants,netGames},selectionScore:n?1500+60*wab+0.15*(t.elo-1500):t.elo};
  });
 }
+const postseasonBans={"New Haven":"https://necsports.com/news/2026/7/24/MBB_WBB_Schedule_Reveal_2627.aspx","Mercyhurst":"https://necsports.com/news/2026/7/24/MBB_WBB_Schedule_Reveal_2627.aspx","West Georgia":"https://uwgathletics.com/story.aspx?file_date=8%2F6%2F2025&filename=athletics-uwg-to-fully-join-ncaa-division-i-by-fall-2027-under-accelerated-plan","West Ga.":"https://uwgathletics.com/news/2026/6/24/general-university-cc1-1-of-west-georgia-advances-to-year-three-of-ncaa-division-i-reclassification-process.aspx","Alabama A&M":"https://aamusports.com/news/2026/5/5/general-alabama-am-university-receives-ncaa-apr-penalties.aspx","Detroit Mercy":"https://detroittitans.com/news/2026/5/4/a-statement-on-mens-basketball-apr-report.aspx"};
 function field(teams,games=[]){
- const ranked=resume(teams,games).sort((a,b)=>b.selectionScore-a.selectionScore||a.team.localeCompare(b.team));
+ const excluded=teams.filter(t=>postseasonBans[t.team]).map(t=>({...t,source:postseasonBans[t.team]}));
+ const ranked=resume(teams,games).filter(t=>!postseasonBans[t.team]).sort((a,b)=>b.selectionScore-a.selectionScore||a.team.localeCompare(b.team));
  const confs=[...new Set(ranked.map(t=>t.conference).filter(Boolean))];
  if(confs.length!==32)throw Error('The field needs 32 verified conference groups.');
  const auto=confs.map(c=>ranked.find(t=>t.conference===c)).sort((a,b)=>b.selectionScore-a.selectionScore);
@@ -90,7 +92,7 @@ function field(teams,games=[]){
   for(const t of a.teams)for(const u of b.teams){
    const m=count(t,u);
    if(t.conference===u.conference){
-    const min=m>=3?4:m===2?3:2;
+    const projected=Math.max(m,Math.min(3,m+1),2); const min=projected>=3?4:3;
     if(r<min)cost+=(confCount.get(t.conference)>=9?100000:1000000);
     cost+=r===1?20000:r===2?300:r===3?30:0;
    }else if(r===1&&m)cost+=10000;
@@ -130,7 +132,7 @@ function field(teams,games=[]){
  for(let r=0;r<4;r++)for(let i=0;i<16;i++)bracket[regions[r]][i+1]={...grid[r][i],seed:i+1};
  for(let r=0;r<4;r++)for(let i=0;i<16;i++)for(let j=0;j<i;j++)for(const a of grid[r][i].teams)for(const b of grid[r][j].teams){
   const m=count(a,b),rd=round(i+1,j+1);
-  if(a.conference===b.conference&&((i<4&&j<4)||rd<(m>=3?4:m===2?3:2)))violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
+  if(a.conference===b.conference&&((i<4&&j<4)||rd<(Math.max(m,Math.min(3,m+1),2)>=3?4:3)))violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
   else if(a.conference!==b.conference&&m&&rd===1)violations.push(regions[r]+': '+a.team+' / '+b.team+' — nonconference rematch.');
  }
  const sums=grid.map(row=>row.slice(0,4).reduce((n,s)=>n+s.trueSeed,0));if(Math.max(...sums)-Math.min(...sums)>6)violations.push('Top-four seed balance exceeds six true-seed points.');
@@ -171,6 +173,7 @@ function field(teams,games=[]){
  const sameSet=(a,b)=>a.length===b.length&&new Set(a).size===a.length&&a.every(v=>b.includes(v));
  const check=(label,pass)=>({label,pass:!!pass});
  const audit=[
+  check('Known postseason-ineligible teams excluded',placed.every(t=>!postseasonBans[t.team])),
   check('76 unique teams in 64 bracket slots',placed.length===76&&flat.length===64&&sameSet(placed.map(t=>t.team_id),selected.map(t=>t.team_id))),
   check('32 automatic qualifiers and 44 at-large teams',auto.length===32&&at.length===44&&new Set(auto.map(t=>t.conference)).size===32),
   check('Four slots on each of the 16 seed lines',Array.from({length:16},(_,i)=>flat.filter(s=>s.seed===i+1).length===4).every(Boolean)),
@@ -184,7 +187,7 @@ function field(teams,games=[]){
   check('No detected conference separation or known rematch conflicts',violations.length===0)
  ];
  for(const a of audit)if(!a.pass)violations.push('Audit: '+a.label);
- return {selected,auto,at,bubble:ranked.filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites};
+ return {selected,auto,at,bubble:ranked.filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites};
 }
 const api={resume,field,verifiedGames,regions,pairs,sites,regionSites};if(typeof module!=='undefined')module.exports=api;root.MBBEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
