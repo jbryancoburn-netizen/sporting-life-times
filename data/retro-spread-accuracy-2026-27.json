@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-11-30T01:21:20+00:00",
+  "updated_at_utc": "2026-11-30T02:34:20+00:00",
   "archived_predictions": 677,
-  "pending_finals": 11,
+  "pending_finals": 9,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -20,14 +20,15 @@
     "espn:401911523",
     "espn:401917547",
     "espn:401918972",
-    "espn:401920536"
+    "espn:401920536",
+    "espn:401925830"
   ],
   "summary": {
-    "games": 651,
-    "correct_winners": 459,
-    "winner_accuracy": 0.70507,
-    "margin_mae": 12.6482,
-    "brier": 0.193756
+    "games": 652,
+    "correct_winners": 460,
+    "winner_accuracy": 0.70552,
+    "margin_mae": 12.6526,
+    "brier": 0.193468
   },
   "by_date": {
     "2026-11-06": {
@@ -157,11 +158,11 @@
       "brier": 0.188839
     },
     "2026-11-29": {
-      "games": 14,
-      "correct_winners": 11,
-      "winner_accuracy": 0.78571,
-      "margin_mae": 8.3929,
-      "brier": 0.162696
+      "games": 15,
+      "correct_winners": 12,
+      "winner_accuracy": 0.8,
+      "margin_mae": 8.8667,
+      "brier": 0.152256
     }
   },
   "games": [
@@ -9220,6 +9221,20 @@
       "predicted_home_win_probability": 0.893034,
       "winner_correct": true,
       "brier": 0.01144173,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-11-29T20:30:30.784Z"
+    },
+    {
+      "date": "2026-11-29",
+      "id": "espn:401925898",
+      "home_id": "ncaa:609516",
+      "away_id": "ncaa:609773",
+      "predicted_home_margin": 24.5,
+      "actual_home_margin": 9,
+      "absolute_margin_error": 15.5,
+      "predicted_home_win_probability": 0.921924,
+      "winner_correct": true,
+      "brier": 0.00609586,
       "forecast_model": "retro-central-elo-uncapped-v2",
       "captured_at_utc": "2026-11-29T20:30:30.784Z"
     },
