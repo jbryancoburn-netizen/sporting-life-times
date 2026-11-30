@@ -63,34 +63,80 @@ function field(teams,games=[]){
  const selected=[...auto,...at].sort((a,b)=>b.selectionScore-a.selectionScore).map((t,i)=>({...t,trueSeed:i+1,bid:autoIds.has(t.team_id)?'Projected AQ':'At-large'}));
  const selectedMap=new Map(selected.map(t=>[t.team_id,t]));
  const opening=[];const openingIds=new Set();
- for(const [list,bid] of [[auto.slice(-12),'AQ'],[at.slice(-12),'At-large']]){
-  let remaining=list.map(t=>selectedMap.get(t.team_id));
-  while(remaining.length){const a=remaining.shift();let i=remaining.findIndex(b=>b.conference!==a.conference);if(i<0)i=0;const b=remaining.splice(i,1)[0];openingIds.add(a.team_id);openingIds.add(b.team_id);opening.push({teams:[a,b],trueSeed:Math.min(a.trueSeed,b.trueSeed),bid,opening:true});}
- }
- const slots=[...selected.filter(t=>!openingIds.has(t.team_id)).map(t=>({teams:[t],trueSeed:t.trueSeed,bid:t.bid})),...opening].sort((a,b)=>a.trueSeed-b.trueSeed);
- const bracket=Object.fromEntries(regions.map(r=>[r,{}]));
- const teamConf=s=>s.teams.map(t=>t.conference);
- const byu=s=>s.teams.some(t=>/Brigham Young|^BYU$/.test(t.team));
+ const meetings=new Map(),pairKey=(a,b)=>[String(a),String(b)].sort().join('|');
+ for(const g of games)if(verifiedFinal(g)){const [a,b]=id(g),key=pairKey(a,b);meetings.set(key,(meetings.get(key)||0)+1)}
+ const count=(a,b)=>meetings.get(pairKey(a.team_id,b.team_id))||0;
  const violations=[];
- for(let line=1;line<=16;line++){
-  const group=slots.slice((line-1)*4,line*4);let best=null,bestScore=Infinity;
-  for(const perm of permutations(group)){
-   let cost=0;
-   perm.forEach((slot,r)=>{
-    const region=regions[r],old=bracket[region];
-    if(byu(slot)&&['East','Midwest'].includes(region))cost+=100000;
-    if(line<=4)for(const s of Object.values(old))for(const c of teamConf(slot)){const firstFour=slots.slice(0,16).filter(x=>teamConf(x).includes(c)).slice(0,4);if(firstFour.includes(slot)&&teamConf(s).includes(c))cost+=1000;}
-    const opponent=old[17-line];if(opponent&&teamConf(opponent).some(c=>teamConf(slot).includes(c)))cost+=10000;
-    const preferred=line%2?r:3-r;cost+=Math.abs(group.indexOf(slot)-preferred);
-   });
-   if(cost<bestScore){bestScore=cost;best=perm;}
+ function pairOpening(list,bid){
+  const pool=list.map(t=>selectedMap.get(t.team_id)).sort((a,b)=>a.trueSeed-b.trueSeed);
+  function solve(remaining){if(!remaining.length)return {cost:0,pairs:[]};const a=remaining[0];let best=null;
+   for(let i=1;i<remaining.length;i++){const b=remaining[i],rest=solve(remaining.filter((_,j)=>j!==0&&j!==i));
+    const cost=rest.cost+(a.conference===b.conference?100000:0)+(count(a,b)?1000:0)+i-1;
+    if(!best||cost<best.cost)best={cost,pairs:[[a,b],...rest.pairs]};}return best;
   }
-  best.forEach((s,i)=>bracket[regions[i]][line]={...s,seed:line});
-  if(bestScore>=1000)violations.push('Seed line '+line+' needs conference/region placement review.');
+  for(const [a,b] of solve(pool).pairs){openingIds.add(a.team_id);openingIds.add(b.team_id);opening.push({teams:[a,b],trueSeed:a.trueSeed,bid,opening:true});if(a.conference===b.conference||count(a,b))violations.push('Opening Round rematch: '+a.team+' / '+b.team);}
  }
+ pairOpening(auto.slice(-12),'AQ');pairOpening(at.slice(-12),'At-large');
+ // The six AQ pairs feed two 15 and four 16 slots; at-large pairs stay on their compressed seed lines.
+ const aq=opening.filter(o=>o.bid==='AQ').sort((a,b)=>a.trueSeed-b.trueSeed);
+ const rest=[...selected.filter(t=>!openingIds.has(t.team_id)).map(t=>({teams:[t],trueSeed:t.trueSeed,bid:t.bid})),...opening.filter(o=>o.bid!=='AQ')].sort((a,b)=>a.trueSeed-b.trueSeed);
+ const slots=[...rest,...aq];
+ const bracket=Object.fromEntries(regions.map(r=>[r,{}]));
+ const order=pairs.flat(),round=(a,b)=>{let x=order.indexOf(a),y=order.indexOf(b),k=1;while((x>>k)!==(y>>k))k++;return k};
+ const byu=s=>s.teams.some(t=>/Brigham Young|^BYU$/.test(t.team));
+ const confCount=new Map();for(const t of selected)confCount.set(t.conference,(confCount.get(t.conference)||0)+1);
+ const topCount=new Map();for(const t of selected.slice(0,16))topCount.set(t.conference,(topCount.get(t.conference)||0)+1);
+ const early=(a,b,r)=>{let cost=0;
+  for(const t of a.teams)for(const u of b.teams){
+   const m=count(t,u);
+   if(t.conference===u.conference){
+    const min=m>=3?4:m===2?3:2;
+    if(r<min)cost+=(confCount.get(t.conference)>=9?100000:1000000);
+    cost+=r===1?20000:r===2?300:r===3?30:0;
+   }else if(r===1&&m)cost+=10000;
+  }return cost;
+ };
+ function addCost(slot,line,r,grid){
+  let cost=0;
+  if(byu(slot)&&['East','Midwest'].includes(regions[r]))cost+=10000000;
+  for(let j=1;j<line;j++){const prev=grid[r][j-1];if(!prev)continue;
+   if(line<=4&&prev.teams.some(t=>slot.teams.some(u=>t.conference===u.conference)))cost+=slot.teams.some(t=>topCount.get(t.conference)>4)?100000:100000000;
+   cost+=early(slot,prev,round(line,j));
+  }
+  return cost;
+ }
+ // Beam search across entire seed lines, preserving true seed order and avoiding greedy regional traps.
+ let beam=[{grid:[[],[],[],[]],cost:0}];
+ for(let line=1;line<=16;line++){
+  const group=slots.slice((line-1)*4,line*4),next=[];
+  for(const state of beam)for(const perm of (line===1?[group]:permutations(group))){
+   let cost=state.cost;
+   const grid=state.grid.map((row,r)=>{cost+=addCost(perm[r],line,r,state.grid);return [...row,perm[r]]});
+   if(line===4){const sums=grid.map(row=>row.reduce((n,s)=>n+s.trueSeed,0));cost+=Math.max(0,Math.max(...sums)-Math.min(...sums)-6)*1000;}
+   const preferred=line%2?perm:perm.slice().reverse();cost+=preferred.reduce((n,s,i)=>n+Math.abs(group.indexOf(s)-i),0)*.01;
+   next.push({grid,cost});
+  }
+  next.sort((a,b)=>a.cost-b.cost);beam=next.slice(0,128);
+ }
+ const grid=beam[0].grid;
+ // Try one-line swaps only if they improve the complete bracket; preserve AQ opening slots and top four lines.
+ const original=new Map(slots.map((s,i)=>[s,Math.floor(i/4)+1]));
+ function scoreGrid(){let total=0;for(let r=0;r<4;r++)for(let i=0;i<16;i++)total+=addCost(grid[r][i],i+1,r,grid);return total}
+ let cost=scoreGrid();for(let pass=0;pass<3;pass++){let changed=false;
+  for(let i=4;i<14;i++)for(let r=0;r<4;r++)for(let q=0;q<4;q++){const a=grid[r][i],b=grid[q][i+1];if(a.opening||b.opening||Math.abs(original.get(a)-(i+2))>1||Math.abs(original.get(b)-(i+1))>1)continue;
+   grid[r][i]=b;grid[q][i+1]=a;const c=scoreGrid();if(c<cost){cost=c;changed=true}else{grid[r][i]=a;grid[q][i+1]=b}
+  }if(!changed)break;
+ }
+ for(let r=0;r<4;r++)for(let i=0;i<16;i++)bracket[regions[r]][i+1]={...grid[r][i],seed:i+1};
+ for(let r=0;r<4;r++)for(let i=0;i<16;i++)for(let j=0;j<i;j++)for(const a of grid[r][i].teams)for(const b of grid[r][j].teams){
+  const m=count(a,b),rd=round(i+1,j+1);
+  if(a.conference===b.conference&&((i<4&&j<4)||rd<(m>=3?4:m===2?3:2)))violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
+  else if(a.conference!==b.conference&&m&&rd===1)violations.push(regions[r]+': '+a.team+' / '+b.team+' — nonconference rematch.');
+ }
+ const sums=grid.map(row=>row.slice(0,4).reduce((n,s)=>n+s.trueSeed,0));if(Math.max(...sums)-Math.min(...sums)>6)violations.push('Top-four seed balance exceeds six true-seed points.');
  const usage=new Map(sites.map(s=>[s.city,0]));
  const pods=[];for(const region of regions)for(const seeds of [[1,16,8,9],[4,13,5,12],[3,14,6,11],[2,15,7,10]])pods.push({region,seeds,slots:seeds.map(s=>bracket[region][s])});
- pods.sort((a,b)=>a.slots[0].trueSeed-b.slots[0].trueSeed);
+ pods.sort((a,b)=>Number(b.slots.some(s=>s.opening))-Number(a.slots.some(s=>s.opening))||a.slots[0].trueSeed-b.slots[0].trueSeed);
  const preferences={East:['Pittsburgh','Charlotte','Louisville','Minneapolis','Omaha','Fort Worth','Spokane','Sacramento'],West:['Spokane','Sacramento','Omaha','Fort Worth','Minneapolis','Louisville','Charlotte','Pittsburgh'],South:['Fort Worth','Charlotte','Louisville','Omaha','Pittsburgh','Minneapolis','Sacramento','Spokane'],Midwest:['Minneapolis','Omaha','Louisville','Pittsburgh','Fort Worth','Charlotte','Spokane','Sacramento']};
  const options=pod=>{
   const names=pod.slots.flatMap(slot=>slot.teams.map(t=>t.team));
