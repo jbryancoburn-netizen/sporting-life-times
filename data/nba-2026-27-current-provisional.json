@@ -2,17 +2,13 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 290,
+  "games_played": 294,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
     {
       "team": "SAS",
       "elo": 1692.625
-    },
-    {
-      "team": "NYK",
-      "elo": 1645.91
     },
     {
       "team": "LAL",
@@ -23,12 +19,12 @@
       "elo": 1630.159
     },
     {
-      "team": "POR",
-      "elo": 1612.068
+      "team": "NYK",
+      "elo": 1625.589
     },
     {
-      "team": "DET",
-      "elo": 1611.341
+      "team": "POR",
+      "elo": 1616.129
     },
     {
       "team": "MIN",
@@ -39,20 +35,24 @@
       "elo": 1603.983
     },
     {
-      "team": "DEN",
-      "elo": 1583.832
+      "team": "ATL",
+      "elo": 1602.434
+    },
+    {
+      "team": "DET",
+      "elo": 1591.77
     },
     {
       "team": "MIA",
       "elo": 1582.419
     },
     {
-      "team": "ATL",
-      "elo": 1582.113
-    },
-    {
       "team": "BOS",
       "elo": 1576.02
+    },
+    {
+      "team": "DEN",
+      "elo": 1565.899
     },
     {
       "team": "OKC",
@@ -67,24 +67,24 @@
       "elo": 1514.318
     },
     {
-      "team": "CLE",
-      "elo": 1504.552
+      "team": "ORL",
+      "elo": 1512.812
     },
     {
-      "team": "ORL",
-      "elo": 1493.241
+      "team": "CLE",
+      "elo": 1504.552
     },
     {
       "team": "PHX",
       "elo": 1490.854
     },
     {
-      "team": "GSW",
-      "elo": 1475.447
+      "team": "TOR",
+      "elo": 1475.534
     },
     {
-      "team": "TOR",
-      "elo": 1457.601
+      "team": "GSW",
+      "elo": 1475.447
     },
     {
       "team": "CHI",
@@ -100,7 +100,7 @@
     },
     {
       "team": "NOP",
-      "elo": 1373.692
+      "elo": 1369.631
     },
     {
       "team": "IND",
@@ -2737,35 +2737,71 @@
       "away_score": 105,
       "date": "2026-11-29T22:00:00.000Z",
       "home_elo_change": 19.588582
+    },
+    {
+      "id": "espn-nba-401910055",
+      "home": "DET",
+      "away": "ORL",
+      "home_score": 101,
+      "away_score": 108,
+      "date": "2026-11-29T23:00:00.000Z",
+      "home_elo_change": -19.571122
+    },
+    {
+      "id": "espn-nba-401910056",
+      "home": "NYK",
+      "away": "ATL",
+      "home_score": 108,
+      "away_score": 132,
+      "date": "2026-11-29T23:00:00.000Z",
+      "home_elo_change": -20.32062
+    },
+    {
+      "id": "espn-nba-401910057",
+      "home": "TOR",
+      "away": "DEN",
+      "home_score": 118,
+      "away_score": 105,
+      "date": "2026-11-29T23:00:00.000Z",
+      "home_elo_change": 17.933615
+    },
+    {
+      "id": "espn-nba-401910058",
+      "home": "POR",
+      "away": "NOP",
+      "home_score": 112,
+      "away_score": 109,
+      "date": "2026-11-29T23:00:00.000Z",
+      "home_elo_change": 4.061474
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-11-29",
     "daily_change": {
       "SAS": 9.384413,
-      "NYK": 0,
       "LAL": 11.615136,
       "HOU": 0,
-      "POR": 0,
-      "DET": 0,
+      "NYK": -20.32062,
+      "POR": 4.061474,
       "MIN": 0,
       "PHI": 0,
-      "DEN": 0,
+      "ATL": 20.32062,
+      "DET": -19.571122,
       "MIA": 12.841492,
-      "ATL": 0,
       "BOS": -9.384413,
+      "DEN": -17.933615,
       "OKC": 0,
       "MEM": -11.615136,
       "DAL": 0,
+      "ORL": 19.571122,
       "CLE": -12.841492,
-      "ORL": 0,
       "PHX": -19.588582,
+      "TOR": 17.933615,
       "GSW": 0,
-      "TOR": 0,
       "CHI": 0,
       "CHA": 0,
       "LAC": 0,
-      "NOP": 0,
+      "NOP": -4.061474,
       "IND": 0,
       "WAS": 0,
       "BKN": 0,
@@ -2776,25 +2812,25 @@
     "last_week_eastern_date": "2026-11-22",
     "last_week_elo": {
       "SAS": 1684.736,
-      "NYK": 1655.424,
       "LAL": 1633.829,
       "HOU": 1599.178,
-      "POR": 1569.203,
-      "DET": 1594.988,
+      "NYK": 1655.424,
+      "POR": 1569.202,
       "MIN": 1608.887,
       "PHI": 1619.209,
-      "DEN": 1599.567,
-      "MIA": 1562.353,
       "ATL": 1568.512,
+      "DET": 1594.988,
+      "MIA": 1562.353,
       "BOS": 1590.971,
+      "DEN": 1599.568,
       "OKC": 1612.075,
       "MEM": 1483.234,
       "DAL": 1476.889,
-      "CLE": 1545.19,
       "ORL": 1493.346,
+      "CLE": 1545.19,
       "PHX": 1526.939,
-      "GSW": 1476.867,
       "TOR": 1468.895,
+      "GSW": 1476.867,
       "CHI": 1378.366,
       "CHA": 1455.166,
       "LAC": 1438.568,

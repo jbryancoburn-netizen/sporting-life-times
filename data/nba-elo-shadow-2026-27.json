@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 290,
+  "games_played": 294,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -30,20 +30,20 @@
       "difference_from_live": -18.101
     },
     {
+      "team": "POR",
+      "elo": 1603.171,
+      "games": 20,
+      "forecast_prior": 1520.0812500000002,
+      "live_elo": 1616.129,
+      "difference_from_live": -12.958
+    },
+    {
       "team": "LAL",
       "elo": 1600.457,
       "games": 20,
       "forecast_prior": 1582.4835,
       "live_elo": 1639.088,
       "difference_from_live": -38.631
-    },
-    {
-      "team": "POR",
-      "elo": 1600.457,
-      "games": 19,
-      "forecast_prior": 1520.0812500000002,
-      "live_elo": 1612.068,
-      "difference_from_live": -11.611
     },
     {
       "team": "MIN",
@@ -62,12 +62,12 @@
       "difference_from_live": 80.985
     },
     {
-      "team": "DET",
-      "elo": 1569.714,
-      "games": 18,
-      "forecast_prior": 1609.7759999999998,
-      "live_elo": 1611.341,
-      "difference_from_live": -41.627
+      "team": "ATL",
+      "elo": 1567.362,
+      "games": 19,
+      "forecast_prior": 1545.8452499999999,
+      "live_elo": 1602.434,
+      "difference_from_live": -35.072
     },
     {
       "team": "BOS",
@@ -78,12 +78,12 @@
       "difference_from_live": -10.544
     },
     {
-      "team": "NYK",
-      "elo": 1562.089,
+      "team": "DET",
+      "elo": 1555.934,
       "games": 19,
-      "forecast_prior": 1716.1215,
-      "live_elo": 1645.91,
-      "difference_from_live": -83.821
+      "forecast_prior": 1609.7759999999998,
+      "live_elo": 1591.77,
+      "difference_from_live": -35.836
     },
     {
       "team": "PHI",
@@ -102,14 +102,6 @@
       "difference_from_live": -31.382
     },
     {
-      "team": "ATL",
-      "elo": 1545.786,
-      "games": 18,
-      "forecast_prior": 1545.8452499999999,
-      "live_elo": 1582.113,
-      "difference_from_live": -36.327
-    },
-    {
       "team": "DAL",
       "elo": 1542.82,
       "games": 19,
@@ -118,12 +110,20 @@
       "difference_from_live": 28.502
     },
     {
+      "team": "NYK",
+      "elo": 1540.512,
+      "games": 20,
+      "forecast_prior": 1716.1215,
+      "live_elo": 1625.589,
+      "difference_from_live": -85.077
+    },
+    {
       "team": "DEN",
-      "elo": 1533.635,
-      "games": 17,
+      "elo": 1519.009,
+      "games": 18,
       "forecast_prior": 1599.018,
-      "live_elo": 1583.832,
-      "difference_from_live": -50.197
+      "live_elo": 1565.899,
+      "difference_from_live": -46.89
     },
     {
       "team": "OKC",
@@ -150,28 +150,28 @@
       "difference_from_live": -1.906
     },
     {
+      "team": "ORL",
+      "elo": 1487.497,
+      "games": 19,
+      "forecast_prior": 1545.279,
+      "live_elo": 1512.812,
+      "difference_from_live": -25.315
+    },
+    {
+      "team": "TOR",
+      "elo": 1484.238,
+      "games": 19,
+      "forecast_prior": 1529.99775,
+      "live_elo": 1475.534,
+      "difference_from_live": 8.704
+    },
+    {
       "team": "CLE",
       "elo": 1481.926,
       "games": 20,
       "forecast_prior": 1575.834,
       "live_elo": 1504.552,
       "difference_from_live": -22.626
-    },
-    {
-      "team": "ORL",
-      "elo": 1473.717,
-      "games": 18,
-      "forecast_prior": 1545.279,
-      "live_elo": 1493.241,
-      "difference_from_live": -19.524
-    },
-    {
-      "team": "TOR",
-      "elo": 1469.611,
-      "games": 18,
-      "forecast_prior": 1529.99775,
-      "live_elo": 1457.601,
-      "difference_from_live": 12.01
     },
     {
       "team": "CHI",
@@ -198,20 +198,20 @@
       "difference_from_live": 67.836
     },
     {
-      "team": "NOP",
-      "elo": 1406.598,
-      "games": 20,
-      "forecast_prior": 1414.635,
-      "live_elo": 1373.692,
-      "difference_from_live": 32.906
-    },
-    {
       "team": "BKN",
       "elo": 1404.561,
       "games": 19,
       "forecast_prior": 1321.2285,
       "live_elo": 1338.492,
       "difference_from_live": 66.069
+    },
+    {
+      "team": "NOP",
+      "elo": 1403.884,
+      "games": 21,
+      "forecast_prior": 1414.635,
+      "live_elo": 1369.631,
+      "difference_from_live": 34.253
     },
     {
       "team": "UTA",
@@ -5184,6 +5184,74 @@
       "home_elo_change": 12.05516414520521,
       "home_after": 1402.3605624753009,
       "away_after": 1488.9484721793299
+    },
+    {
+      "id": "espn-nba-401910055",
+      "date": "2026-11-29T23:00:00.000Z",
+      "home": "DET",
+      "away": "ORL",
+      "home_score": 101,
+      "away_score": 108,
+      "home_before": 1569.7143552854893,
+      "away_before": 1473.716637530405,
+      "home_win_probability": 0.6862974292409546,
+      "forecast_home_win_probability": 0.6757469698895604,
+      "forecast_prior_weight_home": 0.26785714285714285,
+      "forecast_prior_weight_away": 0.26785714285714285,
+      "home_elo_change": -13.780743008616119,
+      "home_after": 1555.9336122768732,
+      "away_after": 1487.4973805390212
+    },
+    {
+      "id": "espn-nba-401910056",
+      "date": "2026-11-29T23:00:00.000Z",
+      "home": "NYK",
+      "away": "ATL",
+      "home_score": 108,
+      "away_score": 132,
+      "home_before": 1562.08907637092,
+      "away_before": 1545.7855721985275,
+      "home_win_probability": 0.5803253249541489,
+      "forecast_home_win_probability": 0.6349081302479039,
+      "forecast_prior_weight_home": 0.25862068965517243,
+      "forecast_prior_weight_away": 0.26785714285714285,
+      "home_elo_change": -21.576867061726333,
+      "home_after": 1540.5122093091938,
+      "away_after": 1567.3624392602537
+    },
+    {
+      "id": "espn-nba-401910057",
+      "date": "2026-11-29T23:00:00.000Z",
+      "home": "TOR",
+      "away": "DEN",
+      "home_score": 118,
+      "away_score": 105,
+      "home_before": 1469.611183889429,
+      "away_before": 1533.635380622044,
+      "home_win_probability": 0.4654813991750822,
+      "forecast_home_win_probability": 0.4626368516442926,
+      "forecast_prior_weight_home": 0.26785714285714285,
+      "forecast_prior_weight_away": 0.2777777777777778,
+      "home_elo_change": 14.626679350054733,
+      "home_after": 1484.2378632394837,
+      "away_after": 1519.0087012719894
+    },
+    {
+      "id": "espn-nba-401910058",
+      "date": "2026-11-29T23:00:00.000Z",
+      "home": "POR",
+      "away": "NOP",
+      "home_score": 112,
+      "away_score": 109,
+      "home_before": 1600.4568117689248,
+      "away_before": 1406.5983358776753,
+      "home_win_probability": 0.7935072872453646,
+      "forecast_home_win_probability": 0.7711777814801456,
+      "forecast_prior_weight_home": 0.25862068965517243,
+      "forecast_prior_weight_away": 0.25,
+      "home_elo_change": 2.714417201667565,
+      "home_after": 1603.1712289705924,
+      "away_after": 1403.8839186760076
     }
   ]
 }
