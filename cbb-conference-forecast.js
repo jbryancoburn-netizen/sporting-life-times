@@ -1,0 +1,88 @@
+/* Regular-season RETRO forecast; never mutates actual standings. */
+(function(){
+'use strict';
+const get=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error(p+' HTTP '+r.status);return r.json()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a-z0-9]/g,'').replace('atlanticcoast','acc').replace('southeastern','sec');
+const day=s=>String(s||'').slice(0,10);
+const pWin=(d,scale)=>1/(1+10**(-d*scale/400));
+const n=x=>Number(x)||0;
+const pct=(w,l)=>w+l?w/(w+l):0;
+const rec=(w,l)=>w+'–'+l;
+const N=25000;
+function project(teams,games,seed=202627){
+ const rows=teams.map(t=>({...t,w:n(t.conference_wins),l:n(t.conference_losses),ew:n(t.conference_wins),remaining:0,title:0,top:0,opp:0}));
+ const idx=new Map(rows.map((t,i)=>[String(t.team_id),i]));
+ const pairs=games.map(g=>({...g,h:idx.get(g.home),a:idx.get(g.away)})).filter(g=>g.h!==undefined&&g.a!==undefined);
+ for(const g of pairs){const h=rows[g.h],a=rows[g.a];h.remaining++;a.remaining++;h.ew+=g.p;a.ew+=1-g.p;h.opp+=a.elo;a.opp+=h.elo;if(g.p>=.5){h.w++;a.l++}else{a.w++;h.l++}}
+ const base=rows.map(t=>n(t.conference_wins)),total=rows.map(t=>n(t.conference_wins)+n(t.conference_losses)+t.remaining);
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const wins=new Int16Array(rows.length),rates=new Float64Array(rows.length);
+ for(let k=0;k<N;k++){wins.set(base);for(const g of pairs)wins[random()<g.p?g.h:g.a]++;
+  let max=-1;for(let i=0;i<rows.length;i++){rates[i]=total[i]?wins[i]/total[i]:0;max=Math.max(max,rates[i])}
+  for(let i=0;i<rows.length;i++){if(rates[i]===max)rows[i].title++;let ahead=0;for(let j=0;j<rows.length;j++)if(rates[j]>rates[i])ahead++;if(ahead<4)rows[i].top++}
+ }
+ return rows.sort((a,b)=>pct(b.ew,b.w+b.l-b.ew)-pct(a.ew,a.w+a.l-a.ew)||b.title-a.title||b.elo-a.elo);
+}
+window.SLTConferenceProjection={project,pWin};
+const requested=new URLSearchParams(location.search).get('conference');
+if(!requested)return;
+const women=document.body.dataset.gender==='women'||location.pathname.includes('ncaaw-')||new URLSearchParams(location.search).get('gender')==='women';
+let running=false,lastHost=null,lastAt=0;
+async function mount(){
+ const anchor=document.querySelector('#app .conference-ledger-scroll');if(!anchor||running)return;
+ let host=document.getElementById('retro-conference-forecast');
+ if(host&&host===lastHost&&Date.now()-lastAt<60000)return;
+ if(!host){host=document.createElement('section');host.id='retro-conference-forecast';host.className='panel victorian-unified-ledger';anchor.closest('section').after(host);host.innerHTML='<h2>RETRO Projected Conference Standings</h2><p>Calculating the remaining schedule…</p>'}
+ running=true;
+ try{
+ const prefix=women?'ncaaw':'ncaam';
+ const model=await get('data/'+prefix+'-2026-27-retro-primary.json');
+ if(model.model!=='retro-clean-slate'||model.season!=='2026-27')throw Error('RETRO snapshot not validated');
+ const teams=model.rankings.filter(t=>norm(t.conference)===norm(requested));
+ if(!teams.length)throw Error('Conference membership not found');
+ const byId=new Map(teams.map(t=>[String(t.team_id),t]));
+ const fixtures=new Map(),conflicts=new Set(),today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const cutoff=day(model.as_of);
+ const finalKeys=new Set((model.events||model.games||[]).filter(g=>g.status==='final'||(g.home_score!=null&&g.away_score!=null)).map(g=>[day(g.date),...[String(g.home_id),String(g.away_id)].sort()].join('|')));
+ let missing=0,excluded=0;
+ function add(g){
+  if(!byId.has(g.home)||!byId.has(g.away)||g.home===g.away||!/^202[67]-\d\d-\d\d$/.test(g.date)||g.date<=cutoff||g.date<'2026-11-02'||g.date>'2027-03-14')return;
+  const key=[g.date,...[g.home,g.away].sort()].join('|');
+  if(g.final||finalKeys.has(key)){finalKeys.add(key);fixtures.delete(key);return}
+  if(g.nonconf||g.neutral||g.postseason||(!g.explicit&&g.date<'2026-12-01')){excluded++;return}
+  if(g.date<today){excluded++;return}
+  if(finalKeys.has(key)||conflicts.has(key))return;
+  const prev=fixtures.get(key);
+  if(prev&&prev.home!==g.home){fixtures.delete(key);conflicts.add(key);return}
+  if(!prev||(!prev.verified&&g.verified))fixtures.set(key,g);
+ }
+ if(women){
+  const master=await get('data/ncaaw-schedules-2026-27.json');
+  for(const t of teams){const doc=master.teams?.[String(t.team_id)];if(!doc){missing++;continue}
+   for(const g of doc.games||[])add({home:String(g.home_id),away:String(g.away_id),date:day(g.date),verified:g.site_verified===true,neutral:g.neutral===true||g.site==='neutral',explicit:g.conference_game===true||g.conferenceGame===true||g.conferenceCompetition===true,nonconf:g.conference_game===false||g.conferenceGame===false||g.conferenceCompetition===false,final:g.status==='final'||g.completed===true,postseason:/tournament|championship/i.test(g.season_type||g.event_type||'')});
+  }
+ }else{
+  const cross=await get('data/ncaam-2026-27-espn-team-crosswalk.json');
+  const ids=new Map(cross.teams.map(t=>[String(t.espn_id),String(t.id)])),rev=new Map(cross.teams.map(t=>[String(t.id),String(t.espn_id)]));
+  const docs=await Promise.all(teams.map(t=>rev.has(String(t.team_id))?get('data/mbb-schedules-2026-27/'+rev.get(String(t.team_id))+'.json').catch(()=>null):null));
+  docs.forEach(doc=>{if(!doc){missing++;return}for(const e of doc.events||[]){
+   const c=e.competitions?.[0],pick=side=>ids.get(String(c?.competitors?.find(t=>t.homeAway===side)?.team?.id));
+   add({home:pick('home'),away:pick('away'),date:day(e.date),verified:e.site_verified===true,neutral:e.neutralSite===true||c?.neutralSite===true,explicit:e.conferenceGame===true||c?.conferenceCompetition===true,nonconf:e.conferenceGame===false||c?.conferenceCompetition===false,final:e.status?.type?.completed===true||e.status?.type?.state==='post',postseason:/tournament|championship/i.test(e.season_type||e.event_type||''),});
+  }});
+ }
+ const edge=n(model.parameters?.home_edge),cal=women?await get('data/ncaaw-score-calibration.json').catch(()=>null):null;
+ const scale=women&&cal?.release_checks?.passed?Number(cal.parameters.probability_scale):1;
+ const games=[...fixtures.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(g=>({...g,p:pWin(byId.get(g.home).elo-byId.get(g.away).elo+(g.verified?edge:0),scale)}));
+ if(!games.length)throw Error('No eligible remaining conference fixtures in the published schedule');
+ const rows=project(teams,games);
+ const provisional=games.filter(g=>!g.explicit).length;
+ const name=t=>'<a href="'+prefix+'-team.html?team='+encodeURIComponent(t.team_id)+'">'+esc(t.team)+'</a>';
+ const table='<div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Projected place*</th><th>Team</th><th>Actual</th><th>Predicted W–L</th><th>Expected wins</th><th>Title chance</th><th>Top 4 chance</th><th>Remaining</th></tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+name(t)+'</td><td>'+rec(n(t.conference_wins),n(t.conference_losses))+'</td><td>'+rec(t.w,t.l)+'</td><td>'+t.ew.toFixed(1)+'</td><td>'+(100*t.title/N).toFixed(1)+'%</td><td>'+(100*t.top/N).toFixed(1)+'%</td><td>'+t.remaining+'</td></tr>').join('')+'</tbody></table></div>';
+ host.innerHTML='<div class="panel-head"><div><div class="eyebrow">The regular-season race · RETRO '+esc(model.as_of)+'</div><h2>Projected Conference Standings</h2></div></div><p><strong>Projected leader: '+name(rows[0])+'</strong> · '+games.length+' remaining fixtures · 25,000 simulations</p>'+table+'<p class="note">*Order by expected conference win percentage; predicted W–L is the sum of individual favorite picks. Title and top-four odds include ties, not official tiebreakers. '+provisional+' fixtures inferred from same-conference, non-neutral December–March schedules; provisional, not official league certification. '+missing+' missing school files; '+conflicts.size+' conflicting fixtures withheld; '+excluded+' excluded schedule entries (including duplicate source entries). Unknown venues receive no home edge. Incomplete calendars may understate final records.</p><details><summary>Game-by-game conference predictions</summary><div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Predicted winner</th><th>Win chance</th><th>League status</th></tr></thead><tbody>'+games.map(g=>'<tr><td>'+esc(g.date)+'</td><td>'+name(byId.get(g.away))+'</td><td>'+name(byId.get(g.home))+'</td><td>'+name(byId.get(g.p>=.5?g.home:g.away))+'</td><td>'+(100*Math.max(g.p,1-g.p)).toFixed(1)+'%</td><td>'+(g.explicit?'Source flagged':'Inferred')+'</td></tr>').join('')+'</tbody></table></div></details>';
+ lastHost=host;lastAt=Date.now();
+ }catch(e){host.innerHTML='<h2>RETRO Projected Conference Standings</h2><p class="note">Forecast unavailable: '+esc(e.message)+'</p>';lastHost=host;lastAt=Date.now()}
+ finally{running=false}
+}
+setInterval(mount,2000);mount();
+})();
