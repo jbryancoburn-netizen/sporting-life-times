@@ -11,18 +11,34 @@ const pct=(w,l)=>w+l?w/(w+l):0;
 const rec=(w,l)=>w+'–'+l;
 const N=25000;
 function project(teams,games,seed=202627){
- const rows=teams.map(t=>({...t,w:n(t.conference_wins),l:n(t.conference_losses),ew:n(t.conference_wins),remaining:0,title:0,top:0,opp:0}));
+ const rows=teams.map(t=>({...t,w:n(t.conference_wins),l:n(t.conference_losses),ew:n(t.conference_wins),remaining:0,title:0,top:0,opp:0,rankSum:0,oneLoss:0}));
  const idx=new Map(rows.map((t,i)=>[String(t.team_id),i]));
  const pairs=games.map(g=>({...g,h:idx.get(g.home),a:idx.get(g.away)})).filter(g=>g.h!==undefined&&g.a!==undefined);
  for(const g of pairs){const h=rows[g.h],a=rows[g.a];h.remaining++;a.remaining++;h.ew+=g.p;a.ew+=1-g.p;h.opp+=a.elo;a.opp+=h.elo;if(g.p>=.5){h.w++;a.l++}else{a.w++;h.l++}}
  const base=rows.map(t=>n(t.conference_wins)),total=rows.map(t=>n(t.conference_wins)+n(t.conference_losses)+t.remaining);
  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
  const wins=new Int16Array(rows.length),rates=new Float64Array(rows.length);
+ const hist=rows.map((t,i)=>new Uint32Array(total[i]+1));
  for(let k=0;k<N;k++){wins.set(base);for(const g of pairs)wins[random()<g.p?g.h:g.a]++;
-  let max=-1;for(let i=0;i<rows.length;i++){rates[i]=total[i]?wins[i]/total[i]:0;max=Math.max(max,rates[i])}
-  for(let i=0;i<rows.length;i++){if(rates[i]===max)rows[i].title++;let ahead=0;for(let j=0;j<rows.length;j++)if(rates[j]>rates[i])ahead++;if(ahead<4)rows[i].top++}
+  let max=-1;for(let i=0;i<rows.length;i++){rates[i]=total[i]?wins[i]/total[i]:0;max=Math.max(max,rates[i]);hist[i][wins[i]]++}
+  for(let i=0;i<rows.length;i++){if(rates[i]===max)rows[i].title++;let ahead=0,tied=0;for(let j=0;j<rows.length;j++){if(rates[j]>rates[i])ahead++;else if(rates[j]===rates[i])tied++}rows[i].rankSum+=ahead+(tied+1)/2;if(ahead<4)rows[i].top++;if(total[i]-wins[i]<=1)rows[i].oneLoss++}
  }
- return rows.sort((a,b)=>pct(b.ew,b.w+b.l-b.ew)-pct(a.ew,a.w+a.l-a.ew)||b.title-a.title||b.elo-a.elo);
+ // Find a feasible integer outcome closest to expected wins using convex min-cost flow.
+ const source=0,gameStart=1,teamStart=gameStart+pairs.length,sink=teamStart+rows.length,V=sink+1;
+ const graph=Array.from({length:V},()=>[]);
+ function edge(u,v,cap,cost){const f={v,cap,cost,rev:graph[v].length};graph[u].push(f);graph[v].push({v:u,cap:0,cost:-cost,rev:graph[u].length-1});return f}
+ for(let i=0;i<pairs.length;i++){const g=pairs[i];edge(source,gameStart+i,1,0);edge(gameStart+i,teamStart+g.h,1,0);edge(gameStart+i,teamStart+g.a,1,0)}
+ const finish=rows.map((t,i)=>Array.from({length:t.remaining},(_,j)=>edge(teamStart+i,sink,1,2*(base[i]+j-t.ew)+1)));
+ for(let flow=0;flow<pairs.length;flow++){
+  const d=Array(V).fill(Infinity),prev=Array(V),queued=Array(V).fill(false),q=[source];d[source]=0;queued[source]=true;
+  for(let qi=0;qi<q.length;qi++){const u=q[qi];queued[u]=false;graph[u].forEach((e,j)=>{if(e.cap&&d[u]+e.cost<d[e.v]-1e-9){d[e.v]=d[u]+e.cost;prev[e.v]=[u,j];if(!queued[e.v]){queued[e.v]=true;q.push(e.v)}}})}
+  if(!prev[sink])throw Error('Unable to balance projected conference wins');
+  for(let v=sink;v!==source;){const [u,j]=prev[v],e=graph[u][j];e.cap--;graph[v][e.rev].cap++;v=u}
+ }
+ const quantile=(h,q)=>{let cum=0;for(let i=0;i<h.length;i++){cum+=h[i];if(cum>=q*N)return i}return h.length-1};
+ for(let i=0;i<rows.length;i++){const t=rows[i];t.projectedWins=base[i]+finish[i].filter(e=>!e.cap).length;t.projectedLosses=total[i]-t.projectedWins;t.low=quantile(hist[i],.10);t.high=quantile(hist[i],.90);t.total=total[i];t.avgPlace=t.rankSum/N}
+ if(rows.reduce((s,t,i)=>s+t.projectedWins-base[i],0)!==pairs.length)throw Error('Projected wins do not reconcile with remaining games');
+ return rows.sort((a,b)=>a.avgPlace-b.avgPlace||pct(b.ew,b.total-b.ew)-pct(a.ew,a.total-a.ew)||b.elo-a.elo);
 }
 window.SLTConferenceProjection={project,pWin};
 const requested=new URLSearchParams(location.search).get('conference');
@@ -78,8 +94,8 @@ async function mount(){
  const rows=project(teams,games);
  const provisional=games.filter(g=>!g.explicit).length;
  const name=t=>'<a href="'+prefix+'-team.html?team='+encodeURIComponent(t.team_id)+'">'+esc(t.team)+'</a>';
- const table='<div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Projected place*</th><th>Team</th><th>Actual</th><th>Predicted W–L</th><th>Expected wins</th><th>Title chance</th><th>Top 4 chance</th><th>Remaining</th></tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+name(t)+'</td><td>'+rec(n(t.conference_wins),n(t.conference_losses))+'</td><td>'+rec(t.w,t.l)+'</td><td>'+t.ew.toFixed(1)+'</td><td>'+(100*t.title/N).toFixed(1)+'%</td><td>'+(100*t.top/N).toFixed(1)+'%</td><td>'+t.remaining+'</td></tr>').join('')+'</tbody></table></div>';
- host.innerHTML='<div class="panel-head"><div><div class="eyebrow">The regular-season race · RETRO '+esc(model.as_of)+'</div><h2>Projected Conference Standings</h2></div></div><p><strong>Projected leader: '+name(rows[0])+'</strong> · '+games.length+' remaining fixtures · 25,000 simulations</p>'+table+'<p class="note">*Order by expected conference win percentage; predicted W–L is the sum of individual favorite picks. Title and top-four odds include ties, not official tiebreakers. '+provisional+' fixtures inferred from same-conference, non-neutral December–March schedules; provisional, not official league certification. '+missing+' missing school files; '+conflicts.size+' conflicting fixtures withheld; '+excluded+' excluded schedule entries (including duplicate source entries). Unknown venues receive no home edge. Incomplete calendars may understate final records.</p><details><summary>Game-by-game conference predictions</summary><div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Predicted winner</th><th>Win chance</th><th>League status</th></tr></thead><tbody>'+games.map(g=>'<tr><td>'+esc(g.date)+'</td><td>'+name(byId.get(g.away))+'</td><td>'+name(byId.get(g.home))+'</td><td>'+name(byId.get(g.p>=.5?g.home:g.away))+'</td><td>'+(100*Math.max(g.p,1-g.p)).toFixed(1)+'%</td><td>'+(g.explicit?'Source flagged':'Inferred')+'</td></tr>').join('')+'</tbody></table></div></details>';
+ const table='<div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Projected place*</th><th>Team</th><th>Actual</th><th>Projected W–L</th><th>80% likely record range</th><th>Expected wins</th><th>Avg. finish</th><th>0–1 loss chance</th><th>Favorite-pick record</th><th>Title chance</th><th>Top 4 chance</th><th>Remaining</th></tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+name(t)+'</td><td>'+rec(n(t.conference_wins),n(t.conference_losses))+'</td><td>'+rec(t.projectedWins,t.projectedLosses)+'</td><td>'+rec(t.low,t.total-t.low)+' to '+rec(t.high,t.total-t.high)+'</td><td>'+t.ew.toFixed(1)+'</td><td>'+t.avgPlace.toFixed(1)+'</td><td>'+(100*t.oneLoss/N).toFixed(1)+'%</td><td>'+rec(t.w,t.l)+'</td><td>'+(100*t.title/N).toFixed(1)+'%</td><td>'+(100*t.top/N).toFixed(1)+'%</td><td>'+t.remaining+'</td></tr>').join('')+'</tbody></table></div>';
+ host.innerHTML='<div class="panel-head"><div><div class="eyebrow">The regular-season race · RETRO '+esc(model.as_of)+'</div><h2>Projected Conference Standings</h2></div></div><p><strong>Projected leader: '+name(rows[0])+'</strong> · '+games.length+' remaining fixtures · 25,000 simulations</p>'+table+'<p class="note">*Order by average simulated finishing position. Projected W–L is the feasible integer outcome closest to expected wins across the whole league, assigning one winner and one loser per fixture. The likely range is the middle 80% of simulated win totals (discrete percentiles). Favorite-pick records are shown separately and are not season expectations. Title and top-four odds include ties; average finish splits tied positions. No official tiebreakers or historical probability recalibration applied. '+provisional+' fixtures inferred from same-conference, non-neutral December–March schedules; provisional, not official league certification. '+missing+' missing school files; '+conflicts.size+' conflicting fixtures withheld; '+excluded+' excluded schedule entries (including duplicate source entries). Unknown venues receive no home edge. Incomplete calendars may understate final records.</p><details><summary>Game-by-game conference predictions</summary><div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Predicted winner</th><th>Win chance</th><th>League status</th></tr></thead><tbody>'+games.map(g=>'<tr><td>'+esc(g.date)+'</td><td>'+name(byId.get(g.away))+'</td><td>'+name(byId.get(g.home))+'</td><td>'+name(byId.get(g.p>=.5?g.home:g.away))+'</td><td>'+(100*Math.max(g.p,1-g.p)).toFixed(1)+'%</td><td>'+(g.explicit?'Source flagged':'Inferred')+'</td></tr>').join('')+'</tbody></table></div></details>';
  lastHost=host;lastAt=Date.now();
  }catch(e){host.innerHTML='<h2>RETRO Projected Conference Standings</h2><p class="note">Forecast unavailable: '+esc(e.message)+'</p>';lastHost=host;lastAt=Date.now()}
  finally{running=false}
