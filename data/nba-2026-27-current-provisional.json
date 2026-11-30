@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 289,
+  "games_played": 290,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -67,16 +67,16 @@
       "elo": 1514.318
     },
     {
-      "team": "PHX",
-      "elo": 1510.443
-    },
-    {
       "team": "CLE",
       "elo": 1504.552
     },
     {
       "team": "ORL",
       "elo": 1493.241
+    },
+    {
+      "team": "PHX",
+      "elo": 1490.854
     },
     {
       "team": "GSW",
@@ -119,12 +119,12 @@
       "elo": 1331.296
     },
     {
-      "team": "SAC",
-      "elo": 1311.971
+      "team": "UTA",
+      "elo": 1321.38
     },
     {
-      "team": "UTA",
-      "elo": 1301.791
+      "team": "SAC",
+      "elo": 1311.971
     }
   ],
   "events": [
@@ -2728,6 +2728,15 @@
       "away_score": 105,
       "date": "2026-11-29T21:00:00.000Z",
       "home_elo_change": 9.384413
+    },
+    {
+      "id": "espn-nba-401910053",
+      "home": "UTA",
+      "away": "PHX",
+      "home_score": 112,
+      "away_score": 105,
+      "date": "2026-11-29T22:00:00.000Z",
+      "home_elo_change": 19.588582
     }
   ],
   "movement": {
@@ -2748,9 +2757,9 @@
       "OKC": 0,
       "MEM": -11.615136,
       "DAL": 0,
-      "PHX": 0,
       "CLE": -12.841492,
       "ORL": 0,
+      "PHX": -19.588582,
       "GSW": 0,
       "TOR": 0,
       "CHI": 0,
@@ -2761,8 +2770,8 @@
       "WAS": 0,
       "BKN": 0,
       "MIL": 0,
-      "SAC": 0,
-      "UTA": 0
+      "UTA": 19.588582,
+      "SAC": 0
     },
     "last_week_eastern_date": "2026-11-22",
     "last_week_elo": {
@@ -2781,9 +2790,9 @@
       "OKC": 1612.075,
       "MEM": 1483.234,
       "DAL": 1476.889,
-      "PHX": 1526.94,
       "CLE": 1545.19,
       "ORL": 1493.346,
+      "PHX": 1526.939,
       "GSW": 1476.867,
       "TOR": 1468.895,
       "CHI": 1378.366,
@@ -2794,8 +2803,8 @@
       "WAS": 1374.175,
       "BKN": 1318.569,
       "MIL": 1309.225,
-      "SAC": 1323.348,
-      "UTA": 1311.264
+      "UTA": 1311.264,
+      "SAC": 1323.348
     }
   }
 }
