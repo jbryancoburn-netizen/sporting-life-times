@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": 2026,
-  "rating_cutoff": "2026-11-28",
+  "rating_cutoff": "2026-11-29",
   "selection_date": "2026-11-16",
   "field_size": 48,
   "automatic_bids": 23,
@@ -82,7 +82,7 @@
       "conference_name": "ACC",
       "team_id": "north-carolina",
       "team": "North Carolina",
-      "elo": 1689.943,
+      "elo": 1663.038,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://theacc.com/news/2026/11/15/north-carolina-wins-2026-acc-mens-soccer-championship.aspx",
@@ -197,7 +197,7 @@
       "conference_name": "Ivy",
       "team_id": "cornell",
       "team": "Cornell",
-      "elo": 1726.031,
+      "elo": 1747.785,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://cornellbigred.com/news/2026/11/15/mens-soccer-millers-two-goals-lead-cornell-mens-soccer-to-ivy-league-tournament-title-with-2-0-win-over-penn.aspx",
@@ -542,7 +542,7 @@
       "conference_name": "Mountain West",
       "team_id": "grand-canyon",
       "team": "Grand Canyon",
-      "elo": 1663.681,
+      "elo": 1641.926,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://themw.com/news/2026/11/15/mens-soccer-lopes-claim-mountain-west-championship-title.aspx",
@@ -591,7 +591,7 @@
       "conference": "men-d1:big-east",
       "elo": 1729.506,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 1,
+      "experimental_strength_order": 2,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -619,23 +619,12 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "vermont",
-      "team": "Vermont",
-      "conference": "men-d1:america-east",
-      "elo": 1657.197,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 12,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
       "team_id": "marshall",
       "team": "Marshall",
       "conference": "men-d1:sun-belt",
       "elo": 1651.123,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 14,
+      "experimental_strength_order": 12,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -646,7 +635,7 @@
       "conference": "men-d1:acc",
       "elo": 1642.477,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 15,
+      "experimental_strength_order": 13,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -657,9 +646,31 @@
       "conference": "men-d1:acc",
       "elo": 1640.305,
       "bid_type": "at_large_proxy",
+      "experimental_strength_order": 15,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "vermont",
+      "team": "Vermont",
+      "conference": "men-d1:america-east",
+      "elo": 1639.689,
+      "bid_type": "at_large_proxy",
       "experimental_strength_order": 16,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "umkc",
+      "team": "Kansas City",
+      "conference": "men-d1:summit",
+      "elo": 1629.202,
+      "bid_type": "at_large_proxy",
+      "experimental_strength_order": 17,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": false,
       "seeded_24_candidate": true
     },
     {
@@ -668,7 +679,7 @@
       "conference": "men-d1:acc",
       "elo": 1624.289,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 17,
+      "experimental_strength_order": 18,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -679,7 +690,7 @@
       "conference": "men-d1:big-ten",
       "elo": 1621.179,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 18,
+      "experimental_strength_order": 19,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -690,7 +701,7 @@
       "conference": "men-d1:pac-12",
       "elo": 1621.169,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 19,
+      "experimental_strength_order": 20,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -700,17 +711,6 @@
       "team": "San Diego",
       "conference": "men-d1:wcc",
       "elo": 1615.351,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 20,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": false,
-      "seeded_24_candidate": true
-    },
-    {
-      "team_id": "umkc",
-      "team": "Kansas City",
-      "conference": "men-d1:summit",
-      "elo": 1611.693,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 21,
       "ncaa_seed": null,
@@ -863,6 +863,13 @@
   ],
   "first_four_out_proxy": [
     {
+      "team_id": "south-carolina",
+      "team": "South Carolina",
+      "conference": "men-d1:sun-belt",
+      "elo": 1583.433,
+      "bid_type": "outside_field_proxy"
+    },
+    {
       "team_id": "princeton",
       "team": "Princeton",
       "conference": "men-d1:ivy",
@@ -882,33 +889,26 @@
       "conference": "men-d1:big-ten",
       "elo": 1573.948,
       "bid_type": "outside_field_proxy"
-    },
-    {
-      "team_id": "uc-irvine",
-      "team": "UC Irvine",
-      "conference": "men-d1:big-west",
-      "elo": 1573.337,
-      "bid_type": "outside_field_proxy"
     }
   ],
   "field": [
     {
-      "team_id": "georgetown",
-      "team": "Georgetown",
-      "conference": "men-d1:big-east",
-      "elo": 1729.506,
-      "bid_type": "at_large_proxy",
+      "team_id": "cornell",
+      "team": "Cornell",
+      "conference": "men-d1:ivy",
+      "elo": 1747.785,
+      "bid_type": "official_aq",
       "experimental_strength_order": 1,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
     },
     {
-      "team_id": "cornell",
-      "team": "Cornell",
-      "conference": "men-d1:ivy",
-      "elo": 1726.031,
-      "bid_type": "official_aq",
+      "team_id": "georgetown",
+      "team": "Georgetown",
+      "conference": "men-d1:big-east",
+      "elo": 1729.506,
+      "bid_type": "at_large_proxy",
       "experimental_strength_order": 2,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
@@ -959,23 +959,12 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "north-carolina",
-      "team": "North Carolina",
-      "conference": "men-d1:acc",
-      "elo": 1689.943,
-      "bid_type": "official_aq",
-      "experimental_strength_order": 7,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
       "team_id": "bryant",
       "team": "Bryant",
       "conference": "men-d1:america-east",
       "elo": 1678.024,
       "bid_type": "official_aq",
-      "experimental_strength_order": 8,
+      "experimental_strength_order": 7,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -986,7 +975,7 @@
       "conference": "men-d1:big-ten",
       "elo": 1668.865,
       "bid_type": "official_aq",
-      "experimental_strength_order": 9,
+      "experimental_strength_order": 8,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -997,29 +986,18 @@
       "conference": "men-d1:sun-belt",
       "elo": 1668.354,
       "bid_type": "official_aq",
-      "experimental_strength_order": 10,
+      "experimental_strength_order": 9,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
     },
     {
-      "team_id": "grand-canyon",
-      "team": "Grand Canyon",
-      "conference": "men-d1:mountain-west",
-      "elo": 1663.681,
+      "team_id": "north-carolina",
+      "team": "North Carolina",
+      "conference": "men-d1:acc",
+      "elo": 1663.038,
       "bid_type": "official_aq",
-      "experimental_strength_order": 11,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
-      "team_id": "vermont",
-      "team": "Vermont",
-      "conference": "men-d1:america-east",
-      "elo": 1657.197,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 12,
+      "experimental_strength_order": 10,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1030,7 +1008,7 @@
       "conference": "men-d1:pac-12",
       "elo": 1655.683,
       "bid_type": "official_aq",
-      "experimental_strength_order": 13,
+      "experimental_strength_order": 11,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1041,7 +1019,7 @@
       "conference": "men-d1:sun-belt",
       "elo": 1651.123,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 14,
+      "experimental_strength_order": 12,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1052,7 +1030,18 @@
       "conference": "men-d1:acc",
       "elo": 1642.477,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 15,
+      "experimental_strength_order": 13,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "grand-canyon",
+      "team": "Grand Canyon",
+      "conference": "men-d1:mountain-west",
+      "elo": 1641.926,
+      "bid_type": "official_aq",
+      "experimental_strength_order": 14,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1063,9 +1052,31 @@
       "conference": "men-d1:acc",
       "elo": 1640.305,
       "bid_type": "at_large_proxy",
+      "experimental_strength_order": 15,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "vermont",
+      "team": "Vermont",
+      "conference": "men-d1:america-east",
+      "elo": 1639.689,
+      "bid_type": "at_large_proxy",
       "experimental_strength_order": 16,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "umkc",
+      "team": "Kansas City",
+      "conference": "men-d1:summit",
+      "elo": 1629.202,
+      "bid_type": "at_large_proxy",
+      "experimental_strength_order": 17,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": false,
       "seeded_24_candidate": true
     },
     {
@@ -1074,7 +1085,7 @@
       "conference": "men-d1:acc",
       "elo": 1624.289,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 17,
+      "experimental_strength_order": 18,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1085,7 +1096,7 @@
       "conference": "men-d1:big-ten",
       "elo": 1621.179,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 18,
+      "experimental_strength_order": 19,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1096,7 +1107,7 @@
       "conference": "men-d1:pac-12",
       "elo": 1621.169,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 19,
+      "experimental_strength_order": 20,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1106,17 +1117,6 @@
       "team": "San Diego",
       "conference": "men-d1:wcc",
       "elo": 1615.351,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 20,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": false,
-      "seeded_24_candidate": true
-    },
-    {
-      "team_id": "umkc",
-      "team": "Kansas City",
-      "conference": "men-d1:summit",
-      "elo": 1611.693,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 21,
       "ncaa_seed": null,
@@ -1422,7 +1422,7 @@
     }
   ],
   "daily_rebuild": {
-    "rating_cutoff": "2026-11-28",
+    "rating_cutoff": "2026-11-29",
     "official_automatic_bids": 23,
     "projected_automatic_bids": 0,
     "source_checked_through": "2026-11-29",
