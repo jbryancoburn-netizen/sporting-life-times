@@ -641,9 +641,8 @@
     phase==='upcoming'?([g.tipoff||g.time,g.network||g.tv].filter(Boolean).join(' · ')):g.status||'LIVE');
   const team=t=>{
    const x=t||{},poll=x.poll||null;
-   const pollText=poll?[poll.coaches??'NR',poll.ap??'NR'].join('/'):'';
-   const pollTitle=poll?'Coaches '+(poll.coaches?'#'+poll.coaches:'unranked')+' / AP '+(poll.ap?'#'+poll.ap:'unranked'):'';
-   const badge=pollText?'<span class="ledger26-poll" title="'+esc(pollTitle)+'" aria-label="'+esc(pollTitle)+'">'+esc(pollText)+'</span>':'';
+   const pollParts=poll?['ap','coaches'].filter(k=>Number.isInteger(poll[k])&&poll[k]>=1&&poll[k]<=25):[];
+   const badge=pollParts.map(k=>{const label=k==='ap'?'AP':'CO';const title=(k==='ap'?'Associated Press':'Coaches')+' #'+poll[k]+(poll[k+'Date']?' · '+poll[k+'Date']:'');return '<span class="ledger26-poll" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+label+' '+poll[k]+'</span>';}).join('');
    const scored=phase==='upcoming'?'—':x.score==null?'—':String(x.score);
    const side=x===g.away?'away':'home';
    const rank=t=>{const n=Number(t?.poll?.ap);return Number.isInteger(n)&&n>=1&&n<=25?n:null;};

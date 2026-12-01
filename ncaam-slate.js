@@ -541,7 +541,33 @@ function allDivisionRecentForm(games,events,ratings){
 }
 const preservedRetroForecasts=new Map();
 let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=Number.POSITIVE_INFINITY,loading=false,sourceError='';
-let pollRankings=new Map(),pollAsOf='';
+function buildPollRankings(polls,registry,women,verifiedTeams){
+ const result=new Map();
+ if(polls?.season!=='2026-27')return result;
+ const ids=new Map((registry?.teams||[]).map(t=>[String(t.id),String(t.espn_id)]));
+ const valid=new Set((verifiedTeams||[]).map(t=>String(t.team_id)));
+ for(const kind of ['ap','coaches']){
+  const poll=polls.polls?.[kind],rows=poll?.rankings;
+  if(!Array.isArray(rows)||!rows.length)continue;
+  const date=poll.published_at||polls.as_of||'';
+  const seen=new Map(),conflicts=new Set();
+  for(const row of rows){
+   const canonical=String(row.team_id??''),rank=Number(row.rank);
+   if(!valid.has(canonical)||!Number.isInteger(rank)||rank<1||rank>25)continue;
+   const id=women?canonical:ids.get(canonical);
+   if(!id)continue;
+   if(seen.has(id)&&seen.get(id)!==rank)conflicts.add(id);
+   seen.set(id,rank);
+  }
+  for(const [id,rank] of seen){
+   if(conflicts.has(id))continue;
+   const value=result.get(id)||{};
+   value[kind]=rank;value[kind+'Date']=date;result.set(id,value);
+  }
+ }
+ return result;
+}
+let pollRankings=new Map();
  // Authentic opponent marks outside the 365-school Division I RETRO registry.
  // ESPN event IDs are used only for logos/colors, never team membership.
  let outsideMarks={};
@@ -1258,16 +1284,17 @@ async function refresh(){
     }
   }catch{/* Keep previous cache when the newest broadcast publication is unavailable. */}
   const menFiles=['data/mbb-live.json','data/ncaam-2026-27-upcoming-forecasts.json','data/ncaam-2026-27-retro-primary.json','data/ncaam-2026-27-espn-team-crosswalk.json','data/dual-ring-team-palette.json','data/mbb-exhibition-finals-2026-27.json','data/mbb-arena-registry.json','data/ncaam-score-calibration.json','data/ncaam-2026-27-national-polls.json','data/mbb-out-of-division-opponent-logos.json','data/mbb-retro-live-finals.json','data/mbb-overall-records-2026-27.json','data/mbb-non-di-verified-finals-2026-27.json'];
-  const womenFiles=['data/ncaaw-2026-27-games.json','data/ncaaw-2026-27-retro-primary.json','data/ncaam-2026-27-espn-team-crosswalk.json','data/dual-ring-team-palette.json','data/ncaaw-2026-27-teams.json','data/mbb-live.json','data/mbb-out-of-division-opponent-logos.json','data/ncaaw-score-calibration.json'];
+  const womenFiles=['data/ncaaw-2026-27-games.json','data/ncaaw-2026-27-retro-primary.json','data/ncaam-2026-27-espn-team-crosswalk.json','data/dual-ring-team-palette.json','data/ncaaw-2026-27-teams.json','data/mbb-live.json','data/mbb-out-of-division-opponent-logos.json','data/ncaaw-score-calibration.json','data/ncaaw-2026-27-national-polls.json'];
   const paths=women?womenFiles:menFiles;
   if(!women){try{const b=await fetchJSON('data/cbb-verified-broadcasts-2026-27.json');verifiedBroadcasts.clear();for(const e of b.entries||[])if(e.network&&e.id)verifiedBroadcasts.set(String(e.id),e)}catch{}}
   const output=await Promise.all(paths.map(p=>fetchJSON(p).catch(()=>null)));
   if(women){
-    const [results,rank,c,pal,wTeams,feed,otherLogos,womenCoefficients]=output;
+    const [results,rank,c,pal,wTeams,feed,otherLogos,womenCoefficients,polls]=output;
      outsideMarks=otherLogos?.teams||{};
     if(!results||rank?.gender!=='women'||rank.starting_elo!==1500)throw Error('Women’s game or rating data unavailable');
     cross=c||{teams:[]};retroPublished=rank;ratings=rankingsMap(rank);updateRetroTies();palette=pal?.wbb||pal?.mbb||{};
     womenTeams=new Map((wTeams?.teams||[]).map(t=>[String(t.team_id),t]));
+    if(polls?.season==='2026-27')pollRankings=buildPollRankings(polls,cross,true,rank.rankings);
     sourceFeed=feed||null;seasonStats=insight?.seasonProfiles(rank.events)||new Map();
     scoreCalibration=womenCoefficients;
     loaded=dedupeFixtures(normalizeWomen(results,rank,cross,womenCoefficients));
@@ -1280,22 +1307,7 @@ async function refresh(){
       throw Error('Men’s scoreboard or certified RETRO feed unavailable');
     cross=c||{teams:[]};retroPublished=rank;ratings=rankingsMap(rank);updateRetroTies();palette=pal?.mbb||{};
     verifiedOverall=new Map(overall?.season==='2026-27'?Object.entries(overall.records||{}):[]);
-    const schools=new Map((cross.teams||[]).map(t=>[String(t.name||'').trim().toLowerCase(),String(t.espn_id)]));
-    // Exact school identity aliases verified against this season's crosswalk.
-    const pollAliases={'Michigan State':'Michigan St.',"St. John's":"St. John's (NY)",'Iowa State':'Iowa St.','USC':'Southern California'};
-    pollRankings=new Map();pollAsOf='';
-    if(polls?.season==='2026-27'&&['coaches','ap'].every(k=>Array.isArray(polls?.polls?.[k]?.rankings)&&polls.polls[k].rankings.length===25)){
-      for(const kind of ['coaches','ap']){
-        for(const row of polls.polls[kind].rankings){
-          const name=String(pollAliases[row.team]||row.team||'').trim().toLowerCase();
-          const id=schools.get(name);
-          if(!id||!Number.isInteger(row.rank)||row.rank<1||row.rank>25)continue;
-          const ranks=pollRankings.get(id)||{coaches:null,ap:null};
-          ranks[kind]=row.rank;pollRankings.set(id,ranks);
-        }
-      }
-      pollAsOf=/^\d{4}-\d{2}-\d{2}$/.test(polls.as_of||'')?polls.as_of:'';
-    }
+    if(polls?.season==='2026-27')pollRankings=buildPollRankings(polls,cross,false,rank.rankings);
     arenaRegistry=arenas?.teams||{};scoreCalibration=calibration;
     const before=new Map(loaded.filter(g=>g.phase==='live'&&g.kind==='regular').map(g=>
       [g.id,{id:g.id,day:g.day,away_score:g.away.score,home_score:g.home.score}]));
