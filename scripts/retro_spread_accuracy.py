@@ -160,12 +160,22 @@ def main():
     groups = defaultdict(list)
     for row in matched:
         groups[row["date"]].append(row)
+    # Include every completed day, even when zero forecasts survived capture.
+    finals_by_day = defaultdict(int)
+    for (day, _), event in final_by_key.items():
+        finals_by_day[day] += 1
+    coverage = {}
+    for day, total in sorted(finals_by_day.items()):
+        scored = len(groups.get(day, []))
+        coverage[day] = {"verified_finals": total, "scored": scored,
+                         "missing": total-scored, "coverage": round(scored/total, 6)}
     report = {
         "season": SEASON, "sport": "NCAA men's Division I basketball",
         "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
         "updated_at_utc": now, "archived_predictions": len(records),
         "pending_finals": pending, "excluded_orientation_mismatches": mismatched_events, "summary": metrics(matched),
         "by_date": {day: metrics(rows) for day, rows in sorted(groups.items())},
+        "coverage_by_date": coverage,
         "games": sorted(matched, key=lambda x: (x["date"], x["id"]))
     }
     # Leave the timestamp unchanged when the underlying metrics have not changed.

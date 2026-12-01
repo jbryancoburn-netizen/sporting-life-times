@@ -9,8 +9,8 @@ on:
       - 'scripts/mbb-retro-prospective-score.js'
       - 'scripts/mbb-retro-build-results.js'
   schedule:
-    # Three independent pregame captures each day; UTC, including daytime and evening slates.
-    - cron: '15 12,17,22 * * *'
+    # Continuous independent capture, including late schedule additions.
+    - cron: '4,14,24,34,44,54 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -35,6 +35,10 @@ jobs:
           node --check scripts/mbb-retro-build-results.js
       - name: Verify upcoming venues and UTC tipoffs
         run: python scripts/mbb-retro-verified-feed.py
+      - name: Rebuild and validate forecast from the exact checked-out ratings
+        run: |
+          python3 scripts/rebuild_mbb_unified_forecasts.py
+          python3 scripts/validate_mbb_unified_forecasts.py
       - name: Capture RETRO 100 forecasts before tipoff
         run: node scripts/mbb-retro-capture-prospective.js
       - name: Build completed-game results from validated team IDs

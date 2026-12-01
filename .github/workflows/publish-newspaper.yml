@@ -410,6 +410,10 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_cbb_retro_efficiency.py
           python3 scripts/build_cbb_retro_efficiency.py
+      - name: Refresh official forecast accuracy against current reader-edition finals
+        run: |
+          python3 scripts/retro_spread_accuracy.py
+          python3 scripts/verify_retro_spread_coverage.py
       - name: Stage reader-facing newspaper without unused development and research payloads
         run: python3 scripts/stage_pages_artifact.py
       - uses: actions/upload-pages-artifact@v4

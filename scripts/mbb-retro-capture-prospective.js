@@ -13,6 +13,19 @@ const spreadFile = 'data/mbb-retro-pregame-spreads-2026-27.json';
 const legacy = fs.existsSync(oldFile) ? load(oldFile) : {season:'2026-27', predictions:[]};
 const archive = fs.existsSync(spreadFile) ? load(spreadFile) : {season:'2026-27', model:'retro-central-elo-uncapped-v2', forecasts:[]};
 if(!Array.isArray(legacy.predictions) || !Array.isArray(archive.forecasts) || !Array.isArray(verified.games) || !Array.isArray(published.games)) throw Error('Malformed forecast input');
+// Independently refreshed scoreboard supplies exact pregame time and identity.
+const live=load('data/mbb-live.json');
+const cross=load('data/ncaam-2026-27-espn-team-crosswalk.json');
+const ids=new Map(cross.teams.map(t=>[String(t.espn_id),String(t.id)]));
+const fixtures=new Map(verified.games.map(g=>[String(g.id),g]));
+const dayAt=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+for(const g of live.games||[]){
+ if(g.state!=='pre'||!/^\d+$/.test(String(g.id))||g.teams?.length!==2)continue;
+ const tip=new Date(g.date),away=ids.get(String(g.teams[0].id)),home=ids.get(String(g.teams[1].id));
+ if(!Number.isFinite(tip.getTime())||!away||!home||away===home)continue;
+ const id='espn:'+g.id;
+ fixtures.set(id,{id,date:dayAt(tip),home_id:home,away_id:away,tipoff_at:tip.toISOString(),site:'unverified',home_score:null,away_score:null});
+}
 const publishedById = new Map(published.games.map(g => [String(g.id),g]));
 const oldSeen = new Set(legacy.predictions.map(g => String(g.game_id)));
 const spreadSeen = new Set(archive.forecasts.map(g => String(g.game_id)));
@@ -20,10 +33,10 @@ const now = new Date(), eastern = new Intl.DateTimeFormat('en-US',{timeZone:'Ame
 const completedRatingIds = new Set((ratings.events || []).map(e => String(e.id)));
 if(ratings.model!=='retro-clean-slate' || ratings.season!=='2026-27' || !Array.isArray(ratings.events)) throw Error('Unverifiable rating snapshot');
 let captured=0, skipped=0, legacyCaptured=0;
-for(const g of verified.games){
+for(const g of fixtures.values()){
   const id=String(g.id||''), f=publishedById.get(id), tip=Date.parse(g.tipoff_at);
   if(!id || !f || !g.home_id || !g.away_id || !Number.isFinite(tip) || tip<=now.getTime() ||
-     !['home','neutral'].includes(g.site) || g.home_score!=null || g.away_score!=null ||
+     !['home','neutral','unverified'].includes(g.site) || g.home_score!=null || g.away_score!=null ||
      f.home_score!=null || f.away_score!=null || f.home_id!==g.home_id || f.away_id!==g.away_id ||
      f.date!==g.date || f.forecast_model!=='retro-central-elo-uncapped-v2' ||
      !f.ratings_as_of || f.ratings_as_of>f.date || f.ratings_as_of!==ratings.as_of ||
