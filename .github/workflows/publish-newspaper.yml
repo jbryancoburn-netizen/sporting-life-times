@@ -405,6 +405,11 @@ jobs:
         run: python3 scripts/build_cbb_player_rankings.py
       - name: Backfill verified CBB Game Impact box scores
         run: python3 scripts/build_cbb_game_impact.py
+      - name: Build RETRO offensive and defensive efficiency
+        continue-on-error: true
+        run: |
+          python3 -m unittest discover -s tests -p test_cbb_retro_efficiency.py
+          python3 scripts/build_cbb_retro_efficiency.py
       - name: Stage reader-facing newspaper without unused development and research payloads
         run: python3 scripts/stage_pages_artifact.py
       - uses: actions/upload-pages-artifact@v4
