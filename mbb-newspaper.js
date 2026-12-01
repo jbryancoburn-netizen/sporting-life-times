@@ -86,6 +86,7 @@ function teamProfile(t,score=null){
    record:rec(t),retro:window.SLTSportsScorebug.formatRetro(t,retroTies,365),score};
 }
 function gamefileCard(g,upcoming=false,conference=false){
+ if(String(g.id).replace(/^espn:/,'')==='401909496'||g.cancelled||/cancel/i.test(g.status||''))return '';
  const [h,a]=gid(g),home=teamMap.get(h),away=teamMap.get(a);
  if(!home||!away)return '';
  const event=String(g.id||'').match(/^espn:([0-9]+)$/);

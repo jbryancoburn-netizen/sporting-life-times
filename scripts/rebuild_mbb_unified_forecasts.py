@@ -75,6 +75,10 @@ def merge_live_upcoming_fixtures(document):
     return added
 
 live_added = merge_live_upcoming_fixtures(forecasts)
+cancellations = load('data/mbb-cancelled-fixtures-2026-27.json')['games']
+blocked = {g['id'] for g in cancellations}
+pairs = {(g['date'], g['home_id'], g['away_id']) for g in cancellations}
+forecasts['games'] = [g for g in forecasts['games'] if g.get('id') not in blocked and (g.get('date'),g.get('home_id'),g.get('away_id')) not in pairs]
 
 # Source-backed venue correction: no home advantage without an exact official
 # game-site match to that school's verified home arena. No assumed home sites.

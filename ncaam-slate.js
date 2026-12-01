@@ -108,6 +108,7 @@ function normalizeMen(feed,forecasts,crossList,outside={},archivedFinals=null){
     const teams=g.teams||[];if(teams.length!==2)continue;
     const day=isoDate(g.date);if(!day||!validId(g.id))continue;
     const away=teams[0],home=teams[1];
+    if(String(g.id).replace(/^espn:/,'')==='401909496'||/cancel(?:l?ed|lation)|postponed/i.test(g.status||''))continue;
     const phase=g.state==='in'?'live':g.state==='post'?'final':'upcoming';
     const score=n=>phase!=='upcoming'&&n!==''&&n!=null&&Number.isFinite(Number(n))?Number(n):null;
     result.set(cleanId(g.id),{id:cleanId(g.id),day,date:g.date,phase,
@@ -152,6 +153,7 @@ function normalizeMen(feed,forecasts,crossList,outside={},archivedFinals=null){
   for(const g of forecasts?.games||[]){
     if(!/^2026-\d\d-\d\d$/.test(g.date||''))continue;
     const id=cleanId(g.id),away=canon.get(String(g.away_id)),home=canon.get(String(g.home_id));
+    if(id==='401909496'||g.cancelled||/cancel|postpon/i.test(g.status||''))continue;
     if(!away||!home||!validId(id))continue;
     let current=result.get(id);
     if(current){
@@ -327,7 +329,7 @@ const rankOf=(side,ratings,women)=>{
 };
 function selectGames(all,day,view,query){
   const q=String(query||'').toLowerCase().trim();
-  return all.filter(g=>g.day===day&&(
+  return all.filter(g=>g.day===day&&String(g.id).replace(/^espn:/,'')!=='401909496'&&(
     view==='all'||
     (view==='live'&&g.phase==='live')||(view==='final'&&g.phase==='final'&&g.kind!=='exhibition')||
     (view==='upcoming'&&g.phase==='upcoming')||(view==='exhibition'&&g.kind==='exhibition')
@@ -392,6 +394,7 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
      (!a&&!prior?.away?.name&&!named(away))||
      (!h&&!prior?.home?.name&&!named(home)))return[];
   if(a&&h&&String(a.id)===String(h.id))return[];
+  if(!women&&(String(event.id)==='401909496'||/cancel|postpon/i.test([event.status?.type?.name,event.status?.type?.description,event.status?.type?.detail].join(' '))))return[];
   const state=event.status?.type?.state,phase=state==='in'?'live':state==='post'?'final':'upcoming';
   const completed=phase==='final'&&event.status?.type?.completed===true;
   const siteVerified=typeof match.neutralSite==='boolean',neutral=!siteVerified||match.neutralSite===true;
