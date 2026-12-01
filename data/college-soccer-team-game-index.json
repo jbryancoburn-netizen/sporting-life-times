@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "source_elo_as_of": "2026-11-29",
+  "source_elo_as_of": "2026-11-30",
   "source_forecasts_published_at": "2026-11-29T03:17:45.660130+00:00",
   "coverage": "partial_verified_finals_plus_locked_forecasts",
   "notice": "Partial schedule index only: official final ledger begins after the pinned baseline; pending fixtures are unverified until official finals arrive. A scheduled game may have already started.",
-  "verified_final_count": 3393,
+  "verified_final_count": 3400,
   "locked_forecast_count": 2916,
   "unresolved": [
     {
@@ -110,6 +110,16 @@
     {
       "match_id": "men-6679501",
       "team_id": "cent-christian-mo",
+      "reason": "ambiguous_or_missing_division"
+    },
+    {
+      "match_id": "women-6679634",
+      "team_id": "redeemer-ancas-can",
+      "reason": "ambiguous_or_missing_division"
+    },
+    {
+      "match_id": "women-6679635",
+      "team_id": "warner-southern",
       "reason": "ambiguous_or_missing_division"
     }
   ],
