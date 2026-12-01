@@ -672,7 +672,10 @@
    const daily=Number.isFinite(change)?
      ' · '+(change>0?'+':change<0?'−':'')+Math.abs(change).toFixed(1)+' daily':
      snapshot?' · Daily change unavailable':'';
-   const context=[x.record||'0–0',retro+daily].join(' · ');
+   const power=g.showThreeRetroRanks?x.retroSnapshot:null;
+   const powerRank=Number.isInteger(power?.rank)&&power.rank>0?(power.tied?'T-':'#')+power.rank:'—';
+   const powerValue=typeof power?.elo==='number'&&Number.isFinite(power.elo)?power.elo.toFixed(1):'—';
+   const context=g.showThreeRetroRanks?[x.record||'—',String(x.retro||'').includes('PROVISIONAL')?'RETRO PROVISIONAL':''].filter(Boolean).join(' · '):[x.record||'0–0',retro+daily].join(' · ');
    const eff=x.efficiency;
    const efficiencyStat=(label,rank,value,kind)=>{
      const ranked=Number.isInteger(rank)&&rank>0;
@@ -680,7 +683,10 @@
      const title='RETRO '+(kind==='off'?'offensive':'defensive')+' efficiency · '+(ranked?'National rank #'+rank:'Not ranked')+(measured?' · '+value.toFixed(1)+' points per 100 possessions':'')+(eff?.asOf?' · Current through '+eff.asOf:'');
      return '<span class="ledger26-eff-stat ledger26-eff-'+kind+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"><span class="ledger26-eff-label">'+label+'</span><b>'+(ranked?'#'+rank:'—')+'</b><span class="ledger26-eff-value">'+(measured?value.toFixed(1):'—')+'</span></span>';
    };
-   const efficiency=eff?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO offensive and defensive ratings">'+efficiencyStat('OFF',eff.offenseRank,eff.adjO,'off')+efficiencyStat('DEF',eff.defenseRank,eff.adjD,'def')+'</span>':'';
+   const overallBadge=g.showThreeRetroRanks?'<span class="ledger26-eff-stat ledger26-eff-overall" title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
+   const efficiency=(eff||g.showThreeRetroRanks)?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO overall, offensive and defensive national rankings">'+overallBadge+efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off')+efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def')+'</span>':'';
+   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?'<span class="ledger26-rating-delta" title="Change across the latest rating day, not an individual game adjustment">Daily RETRO '+(power.dailyChange>0?'+':'')+power.dailyChange.toFixed(1)+'</span>':'';
+
 
    // Desktop: retain recent results and sourced scoring rates at every phase.
    const profile=x.scouting&&(Number.isInteger(x.scouting.games)&&x.scouting.games>0||Array.isArray(x.scouting.lastFive)&&x.scouting.lastFive.length>0)?x.scouting:null;
@@ -742,7 +748,7 @@
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
-    '</small>'+efficiency+scout+timeouts+possession+momentum+'</span>'+
+    '</small>'+efficiency+finalDelta+scout+timeouts+possession+momentum+'</span>'+
     '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="Upset watch: lower-ranked team leads"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };
   const middle=pulseShell(g,phase,label);
@@ -783,9 +789,10 @@
    (homePercent===null?'Waiting for live score and clock':
     esc(g.away?.abbreviation||g.away?.name)+' '+(100-homePercent)+'% · '+
     esc(g.home?.abbreviation||g.home?.name)+' '+homePercent+'%')+'</span>'+movement+'</div>':'';
-  return '<div class="ledger26-scorebug'+(g.suppressMonogram?' ledger26-scorebug--plain':'')+(middle||phase==='live'&&g.pulseManagedExternally?' ledger26-scorebug--pulse':'')+(phase==='final'?' ledger26-scorebug--final':'')+(phase==='upcoming'?' ledger26-scorebug--pregame':'')+'" role="group" aria-label="'+esc(g.ariaLabel||((g.away?.name||'Away')+' at '+(g.home?.name||'Home')+' scoreboard'))+'">'+
+  return '<div class="ledger26-scorebug'+(g.showThreeRetroRanks?' ledger26-three-states ledger26-state-'+phase:'')+(g.suppressMonogram?' ledger26-scorebug--plain':'')+(middle||phase==='live'&&g.pulseManagedExternally?' ledger26-scorebug--pulse':'')+(phase==='final'?' ledger26-scorebug--final':'')+(phase==='upcoming'?' ledger26-scorebug--pregame':'')+'" role="group" aria-label="'+esc(g.ariaLabel||((g.away?.name||'Away')+' at '+(g.home?.name||'Home')+' scoreboard'))+'">'+
     (g.suppressMonogram?'':'<span class="ledger26-monogram"><img src="assets/slt-engraved-black.svg" width="35" height="49" alt="Sporting Life and Times monogram"></span>')+
     (phase==='live'?'<div class="ledger26-live-headline" role="status" aria-label="Live game clock and period" style="display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px;background:#f5e6c8;color:#35271c;border-bottom:2px solid #927657;font:700 13px Georgia,serif;letter-spacing:.025em;text-align:center">'+(function(){const raw=String(label||'LIVE');if(/\b(?:HALFTIME|HALF TIME|INTERMISSION)\b/i.test(raw))return 'HALFTIME';const clock=(raw.match(/\b\d{1,2}:\d{2}\b/)||[])[0]||'CLOCK UNAVAILABLE';const p=(raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT)\b/i)||[])[0]||'';const period=p?(/OT$/i.test(p)?(p.length===2?'OVERTIME':p.toUpperCase()):p.toUpperCase()+(g.gender==='women'||g.periodFormat==='quarters'?' QUARTER':' HALF')):'PERIOD UNAVAILABLE';if(g.liveStatusOverride)return esc(g.liveStatusOverride);return esc(clock)+' <span style="color:#806044">·</span> '+esc(period);})()+'</div>':'')+
+    (g.showThreeRetroRanks&&phase==='upcoming'?'<div class="ledger26-state-kicker">PREGAME <span>MATCHUP INTELLIGENCE</span></div>':'')+
     liveRetro+
     (phase==='final'&&g.compactFinal?'<div class="ledger26-live-headline"><strong>'+esc(label)+'</strong>'+
       (finalResult(g)?' · '+esc(finalResult(g)):'')+'</div>':'')+
