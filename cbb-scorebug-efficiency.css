@@ -1,0 +1,24 @@
+/* Daily Ledger only: integrated two-way RETRO ribbon, preserving the native scorebug. */
+.sl-ledger-page .ledger26-scorebug .ledger26-team:has(.ledger26-efficiency){
+ height:auto!important;min-height:var(--ledger26-team-min-height,84px);padding-block:7px;
+}
+.sl-ledger-page .ledger26-scorebug .ledger26-team .ledger26-identity{min-width:0;overflow:visible}
+.sl-ledger-page .ledger26-scorebug .ledger26-name{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;line-height:1.15}
+.sl-ledger-page .ledger26-scorebug .ledger26-name .ledger26-poll{font:700 9px/1.15 Arial,sans-serif;padding:2px 4px;border:1px solid currentColor;border-radius:2px;white-space:nowrap;margin:0}
+.ledger26-efficiency{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 2px;max-width:100%;font-variant-numeric:tabular-nums}
+.ledger26-eff-stat{display:inline-flex;align-items:baseline;gap:5px;border:1px solid #a28a69;border-radius:2px;padding:3px 6px;white-space:nowrap;box-shadow:inset 0 1px #fff9,0 1px 2px #291b1229}
+.ledger26-eff-off{background:linear-gradient(#fff3df,#efdbbb);color:#77351e}
+.ledger26-eff-def{background:linear-gradient(#edf6f2,#cfe4de);color:#164b43}
+.ledger26-eff-label{font:800 9px/1 Arial,sans-serif;letter-spacing:.08em}
+.ledger26-eff-stat b{font:700 13px/1 Georgia,serif;color:inherit}
+.ledger26-eff-value{font:700 10px/1 Arial,sans-serif;color:inherit;border-left:1px solid currentColor;padding-left:5px}
+.sl-ledger-page .ledger26-scorebug .ledger26-team .ledger26-scout{margin-top:3px}
+@media(max-width:640px){
+ .sl-ledger-page .ledger26-scorebug .ledger26-team:has(.ledger26-efficiency){padding-block:6px}
+ .ledger26-efficiency{gap:3px;margin:3px 0 1px}
+ .ledger26-eff-stat{gap:3px;padding:3px 4px}
+ .ledger26-eff-stat b{font-size:12px}
+ .ledger26-eff-label{font-size:8px}
+ .ledger26-eff-value{font-size:9px;padding-left:3px}
+}
+@media(max-width:350px){.ledger26-eff-stat{gap:2px;padding:2px 3px}.ledger26-eff-value{font-size:8px}}

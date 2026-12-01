@@ -568,6 +568,22 @@ function buildPollRankings(polls,registry,women,verifiedTeams){
  return result;
 }
 let pollRankings=new Map();
+let efficiencyByTeam=new Map(),efficiencyDate='';
+function loadEfficiencySnapshot(data){
+ if(data?.season!=='2026-27'||data.gender!==(women?'women':'men')||!Array.isArray(data.teams))return;
+ const next=new Map();
+ for(const row of data.teams){
+  if(!row.team_id)continue;
+  next.set(String(row.team_id),row);
+ }
+ efficiencyByTeam=next;efficiencyDate=String(data.as_of||'');
+}
+function teamEfficiency(t){
+ const row=efficiencyByTeam.get(String(t.canonical||''))||efficiencyByTeam.get(String(t.id||''));
+ if(!row)return null;
+ return {offenseRank:row.offense_rank,defenseRank:row.defense_rank,adjO:row.adj_o,adjD:row.adj_d,games:row.games,asOf:efficiencyDate};
+}
+
  // Authentic opponent marks outside the 365-school Division I RETRO registry.
  // ESPN event IDs are used only for logos/colors, never team membership.
  let outsideMarks={};
@@ -943,7 +959,7 @@ const ledgerScorebug=g=>{
  const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
    conferenceMark:conferenceMark(t),crest:emblem(t),color:brand(t),record:record(t),retro:retroLine(t),
     retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(Number(q.rank))?Number(q.rank):null,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
-   teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,
+   teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,efficiency:g.kind==='exhibition'?null:teamEfficiency(t),
    scouting:(()=>{
      const p=seasonStats.get(String(t.canonical||''));
      const records=(recentForm.get(String(t.canonical||''))||[]).filter(r=>
@@ -1287,7 +1303,8 @@ async function refresh(){
   const womenFiles=['data/ncaaw-2026-27-games.json','data/ncaaw-2026-27-retro-primary.json','data/ncaam-2026-27-espn-team-crosswalk.json','data/dual-ring-team-palette.json','data/ncaaw-2026-27-teams.json','data/mbb-live.json','data/mbb-out-of-division-opponent-logos.json','data/ncaaw-score-calibration.json','data/ncaaw-2026-27-national-polls.json'];
   const paths=women?womenFiles:menFiles;
   if(!women){try{const b=await fetchJSON('data/cbb-verified-broadcasts-2026-27.json');verifiedBroadcasts.clear();for(const e of b.entries||[])if(e.network&&e.id)verifiedBroadcasts.set(String(e.id),e)}catch{}}
-  const output=await Promise.all(paths.map(p=>fetchJSON(p).catch(()=>null)));
+  const [output,efficiency]=await Promise.all([Promise.all(paths.map(p=>fetchJSON(p).catch(()=>null))),fetchJSON('data/cbb-retro-efficiency-'+(women?'women':'men')+'.json').catch(()=>null)]);
+  loadEfficiencySnapshot(efficiency);
   if(women){
     const [results,rank,c,pal,wTeams,feed,otherLogos,womenCoefficients,polls]=output;
      outsideMarks=otherLogos?.teams||{};

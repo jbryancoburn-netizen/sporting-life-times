@@ -673,6 +673,15 @@
      ' · '+(change>0?'+':change<0?'−':'')+Math.abs(change).toFixed(1)+' daily':
      snapshot?' · Daily change unavailable':'';
    const context=[x.record||'0–0',retro+daily].join(' · ');
+   const eff=x.efficiency;
+   const efficiencyStat=(label,rank,value,kind)=>{
+     const ranked=Number.isInteger(rank)&&rank>0;
+     const measured=typeof value==='number'&&Number.isFinite(value);
+     const title='RETRO '+(kind==='off'?'offensive':'defensive')+' efficiency · '+(ranked?'National rank #'+rank:'Not ranked')+(measured?' · '+value.toFixed(1)+' points per 100 possessions':'')+(eff?.asOf?' · Current through '+eff.asOf:'');
+     return '<span class="ledger26-eff-stat ledger26-eff-'+kind+'" title="'+esc(title)+'" aria-label="'+esc(title)+'"><span class="ledger26-eff-label">'+label+'</span><b>'+(ranked?'#'+rank:'—')+'</b><span class="ledger26-eff-value">'+(measured?value.toFixed(1):'—')+'</span></span>';
+   };
+   const efficiency=eff?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO offensive and defensive ratings">'+efficiencyStat('OFF',eff.offenseRank,eff.adjO,'off')+efficiencyStat('DEF',eff.defenseRank,eff.adjD,'def')+'</span>':'';
+
    // Desktop: retain recent results and sourced scoring rates at every phase.
    const profile=x.scouting&&(Number.isInteger(x.scouting.games)&&x.scouting.games>0||Array.isArray(x.scouting.lastFive)&&x.scouting.lastFive.length>0)?x.scouting:null;
    const ppg=profile&&Number.isFinite(profile.pointsFor)?profile.pointsFor.toFixed(1):null;
@@ -733,7 +742,7 @@
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
-    '</small>'+scout+timeouts+possession+momentum+'</span>'+
+    '</small>'+efficiency+scout+timeouts+possession+momentum+'</span>'+
     '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="Upset watch: lower-ranked team leads"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };
   const middle=pulseShell(g,phase,label);
