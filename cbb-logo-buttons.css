@@ -45,3 +45,48 @@
  vertical-align: middle;
  border-radius: 25% / 34%;
 }
+
+/* Conference desks: restore the glass face above the original two-ring crest.
+   The shared logo reset disables ::after, so this rule explicitly enables it.
+   Clip the external canvas, not the school artwork; never touch watermarks. */
+body[data-page="conference"] .mbb-mark.cbb-glass-mark{
+ border-radius:50%!important;overflow:hidden!important;
+ background:radial-gradient(circle at 42% 28%,#fffdf5,#e9ddc6 85%)!important;
+ box-shadow:0 2px 3px #21170e55,inset 0 -2px 3px #21170e35!important;
+}
+body[data-page="conference"] .mbb-mark:is(.mbb-mark--baked,.mbb-mark--precomposed).cbb-glass-mark{
+ background:transparent!important;
+}
+body[data-page="conference"] .mbb-mark.cbb-glass-mark::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ border-radius:50%!important;z-index:4!important;pointer-events:none!important;
+ background:radial-gradient(ellipse at 48% 5%,#ffffff82, #ffffff1a 35%,transparent 60%),radial-gradient(ellipse at 50% 40%,transparent 55%,#20160e30 100%)!important;
+ box-shadow:inset 0 1px 1px #ffffffbb,inset 0 -2px 3px #20160e55!important;
+}
+body[data-page="conference"] .mbb-mark>img.mbb-mark__img{
+ background:transparent!important;box-shadow:none!important;
+}
+body[data-page="conference"] .mbb-mark:is(.mbb-mark--baked,.mbb-mark--precomposed)>img.mbb-mark__img{
+ border-radius:50%!important;clip-path:circle(50%)!important;
+}
+body[data-page="conference"] :is(.re-crest,.slt-standing-team img,.logo-shell img).cbb-glass-image{
+ background:transparent!important;border-radius:50%!important;clip-path:circle(50%);
+ box-shadow:none!important;object-fit:contain;
+}
+body[data-page="conference"] :is(.re-school,.slt-standing-team,.team-name) .cbb-glass-frame{
+ background:transparent!important;border:0!important;border-radius:50%;
+ box-shadow:0 2px 3px #21170e40;overflow:hidden;position:relative;
+}
+body[data-page="conference"] :is(.re-school,.slt-standing-team,.team-name) .cbb-glass-frame::after{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 0%,#ffffff80,transparent 58%);
+ box-shadow:inset 0 -2px 3px #21170e40;
+}
+body[data-page="conference"] .re-school .re-crest{
+ background:transparent!important;border:0!important;border-radius:50%!important;
+ clip-path:circle(50%);box-shadow:none!important;filter:drop-shadow(0 1px 2px #21170e40);
+}
+body[data-page="conference"] .slt-conference-crest.cbb-glass-mark,
+body[data-page="conference"] .slt-conference-crest img.cbb-glass-image{
+ background:transparent!important;
+}
