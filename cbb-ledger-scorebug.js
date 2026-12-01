@@ -675,7 +675,7 @@
    const power=g.showThreeRetroRanks?x.retroSnapshot:null;
    const powerRank=Number.isInteger(power?.rank)&&power.rank>0?(power.tied?'T-':'#')+power.rank:'—';
    const powerValue=typeof power?.elo==='number'&&Number.isFinite(power.elo)?power.elo.toFixed(1):'—';
-   const context=g.showThreeRetroRanks?[x.record||'—',String(x.retro||'').includes('PROVISIONAL')?'RETRO PROVISIONAL':''].filter(Boolean).join(' · '):[x.record||'0–0',retro+daily].join(' · ');
+   const context=g.showThreeRetroRanks?(String(x.retro||'').includes('PROVISIONAL')?'RETRO PROVISIONAL':''):[x.record||'0–0',retro+daily].join(' · ');
    const eff=x.efficiency;
    const efficiencyStat=(label,rank,value,kind)=>{
      const ranked=Number.isInteger(rank)&&rank>0;
@@ -723,6 +723,7 @@
    const visibleName=x.compactName&&x.compactName!==x.name?
     '<span class="ledger26-team-full">'+label+'</span><span class="ledger26-team-short" aria-hidden="true">'+esc(x.compactName)+'</span>':label;
    const linkedName=href?'<a class="ledger26-team-link" href="'+esc(href)+'" aria-label="Open '+label+' team page">'+visibleName+'</a>':visibleName;
+   const nameRecord=g.showThreeRetroRanks&&x.record&&x.record!=='Record unavailable'?'<span class="ledger26-name-record" title="Overall record'+(x.conferenceRecord?' and conference record':'')+'" aria-label="Overall '+esc(x.record)+(x.conferenceRecord?', conference '+esc(x.conferenceRecord):'')+'">('+esc(x.record)+(x.conferenceRecord?' <span class="ledger26-record-divider">/</span> '+esc(x.conferenceRecord):'')+')</span>':'';
    const crest=x.crest||'';
    const crestMarkup=href&&crest?
     '<a class="ledger26-crest ledger26-team-link" href="'+esc(href)+'" aria-label="Open '+label+' team page from logo">'+crest+'</a>':
@@ -742,7 +743,7 @@
    const darkFill=ink==='#fffaf0'||ink==='#ffffff';
    return '<div class="ledger26-team ledger26-team--'+outcome+(darkFill?' ledger26-team--dark-fill':' ledger26-team--light-fill')+'" style="--ledger26-school:'+primary+';--ledger26-readable-ink:'+ink+secondary+'">'+watermark+
     crestMarkup+
-    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+(phase==='upcoming'?'':conference)+'</strong>'+
+    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+(phase==='upcoming'?'':conference)+'</strong>'+
     '<small class="ledger26-record">'+esc(context)+
     (phase==='upcoming'&&side==='home'&&g.rivalry&&g.rivalry.name?
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+

@@ -952,12 +952,22 @@ function retroLivePrior(g){
  if(!Number.isFinite(saved?.probability))return null;
  return saved.team===g.home.name?saved.probability:saved.team===g.away.name?1-saved.probability:null;
 }
+// Conference records come from the current certified RETRO standings, never same-league inference.
+function ledgerConferenceRecord(t,g){
+ const p=rankOf(t,ratings,women);
+ if(!p?.conference||!Number.isInteger(p.conference_wins)||!Number.isInteger(p.conference_losses))return null;
+ const opponent=rankOf(t===g.home?g.away:g.home,ratings,women);
+ const official=g.kind!=='exhibition'&&g.conference_game===true&&opponent?.conference===p.conference&&
+   !window.MBB_RETRO?.isNonconferenceGame?.(g.day,g.away.canonical,g.home.canonical);
+ const started=p.conference_wins+p.conference_losses>0||[...ratings.values()].some(r=>r.conference===p.conference&&Number(r.conference_wins||0)+Number(r.conference_losses||0)>0);
+ return official||started?p.conference_wins+'–'+p.conference_losses:null;
+}
 const ledgerScorebug=g=>{
  // A single first-party scorebug renderer serves both basketball desks.
  // A post-tipoff forecast must come from the immutable pregame archive.
  const matchedHistoricalForecast=g.phase==='upcoming'?null:archivedPregame(g);
  const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
-   conferenceMark:conferenceMark(t),crest:emblem(t),color:brand(t),record:record(t),retro:retroLine(t),
+   conferenceMark:conferenceMark(t),crest:emblem(t),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
     retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
    teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,efficiency:g.kind==='exhibition'?null:teamEfficiency(t),
    scouting:(()=>{
