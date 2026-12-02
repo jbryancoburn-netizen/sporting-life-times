@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 304,
+  "games_played": 305,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -67,10 +67,6 @@
       "elo": 1506.553
     },
     {
-      "team": "CLE",
-      "elo": 1504.552
-    },
-    {
       "team": "DAL",
       "elo": 1499.475
     },
@@ -81,6 +77,10 @@
     {
       "team": "GSW",
       "elo": 1483.592
+    },
+    {
+      "team": "CLE",
+      "elo": 1481.978
     },
     {
       "team": "TOR",
@@ -104,7 +104,7 @@
     },
     {
       "team": "IND",
-      "elo": 1357.398
+      "elo": 1379.972
     },
     {
       "team": "MIL",
@@ -2856,6 +2856,15 @@
       "home_elo_change": -13.085437
     },
     {
+      "id": "espn-nba-401910068",
+      "home": "CLE",
+      "away": "IND",
+      "home_score": 107,
+      "away_score": 124,
+      "date": "2026-12-02T00:00:00.000Z",
+      "home_elo_change": -22.573872
+    },
+    {
       "id": "espn-nba-401910069",
       "home": "PHI",
       "away": "MEM",
@@ -2883,16 +2892,16 @@
       "DEN": 0,
       "ORL": 0,
       "MEM": -8.462423,
-      "CLE": 0,
       "DAL": 0,
       "PHX": 0,
       "GSW": 0,
+      "CLE": -22.573872,
       "TOR": 0,
       "CHI": 0,
       "CHA": 0,
       "LAC": 0,
       "NOP": 0,
-      "IND": 0,
+      "IND": 22.573872,
       "MIL": 0,
       "WAS": 0,
       "BKN": 0,
@@ -2916,10 +2925,10 @@
       "DEN": 1577.546,
       "ORL": 1480.674,
       "MEM": 1497.265,
-      "CLE": 1525.531,
       "DAL": 1498.91,
       "PHX": 1535.679,
       "GSW": 1476.866,
+      "CLE": 1525.531,
       "TOR": 1448.842,
       "CHI": 1398.025,
       "CHA": 1441.134,

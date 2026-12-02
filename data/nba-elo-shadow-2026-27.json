@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 304,
+  "games_played": 305,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -167,11 +167,11 @@
     },
     {
       "team": "CLE",
-      "elo": 1481.926,
-      "games": 20,
+      "elo": 1462.053,
+      "games": 21,
       "forecast_prior": 1575.834,
-      "live_elo": 1504.552,
-      "difference_from_live": -22.626
+      "live_elo": 1481.978,
+      "difference_from_live": -19.925
     },
     {
       "team": "CHI",
@@ -183,11 +183,11 @@
     },
     {
       "team": "IND",
-      "elo": 1425.681,
-      "games": 20,
+      "elo": 1445.554,
+      "games": 21,
       "forecast_prior": 1352.5605,
-      "live_elo": 1357.398,
-      "difference_from_live": 68.283
+      "live_elo": 1379.972,
+      "difference_from_live": 65.582
     },
     {
       "team": "NOP",
@@ -5405,6 +5405,23 @@
       "home_elo_change": -10.141765771773429,
       "home_after": 1334.5801712075036,
       "away_after": 1414.025684447781
+    },
+    {
+      "id": "espn-nba-401910068",
+      "date": "2026-12-02T00:00:00.000Z",
+      "home": "CLE",
+      "away": "IND",
+      "home_score": 107,
+      "away_score": 124,
+      "home_before": 1481.9261192745519,
+      "away_before": 1425.6810518215318,
+      "home_win_probability": 0.6350703405213665,
+      "forecast_home_win_probability": 0.6887762532998537,
+      "forecast_prior_weight_home": 0.25,
+      "forecast_prior_weight_away": 0.25,
+      "home_elo_change": -19.872730038718835,
+      "home_after": 1462.053389235833,
+      "away_after": 1445.5537818602506
     },
     {
       "id": "espn-nba-401910069",
