@@ -204,12 +204,12 @@
    const movement=typeof delta==='number'&&Number.isFinite(delta)?
     '<span class="ledger26-final-delta '+(delta>0?'ledger26-final-up':delta<0?'ledger26-final-down':'')+'">'+
      (delta>0?'▲ +':delta<0?'▼ −':'— ')+Math.abs(delta).toFixed(1)+'</span>':'';
-   const rank=Number.isInteger(p.rank)&&p.rank>0?' · #'+p.rank:'';
+   const rank=Number.isInteger(p.rank)&&p.rank>0?(p.tied?'T-':'#')+p.rank:'';
    return '<span class="ledger26-final-team" title="RETRO rating and change since the previous daily snapshot, not necessarily attributable to this game">'+
     '<span class="ledger26-final-school">'+esc(t.name||'School')+'</span>'+
     '<strong class="ledger26-final-rating">'+Number(p.elo).toFixed(1)+'</strong>'+
-    (movement?retroChangeControl(g,t,movement,'ledger26-final-change'):g.showRetroDesk?' · Change unavailable':'')+
-    (rank?'<small class="ledger26-final-standing">'+esc(rank)+'</small>':'')+'</span>';
+    (rank?'<small class="ledger26-final-standing">'+esc(rank)+'</small>':'')+
+    (movement?retroChangeControl(g,t,movement,'ledger26-final-change'):g.showRetroDesk?'<small class="ledger26-final-change" title="Daily change unavailable">—</small>':'')+'</span>';
   };
   return '<div class="ledger26-final-desk ledger26-final-desk--inline" aria-label="Current RETRO ratings and daily movement">'+
     '<span class="ledger26-final-kicker">RETRO NOW · DAILY CHANGE</span>'+
@@ -699,7 +699,7 @@
    };
    const overallBadge=g.showThreeRetroRanks?'<span class="ledger26-eff-stat ledger26-eff-overall" title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
    const efficiency=(eff||g.showThreeRetroRanks)?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO overall, offensive and defensive national rankings">'+overallBadge+efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off')+efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def')+'</span>':'';
-   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,'Daily RETRO '+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1),'ledger26-rating-delta'):'';
+   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&!g.showRetroDesk&&g.compactFinal&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,'Daily RETRO '+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1),'ledger26-rating-delta'):'';
 
 
    // Desktop: retain recent results and sourced scoring rates at every phase.

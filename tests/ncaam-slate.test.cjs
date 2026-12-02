@@ -320,3 +320,25 @@ for(const [club,palette] of Object.entries(euroClubs)){
   assert((Math.max(fill,ink)+.05)/(Math.min(fill,ink)+.05)>=4.5,club+' scorebug text contrast');
  }
 }
+
+// The final desk is the single Daily Change control when it is visible.
+{
+ const team=(teamId,change)=>({name:'School '+teamId,retroSnapshot:{
+  teamId,ratingDay:'2026-12-02',elo:1532.7,rank:12,tied:true,dailyChange:change
+ },efficiency:{offenseRank:8,adjO:118.2,defenseRank:74,adjD:101.5}});
+ const settings={phase:'final',showThreeRetroRanks:true,showRetroDesk:true,
+  explainRetroMovement:true,away:team('away',4.5),home:team('home',-3.1)};
+ const card=scorebug.render(settings);
+ assert.equal((card.match(/data-ledger-retro-change=/g)||[]).length,2);
+ assert.doesNotMatch(card,/ledger26-rating-delta/);
+ assert.match(card,/ledger26-eff-overall[^]*?>1532\.7<\/span>/);
+ assert.match(card,/ledger26-eff-off[^]*?>118\.2<\/span>/);
+ assert.match(card,/ledger26-eff-def[^]*?>101\.5<\/span>/);
+ assert.match(card,/ledger26-final-standing">T-12<\/small>/);
+ assert.match(card,/class="ledger26-final-change ledger26-explain-retro" data-ledger-retro-change="away" data-retro-rating-day="2026-12-02"/);
+ const compact=scorebug.render({...settings,showRetroDesk:false,compactFinal:true});
+ assert.match(compact,/class="ledger26-rating-delta ledger26-explain-retro" data-ledger-retro-change="away"/);
+ const missing=scorebug.render({...settings,away:team('away',null)});
+ assert.match(missing,/title="Daily change unavailable">—<\/small>/);
+ assert.doesNotMatch(missing,/data-ledger-retro-change="away"/);
+}
