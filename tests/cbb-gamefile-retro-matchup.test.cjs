@@ -26,11 +26,14 @@ test('team player leaders are eligible, ranked per school and safely displayed',
   {team_id:'99',player_id:'19',games:8,name:'Wrong college',offensive_impact:10,defensive_impact:10}
  ]});
  assert.equal(players.get('1').offense[0].id,'14'); assert.equal(players.get('1').defense[0].id,'15');
+ assert.equal(players.get('1').overall[0].id,'15');
+ assert.equal(players.get('1').overall[0].value,7);
  assert.equal(players.has('99'),false);
  const markup=Matchup.render({home:{...g.home,adjO:115,adjD:95,players:players.get('1')},away:{...g.away,adjO:105},efficiencyDate:'2026-12-02'},null,false);
  assert.match(markup,/Jamie &lt;Script&gt;/);
  assert.match(markup,/cbb-player.html\?gender=men&amp;season=2027&amp;player=14/);
  assert.match(markup,/lower is better/);
+ assert.match(markup,/Overall Impact \/ game/);
  assert.doesNotMatch(markup,/Not yet eligible|Wrong college/);
 });
 test('charted game statistics are from the matching completed box and not a future game',()=>{
@@ -54,7 +57,7 @@ test('upcoming scenarios use the published margin, do not assume a winner, and t
  assert(v.match[0].elo<0&&v.match[1].elo>0);
  assert(villa.match.some(x=>x.elo!==0));assert.match(villa.matchReason,/Villanova → Vanderbilt/);
  assert.equal(villa.daily.elo,0);
- assert.match(Movement.render(result),/Find a team/);
+ assert.match(Movement.render(result),/Search all teams/);
 });
 test('actual final uses exact leave-one-out replay, excludes later finals, and exposes rank-only movers',()=>{
  const actual=Movement.analyse({...g,phase:'final'},model,[...past,final,event('future','2026-12-03','3','5',82,57)],[],engine,false);
@@ -73,3 +76,20 @@ test('a final outside the replay is never treated as modeled or forecast',()=>{
  assert.equal(result.scenarios.length,0);
  assert.match(result.context,/hasn’t entered/);
 });
+
+test('team colors preserve distinct school marks and separate similar schemes',()=>{
+ const teams=[{colors:{primary:'#886633'}},{colors:{primary:'#887744',secondary:'#17263a'}}];
+ assert.deepEqual(Matchup.teamColors(teams),{away:'#886633',home:'#17263a',pattern:false});
+ assert.equal(Matchup.teamColors([{colors:{primary:'#000000'}},{colors:{primary:'#000000'}}]).pattern,true);
+ const html=Matchup.render({away:{name:'Test',colors:teams[0].colors,players:{offense:[{id:'77',name:'Player',games:7,value:4}]}},home:{name:'Other',colors:teams[1].colors}},null,false);
+ assert.match(html,/--ret-away:#886633;--ret-home:#17263a/);assert.doesNotMatch(html,/7 covered games/);
+ });
+test('only five nonparticipants with the largest single-game change are shown by default',()=>{
+ const row=(n,elo,direct=false)=>({key:String(n),name:'Team '+n,direct,match:[{elo,rank:0}],daily:{elo:100,rank:0}});
+ const rows=[row(1,100,true),...Array.from({length:7},(_,i)=>row(i+2,i+1)),row(9,0)];
+ assert.deepEqual(Movement.topAffected(rows).map(x=>x.key),['8','7','6','5','4']);
+ const rendered=Movement.render({rows,scenarios:['Result'],day:'2026-12-02',finals:1});
+ assert.equal((rendered.match(/ data-retro-top/g)||[]).length,5);
+ assert.match(rendered,/data-retro-team-row="team 1" hidden/);
+ assert.match(rendered,/data-retro-team-row="team 9" hidden/);
+ });

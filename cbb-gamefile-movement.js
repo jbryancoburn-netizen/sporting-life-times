@@ -116,21 +116,31 @@
 
  const points=n=>n===0?'0.00':Math.abs(n)<.01?(n>0?'+<0.01':'−<0.01'):(n>0?'+':'−')+Math.abs(n).toFixed(2);
  function cell(c){return '<strong>'+esc(points(c.elo))+' Elo</strong><small>'+ (c.rank?('#'+c.from+' → #'+c.to):('Rank #'+c.to+' unchanged'))+'</small>';}
+ function topAffected(rows,limit=5){
+  const magnitude=t=>Math.max(0,...t.match.map(x=>Math.abs(x.elo)));
+  const rankMove=t=>Math.max(0,...t.match.map(x=>Math.abs(x.rank)));
+  return rows.filter(t=>!t.direct&&(magnitude(t)>0||rankMove(t)>0)).sort((a,b)=>
+   magnitude(b)-magnitude(a)||rankMove(b)-rankMove(a)||a.name.localeCompare(b.name)).slice(0,limit);
+ }
  function render(r){
   if(!r)return '<p class="slt-retro-note">RETRO movement replay is unavailable for this game.</p>';
   const direct=r.rows.filter(t=>t.direct);
+  const shortlist=topAffected(r.rows),topIds=new Set(shortlist.map(t=>t.key));
+  const rows=[...shortlist,...r.rows.filter(t=>!topIds.has(t.key))];
   const summary=r.scenarios.length?'<div class="slt-retro-move-summary">'+direct.map(t=>
    '<section><h5>'+esc(t.name)+'</h5>'+t.match.map((c,i)=>'<p><span>'+esc(r.scenarios[i])+'</span>'+cell(c)+'</p>').join('')+'</section>').join('')+'</div>':'';
   return '<div class="slt-retro-matchup"><header class="slt-retro-intro"><small>RETRO MOVEMENT</small><h4>What changed and why</h4><p>'+esc(r.context)+'</p></header>'+summary+
    '<section class="slt-retro-block"><h5>Movement on '+esc(r.day)+'</h5><p class="slt-retro-note">Start of day versus '+r.finals+' completed result'+(r.finals===1?'':'s')+
    ' in the replay'+(r.provisional?' (including provisional finals)':'')+'. RETRO reruns past games when a result is added, so a team can gain or lose Elo through its opponents without playing. Rank can also move with no Elo change.</p>'+
    '<p class="slt-retro-note">Opponent paths show a connection, not a breakdown of each opponent’s share. The day column includes all modeled results for the date, not just this game.</p>'+
-   '<details class="slt-retro-team-search"><summary>Find a team or view other movers</summary><label>Find a team <input type="search" data-retro-team-search placeholder="e.g. Villanova"></label>'+
-   '<p data-retro-team-empty hidden>No matching team.</p><div class="slt-retro-table-scroll" tabindex="0" aria-label="Scrollable team changes"><table class="slt-retro-movement-table"><thead><tr><th scope="col">Team</th>'+
+   '<section class="slt-retro-team-search"><h6>Other teams most affected</h6><label>Search all teams <input type="search" data-retro-team-search placeholder="e.g. Villanova"></label>'+
+   '<p class="slt-retro-note" data-retro-team-default'+(shortlist.length?' hidden':'')+'>'+
+   (r.scenarios.length?'No other teams moved in the game replay.':'Game impact is not available. Search to see day changes.')+'</p>'+
+   '<p data-retro-team-empty hidden>No matching team.</p><div class="slt-retro-table-scroll" data-retro-team-table'+(shortlist.length?'':' hidden')+' tabindex="0" aria-label="Scrollable team changes"><table class="slt-retro-movement-table"><thead><tr><th scope="col">Team</th>'+
    r.scenarios.map(s=>'<th scope="col">'+esc(s)+'</th>').join('')+'<th scope="col">Day change</th><th scope="col">Why it moved</th></tr></thead><tbody>'+
-   r.rows.map(t=>'<tr data-retro-team-row="'+esc(t.name.toLowerCase())+'"><th scope="row">'+esc(t.name)+'</th>'+t.match.map(c=>'<td>'+cell(c)+'</td>').join('')+
+   rows.map(t=>'<tr data-retro-team-row="'+esc(t.name.toLowerCase())+'"'+(topIds.has(t.key)?' data-retro-top':' hidden')+'><th scope="row">'+esc(t.name)+'</th>'+t.match.map(c=>'<td>'+cell(c)+'</td>').join('')+
     '<td>'+cell(t.daily)+'</td><td>'+ (t.matchReason?'<span><b>Game:</b> '+esc(t.matchReason)+'</span>':'')+'<span><b>Day:</b> '+esc(t.dayReason)+'</span></td></tr>').join('')+
-   '</tbody></table></div></details></section></div>';
+   '</tbody></table></div></section></section></div>';
  }
- return {analyse,render};
+ return {analyse,render,topAffected};
 });

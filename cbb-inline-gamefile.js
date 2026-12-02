@@ -388,7 +388,7 @@
        host.dataset.ready='true';
        host.innerHTML=global.SLTRetroMovement?.render(node._gfile?.options?.getMovement?.())||missing('RETRO movement is unavailable.');
        const saved=movementSearches.get(node.dataset.gfileKey),input=host.querySelector('[data-retro-team-search]');
-       if(saved&&input){input.closest('details').open=true;input.value=saved;filterMovementTeams(input);}
+       if(saved&&input){input.value=saved;filterMovementTeams(input);}
      }
    }
  }
@@ -446,9 +446,12 @@
    const term=input.value.trim().toLowerCase();
    let visible=0;
    host.querySelectorAll('[data-retro-team-row]').forEach(row=>{
-     row.hidden=!row.dataset.retroTeamRow.includes(term);if(!row.hidden)visible++;
+     row.hidden=term?!row.dataset.retroTeamRow.includes(term):!row.hasAttribute('data-retro-top');
+     if(!row.hidden)visible++;
    });
-   host.querySelector('[data-retro-team-empty]').hidden=visible>0;
+   host.querySelector('[data-retro-team-empty]').hidden=!term||visible>0;
+   host.querySelector('[data-retro-team-default]').hidden=!!term||visible>0;
+   host.querySelector('[data-retro-team-table]').hidden=visible===0;
  }
  async function mount(node,g,options={}){
    if(!node||!g)return;
