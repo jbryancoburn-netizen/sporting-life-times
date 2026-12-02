@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 305,
+  "games_played": 306,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -70,14 +70,6 @@
       "difference_from_live": -5.869
     },
     {
-      "team": "ATL",
-      "elo": 1567.362,
-      "games": 19,
-      "forecast_prior": 1545.8452499999999,
-      "live_elo": 1602.434,
-      "difference_from_live": -35.072
-    },
-    {
       "team": "DET",
       "elo": 1566.635,
       "games": 20,
@@ -94,12 +86,20 @@
       "difference_from_live": -50.04
     },
     {
+      "team": "ATL",
+      "elo": 1559.454,
+      "games": 20,
+      "forecast_prior": 1545.8452499999999,
+      "live_elo": 1590.263,
+      "difference_from_live": -30.809
+    },
+    {
       "team": "MIA",
-      "elo": 1551.037,
-      "games": 19,
+      "elo": 1558.945,
+      "games": 20,
       "forecast_prior": 1506.4537500000001,
-      "live_elo": 1582.419,
-      "difference_from_live": -31.382
+      "live_elo": 1594.59,
+      "difference_from_live": -35.645
     },
     {
       "team": "NYK",
@@ -5439,6 +5439,23 @@
       "home_elo_change": 9.374627801925376,
       "home_after": 1562.4051308582284,
       "away_after": 1586.6263033245643
+    },
+    {
+      "id": "espn-nba-401910070",
+      "date": "2026-12-02T00:30:00.000Z",
+      "home": "MIA",
+      "away": "ATL",
+      "home_score": 105,
+      "away_score": 100,
+      "home_before": 1551.0372103887184,
+      "away_before": 1567.3624392602537,
+      "home_win_probability": 0.5340180990926839,
+      "forecast_home_win_probability": 0.5254637635142629,
+      "forecast_prior_weight_home": 0.25862068965517243,
+      "forecast_prior_weight_away": 0.25862068965517243,
+      "home_elo_change": 7.9079750890022655,
+      "home_after": 1558.9451854777208,
+      "away_after": 1559.4544641712514
     }
   ]
 }
