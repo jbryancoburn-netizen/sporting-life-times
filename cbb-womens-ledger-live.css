@@ -1,0 +1,114 @@
+/* Women's Daily Ledger, live only. Keep the team pills and upset rail intact. */
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] {
+  border-radius: 18px;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .sl-broadcast {
+  margin: 0 5px 1px;
+  background: transparent;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .sl-broadcast-summary {
+  border: 0;
+  border-radius: 999px;
+}
+
+/* One wrapping status line above the score rows, in place of two full-bleed
+   bands. Inline styles on the shared headline still serve the other editions. */
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-state-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 8px;
+  min-height: 0;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-live-headline {
+  margin: 3px 0 3px 8px;
+  padding: 4px 8px !important;
+  gap: 4px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: #fff1f1 !important;
+  color: #841d2e !important;
+  font: 800 11px/1.2 Inter, system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-live-headline::before {
+  content: "";
+  display: block;
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-live-headline span {
+  color: inherit !important;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-retro-live {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  margin: 0 8px 0 auto;
+  min-width: 0;
+  gap: 3px 5px;
+  padding: 3px 0;
+  background: none;
+  color: #173c34;
+  font-size: 11px;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-retro-live > strong {
+  color: #49615a;
+  font-size: 10px;
+  letter-spacing: .025em;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-state-live > .ledger26-teams {
+  flex: 0 0 100%;
+  grid-template-rows: auto auto auto !important;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-state-live .ledger26-pulse {
+  height: auto !important;
+  min-height: 0 !important;
+  margin-inline: 8px;
+  border: 0;
+  background: transparent;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-compact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 0;
+  gap: 2px 12px;
+  padding: 2px 0;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  border: 0;
+  padding: 0;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-stat small {
+  font-size: 10px;
+  letter-spacing: 0;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-stat b {
+  font-size: 13px;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-compact .ledger26-pulse-status,
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-compact .ledger26-pulse-invite,
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-heading > strong {
+  display: none;
+}
+
+/* Source-backed stat/period fallback when a play-by-play trace is unavailable. */
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-quickstats {
+  justify-content: center;
+  gap: 2px 8px;
+  padding: 2px 0;
+  font-size: 11px;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-quickstats > strong {
+  width: auto;
+}
+.sl-ledger-page .ledger26-card--women[data-game-phase="live"] .ledger26-pulse-quickstats .ledger26-pulse-status {
+  display: none;
+}
