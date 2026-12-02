@@ -503,6 +503,9 @@ function provisionalRetro(published,live,engine,women=false){
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
 const url=new URL(location.href),women=url.searchParams.get('gender')==='women';
+const hubEmbed=url.searchParams.get('embed')==='hub';
+const initialLimit=hubEmbed?6:Number.POSITIVE_INFINITY;
+if(hubEmbed)document.querySelector('.slt-department-band h1').textContent='Courtside Desk';
 let selected=/^\d{4}-\d\d-\d\d$/.test(url.searchParams.get('date')||'')?url.searchParams.get('date'):today();
 const requestedGame=cleanId(url.searchParams.get('game'));
 let pendingGame=/^(?:ncaa:)?\d{1,12}$/.test(requestedGame)?requestedGame:'';
@@ -543,7 +546,7 @@ function allDivisionRecentForm(games,events,ratings){
  return form;
 }
 const preservedRetroForecasts=new Map();
-let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=Number.POSITIVE_INFINITY,loading=false,sourceError='';
+let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=initialLimit,loading=false,sourceError='';
 function buildPollRankings(polls,registry,women,verifiedTeams){
  const result=new Map();
  if(polls?.season!=='2026-27')return result;
@@ -1262,6 +1265,8 @@ const render=()=>{
  const target=pendingGame&&games.find(g=>[g.id,g.espnId,g.ncaaId&&'ncaa:'+g.ncaaId].some(id=>cleanId(id)===pendingGame));
  if(target)limit=Math.max(limit,games.indexOf(target)+1);
  const shown=games.slice(0,limit);
+ const recent=hubEmbed?slate.filter(g=>g.phase==='final'&&g.kind!=='exhibition'&&g.day<=today()&&g.day!==selected)
+   .sort((a,b)=>String(b.date||b.day).localeCompare(String(a.date||a.day))).slice(0,6):[];
  const opened=new Set([...document.querySelectorAll('.sl-game-expansion[open]')].map(d=>d.dataset.day+'|'+d.dataset.gameId));
  document.getElementById('sl-date').textContent=dateLabel(selected,window.matchMedia('(max-width:700px)').matches);
  document.getElementById('sl-count').textContent=games.length+' '+(games.length===1?'game':'games');
@@ -1272,14 +1277,18 @@ const render=()=>{
  const empty=sourceError?'<div class="sl-empty"><strong>Data source unavailable.</strong><p>'+esc(sourceError)+'</p><button type="button" id="sl-retry">Retry connection</button></div>':
  '<div class="sl-empty"><strong>No games match this view.</strong><p>Change the date or filter. Only source-backed fixtures are shown.</p></div>';
  let remaining=shown.length;
- document.getElementById('sl-games').innerHTML=shown.length?sections.map(([title,games])=>{
+ const currentMarkup=shown.length?sections.map(([title,games])=>{
   const visible=games.slice(0,remaining);
   remaining-=visible.length;
   if(!visible.length)return '';
   return '<h3 class="sl-ledger-section-heading">'+title+'</h3>'+
    visible.map(g=>card(g,marquee.has(String(g.id)),g===target||opened.has(g.day+'|'+g.id))).join('');
  }).join(''):empty;
- addCardExtras(shown);
+ const recentMarkup=hubEmbed?'<h2 class="sl-ledger-section-heading">Recent Finals</h2>'+
+   (recent.length?recent.map(g=>card(g,false,opened.has(g.day+'|'+g.id))).join(''):
+     '<div class="sl-empty">No other verified finals are available.</div>'):'';
+ document.getElementById('sl-games').innerHTML=currentMarkup+recentMarkup;
+ addCardExtras([...shown,...recent]);
  if(target){
    pendingGame='';
    const details=document.querySelectorAll('.sl-game-expansion')[shown.indexOf(target)];
@@ -1474,15 +1483,15 @@ async function refreshLive(){
 }
 function chooseDate(day){
  if(!day)return;
- selected=day;limit=Number.POSITIVE_INFINITY;liveBoard=[];liveCheckedAt=0;
+ selected=day;limit=initialLimit;liveBoard=[];liveCheckedAt=0;
  render();void refreshBroadcasts(selected);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVenues(selected);
 }
 document.getElementById('sl-prev').addEventListener('click',()=>chooseDate(shift(selected,-1)));
 document.getElementById('sl-next').addEventListener('click',()=>chooseDate(shift(selected,1)));
 document.getElementById('sl-today').addEventListener('click',()=>chooseDate(today()));
 document.getElementById('sl-picker').addEventListener('change',e=>chooseDate(e.target.value));
-document.getElementById('sl-search').addEventListener('input',e=>{search=e.target.value;limit=Number.POSITIVE_INFINITY;render()});
-document.getElementById('sl-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;limit=Number.POSITIVE_INFINITY;render()});
+document.getElementById('sl-search').addEventListener('input',e=>{search=e.target.value;limit=initialLimit;render()});
+document.getElementById('sl-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;limit=initialLimit;render()});
 document.getElementById('sl-more').addEventListener('click',()=>{limit+=18;render()});
 document.getElementById('sl-reload').addEventListener('click',()=>{void refresh();void refreshBroadcasts(selected,true);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVenues(selected,true)});
 document.getElementById('sl-games').addEventListener('click',e=>{

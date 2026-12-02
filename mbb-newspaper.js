@@ -175,42 +175,19 @@ async function hydrateConferenceTipoffs(){
   if(nets.length)tv.textContent=[...new Set(nets)].join(' / ');
  }
 }
-let browserScores=null,browserScoresAt=null;
-async function refreshLiveScores(){
- const d=await get('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=1000&dates='+today().replaceAll('-',''));
- if(!Array.isArray(d?.events))return;
- browserScores=d.events.map(e=>({id:e.id,date:e.date,state:e.status?.type?.state,status:e.status?.type?.shortDetail,teams:[...(e.competitions?.[0]?.competitors||[])].sort((a,b)=>(a.homeAway==='home')-(b.homeAway==='home')).map(t=>({id:t.team?.id,name:t.team?.displayName,logo:t.team?.logo,score:t.score}))}));browserScoresAt=new Date().toISOString();
-}
 const ncaaByESPN=new Map((cross?.teams||[]).map(t=>[String(t.espn_id),t.id]));
-function liveFeedCard(g){
- const rows=(g.teams||[]).slice().sort((a,b)=>Number(a.home_away==='home'||a.homeAway==='home')-Number(b.home_away==='home'||b.homeAway==='home'));
- if(rows.length<2)return '';
- const [away,home]=rows;
- const profile=t=>{
-  const school=teamMap.get(ncaaByESPN.get(String(t.id)));
-  return school?teamProfile(school):{name:t.name||'Opponent',crest:window.MBBLogos.byESPN(t.id,'score',t.name),
-    record:'—',retro:'RETRO —',color:window.MBBLogos.colorForESPN(t.id)?.primary||'#655239'};
- };
- const scored=t=>t.score!=null&&String(t.score).trim()!==''&&Number.isFinite(Number(t.score));
- const state=String(g.state||'').toLowerCase(),publishedFinal=state==='post'||/\bfinal\b/i.test(g.status||'');
- const phase=publishedFinal&&scored(away)&&scored(home)?'final':state==='in'||publishedFinal?'live':'upcoming';
- const day=easternGameDay(g.date||g.start_time),id=String(g.id||'').replace(/^espn:/,'');
- const gamefile=/^\d+$/.test(id)&&day?'ncaam-slate.html?date='+encodeURIComponent(day)+'&game='+id:'';
- const left=profile(away),right=profile(home);
- left.score=phase==='upcoming'?null:scored(away)?away.score:null;
- right.score=phase==='upcoming'?null:scored(home)?home.score:null;
- const status=publishedFinal&&phase!=='final'?'SCORE PENDING':phase==='live'?g.status||'LIVE':undefined;
- return '<article class="ledger26-card"><div class="ledger26-meta"><span class="ledger26-time">'+esc(day||'DATE UNCONFIRMED')+' · '+(phase==='upcoming'?'SCHEDULED':phase==='final'?'FINAL':'LIVE')+'</span></div>'+
-   window.SLTSportsScorebug.render({phase,status,away:left,home:right})+
-   (gamefile?'<div class="slt-conference-game-link"><a href="'+esc(gamefile)+'">VIEW IN DAILY LEDGER ↗</a></div>':'')+'</article>';
-}
-function liveRail(){
- const feeds=browserScores||(wire?.games?.length?wire.games:
-    (scoreboards?.leagues?.find(l=>l.league==="Men's College Basketball")?.games||[]));
- const currentGames=feeds.filter(g=>easternGameDay(g.date||g.start_time)===today());
- if(currentGames.length)return currentGames.map(liveFeedCard).join('');
- const upcoming=(schedule?.games||[]).filter(g=>g.date>=today()).slice(0,5);
- return upcoming.length?upcoming.map(g=>gameCard(g)).join(''):empty('No current games are available in the schedule feed.');
+function fitLedgerFrame(frame){
+ let observer;
+ frame.addEventListener('load',()=>{
+  observer?.disconnect();
+  const shell=frame.contentDocument?.querySelector('.sl-shell');
+  if(!shell)return;
+  const resize=()=>{frame.style.height=Math.ceil(shell.getBoundingClientRect().height)+'px';};
+  observer=new ResizeObserver(resize);
+  observer.observe(shell);
+  resize();
+ });
+ frame.src='ncaam-slate.html?gender=men&embed=hub';
 }
 function stories(team=null,conference=null){
  const curated=(team&&teamNews?.team_id===team.team_id)?teamNews.articles||[]:[];
@@ -291,7 +268,14 @@ function home(){
 '<a class="cta" href="ncaam-tournament.html">Bracket watch →</a></div>'+
 '<div class="hero-facts"><div><strong>365</strong><span>PROGRAMS</span></div>'+
 '<div><strong>'+(live?number(data.games_played||0,0):'1500')+'</strong><span>'+(live?'VERIFIED FINALS':'ELO BASELINE')+'</span></div></div></div>'+
-'<p class="muted" id="score-stamp" hidden>Scores checked '+when(browserScoresAt||wire?.scores_updated_at||scoreboards?.updated_at)+'</p><div id="score-rail" class="score-rail">'+liveRail()+'</div><div class="grid"><div class="column"><section class="panel">'+header('The national conversation','Across the Sport')+'<div id="news-list">'+stories()+'</div></section><section class="panel orange">'+header('The game book','Recent Finals')+(games.length?games.slice(-6).reverse().map(g=>gameCard(g,true)).join(''):empty('Opening night is ahead. Verified finals will appear here when the season begins.'))+'</section></div><div class="column"><section class="panel teal">'+header('Independent strength ratings',ratingMethod+' Power Board','ncaam-elo.html','All 365 →')+(live?rankRows(teams.slice(0,12)):preseasonPowerboard())+'<p class="note">2026–27 RETRO begins with every program at 1500. No previous-season or roster-strength carryover. Ratings change only through verified completed games.</p></section><section class="panel orange">'+header('The road to Detroit','Bracket Watch','ncaam-tournament.html')+'<div class="metrics">'+metric(76,'Projected field')+metric(32,'Automatic bids')+metric(44,'At-large bids')+metric(12,'Opening games')+'</div><p>First-round pairings, regional seed lines, opening-round paths and projected host sites.</p><p class="note">All 365 programs begin at 1500 under the clean-slate RETRO policy. Any preseason field order is provisional, not a demonstrated strength ranking.</p></section><section class="panel">'+header('National polls','The Top 25')+'<div class="tabs"><button data-poll="ap" class="active">AP</button><button data-poll="coaches">Coaches</button><button data-poll="retro">RETRO</button><button data-poll="net">NCAA NET</button><button data-poll="kenpom">KenPom</button></div><div id="poll-table">'+rankingTop25('ap')+'</div></section></div><div class="column"><section class="panel">'+header('Every league. Every race.','Conference Standings')+'<select id="conf-pick" aria-label="Conference">'+confs.map(c=>'<option '+(c==='Big Ten'?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select><div id="conf-table">'+standings('Big Ten',true)+'</div><a id="conf-link" href="'+confURL('Big Ten')+'">Open conference desk →</a></section><section class="panel teal">'+header('The scouting notebook','Know the Players','ncaam-players.html')+'<p>Scoring, rebounds, assists, steals, blocks and shooting. Browse 5,011 observed player-season records.</p><span class="archive-label">2025–26 STAT ARCHIVE</span><p class="note">Current rosters appear on team desks. Historical production is labeled by season.</p></section></div></div><section class="panel" id="teams">'+header('Your colors. Your campus.','Every Team Has a Desk')+'<input id="team-search" class="input" type="search" placeholder="Find a team or conference…" aria-label="Find team or conference"><div id="team-directory" class="directory">'+directory()+'</div><div class="tabs" style="margin-top:15px"><button id="teams-prev">Previous</button><span id="teams-page" class="note"></span><button id="teams-next">Next</button></div></section>';
+'<div class="grid"><div class="column"><section class="panel">'+header('The national conversation','Across the Sport')+'<div id="news-list">'+stories()+'</div></section></div><div class="column"><section class="panel teal">'+header('Independent strength ratings',ratingMethod+' Power Board','ncaam-elo.html','All 365 →')+(live?rankRows(teams.slice(0,12)):preseasonPowerboard())+'<p class="note">2026–27 RETRO begins with every program at 1500. No previous-season or roster-strength carryover. Ratings change only through verified completed games.</p></section><section class="panel orange">'+header('The road to Detroit','Bracket Watch','ncaam-tournament.html')+'<div class="metrics">'+metric(76,'Projected field')+metric(32,'Automatic bids')+metric(44,'At-large bids')+metric(12,'Opening games')+'</div><p>First-round pairings, regional seed lines, opening-round paths and projected host sites.</p><p class="note">All 365 programs begin at 1500 under the clean-slate RETRO policy. Any preseason field order is provisional, not a demonstrated strength ranking.</p></section><section class="panel">'+header('National polls','The Top 25')+'<div class="tabs"><button data-poll="ap" class="active">AP</button><button data-poll="coaches">Coaches</button><button data-poll="retro">RETRO</button><button data-poll="net">NCAA NET</button><button data-poll="kenpom">KenPom</button></div><div id="poll-table">'+rankingTop25('ap')+'</div></section></div><div class="column"><section class="panel">'+header('Every league. Every race.','Conference Standings')+'<select id="conf-pick" aria-label="Conference">'+confs.map(c=>'<option '+(c==='Big Ten'?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select><div id="conf-table">'+standings('Big Ten',true)+'</div><a id="conf-link" href="'+confURL('Big Ten')+'">Open conference desk →</a></section><section class="panel teal">'+header('The scouting notebook','Know the Players','ncaam-players.html')+'<p>Scoring, rebounds, assists, steals, blocks and shooting. Browse 5,011 observed player-season records.</p><span class="archive-label">2025–26 STAT ARCHIVE</span><p class="note">Current rosters appear on team desks. Historical production is labeled by season.</p></section></div></div><section class="panel" id="teams">'+header('Your colors. Your campus.','Every Team Has a Desk')+'<input id="team-search" class="input" type="search" placeholder="Find a team or conference…" aria-label="Find team or conference"><div id="team-directory" class="directory">'+directory()+'</div><div class="tabs" style="margin-top:15px"><button id="teams-prev">Previous</button><span id="teams-page" class="note"></span><button id="teams-next">Next</button></div></section>';
+ if(!$('#home-ledger')){
+  const frame=document.createElement('iframe');
+  frame.id='home-ledger';
+  frame.title='Courtside Desk and Recent Finals';
+  $('#app').before(frame);
+  fitLedgerFrame(frame);
+ }
  $('#conf-pick').onchange=e=>{$('#conf-table').innerHTML=standings(e.target.value,true);$('#conf-link').href=confURL(e.target.value)};
  let directoryPage=0;const showDirectory=()=>{const q=$('#team-search').value;const count=teams.filter(t=>[t.team,t.conference].join(' ').toLowerCase().includes(q.toLowerCase())).length;$('#team-directory').innerHTML=directory(q,directoryPage);$('#teams-prev').disabled=directoryPage===0;$('#teams-next').disabled=(directoryPage+1)*24>=count;$('#teams-page').textContent=count+' teams · Page '+(directoryPage+1)+' of '+Math.max(1,Math.ceil(count/24));};$('#team-search').oninput=()=>{directoryPage=0;showDirectory()};$('#teams-prev').onclick=()=>{directoryPage--;showDirectory()};$('#teams-next').onclick=()=>{directoryPage++;showDirectory()};showDirectory();
  document.querySelectorAll('[data-poll]').forEach(b=>b.onclick=()=>{$('#poll-table').innerHTML=rankingTop25(b.dataset.poll);document.querySelectorAll('[data-poll]').forEach(x=>x.classList.toggle('active',x===b))});
@@ -567,7 +551,6 @@ document.addEventListener('click',e=>{
  for(const th of table.tHead.rows[0].cells){const b=th.querySelector('button');th.setAttribute('aria-sort',b===button?(ascending?'ascending':'descending'):'none');b.querySelector('.slt-sort-arrow').textContent=b===button?(ascending?'▲':'▼'):'↕';}
 });
 async function playersPage(){const a=await loadArchive();$('#app').innerHTML='<div class="eyebrow">The statistical notebook</div><h1>The playmakers.</h1><p>Explore scoring, rebounding, creation and defense across Division I.</p><label for="stat-season">Season</label> <select id="stat-season"><option value="current">2026–27 current season</option><option value="archive" selected>2025–26 archive</option></select><div class="warning" id="stat-note">2025–26 observed player statistics. These are historical season totals and averages, not 2026–27 results or forecasts.</div><div class="tabs">'+[['pts','Scoring'],['reb','Rebounds'],['ast','Assists'],['stl','Steals'],['blk','Blocks'],['ts','True shooting']].map(([k,l])=>'<button data-stat="'+k+'" class="'+(k==='pts'?'active':'')+'">'+l+'</button>').join('')+'</div><input id="player-search" class="input" placeholder="Search player or team…" aria-label="Search players"><p class="note">Archive: minimum 10 games. Current season: minimum 1 game. First 100 matches. Archive source: NCAA-origin box scores via SportsDataverse; current box scores: live game data.</p><div id="player-table"></div>';let stat='pts';const render=()=>{const q=$('#player-search').value.toLowerCase();const isCurrent=$('#stat-season').value==='current';$('#stat-note').textContent=isCurrent?'2026–27 season statistics from verified final box scores. Last collection: '+when(currentPlayers?.as_of):'2025–26 historical statistics, not current-season results.';const rows=(isCurrent?(currentPlayers?.players||[]):(a?.players||[])).filter(p=>p.games>=(isCurrent?1:10)&&[p.name,teamMap.get(p.team_id)?.team].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b[stat]??-Infinity)-(a[stat]??-Infinity));$('#player-table').innerHTML=playerTable(rows.slice(0,100));};$('#player-search').oninput=render;$('#stat-season').onchange=render;document.querySelectorAll('[data-stat]').forEach(b=>b.onclick=()=>{stat=b.dataset.stat;document.querySelectorAll('[data-stat]').forEach(x=>x.classList.toggle('active',x===b));render()});render();}
-if(page==='home')await refreshLiveScores();
 try{if(page==='home')home();else if(page==='conference')conference();else if(page==='team')await teamPage();else if(page==='players')await playersPage();else if(page==='tournament')tournament();}catch(e){console.error(e);$('#app').innerHTML=empty('This desk could not render its latest dataset. Please reload.');}
 document.querySelectorAll('.nav a').forEach(a=>{if(a.pathname===location.pathname)a.setAttribute('aria-current','page')});
 
@@ -620,7 +603,7 @@ let refreshing=false;setInterval(async()=>{if(document.hidden||refreshing)return
  if(nextPlayers?.season==='2026-27'&&nextPlayers?.as_of!==currentPlayers?.as_of){
    currentPlayers=nextPlayers;
    if(page==='team')renderTeamProduction?.();
- }if(page==='conference'&&params.get('conference')==='Big Ten'){const nextBigTen=await get('data/mbb-team-news/big-ten.json');if(nextBigTen)bigTenNews=nextBigTen;}if(nextWire)wire=nextWire;if(nextNews)news=nextNews;if(nextScores)scoreboards=nextScores;if($('#score-rail')){await refreshLiveScores();$('#score-rail').innerHTML=liveRail();$('#score-stamp').textContent='Scores checked '+when(browserScoresAt||wire?.scores_updated_at||scoreboards?.updated_at);}if($('#news-list'))$('#news-list').innerHTML=stories(page==='team'?teamMap.get(params.get('team')):null,page==='conference'?params.get('conference'):null);stamp();await refreshRatings();}finally{refreshing=false}},60000);
+ }if(page==='conference'&&params.get('conference')==='Big Ten'){const nextBigTen=await get('data/mbb-team-news/big-ten.json');if(nextBigTen)bigTenNews=nextBigTen;}if(nextWire)wire=nextWire;if(nextNews)news=nextNews;if(nextScores)scoreboards=nextScores;if($('#news-list'))$('#news-list').innerHTML=stories(page==='team'?teamMap.get(params.get('team')):null,page==='conference'?params.get('conference'):null);stamp();await refreshRatings();}finally{refreshing=false}},60000);
 })();
 
 /* Conference desk date selector: restrained Victorian newspaper controls. */
