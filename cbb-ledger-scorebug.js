@@ -55,17 +55,20 @@
     '<span class="ledger26-period" title="'+esc(periodLabel||'Period not supplied by live source')+'" aria-label="'+esc(periodLabel||'Period unavailable')+'">'+esc(displayPeriod||'PERIOD UNAVAILABLE')+'</span>'+
     (momentum?'<small class="ledger26-situation ledger26-momentum'+(momentum.kind==='run'?' ledger26-momentum--run':'')+'">'+esc(momentum.text)+'</small>':'')+'</div>';
  }
+ const disputedForecast=g=>/\b(?:SOURCE CONFLICT|REVIEW|DISPUTED)\b/i.test(String(g.status||''));
+ const spreadLabel=margin=>{
+  const half=Number.isFinite(margin)?Math.round(Math.abs(margin)*2)/2:0;
+  return half>0?'−'+half.toFixed(1):'';
+ };
  function pregamePanel(g){
   // A disputed source must never be presented as a confident forecast.
-  if(/\b(?:SOURCE CONFLICT|REVIEW|DISPUTED)\b/i.test(String(g.status||'')))
+  if(disputedForecast(g))
     return '<div class="ledger26-status ledger26-status--pregame" data-phase="upcoming"><strong>'+esc(g.status)+'</strong></div>';
   const f=g.forecast;
   if(!f||typeof f.team!=='string'||!Number.isFinite(f.probability)||f.probability<0||f.probability>1)
     return '<div class="ledger26-status ledger26-status--pregame" data-phase="upcoming"><strong class="ledger26-pregame-empty">'+esc(g.suppressTipoffFallback?'NO FORECAST':(g.time||g.tipoff||'PREGAME'))+'</strong></div>';
   const team=f.team.trim(),percent=Math.round(f.probability*100);
-  const halfPoint=Number.isFinite(f.margin)?Math.round(Math.abs(f.margin)*2)/2:null;
-  // Negative is the favorite's basketball point spread, not a negative win margin.
-  const spread=halfPoint!==null&&halfPoint>0?'−'+halfPoint.toFixed(1):'';
+  const spread=spreadLabel(f.margin);
   const scores=Number.isFinite(f.projectedAwayScore)&&Number.isFinite(f.projectedHomeScore)&&
     f.projectedAwayScore>=0&&f.projectedHomeScore>=0;
   const awayScore=scores?Math.round(f.projectedAwayScore):null;
@@ -81,10 +84,10 @@
     '<span class="ledger26-pregame-team" title="'+esc(team)+'">'+esc(percent===50?'EVEN':team)+'</span></div>'+
    (spread?'<div class="ledger26-pregame-inline ledger26-pregame-inline--margin">'+
     '<strong class="ledger26-pregame-edge">'+spread+'</strong>'+
-    '<span class="ledger26-pregame-caption">RETRO SPREAD</span></div>':'')+
+    '<span class="ledger26-pregame-caption">'+(g.leanLedger?'spread':'RETRO SPREAD')+'</span></div>':'')+
    (scores?'<div class="ledger26-pregame-inline ledger26-pregame-inline--score">'+
     '<strong class="ledger26-pregame-score">'+awayScore+'–'+homeScore+'</strong>'+
-    '<span class="ledger26-pregame-caption">PROJECTED FINAL</span></div>':'')+
+    '<span class="ledger26-pregame-caption">'+(g.leanLedger?'projected':'PROJECTED FINAL')+'</span></div>':'')+
    '</div>';
  }
  const pressCache=new Map();
@@ -706,7 +709,7 @@
    };
    const overallBadge=g.showThreeRetroRanks?'<span class="ledger26-eff-stat ledger26-eff-overall" title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b'+retroTierAttribute(power?.rank)+'>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
    const efficiency=(eff||g.showThreeRetroRanks)?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO overall, offensive and defensive national rankings">'+overallBadge+efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off')+efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def')+'</span>':'';
-   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&!g.showRetroDesk&&g.compactFinal&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,'Daily RETRO '+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1),'ledger26-rating-delta'):'';
+   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&(g.leanLedger||!g.showRetroDesk&&g.compactFinal)&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,(g.leanLedger?'Day ':'Daily RETRO ')+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1)+(g.leanLedger?' <span aria-hidden="true">›</span>':''),'ledger26-rating-delta'):'';
 
 
    // Desktop: retain recent results and sourced scoring rates at every phase.
@@ -759,12 +762,14 @@
    const validArt=/^(?:(?:\.\.\/|\.\/|\/)?assets\/|https:\/\/)/i.test(explicitArt)&&!/[<>"'\s]/.test(explicitArt);
    const watermark=validArt?'<span class="ledger26-ghost'+(/\b(?:UCF|Central Florida)\b/i.test(String(x.name||''))?' ledger26-ghost--ucf':'')+'" aria-hidden="true"><img src="'+esc(explicitArt)+'" alt="" loading="lazy" onload="window.SLTBasketballScorebug.cleanWatermark(this)"></span>':'';
 
+   const spread=g.leanLedger&&side===favoriteSide?spreadLabel(favoriteMargin):'';
+   const spreadChip=spread?'<span class="ledger26-favorite-spread" title="RETRO pregame spread: '+esc(spread)+' points" aria-label="RETRO pregame spread '+esc(spread)+' points">'+spread+'</span>':'';
    const primary=color(x.color),ink=readableInk(primary,phase,outcome,g.solidTeamColors);
    const secondary=g.solidTeamColors?';--ledger26-secondary:'+color(x.secondaryColor||primary):'';
    const darkFill=ink==='#fffaf0'||ink==='#ffffff';
    return '<div class="ledger26-team ledger26-team--'+outcome+(darkFill?' ledger26-team--dark-fill':' ledger26-team--light-fill')+'" style="--ledger26-school:'+primary+';--ledger26-readable-ink:'+ink+secondary+'">'+watermark+
     crestMarkup+
-    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+(phase==='upcoming'?'':conference)+'</strong>'+
+    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+spreadChip+(phase==='upcoming'?'':conference)+'</strong>'+
     '<small class="ledger26-record">'+esc(context)+
     (phase==='upcoming'&&side==='home'&&g.rivalry&&g.rivalry.name?
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
@@ -783,6 +788,15 @@
     awayScore:saved.projectedAwayScore,homeScore:saved.projectedHomeScore,
     showSpread:Number.isFinite(saved.margin)
   }:g.historicalForecast;
+  let favoriteSide=null,favoriteMargin=null;
+  if(phase==='upcoming'&&!disputedForecast(g)&&Number.isFinite(g.forecast?.probability)&&
+     g.forecast.probability>0.5&&g.forecast.probability<=1){
+   favoriteSide=g.forecast.team===g.home?.name?'home':g.forecast.team===g.away?.name?'away':null;
+   favoriteMargin=g.forecast.margin;
+  }else if(phase==='live'&&!disputedForecast(g)&&historical?.showSpread!==false&&Number.isFinite(historical?.margin)){
+   favoriteSide=historical.margin>0?'home':historical.margin<0?'away':null;
+   favoriteMargin=historical.margin;
+  }
   const receipt=phase!=='upcoming'&&historical&&Number.isFinite(historical.margin)?
     (()=>{
       const favorite=historical.margin>0?g.home?.name:historical.margin<0?g.away?.name:'EVEN';
@@ -811,15 +825,21 @@
    (homePercent===null?'Waiting for live score and clock':
     esc(g.away?.abbreviation||g.away?.name)+' '+(100-homePercent)+'% · '+
     esc(g.home?.abbreviation||g.home?.name)+' '+homePercent+'%')+'</span>'+movement+'</div>':'';
+  // The Daily Ledger moves the old footer into its Gamefile; shared readers
+  // retain the full scorebug and its original presentation.
+  const footer=(phase==='upcoming'?pregamePanel(g):'')+receipt;
+  if(g.leanLedger&&footer)g.captureDetails?.(footer);
+  const sourceNote=g.leanLedger&&phase==='upcoming'&&disputedForecast(g)?
+   '<div class="ledger26-lean-source-note" role="status">'+esc(g.status)+'</div>':'';
   return '<div class="ledger26-scorebug'+(g.showThreeRetroRanks?' ledger26-three-states ledger26-state-'+phase:'')+(g.suppressMonogram?' ledger26-scorebug--plain':'')+(middle||phase==='live'&&g.pulseManagedExternally?' ledger26-scorebug--pulse':'')+(phase==='final'?' ledger26-scorebug--final':'')+(phase==='upcoming'?' ledger26-scorebug--pregame':'')+'" role="group" aria-label="'+esc(g.ariaLabel||((g.away?.name||'Away')+' at '+(g.home?.name||'Home')+' scoreboard'))+'">'+
     (g.suppressMonogram?'':'<span class="ledger26-monogram"><img src="assets/slt-engraved-black.svg" width="35" height="49" alt="Sporting Life and Times monogram"></span>')+
     (phase==='live'?'<div class="ledger26-live-headline" role="status" aria-label="Live game clock and period" style="display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px;background:#f1f5f9;color:#17263a;border-bottom:2px solid #64748b;font:700 13px Georgia,serif;letter-spacing:.025em;text-align:center">'+(function(){const raw=String(label||'LIVE');if(/\b(?:HALFTIME|HALF TIME|INTERMISSION)\b/i.test(raw))return 'HALFTIME';const clock=(raw.match(/\b\d{1,2}:\d{2}\b/)||[])[0]||'CLOCK UNAVAILABLE';const p=(raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT)\b/i)||[])[0]||'';const period=p?(/OT$/i.test(p)?(p.length===2?'OVERTIME':p.toUpperCase()):p.toUpperCase()+(g.gender==='women'||g.periodFormat==='quarters'?' QUARTER':' HALF')):'PERIOD UNAVAILABLE';if(g.liveStatusOverride)return esc(g.liveStatusOverride);return esc(clock)+' <span style="color:#475569">·</span> '+esc(period);})()+'</div>':'')+
-    (g.showThreeRetroRanks&&phase==='upcoming'?'<div class="ledger26-state-kicker">PREGAME <span>MATCHUP INTELLIGENCE</span></div>':'')+
-    liveRetro+
+    (g.showThreeRetroRanks&&phase==='upcoming'&&!g.leanLedger?'<div class="ledger26-state-kicker">PREGAME <span>MATCHUP INTELLIGENCE</span></div>':'')+
+    sourceNote+liveRetro+
     (phase==='final'&&g.compactFinal?'<div class="ledger26-live-headline"><strong>'+esc(label)+'</strong>'+
       (finalResult(g)?' · '+esc(finalResult(g)):'')+'</div>':'')+
     '<div class="ledger26-teams'+(phase==='final'&&!g.compactFinal?' ledger26-teams--final-line':'')+'">'+team(g.away)+middle+team(g.home)+'</div>'+
-    (middle?'':phase==='live'?(g.pulseManagedExternally||g.liveStatusOverride?'':livePanel(g,label)):phase==='upcoming'?pregamePanel(g):'')+(g.showRetroDesk||phase==='final'&&!g.compactFinal?finalRetroDesk(g):'')+receipt+(phase==='upcoming'&&!g.suppressPress?preview(g).split('<dialog')[0]:'')+'</div>';
+    (middle||phase!=='live'||g.pulseManagedExternally||g.liveStatusOverride?'':livePanel(g,label))+(g.leanLedger?'':(phase==='upcoming'&&!middle?pregamePanel(g):'')+(g.showRetroDesk||phase==='final'&&!g.compactFinal?finalRetroDesk(g):'')+receipt)+(phase==='upcoming'&&!g.suppressPress?preview(g).split('<dialog')[0]:'')+'</div>';
  }
  // The Daily Ledger is the universal newspaper model, not a separate sport skin.
  // Keep the old alias for existing college basketball pages.

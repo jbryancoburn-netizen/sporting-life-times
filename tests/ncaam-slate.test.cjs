@@ -10,6 +10,25 @@ const script=fs.readFileSync('ncaam-slate.js','utf8');
 const scorecardCss=fs.readFileSync('cbb-ledger-scorecard.css','utf8');
 const bakedCrestCss=fs.readFileSync('mbb-logo-system.css','utf8');
 const logoRenderer=fs.readFileSync('mbb-logo-system.js','utf8');
+
+// Both published rating feeds must resolve all D-I conference button marks.
+{
+ const scope={window:{}}, vm=require('node:vm');
+ vm.runInNewContext(fs.readFileSync('cbb-conference-marks.js','utf8'),scope);
+ const marks=scope.window.SLTConferenceMarks;
+ for(const edition of ['ncaam','ncaaw']){
+  const confs=new Set(json('data/'+edition+'-2026-27-retro-primary.json').rankings.map(team=>team.conference));
+  assert.equal(confs.size,32);
+  for(const name of confs){
+   const mark=marks.lookup(name);
+   assert.ok(mark?.url && marks.buttonLabel(name),edition+': missing '+name);
+   assert.equal(marks.keyForLogo(mark.url),marks.key(name));
+  }
+ }
+ assert.match(marks.lookup('Metro Conference').url,/\/maac\.png$/);
+ assert.equal(marks.buttonLabel('ACC'),'ACC');
+ assert.equal(marks.buttonLabel('Big Ten Conference'),'B1G');
+}
 assert(bakedCrestCss.includes('.mbb-mark.mbb-mark--precomposed>img.mbb-mark__img') &&
  bakedCrestCss.includes('width:100%!important;height:100%!important'),
  'pre-rendered crests must render at 100% of their scorebug frame');
@@ -56,7 +75,7 @@ assert(/href="cbb-ledger-scorecard\.css\?v=[\w-]+"/.test(html) &&
  'the public ledger must load the current unified scorebug and forecast layout without stale cached assets');
 
 assert(!/draftkings|onlyDraftKings|sportsbook|draftKingsByDate/i.test(script+html+scorecardCss), 'sportsbook lines and lookups must not reappear in the ledger');
-assert(script.includes('ledgerScorebug(g)')&&fs.readFileSync('cbb-ledger-scorebug.js','utf8').includes('ledger26-pregame-edge'), 'RETRO margin must remain visible in shared scorebug');
+assert(script.includes('ledgerScorebug(g,')&&fs.readFileSync('cbb-ledger-scorebug.js','utf8').includes('ledger26-pregame-edge'), 'RETRO margin must remain visible in shared scorebug');
 assert(script.includes('data-slt-ledger-press-open')&&script.includes('ledger26-network'), 'press and network must remain in header');
 assert(script.includes('broadcastByDate')&&script.includes('verifiedBroadcasts'), 'verified TV lookup must remain connected');
 assert(script.includes('cbb-published-networks-2026-27.json')&&script.includes('publishedBroadcasts'),
@@ -358,11 +377,57 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.match(markup,/https:\/\/www\.espn\.com\/watch\/schedule\//);
  assert.match(markup,/data-ledger-radio hidden/);
  assert.match(markup,/data-slt-ledger-press-open/);
+ assert.doesNotMatch(summary,/sl-broadcast-marquee/);
+ const marquee=slate.broadcastStrip(g,false,true).match(/<summary[^]*?<\/summary>/)[0];
+ assert.match(marquee,/Marquee Matchup/);
+ assert.match(marquee,/sl-broadcast-time[^]*sl-broadcast-marquee[^]*<svg[^]*sl-broadcast-tv/);
  assert.match(slate.broadcastStrip(g,true),/data-ledger-broadcast="1234\|2026-12-02" open/);
  assert.doesNotMatch(slate.broadcastStrip({...g,kind:'exhibition'}),/data-ledger-radio/);
  assert.match(slate.broadcastStrip({...g,timed:false,broadcast:'<script>'}),/TIPOFF TBA[^]*&lt;script&gt;/);
  assert.match(slate.broadcastStrip({...g,broadcast:''}),/TV TBA/);
  assert.match(slate.broadcastStrip({...g,phase:'live',timed:false,status:'12:08 - 2nd'}),/12:08 - 2nd/);
+}
+
+// Daily Ledger: inline favorite spread, without losing the frozen forecast.
+{
+ const away={name:'Away',score:35,retroSnapshot:{elo:1516.3,rank:11,teamId:'1',ratingDay:'2026-12-02',dailyChange:1}};
+ const home={name:'Home',score:40,retroSnapshot:{elo:1554.4,rank:5,teamId:'2',ratingDay:'2026-12-02',dailyChange:-1}};
+ let details='';
+ const base={leanLedger:true,showThreeRetroRanks:true,showRetroDesk:true,compactFinal:true,
+  explainRetroMovement:true,away,home,captureDetails:v=>{details=v;}};
+ const forecast={team:'Away',probability:.62,margin:3.26,projectedAwayScore:72,projectedHomeScore:68};
+ const before=scorebug.render({...base,phase:'upcoming',forecast});
+ assert.equal((before.match(/class="ledger26-favorite-spread"/g)||[]).length,1);
+ assert.match(before,/>Away[^]*?RETRO pregame spread −3\.5 points/);
+ assert.doesNotMatch(before,/PROJECTED FINAL|ledger26-final-desk/);
+ assert.match(details,/>projected<\/span>/);
+ assert.doesNotMatch(scorebug.render({...base,phase:'upcoming',forecast:{...forecast,probability:.5}}),/ledger26-favorite-spread/);
+ assert.doesNotMatch(scorebug.render({...base,phase:'upcoming',status:'SOURCE CONFLICT',forecast}),/ledger26-favorite-spread/);
+ const live=scorebug.render({...base,phase:'live',historicalForecast:{margin:6.5,probability:.7,awayScore:68,homeScore:75}});
+ assert.match(live,/>Home[^]*?RETRO pregame spread −6\.5 points/);
+ assert.doesNotMatch(live,/ledger26-retro-receipt/);
+ assert.match(details,/Home −6\.5/);
+ const final=scorebug.render({...base,phase:'final'});
+ assert.doesNotMatch(final,/ledger26-final-desk|ledger26-favorite-spread/);
+ assert.equal((final.match(/data-ledger-retro-change=/g)||[]).length,2);
+}
+
+// Fresh women’s schedules can get a certified pregame line, never a backfill.
+{
+ require('../wbb-retro-forecast.js');
+ const data=json('data/ncaaw-2026-27-retro-primary.json');
+ const cal=json('data/ncaaw-score-calibration.json');
+ const [home,away]=[data.rankings[0],data.rankings[100]];
+ const now=Date.parse('2026-12-02T20:00:00Z');
+ const game={phase:'upcoming',timed:true,date:'2026-12-02T23:00:00Z',neutral:true};
+ const attach=(v=game,c=cal)=>slate.fillWomenForecast(v,home,away,c,data,now);
+ assert.ok(attach().projectedHomeMargin>0);
+ assert.equal(attach().forecastStatus,'HISTORICAL_HOLDOUT_VALIDATED');
+ assert.equal(attach(game,null),game);
+ for(const change of [{phase:'live'},{timed:false},{date:'2026-12-02T16:00:00Z'},
+  {status:'POSTPONED'},{projectedHomeMargin:-4.5}]){
+  const fixture={...game,...change};assert.equal(attach(fixture),fixture);
+ }
 }
 
 // The same ordinal scale applies to overall, offensive and defensive ranks.
