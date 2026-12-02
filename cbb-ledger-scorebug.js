@@ -183,6 +183,14 @@
    if(close){e.preventDefault();e.stopPropagation();close.closest('dialog')?.close();}
   },true);
  }
+ const roundedDayDelta=n=>Number(n.toFixed(1));
+ function retroChangeControl(g,t,markup,classes){
+  const snap=t?.retroSnapshot,id=String(snap?.teamId||''),day=String(snap?.ratingDay||'');
+  if(!g.explainRetroMovement||!id||!/^\d{4}-\d{2}-\d{2}$/.test(day))return '<span class="'+classes+'">'+markup+'</span>';
+  const delta=roundedDayDelta(Number(snap.dailyChange)),signed=(delta>0?'+':'')+delta.toFixed(1);
+  return '<button type="button" class="'+classes+' ledger26-explain-retro" data-ledger-retro-change="'+esc(id)+
+   '" data-retro-rating-day="'+esc(day)+'" aria-label="Explain '+esc(t.name||'team')+' daily RETRO change '+esc(signed)+' Elo and rank on '+esc(day)+'">'+markup+'</button>';
+ }
  // Final-game RETRO desk: daily network rating changes are not per-game Elo swings.
  function finalRetroDesk(g){
   const teams=[g.away,g.home];
@@ -192,7 +200,7 @@
   const line=t=>{
    const p=t?.retroSnapshot;
    if(!p||!Number.isFinite(Number(p.elo)))return g.showRetroDesk?'<span class="ledger26-final-team"><span class="ledger26-final-school">'+esc(t?.name||'School')+'</span> · RETRO —</span>':'';
-   const delta=p.dailyChange;
+   const delta=Number.isFinite(p.dailyChange)?roundedDayDelta(p.dailyChange):null;
    const movement=typeof delta==='number'&&Number.isFinite(delta)?
     '<span class="ledger26-final-delta '+(delta>0?'ledger26-final-up':delta<0?'ledger26-final-down':'')+'">'+
      (delta>0?'▲ +':delta<0?'▼ −':'— ')+Math.abs(delta).toFixed(1)+'</span>':'';
@@ -200,7 +208,7 @@
    return '<span class="ledger26-final-team" title="RETRO rating and change since the previous daily snapshot, not necessarily attributable to this game">'+
     '<span class="ledger26-final-school">'+esc(t.name||'School')+'</span>'+
     '<strong class="ledger26-final-rating">'+Number(p.elo).toFixed(1)+'</strong>'+
-    (movement?'<span class="ledger26-final-change">'+movement+'</span>':g.showRetroDesk?' · Change unavailable':'')+
+    (movement?retroChangeControl(g,t,movement,'ledger26-final-change'):g.showRetroDesk?' · Change unavailable':'')+
     (rank?'<small class="ledger26-final-standing">'+esc(rank)+'</small>':'')+'</span>';
   };
   return '<div class="ledger26-final-desk ledger26-final-desk--inline" aria-label="Current RETRO ratings and daily movement">'+
@@ -691,7 +699,7 @@
    };
    const overallBadge=g.showThreeRetroRanks?'<span class="ledger26-eff-stat ledger26-eff-overall" title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
    const efficiency=(eff||g.showThreeRetroRanks)?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO overall, offensive and defensive national rankings">'+overallBadge+efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off')+efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def')+'</span>':'';
-   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?'<span class="ledger26-rating-delta" title="Change across the latest rating day, not an individual game adjustment">Daily RETRO '+(power.dailyChange>0?'+':'')+power.dailyChange.toFixed(1)+'</span>':'';
+   const finalDelta=g.showThreeRetroRanks&&phase==='final'&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,'Daily RETRO '+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1),'ledger26-rating-delta'):'';
 
 
    // Desktop: retain recent results and sourced scoring rates at every phase.
