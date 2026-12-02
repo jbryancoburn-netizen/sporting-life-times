@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-11-30T21:28:56.079139+00:00",
+  "generated_utc": "2026-12-02T05:50:06.538146+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
@@ -416,21 +416,12 @@
       "ncaa_org_id": 76,
       "school": "Bridgewater State University",
       "conference": "Massachusetts State Collegiate Athletic Conference",
-      "category": "calendar_path_unavailable",
+      "category": "server_refused_method",
       "failed_url": "https://www.bsubears.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "last_successful_school_schedule_url": "",
-      "discovered_schedule_links": [
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=rss",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=z7foim8oc9a450ns",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=xvxmxbi667q8myyf",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=xuwryd5scrv0a9n1",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=vknv4w3uovifoo5l",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=thymrrf533jqwrnz"
-      ],
-      "checked_schedule_candidates": 20,
-      "next_action": "Find school's current official athletics website and season-specific schedule path",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 15,
+      "next_action": "Inspect official school schedule platform's public print/text calendar; do not circumvent access controls",
       "opponent_published_fixtures": 10,
       "opponent_source_examples": [
         "https://cnesports.org/schedule.aspx?schedule=4111",
@@ -442,21 +433,12 @@
       "ncaa_org_id": 125,
       "school": "Centenary College (Louisiana)",
       "conference": "Southern Collegiate Athletic Conference",
-      "category": "calendar_path_unavailable",
+      "category": "server_refused_method",
       "failed_url": "https://www.gocentenary.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "last_successful_school_schedule_url": "",
-      "discovered_schedule_links": [
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=rss",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=zwxv377zop26h614",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=znvmfan24ncnama5",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=yq6hb9lzkmstz1ax",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=vkcqel13ujvlu9kc",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=u5eojavhwbyysdg2"
-      ],
-      "checked_schedule_candidates": 20,
-      "next_action": "Find school's current official athletics website and season-specific schedule path",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 15,
+      "next_action": "Inspect official school schedule platform's public print/text calendar; do not circumvent access controls",
       "opponent_published_fixtures": 14,
       "opponent_source_examples": [
         "https://www.goetbutigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
@@ -468,12 +450,12 @@
       "ncaa_org_id": 227,
       "school": "Fitchburg State University",
       "conference": "Massachusetts State Collegiate Athletic Conference",
-      "category": "calendar_path_unavailable",
+      "category": "server_refused_method",
       "failed_url": "https://www.fitchburgfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "last_successful_school_schedule_url": "",
       "discovered_schedule_links": [],
       "checked_schedule_candidates": 15,
-      "next_action": "Find school's current official athletics website and season-specific schedule path",
+      "next_action": "Inspect official school schedule platform's public print/text calendar; do not circumvent access controls",
       "opponent_published_fixtures": 11,
       "opponent_source_examples": [
         "https://www.farmingdalesports.com/sports/mens-basketball/schedule/2026-27?grid=true",
@@ -485,12 +467,12 @@
       "ncaa_org_id": 238,
       "school": "Framingham State University",
       "conference": "Massachusetts State Collegiate Athletic Conference",
-      "category": "calendar_path_unavailable",
+      "category": "server_refused_method",
       "failed_url": "https://www.fsurams.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "last_successful_school_schedule_url": "",
       "discovered_schedule_links": [],
       "checked_schedule_candidates": 15,
-      "next_action": "Find school's current official athletics website and season-specific schedule path",
+      "next_action": "Inspect official school schedule platform's public print/text calendar; do not circumvent access controls",
       "opponent_published_fixtures": 7,
       "opponent_source_examples": [
         "https://athletics.plymouth.edu/sports/mens-basketball/schedule/2026-27?grid=true",
@@ -725,7 +707,8 @@
     "missing_schools_with_at_least_10_opponent_sourced_games": 14,
     "missing_schools_with_zero_opponent_sourced_games": 0,
     "recovery_reason_counts": {
-      "calendar_path_unavailable": 5,
+      "server_refused_method": 4,
+      "calendar_path_unavailable": 1,
       "season_heading_not_verified": 12
     }
   },
@@ -855,9 +838,9 @@
       "owner_org_id": 38,
       "source_url": "https://athletics.augsburg.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 34,
-      "verified_member_opponents": 19,
+      "verified_member_opponents": 18,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 11,
+        "identity_not_d3_matched_but_posted": 12,
         "conditional_or_ambiguous_opponent": 4
       },
       "status": "parsed",
@@ -1075,31 +1058,11 @@
       "owner_org_id": 76,
       "source_url": "https://www.bsubears.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "status": "failed",
-      "error": "HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | Fewer than 4 readable grid rows (0); no publish | HTTP Error 404: Not Found | HTTP Error 404",
-      "candidate_urls_tried": 20,
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule",
-          "title": "2026-2027 Men's Basketball Schedule - Bridgewater St.",
-          "headings": [
-            "2026-2027 Men's Basketball Schedule",
-            "Affiliates"
-          ],
-          "date_tables": 0,
-          "reason": "Fewer than 4 readable grid rows (0); no publish"
-        }
-      ],
+      "error": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not ",
+      "candidate_urls_tried": 15,
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "discovered_schedule_links": [
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=rss",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=z7foim8oc9a450ns",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=xvxmxbi667q8myyf",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=xuwryd5scrv0a9n1",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=vknv4w3uovifoo5l",
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?eid=thymrrf533jqwrnz"
-      ],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
       "retained_previous_fixtures": 0,
       "retained_verified_fixtures": 0
@@ -1337,30 +1300,11 @@
       "owner_org_id": 125,
       "source_url": "https://www.gocentenary.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "status": "failed",
-      "error": "HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | Fewer than 4 readable grid rows (0); no publish | HTTP Error 404: Not Found | HTTP Error 404",
-      "candidate_urls_tried": 20,
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule",
-          "title": "2026-27 Centenary Men's Basketball Schedule - Centenary Athletics",
-          "headings": [
-            "2026-27 Centenary Men's Basketball Schedule"
-          ],
-          "date_tables": 0,
-          "reason": "Fewer than 4 readable grid rows (0); no publish"
-        }
-      ],
+      "error": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not ",
+      "candidate_urls_tried": 15,
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "discovered_schedule_links": [
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=rss",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=zwxv377zop26h614",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=znvmfan24ncnama5",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=yq6hb9lzkmstz1ax",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=vkcqel13ujvlu9kc",
-        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?eid=u5eojavhwbyysdg2"
-      ],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
       "retained_previous_fixtures": 0,
       "retained_verified_fixtures": 0
@@ -1876,82 +1820,9 @@
       "owner_org_id": 227,
       "source_url": "https://www.fitchburgfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "status": "failed",
-      "error": "HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title",
+      "error": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not ",
       "candidate_urls_tried": 15,
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mbball/schedule?grid=true",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mbball/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mbkb/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mens-basketball/2026-27/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mens-basketball/schedule/2026?grid=true",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mens-basketball/schedule/2026",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fitchburgfalcons.com/sports/mens-basketball/schedule/2026-27?print=true",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
       "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -1962,82 +1833,9 @@
       "owner_org_id": 238,
       "source_url": "https://www.fsurams.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "status": "failed",
-      "error": "HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | HTTP Error 404: Not Found | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title",
+      "error": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not ",
       "candidate_urls_tried": 15,
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.fsurams.com/sports/mbball/schedule?grid=true",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mbball/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mbkb/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mens-basketball/2026-27/schedule",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mens-basketball/schedule/2026?grid=true",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mens-basketball/schedule/2026",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        },
-        {
-          "url": "https://www.fsurams.com/sports/mens-basketball/schedule/2026-27?print=true",
-          "title": "",
-          "headings": [
-            "JavaScript is disabled"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
       "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -2530,7 +2328,7 @@
       "verified_member_opponents": 18,
       "excluded_rows": {},
       "approved_at": "2024-10-08",
-      "university_source_failure": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "university_source_failure": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 ",
       "university_source_status": "failed"
     },
     {
@@ -3329,9 +3127,9 @@
       "owner_org_id": 491,
       "source_url": "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
       "readable_rows": 30,
-      "verified_member_opponents": 21,
+      "verified_member_opponents": 20,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 7,
+        "identity_not_d3_matched_but_posted": 8,
         "conditional_or_ambiguous_opponent": 2
       },
       "status": "parsed",
@@ -3720,10 +3518,10 @@
       "owner_org_id": 564,
       "source_url": "https://www.ramapoathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "readable_rows": 28,
-      "verified_member_opponents": 14,
+      "verified_member_opponents": 13,
       "excluded_rows": {
         "conditional_or_ambiguous_opponent": 4,
-        "identity_not_d3_matched_but_posted": 10
+        "identity_not_d3_matched_but_posted": 11
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -6286,9 +6084,9 @@
       "owner_org_id": 2741,
       "source_url": "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 17,
+      "verified_member_opponents": 12,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 10
+        "identity_not_d3_matched_but_posted": 15
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -7761,18 +7559,6 @@
     {
       "date": "2026-11-13",
       "members": [
-        266,
-        2741
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
-      ]
-    },
-    {
-      "date": "2026-11-13",
-      "members": [
         1044,
         1355
       ],
@@ -8372,8 +8158,8 @@
     }
   ],
   "fixture_count": 4420,
-  "reciprocal_fixtures": 2638,
-  "unresolved_opponent_fixture_count": 1669,
+  "reciprocal_fixtures": 2632,
+  "unresolved_opponent_fixture_count": 1671,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-men-2026-11-06-18-other-7e7a67cf3608",
@@ -13596,10 +13382,10 @@
       "venue_location": "Webster Groves, MO"
     },
     {
-      "id": "d3-men-2026-11-21-2741-other-f8a4fbbd808e",
+      "id": "d3-men-2026-11-21-2741-other-48b1d3241470",
       "date": "2026-11-21",
       "source_owner_org_id": 2741,
-      "external_opponent_label": "University of North Texas at Dallas",
+      "external_opponent_label": "UNT-Dallas",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -15006,6 +14792,21 @@
       "venue_location": "McMinnville, Ore."
     },
     {
+      "id": "d3-men-2026-11-30-2741-other-7c0776be76c5",
+      "date": "2026-11-30",
+      "source_owner_org_id": 2741,
+      "external_opponent_label": "(RV) Olivet",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true",
+      "tipoff_as_posted": "6:00 PM",
+      "venue_location": "Olivet, MI"
+    },
+    {
       "id": "d3-men-2026-11-30-23008-other-f87597ebc713",
       "date": "2026-11-30",
       "source_owner_org_id": 23008,
@@ -15199,6 +15000,21 @@
       "source_url": "https://www.yorkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "6 PM",
       "venue_location": "Jamaica, NY / York College Gymnasium"
+    },
+    {
+      "id": "d3-men-2026-12-01-8530-other-00394e87de53",
+      "date": "2026-12-01",
+      "source_owner_org_id": 8530,
+      "external_opponent_label": "#21 University of St. Thomas",
+      "placement": "home",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.mcmurrysports.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "tipoff_as_posted": "6:00 PM",
+      "venue_location": "Abilene, TX / Kimbrell Arena"
     },
     {
       "id": "d3-men-2026-12-01-16142-other-e6fe0b83766c",
@@ -15452,7 +15268,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.notredamegators.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "7 p.m.",
+      "tipoff_as_posted": "7:30 p.m.",
       "venue_location": "Baltimore, Md. / MBK Sports Complex"
     },
     {
@@ -15669,7 +15485,7 @@
       "id": "d3-men-2026-12-04-2741-other-97656d838b97",
       "date": "2026-12-04",
       "source_owner_org_id": 2741,
-      "external_opponent_label": "Dallas Christian College",
+      "external_opponent_label": "Dallas Christian",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -15752,14 +15568,14 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://athletics.aurora.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "tipoff_as_posted": "7:00 pm",
+      "tipoff_as_posted": "1:00 pm",
       "venue_location": "Chicago, Ill."
     },
     {
-      "id": "d3-men-2026-12-05-45-other-a9a0c0f48ed5",
+      "id": "d3-men-2026-12-05-45-other-1fd8ce498950",
       "date": "2026-12-05",
       "source_owner_org_id": 45,
-      "external_opponent_label": "#11 Trinity",
+      "external_opponent_label": "#5 Trinity",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -16221,10 +16037,10 @@
       "venue_location": "St. Paul, Minn."
     },
     {
-      "id": "d3-men-2026-12-05-1203-other-36665db90a5c",
+      "id": "d3-men-2026-12-05-1203-other-8bf8df06bab7",
       "date": "2026-12-05",
       "source_owner_org_id": 1203,
-      "external_opponent_label": "University of St. Thomas (TX)",
+      "external_opponent_label": "No. 21 University of St. Thomas (TX)",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -16254,7 +16070,7 @@
       "id": "d3-men-2026-12-05-2741-other-19076038f81a",
       "date": "2026-12-05",
       "source_owner_org_id": 2741,
-      "external_opponent_label": "Arlington Baptist University",
+      "external_opponent_label": "Arlington Baptist",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -16428,7 +16244,7 @@
       "source_kind": "official_school",
       "source_url": "https://camelathletics.com/sports/mens-basketball/schedule?grid=true",
       "tipoff_as_posted": "2:00 PM",
-      "venue_location": "New Paltz, N.Y."
+      "venue_location": "New Paltz, NY"
     },
     {
       "id": "d3-men-2026-12-06-378-other-1dc9e95df2fa",
@@ -16907,7 +16723,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.goanchormen.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "5:00 PM",
+      "tipoff_as_posted": "7:00 PM",
       "venue_location": "New Haven, CT"
     },
     {
@@ -17754,7 +17570,7 @@
       "id": "d3-men-2026-12-12-2741-other-86dc689df51d",
       "date": "2026-12-12",
       "source_owner_org_id": 2741,
-      "external_opponent_label": "Arlington Baptist University",
+      "external_opponent_label": "Arlington Baptist",
       "placement": "away",
       "status": "scheduled",
       "elo_eligible": false,
@@ -19071,10 +18887,10 @@
       "venue_location": "Las Vegas, NV | Cox Pavilion"
     },
     {
-      "id": "d3-men-2026-12-22-565-other-fdd12f4ca779",
+      "id": "d3-men-2026-12-22-565-other-cd436432ca48",
       "date": "2026-12-22",
       "source_owner_org_id": 565,
-      "external_opponent_label": "Keene State/ #18 Chicago",
+      "external_opponent_label": "Keene State/ (RV) Chicago",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -19191,10 +19007,10 @@
       "venue_location": "High Point, N.C."
     },
     {
-      "id": "d3-men-2026-12-28-565-other-704f5e240bb6",
+      "id": "d3-men-2026-12-28-565-other-cddcc21ab8cf",
       "date": "2026-12-28",
       "source_owner_org_id": 565,
-      "external_opponent_label": "#15 Chris. Newport vs. Scranton",
+      "external_opponent_label": "#17 Chris. Newport vs. Scranton",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -19296,10 +19112,10 @@
       "venue_location": "Home / Reid Arena"
     },
     {
-      "id": "d3-men-2026-12-29-168-other-ef2e8717e26d",
+      "id": "d3-men-2026-12-29-168-other-bec6303bfc8c",
       "date": "2026-12-29",
       "source_owner_org_id": 168,
-      "external_opponent_label": "#20 Endicott",
+      "external_opponent_label": "#13 Endicott",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -19446,10 +19262,10 @@
       "venue_location": "Jackson, MS (Millsaps College)"
     },
     {
-      "id": "d3-men-2026-12-29-565-other-eaf89c1d728e",
+      "id": "d3-men-2026-12-29-565-other-52d7d38172cf",
       "date": "2026-12-29",
       "source_owner_org_id": 565,
-      "external_opponent_label": "#15 Chris. Newport vs. #17 Babson",
+      "external_opponent_label": "#17 Chris. Newport vs. #19 Babson",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -20001,10 +19817,10 @@
       "venue_location": "Fairmont, W.Va."
     },
     {
-      "id": "d3-men-2026-12-30-712-other-a455af0a6919",
+      "id": "d3-men-2026-12-30-712-other-8449309585ea",
       "date": "2026-12-30",
       "source_owner_org_id": 712,
-      "external_opponent_label": "Albertus Magnus / Amherst",
+      "external_opponent_label": "Albertus Magnus / #24 Amherst",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -21066,10 +20882,10 @@
       "venue_location": "Sewanee, TN"
     },
     {
-      "id": "d3-men-2027-01-05-1255-other-d0eff9b85da7",
+      "id": "d3-men-2027-01-05-1255-other-b0e6517e1618",
       "date": "2027-01-05",
       "source_owner_org_id": 1255,
-      "external_opponent_label": "#12 Endicott * *",
+      "external_opponent_label": "#13 Endicott * *",
       "placement": "away",
       "status": "scheduled",
       "elo_eligible": false,
@@ -22161,10 +21977,10 @@
       "venue_location": "River Forest, Ill."
     },
     {
-      "id": "d3-men-2027-01-09-1255-other-633c04395fc2",
+      "id": "d3-men-2027-01-09-1255-other-0ec12d4a7594",
       "date": "2027-01-09",
       "source_owner_org_id": 1255,
-      "external_opponent_label": "#19 Western New England * *",
+      "external_opponent_label": "#15 Western New England * *",
       "placement": "away",
       "status": "scheduled",
       "elo_eligible": false,
@@ -22224,7 +22040,7 @@
       "id": "d3-men-2027-01-09-2741-other-2c1aec5293fb",
       "date": "2027-01-09",
       "source_owner_org_id": 2741,
-      "external_opponent_label": "Dallas Christian College",
+      "external_opponent_label": "Dallas Christian",
       "placement": "away",
       "status": "scheduled",
       "elo_eligible": false,
@@ -26106,10 +25922,10 @@
       "venue_location": "Keuka Park, NY / JMW Recreation and Athletics Center"
     },
     {
-      "id": "d3-men-2027-01-30-1255-other-36ad7ff74ef7",
+      "id": "d3-men-2027-01-30-1255-other-eb1d2782f7f7",
       "date": "2027-01-30",
       "source_owner_org_id": 1255,
-      "external_opponent_label": "#19 Western New England * *",
+      "external_opponent_label": "#15 Western New England * *",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -26406,10 +26222,10 @@
       "venue_location": "Providence, R.I."
     },
     {
-      "id": "d3-men-2027-02-02-1255-other-4bd653c469fd",
+      "id": "d3-men-2027-02-02-1255-other-8b2cfca9a5ec",
       "date": "2027-02-02",
       "source_owner_org_id": 1255,
-      "external_opponent_label": "#12 Endicott * *",
+      "external_opponent_label": "#13 Endicott * *",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -42035,6 +41851,30 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": true
+    },
+    {
+      "id": "d3-men-2026-11-13-266-2741",
+      "date": "2026-11-13",
+      "away_org_id": 266,
+      "home_org_id": 2741,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "verified_by_org_ids": [
+        266
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "5:00 PM",
+      "venue": "",
+      "venue_location": "Storm Lake, Iowa",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "Central Bank Classic",
+      "neutral_home_designation_unconfirmed": false
     },
     {
       "id": "d3-men-2026-11-13-276-783",
@@ -59735,20 +59575,18 @@
       "home_org_id": 491,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
+      "source_url": "https://www.umweagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
         "https://www.umweagles.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        390,
-        491
+        390
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "6:00 PM",
-      "venue": "Everett Gymnasium",
-      "venue_location": "Rocky Mount, NC",
+      "venue": "",
+      "venue_location": "Rocky Mount, N.C.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -59775,30 +59613,6 @@
       "tipoff_as_posted": "7:00 PM",
       "venue": "John A. Paulson Center",
       "venue_location": "New York, NY",
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "",
-      "neutral_home_designation_unconfirmed": false
-    },
-    {
-      "id": "d3-men-2026-11-30-525-2741",
-      "date": "2026-11-30",
-      "away_org_id": 2741,
-      "home_org_id": 525,
-      "neutral": false,
-      "status": "scheduled",
-      "source_url": "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true",
-      "official_schedule_sources": [
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
-      ],
-      "verified_by_org_ids": [
-        2741
-      ],
-      "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "7:00 PM",
-      "venue": "",
-      "venue_location": "Olivet, MI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -59955,7 +59769,7 @@
       "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 67-72",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60007,7 +59821,7 @@
       "venue_location": "New London, NH",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 75-87",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60135,7 +59949,7 @@
       "venue_location": "Bristol, R.I.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 102-68",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60185,7 +59999,7 @@
       "venue_location": "Monmouth, Ill.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 78-50",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60761,7 +60575,7 @@
       "venue_location": "Abilene, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 85-48",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60806,7 +60620,7 @@
       ],
       "source_kind": "official_conference",
       "source_verification": "single_official_conference",
-      "tipoff_as_posted": "5:00 P.M.",
+      "tipoff_as_posted": "",
       "venue": "",
       "venue_location": "Delhi, NY",
       "network_as_posted": "",
@@ -60923,20 +60737,18 @@
       "home_org_id": 38,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.augsburg.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.augsburg.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        38,
         266
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
-      "tipoff_as_posted": "7 p.m.",
-      "venue": "Si Melby Hall",
-      "venue_location": "Minneapolis",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "7:00 PM",
+      "venue": "",
+      "venue_location": "Minneapolis, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -62688,7 +62500,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "5:30 PM",
+      "tipoff_as_posted": "6:30 PM",
       "venue": "Salvitti Family Gymnasium",
       "venue_location": "Washington, Pa.",
       "network_as_posted": "",
@@ -70762,7 +70574,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 PM",
+      "tipoff_as_posted": "2:00 PM",
       "venue": "Morrell Gymnasium",
       "venue_location": "Brunswick, Maine",
       "network_as_posted": "",
@@ -71904,7 +71716,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 PM",
+      "tipoff_as_posted": "4:00 PM",
       "venue": "",
       "venue_location": "St. Davids, Pa.",
       "network_as_posted": "",
@@ -76514,7 +76326,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "4:00 P.M.",
+      "tipoff_as_posted": "3:00 P.M.",
       "venue": "Fred Raizk Arena in Hermann Court",
       "venue_location": "Wilmington, OH",
       "network_as_posted": "",
@@ -81086,7 +80898,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "6:00 PM",
+      "tipoff_as_posted": "12:00 PM",
       "venue": "",
       "venue_location": "Brooklyn, N.Y. (The Hill Center)",
       "network_as_posted": "",
@@ -84631,13 +84443,15 @@
       "status": "scheduled",
       "source_url": "https://www.southwesternpirates.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true",
         "https://www.southwesternpirates.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        2741,
         8746
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "2:00 PM",
       "venue": "",
       "venue_location": "Corbin J. Robertson Center - Georgetown, TX",
@@ -86564,7 +86378,7 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "6:00 PM",
+      "tipoff_as_posted": "7:00 PM",
       "venue": "Anderson Center",
       "venue_location": "Dallas, PA",
       "network_as_posted": "",
@@ -87527,15 +87341,13 @@
       "status": "scheduled",
       "source_url": "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://www.ramapoathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
-        442,
-        564
+        442
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "7:30 PM",
       "venue": "Panzer Athletic Center",
       "venue_location": "Montclair, NJ",
@@ -89374,7 +89186,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "8 PM CT",
+      "tipoff_as_posted": "5 PM CT",
       "venue": "Juhan Gymnasium",
       "venue_location": "Sewanee, Tenn.",
       "network_as_posted": "",
@@ -93201,7 +93013,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 PM",
+      "tipoff_as_posted": "3:30 PM",
       "venue": "",
       "venue_location": "St. Davids, Pa",
       "network_as_posted": "",
@@ -93529,7 +93341,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3 p.m.",
+      "tipoff_as_posted": "5 p.m.",
       "venue": "Margaret Chase Smith Gymnasium",
       "venue_location": "Castine, Maine",
       "network_as_posted": "",
@@ -101762,15 +101574,13 @@
       "status": "scheduled",
       "source_url": "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
+        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
-        1203,
-        2741
+        1203
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Mayborn Campus Center",
       "venue_location": "Belton, TX",
@@ -106140,20 +105950,18 @@
       "home_org_id": 2741,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true",
+      "source_url": "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
+        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
-        271,
-        2741
+        271
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:30 PM",
-      "venue": "Brownwood Coliseum",
-      "venue_location": "Brownwood, TX",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "7:30 p.m.",
+      "venue": "",
+      "venue_location": "Brownwood, Texas",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -127883,7 +127691,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 PM",
+      "tipoff_as_posted": "3:30 PM",
       "venue": "",
       "venue_location": "St. Davids, Pa",
       "network_as_posted": "",
@@ -134329,15 +134137,13 @@
       "status": "scheduled",
       "source_url": "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
+        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
-        271,
-        2741
+        271
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "3 p.m.",
       "venue": "Mabee Complex",
       "venue_location": "Abilene, Texas",
@@ -140386,19 +140192,17 @@
       "home_org_id": 2741,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true",
+      "source_url": "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
+        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
-        1203,
-        2741
+        1203
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "7:30 PM",
-      "venue": "Brownwood Coliseum",
+      "venue": "",
       "venue_location": "Brownwood, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -144264,7 +144068,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "4:00 PM",
+      "tipoff_as_posted": "5:00 PM",
       "venue": "",
       "venue_location": "St. Davids, Pa",
       "network_as_posted": "",
