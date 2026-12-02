@@ -1,32 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RETRO Forecast Ledger | Sporting Life &amp; Times</title>
-<style>
-:root{color-scheme:light}body{background:#f4efe2;color:#26231e;font:16px Georgia,serif;max-width:1120px;margin:auto;padding:24px}
-h1{font-variant:small-caps;text-align:center;font-size:clamp(2rem,5vw,3.5rem);margin:8px 0}
-header{border-block:5px double #3c352a;margin-bottom:18px;text-align:center}
-.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.8rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
-.card{border:2px solid #665b48;padding:15px;text-align:center;background:#fcf8ef}
-.card strong{display:block;font-size:2rem}table{width:100%;border-collapse:collapse;background:#fcf8ef}
-th,td{padding:9px;border-bottom:1px solid #978c7e;text-align:right}th:first-child,td:first-child{text-align:left}
-table caption{text-align:left;font-weight:bold;font-size:1.5rem;padding:10px 0}
-.note{font-size:.9rem}a{color:#343e49}
-</style></head><body>
-<header><div class="eyebrow">Sporting Life &amp; Times · Independent Forecasting</div><h1>The RETRO Forecast Ledger</h1><p>2026–27 College Basketball · Pregame Point Spreads and Verified Results</p></header>
-<p class="note">Predictions are frozen from a preserved prior-day snapshot or a timestamp-verified pretipoff capture, then scored against verified Division I finals. No postgame forecast rewrites or sportsbook lines. Missing values mean no eligible scored games yet. Coverage is scored forecasts divided by verified finals; missing forecasts are never recreated after tipoff.</p>
-<div class="cards" id="metrics"><div class="card">Loading verified statistics…</div></div>
-<p id="fresh" aria-live="polite"></p>
-<table><caption>Daily Forecast Accuracy</caption><thead><tr><th>Date</th><th>Finals</th><th>Scored</th><th>Coverage</th><th>Correct Winners</th><th>Winner %</th><th>Spread Error (MAE)</th></tr></thead><tbody id="days"><tr><td colspan="7">Loading…</td></tr></tbody></table>
-<p class="note">Spread error is the absolute difference between the predicted and actual home margin. Lower is better. Ratings and forecast models remain independent of the auditing process.</p>
-<script>
-const safe=v=>v===null||v===undefined?'—':String(v);
-const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
-fetch('data/retro-spread-accuracy-2026-27.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Data unavailable');return r.json()}).then(d=>{
- const m=d.summary, cards=[['Predictions Archived',d.archived_predictions],['Games Scored',m.games],['Winner Accuracy',pct(m.winner_accuracy)],['Spread Error',m.margin_mae==null?'—':m.margin_mae.toFixed(2)+' pts'],['Brier Score',m.brier==null?'—':m.brier.toFixed(4)],['Awaiting Finals',d.pending_finals]];
- document.getElementById('metrics').innerHTML=cards.map(([k,v])=>'<div class="card"><small>'+k+'</small><strong>'+safe(v)+'</strong></div>').join('');
- document.getElementById('fresh').textContent='Last audit: '+d.updated_at_utc+' · Men’s D-I only';
- const dates=Object.keys(d.coverage_by_date||d.by_date||{}).sort().reverse();
- document.getElementById('days').innerHTML=dates.length?dates.map(day=>{const v=d.by_date?.[day]||{},c=d.coverage_by_date?.[day];return '<tr><td>'+day+'</td><td>'+safe(c?.verified_finals)+'</td><td>'+(v.games||0)+'</td><td>'+pct(c?.coverage)+'</td><td>'+safe(v.correct_winners)+'</td><td>'+pct(v.winner_accuracy)+'</td><td>'+(v.margin_mae==null?'—':v.margin_mae.toFixed(2))+'</td></tr>'}).join(''):'<tr><td colspan="7">No archived pregame spreads have reached final yet.</td></tr>';
-}).catch(e=>{document.getElementById('metrics').textContent='Accuracy data not yet published.';document.getElementById('days').textContent=e.message});
-</script></body></html>
+<link rel="stylesheet" href="cbb-edition.css?v=1">
+<script defer src="cbb-edition-navigation.js?v=1"></script>
+<script defer src="retro-forecast-ledger.js?v=1"></script>
+</head>
+<body class="cbb-forecast-page">
+<main class="cbb-forecast-content">
+  <p class="cbb-forecast-context">Men’s Division I · 2026–27</p>
+  <h1>RETRO Forecast Ledger</h1>
+  <p>See how pregame RETRO forecasts performed against verified finals.</p>
+  <p><a href="retro-intelligence.html?gender=men">RETRO Intelligence</a></p>
+
+  <div id="forecast-controls" hidden>
+    <label>Period
+      <select id="forecast-period">
+        <option value="14">Latest 14 archived days</option>
+        <option value="30">Latest 30 archived days</option>
+        <option value="all">Full season</option>
+      </select>
+    </label>
+    <label>Chart measure
+      <select id="forecast-measure">
+        <option value="winner_accuracy">Winner accuracy</option>
+        <option value="margin_mae">Margin error</option>
+      </select>
+    </label>
+  </div>
+  <p id="forecast-status" role="status">Loading verified forecasts…</p>
+  <section id="forecast-report" hidden>
+    <p id="forecast-archive-summary"></p>
+    <div class="cbb-forecast-cards" id="forecast-metrics" aria-label="Selected period summary"></div>
+    <section class="cbb-forecast-panel" aria-labelledby="forecast-trend-heading">
+      <h2 id="forecast-trend-heading">Daily winner accuracy</h2>
+      <div id="forecast-trend" aria-hidden="true"></div>
+    </section>
+    <div class="cbb-forecast-table" role="region" aria-label="Daily forecast results" tabindex="0">
+      <table>
+        <caption>Daily forecast results</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Finals</th><th scope="col">Scored</th><th scope="col">Coverage</th><th scope="col">Correct</th><th scope="col">Winner %</th><th scope="col">Margin MAE</th></tr></thead>
+        <tbody id="forecast-days"></tbody>
+      </table>
+    </div>
+    <section class="cbb-forecast-panel" aria-labelledby="forecast-games-heading">
+      <h2 id="forecast-games-heading">Individual forecasts</h2>
+      <label>Archived date <select id="forecast-game-date"></select></label>
+      <ul id="forecast-games"></ul>
+    </section>
+  </section>
+  <details class="cbb-forecast-panel">
+    <summary>How forecasts are scored</summary>
+    <p>RETRO forecasts are frozen from a preserved prior-day snapshot or a timestamp-verified pretipoff capture. Coverage is the share of verified finals with a scored forecast. Margin MAE is the mean absolute difference between the projected and actual home margin. Period accuracy and margin error are weighted by the number of scored games.</p>
+  </details>
+</main>
+</body>
+</html>

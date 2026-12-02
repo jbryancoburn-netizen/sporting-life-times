@@ -3,8 +3,10 @@
 <meta name="description" content="NCAA DIII men's basketball newspaper: verified sources, independent Elo, scores and school gamefiles.">
 <link rel="stylesheet" href="d3-basketball.css?v=20261101-nationwide"><link rel="stylesheet" href="slt-victorian-global.css?v=20261103-a"><link rel="stylesheet" href="slt-front-page.css?v=20261104-editorial1"><script defer src="slt-front-page.js?v=20261104-editorial1"></script><link rel="stylesheet" href="slt-sections-nav.css?v=20261109a"><script defer src="slt-sections-nav.js?v=20261109a"></script><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
+<link rel="stylesheet" href="cbb-edition.css?v=1">
+<script defer src="cbb-edition-navigation.js?v=1"></script>
 </head><body data-gender="men" data-slt-front="d3men"><div class="paper">
-<header><div class="topline"><a href="index.html">SPORTING LIFE &amp; TIMES</a><span>2026–27 COLLEGE BASKETBALL</span></div>
+<header class="cbb-replaced-masthead"><div class="topline"><a href="index.html">SPORTING LIFE &amp; TIMES</a><span>2026–27 COLLEGE BASKETBALL</span></div>
 <div class="masthead"><a href="index.html">Sporting Life <em>&amp;</em> Times</a></div><div class="edition">NCAA DIVISION III · MEN’S BASKETBALL</div>
 <nav class="mainnav" aria-label="Basketball editions"><a href="index.html">Front Page</a><a href="college-basketball.html">Division I</a><a href="d2-mens-basketball.html">DII Men</a><a href="d2-womens-basketball.html">DII Women</a><a href="d3-mens-basketball.html" aria-current="page">DIII Men</a><a href="d3-womens-basketball.html" >DIII Women</a></nav></header>
 <main><div class="switches"><span>DIVISION III DESK</span><a class="selected" href="d3-mens-basketball.html">MEN</a><a class="" href="d3-womens-basketball.html">WOMEN</a></div>
@@ -12,18 +14,18 @@
 <section id="home-content"><div class="lead"><div><span class="eyebrow">THE DIVISION III BASKETBALL NEWSPAPER</span>
 <h1>Every score has a source. Every team earns its rating.</h1>
 <p>The men's DIII edition: game-by-game NCAA reporting, school gamefiles and an independent Elo system. Unverified games do not affect ratings. Partial school calendars are labeled rather than disguised as complete schedules.</p>
-<div class="lead-links"><a href="#scores">GAME CENTER ↗</a><a href="#teams">FIND A SCHOOL ↗</a><a href="#elo">USRS ELO ↗</a></div></div>
+<div class="lead-links"><a href="#scores">DAILY LEDGER ↗</a><a href="#teams">FIND A SCHOOL ↗</a><a href="#elo">RETRO RANKINGS ↗</a></div></div>
 <div class="lead-stat"><strong id="teams-covered">—</strong><span>NCAA-CONFIRMED PROGRAMS</span><small>2026–27 NCAA sport sponsorship</small><strong id="finals-covered">—</strong><span>ELO-ELIGIBLE FINAL SCORES</span></div></div>
 <div class="d3-ticker"><span><b>AWAY FIRST · HOME SECOND</b></span><span>MEN / WOMEN SEPARATE</span><span>NO CROSS-DIVISION ELO</span></div><div class="d3-rule" aria-hidden="true"></div>
 <div class="columns"><div>
-<section id="scores" class="panel"><div class="section-head"><h2>Game Center</h2><span>LIVE · FIXTURES · FINALS</span></div>
+<section id="scores" class="panel"><div class="section-head"><h2>Daily Ledger</h2><span>LIVE · FIXTURES · FINALS</span></div>
 <label>Game date<input id="game-date" type="date" min="2026-11-06" max="2027-04-15"></label>
 <div class="game-day-navigation"><button id="prev-date" type="button">‹ PREVIOUS</button><span id="game-pos">SELECT DATE</span><button id="next-date" type="button">NEXT ›</button></div><div id="game-grid"></div></section>
 <section id="teams" class="panel"><div class="section-head"><h2>School Directory</h2><span id="directory-count">Discovering verified teams</span></div>
 <label>Search school or conference<input id="team-search" type="search" placeholder="Find a DIII program" autocomplete="off"></label><div id="team-directory" class="directory"></div></section></div><div>
-<section id="elo" class="panel"><div class="section-head"><h2>USRS Elo</h2><span>2026–27 · 1500 START</span></div><div id="elo-note" class="note"></div><div id="elo-board"></div></section>
+<section id="elo" class="panel"><div class="section-head"><h2>RETRO Rankings</h2><span>2026–27 · 1500 START</span></div><div id="elo-note" class="note"></div><div id="elo-board"></div></section>
 <section id="conferences" class="panel"><div class="section-head"><h2>Conference Desk</h2><span>W–L · PCT · ELO</span></div><label>Conference<select id="conference-select"></select></label><div id="conference-board"></div></section>
-<section class="panel"><div class="section-head"><h2>Data Accountability</h2><span>THE SOURCEBOOK</span></div><div id="coverage" class="note"></div>
+<section id="sources" class="panel"><div class="section-head"><h2>Data Accountability</h2><span>THE SOURCEBOOK</span></div><div id="coverage" class="note"></div>
 <p class="small"><a href="https://github.com/jbryancoburn-netizen/sporting-life-times/blob/main/data/d3-calendar-source-notebook-2026-27.md" target="_blank" rel="noopener noreferrer">ALL 821 SCHOOL SOURCE NOTES &amp; UNRESOLVED CASES ↗</a> · <a href="data/d3-calendar-source-register-2026-27.json" target="_blank" rel="noopener noreferrer">AUDIT DATA ↗</a></p>
 <p class="small"><a target="_blank" rel="noopener" href="https://www.ncaa.com/scoreboard/basketball-men/d3">NCAA Division III Scores ↗</a> · <a target="_blank" rel="noopener" href="https://www.ncaa.org/about-us/membership-directory/membership-composition-and-sport-sponsorship/">NCAA Membership ↗</a></p></section>
 </div></div></section><section id="team-detail" hidden></section></main>

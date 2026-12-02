@@ -163,7 +163,9 @@ function renderHome(d){
  $('elo-board').innerHTML=ranked.length?'<div class="board-row board-header"><span>#</span><span></span><span>PROGRAM</span><span>W–L</span><span>PCT</span><span>ELO</span></div>'+ranked.slice(0,35).map((t,i)=>row(t,i)).join(''):'<p class="note">No eligible finals are published yet. Rankings will begin only after confirmed DIII results.</p>';
  }
  const dates=[...new Set(games.map(g=>g.date))].sort(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value])),today=parts.year+'-'+parts.month+'-'+parts.day;
- const input=$('game-date');input.value=dates.find(x=>x>=today)||dates.at(-1)||today;
+ const input=$('game-date');
+ const requestedDate=new URLSearchParams(location.search).get('date');
+ input.value=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate||'') ? requestedDate : dates.find(x=>x>=today)||dates.at(-1)||today;
  const filters=$('d3-filters'),search=$('d3-game-search'),count=$('d3-game-count');
  let filter='all';
  const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});

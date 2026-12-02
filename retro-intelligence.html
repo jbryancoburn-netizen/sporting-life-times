@@ -1,52 +1,169 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RETRO Intelligence Desk | Sporting Life &amp; Times</title><link rel="stylesheet" href="slt-victorian-global.css"><link rel="stylesheet" href="cbb-universal-nav.css"><script defer src="cbb-shared-navigation.js"></script><style>
-:root{--ink:#28241e;--muted:#756753;--paper:#f2e8d5;--line:#a89577;--accent:#713b2b}
-*{box-sizing:border-box}body{margin:0;background:#dcd0b9;color:var(--ink);font-family:Georgia,'Times New Roman',serif}.paper{max-width:1320px;margin:auto;min-height:100vh;padding:0 28px 50px;background:var(--paper);box-shadow:0 0 30px #54462a24}
-.mast{padding:18px 0 15px;border-bottom:5px double var(--ink);text-align:center}.mast a{font-size:clamp(30px,5vw,56px);font-weight:bold;letter-spacing:-.045em;color:inherit;text-decoration:none}.mast p{margin:7px 0 0;font:700 11px Arial,sans-serif;letter-spacing:.23em}
-.edition{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,.75fr);gap:35px;align-items:end;padding:30px 0 25px;border-bottom:3px double var(--ink)}
-.kicker{font:700 11px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(39px,5vw,67px);line-height:.99;letter-spacing:-.045em;margin:10px 0 14px}.intro{font-size:16px;line-height:1.55;max-width:690px;margin:0}.hero-side{border-left:3px double var(--line);padding-left:22px;font-size:14px;line-height:1.5}.hero-side strong{display:block;font-size:23px;line-height:1.1;margin-bottom:8px}.hero-side p{margin:0;color:#62523f}
-.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin:26px 0 13px;border-bottom:2px solid var(--ink);padding-bottom:8px}.section-heading h2{margin:0;font-size:25px}.section-heading span{font:700 10px Arial,sans-serif;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.controls{display:grid;grid-template-columns:minmax(190px,1fr) minmax(230px,1.5fr);gap:14px;margin:0 0 18px}.controls label{display:grid;gap:6px;font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.controls select{width:100%;font:700 16px Georgia,serif;padding:12px;background:#faf4e8;border:1px solid #89775e;border-radius:0;color:var(--ink)}
-.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);margin:14px 0 23px;background:#f9f0df}.summary>div{padding:15px 18px;border-right:1px solid var(--line)}.summary>div:last-child{border-right:0}.summary b{display:block;font-size:clamp(22px,3vw,33px);font-variant-numeric:tabular-nums}.summary small{font:700 10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.status{font:12px/1.5 Arial,sans-serif;color:#65543f;margin:10px 0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:separate;border-spacing:0 5px}thead th{text-align:left;border-bottom:2px solid var(--ink);padding:10px 12px;font:700 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}thead th:last-child{text-align:right}tbody td{padding:12px;background:#fcf5e8;border-top:1px solid #c4b397;border-bottom:1px solid #c4b397}tbody td:first-child{width:58px;text-align:center;font:bold 20px Georgia,serif;border-left:3px double #a18b6b;color:var(--accent)}tbody td:last-child{text-align:right;border-right:3px double #a18b6b;font:bold 20px Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}tbody td:nth-child(2){font-size:17px;font-weight:bold}tbody td small{display:block;font:12px/1.5 Georgia,serif;color:#685842;margin-top:3px}a{color:var(--accent)}tbody a{text-decoration:none}tbody a:hover{text-decoration:underline}.method{margin-top:30px;border-top:4px double var(--ink);padding:18px 0;line-height:1.55}.method h2{font-size:23px;margin:0 0 8px}.method p{max-width:950px}
-@media(max-width:700px){.paper{padding:0 12px 30px}.edition{font-size:9px}.hero{grid-template-columns:1fr;gap:15px;padding:23px 0}.hero-side{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.hero-side strong{font-size:20px}.controls{grid-template-columns:1fr}.summary>div{padding:11px 7px}.summary b{font-size:20px}.summary small{font-size:8px}thead th{padding:7px;font-size:9px}tbody td{padding:9px 6px}tbody td:nth-child(2){font-size:14px}tbody td:last-child{font-size:16px}tbody td:first-child{width:32px;font-size:15px}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Sporting Life & Times Division I basketball analytics desk. Explore archived RETRO forecasts, model accuracy, and team form.">
+  <meta name="theme-color" content="#102737">
+  <title>RETRO Intelligence | Sporting Life &amp; Times</title>
+  <link rel="stylesheet" href="cbb-edition.css?v=1">
+  <link rel="stylesheet" href="retro-intelligence/style.css">
+  <link rel="stylesheet" href="cbb-retro-efficiency.css?v=20261201b">
+  <script defer src="cbb-edition-navigation.js?v=1"></script>
+  <script defer src="cbb-retro-efficiency.js?v=20261202a"></script>
+  <script type="module" src="retro-intelligence/desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast shell cbb-replaced-masthead">
+    <div class="mastline"><a class="wordmark" href="college-basketball.html">Sporting Life <i>&amp;</i> Times</a></div>
+  </header>
 
-.desk-nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.desk-nav a{background:#e7d7bc;border:1px solid var(--line);color:#452b20;padding:6px 10px;text-decoration:none;font-weight:bold}
-.desk-nav a:is(:hover,:focus-visible){background:#704330;color:#fff6e5}
-.hero{grid-template-columns:1fr;gap:0;padding-block:22px;background:linear-gradient(90deg,#e7d7bc,transparent);padding-inline:18px}
-.hero h1{font-size:clamp(34px,5vw,62px);margin:0 0 8px}
-.hero .intro{margin:0}
-#results td:first-child b{display:inline-grid;place-items:center;min-width:28px;height:28px;border:1px solid #9a7353;background:#e9d9bf;color:#482b1c}
-#results tr:nth-child(-n+3) td:first-child b{background:#5a362a;color:#fff6e5}
-#results a{color:#653326;text-underline-offset:3px}
-#results td:last-child{font-variant-numeric:tabular-nums}
+  <main id="main" class="shell">
+    <nav class="navigation" aria-label="RETRO Intelligence sections">
+      <a href="#main" aria-current="location">Overview</a>
+      <a href="#forecasts">Forecasts</a>
+      <a href="#accuracy">Accuracy</a>
+      <a href="#trends">Team trends</a>
+      <a href="#history">Archive</a>
+    </nav>
+    <section class="retro-hero" aria-labelledby="title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-kicker"><span aria-hidden="true">✦</span> The Intelligence Desk</p>
+        <h1 id="title">RETRO <em>Intelligence</em></h1>
+        <p>Explore pregame forecasts, see how they held up, and compare teams across Division I.</p>
+      </div>
+    </section>
 
-/* RETRO intelligence visual edition */
-:root{--accent:#603c2c;--gold:#b18a49;--panel:#fff9ed}
-.paper{max-width:1420px;background:linear-gradient(135deg,#f7efdf 0%,#f1e5d0 100%)}
-.desk-nav{gap:7px;padding:13px 0}.desk-nav a{border-radius:6px;box-shadow:inset 0 1px #fff9,0 2px 0 #b8a184;padding:9px 13px;transition:transform .15s,background .15s}.desk-nav a:hover{transform:translateY(-2px)}
-.hero{position:relative;overflow:hidden;min-height:190px;padding:29px 30px;background:radial-gradient(circle at 92% 50%,#bda07555 0 10%,transparent 35%),linear-gradient(110deg,#332b25,#604331 75%,#76533b);color:#fff6e7;border:3px double #bd9c67;border-radius:9px;margin-top:16px;box-shadow:0 8px 20px #38271823}
-.hero:after{content:"RETRO";position:absolute;right:20px;bottom:-24px;font:900 clamp(85px,15vw,210px)/1 Georgia,serif;letter-spacing:-.09em;color:#fff1d10d;pointer-events:none}
-.hero h1{position:relative;z-index:1;letter-spacing:-.04em;max-width:850px;text-shadow:0 2px 0 #21170f}
-.hero .intro{position:relative;z-index:1;color:#e8d6ba;max-width:720px}
-.section-heading{margin-top:30px}.section-heading h2{font-size:clamp(24px,3vw,35px)}
-.controls{padding:16px;background:#e7d8bf;border:1px solid #b49d7b;border-radius:8px;box-shadow:inset 0 1px #fff8}.controls select{border-radius:5px;background:#fffaf0;min-height:48px;cursor:pointer}
-.summary{gap:10px;border:0;background:transparent}.summary>div{border:1px solid #bda98a;border-top:4px solid #76503a;border-radius:7px;background:linear-gradient(150deg,#fffaf0,#ebdcc1);box-shadow:0 3px 9px #46331b12}.summary b{color:#422a20;font-size:clamp(28px,4vw,43px)}
-.table-wrap{overflow:visible}table{border-spacing:0 8px;table-layout:fixed}thead th:first-child{width:70px}thead th:last-child{width:32%}tbody tr{filter:drop-shadow(0 2px 2px #3b2b1612)}tbody td{background:#fff9ee;border-top:1px solid #c9b89b;border-bottom:1px solid #c9b89b;padding:13px 15px}tbody td:first-child{border-left:5px solid #98734b;border-radius:6px 0 0 6px}tbody td:last-child{border-right:1px solid #c9b89b;border-radius:0 6px 6px 0;font-size:18px}tbody tr:nth-child(-n+3) td{background:#f6e8cc}tbody tr:hover td{background:#f1e0bf}
-#results td:first-child b{width:38px;height:38px;border-radius:50%;font-size:18px;background:#e5d4b7;box-shadow:inset 0 2px 4px #39241125,0 1px #fff}
-#results tr:nth-child(1) td:first-child b{background:linear-gradient(145deg,#e9ce7e,#a77b31);color:#2d2118;border-color:#9b732d}
-#results tr:nth-child(2) td:first-child b{background:linear-gradient(145deg,#e7e7e3,#92958f);color:#272727;border-color:#92958f}
-#results tr:nth-child(3) td:first-child b{background:linear-gradient(145deg,#d6a47c,#94603b);color:#fff8ed;border-color:#94603b}
-.team-line{display:flex;align-items:center;gap:10px;min-width:0}.team-mark{width:9px;height:39px;flex:none;border-radius:5px;background:var(--team-color,#78503c);box-shadow:inset -2px 0 #0002}.team-details{min-width:0}.team-details>a{font-size:clamp(15px,1.5vw,19px);line-height:1.2}.team-details small{font-size:12px;font-weight:normal}
-.metric-value{display:block;font-size:clamp(18px,2.2vw,26px);line-height:1.1}.metric-track{display:block;height:9px;margin-top:9px;border-radius:8px;background:#e0d3bd;overflow:hidden;box-shadow:inset 0 1px 3px #47331c28}.metric-fill{display:block;height:100%;width:var(--bar-width,0%);border-radius:8px;background:linear-gradient(90deg,var(--team-color,#7a4b36),#c49a58);transition:width .35s}
-.metric-context{display:block;margin-top:5px;color:#76634d;font:10px Arial,sans-serif;letter-spacing:.03em}.status{padding:8px 12px;border-left:3px solid #98734b;background:#e9dbc3;border-radius:3px}.method{background:#e9dbc4;border:1px solid #c3aa85;border-top:4px double #5d3b2c;border-radius:6px;padding:20px 24px}
-@media(max-width:700px){.paper{padding-inline:11px}.hero{min-height:150px;padding:22px 17px}.hero h1{font-size:clamp(31px,8vw,46px)}.hero .intro{font-size:13px}.controls{padding:11px;gap:10px}.summary{gap:5px}.summary>div{padding:10px 7px}.summary b{font-size:clamp(20px,6vw,30px)}.summary small{font-size:8px;letter-spacing:0}.table-wrap{overflow:visible}thead th:first-child{width:44px}thead th:last-child{width:34%}tbody td{padding:10px 6px}#results td:first-child b{width:29px;height:29px;font-size:14px}.team-line{gap:6px}.team-mark{width:5px;height:33px}.team-details>a{font-size:13px}.team-details small{font-size:10px}.metric-value{font-size:17px}.metric-track{height:7px;margin-top:6px}.metric-context{font-size:9px}.method{padding:15px}}
-@media(prefers-reduced-motion:reduce){.metric-fill,.desk-nav a{transition:none}}
-</style><link rel="stylesheet" href="cbb-retro-efficiency.css?v=20261201b"><script defer src="cbb-retro-efficiency.js?v=20261201b"></script></head><body><div class="paper"><header class="mast"><a href="ncaam.html">Sporting Life &amp; Times</a><p>The Hardwood Chronicle · National Intelligence Register</p></header><div class="edition"><span>College Basketball / Division I</span><span>2026–27 Season · Independent RETRO</span></div><main><nav class="desk-nav" aria-label="College basketball">
-<a data-desk="rankings" href="ncaam-rankings.html?poll=retro">RETRO Rankings</a>
-<a data-desk="ledger" href="ncaam-slate.html">Daily Ledger</a>
-<a data-desk="conference" href="ncaam-conference.html">Conferences</a>
-<a data-desk="impact" href="cbb-impact.html">RETRO Game Impact</a>
-</nav><section class="hero"><h1>RETRO Intelligence Desk</h1>
-<p class="intro">Compare Division I teams by schedule strength, quality wins, scoring margin, and movement in the RETRO ratings.</p></section><div class="section-heading"><h2>National Leaders</h2><span>Verified game archive</span></div><div class="controls"><label>Basketball edition<select id="gender"><option value="men">Men's Division I</option><option value="women">Women's Division I</option></select></label><label>Choose a measure<select id="metric"><option value="strength">Strength of Opponents</option><option value="best">Best Win</option><option value="worst">Worst Loss</option><option value="margin">Average Point Margin</option><option value="improve">Daily RETRO Movement</option><option value="quality">Wins vs RETRO Top 50</option><option value="upsets">Wins vs Higher-Rated Teams</option></select></label></div><section class="summary" aria-label="Archive overview"><div><b id="total-teams">—</b><small>Ranked programs</small></div><div><b id="total-games">—</b><small>Archived finals</small></div><div><b id="total-leaders">—</b><small>Eligible for measure</small></div></section><p class="status" id="status">Loading verified records…</p><div class="table-wrap"><table><thead><tr><th>Place</th><th>School / Evidence</th><th id="measure">Measure</th></tr></thead><tbody id="results"></tbody></table></div><section class="method"><h2>Behind the Numbers</h2><p>Opponent strength is the average of opponents' <strong>current</strong> published RETRO ratings across verified Division I finals. Best win identifies the highest-rated team defeated; worst loss identifies the lowest-rated team lost to. These are descriptive measures using today's ratings, <strong>not historical pregame predictions</strong>. No invented results or ratings are used.</p><p><a id="rank-link" href="ncaam-rankings.html?poll=retro">Return to the RETRO Power Rankings</a> · <a href="ncaam-slate.html">Daily Ledger</a></p></section></main></div><script>(async function(){'use strict';const params=new URLSearchParams(location.search),gender=document.getElementById('gender'),metric=document.getElementById('metric'),body=document.getElementById('results'),status=document.getElementById('status'),measure=document.getElementById('measure');gender.value=params.get('gender')==='women'?'women':'men';const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));let dataset=null,request=0;function render(){if(!dataset)return;document.getElementById('total-teams').textContent=(dataset.rankings||[]).length.toLocaleString();document.getElementById('total-games').textContent=(dataset.events||[]).length.toLocaleString();const ranks=dataset.rankings||[],ratings=new Map(ranks.map((t,i)=>[String(t.team_id),{...t,rank:i+1}])),stats=new Map(ranks.map(t=>[String(t.team_id),{team:t,games:[],wins:0}]));for(const g of dataset.events||[]){const h=String(g.home_id),a=String(g.away_id),hs=Number(g.home_score),as=Number(g.away_score);if(!stats.has(h)||!stats.has(a)||!Number.isFinite(hs)||!Number.isFinite(as)||hs===as)continue;for(const [id,opp,margin] of [[h,a,hs-as],[a,h,as-hs]])stats.get(id).games.push({opponent:ratings.get(opp),margin,date:g.date||'',id:String(g.id||'').replace(/^espn:/,'')});}const key=metric.value,labels={strength:'Average opponent RETRO',best:'Highest-rated opponent beaten',worst:'Lowest-rated opponent lost to',margin:'Average point margin',improve:'Daily rating change',quality:'Wins vs current Top 50',upsets:'Wins over higher-rated teams'};measure.textContent=labels[key];let values=[...stats.values()].map(s=>{const games=s.games,win=games.filter(g=>g.margin>0),loss=games.filter(g=>g.margin<0);let v=null,detail='',evidence=null;if(key==='strength'&&games.length)v=games.reduce((a,g)=>a+Number(g.opponent.elo),0)/games.length;if(key==='best'&&win.length){const x=win.reduce((a,b)=>Number(a.opponent.elo)>Number(b.opponent.elo)?a:b);evidence=x;v=Number(x.opponent.elo);detail=x.opponent.team+' · '+(x.margin>0?'W':'L')+' by '+Math.abs(x.margin);}if(key==='worst'&&loss.length){const x=loss.reduce((a,b)=>Number(a.opponent.elo)<Number(b.opponent.elo)?a:b);evidence=x;v=Number(x.opponent.elo);detail=x.opponent.team+' · L by '+Math.abs(x.margin);}if(key==='margin'&&games.length)v=games.reduce((a,g)=>a+g.margin,0)/games.length;if(key==='improve'&&s.team.daily_change!==undefined&&s.team.daily_change!==null)v=Number(s.team.daily_change);if(key==='quality')v=win.filter(g=>Number(g.opponent.rank)<=50).length;if(key==='upsets')v=win.filter(g=>Number(g.opponent.elo)>Number(s.team.elo)).length;return {...s,value:Number.isFinite(v)?v:null,detail,evidence};}).filter(s=>s.value!==null);document.getElementById('total-leaders').textContent=values.length.toLocaleString();values.sort((a,b)=>key==='worst'?a.value-b.value:b.value-a.value||String(a.team.team).localeCompare(String(b.team.team)));const evidenceLink=s=>{const g=s.evidence;if(!g)return '';const q=new URLSearchParams({gender:gender.value,date:g.date});if(/^\d+$/.test(g.id))q.set('game',g.id);return ' · <a href="ncaam-slate.html?'+esc(q)+'">'+esc(s.detail)+'</a>';};const lo=Math.min(...values.map(s=>s.value)),hi=Math.max(...values.map(s=>s.value));const teamColor=s=>{const raw=s.team.color||s.team.primary_color||s.team.primaryColor||'';return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(raw)?raw:'#78503c';};body.innerHTML=values.map((s,i)=>{const pct=hi===lo?100:Math.max(5,Math.round((s.value-lo)/(hi-lo)*100));const shown=(key==='quality'||key==='upsets')?s.value:(s.value>0&&['margin','improve'].includes(key)?'+':'')+s.value.toFixed(1);const color=teamColor(s);return '<tr style="--team-color:'+color+';--bar-width:'+pct+'%"><td><b>'+(i+1)+'</b></td><td><div class="team-line"><span class="team-mark" aria-hidden="true"></span><div class="team-details"><a href="'+(gender.value==='women'?'ncaaw-team.html':'ncaam-team.html')+'?team='+encodeURIComponent(s.team.team_id)+'">'+esc(s.team.team)+'</a><small>'+s.games.length+' verified games'+evidenceLink(s)+'</small></div></div></td><td><span class="metric-value">'+shown+'</span><span class="metric-track" aria-hidden="true"><span class="metric-fill"></span></span><span class="metric-context">Relative to listed teams</span></td></tr>';}).join('');status.textContent=values.length+' teams with available data · '+(dataset.as_of||'as-of date unavailable')+' · '+(dataset.events||[]).length+' archived final games';if(!values.length)body.innerHTML='<tr><td colspan="3">No verified results available for this measure.</td></tr>';}async function load(){const token=++request;dataset=null;body.replaceChildren();const p=new URLSearchParams(location.search);p.set('gender',gender.value);history.replaceState(null,'','?'+p);document.getElementById('rank-link').href='ncaam-rankings.html?poll=retro&gender='+gender.value;for(const link of document.querySelectorAll('[data-desk]')){const routes={rankings:'ncaam-rankings.html?poll=retro&gender=',ledger:'ncaam-slate.html?gender=',impact:'cbb-impact.html?gender=',conference:(gender.value==='women'?'ncaaw':'ncaam')+'-conference.html?gender='};link.href=routes[link.dataset.desk]+gender.value;}status.textContent='Loading verified records…';try{const response=await fetch('data/'+(gender.value==='women'?'ncaaw':'ncaam')+'-2026-27-retro-primary.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const result=await response.json();if(token!==request)return;dataset=result;render();}catch(e){if(token!==request)return;dataset=null;status.textContent='Verified RETRO archive unavailable: '+e.message;body.innerHTML='';}}gender.addEventListener('change',load);metric.addEventListener('change',render);await load();})();</script></body></html>
+    <div id="loading" class="load-status" role="status">Opening the RETRO archive…</div>
+    <div id="desk" hidden>
+      <div class="toolbar">
+        <div class="toolbar-filters">
+          <label class="control smallcaps" for="period">Accuracy window
+            <select id="period">
+              <option value="7">Last 7 days</option>
+              <option value="14">Last 14 days</option>
+              <option value="season">Season to date</option>
+            </select>
+          </label>
+        </div>
+        <p class="as-of"><span class="smallcaps">Verified finals through</span><span id="snapshot-date"></span></p>
+      </div>
+
+      <dl class="kpis" id="kpis" aria-label="Accuracy summary"></dl>
+      <p class="sr-only" id="filter-status" role="status"></p>
+
+      <div class="desk-grid">
+        <section id="accuracy" class="panel chart-panel" aria-labelledby="accuracy-title">
+          <div class="panel-top">
+            <div><p class="smallcaps label-accent">Model Performance</p><h2 id="accuracy-title">Forecast accuracy</h2></div>
+            <label class="sr-only" for="chart-metric">Accuracy measure</label>
+            <select id="chart-metric" title="Accuracy measure">
+              <option value="win">Winner accuracy</option>
+              <option value="mae">Margin error</option>
+              <option value="coverage">Archive coverage</option>
+            </select>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-key"></i> Selected window</span>
+            <label id="prior-control"><input type="checkbox" id="prior" checked><i class="legend-key dashed"></i> Previous window</label>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="accuracy-chart" tabindex="0" aria-label="Daily accuracy chart. Use the left and right arrow keys to inspect points." aria-describedby="chart-caption"></canvas>
+            <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+          </div>
+          <p id="chart-caption" class="chart-caption"></p>
+          <p id="chart-focus" class="sr-only" aria-live="polite"></p>
+          <details class="chart-details"><summary>View daily values</summary><div id="accuracy-table"></div></details>
+        </section>
+
+        <section id="forecasts" class="panel forecast-panel" aria-labelledby="forecast-title">
+          <div class="panel-top">
+            <div><p class="smallcaps label-accent">Pregame Archive</p><h2 id="forecast-title">Forecast desk</h2></div>
+            <span id="forecast-count" class="count-label"></span>
+          </div>
+          <div class="forecast-controls">
+            <label class="control smallcaps" for="forecast-date">Game date<select id="forecast-date"></select></label>
+            <label class="control smallcaps" for="forecast-sort">Order by
+              <select id="forecast-sort">
+                <option value="marquee">Top matchups</option>
+                <option value="close">Closest calls</option>
+                <option value="fav">Strongest picks</option>
+                <option value="tip">Tipoff time</option>
+              </select>
+            </label>
+          </div>
+          <div id="forecast-list"></div>
+          <div id="forecast-footer" class="panel-foot"></div>
+          <p class="forecast-ledger-link" id="forecast-ledger-link" hidden><a href="retro-forecast-ledger.html">Men’s Forecast Ledger</a></p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="calibration-title">
+        <div class="section-rule"><p class="smallcaps label-accent">Model Performance</p></div>
+        <div class="section-head"><h2 id="calibration-title">How often do favorites win?</h2><p>Compare RETRO’s pregame confidence with the win rate in each band.</p></div>
+        <div class="calibration-grid" id="calibration"></div>
+      </section>
+
+      <section id="trends" class="section" aria-labelledby="trends-title">
+        <div class="section-rule"><p class="smallcaps label-accent">National Leaders</p></div>
+        <div class="section-head"><h2 id="trends-title">Team trends</h2><p id="teams-caption"></p></div>
+        <div class="team-grid">
+          <article class="panel">
+            <div class="panel-top"><h3>Division I leaders</h3></div>
+            <div class="team-controls">
+              <label class="control smallcaps" for="metric">Measure<select id="metric">
+                <option value="strength">Strength of opponents</option>
+                <option value="margin">Average scoring margin</option>
+                <option value="quality">Wins vs. RETRO Top 50</option>
+                <option value="improve">Daily RETRO movement</option>
+                <option value="best">Best win</option>
+                <option value="worst">Worst loss</option>
+                <option value="upsets">Wins vs. higher-rated teams</option>
+              </select></label>
+              <label class="control smallcaps" for="conference">Conference<select id="conference"></select></label>
+            </div>
+            <ol id="leaders" class="leaders"></ol>
+            <div id="leaders-footer" class="panel-foot"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-top"><h3>Compare two teams</h3></div>
+            <div class="team-controls">
+              <label class="control smallcaps" for="team-a">Team one<select id="team-a"></select></label>
+              <label class="control smallcaps" for="team-b">Team two<select id="team-b"></select></label>
+            </div>
+            <div id="team-comparison"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="history" class="section" aria-labelledby="history-title">
+        <div class="section-rule"><p class="smallcaps label-accent">Historical Performance</p></div>
+        <div class="section-head"><h2 id="history-title">The RETRO archive</h2></div>
+        <article class="panel history-panel">
+          <div class="history-toolbar">
+            <div class="segmented" aria-label="Archive view" role="group" id="history-views">
+              <button type="button" data-history="weeks" aria-pressed="true">Season by week</button>
+              <button type="button" data-history="replay" aria-pressed="false">Historical replay</button>
+            </div>
+            <label class="control smallcaps" for="replay-era" id="era-control" hidden>Season range
+              <select id="replay-era"><option value="2010">2010–2019</option><option value="2000">2000–2009</option><option value="1990">1990–1999</option><option value="1980">1985–1989</option></select>
+            </label>
+          </div>
+          <div id="history-content"></div>
+        </article>
+      </section>
+
+      <details class="method">
+        <summary>Behind the numbers</summary>
+        <div id="method-content"></div>
+      </details>
+    </div>
+    <details class="method" id="efficiency">
+      <summary>RETRO offensive and defensive ratings</summary>
+      <div data-retro-efficiency-root></div>
+    </details>
+  </main>
+</body>
+</html>
