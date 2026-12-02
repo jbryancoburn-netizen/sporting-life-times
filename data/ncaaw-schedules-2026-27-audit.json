@@ -3,13 +3,13 @@
   "programs": 363,
   "teams_with_20plus_games": 363,
   "teams_with_1plus_games": 363,
-  "total_team_game_entries": 11092,
+  "total_team_game_entries": 11145,
   "zero_game_teams": 0,
   "missing_specific_venue": 0,
-  "missing_broadcast": 7478,
+  "missing_broadcast": 7406,
   "official_verified_broadcast_unique_games": 1555,
   "official_verified_broadcast_team_entries": 3108,
-  "recovered_broadcast_team_entries_this_pass": 506,
+  "recovered_broadcast_team_entries_this_pass": 631,
   "official_venue_verified_game_entries": 0,
   "venue_note": "Venue values come from ESPN. Non-null does NOT establish official school verification.",
   "broadcast_evidence_file": "data/ncaaw-2026-27-official-broadcast-overrides.json",
@@ -18,7 +18,7 @@
   "official_school_schedule_checks_pending": [],
   "official_school_schedule_evidence_file": "data/ncaaw-2026-27-official-schedule-verifications.json",
   "under_20_games": [],
-  "retained_prior_official_evidence_game_rows": 10939,
+  "retained_prior_official_evidence_game_rows": 10853,
   "partial_calendar_fallback_school_ids": [],
   "organizer_confirmed_tipoff_changes_this_refresh": 0,
   "official_vs_espn_broadcast_disagreements": [],
@@ -33,7 +33,7 @@
   ],
   "official_school_calendar_verified": 363,
   "official_school_schedules_date_and_opponent_checked": 363,
-  "official_school_schedule_entries_date_and_opponent_checked": 10947,
+  "official_school_schedule_entries_date_and_opponent_checked": 10943,
   "official_school_calendar_entries_3_fields_verified": 3340,
   "official_university_source_quarantined_count": 6,
   "official_university_source_quarantined": [
@@ -68,15 +68,15 @@
       "reason": "official_identity_date_site_conflict"
     }
   ],
-  "additional_bulk_official_school_entries_kept": 7,
-  "bulk_university_date_conflicts_quarantined": 30,
-  "official_school_venue_verified": 1674,
-  "official_school_tipoff_verified": 305,
+  "additional_bulk_official_school_entries_kept": 58,
+  "bulk_university_date_conflicts_quarantined": 34,
+  "official_school_venue_verified": 1671,
+  "official_school_tipoff_verified": 300,
   "research_home_venue_added_this_pass": 0,
   "research_explicit_timezone_tipoffs_added_this_pass": 0,
   "research_venue_tipoff_candidates": 30,
   "research_venue_tipoff_quarantined": [],
-  "official_school_venue_confirmation_discrepancies": 35,
+  "official_school_venue_confirmation_discrepancies": 38,
   "official_tipoff_discrepancies_for_review": 61,
   "official_school_verified_printed_time_fields": 3301,
   "official_school_verified_printed_location_fields": 3322,
@@ -86,18 +86,18 @@
     "data/ncaaw-official-school-verification-batch-03.json"
   ],
   "university_source_policy": "Exact official school dates, opponent IDs and site matched to game IDs. Printed time/location are source-labeled; not automatic arena, timezone or network verification.",
-  "unique_games": 5773,
-  "cross_school_matched_game_ids": 5319,
+  "unique_games": 5800,
+  "cross_school_matched_game_ids": 5345,
   "cross_school_date_venue_identity_conflicts": 0,
-  "espn_scoreboard_identity_time_conflicts": 0,
-  "espn_scoreboard_matched_unique_games": 401,
-  "published_broadcast_unique_games": 1909,
-  "published_broadcast_team_entries": 3614,
+  "espn_scoreboard_identity_time_conflicts": 30,
+  "espn_scoreboard_matched_unique_games": 523,
+  "published_broadcast_unique_games": 2005,
+  "published_broadcast_team_entries": 3739,
   "official_broadcast_unique_games": 1555,
   "official_broadcast_team_entries": 3108,
-  "espn_scoreboard_broadcast_unique_games": 354,
+  "espn_scoreboard_broadcast_unique_games": 450,
   "source_counts_by_team_entry": {
-    "espn_womens_game_scoreboard": 506,
+    "espn_womens_game_scoreboard": 631,
     "official_school_athletics": 606,
     "official_broadcaster_schedule": 520,
     "official_conference_television_schedule": 1736,
@@ -105,26 +105,192 @@
   },
   "broadcast_source_conflicts": [
     {
-      "game_id": "401929060",
-      "type": "espn_official_broadcast_disagree",
-      "scoreboard": "SECN+",
-      "official": "SEC Network",
-      "official_source_url": "https://espnpressroom.com/press-release/espn-unveils-stellar-sec-womens-basketball-schedule/"
+      "game_id": "401918545",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T16:00Z",
+      "scoreboard_date": "2026-11-28T16:00Z"
     },
     {
-      "game_id": "401907050",
-      "type": "espn_official_broadcast_disagree",
-      "scoreboard": "CBSSN",
-      "official": "CBS Sports Network",
-      "official_source_url": "https://thesummitleague.org/news/2026/10/21/mens-basketball-summit-league-sets-2026-27-national-basketball-television-schedule-on-cbs-sports-network.aspx"
+      "game_id": "401921212",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T17:30Z",
+      "scoreboard_date": "2026-11-28T17:30Z"
+    },
+    {
+      "game_id": "401918522",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T22:40Z",
+      "scoreboard_date": "2026-11-29T21:30Z"
+    },
+    {
+      "game_id": "401919079",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T21:00Z",
+      "scoreboard_date": "2026-11-29T21:00Z"
+    },
+    {
+      "game_id": "401915880",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T18:15Z",
+      "scoreboard_date": "2026-11-28T18:15Z"
+    },
+    {
+      "game_id": "401926030",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T16:00Z",
+      "scoreboard_date": "2026-11-28T16:00Z"
+    },
+    {
+      "game_id": "401921549",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T22:30Z",
+      "scoreboard_date": "2026-11-28T22:30Z"
+    },
+    {
+      "game_id": "401919063",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T18:15Z",
+      "scoreboard_date": "2026-11-28T18:15Z"
+    },
+    {
+      "game_id": "401936135",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T17:30Z",
+      "scoreboard_date": "2026-11-28T17:30Z"
+    },
+    {
+      "game_id": "401928195",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-30T23:30Z",
+      "scoreboard_date": "2026-11-30T23:00Z"
+    },
+    {
+      "game_id": "401903575",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T02:20Z",
+      "scoreboard_date": "2026-11-28T02:00Z"
+    },
+    {
+      "game_id": "401929190",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T21:00Z",
+      "scoreboard_date": "2026-11-29T21:00Z"
+    },
+    {
+      "game_id": "401930115",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T16:00Z",
+      "scoreboard_date": "2026-11-28T16:00Z"
+    },
+    {
+      "game_id": "401913041",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T17:00Z",
+      "scoreboard_date": "2026-11-28T17:00Z"
+    },
+    {
+      "game_id": "401915882",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T22:45Z",
+      "scoreboard_date": "2026-11-28T22:45Z"
+    },
+    {
+      "game_id": "401913750",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T23:30Z",
+      "scoreboard_date": "2026-11-28T19:00Z"
+    },
+    {
+      "game_id": "401929191",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T23:30Z",
+      "scoreboard_date": "2026-11-29T23:30Z"
+    },
+    {
+      "game_id": "401920501",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T22:00Z",
+      "scoreboard_date": "2026-11-28T22:00Z"
+    },
+    {
+      "game_id": "401918822",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T19:00Z",
+      "scoreboard_date": "2026-11-29T20:00Z"
+    },
+    {
+      "game_id": "401906987",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T00:00Z",
+      "scoreboard_date": "2026-11-29T00:00Z"
+    },
+    {
+      "game_id": "401912972",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T21:30Z",
+      "scoreboard_date": "2026-11-28T21:30Z"
+    },
+    {
+      "game_id": "401915879",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T16:00Z",
+      "scoreboard_date": "2026-11-28T16:00Z"
+    },
+    {
+      "game_id": "401929184",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T18:30Z",
+      "scoreboard_date": "2026-11-28T18:30Z"
+    },
+    {
+      "game_id": "401919944",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T19:00Z",
+      "scoreboard_date": "2026-11-29T18:00Z"
+    },
+    {
+      "game_id": "401927960",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T17:00Z",
+      "scoreboard_date": "2026-11-28T17:00Z"
+    },
+    {
+      "game_id": "401927048",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T18:52Z",
+      "scoreboard_date": "2026-11-28T18:30Z"
+    },
+    {
+      "game_id": "401918786",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T23:00Z",
+      "scoreboard_date": "2026-11-28T23:00Z"
+    },
+    {
+      "game_id": "401906109",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T19:00Z",
+      "scoreboard_date": "2026-11-28T19:00Z"
+    },
+    {
+      "game_id": "401925982",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-29T19:30Z",
+      "scoreboard_date": "2026-11-29T19:00Z"
+    },
+    {
+      "game_id": "401930116",
+      "type": "scoreboard_calendar_identity_or_time",
+      "calendar_date": "2026-11-28T18:30Z",
+      "scoreboard_date": "2026-11-28T18:30Z"
     }
   ],
   "network_policy": "Only exact game-ID and matching date/team evidence; official university/conference announcements preferred. ESPN scoreboard is labeled as a separate non-official source.",
   "schedule_verification_policy": "ESPN school-calendar duplication verifies internal ledger consistency; it does not constitute official university athletics schedule verification.",
-  "missing_broadcast_in_base_schedule": 7478,
-  "effective_missing_network_after_verified_overlay": 7478,
-  "broadcast_caveat": "Populated networks are game-specific and labeled by official source or women-specific scoreboard; the remaining 7478 team-game rows have no confirmed listing.",
+  "missing_broadcast_in_base_schedule": 7406,
+  "effective_missing_network_after_verified_overlay": 7406,
+  "broadcast_caveat": "Populated networks are game-specific and labeled by official source or women-specific scoreboard; the remaining 7406 team-game rows have no confirmed listing.",
   "official_schools_with_at_least_one_verified_game": 363,
   "official_school_check_scope": "363 university programs have at least one source-matched game; not every game or whole school schedule is fully certified.",
-  "venue_caveat": "1674 individual school-game venue rows are independently named by a university source; all other ESPN venue strings remain unverified until school-level confirmation."
+  "venue_caveat": "1671 individual school-game venue rows are independently named by a university source; all other ESPN venue strings remain unverified until school-level confirmation."
 }
