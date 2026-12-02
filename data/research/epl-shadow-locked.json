@@ -193,6 +193,22 @@
         "log_loss": 1.3734857910951361
       }
     },
+    "401879221": {
+      "away": "Ipswich",
+      "away_score": 0,
+      "baseline": {
+        "brier": 0.4876203613343224,
+        "log_loss": 0.8411224877645523
+      },
+      "fixture_id": "401879221",
+      "home": "Coventry",
+      "home_score": 2,
+      "outcome": "home",
+      "research": {
+        "brier": 0.4672413670411524,
+        "log_loss": 0.8151524779725868
+      }
+    },
     "401879224": {
       "away": "Tottenham",
       "away_score": 2,
@@ -643,6 +659,40 @@
     }
   },
   "locked": {
+    "401878738": {
+      "away": "Crystal Palace",
+      "baseline_probabilities": {
+        "away": 0.2666546774128855,
+        "draw": 0.25,
+        "home": 0.4833453225871145
+      },
+      "fixture_id": "401878738",
+      "home": "Sunderland",
+      "issued_at_utc": "2026-12-02T11:17:02.768836+00:00",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
+      "research_probabilities": {
+        "away": 0.281481398395944,
+        "draw": 0.25210275843704555,
+        "home": 0.4664158431670104
+      }
+    },
+    "401878739": {
+      "away": "Ipswich",
+      "baseline_probabilities": {
+        "away": 0.21305117979641075,
+        "draw": 0.25,
+        "home": 0.5369488202035892
+      },
+      "fixture_id": "401878739",
+      "home": "Brighton",
+      "issued_at_utc": "2026-12-02T11:17:02.768836+00:00",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
+      "research_probabilities": {
+        "away": 0.25920320382160633,
+        "draw": 0.24849281813971572,
+        "home": 0.4923039780386779
+      }
+    },
     "401878740": {
       "away": "Coventry",
       "baseline_probabilities": {
@@ -1051,6 +1101,23 @@
         "home": 0.4569447529029404
       }
     },
+    "401879198": {
+      "away": "Everton",
+      "baseline_probabilities": {
+        "away": 0.3422577235745087,
+        "draw": 0.25,
+        "home": 0.4077422764254913
+      },
+      "fixture_id": "401879198",
+      "home": "Nott'm Forest",
+      "issued_at_utc": "2026-12-02T11:17:02.768836+00:00",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
+      "research_probabilities": {
+        "away": 0.3122625686235207,
+        "draw": 0.2556363636126953,
+        "home": 0.432101067763784
+      }
+    },
     "401879199": {
       "away": "Hull",
       "baseline_probabilities": {
@@ -1117,6 +1184,23 @@
         "away": 0.27992482905944693,
         "draw": 0.2518802691422908,
         "home": 0.4681949017982623
+      }
+    },
+    "401879204": {
+      "away": "Manchester United",
+      "baseline_probabilities": {
+        "away": 0.14986991170924235,
+        "draw": 0.25,
+        "home": 0.6001300882907576
+      },
+      "fixture_id": "401879204",
+      "home": "Arsenal",
+      "issued_at_utc": "2026-12-02T11:17:02.768836+00:00",
+      "kickoff_utc": "2026-12-20T16:30:00+00:00",
+      "research_probabilities": {
+        "away": 0.2316162686222486,
+        "draw": 0.24267733225420984,
+        "home": 0.5257063991235416
       }
     },
     "401879205": {
@@ -1922,19 +2006,19 @@
   "schema_version": 1,
   "status": "research_only_not_for_live_promotion",
   "summary": {
-    "graded_count": 40,
-    "locked_count": 75,
-    "new_grades": 0,
-    "new_locks": 5,
+    "graded_count": 41,
+    "locked_count": 79,
+    "new_grades": 1,
+    "new_locks": 4,
     "note": "Paired pregame outcomes only; a small sample cannot validate superiority.",
     "scores": {
       "baseline": {
-        "brier": 0.625475,
-        "log_loss": 1.039405
+        "brier": 0.622113,
+        "log_loss": 1.034568
       },
       "research": {
-        "brier": 0.630855,
-        "log_loss": 1.047558
+        "brier": 0.626864,
+        "log_loss": 1.041889
       }
     }
   }
