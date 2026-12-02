@@ -1398,3 +1398,15 @@
 @media(prefers-reduced-motion:reduce) {
  .ledger26-summary .ledger26-crest:has(> *):active { transform:none; }
 }
+
+
+/* One game-status rail, independent of school colors and rivalry frames. */
+body .ledger26-card { --ledger-status-rail: #64748b; border-left: 5px solid var(--ledger-status-rail) !important; }
+body .ledger26-card:has(.ledger26-status[data-phase="live"]), body .ledger26-card[data-game-phase="live"] { --ledger-status-rail: #16a34a; }
+body .ledger26-card:has(.ledger26-status[data-phase="final"]), body .ledger26-card[data-game-phase="final"] { --ledger-status-rail: #111827; }
+body .ledger26-card[data-exhibition="true"] { --ledger-status-rail: #9333ea; }
+body .ledger26-card[data-game-phase="live"]:has(.ledger26-points--upset), body .ledger26-card:has(.ledger26-status[data-phase="live"]):has(.ledger26-points--upset) { --ledger-status-rail: #dc2626; }
+body .ledger26-card[data-game-phase="live"][data-exhibition="true"] { --ledger-status-rail: #16a34a; }
+body .ledger26-card[data-game-phase="final"][data-exhibition="true"] { --ledger-status-rail: #111827; }
+body .ledger26-card[data-game-interrupted="true"] { --ledger-status-rail: #d97706; }
+body .sl-ledger-page #sl-games > .ledger26-card--rivalry { border-left: 5px solid var(--ledger-status-rail) !important; }
