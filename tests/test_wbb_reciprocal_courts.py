@@ -51,6 +51,16 @@ class Courts(unittest.TestCase):
   with self.assertRaises(RuntimeError):m.apply(d,p)
   d,p=fixture();d["teams"]["324"]["games"][0]["completed"]=True
   with self.assertRaises(RuntimeError):m.apply(d,p)
+ def test_completed_verified_fixture_replays_without_modifying_result(self):
+  d,p=fixture()
+  m.apply(d,p)
+  for tid in ("324","2572"):
+   game=d["teams"][tid]["games"][0]
+   game.update(completed=True,home_score=64,away_score=57)
+  original=[d["teams"][tid]["games"][0].copy() for tid in ("324","2572")]
+  m.apply(d,p)
+  self.assertEqual([d["teams"][tid]["games"][0] for tid in ("324","2572")],original)
+
  def test_off_campus_official_host_is_recorded_as_maine_home_not_fake_campus(self):
   d,p=fixture()
   # Exchange two unrelated blank teams; preserve the 363-school isolation gate.

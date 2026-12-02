@@ -25,7 +25,7 @@ test('all 365 Division I men use the same Indiana team-page template',()=>{
  assert.match(page,/data-page="team"/);
  assert.match(page,/mbb-team-calendar-boot\.js/);
  assert.match(page,/mbb-newspaper\.js/);
- assert.match(page,/mbb-current-roster\.js/);
+ assert.match(page,/cbb-roster-production\.js/);
  assert.match(page,/mbb-team-season-register\.js/);
  assert.match(page,/mbb-logo-system\.js/);
  assert.match(page,/mbb-big-ten-calendar\.css/);
@@ -67,8 +67,8 @@ test('the Victorian schedule and expandable statistics cannot be Big Ten-only',(
  assert.match(styles,/@media\(max-width:700px\)/);
  assert.match(styles,/\.slt-mobile-production-tools/);
  assert.match(styles,/\.slt-sortable-production tbody tr\{display:grid/);
- assert.match(page,/cbb-shared-navigation\.js/);
- assert.match(page,/mbb-current-roster\.css/);
+ assert.match(page,/cbb-edition-navigation\.js/);
+ assert.match(source("mbb-newspaper.js"),/SLTCBBRosterProduction/);
 });
 
 test('mobile roster and player production use in-screen layouts',()=>{

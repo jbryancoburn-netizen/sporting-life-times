@@ -43,6 +43,7 @@
     }
     return {
       'Scores': 'ncaam-slate.html' + suffix,
+      'Courtside Desk': 'ncaam-slate.html' + suffix + '&view=live',
       'Teams': 'college-basketball.html' + suffix + (women ? '#wbb-teams' : '#teams'),
       'Conferences': (women ? 'ncaaw' : 'ncaam') + '-conference.html' + suffix,
       'Rankings': 'ncaam-rankings.html' + suffix + '&poll=retro',

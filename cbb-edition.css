@@ -418,3 +418,62 @@ html.cbb-edition-ready body {
   border-top: 1px solid #416170;
   font-size: 13px;
 }
+
+/* Shared reading surfaces sit below the conference-page masthead. */
+.cbb-edition-ready {
+  --cbb-paper: #f4f7f8;
+  --cbb-surface: #fff;
+}
+
+.cbb-edition-ready :is(.rank-paper, .sl-shell, .cbb-forecast-content, .cbb-hub) {
+  color: var(--cbb-ink);
+}
+
+.cbb-edition-ready :is(.rank-title, .cbb-hub h1, .chronicle-nameplate h1, .slt-department-band h1) {
+  color: var(--cbb-ink);
+  letter-spacing: -.025em;
+}
+
+.cbb-edition-ready :is(.wrap, .paper, .rank-paper, .sl-shell) :is(.panel, .rank-note, .sl-method),
+.cbb-edition-ready :is(.impact-page, .stats-page) main > :is(.controls, .heading) {
+  background: var(--cbb-surface);
+  border: 1px solid var(--cbb-line);
+  border-radius: 10px;
+}
+
+.cbb-edition-ready :is(.rank-table, .cbb-elo-table, .sl-tools-row) {
+  font-family: var(--cbb-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.cbb-edition-ready .rank-table tbody td {
+  background: var(--cbb-surface);
+  border-color: var(--cbb-line);
+}
+
+.cbb-edition-ready .rank-tabs {
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid var(--cbb-line);
+  border-radius: 8px;
+  background: var(--cbb-surface);
+}
+
+.cbb-edition-ready .rank-tabs a {
+  border: 0;
+  border-radius: 5px;
+  font-family: var(--cbb-ui);
+}
+
+.cbb-edition-ready .rank-tabs [aria-current] {
+  background: var(--cbb-ink);
+  color: #fff;
+}
+
+@media (max-width: 650px) {
+  .cbb-edition-ready .rank-table-wrap--retro .rank-table tbody tr {
+    background: var(--cbb-surface);
+    border: 1px solid var(--cbb-line);
+    border-radius: 8px;
+  }
+}

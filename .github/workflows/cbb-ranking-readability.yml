@@ -2,6 +2,9 @@ name: CBB rankings layout readability
 on:
   pull_request:
     paths:
+      - 'cbb-edition.css'
+      - 'cbb-edition-navigation.js'
+      - 'basketball-ranking-layout.css'
       - 'mbb-elo-primary.css'
       - 'mbb-elo-primary.js'
       - 'ncaam-elo.html'
@@ -17,6 +20,9 @@ on:
   push:
     branches: [main]
     paths:
+      - 'cbb-edition.css'
+      - 'cbb-edition-navigation.js'
+      - 'basketball-ranking-layout.css'
       - 'mbb-elo-primary.css'
       - 'mbb-elo-primary.js'
       - 'ncaam-elo.html'

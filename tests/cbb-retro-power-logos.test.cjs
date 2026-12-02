@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),test=require('node:test'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const htmlM=read('ncaam-elo.html'),htmlW=read('ncaaw-rankings.html');
+const htmlM=read('ncaam-elo.html'),htmlW=read('ncaam-rankings.html');
 const css=read('mbb-logo-system.css'),men=read('mbb-elo-primary.css'),women=read('wbb-rankings.js');
 const palette=JSON.parse(read('data/dual-ring-team-palette.json')).mbb;
 const teams=JSON.parse(read('data/ncaaw-2026-27-teams.json')).teams;
@@ -11,12 +11,11 @@ test('both RETRO editions show first-party two-ring crest markup and larger cres
  assert.doesNotMatch(men,/\.cbb-elo-school img\{max-width:29px/);
  assert.match(css,/\.cbb-elo-school \.mbb-mark\{--mbb-size:76px/);
  assert.match(css,/\.cbb-elo-power \.mbb-mark\{--mbb-size:92px/);
- assert.match(htmlM,/mbb-logo-system\.css\?v=power-art-20261114c/);
- assert.match(htmlW,/wbb-rankings\.js\?v=ranking-readable-20261114/);
- assert.match(htmlW,/\.wbbr-entry \.mbb-mark\{--mbb-size:82px/);
+ assert.match(htmlM,/mbb-logo-system\.css\?v=[^"\s]+/);
+ assert.match(htmlW,/mbb-mark--power mbb-mark--precomposed/);
+ assert.match(htmlW,/data-ring-count="2"/);
+ assert.match(htmlW,/assets\/cbb-embossed-crests\//);
  assert.match(css,/\.cbb-elo-school \.mbb-mark:not\(\.mbb-mark--heritage\)>img\.mbb-mark__img/);
- assert.match(htmlW,/overflow:visible!important/);
- assert.doesNotMatch(htmlW,/\.wbbr-list \.wbbr-entry \.mbb-mark\{[^}]*overflow:hidden/);
 });
 test('all 363 women basketball teams have two distinct nonwhite logo ring colors',()=>{
  assert.equal(teams.length,363);

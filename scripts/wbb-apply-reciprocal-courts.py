@@ -21,6 +21,7 @@ def apply(calendar,manifest):
  games=manifest.get("games")
  if not isinstance(games,list) or not games:raise RuntimeError("Empty verified host evidence")
  used=set()
+ updates=[]
  for p in games:
   gid=str(p.get("game_id",""))
   home=str(p.get("verified_home_id",""))
@@ -40,24 +41,25 @@ def apply(calendar,manifest):
    if str(g.get("opponent_id"))!=(away if tid==home else home) or {
       str(g.get("home_id")),str(g.get("away_id"))}!={home,away} or day(g["date"])!=p["date"]:
     raise RuntimeError("Current women's fixture identity/date not verified "+gid)
+   site="home" if tid==home else "away"
    if g.get("completed") or g.get("home_score") is not None or g.get("away_score") is not None:
-    raise RuntimeError("Refusing to rewrite completed women's event "+gid)
+    if (str(g.get("home_id")),str(g.get("away_id")),g.get("site"),g.get("venue"),g.get("city"))!=(home,away,site,p["venue"],p["city"]):
+     raise RuntimeError("Refusing to rewrite completed women's event "+gid)
+    continue
+   updates.append((g,p,home,away,site))
  # All evidence is confirmed before any edits to avoid partial mutation.
- for p in games:
-  home,away,gid=str(p["verified_home_id"]),str(p["verified_away_id"]),str(p["game_id"])
-  for tid in (home,away):
-   g=next(g for g in calendar["teams"][tid]["games"] if str(g["id"])==gid)
-   g["home_id"]=home;g["away_id"]=away
-   g["site"]="home" if tid==home else "away"
-   g["venue"]=p["venue"]
-   g["city"]=p["city"]
-   g["official_venue_verified"]=True
-   g["official_venue_name"]=p["venue"]
-   g["official_venue_source_url"]=p["sources"][0]
-   g["official_site_verified"]=True
-   g["official_site_source_urls"]=p["sources"]
-   g["official_schedule_verified_fields"]=sorted(set(
-     g.get("official_schedule_verified_fields",[])+["scheduled_date","opponent","home_away"]))
+ for g,p,home,away,site in updates:
+  g["home_id"]=home;g["away_id"]=away
+  g["site"]=site
+  g["venue"]=p["venue"]
+  g["city"]=p["city"]
+  g["official_venue_verified"]=True
+  g["official_venue_name"]=p["venue"]
+  g["official_venue_source_url"]=p["sources"][0]
+  g["official_site_verified"]=True
+  g["official_site_source_urls"]=p["sources"]
+  g["official_schedule_verified_fields"]=sorted(set(
+    g.get("official_schedule_verified_fields",[])+["scheduled_date","opponent","home_away"]))
  calendar["verified_reciprocal_home_site_games"]=len(games)
  return calendar
 

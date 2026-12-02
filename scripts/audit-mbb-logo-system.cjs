@@ -151,7 +151,13 @@ async function run(){
   assert(crest.includes('data-artwork="'+(anyVintage(id)?'flat':item.artwork_type)+'"'),
     'Wrong source-artwork classification '+t.name);
   assert(crest.includes(expectedLogo(id)),'Wrong baked crest URL '+t.name);
-  assert(crest.includes('mbb-mark--precomposed'),'Browser is recreating CBB rings for '+t.name);
+  if(id==='2116'){
+   assert.match(crest, /src="assets\/ucf-citronaut-1968\.webp"/);
+   assert(!crest.includes('mbb-mark--precomposed'),'UCF source artwork needs the shared two-ring shell');
+   assert(fs.statSync('assets/ucf-citronaut-1968.webp').size>1000,'UCF Citronaut artwork is missing');
+  }else{
+   assert(crest.includes('mbb-mark--precomposed'),'Browser is recreating CBB rings for '+t.name);
+  }
   assert.equal(crest.includes('mbb-mark--heritage'),anyVintage(id),
     'Retro logo was assigned to the wrong conference identity '+t.name);
   if(vintage[id]){

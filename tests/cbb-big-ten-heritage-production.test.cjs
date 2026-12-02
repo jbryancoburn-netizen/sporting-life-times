@@ -98,9 +98,11 @@ test('men and women team desks, ledgers, live center, ranks and conferences cach
   const html=read(page);
   if(page==='ncaaw-rankings.html'){
    assert(html.includes("location.replace(")&&html.includes('ncaam-rankings.html'),'Women redirects to shared ranking page');
+  }else if(['cbb-game-center.html','cbb-gamefile.html'].includes(page)){
+   assert(html.includes('location.replace(')&&html.includes('ncaam-slate.html'),'Legacy game links must reach the shared Ledger');
   }else{
    assert(/mbb-logo-system\.js\?v=[^"']+/.test(html),'Every reader must use the versioned baked logo renderer: '+page);
-   assert(html.includes('mbb-logo-system.css?v=cbb-retro-20261116-usf1'),'Every reader must use the baked-logo layout contract: '+page);
+   assert(/mbb-logo-system\.css\?v=[^"\x27]+/.test(html),'Every reader must use the baked-logo layout contract: '+page);
   }
  }
  const wbbRanks=read('ncaaw-rankings.html');
