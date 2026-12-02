@@ -1,7 +1,7 @@
 /* Sporting Life & Times NBA: independent newspaper columns, no shared row-height voids. */
-body.edition-interior .nba-paper-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(250px,.83fr);gap:16px;align-items:start;border-top:3px double #35332e;margin:12px 0 20px}
+body.edition-interior .nba-paper-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(250px,.83fr);gap:16px;align-items:start;border-top:3px double #17263a;margin:12px 0 20px}
 body.edition-interior .nba-paper-column{display:flex;flex-direction:column;min-width:0;gap:16px}
-body.edition-interior .nba-paper-column>.hub-feature{margin:0!important;padding:10px 0 0!important;min-width:0!important;border:0!important;border-top:1px solid #bdb8ad!important;grid-column:auto!important;max-width:100%!important;float:none!important}
+body.edition-interior .nba-paper-column>.hub-feature{margin:0!important;padding:10px 0 0!important;min-width:0!important;border:0!important;border-top:1px solid #cbd5e1!important;grid-column:auto!important;max-width:100%!important;float:none!important}
 body.edition-interior .nba-paper-column>.hub-feature:first-child{border-top:0!important}
 body.edition-interior .nba-paper-layout h2{font-size:clamp(1rem,1.3vw,1.32rem)!important;line-height:1.25!important;margin:0 0 7px!important}
 body.edition-interior .nba-paper-layout .hub-small{margin:5px 0 8px!important}
@@ -25,26 +25,26 @@ body.edition-interior .nba-paper-layout .nba-fixture{padding:8px!important}
 @media(max-width:430px){body.edition-interior .nba-paper-news #nba-news-grid,body.edition-interior .nba-paper-rail #nba-results-rail,body.edition-interior .nba-paper-stat #nba-boxscore-ledger{grid-template-columns:1fr!important}body.edition-interior .nba-paper-news #nba-news-grid .nba-news-lead{grid-column:1!important}}
 
 body.edition-interior .nba-paper-news #nba-game-analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-body.edition-interior .nba-analysis-brief{padding:8px 0 10px;border-top:1px solid #cbc7be;min-width:0}
+body.edition-interior .nba-analysis-brief{padding:8px 0 10px;border-top:1px solid #dbe4ee;min-width:0}
 body.edition-interior .nba-analysis-brief h3{font:600 .96rem/1.25 Georgia,serif!important;margin:4px 0!important}
 body.edition-interior .nba-analysis-brief p{font:400 .76rem/1.4 Georgia,serif;margin:4px 0}
-body.edition-interior .nba-analysis-brief .nba-news-source{font-size:.63rem!important;color:#746e65}
+body.edition-interior .nba-analysis-brief .nba-news-source{font-size:.63rem!important;color:#64748b}
 @media(max-width:430px){body.edition-interior .nba-paper-news #nba-game-analysis-grid{grid-template-columns:1fr}}
 
 /* Player statistics occupy the full central measure rather than a tiny caption. */
 body.edition-interior .nba-paper-stat #nba-league-leaders{min-height:0}
 body.edition-interior .nba-paper-stat .nba-league-leader-panels{display:grid;grid-template-columns:1fr;gap:10px}
-body.edition-interior .nba-paper-stat .nba-player-leader-block{border-top:1px solid #bfb8aa;padding-top:7px}
+body.edition-interior .nba-paper-stat .nba-player-leader-block{border-top:1px solid #cbd5e1;padding-top:7px}
 body.edition-interior .nba-paper-stat .nba-player-leader-block h4{font:700 14px Georgia,serif;margin:3px 0 7px}
 body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table{width:100%;border-collapse:collapse}
-body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table th,body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table td{padding:6px 7px!important;text-align:left;font:12px Georgia,serif!important;border-bottom:1px solid #d8d1c5}
+body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table th,body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table td{padding:6px 7px!important;text-align:left;font:12px Georgia,serif!important;border-bottom:1px solid #dbe4ee}
 body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table th:last-child,body.edition-interior .nba-paper-stat #nba-league-leaders .nba-mini-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
 /* Player-only newsroom directory when official NBA player records are unavailable. */
-body.edition-interior .nba-player-source-index>p{font:400 .81rem/1.5 Georgia,serif;color:#514c44;margin:7px 0 12px}
+body.edition-interior .nba-player-source-index>p{font:400 .81rem/1.5 Georgia,serif;color:#334155;margin:7px 0 12px}
 body.edition-interior .nba-player-source-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-body.edition-interior .nba-player-source-grid a{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 9px;border-top:2px solid #555047;background:#f4f1e9;color:#28241e;text-decoration:none}
+body.edition-interior .nba-player-source-grid a{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 9px;border-top:2px solid #334155;background:#f8fafc;color:#17263a;text-decoration:none}
 body.edition-interior .nba-player-source-grid a:hover{text-decoration:underline}
 body.edition-interior .nba-player-source-grid strong{font:600 .84rem/1.25 Georgia,serif}
-body.edition-interior .nba-player-source-grid small{font:400 .73rem/1.35 Georgia,serif;color:#6d655b}
+body.edition-interior .nba-player-source-grid small{font:400 .73rem/1.35 Georgia,serif;color:#475569}
 @media(max-width:430px){body.edition-interior .nba-player-source-grid{grid-template-columns:1fr}}

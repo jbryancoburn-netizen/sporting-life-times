@@ -1,31 +1,31 @@
 /* Sporting Life & Times | The Sports Desks
    A self-contained Victorian directory edition. No global league styles altered. */
 body.league-edition:has(.league-hub){
-  --directory-ink:#2c241c;
-  --directory-quiet:#675a48;
-  --directory-rule:#927c60;
-  --directory-rust:#74402e;
-  --directory-paper:#ddcdb2;
-  --directory-sheet:#eadcc5;
+  --directory-ink:#17263a;
+  --directory-quiet:#475569;
+  --directory-rule:#64748b;
+  --directory-rust:#334155;
+  --directory-paper:#dbe4ee;
+  --directory-sheet:#e8eef5;
   background:var(--directory-paper)!important;
   color:var(--directory-ink);
 }
 body.league-edition #slt-access-clock{
-  background:#d5c2a2!important;
-  color:#564a3a!important;
-  border-bottom:1px solid #bca989!important;
+  background:#dbe4ee!important;
+  color:#334155!important;
+  border-bottom:1px solid #cbd5e1!important;
   font-family:Georgia,'Times New Roman',serif!important;
   letter-spacing:.025em!important;
 }
 body.league-edition .topline{
   background:var(--directory-paper)!important;
-  color:#574939!important;
-  border-bottom:1px solid #aa977b!important;
+  color:#334155!important;
+  border-bottom:1px solid #94a3b8!important;
 }
 body.league-edition .site-nav{
   border-top:3px double var(--directory-ink)!important;
   border-bottom:3px double var(--directory-ink)!important;
-  background:#d5c2a2!important;
+  background:#dbe4ee!important;
 }
 body.league-edition .site-nav a{color:var(--directory-ink)!important}
 body.league-edition .site-nav a:hover,
@@ -35,7 +35,7 @@ body.league-edition header.masthead .print-subtitle{
   letter-spacing:.07em!important;
   text-transform:uppercase!important;
   font-size:.65rem!important;
-  color:#6d5a44!important;
+  color:#475569!important;
 }
 body.league-edition main.league-hub{
   counter-reset:desksection;
@@ -88,7 +88,7 @@ body.league-edition main.league-hub .directory-title h1{
 body.league-edition main.league-hub .hub-intro{
   max-width:690px!important;
   margin:14px auto 0!important;
-  color:#554a3d!important;
+  color:#334155!important;
   font:400 clamp(.92rem,1.4vw,1.03rem)/1.55 Georgia,'Times New Roman',serif!important;
   text-wrap:pretty;
 }
@@ -101,7 +101,7 @@ body.league-edition .directory-finder{
   padding:15px 20px 16px;
   background:var(--directory-sheet);
   border:3px double var(--directory-rule);
-  box-shadow:inset 0 0 0 5px var(--directory-sheet), inset 0 0 0 6px #d9cab2;
+  box-shadow:inset 0 0 0 5px var(--directory-sheet), inset 0 0 0 6px #dbe4ee;
 }
 body.league-edition .directory-finder label{
   grid-column:1;
@@ -118,15 +118,15 @@ body.league-edition .directory-finder input.league-search{
   padding:12px 13px!important;
   min-height:44px;
   color:var(--directory-ink);
-  background:#f1e5d0!important;
-  border:1px solid #a58e71!important;
+  background:#f1f5f9!important;
+  border:1px solid #94a3b8!important;
   border-radius:0!important;
   font:400 1rem/1.4 Georgia,serif!important;
   -webkit-appearance:none;
   appearance:none;
 }
 body.league-edition .directory-finder input.league-search::placeholder{
-  color:#877968;
+  color:#64748b;
   opacity:1;
 }
 body.league-edition .directory-finder input.league-search:focus-visible{
@@ -170,9 +170,9 @@ body.league-edition main.league-hub .league-directory-section h2:before{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  color:#fff1d7;
+  color:#f8fafc;
   background:var(--directory-rust);
-  border:3px double #f5e5cb;
+  border:3px double #f1f5f9;
   outline:1px solid var(--directory-rust);
   font:700 .83rem/1 Georgia,serif;
   letter-spacing:0;
@@ -193,7 +193,7 @@ body.league-edition main.league-hub a.league-directory-link{
   min-height:91px;
   padding:15px 37px 13px 12px!important;
   border:0!important;
-  border-bottom:1px solid #b6a58d!important;
+  border-bottom:1px solid #cbd5e1!important;
   border-left:2px solid transparent!important;
   color:var(--directory-ink)!important;
   background:transparent!important;
@@ -211,7 +211,7 @@ body.league-edition main.league-hub a.league-directory-link:after{
 }
 body.league-edition main.league-hub a.league-directory-link:hover,
 body.league-edition main.league-hub a.league-directory-link:focus-visible{
-  background:#d0b997!important;
+  background:#cbd5e1!important;
   border-left:2px solid var(--directory-rust)!important;
   outline-offset:-2px;
 }

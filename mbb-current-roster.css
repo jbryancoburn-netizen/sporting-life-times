@@ -1,29 +1,29 @@
 /* Unified Victorian current-roster component for every men's Division I team. */
-.mbb-roster-live{--roster-ink:#34271d;overflow:hidden;border:4px double #71583d!important;background:#f3e7d2!important;box-shadow:inset 0 0 0 3px #e3d1b5!important;padding:12px 15px 15px;color:#34271d}
-.mbb-roster-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:3px double #957855;padding-bottom:9px;margin:0 0 11px}
-.mbb-roster-header h2{font:800 clamp(22px,2.2vw,30px)/1.08 Georgia,serif;color:#2c2119;margin:2px 0 4px;letter-spacing:-.035em}
-.mbb-roster-header .note{font:12px/1.4 Georgia,serif;color:#65523e;margin:2px 0}
-.mbb-roster-header>a{font:700 11px Georgia,serif;border:2px double #906f4a;border-radius:0;padding:7px 9px;color:#593922;text-decoration:none;background:#f8efdf}
-.mbb-roster-header>a:hover{background:#e6d4b7}
-.mbb-roster-count{display:inline-block;vertical-align:middle;min-width:25px;margin-left:5px;padding:3px 5px;background:#775039;color:#fff3dd;border:2px double #cfb48d;border-radius:0;text-align:center;font:700 12px Georgia,serif}
+.mbb-roster-live{--roster-ink:#17263a;overflow:hidden;border:4px double #475569!important;background:#f1f5f9!important;box-shadow:inset 0 0 0 3px #e8eef5!important;padding:12px 15px 15px;color:#17263a}
+.mbb-roster-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;border-bottom:3px double #64748b;padding-bottom:9px;margin:0 0 11px}
+.mbb-roster-header h2{font:800 clamp(22px,2.2vw,30px)/1.08 Georgia,serif;color:#17263a;margin:2px 0 4px;letter-spacing:-.035em}
+.mbb-roster-header .note{font:12px/1.4 Georgia,serif;color:#334155;margin:2px 0}
+.mbb-roster-header>a{font:700 11px Georgia,serif;border:2px double #64748b;border-radius:0;padding:7px 9px;color:#334155;text-decoration:none;background:#f8fafc}
+.mbb-roster-header>a:hover{background:#e8eef5}
+.mbb-roster-count{display:inline-block;vertical-align:middle;min-width:25px;margin-left:5px;padding:3px 5px;background:#475569;color:#f8fafc;border:2px double #cbd5e1;border-radius:0;text-align:center;font:700 12px Georgia,serif}
 .mbb-roster-controls{display:grid;grid-template-columns:minmax(125px,1.6fr) repeat(2,minmax(90px,1fr));gap:8px;margin:0 0 11px}
-.mbb-roster-controls label{display:flex;flex-direction:column;gap:5px;min-width:0;font:700 10px Georgia,serif;color:#5d422e;letter-spacing:.025em}
-.mbb-roster-controls input,.mbb-roster-controls select{width:100%;min-width:0;min-height:34px;padding:6px 8px;border:1px solid #a68d6c;border-radius:0;background:#fcf5e9;color:#34271d;font:12px Georgia,serif}
-.mbb-roster-controls :focus-visible{outline:2px solid #67452e;outline-offset:2px}
-.mbb-roster-table-scroll{overflow:auto;max-width:100%;border:3px double #93734e;border-radius:0;background:#f8efdf}
-.mbb-roster-table{width:100%;border-collapse:collapse;min-width:400px;font:12px/1.25 Georgia,serif;color:#33251b}
-.mbb-roster-table thead th{background:#e5d0af;color:#563923;text-align:left;padding:9px 10px;font:700 10px Georgia,serif;text-transform:uppercase;letter-spacing:.07em;border-bottom:3px double #8d6e4b}
-.mbb-roster-table tbody tr{border-bottom:1px solid #c6ae8c}
-.mbb-roster-table tbody tr:nth-child(even){background:#ecddc7}
-.mbb-roster-table tbody tr:hover{background:#dfcba9}
+.mbb-roster-controls label{display:flex;flex-direction:column;gap:5px;min-width:0;font:700 10px Georgia,serif;color:#334155;letter-spacing:.025em}
+.mbb-roster-controls input,.mbb-roster-controls select{width:100%;min-width:0;min-height:34px;padding:6px 8px;border:1px solid #94a3b8;border-radius:0;background:#f8fafc;color:#17263a;font:12px Georgia,serif}
+.mbb-roster-controls :focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.mbb-roster-table-scroll{overflow:auto;max-width:100%;border:3px double #64748b;border-radius:0;background:#f8fafc}
+.mbb-roster-table{width:100%;border-collapse:collapse;min-width:400px;font:12px/1.25 Georgia,serif;color:#17263a}
+.mbb-roster-table thead th{background:#e8eef5;color:#334155;text-align:left;padding:9px 10px;font:700 10px Georgia,serif;text-transform:uppercase;letter-spacing:.07em;border-bottom:3px double #64748b}
+.mbb-roster-table tbody tr{border-bottom:1px solid #cbd5e1}
+.mbb-roster-table tbody tr:nth-child(even){background:#e8eef5}
+.mbb-roster-table tbody tr:hover{background:#dbe4ee}
 .mbb-roster-table tbody tr[hidden]{display:none!important}
-.mbb-roster-table td{padding:6px 10px;color:#33251b;white-space:nowrap;vertical-align:middle}
+.mbb-roster-table td{padding:6px 10px;color:#17263a;white-space:nowrap;vertical-align:middle}
 .mbb-roster-person{display:flex;align-items:center;gap:10px;min-width:160px}
-.mbb-roster-person strong{color:#2b2018;font-weight:700}
-.mbb-roster-portrait{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:48px;flex:0 0 44px;overflow:hidden;border:1px solid #9b8061;border-radius:0;background:#e8d7bb}
+.mbb-roster-person strong{color:#17263a;font-weight:700}
+.mbb-roster-portrait{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:48px;flex:0 0 44px;overflow:hidden;border:1px solid #64748b;border-radius:0;background:#e8eef5}
 .mbb-roster-portrait img{width:100%;height:100%;object-fit:cover;z-index:2;filter:saturate(.72)}
-.mbb-roster-portrait i{position:absolute;color:#755c43;font:700 13px Georgia,serif;font-style:normal}
-.mbb-roster-live>.note:last-child{margin:9px 0 0;color:#66513e;font:11px/1.45 Georgia,serif}
+.mbb-roster-portrait i{position:absolute;color:#475569;font:700 13px Georgia,serif;font-style:normal}
+.mbb-roster-live>.note:last-child{margin:9px 0 0;color:#334155;font:11px/1.45 Georgia,serif}
 @media(max-width:600px){
  .mbb-roster-live{padding:9px;min-width:0}
  .mbb-roster-controls{grid-template-columns:1fr 1fr}
@@ -35,7 +35,7 @@
  .mbb-roster-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) 37px 43px 45px;align-items:center;gap:4px;padding:7px 5px;min-width:0}
  .mbb-roster-table tbody td{display:block;min-width:0;width:auto;padding:2px!important;white-space:normal!important;text-align:center;font:700 11px/1.2 Georgia,serif}
  .mbb-roster-table tbody td:first-child{text-align:left}
- .mbb-roster-table tbody td:not(:first-child)::before{display:block;font:700 8px Georgia,serif;letter-spacing:.3px;color:#86654d;margin-bottom:4px}
+ .mbb-roster-table tbody td:not(:first-child)::before{display:block;font:700 8px Georgia,serif;letter-spacing:.3px;color:#475569;margin-bottom:4px}
  .mbb-roster-table tbody td:nth-child(2)::before{content:"NO."}
  .mbb-roster-table tbody td:nth-child(3)::before{content:"POS."}
  .mbb-roster-table tbody td:nth-child(4)::before{content:"CLASS"}

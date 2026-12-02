@@ -22,7 +22,7 @@ body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) a.nba-st
  align-items:center!important;justify-content:flex-start!important;gap:8px!important;
  width:100%!important;min-width:0!important;max-width:100%!important;
  margin:0!important;padding:0!important;position:static!important;transform:none!important;
- color:#30291f!important;text-decoration:none!important;white-space:normal!important;text-align:left!important;
+ color:#17263a!important;text-decoration:none!important;white-space:normal!important;text-align:left!important;
 }
 body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) a.nba-standings-identity>.nba-standings-logo{
  --nba-standings-crest-size:46px;
@@ -46,7 +46,7 @@ body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) a.nba-st
 body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) a.nba-standings-identity>.nba-standings-name{
  display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:100%!important;
  white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;
- font:700 12px/1.25 Georgia,serif!important;color:#30291f!important;text-indent:0!important;
+ font:700 12px/1.25 Georgia,serif!important;color:#17263a!important;text-indent:0!important;
  position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;
 }
 /* Main East/West conference tables: eight columns on desktop. */
@@ -84,16 +84,16 @@ body.nba-newspaper[data-page="standings"] .nba-division-paper .nba-table :is(th,
 /* Conference navigation: one narrow newspaper switch, not two oversized covers. */
 body.nba-newspaper[data-page="conference"] .nba-conference-switch{
  box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;
- max-width:100%;margin:13px 0 17px;border-top:3px double #74614b;border-bottom:3px double #74614b;
+ max-width:100%;margin:13px 0 17px;border-top:3px double #475569;border-bottom:3px double #475569;
 }
 body.nba-newspaper[data-page="conference"] .nba-conference-tab{
  display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;
  text-align:center;padding:11px 8px;font:700 14px/1.3 Georgia,serif;text-decoration:none;
- color:#514535;background:transparent;border-right:1px solid #c6b99e;
+ color:#334155;background:transparent;border-right:1px solid #cbd5e1;
 }
 body.nba-newspaper[data-page="conference"] .nba-conference-tab:last-child{border-right:0}
-body.nba-newspaper[data-page="conference"] .nba-conference-tab.is-current{color:#743d33;background:#ede2ce}
-body.nba-newspaper[data-page="conference"] .nba-conference-tab:hover{background:#e7dbc7}
+body.nba-newspaper[data-page="conference"] .nba-conference-tab.is-current{color:#743d33;background:#f1f5f9}
+body.nba-newspaper[data-page="conference"] .nba-conference-tab:hover{background:#e8eef5}
 @media(max-width:700px){
  body.nba-newspaper[data-page="conference"] .nba-conference-switch{margin:9px 0 12px}
  body.nba-newspaper[data-page="conference"] .nba-conference-tab{font-size:12px;padding:9px 4px}
@@ -103,8 +103,8 @@ body.nba-newspaper[data-page="conference"] .nba-conference-tab:hover{background:
 /* Division register and conference division desks: source-owned, responsive newspaper ledgers. */
 body.nba-newspaper[data-page="standings"] .nba-division-ledger{
  box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;
- margin:12px 0 4px;border-top:3px double #82725a;border-bottom:3px double #82725a;
- color:#30291f;background:#f8f2e7;
+ margin:12px 0 4px;border-top:3px double #64748b;border-bottom:3px double #64748b;
+ color:#17263a;background:#f8fafc;
 }
 body.nba-newspaper[data-page="standings"] .nba-division-ledger-head,
 body.nba-newspaper[data-page="standings"] .nba-division-ledger-row{
@@ -113,11 +113,11 @@ body.nba-newspaper[data-page="standings"] .nba-division-ledger-row{
  padding:8px 10px;
 }
 body.nba-newspaper[data-page="standings"] .nba-division-ledger-head{
- border-bottom:2px solid #73634d;text-transform:uppercase;letter-spacing:.035em;
- font:700 11px/1.2 Georgia,serif;background:#eee4d2;
+ border-bottom:2px solid #475569;text-transform:uppercase;letter-spacing:.035em;
+ font:700 11px/1.2 Georgia,serif;background:#f1f5f9;
 }
 body.nba-newspaper[data-page="standings"] .nba-division-ledger-row{
- min-height:62px;border-bottom:1px solid #c8baa2;
+ min-height:62px;border-bottom:1px solid #cbd5e1;
 }
 body.nba-newspaper[data-page="standings"] .nba-division-ledger-row:last-child{border-bottom:0}
 body.nba-newspaper[data-page="standings"] .nba-division-ledger-head>span:not(:first-child),
@@ -131,17 +131,17 @@ body.nba-newspaper[data-page="conference"] .nba-division-desk{
  box-sizing:border-box;min-width:0;max-width:100%;padding:10px 12px;
 }
 body.nba-newspaper[data-page="conference"] .nba-division-desk h3{
- padding:0 0 8px;margin:0 0 4px;border-bottom:3px double #74644d;
+ padding:0 0 8px;margin:0 0 4px;border-bottom:3px double #475569;
  font:700 20px/1.2 Georgia,serif;
 }
 body.nba-newspaper[data-page="conference"] .nba-division-desk-row{
  display:grid;grid-template-columns:22px minmax(0,1fr) 80px;gap:8px;
  align-items:center;box-sizing:border-box;min-width:0;max-width:100%;
- padding:9px 1px;border-bottom:1px solid #c9bca5;
+ padding:9px 1px;border-bottom:1px solid #dbe4ee;
 }
 body.nba-newspaper[data-page="conference"] .nba-division-desk-row:last-child{border-bottom:0}
 body.nba-newspaper[data-page="conference"] .nba-division-desk-seed{
- font:700 14px/1 Georgia,serif;color:#675744;text-align:center;
+ font:700 14px/1 Georgia,serif;color:#475569;text-align:center;
 }
 body.nba-newspaper[data-page="conference"] .nba-division-desk-team{min-width:0;max-width:100%}
 body.nba-newspaper[data-page="conference"] .nba-division-desk-figures{
@@ -151,7 +151,7 @@ body.nba-newspaper[data-page="conference"] .nba-division-desk-record{
  display:block;font:700 21px/1 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 body.nba-newspaper[data-page="conference"] .nba-division-desk-rating{
- display:block;font:400 11px/1.25 Georgia,serif;color:#625846;white-space:nowrap;
+ display:block;font:400 11px/1.25 Georgia,serif;color:#475569;white-space:nowrap;
 }
 @media(max-width:700px){
  body.nba-newspaper[data-page="standings"] .nba-division-ledger-head,
@@ -179,8 +179,8 @@ body.nba-newspaper[data-page="conference"] .nba-division-desk-rating{
 
 /* Standings rank belongs in its own small engraved plate, not an entire filled cell. */
 body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) .nba-table tbody td.nba-standing-place-cell{
- background:transparent!important;color:#4f3828!important;
- border:0!important;border-bottom:1px solid #b7a88e!important;
+ background:transparent!important;color:#334155!important;
+ border:0!important;border-bottom:1px solid #cbd5e1!important;
  outline:none!important;padding:6px 5px!important;
  text-align:center!important;vertical-align:middle;
  width:52px;min-width:52px;
@@ -188,15 +188,15 @@ body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) .nba-tab
 body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) .nba-table tbody td.nba-standing-place-cell .nba-standing-place{
  box-sizing:border-box;display:inline-grid;place-items:center;
  width:34px;height:34px;min-width:34px;min-height:34px;
- background:#f3e7d2;color:#643e2b;
- border:3px double #8d6e53;outline:1px solid #c2af93;outline-offset:2px;
+ background:#f1f5f9;color:#334155;
+ border:3px double #64748b;outline:1px solid #cbd5e1;outline-offset:2px;
  border-radius:0;font:700 14px/1 Georgia,serif;box-shadow:none;
 }
 body.nba-newspaper[data-page="standings"] .nba-table tbody tr{
- background:#fbf5e9!important;
+ background:#f8fafc!important;
 }
-body.nba-newspaper[data-page="standings"] .nba-table tbody tr:nth-child(even){background:#f1e7d7!important}
-body.nba-newspaper[data-page="standings"] .nba-table tbody td{border-bottom:1px solid #b7a88e}
+body.nba-newspaper[data-page="standings"] .nba-table tbody tr:nth-child(even){background:#f1f5f9!important}
+body.nba-newspaper[data-page="standings"] .nba-table tbody td{border-bottom:1px solid #cbd5e1}
 @media(max-width:700px){
  body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) .nba-table tbody td.nba-standing-place-cell{
   width:38px!important;min-width:38px!important;padding:6px 3px!important;

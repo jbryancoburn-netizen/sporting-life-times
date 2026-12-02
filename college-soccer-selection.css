@@ -5,16 +5,16 @@
 
 /* NCAA selection showcase: club crests and compact editorial bracket cards */
 .cs-selection-summary{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.cs-selection-metric{background:#111;color:#fff;border:0;border-top:4px solid #b39a5d;padding:15px 8px;text-align:center}
+.cs-selection-metric{background:#111;color:#fff;border:0;border-top:4px solid #94a3b8;padding:15px 8px;text-align:center}
 .cs-selection-metric strong{font-size:clamp(19px,3vw,34px);font-variant-numeric:tabular-nums}
 .cs-selection-metric span{color:#dadada}
 .cs-selection-modes{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#111;border:1px solid #111}
-.cs-selection-modes button{border:0;background:#f2f0eb;font-size:clamp(10px,1.3vw,13px);line-height:1.35;min-height:51px}
-.cs-selection-modes button.active{background:#b39a5d;color:#111}
-.ncaa-bracket-quadrant{background:linear-gradient(180deg,#f9f7f2,#fff 70%);border:1px solid #dad6ca;border-top:5px solid #111;padding:17px;margin:21px 0}
+.cs-selection-modes button{border:0;background:#f8fafc;font-size:clamp(10px,1.3vw,13px);line-height:1.35;min-height:51px}
+.cs-selection-modes button.active{background:#94a3b8;color:#111}
+.ncaa-bracket-quadrant{background:linear-gradient(180deg,#f8fafc,#fff 70%);border:1px solid #e8eef5;border-top:5px solid #111;padding:17px;margin:21px 0}
 .ncaa-bracket-pods{gap:15px}
-.ncaa-bracket-pod{background:#fff;border:1px solid #dedbd3;border-radius:4px;box-shadow:0 4px 15px rgba(0,0,0,.07);padding:13px}
-.ncaa-bracket-pod>strong{color:#686451;border-bottom:1px solid #dedbd3;padding-bottom:7px;letter-spacing:.09em}
+.ncaa-bracket-pod{background:#fff;border:1px solid #e8eef5;border-radius:4px;box-shadow:0 4px 15px rgba(0,0,0,.07);padding:13px}
+.ncaa-bracket-pod>strong{color:#475569;border-bottom:1px solid #e8eef5;padding-bottom:7px;letter-spacing:.09em}
 .ncaa-school-row{display:flex;align-items:center;gap:11px;min-height:48px;padding:7px 4px}
 .ncaa-school-row.ncaa-bracket-team{font:inherit}
 .ncaa-school-crest{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #e6e3da;border-radius:50%;background:#f5f5f1;color:#777;font:700 12px Arial,sans-serif;position:relative;overflow:hidden}
@@ -23,28 +23,28 @@
 .ncaa-school-meta strong{font:700 14px Georgia,serif;overflow-wrap:anywhere;line-height:1.1}
 .ncaa-school-meta small{font:700 9px Arial,sans-serif;color:#777;letter-spacing:.04em}
 .ncaa-bracket-advance{background:#171717;color:#fafafa;font-size:10px;padding:9px;letter-spacing:.04em}
-.ncaa-bracket-path{background:#f0ede5;border-left:4px solid #b39a5d}
-.ncaa-bracket-finish{background:#151515;color:#fff;border:5px double #b39a5d;padding:27px 15px}
-.ncaa-bracket-finish h3{color:#d5bd80}
+.ncaa-bracket-path{background:#f1f5f9;border-left:4px solid #94a3b8}
+.ncaa-bracket-finish{background:#151515;color:#fff;border:5px double #94a3b8;padding:27px 15px}
+.ncaa-bracket-finish h3{color:#dbe4ee}
 @media(max-width:780px){.cs-selection-summary{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.cs-selection-summary{grid-template-columns:repeat(2,1fr)}.ncaa-bracket-pods{grid-template-columns:1fr}.ncaa-bracket-quadrant{padding:11px}.ncaa-school-crest{width:33px;height:33px;flex-basis:33px}}
 
 /* Bracket geometry: first-round matches feed indented second-round games. */
 .ncaa-bracket-pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:31px;position:relative;padding:12px;overflow:visible}
 .ncaa-round-one,.ncaa-round-two{min-width:0;display:flex;flex-direction:column;gap:5px;position:relative}
-.ncaa-round-one>strong,.ncaa-round-two>strong{font:700 10px Arial,sans-serif;letter-spacing:.06em;color:#615b4f;padding:5px 0}
-.ncaa-round-two{margin-left:12px;border-left:3px solid #b39a5d;padding:11px 0 11px 13px;background:#f7f5f0}
-.ncaa-round-one:after{content:"";position:absolute;top:50%;left:100%;width:43px;border-top:2px solid #a99d80;z-index:1}
-.ncaa-round-two:before{content:"";position:absolute;left:-14px;top:50%;height:2px;width:13px;background:#a99d80}
-.ncaa-round-one .ncaa-school-row,.ncaa-round-two .ncaa-school-row{background:#fff;margin:0 5px;border:1px solid #e5e1da;padding:7px}
+.ncaa-round-one>strong,.ncaa-round-two>strong{font:700 10px Arial,sans-serif;letter-spacing:.06em;color:#475569;padding:5px 0}
+.ncaa-round-two{margin-left:12px;border-left:3px solid #94a3b8;padding:11px 0 11px 13px;background:#f8fafc}
+.ncaa-round-one:after{content:"";position:absolute;top:50%;left:100%;width:43px;border-top:2px solid #94a3b8;z-index:1}
+.ncaa-round-two:before{content:"";position:absolute;left:-14px;top:50%;height:2px;width:13px;background:#94a3b8}
+.ncaa-round-one .ncaa-school-row,.ncaa-round-two .ncaa-school-row{background:#fff;margin:0 5px;border:1px solid #e8eef5;padding:7px}
 .ncaa-round-two .ncaa-bracket-advance{margin:4px 5px}
-@media(max-width:750px){.ncaa-bracket-pod{grid-template-columns:1fr;gap:20px}.ncaa-round-one:after{top:auto;bottom:-12px;left:24px;width:2px;height:12px;border-top:0;border-left:2px solid #a99d80}.ncaa-round-two{margin-left:25px}.ncaa-round-two:before{left:-23px;top:20px;width:22px}}
+@media(max-width:750px){.ncaa-bracket-pod{grid-template-columns:1fr;gap:20px}.ncaa-round-one:after{top:auto;bottom:-12px;left:24px;width:2px;height:12px;border-top:0;border-left:2px solid #94a3b8}.ncaa-round-two{margin-left:25px}.ncaa-round-two:before{left:-23px;top:20px;width:22px}}
 
-.ncaa-selection-comparison{border-top:5px solid #b49b62;border-bottom:2px solid #111;padding:20px 0;margin:20px 0 24px}
+.ncaa-selection-comparison{border-top:5px solid #94a3b8;border-bottom:2px solid #111;padding:20px 0;margin:20px 0 24px}
 .ncaa-selection-comparison h2{font:700 23px Georgia,serif;letter-spacing:.03em;margin:0 0 12px}
 .ncaa-selection-compare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .ncaa-selection-compare-metric{padding:16px;background:#151515;color:#fff}
-.ncaa-selection-compare-metric strong{display:block;font:700 30px Georgia,serif;color:#cfb77c}
+.ncaa-selection-compare-metric strong{display:block;font:700 30px Georgia,serif;color:#cbd5e1}
 .ncaa-selection-compare-metric span{font:700 10px Arial,sans-serif;letter-spacing:.07em}
 .ncaa-selection-compare-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
 .ncaa-selection-compare-lists h3{font:700 13px Arial,sans-serif;letter-spacing:.08em}
@@ -64,7 +64,7 @@
  background:transparent!important;
 }
 #ncaa-selection-forecast .ncaa-selection-compare-lists>section>h3{
- margin:0 0 8px!important;padding:9px 0!important;border-bottom:3px solid #b39a5d!important;
+ margin:0 0 8px!important;padding:9px 0!important;border-bottom:3px solid #94a3b8!important;
  font:800 13px/1.3 Arial,sans-serif!important;letter-spacing:.075em!important;
  color:#1a3029!important;
 }
@@ -116,19 +116,19 @@
 }
 
 /* Tournament winner status and clearer reading order */
-.cs-aq-ledger{padding:17px;margin:22px 0;border:3px double #3e3830;background:#fcfbf7}
+.cs-aq-ledger{padding:17px;margin:22px 0;border:3px double #334155;background:#ffffff}
 .cs-aq-ledger h2{font:700 20px Georgia,serif}
 .cs-aq-legend{font:12px/1.5 Georgia,serif}
 .cs-aq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px}
-.cs-aq-card{padding:12px;border:1px solid #aaa49a;display:flex;flex-direction:column;gap:7px;background:#fff;min-width:0}
+.cs-aq-card{padding:12px;border:1px solid #cbd5e1;display:flex;flex-direction:column;gap:7px;background:#fff;min-width:0}
 .cs-aq-card h3{font:700 14px Georgia,serif;margin:0}.cs-aq-card h3 a{color:inherit}
 .cs-aq-status{font:700 10px Arial,sans-serif}.cs-aq-team{font:700 18px Georgia,serif}
 .cs-aq-card>a{font:12px Georgia,serif}
 .cs-aq-confirmed{border-left:5px solid #315a40}.cs-aq-confirmed .cs-aq-status{color:#26523b}
-.cs-aq-projected{border-left:5px solid #aa956d}.cs-aq-projected .cs-aq-status{color:#735b30}
+.cs-aq-projected{border-left:5px solid #94a3b8}.cs-aq-projected .cs-aq-status{color:#475569}
 .ncaa-region-jump{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
-.ncaa-region-jump a{padding:9px 12px;border:1px solid #6c6354;font:700 12px Arial,sans-serif;text-decoration:none;color:#222;background:#f1eee7}
-.ncaa-round-guide{font:italic 13px Georgia,serif}.ncaa-bracket-pod{border-left:4px solid #625840}
+.ncaa-region-jump a{padding:9px 12px;border:1px solid #475569;font:700 12px Arial,sans-serif;text-decoration:none;color:#222;background:#f1f5f9}
+.ncaa-round-guide{font:italic 13px Georgia,serif}.ncaa-bracket-pod{border-left:4px solid #475569}
 .ncaa-bracket-advance{display:block;font:700 11px/1.4 Georgia,serif}
 .ncaa-bracket-finish>strong{display:block;margin:7px 0 16px;font:700 14px Georgia,serif}
 @media(max-width:700px){.cs-aq-grid{grid-template-columns:1fr 1fr}.ncaa-bracket-pod{grid-template-columns:1fr;gap:9px}.ncaa-round-one:after{display:none}.ncaa-round-two{margin-left:5px}}

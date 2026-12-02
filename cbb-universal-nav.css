@@ -1,31 +1,31 @@
 /* Canonical compact college basketball navigation. One layout, all CBB desks. */
-nav.cbb-universal-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;overflow:visible!important;height:auto!important;max-height:none!important;width:100%!important;padding:10px 16px!important;margin:0 auto 14px!important;box-sizing:border-box!important;background:#fbf6eb!important;border-top:2px solid #26221b!important;border-bottom:3px double #26221b!important;font-family:Georgia,'Times New Roman',serif!important}
-nav.cbb-universal-nav a{display:inline-block!important;padding:2px 0!important;color:#29241e!important;text-decoration:none!important;background:none!important;border:0!important;box-shadow:none!important;font:700 13px/1.25 Georgia,'Times New Roman',serif!important;white-space:nowrap!important;letter-spacing:0!important;text-transform:none!important}
+nav.cbb-universal-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;flex-wrap:wrap!important;overflow:visible!important;height:auto!important;max-height:none!important;width:100%!important;padding:10px 16px!important;margin:0 auto 14px!important;box-sizing:border-box!important;background:#f8fafc!important;border-top:2px solid #17263a!important;border-bottom:3px double #17263a!important;font-family:Georgia,'Times New Roman',serif!important}
+nav.cbb-universal-nav a{display:inline-block!important;padding:2px 0!important;color:#17263a!important;text-decoration:none!important;background:none!important;border:0!important;box-shadow:none!important;font:700 13px/1.25 Georgia,'Times New Roman',serif!important;white-space:nowrap!important;letter-spacing:0!important;text-transform:none!important}
 nav.cbb-universal-nav a:first-child,nav.cbb-universal-nav a[href="ncaam.html#teams"]{color:#853a30!important}
 nav.cbb-universal-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:4px!important}
 nav.cbb-universal-nav a:hover,nav.cbb-universal-nav a:focus-visible{color:#853a30!important;text-decoration:underline!important}
 @media(max-width:900px){nav.cbb-universal-nav{justify-content:flex-start!important;gap:9px 17px!important;padding:9px 12px!important}nav.cbb-universal-nav a{font-size:12px!important}}
 
 nav.cbb-universal-nav .cbb-rank-menu{position:relative;display:inline-block;align-self:center;z-index:20}
-nav.cbb-universal-nav .cbb-rank-trigger,nav.cbb-universal-nav .cbb-find-btn{list-style:none;cursor:pointer;color:#29241e!important;font:700 13px/1.25 Georgia,serif!important;padding:2px 0;background:transparent;border:0;white-space:nowrap}
+nav.cbb-universal-nav .cbb-rank-trigger,nav.cbb-universal-nav .cbb-find-btn{list-style:none;cursor:pointer;color:#17263a!important;font:700 13px/1.25 Georgia,serif!important;padding:2px 0;background:transparent;border:0;white-space:nowrap}
 nav.cbb-universal-nav .cbb-rank-trigger::after{content:" ▾";font-size:10px}
 
-body>.cbb-rank-links{position:fixed;display:grid;min-width:174px;padding:7px;background:#f5ebd7;border:3px double #76583a;box-shadow:3px 4px 0 #d5c1a2;z-index:2147483640;box-sizing:border-box}body>.cbb-rank-links[hidden]{display:none!important}
-body>.cbb-rank-links a{padding:6px 9px!important;border-bottom:1px solid #c6b08e!important;font-size:12px!important}
+body>.cbb-rank-links{position:fixed;display:grid;min-width:174px;padding:7px;background:#f1f5f9;border:3px double #475569;box-shadow:3px 4px 0 #dbe4ee;z-index:2147483640;box-sizing:border-box}body>.cbb-rank-links[hidden]{display:none!important}
+body>.cbb-rank-links a{padding:6px 9px!important;border-bottom:1px solid #cbd5e1!important;font-size:12px!important}
 body>.cbb-rank-links a:last-child{border-bottom:0!important}
 nav.cbb-universal-nav .cbb-find-btn{color:#853a30!important;text-decoration:underline;text-underline-offset:4px}
-#cbb-team-finder{border:5px double #785b3b;background:#f4ead8;color:#302218;padding:17px;max-width:min(95vw,540px);width:100%;max-height:80vh;font:13px Georgia,serif}
-#cbb-team-finder::backdrop{background:rgba(37,27,17,.6)}
-#cbb-team-finder .cbb-find-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #987b55;margin-bottom:12px;padding-bottom:7px;font:800 24px Georgia,serif}
+#cbb-team-finder{border:5px double #475569;background:#f1f5f9;color:#17263a;padding:17px;max-width:min(95vw,540px);width:100%;max-height:80vh;font:13px Georgia,serif}
+#cbb-team-finder::backdrop{background:rgba(15,23,42,.6)}
+#cbb-team-finder .cbb-find-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #64748b;margin-bottom:12px;padding-bottom:7px;font:800 24px Georgia,serif}
 #cbb-team-finder .cbb-find-head button{background:none;border:0;font:28px Georgia,serif;cursor:pointer}
 #cbb-team-finder label{display:block;margin-bottom:6px;font-weight:700}
-#cbb-team-finder input{width:100%;padding:10px;background:#fff8ea;border:1px solid #9b7e59;border-radius:0;color:#302218}
+#cbb-team-finder input{width:100%;padding:10px;background:#ffffff;border:1px solid #64748b;border-radius:0;color:#17263a}
 #cbb-team-finder .cbb-find-results{display:grid;max-height:44vh;overflow:auto;margin-top:10px}
-#cbb-team-finder .cbb-find-results a{padding:8px 5px;border-bottom:1px solid #d1bfa3;color:#31251b;text-decoration:none}
-#cbb-team-finder .cbb-find-results a:hover{background:#e7d5ba;text-decoration:underline}
+#cbb-team-finder .cbb-find-results a{padding:8px 5px;border-bottom:1px solid #dbe4ee;color:#17263a;text-decoration:none}
+#cbb-team-finder .cbb-find-results a:hover{background:#e8eef5;text-decoration:underline}
 @media(max-width:900px){nav.cbb-universal-nav .cbb-rank-menu>summary,nav.cbb-universal-nav .cbb-find-btn{font-size:12px!important}}
 
-body>.cbb-rank-links a{display:block;color:#2e251c;text-decoration:none;font:700 13px/1.35 Georgia,serif;padding:9px 12px!important}body>.cbb-rank-links a:hover,body>.cbb-rank-links a:focus-visible{background:#e1cfb4;color:#853a30;text-decoration:underline}nav.cbb-universal-nav .cbb-rank-trigger:hover,nav.cbb-universal-nav .cbb-rank-trigger:focus-visible{color:#853a30!important;text-decoration:underline}
+body>.cbb-rank-links a{display:block;color:#17263a;text-decoration:none;font:700 13px/1.35 Georgia,serif;padding:9px 12px!important}body>.cbb-rank-links a:hover,body>.cbb-rank-links a:focus-visible{background:#dbe4ee;color:#853a30;text-decoration:underline}nav.cbb-universal-nav .cbb-rank-trigger:hover,nav.cbb-universal-nav .cbb-rank-trigger:focus-visible{color:#853a30!important;text-decoration:underline}
 
 /* Mobile college-basketball navigation is an expandable newspaper index, not a wrapping link wall. */
 .cbb-mobile-toolbar{display:contents}
@@ -35,18 +35,18 @@ body>.cbb-rank-links a{display:block;color:#2e251c;text-decoration:none;font:700
   .cbb-mobile-toolbar .cbb-gender-bar{display:flex;align-items:center;justify-content:flex-start;gap:0;margin:0!important;flex-wrap:nowrap}
   .cbb-mobile-toolbar .cbb-gender-label{display:none!important}
   .cbb-mobile-toolbar .cbb-gender-option{display:inline-block;padding:9px 13px!important;font:700 11px/1.2 Georgia,serif!important;letter-spacing:.5px}
-  .cbb-mobile-nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:120px;min-height:38px;max-width:50%;padding:7px 10px;border:1px solid #856e52;background:#f5e9d4;color:#33271c;font:700 13px/1.2 Georgia,serif;text-align:center;cursor:pointer;border-radius:0}
+  .cbb-mobile-nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:120px;min-height:38px;max-width:50%;padding:7px 10px;border:1px solid #64748b;background:#f1f5f9;color:#17263a;font:700 13px/1.2 Georgia,serif;text-align:center;cursor:pointer;border-radius:0}
   .cbb-mobile-nav-toggle:focus-visible{outline:2px solid #873b2c;outline-offset:2px}
   .cbb-menu-icon{font:18px/1 Arial,sans-serif}
   .cbb-menu-chevron{font:17px/1 Georgia,serif}
   nav.cbb-universal-nav.cbb-mobile-enhanced:not(.is-mobile-open){display:none!important}
-  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;max-height:none!important;overflow:visible!important;padding:4px!important;margin:0 0 13px!important;background:#f6eddb!important;border:2px double #745c40!important}
+  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:0!important;max-height:none!important;overflow:visible!important;padding:4px!important;margin:0 0 13px!important;background:#f1f5f9!important;border:2px double #475569!important}
   nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>a,
   nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>.cbb-rank-menu,
-  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>.cbb-find-btn{display:flex!important;align-items:center!important;min-width:0!important;min-height:46px!important;box-sizing:border-box!important;padding:9px 10px!important;margin:0!important;border:0!important;border-bottom:1px solid #cfbba0!important;border-right:1px solid #cfbba0!important;color:#31261c!important;font:700 12px/1.3 Georgia,serif!important;text-decoration:none!important;white-space:normal!important;text-align:left!important}
+  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>.cbb-find-btn{display:flex!important;align-items:center!important;min-width:0!important;min-height:46px!important;box-sizing:border-box!important;padding:9px 10px!important;margin:0!important;border:0!important;border-bottom:1px solid #dbe4ee!important;border-right:1px solid #dbe4ee!important;color:#17263a!important;font:700 12px/1.3 Georgia,serif!important;text-decoration:none!important;white-space:normal!important;text-align:left!important}
   nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open .cbb-rank-trigger{width:100%;min-height:30px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0!important;font:700 12px/1.3 Georgia,serif!important;text-align:left}
-  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>a[aria-current="page"]{color:#813f2b!important;text-decoration:underline!important;text-underline-offset:3px!important}
-  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>.cbb-find-btn{color:#813f2b!important}
+  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>a[aria-current="page"]{color:#334155!important;text-decoration:underline!important;text-underline-offset:3px!important}
+  nav.cbb-universal-nav.cbb-mobile-enhanced.is-mobile-open>.cbb-find-btn{color:#334155!important}
 }
 @media(max-width:365px){
   .cbb-mobile-toolbar .cbb-gender-option{padding:9px 10px!important}
@@ -55,9 +55,9 @@ body>.cbb-rank-links a{display:block;color:#2e251c;text-decoration:none;font:700
 
 /* Edition control lives within the paper's navigation, not above the masthead. */
 nav.cbb-universal-nav .cbb-edition-switch{display:inline-flex;align-items:center;gap:0;flex:0 0 auto;margin:0 12px 0 0!important;font:700 12px Georgia,serif;letter-spacing:0}
-nav.cbb-universal-nav .cbb-edition-switch a,.cbb-mobile-toolbar .cbb-edition-switch a{display:inline-block!important;padding:5px 9px!important;border:1px solid #89745c!important;color:#302419!important;background:transparent!important;text-decoration:none!important;font:700 12px Georgia,serif!important}
+nav.cbb-universal-nav .cbb-edition-switch a,.cbb-mobile-toolbar .cbb-edition-switch a{display:inline-block!important;padding:5px 9px!important;border:1px solid #64748b!important;color:#17263a!important;background:transparent!important;text-decoration:none!important;font:700 12px Georgia,serif!important}
 nav.cbb-universal-nav .cbb-edition-switch a+a,.cbb-mobile-toolbar .cbb-edition-switch a+a{border-left:0!important}
-nav.cbb-universal-nav .cbb-edition-switch a.is-active,.cbb-mobile-toolbar .cbb-edition-switch a.is-active{background:#413025!important;color:#f8efdc!important}
+nav.cbb-universal-nav .cbb-edition-switch a.is-active,.cbb-mobile-toolbar .cbb-edition-switch a.is-active{background:#17263a!important;color:#f8fafc!important}
 @media(max-width:760px){.cbb-mobile-toolbar .cbb-edition-switch{display:inline-flex!important;margin:0!important;flex-shrink:0}}
 
 /* Shared edition switch: explicit contrast on both mobile and desktop.
@@ -66,8 +66,8 @@ body nav.cbb-universal-nav .cbb-edition-switch a.cbb-gender-option,
 body .cbb-mobile-toolbar .cbb-edition-switch a.cbb-gender-option,
 body nav.cbb-universal-nav .cbb-edition-switch a.cbb-gender-option:visited,
 body .cbb-mobile-toolbar .cbb-edition-switch a.cbb-gender-option:visited{
- background:#f5e9d4!important;
- color:#302419!important;
+ background:#f1f5f9!important;
+ color:#17263a!important;
  -webkit-text-fill-color:#302419!important;
  text-shadow:none!important;
  opacity:1!important;
@@ -76,10 +76,10 @@ body nav.cbb-universal-nav .cbb-edition-switch a.cbb-gender-option.is-active,
 body .cbb-mobile-toolbar .cbb-edition-switch a.cbb-gender-option.is-active,
 body nav.cbb-universal-nav .cbb-edition-switch a.cbb-gender-option[aria-current="page"],
 body .cbb-mobile-toolbar .cbb-edition-switch a.cbb-gender-option[aria-current="page"]{
- background:#413025!important;
- color:#fff7e9!important;
+ background:#17263a!important;
+ color:#f8fafc!important;
  -webkit-text-fill-color:#fff7e9!important;
  text-shadow:none!important;
  opacity:1!important;
 }
-body .cbb-edition-switch a.cbb-gender-option:focus-visible{outline:2px solid #813f2b!important;outline-offset:2px}
+body .cbb-edition-switch a.cbb-gender-option:focus-visible{outline:2px solid #2563eb!important;outline-offset:2px}

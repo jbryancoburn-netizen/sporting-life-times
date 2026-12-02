@@ -1,5 +1,5 @@
 /* THE PITCH — NCAA soccer newspaper. Deliberate editorial hierarchy; no extra crest rings. */
-body[data-league="college-soccer"]{--pitch-ink:#142920;--pitch-paper:#f8f7f1;--pitch-line:#c5c9bc;--pitch-gold:#d0a553;background:#ecece4!important;color:var(--pitch-ink)}
+body[data-league="college-soccer"]{--pitch-ink:#142920;--pitch-paper:#f8fafc;--pitch-line:#c5c9bc;--pitch-gold:#d0a553;background:#ecece4!important;color:var(--pitch-ink)}
 body[data-league="college-soccer"] .league-hub{background:var(--pitch-paper)!important;max-width:1350px!important}
 body[data-league="college-soccer"] .hub-nav{background:transparent!important;border:0!important;border-block:1px solid #bcc9bd!important;padding:7px 0!important;margin:0 0 13px!important;gap:6px!important;box-shadow:none!important}
 body[data-league="college-soccer"] .hub-nav a{background:#e6ede6!important;border:1px solid #cbd8cb!important;color:#16483c!important;font:800 10px/1.35 Arial,sans-serif!important;padding:9px 11px!important;text-transform:uppercase!important}
@@ -8,30 +8,30 @@ body[data-league="college-soccer"] .soccer-visual-edition.cs-pitch-hero{position
 body[data-league="college-soccer"] .cs-pitch-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.27;background:repeating-linear-gradient(90deg,transparent 0 64px,rgba(255,255,255,.027) 64px 128px);pointer-events:none}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-field{position:absolute;right:-20px;top:-30px;width:min(58%,530px);height:auto;color:#edf4d5;opacity:.12;transform:rotate(-10deg);pointer-events:none;z-index:-1}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-copy{position:relative;z-index:1;min-width:0}
-body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-eyebrow{display:block;font:800 11px/1.35 Arial,sans-serif!important;letter-spacing:.18em;color:#d9c88e!important}
-body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-eyebrow span{color:#d8b36c!important}
-body[data-league="college-soccer"] .cs-hero-rule{width:62px;height:2px;background:#d5b265;margin:10px 0}
+body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-eyebrow{display:block;font:800 11px/1.35 Arial,sans-serif!important;letter-spacing:.18em;color:#dbe4ee!important}
+body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-eyebrow span{color:#cbd5e1!important}
+body[data-league="college-soccer"] .cs-hero-rule{width:62px;height:2px;background:#cbd5e1;margin:10px 0}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-copy h2{font:700 clamp(42px,5.5vw,78px)/.88 Georgia,serif!important;letter-spacing:-.06em!important;margin:13px 0 12px!important;max-width:none!important;color:#fff!important;text-wrap:balance}
-body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-copy h2 em{color:#f5d28e;font-style:italic;font-weight:400}
+body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-copy h2 em{color:#e8eef5;font-style:italic;font-weight:400}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-copy>p{color:#ddeadd!important;font:15px/1.43 Georgia,serif!important;max-width:550px!important;margin:0 0 17px!important}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-links{display:flex!important;gap:8px!important;flex-wrap:wrap!important}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-links a{color:#fff!important;border:1px solid #83a597!important;border-radius:2px;padding:8px 9px!important;font:800 10px Arial,sans-serif!important;letter-spacing:.04em;text-decoration:none!important;background:#ffffff12}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside{position:relative;z-index:1;border:1px solid #7da090!important;padding:18px!important;background:#061d1a61!important;display:flex!important;gap:12px!important;justify-content:center;align-self:stretch}
-body[data-league="college-soccer"] .cs-hero-aside-kicker{color:#e4c887!important;font:800 10px/1.4 Arial,sans-serif!important;letter-spacing:.1em!important}
+body[data-league="college-soccer"] .cs-hero-aside-kicker{color:#dbe4ee!important;font:800 10px/1.4 Arial,sans-serif!important;letter-spacing:.1em!important}
 body[data-league="college-soccer"] .cs-hero-aside-numbers{display:flex;align-items:end;gap:22px}
 body[data-league="college-soccer"] .cs-hero-aside-numbers>strong{color:#fff;font:800 74px/.85 Georgia,serif!important;letter-spacing:-.08em}
 body[data-league="college-soccer"] .cs-hero-aside-numbers>div{display:flex;flex-direction:column;gap:5px}
 body[data-league="college-soccer"] .cs-hero-aside-numbers b{font:800 27px/.95 Georgia,serif}
 body[data-league="college-soccer"] .cs-hero-aside-numbers small{color:#cbded4;font:800 9px/1.3 Arial,sans-serif!important;letter-spacing:.08em;max-width:100px}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside p{font:11px/1.4 Georgia,serif!important;color:#c8d7ce!important;margin:0!important}
-body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside a{background:#e8cc8c!important;color:#0d312a!important;text-align:center!important;padding:10px 7px!important;margin:0!important;font:800 10px/1.3 Arial,sans-serif!important}
+body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside a{background:#dbe4ee!important;color:#0d312a!important;text-align:center!important;padding:10px 7px!important;margin:0!important;font:800 10px/1.3 Arial,sans-serif!important}
 body[data-league="college-soccer"] #cs-current-scoreboard.cs-pitch-board{background:#fff!important;color:var(--pitch-ink)!important;border:1px solid #c6cec1!important;border-top:5px solid #214f3e!important;padding:0!important;margin:12px 0 17px!important;box-shadow:0 5px 17px #1329200d!important}
-body[data-league="college-soccer"] .cs-pitch-board-kicker{display:flex;justify-content:space-between;gap:6px;background:#0c332b;color:#e3d9b7;padding:10px 16px;font:800 10px/1.25 Arial,sans-serif;letter-spacing:.12em}
+body[data-league="college-soccer"] .cs-pitch-board-kicker{display:flex;justify-content:space-between;gap:6px;background:#0c332b;color:#e8eef5;padding:10px 16px;font:800 10px/1.25 Arial,sans-serif;letter-spacing:.12em}
 body[data-league="college-soccer"] .cs-pitch-board-header{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 16px 0}
 body[data-league="college-soccer"] .cs-pitch-eyebrow{color:#59806c;font:800 9px Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;margin:0 0 3px}
 body[data-league="college-soccer"] .cs-pitch-board-header h2{color:#143f32;font:800 clamp(23px,2.8vw,38px)/1.08 Georgia,serif;margin:0!important;letter-spacing:-.045em}
 body[data-league="college-soccer"] .cs-pitch-count{display:flex;align-items:center;gap:8px;border:1px solid #d1d8cf;background:#f4f5f0;flex-shrink:0;padding:7px 10px;max-width:152px}
-body[data-league="college-soccer"] .cs-pitch-count.is-active{border-color:#dbb5ac;background:#fff6f1}
+body[data-league="college-soccer"] .cs-pitch-count.is-active{border-color:#dbe4ee;background:#f8fafc}
 body[data-league="college-soccer"] .cs-pitch-count b{color:#a2382b;font:800 29px/.9 Georgia,serif}
 body[data-league="college-soccer"] .cs-pitch-count span{color:#6e746b;font:800 9px/1.2 Arial,sans-serif;letter-spacing:.04em}
 body[data-league="college-soccer"] .cs-pitch-freshness{color:#616f65;font:11px/1.4 Arial,sans-serif!important;padding:9px 16px 12px!important;margin:0!important}
@@ -41,8 +41,8 @@ body[data-league="college-soccer"] .cs-pitch-tab.is-selected{color:#0d4233;borde
 body[data-league="college-soccer"] .cs-pitch-tab:disabled{opacity:.38;cursor:not-allowed}
 body[data-league="college-soccer"] .cs-pitch-match-strip{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:4px 16px 13px;scrollbar-color:#c2cbbf transparent}
 body[data-league="college-soccer"] .cs-pitch-match{display:flex;flex-direction:column;flex:0 0 min(310px,83vw);scroll-snap-align:start;min-width:0;border:1px solid #d4ded4;border-top:3px solid #3d7862;color:#203c32!important;text-decoration:none!important;background:linear-gradient(180deg,#f5f8f3,#fff 82%);padding:12px 12px 9px;transition:box-shadow .15s}
-body[data-league="college-soccer"] .cs-pitch-match.is-live{border-top-color:#bb4d34;background:linear-gradient(180deg,#fff6f1,#fff 90%)}
-body[data-league="college-soccer"] .cs-pitch-match:focus-visible,body[data-league="college-soccer"] .cs-pitch-tab:focus-visible{outline:3px solid #c7a653;outline-offset:2px}
+body[data-league="college-soccer"] .cs-pitch-match.is-live{border-top-color:#bb4d34;background:linear-gradient(180deg,#f8fafc,#fff 90%)}
+body[data-league="college-soccer"] .cs-pitch-match:focus-visible,body[data-league="college-soccer"] .cs-pitch-tab:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 body[data-league="college-soccer"] .cs-pitch-match-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:10px}
 body[data-league="college-soccer"] .cs-pitch-league{color:#4b705c;font:800 10px Arial,sans-serif;letter-spacing:.045em}
 body[data-league="college-soccer"] .cs-pitch-match-state{color:#53655a;font:800 10px Arial,sans-serif}
@@ -116,17 +116,17 @@ body[data-league="college-soccer"] .cs-showcase-picks{grid-template-columns:repe
 /* A changing, source-backed Elo leader makes the masthead editorial rather than promotional. */
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside{justify-content:space-between!important;min-width:0}
 body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside a.cs-hero-leader{display:flex!important;align-items:center!important;text-align:left!important;gap:9px!important;padding:12px 9px!important;margin:0!important;background:#10372e!important;color:#fff!important;border:1px solid #497665!important;text-decoration:none!important;min-width:0!important}
-body[data-league="college-soccer"] .cs-hero-leader-rank{font:800 27px/.9 Georgia,serif!important;color:#e8cb87!important;letter-spacing:-.06em}
+body[data-league="college-soccer"] .cs-hero-leader-rank{font:800 27px/.9 Georgia,serif!important;color:#dbe4ee!important;letter-spacing:-.06em}
 body[data-league="college-soccer"] .cs-hero-leader .cs-pitch-crest{width:42px!important;height:42px!important;flex:0 0 42px!important}
 body[data-league="college-soccer"] .cs-hero-leader .cs-pitch-crest .cs-mark{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex:0 0 42px!important}
 body[data-league="college-soccer"] .cs-hero-leader-meta{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
 body[data-league="college-soccer"] .cs-hero-leader-meta strong{font:800 15px/1.12 Georgia,serif!important;color:#fff!important;overflow-wrap:anywhere}
 body[data-league="college-soccer"] .cs-hero-leader-meta small{font:800 9px/1.25 Arial,sans-serif!important;color:#d6dfd2!important}
-body[data-league="college-soccer"] .cs-hero-leader-arrow{color:#d6b86a!important;font:800 18px Arial,sans-serif!important}
+body[data-league="college-soccer"] .cs-hero-leader-arrow{color:#cbd5e1!important;font:800 18px Arial,sans-serif!important}
 body[data-league="college-soccer"] .cs-hero-leader-pending{color:#fff!important;font:800 10px Arial,sans-serif!important}
 body[data-league="college-soccer"] .cs-hero-aside-foot{display:flex;flex-direction:column;gap:10px;border-top:1px solid #678c79;padding-top:11px}
-body[data-league="college-soccer"] .cs-hero-aside-foot span{font:800 10px/1.3 Arial,sans-serif!important;letter-spacing:.04em;color:#e0d1a3!important}
-body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside-foot a{background:#dec48a!important;color:#153c32!important;padding:9px!important;font:800 10px Arial,sans-serif!important;margin:0!important}
+body[data-league="college-soccer"] .cs-hero-aside-foot span{font:800 10px/1.3 Arial,sans-serif!important;letter-spacing:.04em;color:#dbe4ee!important}
+body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside-foot a{background:#dbe4ee!important;color:#153c32!important;padding:9px!important;font:800 10px Arial,sans-serif!important;margin:0!important}
 @media(max-width:700px){
  body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:9px 0 0!important}
  body[data-league="college-soccer"] .cs-pitch-hero .cs-hero-aside a.cs-hero-leader{display:flex!important;grid-column:auto!important;grid-row:auto!important;max-width:none!important;padding:7px!important;gap:8px!important}
@@ -196,9 +196,9 @@ body[data-league="college-soccer"] .cs-pitch-division-tab{
  border:1px solid #bdd0c0!important;border-radius:2px!important;
 }
 body[data-league="college-soccer"] .cs-pitch-division-tab.is-selected{
- color:#fff!important;background:#173f33!important;border-color:#173f33!important;box-shadow:inset 0 -2px 0 #d8b979!important;
+ color:#fff!important;background:#173f33!important;border-color:#173f33!important;box-shadow:inset 0 -2px 0 #cbd5e1!important;
 }
-body[data-league="college-soccer"] .cs-pitch-division-tab:focus-visible{outline:3px solid #cba34f!important;outline-offset:1px}
+body[data-league="college-soccer"] .cs-pitch-division-tab:focus-visible{outline:3px solid #2563eb!important;outline-offset:1px}
 body[data-league="college-soccer"] .cs-pitch-division-tab:not(.is-selected):hover{background:#e2ebdf!important}
 @media(max-width:700px){
  body[data-league="college-soccer"] .cs-pitch-division-switch{padding:8px 11px!important;gap:5px!important}
@@ -354,12 +354,12 @@ body[data-league="college-soccer"] #cs-showcase .cs-showcase-selection .cs-showc
 /* Global mobile-first selector: two clear taps, no hidden sixth tab. */
 body[data-league="college-soccer"] .cs-edition-bar{display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px!important;margin:12px 0!important;border-top:4px solid #d3ac60!important;border-bottom:1px solid #8ea99c!important;background:linear-gradient(120deg,#0c332c,#195543)!important;color:#fff!important}
 body[data-league="college-soccer"] .cs-edition-caption{display:flex;flex-direction:column;gap:5px;min-width:0}
-body[data-league="college-soccer"] .cs-edition-caption strong{font:800 10px Arial,sans-serif!important;letter-spacing:.13em!important;color:#dfc687!important}
+body[data-league="college-soccer"] .cs-edition-caption strong{font:800 10px Arial,sans-serif!important;letter-spacing:.13em!important;color:#dbe4ee!important}
 body[data-league="college-soccer"] .cs-edition-caption span{font:700 18px Georgia,serif!important;color:#fff!important}
 body[data-league="college-soccer"] .cs-edition-pickers{display:flex;flex-wrap:wrap;gap:10px}
 body[data-league="college-soccer"] .cs-edition-group{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:4px!important;border:1px solid #699582!important;background:#08281f!important}
 body[data-league="college-soccer"] .cs-edition-option{min-width:66px;cursor:pointer!important;border:1px solid transparent!important;padding:12px 14px!important;background:transparent!important;color:#dbe8dd!important;font:800 12px/1.1 Arial,sans-serif!important;border-radius:2px!important;transition:background-color .15s!important}
-body[data-league="college-soccer"] .cs-edition-option.is-selected{background:#f3dcaa!important;border-color:#f3dcaa!important;color:#12382c!important;box-shadow:none!important}
+body[data-league="college-soccer"] .cs-edition-option.is-selected{background:#e8eef5!important;border-color:#e8eef5!important;color:#12382c!important;box-shadow:none!important}
 body[data-league="college-soccer"] .cs-edition-option:focus-visible{outline:3px solid #fff!important;outline-offset:2px!important}
 body[data-league="college-soccer"] .cs-edition-option:not(.is-selected):hover{background:#29614f!important}
 body[data-league="college-soccer"] [hidden]{display:none!important}

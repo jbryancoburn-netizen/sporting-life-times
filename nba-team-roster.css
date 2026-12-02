@@ -1,27 +1,27 @@
 /* NBA team roster: compact letterpress accordion, immediately below team identity. */
-#nba-team-roster{margin:8px 0 14px;padding:0;border:1px solid #a99a80;border-radius:0;background:#f5efdf;color:#2e281f;box-shadow:none}
-#nba-team-roster .nba-roster-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:10px 13px;background:#efe5d1;font:700 14px/1.25 Georgia,serif}
+#nba-team-roster{margin:8px 0 14px;padding:0;border:1px solid #94a3b8;border-radius:0;background:#f8fafc;color:#17263a;box-shadow:none}
+#nba-team-roster .nba-roster-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:10px 13px;background:#f1f5f9;font:700 14px/1.25 Georgia,serif}
 #nba-team-roster .nba-roster-heading::-webkit-details-marker{display:none}
-#nba-team-roster .nba-roster-heading:focus-visible{outline:2px solid #64492a;outline-offset:-2px}
-#nba-team-roster .nba-roster-summary-title b{margin-left:9px;font:400 11px Georgia,serif;color:#665b49}
-#nba-team-roster .nba-roster-expand-cue{font:700 11px Georgia,serif;color:#534b3b}
+#nba-team-roster .nba-roster-heading:focus-visible{outline:2px solid #2563eb;outline-offset:-2px}
+#nba-team-roster .nba-roster-summary-title b{margin-left:9px;font:400 11px Georgia,serif;color:#475569}
+#nba-team-roster .nba-roster-expand-cue{font:700 11px Georgia,serif;color:#334155}
 #nba-team-roster .nba-roster-fold[open] .nba-roster-expand-cue{font-size:0}
 #nba-team-roster .nba-roster-fold[open] .nba-roster-expand-cue::after{content:"Close roster ▴";font-size:11px}
-#nba-team-roster .nba-roster-body{padding:9px 12px 12px;border-top:1px solid #b6a88e}
-#nba-team-roster .nba-roster-source,#nba-team-roster .nba-roster-caption{margin:2px 0 9px;font:11px/1.35 Georgia,serif;color:#665e4c}
+#nba-team-roster .nba-roster-body{padding:9px 12px 12px;border-top:1px solid #cbd5e1}
+#nba-team-roster .nba-roster-source,#nba-team-roster .nba-roster-caption{margin:2px 0 9px;font:11px/1.35 Georgia,serif;color:#475569}
 #nba-team-roster a{color:#405c66}
 #nba-team-roster .nba-roster-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 #nba-team-roster .nba-roster-controls label{display:flex;flex:1 1 160px;flex-direction:column;gap:3px;font:700 11px Georgia,serif}
-#nba-team-roster .nba-roster-controls input,#nba-team-roster .nba-roster-controls select{width:100%;max-width:100%;padding:6px 8px;min-height:32px;border:1px solid #b7a990;border-radius:0;background:#faf7ef;color:#30281c;font:12px Georgia,serif}
+#nba-team-roster .nba-roster-controls input,#nba-team-roster .nba-roster-controls select{width:100%;max-width:100%;padding:6px 8px;min-height:32px;border:1px solid #cbd5e1;border-radius:0;background:#f8fafc;color:#17263a;font:12px Georgia,serif}
 #nba-team-roster .nba-roster-scroll{max-width:100%;overflow-x:auto}
 #nba-team-roster table{width:100%;border-collapse:collapse;font:11px/1.3 Georgia,serif}
-#nba-team-roster th,#nba-team-roster td{padding:5px 7px;text-align:left;border-bottom:1px solid #d9ceba;white-space:nowrap}
-#nba-team-roster thead th{background:#e9deca;font-size:10px;text-transform:uppercase;letter-spacing:.02em}
+#nba-team-roster th,#nba-team-roster td{padding:5px 7px;text-align:left;border-bottom:1px solid #dbe4ee;white-space:nowrap}
+#nba-team-roster thead th{background:#e8eef5;font-size:10px;text-transform:uppercase;letter-spacing:.02em}
 #nba-team-roster tbody tr[hidden]{display:none}
 #nba-team-roster .nba-roster-name{display:flex;gap:7px;align-items:center;min-width:135px}
-#nba-team-roster .nba-roster-name strong{font:700 11px/1.2 Georgia,serif;color:#2c271e}
-#nba-team-roster .nba-roster-photo{display:inline-flex;width:28px;height:28px;flex:0 0 28px;overflow:hidden;align-items:center;justify-content:center;background:#e2d7c5}
+#nba-team-roster .nba-roster-name strong{font:700 11px/1.2 Georgia,serif;color:#17263a}
+#nba-team-roster .nba-roster-photo{display:inline-flex;width:28px;height:28px;flex:0 0 28px;overflow:hidden;align-items:center;justify-content:center;background:#e8eef5}
 #nba-team-roster .nba-roster-photo img{width:100%;height:100%;object-fit:cover}
-#nba-team-roster td small{display:block;color:#805433;font-size:10px}
-#nba-team-roster .nba-roster-alert{padding:7px 9px;border-left:3px solid #927049;background:#eee0cb;font:11px Georgia,serif}
+#nba-team-roster td small{display:block;color:#475569;font-size:10px}
+#nba-team-roster .nba-roster-alert{padding:7px 9px;border-left:3px solid #64748b;background:#e8eef5;font:11px Georgia,serif}
 @media(max-width:620px){#nba-team-roster .nba-roster-heading{padding:9px}#nba-team-roster .nba-roster-body{padding:7px}#nba-team-roster .nba-roster-expand-cue{font-size:10px}#nba-team-roster th,#nba-team-roster td{padding:4px 5px}}

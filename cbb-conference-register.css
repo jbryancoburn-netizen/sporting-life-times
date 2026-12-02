@@ -18,7 +18,7 @@
 }
 .ledger26-conference-link:hover,
 .ledger26-conference-link:focus-visible {
- outline:2px solid #763c2d;
+ outline:2px solid #2563eb;
  outline-offset:2px;
 }
 body[data-page="conference"] .victorian-unified-ledger .conference-ledger .ledger-place {
@@ -27,11 +27,11 @@ body[data-page="conference"] .victorian-unified-ledger .conference-ledger .ledge
  min-width:25px;
  min-height:25px;
  padding:2px 3px;
- border:1px solid #8d694c;
+ border:1px solid #64748b;
  outline:0;
- background:#ede0c9;
- color:#4b2b1c;
- box-shadow:inset 0 0 0 2px #fbf3e3;
+ background:#e8eef5;
+ color:#17263a;
+ box-shadow:inset 0 0 0 2px #f8fafc;
  font:700 clamp(10px,1.4vw,14px)/1 Georgia,serif;
  font-variant-numeric:tabular-nums;
 }
@@ -78,27 +78,27 @@ body[data-page="conference"][data-conference="big-ten"] .conference-identity:has
  margin:0;
  padding:8px 16px;
  background:var(--conference-ink);
- color:#fff7e5;
+ color:#f8fafc;
 }
 body[data-page="conference"] .slt-conference-game {
  margin:0 0 12px;
- background:#fff6e5;
- border:1px solid #8d765b;
+ background:#f8fafc;
+ border:1px solid #64748b;
 }
 body[data-page="conference"] .slt-conference-game .slt-fixture-meta {
- background:#3e3025;
- color:#fff8eb;
+ background:#17263a;
+ color:#ffffff;
  padding:9px 10px;
 }
 body[data-page="conference"] .slt-conference-game .slt-fixture-meta > span {color:inherit}
 body[data-page="conference"] :is(.slt-conference-game,.wbb-conference-game) .ledger26-team {
- background:color-mix(in srgb,var(--ledger26-school,#735239) 16%,#fffaf0);
+ background:color-mix(in srgb,var(--ledger26-school,#735239) 16%,#ffffff);
  border-inline-start:5px solid var(--ledger26-school,#735239);
- color:#231a13;
+ color:#0f172a;
 }
-body[data-page="conference"] :is(.slt-conference-game,.wbb-conference-game) .ledger26-team :is(.ledger26-name,.ledger26-record) {color:#231a13!important;text-shadow:none!important}
+body[data-page="conference"] :is(.slt-conference-game,.wbb-conference-game) .ledger26-team :is(.ledger26-name,.ledger26-record) {color:#0f172a!important;text-shadow:none!important}
 body[data-page="conference"] .slt-conference-game .ledger26-name {font-size:clamp(15px,2vw,22px)!important}
-body[data-page="conference"] .slt-conference-game .ledger26-status {background:#eee2cc;color:#493529}
+body[data-page="conference"] .slt-conference-game .ledger26-status {background:#f1f5f9;color:#334155}
 @media(max-width:500px) {
  body[data-page="conference"] .slt-conference-game .ledger26-scorebug--plain {grid-template-columns:minmax(0,1fr) 72px!important}
 }
@@ -106,12 +106,12 @@ body[data-page="conference"] .slt-conference-game .ledger26-status {background:#
 /* The engraved conference register with each edition's available columns. */
 .conference-ledger-scroll:has(.slt-edition-standings) {overflow-x:auto}
 table.slt-edition-standings {width:100%;border-collapse:separate;border-spacing:0 5px;font:14px/1.3 Georgia,serif}
-table.slt-edition-standings thead th {border-bottom:2px solid #543c29;color:#543c29;padding:.55rem;background:#eee0c6;text-align:right}
+table.slt-edition-standings thead th {border-bottom:2px solid #334155;color:#334155;padding:.55rem;background:#e8eef5;text-align:right}
 table.slt-edition-standings :is(td,th):nth-child(2) {text-align:left}
-table.slt-edition-standings td {padding:.5rem;border-block:1px solid #ad9472;background:#faf2e4;text-align:right;font-variant-numeric:tabular-nums}
-table.slt-edition-standings tr:nth-child(even) td {background:#f2e6d2}
-table.slt-edition-standings tr td:first-child {border-inline-start:3px double #8d694c}
-table.slt-edition-standings tr td:last-child {border-inline-end:3px double #8d694c}
-.slt-edition-standings .ledger-place {display:inline-grid;place-items:center;min-width:25px;min-height:25px;background:#ede0c9;border:1px solid #8d694c;color:#4b2b1c;box-shadow:inset 0 0 0 2px #fbf3e3;font-weight:700}
+table.slt-edition-standings td {padding:.5rem;border-block:1px solid #94a3b8;background:#f8fafc;text-align:right;font-variant-numeric:tabular-nums}
+table.slt-edition-standings tr:nth-child(even) td {background:#f1f5f9}
+table.slt-edition-standings tr td:first-child {border-inline-start:3px double #64748b}
+table.slt-edition-standings tr td:last-child {border-inline-end:3px double #64748b}
+.slt-edition-standings .ledger-place {display:inline-grid;place-items:center;min-width:25px;min-height:25px;background:#e8eef5;border:1px solid #64748b;color:#17263a;box-shadow:inset 0 0 0 2px #f8fafc;font-weight:700}
 .slt-standing-team {display:flex;align-items:center;gap:.5rem;min-width:10rem}
 .slt-standing-team :is(img,.logo-shell) {width:38px;height:38px;flex:0 0 38px;object-fit:contain}

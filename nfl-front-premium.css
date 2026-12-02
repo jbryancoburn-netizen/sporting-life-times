@@ -1,16 +1,16 @@
 /* Sporting Life & Times | NFL editorial edition / November 2026
    One signature front page, not another generic card dashboard. */
-body.nfl-paper[data-page="front"]{background:#eeede7;color:#161a1c}
-body.nfl-paper[data-page="front"] .nfl-wrap{max-width:1496px;padding:0 clamp(14px,2.45vw,44px) 46px;background:#f8f7f2;box-shadow:0 0 45px #0c152118;min-height:100vh}
-body.nfl-paper[data-page="front"] .nfl-topline{border-bottom:1px solid #99958e;letter-spacing:.17em;color:#40423e;padding:10px 0}
+body.nfl-paper[data-page="front"]{background:#f1f5f9;color:#161a1c}
+body.nfl-paper[data-page="front"] .nfl-wrap{max-width:1496px;padding:0 clamp(14px,2.45vw,44px) 46px;background:#f8fafc;box-shadow:0 0 45px #0c152118;min-height:100vh}
+body.nfl-paper[data-page="front"] .nfl-topline{border-bottom:1px solid #94a3b8;letter-spacing:.17em;color:#40423e;padding:10px 0}
 body.nfl-paper[data-page="front"] .nfl-mast{padding:14px 0 11px;border-bottom:4px double #191b1d}
 body.nfl-paper[data-page="front"] .nfl-mast a{font-size:clamp(30px,4.8vw,70px);letter-spacing:-.055em}
 body.nfl-paper[data-page="front"] .nfl-mast .sub{color:#912521;letter-spacing:.22em;font-size:11px}
-body.nfl-paper[data-page="front"] .nfl-nav{gap:3px 14px;padding:8px 0 7px;border-bottom:1px solid #8b8982;letter-spacing:.04em}
+body.nfl-paper[data-page="front"] .nfl-nav{gap:3px 14px;padding:8px 0 7px;border-bottom:1px solid #64748b;letter-spacing:.04em}
 body.nfl-paper[data-page="front"] .nfl-nav a{border-bottom-width:3px}
 body.nfl-paper[data-page="front"] .nfl-nav a[aria-current="page"]{color:#9d221e}
 body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-height:1.45}
-#nfl-app .nfl-p26{--paper:#f8f7f2;--ink:#161d23;--verm:#b32b27;--gold:#d6b875;--line:#cfcfc5;--muted:#696e6d;color:var(--ink);min-width:0}
+#nfl-app .nfl-p26{--paper:#f8fafc;--ink:#161d23;--verm:#b32b27;--gold:#d6b875;--line:#cfcfc5;--muted:#696e6d;color:var(--ink);min-width:0}
 .nfl-p26 *, .nfl-p26 *::before, .nfl-p26 *::after{box-sizing:border-box}
 .nfl-p26 a{text-decoration:none}
 .nfl-p26 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
@@ -35,11 +35,11 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 .nfl-p26 .nfl-p26-topline .nfl-p26-sub a{color:#a72c26}
 .nfl-p26 .nfl-p26-hero{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(275px,.9fr);gap:12px;min-height:384px;margin-bottom:25px}
 .nfl-p26 .nfl-p26-feature{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 64% 46%,#233a43 0%,#121e26 43%,#0b1118 100%);color:#fff;padding:24px clamp(17px,2.2vw,30px) 23px;isolation:isolate;border-top:5px solid var(--gold)}
-.nfl-p26 .nfl-p26-feature::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.26;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#f3edd621 10%,transparent calc(10% + 1px),transparent 20%),repeating-linear-gradient(0deg,transparent 0,transparent 44px,#e7ebed1b 45px,transparent 46px,transparent 90px)}
+.nfl-p26 .nfl-p26-feature::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.26;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#f1f5f921 10%,transparent calc(10% + 1px),transparent 20%),repeating-linear-gradient(0deg,transparent 0,transparent 44px,#e7ebed1b 45px,transparent 46px,transparent 90px)}
 .nfl-p26 .nfl-p26-feature::after{content:"NFL";position:absolute;z-index:-1;right:-15px;bottom:-72px;font:900 255px/1 Georgia,serif;letter-spacing:-.09em;color:#ffffff07;pointer-events:none}
-.nfl-p26 .nfl-p26-feature-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#e5d19c}
+.nfl-p26 .nfl-p26-feature-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;font:800 10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#dbe4ee}
 .nfl-p26 .nfl-p26-feature-kicker .nfl-p26-status{display:inline-flex;align-items:center;gap:8px;color:#fff;background:#ad302a;padding:6px 9px;font-size:10px}
-.nfl-p26 .nfl-p26-feature-kicker .nfl-p26-status.pre{background:#e6d0a52a;border:1px solid #e6d0a556}
+.nfl-p26 .nfl-p26-feature-kicker .nfl-p26-status.pre{background:#dbe4ee2a;border:1px solid #dbe4ee56}
 .nfl-p26 .nfl-p26-feature-kicker .nfl-p26-status.post{background:#d9dfd62e;border:1px solid #d9dfd64f}
 .nfl-p26 .nfl-p26-feature h2{font:700 clamp(25px,2.6vw,39px)/1.13 Georgia,serif;letter-spacing:-.04em;margin:15px 0 6px}
 .nfl-p26 .nfl-p26-feature-deck{font:13px/1.4 Georgia,serif;color:#c9d1d0;margin:0 0 12px;max-width:600px}
@@ -49,18 +49,18 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 .nfl-p26 .nfl-p26-match-side .nfl-p26-name{font:700 clamp(13px,1.5vw,19px)/1.15 Georgia,serif;color:#fff;text-align:center}
 .nfl-p26 .nfl-p26-match-side .nfl-p26-record{font:700 10px/1.3 Arial,sans-serif;letter-spacing:.06em;color:#aebfc3;text-transform:uppercase}
 .nfl-p26 .nfl-p26-big-score{font:800 clamp(40px,5.4vw,80px)/1 Georgia,serif;letter-spacing:-.055em;text-align:center;color:#fff}
-.nfl-p26 .nfl-p26-big-score.is-pregame{font-size:clamp(22px,2.4vw,31px);letter-spacing:.05em;color:#dfcfac}
+.nfl-p26 .nfl-p26-big-score.is-pregame{font-size:clamp(22px,2.4vw,31px);letter-spacing:.05em;color:#dbe4ee}
 .nfl-p26 .nfl-p26-feature-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #ffffff3b;font:700 11px/1.45 Arial,sans-serif;color:#d6dedc}
-.nfl-p26 .nfl-p26-feature-foot a{font:800 11px Arial,sans-serif;color:#eac985;letter-spacing:.06em}
+.nfl-p26 .nfl-p26-feature-foot a{font:800 11px Arial,sans-serif;color:#dbe4ee;letter-spacing:.06em}
 .nfl-p26 .nfl-p26-feature-forecast{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:12px;color:#e0e1d9;font:11px Arial,sans-serif}
 .nfl-p26 .nfl-p26-feature-forecast b{color:#fff}
 .nfl-p26 .nfl-p26-forecast-bar{height:7px;width:min(185px,32vw);min-width:85px;background:#a12331;overflow:hidden;box-shadow:0 0 0 1px #ffffff24}
-.nfl-p26 .nfl-p26-forecast-bar i{display:block;height:100%;background:#e0bf79}
-.nfl-p26 .nfl-p26-focus-rail{display:flex;flex-direction:column;border:1px solid #d0cfc6;background:#f0efe8;padding:17px 17px 14px;min-width:0}
+.nfl-p26 .nfl-p26-forecast-bar i{display:block;height:100%;background:#dbe4ee}
+.nfl-p26 .nfl-p26-focus-rail{display:flex;flex-direction:column;border:1px solid #dbe4ee;background:#f1f5f9;padding:17px 17px 14px;min-width:0}
 .nfl-p26 .nfl-p26-focus-rail h3{font:700 27px/.98 Georgia,serif;letter-spacing:-.05em;margin:5px 0 11px}
 .nfl-p26 .nfl-p26-focus-rail .nfl-p26-focus-deck{font:12px/1.35 Georgia,serif;color:#626760;margin:0 0 8px}
 .nfl-p26 .nfl-p26-focus-row{display:block;padding:11px 0;border-top:1px solid #bfc1b9;text-decoration:none!important}
-.nfl-p26 .nfl-p26-focus-row:hover{background:#e4e2d8}
+.nfl-p26 .nfl-p26-focus-row:hover{background:#e8eef5}
 .nfl-p26 .nfl-p26-focus-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;font:800 9px Arial,sans-serif;letter-spacing:.08em;color:#a02c29;text-transform:uppercase;margin-bottom:6px}
 .nfl-p26 .nfl-p26-focus-teams{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:8px;font:700 13px Arial,sans-serif}
 .nfl-p26 .nfl-p26-focus-teams .nfl-badge.sm{width:34px;height:34px;flex-basis:34px;--nfl-outer:3px;--nfl-inner:3px}
@@ -73,8 +73,8 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 .nfl-p26 .nfl-p26-section-head p{font:12px/1.35 Arial,sans-serif;margin:2px 0;color:#60645f}
 .nfl-p26 .nfl-p26-section-head a{font:800 10px/1.4 Arial,sans-serif;letter-spacing:.1em;color:#a32d25}
 .nfl-p26 .nfl-p26-score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#cacbc3;border:1px solid #cacbc3}
-.nfl-p26 .nfl-p26-score{display:flex;flex-direction:column;background:#fdfcf8;padding:11px 12px 9px;text-decoration:none!important;min-width:0;min-height:153px;transition:background .15s}
-.nfl-p26 .nfl-p26-score:hover{background:#f0eee5}
+.nfl-p26 .nfl-p26-score{display:flex;flex-direction:column;background:#ffffff;padding:11px 12px 9px;text-decoration:none!important;min-width:0;min-height:153px;transition:background .15s}
+.nfl-p26 .nfl-p26-score:hover{background:#f1f5f9}
 .nfl-p26 .nfl-p26-score-top{display:flex;justify-content:space-between;gap:5px;align-items:center;font:800 10px/1.25 Arial,sans-serif;letter-spacing:.06em;color:#74776f;margin-bottom:8px}
 .nfl-p26 .nfl-p26-score-top .in{color:#b12c22}
 .nfl-p26 .nfl-p26-score-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;margin:2px 0;min-height:39px}
@@ -85,14 +85,14 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 .nfl-p26 .nfl-p26-score-val.blank{color:#aaa}
 .nfl-p26 .nfl-p26-score-bottom{margin-top:auto;padding-top:7px;border-top:1px solid #deded6;font:10px/1.25 Arial,sans-serif;min-height:19px;color:#73776f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nfl-p26 .nfl-p26-data-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#c7c9c1;border:1px solid #c7c9c1;margin:22px 0}
-.nfl-p26 .nfl-p26-data-point{background:#eae9e1;padding:14px 18px;min-width:0}
+.nfl-p26 .nfl-p26-data-point{background:#f1f5f9;padding:14px 18px;min-width:0}
 .nfl-p26 .nfl-p26-data-point b{display:block;font:700 clamp(26px,3.1vw,42px)/1 Georgia,serif;letter-spacing:-.045em}
 .nfl-p26 .nfl-p26-data-point span{display:block;font:800 9px/1.4 Arial,sans-serif;color:#69706c;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
 .nfl-p26 .nfl-p26-player-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 .nfl-p26 .nfl-p26-player{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) 44%;min-height:197px;background:#1c262e;color:#fff;overflow:hidden;border-top:4px solid var(--club,#c3b17e)}
 .nfl-p26 .nfl-p26-player::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 70%,var(--club,#333),transparent 65%);opacity:.52;z-index:-1}
 .nfl-p26 .nfl-p26-player-copy{padding:17px 0 15px 18px;z-index:1;min-width:0;display:flex;flex-direction:column}
-.nfl-p26 .nfl-p26-player-copy small{font:800 10px Arial,sans-serif;letter-spacing:.14em;color:#e2d2a3}
+.nfl-p26 .nfl-p26-player-copy small{font:800 10px Arial,sans-serif;letter-spacing:.14em;color:#e8eef5}
 .nfl-p26 .nfl-p26-player-copy strong{font:700 clamp(18px,1.8vw,26px)/1.05 Georgia,serif;margin:17px 0 6px;letter-spacing:-.035em}
 .nfl-p26 .nfl-p26-player-copy .nfl-p26-player-number{margin-top:auto;display:flex;align-items:baseline;gap:6px}
 .nfl-p26 .nfl-p26-player-copy .nfl-p26-player-number b{font:700 clamp(36px,3.8vw,56px)/1 Georgia,serif;letter-spacing:-.045em}
@@ -106,7 +106,7 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 .nfl-p26 .nfl-p26-column .nfl-section{border-top:0;padding:0 0 16px}
 .nfl-p26 .nfl-p26-column .nfl-section>h2{display:none}
 .nfl-p26 .nfl-p26-news .nfl-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
-.nfl-p26 .nfl-p26-news .nfl-story{padding:15px 0;border-bottom:1px solid #d3d2c8}
+.nfl-p26 .nfl-p26-news .nfl-story{padding:15px 0;border-bottom:1px solid #dbe4ee}
 .nfl-p26 .nfl-p26-news .nfl-story:first-child{grid-column:1/-1;border-top:0}
 .nfl-p26 .nfl-p26-news .nfl-story:first-child a{font-size:clamp(24px,2.45vw,36px);line-height:1.06}
 .nfl-p26 .nfl-p26-news .nfl-story a{display:block;font:700 19px/1.15 Georgia,serif;letter-spacing:-.025em}
@@ -131,11 +131,11 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 .nfl-p26 .nfl-p26-team-list>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 0 16px}
 .nfl-p26 .nfl-p26-team-list h2{font:700 31px Georgia,serif;letter-spacing:-.05em;margin:0}
 .nfl-p26 .nfl-p26-team-list .nfl-directory{grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#c9cdc8;border:1px solid #c9cdc8}
-.nfl-p26 .nfl-p26-team-list .nfl-tile{background:#fbfaf7;padding:9px 10px;min-width:0}
-.nfl-p26 .nfl-p26-team-list .nfl-tile:hover{background:#eee9dd}
+.nfl-p26 .nfl-p26-team-list .nfl-tile{background:#ffffff;padding:9px 10px;min-width:0}
+.nfl-p26 .nfl-p26-team-list .nfl-tile:hover{background:#f1f5f9}
 .nfl-p26 .nfl-p26-team-list .nfl-tile .nfl-badge.sm{width:37px;height:37px;flex-basis:37px;--nfl-outer:3px;--nfl-inner:3px}
 .nfl-p26 .nfl-p26-team-list .nfl-tile span{min-width:0}
-.nfl-p26 .nfl-p26-broken{font:12px/1.5 Arial,sans-serif;background:#f0eee5;border-left:3px solid #ae372b;padding:12px;margin:8px 0}
+.nfl-p26 .nfl-p26-broken{font:12px/1.5 Arial,sans-serif;background:#f1f5f9;border-left:3px solid #ae372b;padding:12px;margin:8px 0}
 .nfl-p26 .nfl-p26-method{font:11px/1.45 Arial,sans-serif;color:#6e746d;border-top:1px solid #cccdc5;padding-top:12px;margin-top:13px}
 @media(max-width:1100px){
  .nfl-p26 .nfl-p26-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -202,7 +202,7 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 /* Score typography intentionally uses one horizontal scoreline, never a three-line stack. */
 .nfl-p26 .nfl-p26-match{grid-template-columns:minmax(0,1fr) minmax(126px,29%) minmax(0,1fr)}
 .nfl-p26 .nfl-p26-big-score{display:flex;align-items:center;justify-content:center;white-space:nowrap;gap:3px;font-size:clamp(42px,4.4vw,69px)}
-.nfl-p26 .nfl-p26-big-score i{font:400 .55em Georgia,serif;color:#e2c88e}
+.nfl-p26 .nfl-p26-big-score i{font:400 .55em Georgia,serif;color:#dbe4ee}
 .nfl-p26 .nfl-p26-big-score.is-pregame{font-size:31px}
 @media(max-width:620px){
  .nfl-p26 .nfl-p26-match{grid-template-columns:minmax(0,1fr) minmax(102px,32%) minmax(0,1fr);gap:2px}
@@ -211,7 +211,7 @@ body.nfl-paper[data-page="front"] .nfl-bar{padding:8px 0;color:#6a6a60;line-heig
 }
 
 .nfl-p26 .nfl-p26-action{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#060e15a3;border-left:3px solid #dbaa62;padding:9px 11px;margin:11px 0 2px}
-.nfl-p26 .nfl-p26-action .nfl-p26-eyebrow{color:#e6c887;font-size:9px}
+.nfl-p26 .nfl-p26-action .nfl-p26-eyebrow{color:#dbe4ee;font-size:9px}
 .nfl-p26 .nfl-p26-action b{font:800 10px Arial,sans-serif;color:#e8f0ef}
 .nfl-p26 .nfl-p26-action strong{font:800 11px Arial,sans-serif;color:#fff}
 .nfl-p26 .nfl-p26-action p{flex:1 0 100%;font:12px/1.4 Georgia,serif;margin:2px 0 0;color:#d7e1df}
