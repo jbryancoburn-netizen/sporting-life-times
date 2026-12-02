@@ -1118,7 +1118,8 @@ function gamefileRetroMatchup(g){
   return {name:t.name,record:record(t),elo:rating?.elo,eloRank:rating?.rank,
    adjO:eff?.adj_o,offRank:eff?.offense_rank,adjD:eff?.adj_d,defRank:eff?.defense_rank,
    pace:eff?.possessions_per_game,games:eff?.games,
-   players:eff?efficiencyPlayersByTeam.get(String(eff.team_id)):null};
+   players:eff?efficiencyPlayersByTeam.get(String(eff.team_id)):null,
+   colors:palette[String(t.id)]||outsideMark(t)||null};
  };
  return {away:profile(g.away),home:profile(g.home),eloDate:retroPublished?.as_of||'',efficiencyDate};
 }

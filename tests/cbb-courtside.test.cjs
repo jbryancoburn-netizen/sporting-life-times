@@ -273,6 +273,7 @@ assert(helperStart>=0&&helperEnd>helperStart, 'preseason editorial helpers are b
 const alpha={team:'A School',team_id:'a',elo:1500,rank:1};
 const zulu={team:'Z School',team_id:'z',elo:1500,rank:1};
 const edition={
+  location:{pathname:'/ncaam.html'},cross:{teams:[]},
   live:false,retroPreseason:true,teams:[alpha,zulu],esc:x=>String(x),number:(x)=>Number(x).toFixed(0),
   teamURL:t=>'team.html?team='+t.team_id,logo:()=>'<i>logo</i>'
 };

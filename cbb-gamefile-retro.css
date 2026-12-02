@@ -10,7 +10,7 @@
 .slt-retro-home{--ret-side:var(--ret-home)}
 .slt-retro-legend>div,.slt-retro-player-card,.slt-retro-metric{min-width:0;padding:8px 9px;background:#fff;border:1px solid var(--ret-line);border-radius:7px}
 .slt-retro-legend>div,.slt-retro-player-card{border-inline-start:4px solid var(--ret-side)}
-.slt-retro-legend span,.slt-retro-side{display:block;color:var(--ret-side);font-size:10px;font-weight:800;text-transform:uppercase}
+.slt-retro-legend span,.slt-retro-side{display:block;color:var(--ret-muted);font-size:10px;font-weight:800;text-transform:uppercase}
 .slt-retro-legend strong,.slt-retro-legend small{display:block;overflow-wrap:anywhere}
 .slt-retro-legend small{color:var(--ret-muted);font-size:11px}
 .slt-retro-block{margin-top:13px}
@@ -19,7 +19,8 @@
 .slt-retro-metric-head small{color:var(--ret-muted);font-size:10px}
 .slt-retro-bar-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(45px,auto);align-items:center;gap:5px;margin:5px 0}
 .slt-retro-track{display:block;height:8px;border-radius:4px;background:#e2e8f0;overflow:hidden}
-.slt-retro-track i{display:block;height:100%;width:var(--slt-retro-width);background:var(--ret-side);border-radius:4px}
+.slt-retro-track i{display:block;height:100%;width:var(--slt-retro-width);background:var(--ret-side);border-radius:4px;box-shadow:inset 0 0 0 1px #17263a55}
+.slt-retro-similar-colors .slt-retro-home .slt-retro-track i{background:repeating-linear-gradient(135deg,var(--ret-side) 0 3px,color-mix(in srgb,var(--ret-side) 62%,#fff) 3px 5px)}
 .slt-retro-result{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .slt-retro-result small{font-size:10px;margin-left:4px;color:var(--ret-muted)}
 .slt-retro-player-title{margin-top:8px;color:var(--ret-muted);letter-spacing:0}
@@ -37,7 +38,8 @@
 .slt-retro-move-summary p{display:grid;grid-template-columns:1fr auto;gap:3px 5px;padding:5px 0;margin:0;border-top:1px solid #e2e8f0}
 .slt-retro-move-summary p small{grid-column:2;color:var(--ret-muted)}
 .slt-retro-team-search{padding:8px;border:1px solid var(--ret-line);border-radius:7px;background:#fff}
-.slt-retro-team-search summary{cursor:pointer;min-height:32px;font-weight:750;color:#1e40af}
+.slt-retro-team-search h6{color:#1e40af}
+.slt-retro-team-search label{display:block;color:var(--ret-muted)}
 .slt-retro-team-search input{max-width:100%;padding:7px;margin:3px;border:1px solid #64748b;border-radius:5px;font:inherit}
 .slt-retro-table-scroll{max-width:100%;overflow:auto}
 .slt-retro-movement-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
