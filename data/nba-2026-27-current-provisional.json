@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 309,
+  "games_played": 310,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -71,10 +71,6 @@
       "elo": 1499.475
     },
     {
-      "team": "GSW",
-      "elo": 1483.592
-    },
-    {
       "team": "CLE",
       "elo": 1481.978
     },
@@ -85,6 +81,10 @@
     {
       "team": "TOR",
       "elo": 1469.542
+    },
+    {
+      "team": "GSW",
+      "elo": 1463.957
     },
     {
       "team": "CHI",
@@ -115,12 +115,12 @@
       "elo": 1343.204
     },
     {
-      "team": "BKN",
-      "elo": 1331.009
+      "team": "UTA",
+      "elo": 1341.015
     },
     {
-      "team": "UTA",
-      "elo": 1321.38
+      "team": "BKN",
+      "elo": 1331.009
     },
     {
       "team": "SAC",
@@ -2908,6 +2908,15 @@
       "away_score": 104,
       "date": "2026-12-02T02:00:00.000Z",
       "home_elo_change": -19.486746
+    },
+    {
+      "id": "espn-nba-401910075",
+      "home": "GSW",
+      "away": "UTA",
+      "home_score": 110,
+      "away_score": 114,
+      "date": "2026-12-02T03:00:00.000Z",
+      "home_elo_change": -19.635107
     }
   ],
   "movement": {
@@ -2929,10 +2938,10 @@
       "ORL": 0,
       "MEM": -8.462423,
       "DAL": 0,
-      "GSW": 0,
       "CLE": -22.573872,
       "PHX": -19.486746,
       "TOR": -5.992425,
+      "GSW": -19.635107,
       "CHI": 19.121883,
       "CHA": 0,
       "LAC": 19.486746,
@@ -2940,8 +2949,8 @@
       "IND": 22.573872,
       "MIL": 0,
       "WAS": 0,
+      "UTA": 19.635107,
       "BKN": 0,
-      "UTA": 0,
       "SAC": 0
     },
     "last_week_eastern_date": "2026-11-24",
@@ -2962,10 +2971,10 @@
       "ORL": 1480.674,
       "MEM": 1497.265,
       "DAL": 1498.91,
-      "GSW": 1476.866,
       "CLE": 1525.531,
       "PHX": 1535.68,
       "TOR": 1448.843,
+      "GSW": 1476.867,
       "CHI": 1398.025,
       "CHA": 1441.134,
       "LAC": 1431.792,
@@ -2973,8 +2982,8 @@
       "IND": 1373.449,
       "MIL": 1329.278,
       "WAS": 1366.141,
-      "BKN": 1314.582,
       "UTA": 1308.077,
+      "BKN": 1314.582,
       "SAC": 1319.192
     }
   }
