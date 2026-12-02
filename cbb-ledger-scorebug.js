@@ -84,10 +84,10 @@
     '<span class="ledger26-pregame-team" title="'+esc(team)+'">'+esc(percent===50?'EVEN':team)+'</span></div>'+
    (spread?'<div class="ledger26-pregame-inline ledger26-pregame-inline--margin">'+
     '<strong class="ledger26-pregame-edge">'+spread+'</strong>'+
-    '<span class="ledger26-pregame-caption">RETRO SPREAD</span></div>':'')+
+    '<span class="ledger26-pregame-caption">'+(g.leanLedger?'spread':'RETRO SPREAD')+'</span></div>':'')+
    (scores?'<div class="ledger26-pregame-inline ledger26-pregame-inline--score">'+
     '<strong class="ledger26-pregame-score">'+awayScore+'–'+homeScore+'</strong>'+
-    '<span class="ledger26-pregame-caption">PROJECTED FINAL</span></div>':'')+
+    '<span class="ledger26-pregame-caption">'+(g.leanLedger?'projected':'PROJECTED FINAL')+'</span></div>':'')+
    '</div>';
  }
  const pressCache=new Map();

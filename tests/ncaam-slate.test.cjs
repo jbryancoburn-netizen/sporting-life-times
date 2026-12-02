@@ -396,7 +396,7 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.equal((before.match(/class="ledger26-favorite-spread"/g)||[]).length,1);
  assert.match(before,/>Away[^]*?RETRO pregame spread −3\.5 points/);
  assert.doesNotMatch(before,/PROJECTED FINAL|ledger26-final-desk/);
- assert.match(details,/PROJECTED FINAL/);
+ assert.match(details,/>projected<\/span>/);
  assert.doesNotMatch(scorebug.render({...base,phase:'upcoming',forecast:{...forecast,probability:.5}}),/ledger26-favorite-spread/);
  assert.doesNotMatch(scorebug.render({...base,phase:'upcoming',status:'SOURCE CONFLICT',forecast}),/ledger26-favorite-spread/);
  const live=scorebug.render({...base,phase:'live',historicalForecast:{margin:6.5,probability:.7,awayScore:68,homeScore:75}});
