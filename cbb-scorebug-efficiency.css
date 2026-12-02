@@ -140,3 +140,22 @@
 .ledger26-explain-retro:hover{text-decoration-thickness:2px}
 .ledger26-explain-retro:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
 .ledger26-explain-retro.ledger26-rating-delta{font:700 10px/1.3 Arial,sans-serif}
+
+/* Color the ordinal rank, never the rating value or the team's identity. */
+[data-retro-tier="10"]{--retro-tier-bg:#14532d;--retro-tier-ink:#ffffff}
+[data-retro-tier="25"]{--retro-tier-bg:#277445;--retro-tier-ink:#ffffff}
+[data-retro-tier="50"]{--retro-tier-bg:#d2edb9;--retro-tier-ink:#244519}
+[data-retro-tier="100"]{--retro-tier-bg:#f9e49a;--retro-tier-ink:#503900}
+[data-retro-tier="200"]{--retro-tier-bg:#ffd1a7;--retro-tier-ink:#662d08}
+[data-retro-tier="300"]{--retro-tier-bg:#ffd0d5;--retro-tier-ink:#761a29}
+[data-retro-tier="365"]{--retro-tier-bg:#a71d32;--retro-tier-ink:#ffffff}
+.ledger26-three-states .ledger26-eff-stat b[data-retro-tier],
+.sl-ledger-page .ledger26-three-states .ledger26-final-standing[data-retro-tier],
+.sl-retro-rank-key li[data-retro-tier]{
+ background:var(--retro-tier-bg);color:var(--retro-tier-ink);
+ border-radius:4px;padding-inline:2px;font-weight:800;
+}
+.sl-retro-rank-key{margin:0 0 7px;font:700 11px/1.3 Inter,system-ui,sans-serif;color:#334155}
+.sl-retro-rank-key summary{width:fit-content;cursor:pointer;padding:4px 0}
+.sl-retro-rank-key ul{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:3px 0 5px;padding:0}
+.sl-retro-rank-key li[data-retro-tier]{padding:2px 6px}

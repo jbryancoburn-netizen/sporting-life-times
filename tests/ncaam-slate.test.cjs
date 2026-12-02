@@ -353,7 +353,7 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.match(card,/ledger26-eff-overall[^]*?>1532\.7<\/span>/);
  assert.match(card,/ledger26-eff-off[^]*?>118\.2<\/span>/);
  assert.match(card,/ledger26-eff-def[^]*?>101\.5<\/span>/);
- assert.match(card,/ledger26-final-standing">T-12<\/small>/);
+ assert.match(card,/ledger26-final-standing" data-retro-tier="25">T-12<\/small>/);
  assert.match(card,/class="ledger26-final-change ledger26-explain-retro" data-ledger-retro-change="away" data-retro-rating-day="2026-12-02"/);
  const compact=scorebug.render({...settings,showRetroDesk:false,compactFinal:true});
  assert.match(compact,/class="ledger26-rating-delta ledger26-explain-retro" data-ledger-retro-change="away"/);
@@ -428,4 +428,25 @@ for(const [club,palette] of Object.entries(euroClubs)){
   {status:'POSTPONED'},{projectedHomeMargin:-4.5}]){
   const fixture={...game,...change};assert.equal(attach(fixture),fixture);
  }
+}
+
+// The same ordinal scale applies to overall, offensive and defensive ranks.
+{
+ const ranges=[[1,10],[11,25],[26,50],[51,100],[101,200],[201,300],[301,365]];
+ const make=(rank,showThreeRetroRanks=true)=>scorebug.render({
+  phase:'upcoming',showThreeRetroRanks,
+  away:{name:'School',retroSnapshot:{elo:1576.3,rank,tied:true},
+   efficiency:{offenseRank:rank,defenseRank:rank,adjO:114.2,adjD:101.3}},home:{}
+ });
+ for(const [low,high] of ranges){
+  for(const rank of [low,high])assert.equal((make(rank).match(/data-retro-tier="/g)||[]).length,3);
+  for(const rank of [low,high]){
+   assert.match(make(rank),new RegExp('data-retro-tier="'+high+'">T-'+rank));
+   assert.equal((make(rank).match(new RegExp('data-retro-tier="'+high+'">#'+rank+'<','g'))||[]).length,2);
+  }
+  assert.match(html,new RegExp('<li data-retro-tier="'+high+'">'+low+'–'+high+'</li>'));
+ }
+ for(const rank of [undefined,0,-1,25.5,'25',366])assert.doesNotMatch(make(rank),/data-retro-tier/);
+ assert.doesNotMatch(make(10,false),/data-retro-tier/);
+ assert.match(make(10),/ledger26-eff-value">1576\.3</);
 }
