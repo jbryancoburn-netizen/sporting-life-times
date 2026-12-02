@@ -450,3 +450,19 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.doesNotMatch(make(10,false),/data-retro-tier/);
  assert.match(make(10),/ledger26-eff-value">1576\.3</);
 }
+
+// The rail uses the underdog's original chance, never the final score margin.
+{
+ for(const [chance,tier] of [[0,'huge'],[.15,'huge'],[.16,'major'],[.25,'major'],[.26,'clear'],[.35,'clear'],[.36,'slight'],[.49,'slight']]){
+  assert.equal(scorebug.judgeUpset('final',72,58,1-chance).tier,tier);
+  assert.equal(scorebug.judgeUpset('live',63,64,chance).tier,tier);
+ }
+ for(const [phase,away,home,chance] of [
+  ['upcoming',72,58,.95],['final',72,58,.2],['live',48,48,.9],
+  ['final',72,58,.5],['live',72,58,null],['final',null,58,.95],['live',72,58,1.5]
+ ])assert.equal(scorebug.judgeUpset(phase,away,home,chance),null);
+ const game={leanLedger:true,phase:'final',away:{name:'UMBC',score:72},home:{name:'Army',score:58},historicalForecast:{probability:.85}};
+ assert.match(scorebug.render(game),/data-ledger-upset-tier="huge"/);
+ assert.match(scorebug.render(game),/15% pregame win chance/);
+ assert.match(scorebug.render({...game,status:'SOURCE CONFLICT'}),/data-ledger-upset-tier="none"/);
+}

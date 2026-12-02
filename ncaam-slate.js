@@ -1160,7 +1160,10 @@ const openGamefile=(details,force=false,movementRequest=null)=>{
       (prior.home.score!==null&&s.home<prior.home.score))return;
    verifiedLiveScores.set(base.day+'|'+base.id,{away:s.away,home:s.home});
    const points=details.querySelectorAll('.ledger26-points');
-   if(points.length===2){points[0].textContent=String(s.away);points[1].textContent=String(s.home);}
+   if(points.length===2){
+    points[0].textContent=String(s.away);points[1].textContent=String(s.home);
+    window.SLTBasketballScorebug?.refreshUpsetRail?.(details.querySelector('.ledger26-scorebug'),s.away,s.home);
+   }
  }});
  if(movementRequest)void pending.then(()=>panel.querySelector('[data-retro-focused-heading]')?.focus());
 };
