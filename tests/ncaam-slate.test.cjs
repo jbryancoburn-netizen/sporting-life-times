@@ -377,6 +377,10 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.match(markup,/https:\/\/www\.espn\.com\/watch\/schedule\//);
  assert.match(markup,/data-ledger-radio hidden/);
  assert.match(markup,/data-slt-ledger-press-open/);
+ assert.doesNotMatch(summary,/sl-broadcast-marquee/);
+ const marquee=slate.broadcastStrip(g,false,true).match(/<summary[^]*?<\/summary>/)[0];
+ assert.match(marquee,/Marquee Matchup/);
+ assert.match(marquee,/sl-broadcast-time[^]*sl-broadcast-marquee[^]*<svg[^]*sl-broadcast-tv/);
  assert.match(slate.broadcastStrip(g,true),/data-ledger-broadcast="1234\|2026-12-02" open/);
  assert.doesNotMatch(slate.broadcastStrip({...g,kind:'exhibition'}),/data-ledger-radio/);
  assert.match(slate.broadcastStrip({...g,timed:false,broadcast:'<script>'}),/TIPOFF TBA[^]*&lt;script&gt;/);
@@ -396,7 +400,7 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.equal((before.match(/class="ledger26-favorite-spread"/g)||[]).length,1);
  assert.match(before,/>Away[^]*?RETRO pregame spread −3\.5 points/);
  assert.doesNotMatch(before,/PROJECTED FINAL|ledger26-final-desk/);
- assert.match(details,/PROJECTED FINAL/);
+ assert.match(details,/>projected<\/span>/);
  assert.doesNotMatch(scorebug.render({...base,phase:'upcoming',forecast:{...forecast,probability:.5}}),/ledger26-favorite-spread/);
  assert.doesNotMatch(scorebug.render({...base,phase:'upcoming',status:'SOURCE CONFLICT',forecast}),/ledger26-favorite-spread/);
  const live=scorebug.render({...base,phase:'live',historicalForecast:{margin:6.5,probability:.7,awayScore:68,homeScore:75}});
