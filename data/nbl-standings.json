@@ -6,8 +6,8 @@
   "elo_approved": false,
   "source": "ESPN site API, completed finals since NBL27 regular-season opening",
   "season_start": "2026-09-19",
-  "updated_at": "2026-12-02T02:57:18.687728+00:00",
-  "games_replayed": 75,
+  "updated_at": "2026-12-02T19:11:00.051536+00:00",
+  "games_replayed": 76,
   "teams": 10,
   "rows": [
     {
@@ -52,13 +52,13 @@
     },
     {
       "team": "Adelaide 36ers",
-      "wins": 7,
+      "wins": 8,
       "losses": 7,
-      "played": 14,
-      "win_pct": 0.5,
-      "points_for": 1305,
-      "points_against": 1305,
-      "points_pct": 100.0
+      "played": 15,
+      "win_pct": 0.533,
+      "points_for": 1391,
+      "points_against": 1380,
+      "points_pct": 100.8
     },
     {
       "team": "Perth Wildcats",
@@ -93,12 +93,12 @@
     {
       "team": "South East Melbourne Phoenix",
       "wins": 5,
-      "losses": 10,
-      "played": 15,
-      "win_pct": 0.333,
-      "points_for": 1466,
-      "points_against": 1466,
-      "points_pct": 100.0
+      "losses": 11,
+      "played": 16,
+      "win_pct": 0.312,
+      "points_for": 1541,
+      "points_against": 1552,
+      "points_pct": 99.29
     },
     {
       "team": "New Zealand Breakers",
@@ -112,6 +112,18 @@
     }
   ],
   "recent_finals": [
+    {
+      "id": "401875308",
+      "played_at": "2026-12-02T08:30Z",
+      "home": "Adelaide 36ers",
+      "away": "South East Melbourne Phoenix",
+      "home_score": 86,
+      "away_score": 75,
+      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875308/phoenix-36ers",
+      "verified": false,
+      "provider": "espn",
+      "state": "candidate"
+    },
     {
       "id": "401875309",
       "played_at": "2026-11-22T06:00Z",
@@ -216,18 +228,6 @@
       "home_score": 111,
       "away_score": 102,
       "source_url": "https://www.espn.com/nbl/game/_/gameId/401875298/breakers-kings",
-      "verified": false,
-      "provider": "espn",
-      "state": "candidate"
-    },
-    {
-      "id": "401875302",
-      "played_at": "2026-11-14T10:30Z",
-      "home": "Perth Wildcats",
-      "away": "Illawarra Hawks",
-      "home_score": 111,
-      "away_score": 100,
-      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875302/hawks-wildcats",
       "verified": false,
       "provider": "espn",
       "state": "candidate"

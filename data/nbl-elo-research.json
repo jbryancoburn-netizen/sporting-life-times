@@ -3,9 +3,9 @@
   "production_approved": false,
   "model": "nbl-retro-season-network-v1",
   "season": "2026-27",
-  "calculated_at": "2026-12-02T02:57:18.750683+00:00",
+  "calculated_at": "2026-12-02T19:11:00.114569+00:00",
   "historical_training_games": 337,
-  "current_regular_season_games": 75,
+  "current_regular_season_games": 76,
   "parameters": {
     "k": 20,
     "home_advantage_elo": 65,
@@ -14,14 +14,14 @@
   "rating_method": "RETRO completed-game network refit",
   "retro_iterations_max": 160,
   "chronological_comparator": {
-    "Adelaide 36ers": 1501.73,
+    "Adelaide 36ers": 1508.64,
     "Brisbane Bullets": 1490.45,
     "Cairns Taipans": 1537.45,
     "Illawarra Hawks": 1473.36,
     "Melbourne United": 1525.7,
     "New Zealand Breakers": 1455.93,
     "Perth Wildcats": 1485.34,
-    "South East Melbourne Phoenix": 1455.88,
+    "South East Melbourne Phoenix": 1448.96,
     "Sydney Kings": 1528.18,
     "Tasmania JackJumpers": 1545.99
   },
@@ -36,85 +36,75 @@
     {
       "rank": 1,
       "team": "Tasmania JackJumpers",
-      "elo": 1597.01,
+      "elo": 1596.85,
       "wins": 10,
       "losses": 4
     },
     {
       "rank": 2,
       "team": "Cairns Taipans",
-      "elo": 1567.3,
+      "elo": 1567.12,
       "wins": 10,
       "losses": 6
     },
     {
       "rank": 3,
       "team": "Sydney Kings",
-      "elo": 1565.02,
+      "elo": 1565.3,
       "wins": 9,
       "losses": 5
     },
     {
       "rank": 4,
       "team": "Melbourne United",
-      "elo": 1543.09,
+      "elo": 1543.47,
       "wins": 9,
       "losses": 6
     },
     {
       "rank": 5,
       "team": "Adelaide 36ers",
-      "elo": 1501.26,
-      "wins": 7,
+      "elo": 1511.81,
+      "wins": 8,
       "losses": 7
     },
     {
       "rank": 6,
       "team": "Brisbane Bullets",
-      "elo": 1488.28,
+      "elo": 1488.51,
       "wins": 7,
       "losses": 8
     },
     {
       "rank": 7,
       "team": "Perth Wildcats",
-      "elo": 1468.85,
+      "elo": 1468.68,
       "wins": 7,
       "losses": 7
     },
     {
       "rank": 8,
       "team": "Illawarra Hawks",
-      "elo": 1437.85,
+      "elo": 1438.48,
       "wins": 6,
       "losses": 11
     },
     {
       "rank": 9,
       "team": "New Zealand Breakers",
-      "elo": 1423.65,
+      "elo": 1424.3,
       "wins": 5,
       "losses": 11
     },
     {
       "rank": 10,
       "team": "South East Melbourne Phoenix",
-      "elo": 1414.66,
+      "elo": 1404.92,
       "wins": 5,
-      "losses": 10
+      "losses": 11
     }
   ],
   "recent_results": [
-    {
-      "id": "401875302",
-      "played_at": "2026-11-14T10:30Z",
-      "home": "Perth Wildcats",
-      "away": "Illawarra Hawks",
-      "home_score": 111,
-      "away_score": 100,
-      "elo_delta_home": 7.98,
-      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875302/hawks-wildcats"
-    },
     {
       "id": "401875298",
       "played_at": "2026-11-15T04:00Z",
@@ -204,6 +194,16 @@
       "away_score": 104,
       "elo_delta_home": 9.778,
       "source_url": "https://www.espn.com/nbl/game/_/gameId/401875309/kings-bullets"
+    },
+    {
+      "id": "401875308",
+      "played_at": "2026-12-02T08:30Z",
+      "home": "Adelaide 36ers",
+      "away": "South East Melbourne Phoenix",
+      "home_score": 86,
+      "away_score": 75,
+      "elo_delta_home": 6.913,
+      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875308/phoenix-36ers"
     }
   ],
   "prediction_certified": false,
