@@ -299,7 +299,7 @@
       return favorHome?Number(score(x.home))<Number(score(x.away)):
              favorAway?Number(score(x.away))<Number(score(x.home)):false;
     });
-    return '<div class="cbb-radar" aria-label="The Courtside Desk watchlist">'+
+    return '<div class="cbb-radar" aria-label="The Daily Ledger watchlist">'+
       '<div class="cbb-radar-title">ON THE RADAR <span>LIVE DESK SIGNALS</span></div>'+
       '<div class="cbb-radar-metrics">'+
       '<div><strong>'+live.length+'</strong><span>ON THE FLOOR</span></div>'+
@@ -333,7 +333,7 @@
       away:toLetterpressTeam(g.away,g),home:toLetterpressTeam(g.home,g)
     })||'<p class="cbb-empty">Scorebug unavailable. Refresh the page.</p>';
   }
-  // The Courtside Desk and Daily Ledger share the same Victorian scorebug
+  // The legacy live view and Daily Ledger share the same Victorian scorebug
   // renderer, rating terminology, logo system, and original source component.
   function scorebug(g){
     const expanded=state.expanded.has(String(g.id));
@@ -385,7 +385,7 @@
     if(!old)return false;
     const host=document.createElement('section');host.id='cbb-live-desk';host.className='cbb-live-desk'+(women?' cbb-women':'');
     host.innerHTML='<div class="cbb-desk-header"><div><div class="cbb-kicker">'+(women?'WOMEN’S':'MEN’S')+' DIVISION I</div>'+
-      '<h2>The Courtside Desk</h2></div>'+
+      '<h2>The Daily Ledger</h2></div>'+
       (isStandalone?'':'<a class="cbb-center-link" href="'+centerURL()+'">All games →</a>')+'</div>'+
       '<div class="cbb-date-controls"><button type="button" data-cbb-date="-1" aria-label="Previous day">‹</button>'+
       '<label class="cbb-date-label" for="cbb-day-picker"><span>Date</span><input id="cbb-day-picker" type="date" value="'+esc(state.day)+'"></label>'+
@@ -1072,12 +1072,12 @@
   async function openGamefile(){
     const host=document.getElementById('cbb-gamefile-root');if(!host)return;
     const id=here.get('game')||'';
-    host.innerHTML='<div class="cbb-gamefile-back"><a href="'+backLink()+'">← RETURN TO THE COURTSIDE DESK</a></div>'+
+    host.innerHTML='<div class="cbb-gamefile-back"><a href="'+backLink()+'">← RETURN TO THE DAILY LEDGER</a></div>'+
       '<div id="cbb-radio-companion-root" aria-label="Official radio listening options"></div>'+
       '<article id="cbb-detail" class="cbb-gamefile-detail" aria-live="polite"><p class="cbb-loading">Connecting to the game feed…</p></article>';
     host.addEventListener('click',e=>{const button=e.target.closest('[data-gamefile-tab]');if(button)selectGameTab(button.dataset.gamefileTab);});
     const schoolId=!women&&/^school-(\d+)-\d{4}-\d{2}-\d{2}-\d+$/.exec(id)?.[1];
-    if(!schoolId&&!/^(?:\d+|ncaa:\d+)$/.test(id)){q('#cbb-detail').innerHTML='<p class="cbb-empty">Choose a matchup from the Courtside Desk to open its Gamefile.</p>';return;}
+    if(!schoolId&&!/^(?:\d+|ncaa:\d+)$/.test(id)){q('#cbb-detail').innerHTML='<p class="cbb-empty">Choose a matchup from the Daily Ledger to open its Gamefile.</p>';return;}
     const published=schoolId?await schoolScheduleGame(id,schoolId,state.day):null;
     const pair=g=>[String(g.away?.team?.id||''),String(g.home?.team?.id||'')].sort().join('|');
     let resolvedId=id;
@@ -1098,7 +1098,7 @@
           (resolvedId.startsWith('ncaa:')&&'ncaa:'+String(g.ncaaId||'')===resolvedId));
         if(match)resolvedId=match.id;
         if(!match){
-          q('#cbb-detail').innerHTML='<p class="cbb-empty">This game was not found in the '+esc(dateLabel(state.day))+' feed. Return to the Courtside Desk and choose another matchup.</p>';return;
+          q('#cbb-detail').innerHTML='<p class="cbb-empty">This game was not found in the '+esc(dateLabel(state.day))+' feed. Return to the Daily Ledger and choose another matchup.</p>';return;
         }
         await openDetails(resolvedId);
       }finally{busy=false;}

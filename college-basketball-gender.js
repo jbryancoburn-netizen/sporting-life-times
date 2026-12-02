@@ -30,7 +30,7 @@
   document.title='Women’s College Basketball | The Sporting Life & Times';
   const top=document.querySelector('header .topline span');
   if(top)top.textContent='Women’s Division I · 2026–27';
-  nav.innerHTML='<a href="'+womenURL+'" aria-current="page">Front Page</a><a href="ncaam-slate.html?gender=women">Daily Schedule</a><a href="cbb-game-center.html?gender=women">Live Game Center</a><a href="#wbb-news">Top Stories</a><a href="ncaaw-conference.html">Conferences</a><a href="ncaaw-rankings.html?poll=retro">RETRO Rankings</a><a href="#wbb-teams">All 363 Teams</a><a href="sports.html">All Sports</a>';
+  nav.innerHTML='<a href="'+womenURL+'" aria-current="page">Front Page</a><a href="ncaam-slate.html?gender=women">Daily Ledger</a><a href="#wbb-news">Top Stories</a><a href="ncaaw-conference.html">Conferences</a><a href="ncaaw-rankings.html?poll=retro">RETRO Rankings</a><a href="#wbb-teams">All 363 Teams</a><a href="sports.html">All Sports</a>';
   const footer=document.querySelector('.footer');if(footer)footer.textContent='The Sporting Life & Times · Women’s Division I basketball · Independent 1500-start ratings and sourced women’s results.';
   const app=document.getElementById('app');if(!app)return;
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

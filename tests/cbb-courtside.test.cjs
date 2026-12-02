@@ -27,12 +27,21 @@ assert.equal(courtsideRedirect('?gender=women'),
   'https://example.test/ncaam-slate.html?gender=women&view=live');
 assert.equal(courtsideRedirect('?gender=men&view=final&date=2026-11-15','#slate-root'),
   'https://example.test/ncaam-slate.html?gender=men&view=final&date=2026-11-15#slate-root');
-assert.match(fs.readFileSync(path.join(root,'cbb-edition-navigation.js'),'utf8'),
-  /'Courtside Desk': 'ncaam-slate\.html' \+ suffix \+ '&view=live'/);
+const navScript=fs.readFileSync(path.join(root,'cbb-edition-navigation.js'),'utf8');
+assert.match(navScript,/label === 'Scores' \? 'Daily Ledger' : label/);
+assert.doesNotMatch(navScript,/Courtside Desk/i);
+for(const page of ['ncaam-conference.html','ncaam-slate.html','college-basketball.html']){
+  const html=fs.readFileSync(path.join(root,page),'utf8');
+  assert.match(html,/>Daily Ledger<\/a>/);
+  assert.doesNotMatch(html,/>Live Game Center<\/a>|Courtside Desk/i);
+}
+const hubScript=fs.readFileSync(path.join(root,'mbb-newspaper.js'),'utf8');
+assert.match(hubScript,/frame.title='Daily Ledger and Recent Finals'/);
+assert.doesNotMatch(fs.readFileSync(path.join(root,'ncaam-slate.js'),'utf8'),/Courtside Desk/i);
 const css=fs.readFileSync(path.join(root,'cbb-live-center.css'),'utf8');
 const brand=fs.readFileSync(path.join(root,'slt-courtside-network.js'),'utf8');
 const read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));
-assert(js.includes('The Courtside Desk')&&css.includes('SLT COURTSIDE EDITION'));
+assert(js.includes('The Daily Ledger')&&css.includes('SLT COURTSIDE EDITION'));
 assert(!shell.includes('slt-courtside-network.js'),'retired duplicate network must not load in Courtside');
 assert(brand.includes('Retired 2026-11-03'),'duplicate network asset must remain retired');
 function load(gender){
@@ -292,7 +301,8 @@ const compareJS=fs.readFileSync(path.join(root,'mbb-selection-comparison.js'),'u
 const bracketCSS=fs.readFileSync(path.join(root,'mbb-newspaper.css'),'utf8');
 assert(bracketJS.includes('tournament-dek')&&bracketJS.includes('bracket-region-tabs'),'regional brackets precede model analysis');
 assert(bracketJS.includes('data-bracket-panel')&&bracketJS.includes('aria-selected'),'four regions are selectable without scrolling through four brackets');
-assert(bracketJS.includes('32</b> projected AQs')&&bracketJS.includes('44</b> at-large'),'official field structure is shown');
+assert(bracketJS.includes('bracket-pod-feed')&&bracketJS.includes('match(pairs[2*i+1],game+1)'),'first-round games stay grouped in advancement order');
+assert(bracketJS.includes('<dt>Projected AQs</dt><dd>32</dd>')&&bracketJS.includes('<dt>At-large bids</dt><dd>44</dd>'),'official field structure is shown');
 assert(compareJS.includes("const method=app.querySelector('#method')"),'supplemental model comparison belongs after the field and opening-round bracket');
 assert(compareJS.includes('selection-all')&&compareJS.includes('<details'),'full 76-team lists must collapse by default');
 assert(compareJS.includes('No verified 2026–27 résumé exists yet'),'preseason poll illustration must not be marketed as a committee forecast');
