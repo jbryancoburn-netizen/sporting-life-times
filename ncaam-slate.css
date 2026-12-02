@@ -324,34 +324,57 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563
  .sl-day-controls > button:not(#sl-today) { width: 36px; }
  .sl-day-controls #sl-today { padding-inline: 7px; }
 }
-.sl-ledger-page .ledger26-meta:has(> .sl-game-site) {
- grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
- align-items: start;
+/* Independent broadcast disclosure: only the clock and the tagged TV network
+   are shown until the reader asks for venue, links and radio. */
+.sl-broadcast{min-width:0;margin:0 0 2px;color:#24354b;background:#f8fafc}
+.sl-broadcast-summary{
+ display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) 12px;align-items:center;
+ gap:7px;min-height:30px;padding:2px 10px;border-bottom:1px solid #dbe4ef;
+ font:750 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;list-style:none;
 }
-.sl-game-site { display: grid; justify-items: start; gap: 5px; min-width: 0; }
-.sl-ledger-page .ledger26-meta > .sl-media-stack {
- display: grid;
- justify-items: stretch;
- justify-self: stretch !important;
- gap: 4px;
+.sl-broadcast-summary::-webkit-details-marker{display:none}
+.sl-broadcast-summary:hover,.sl-broadcast[open]>.sl-broadcast-summary{background:#e9f0f8}
+.sl-broadcast-summary:focus-visible{outline:2px solid #2563eb;outline-offset:-3px;border-radius:5px}
+.sl-broadcast-time{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sl-broadcast-tv{display:flex;align-items:center;gap:4px;min-width:0;justify-self:end;font-weight:650}
+.sl-broadcast-tv>b,.sl-broadcast-body .sl-tv-row>span:first-child,.sl-broadcast-venue>span{
+ font-weight:850;color:#43566d;letter-spacing:.04em;
 }
-.sl-tv-row,
-.sl-ledger-page [data-ledger-radio]:not([hidden]) {
- display: grid;
- grid-template-columns: 16px minmax(0, 1fr);
- align-items: start;
- gap: 5px;
- line-height: 1.35;
- text-align: start;
+.sl-broadcast-tv>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-broadcast-chevron{width:6px;height:6px;margin:auto;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
+.sl-broadcast[open] .sl-broadcast-chevron{transform:translateY(2px) rotate(225deg)}
+.sl-broadcast-body{
+ display:grid;gap:5px;padding:6px 10px 8px;border-bottom:1px solid #dbe4ef;
+ font:650 11px/1.4 Inter,system-ui,sans-serif;
 }
-.sl-tv-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; min-width: 0; }
-.sl-media-icon { font-size: 12px; line-height: 1.35; text-align: center; }
-.sl-radio-lines { min-width: 0; }
-.sl-radio-side { display: block; white-space: normal; overflow-wrap: anywhere; font: 11px/1.35 Inter, system-ui, sans-serif; }
-.sl-radio-side strong { margin-inline-end: .3em; }
-.sl-radio-side .ledger26-network { display: inline; padding: 0; font: inherit; white-space: normal; }
+.sl-broadcast-venue{overflow-wrap:anywhere}
+.sl-broadcast-venue>span{margin-inline-end:3px}
+.sl-broadcast-body .sl-tv-row{display:flex;align-items:baseline;gap:6px}
+.sl-broadcast-body .slt-team-press-btn{justify-self:start}
+.sl-broadcast-body [data-ledger-radio]:not([hidden]){
+ display:grid;grid-template-columns:16px minmax(0,1fr);align-items:start;gap:5px;
+}
+.sl-tv-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;min-width:0}
+.sl-media-icon{font-size:12px;line-height:1.35;text-align:center}
+.sl-radio-lines{min-width:0}
+.sl-radio-side{display:block;white-space:normal;overflow-wrap:anywhere;font:11px/1.35 Inter,system-ui,sans-serif}
+.sl-radio-side strong{margin-inline-end:.3em}
+.sl-radio-side .ledger26-network{display:inline;padding:0;font:inherit;white-space:normal}
+
+/* One pill per school, for all game states. The team row still owns its crest,
+   background and watermark, so the curved edge contains the ghost artwork. */
+.sl-ledger-page .ledger26-card .ledger26-three-states>.ledger26-teams>.ledger26-team{
+ width:calc(100% - 12px)!important;margin:2px 6px;padding-inline:11px 15px;
+ border-radius:999px;border-bottom:0;
+}
+@media(max-width:420px){
+ .sl-broadcast-summary,.sl-broadcast-body{padding-inline:8px}
+ .sl-ledger-page .ledger26-card .ledger26-three-states>.ledger26-teams>.ledger26-team{
+  width:calc(100% - 8px)!important;margin-inline:4px;padding-inline:7px 10px;
+ }
+}
 .sl-ledger-page .ledger26-card[data-exhibition="true"]{background:#eee5f6!important;border-color:#9270ae!important}
-.sl-ledger-page .ledger26-card[data-exhibition="true"] :is(.ledger26-meta,.ledger26-scorebug,.ledger26-expanded){background-color:#eee5f6!important}
+.sl-ledger-page .ledger26-card[data-exhibition="true"] :is(.sl-broadcast,.ledger26-scorebug,.ledger26-expanded){background-color:#eee5f6!important}
 .sl-ledger-page .ledger26-card[data-exhibition="true"] .ledger26-instruction{color:#613984}
 
 .sl-ledger-page .sl-games > :is(details[open],article:has(> details[open]),.sl-empty) {grid-column:1/-1}
