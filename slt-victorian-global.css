@@ -1,22 +1,22 @@
 @import url('slt-masthead-type.css?v=20261105-masthead-unification');
 /* Sporting Life & Times — cross-edition Victorian editorial system. Non-destructive: existing live renderers remain in place. */
-:root{--slt-paper:#f1e7d5;--slt-ink:#29231c;--slt-rule:#ae9b7f;--slt-red:#86372e;--slt-surface:#f8f1e4;--slt-surface-alt:#e9dcc8;--slt-accent:#53605a;--slt-highlight:#8b6c45}
+:root{--slt-paper:#f1f5f9;--slt-ink:#17263a;--slt-rule:#cbd5e1;--slt-red:#1d4ed8;--slt-surface:#ffffff;--slt-surface-alt:#e8eef5;--slt-accent:#475569;--slt-highlight:#2563eb}
 body{background-color:var(--slt-paper);color:var(--slt-ink)}
 body :is(.wrap,.slt-wrap,.page-wrap,.shell,.sl-shell){max-width:1500px}
 body :is(.masthead,.slt-masthead,.sl-masthead) :is(a,h1){font-family:var(--slt-masthead-font)!important;font-weight:800!important;letter-spacing:-.055em!important;font-variant-ligatures:common-ligatures} body :is(.masthead,.slt-masthead,.sl-masthead) i{font-family:inherit!important}
-body :is(.edition-line,.slt-edition-line){font-family:Georgia,'Times New Roman',serif!important;text-transform:uppercase;letter-spacing:.12em}
+body :is(.edition-line,.slt-edition-line){font-family:Inter, system-ui, sans-serif!important;text-transform:uppercase;letter-spacing:.12em}
 body :is(.grid,.slt-columns,.columns){column-gap:0}
 body :is(.grid,.slt-columns) > :is(.column,.slt-column){min-width:0}
 body :is(.grid,.slt-columns) > :is(.column,.slt-column):not(:last-child){border-right:1px solid var(--slt-rule);padding-right:clamp(10px,1.4vw,22px);margin-right:clamp(10px,1.4vw,22px)}
-body :is(.panel,.slt-panel){border-radius:0!important;box-shadow:none!important}
-body :is(.panel,.slt-panel) > :is(h2,h3),body :is(.panel-head,.slt-panel-head) h2{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:-.035em;line-height:1.12}
-body :is(.story,.nba-story,.slt-story) h3{font-family:Georgia,'Times New Roman',serif!important;letter-spacing:-.025em}
-body :is(.score-card,.slt-score-card,.nba-leader,.metric,.slt-metric){box-shadow:none!important;border-radius:0!important}
+body :is(.panel,.slt-panel){border-radius:8px!important;box-shadow:none!important}
+body :is(.panel,.slt-panel) > :is(h2,h3),body :is(.panel-head,.slt-panel-head) h2{font-family:Inter, system-ui, sans-serif!important;letter-spacing:-.035em;line-height:1.12}
+body :is(.story,.nba-story,.slt-story) h3{font-family:Inter, system-ui, sans-serif!important;letter-spacing:-.025em}
+body :is(.score-card,.slt-score-card,.nba-leader,.metric,.slt-metric){box-shadow:none!important;border-radius:8px!important}
 body :is(table,.nba-table,.standings-table){font-variant-numeric:tabular-nums}
 body :is(table,.nba-table,.standings-table) :is(th,td){border-bottom:1px solid var(--slt-rule)}
 body :is(.badge,.team-logo,.club-logo,.slt-team-logo) img,body img:is(.badge,.team-logo,.club-logo,.slt-team-logo){object-fit:contain}
 body :is(.score-card,.rank-row,.nba-leader,.team-row){border-bottom-color:var(--slt-rule)}
-body :is(.bar,.progress,.rating-bar){border-radius:0!important}
+body :is(.bar,.progress,.rating-bar){border-radius:8px!important}
 body :is(.panel-head,.slt-panel-head,.section-head){border-bottom-color:var(--slt-rule)}
 body :is(.eyebrow,.slt-eyebrow,.source,.section-kicker){font-family:Arial,Helvetica,sans-serif!important;letter-spacing:.1em;text-transform:uppercase}
 body :is(.story-img,.player-headshot,.player-image,.nba-player-headshot){object-fit:cover}
@@ -27,21 +27,21 @@ body :is(.story-img,.player-headshot,.player-image,.nba-player-headshot){object-
    paper and engraved rules. Institutional colors stay on logos and narrow rails. */
 body:is(.nba-newspaper,.epl-newspaper){--paper:var(--slt-paper);--ink:var(--slt-ink)}
 body :is(.nba-table,.standings-table,.league-table,.bracket,.bracket-card,.playoff-bracket,.nba-bracket,.ranking-table,.power-table){background:var(--slt-surface);color:var(--slt-ink);border-color:var(--slt-rule);box-shadow:none;border-radius:0}
-body :is(.nba-table,.standings-table,.league-table,.ranking-table,.power-table) thead th{background:var(--slt-surface-alt);color:var(--slt-ink);font:700 11px/1.35 Georgia,'Times New Roman',serif;letter-spacing:.035em}
+body :is(.nba-table,.standings-table,.league-table,.ranking-table,.power-table) thead th{background:var(--slt-surface-alt);color:var(--slt-ink);font:700 11px/1.35 Inter, system-ui, sans-serif;letter-spacing:.035em}
 body :is(.nba-table,.standings-table,.league-table,.ranking-table,.power-table) tbody tr{background:transparent;color:var(--slt-ink)}
-body :is(.nba-table,.standings-table,.league-table,.ranking-table,.power-table) tbody tr:nth-child(even){background:#f0e6d6}
+body :is(.nba-table,.standings-table,.league-table,.ranking-table,.power-table) tbody tr:nth-child(even){background:#f8fafc}
 body :is(.nba-table,.standings-table,.league-table,.ranking-table,.power-table) :is(td,th){border-color:var(--slt-rule)}
 body :is(.nba-division-card,.nba-static-cover,.nba-power-row,.rank-row,.standing-row,.playoff-team,.bracket-match,.bracket-game,.nba-playoff-card,.nba-seed-card,.nba-prob,.metric){background-color:var(--slt-surface);color:var(--slt-ink);border-color:var(--slt-rule);box-shadow:none;border-radius:0}
 body :is(.nba-power-row,.rank-row,.standing-row,.bracket-match,.bracket-game,.nba-playoff-card) :is(strong,b,small){text-shadow:none}
-body :is(.nba-progress,.nba-prob,.nba-prob-bar,.rating-bar,.bar-track,.progress-track){background-color:#d9ceba;border-radius:0}
-body :is(.nba-progress,.nba-prob,.nba-prob-bar,.rating-bar,.bar-track,.progress-track) :is(span,i){filter:saturate(.48);border-radius:0}
-body :is(.nba-division-card,.nba-static-cover,.playoff-team,.bracket-match,.bracket-game,.nba-playoff-card,.nba-seed-card) :is(h2,h3,strong){font-family:Georgia,'Times New Roman',serif}
+body :is(.nba-progress,.nba-prob,.nba-prob-bar,.rating-bar,.bar-track,.progress-track){background-color:#e2e8f0;border-radius:0}
+body :is(.nba-progress,.nba-prob,.nba-prob-bar,.rating-bar,.bar-track,.progress-track) :is(span,i){filter:none;border-radius:0}
+body :is(.nba-division-card,.nba-static-cover,.playoff-team,.bracket-match,.bracket-game,.nba-playoff-card,.nba-seed-card) :is(h2,h3,strong){font-family:Inter, system-ui, sans-serif}
 body :is(.nba-live-match,.ledger26-card,.rabby-game) {box-shadow:none;border-radius:0}
 body :is(.nba-live-match,.ledger26-card,.rabby-game):focus-within{outline-offset:2px}
 
 /* Universal ranking/place badge: the Sporting Life & Times engraved number.
    Apply to number-only existing slots; preserve all source rankings and row data. */
-:root{--slt-place-ink:#713d2b;--slt-place-ivory:#fff4dd}
+:root{--slt-place-ink:#203653;--slt-place-ivory:#ffffff}
 body :is(.ledger-place,.victorian-seed-rank,.cbb-elo-power .cbb-elo-rank,
  .wbbr-number,.rank-number,.epl-rank,.nba-seed .seed,
  .rank-row>.rank,.nba-power-row .rank,.standing-row>.rank,
@@ -52,26 +52,26 @@ body :is(.ledger-place,.victorian-seed-rank,.cbb-elo-power .cbb-elo-rank,
  display:inline-grid;place-items:center;vertical-align:middle;
  min-width:34px;min-height:34px;padding:3px 5px;
  background:var(--slt-place-ink);color:var(--slt-place-ivory);
- border:3px double #efdfc4;outline:1px solid #71402e;
+ border:1px solid #e2e8f0;outline:1px solid #cbd5e1;
  border-radius:0;box-shadow:none;text-shadow:none;
- font:700 16px/1 Georgia,"Times New Roman",serif;
+ font:700 16px/1 Inter, system-ui, sans-serif;
  font-variant-numeric:lining-nums tabular-nums;
  white-space:nowrap;text-align:center;
 }
 /* Number cells of ranking and standings registers in common newspaper engines. */
 body.nba-newspaper[data-page="rankings"] .nba-table tbody td:first-child,
 body.nba-newspaper:is([data-page="standings"],[data-page="conference"]) .nba-table tbody td:first-child{
- font:700 15px/1 Georgia,serif;color:var(--slt-place-ivory);
+ font:700 15px/1 Inter, system-ui, sans-serif;color:var(--slt-place-ivory);
  background:var(--slt-place-ink);text-align:center;
- border:3px double #efdfc4;outline:1px solid #71402e;
+ border:1px solid #e2e8f0;outline:1px solid #cbd5e1;
  background-clip:padding-box;
 }
 body .epl-standings tbody td:first-child:not(:has(a,img,button)),
 body .ranking-table tbody td:first-child:not(:has(a,img,button)),
 body .power-table tbody td:first-child:not(:has(a,img,button)){
- font:700 15px/1.25 Georgia,serif;color:var(--slt-place-ivory);
+ font:700 15px/1.25 Inter, system-ui, sans-serif;color:var(--slt-place-ivory);
  background:var(--slt-place-ink);text-align:center;
- border:3px double #efdfc4;outline:1px solid #71402e;
+ border:1px solid #e2e8f0;outline:1px solid #cbd5e1;
 }
 @media(max-width:600px){
  body :is(.ledger-place,.victorian-seed-rank,.cbb-elo-power .cbb-elo-rank,
@@ -87,8 +87,8 @@ body .power-table tbody td:first-child:not(:has(a,img,button)){
    Limit to explicit ranking tables so standings/game tables stay intact. */
 body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table){border-collapse:separate;border-spacing:0 7px}
 body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody tr{background:transparent!important}
-body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td{border-top:3px double #9e8566;border-bottom:3px double #9e8566;background:#f8efdf}
-body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:first-child{border-left:3px double #9e8566}
-body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:last-child{border-right:3px double #9e8566}
-body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:first-child:not(:has(a,img,button)) {color:#553d29;background:#f8efdf;outline:0;box-shadow:none;text-align:center}
-body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:first-child :is(.rank-number,.victorian-number,.rank){display:inline-grid;place-items:center;background:#713d2b;color:#fff4dd;border:3px double #efdfc4;outline:1px solid #71402e;min-width:32px;min-height:32px;padding:3px 5px;font:700 14px/1 Georgia,serif}
+body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td{border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;background:#ffffff}
+body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:first-child{border-left:1px solid #cbd5e1}
+body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:last-child{border-right:1px solid #cbd5e1}
+body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:first-child:not(:has(a,img,button)) {color:#553d29;background:#ffffff;outline:0;box-shadow:none;text-align:center}
+body :is(.ranking-table,.power-table,.rank-table,.cbb-elo-table) tbody td:first-child :is(.rank-number,.victorian-number,.rank){display:inline-grid;place-items:center;background:#203653;color:#ffffff;border:1px solid #e2e8f0;outline:1px solid #cbd5e1;min-width:32px;min-height:32px;padding:3px 5px;font:700 14px/1 Inter, system-ui, sans-serif}

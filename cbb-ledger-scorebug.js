@@ -645,11 +645,17 @@
    const badge=pollParts.map(k=>{const label=k==='ap'?'AP':'CO';const title=(k==='ap'?'Associated Press':'Coaches')+' #'+poll[k]+(poll[k+'Date']?' · '+poll[k+'Date']:'');return '<span class="ledger26-poll" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+label+' '+poll[k]+'</span>';}).join('');
    const scored=phase==='upcoming'?'—':x.score==null?'—':String(x.score);
    const side=x===g.away?'away':'home';
-   const rank=t=>{const n=Number(t?.poll?.ap);return Number.isInteger(n)&&n>=1&&n<=25?n:null;};
-   const ownRank=rank(x),otherRank=rank(side==='away'?g.home:g.away);
    const other=side==='away'?g.home:g.away;
-   const upset=phase==='live'&&ownRank!==null&&otherRank!==null&&ownRank>otherRank&&
-     Number.isFinite(Number(x.score))&&Number.isFinite(Number(other?.score))&&Number(x.score)>Number(other.score);
+   // Use only the original RETRO pregame probability, never polls or live ratings.
+   const archived=g.historicalForecast?.probability;
+   const saved=g.livePregameForecast;
+   const prior=Number.isFinite(archived)&&archived>=0&&archived<=1?archived:
+     Number.isFinite(g.retroLivePrior)&&g.retroLivePrior>=0&&g.retroLivePrior<=1?g.retroLivePrior:
+     Number.isFinite(saved?.probability)&&saved.probability>=0&&saved.probability<=1?
+       (saved.team===g.home?.name?saved.probability:saved.team===g.away?.name?1-saved.probability:null):null;
+   const underdog=Number.isFinite(prior)&&(side==='home'?prior<0.5:prior>0.5);
+   const upset=(phase==='live'||phase==='final')&&underdog&&x.score!=null&&other?.score!=null&&
+     Number.isFinite(Number(x.score))&&Number.isFinite(Number(other.score))&&Number(x.score)>Number(other.score);
    const timeouts=phase==='live'&&Number.isInteger(x.timeoutsRemaining)&&x.timeoutsRemaining>=0&&x.timeoutsRemaining<=8?
      '<span class="ledger26-timeouts" title="'+x.timeoutsRemaining+' timeouts remaining" aria-label="'+x.timeoutsRemaining+' timeouts remaining">'+
        '<span class="ledger26-timeout-label">TO</span>'+Array.from({length:x.timeoutsRemaining},()=>'<i aria-hidden="true"></i>').join('')+'</span>':'';
@@ -750,7 +756,7 @@
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
     '</small>'+efficiency+finalDelta+scout+timeouts+possession+momentum+'</span>'+
-    '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="Upset watch: lower-ranked team leads"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
+    '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="'+(phase==='final'?'RETRO upset: pregame underdog won':'RETRO upset watch: pregame underdog leads')+'"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };
   const middle=pulseShell(g,phase,label);
   // Never reconstruct a game's pretipoff forecast from its postgame rating.

@@ -1,15 +1,17 @@
 /* Sporting Life & Times | Canonical Daily Ledger letterpress scorecards (2026).
    The markup deliberately uses ledger26-* classes. Retired banner/scorebug CSS cannot affect it. */
 .ledger26-card{
-  --ledger26-ink:#33291d;
-  --ledger26-rule:#a58d69;
+  --ledger26-ink:#17263a;
+  --ledger26-rule:#cbd5e1;
   display:block!important;
   position:relative;
-  background:#f4ebda!important;
+  background:#ffffff!important;
   color:var(--ledger26-ink);
   border:1px solid var(--ledger26-rule)!important;
-  border-top:3px double #403222!important;
+  border-top:1px solid #334155!important;
   box-shadow:none!important;
+  border-radius:10px;
+  
   margin:0;
   min-width:0;
   overflow:hidden;
@@ -48,16 +50,16 @@
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   align-items:center;column-gap:12px;
-  border-bottom:1px solid #b9a78a;padding:6px 11px;
-  color:#51422e;font:700 11px/1.25 Georgia,'Times New Roman',serif;
+  border-bottom:1px solid #cbd5e1;padding:6px 11px;
+  color:#475569;font:700 11px/1.25 Inter, system-ui, sans-serif;
   font-variant-numeric:tabular-nums;
 }
 .ledger26-meta>span{display:block;min-width:0;max-width:100%;margin:0;overflow-wrap:break-word}
 .ledger26-meta>span:only-child{grid-column:1/-1}
 .ledger26-meta>span:last-child:not(:only-child){justify-self:end;text-align:right}
 .ledger26-time{white-space:nowrap}
-.ledger26-venue{font:700 11px/1.25 Georgia,'Times New Roman',serif;min-width:0;overflow-wrap:break-word}
-.ledger26-network{font:700 11px/1.25 Georgia,'Times New Roman',serif;min-width:0;overflow-wrap:break-word}
+.ledger26-venue{font:700 11px/1.25 Inter, system-ui, sans-serif;min-width:0;overflow-wrap:break-word}
+.ledger26-network{font:700 11px/1.25 Inter, system-ui, sans-serif;min-width:0;overflow-wrap:break-word}
 @media(max-width:640px){
  .ledger26-meta{column-gap:8px;padding:6px 9px;font-size:10px}
  .ledger26-meta .ledger26-venue,.ledger26-meta .ledger26-network{font-size:10px;line-height:1.25}
@@ -65,20 +67,20 @@
 .ledger26-expand{display:block;min-width:0}
 .ledger26-summary{
   display:block;list-style:none;cursor:pointer;
-  padding:9px 11px 7px;background:#f4ebda;min-width:0;
+  padding:9px 11px 7px;background:#ffffff;min-width:0;
 }
 .ledger26-summary::-webkit-details-marker{display:none}
 .ledger26-summary:focus-visible{outline:3px solid #754c25;outline-offset:-3px}
-.ledger26-summary:hover,.ledger26-expand[open]>.ledger26-summary{background:#eaddc6}
+.ledger26-summary:hover,.ledger26-expand[open]>.ledger26-summary{background:#eaf0f7}
 .ledger26-scorebug{
   --ledger26-crest-size:46px;
   --ledger26-team-min-height:53px;
   display:grid;
   grid-template-columns:52px minmax(0,1fr) 102px;
   min-height:112px;
-  border:3px double #826d4e;
-  background:#f8f0e0;
-  color:#241b13;
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#17263a;
   box-shadow:none;
 }
 .ledger26-monogram{
@@ -98,9 +100,9 @@
   align-items:center;gap:8px;min-height:var(--ledger26-team-min-height);
   padding:4px 10px 4px 8px;
   border-left:6px solid var(--ledger26-school,#594631);
-  border-bottom:1px solid #bba989;
+  border-bottom:1px solid #dbe3ec;
   min-width:0;
-  background:#f8f0e0;
+  background:#f8fafc;
 }
 .ledger26-team:last-child{border-bottom:0}
 /* Ledger cards use the team crests as the identity; no redundant vertical paper seal. */
@@ -124,17 +126,17 @@
   margin:0!important;object-fit:contain!important;
 }
 .ledger26-identity{min-width:0}
-.ledger26-record{display:block;margin-top:3px;min-width:0;color:#574832;
- font:400 11px/1.25 Georgia,'Times New Roman',serif;white-space:normal;overflow-wrap:normal;word-break:normal}
+.ledger26-record{display:block;margin-top:3px;min-width:0;color:#475569;
+ font:400 11px/1.25 Inter, system-ui, sans-serif;white-space:normal;overflow-wrap:normal;word-break:normal}
 .ledger26-name{
   display:block;min-width:0;
-  color:#251e17!important;
-  font:700 14px/1.12 Georgia,'Times New Roman',serif!important;
+  color:#17263a!important;
+  font:700 14px/1.12 Inter, system-ui, sans-serif!important;
   font-variant:normal!important;font-style:normal!important;
   text-shadow:none!important;
   -webkit-text-stroke:0!important;
   letter-spacing:0!important;overflow-wrap:normal;word-break:normal;hyphens:none;
-  white-space:normal;text-transform:uppercase;
+  white-space:normal;text-transform:none;
   filter:none!important;
 }
 .ledger26-name::before,.ledger26-name::after{content:none!important}
@@ -146,10 +148,10 @@
   text-decoration:underline!important;text-underline-offset:3px;
 }
 .ledger26-name .ledger26-team-link:focus-visible{outline:2px solid #754c25;outline-offset:2px}
-.ledger26-poll{display:inline-block;margin-right:6px;color:#8a3c28;font:700 12px/1.12 Georgia,'Times New Roman',serif;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
+.ledger26-poll{display:inline-block;margin-right:6px;color:#8a3c28;font:700 12px/1.12 Inter, system-ui, sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
 .ledger26-points{
   display:block;justify-self:end;min-width:25px;
-  color:#241a11!important;font:800 24px/1 Georgia,'Times New Roman',serif!important;
+  color:#241a11!important;font:800 24px/1 Inter, system-ui, sans-serif!important;
   font-variant-numeric:tabular-nums;text-shadow:none!important;
   letter-spacing:0!important;-webkit-text-stroke:0!important;
 }
@@ -162,7 +164,7 @@
 }
 .ledger26-status strong{
   color:#342617!important;
-  font:700 12px/1.12 Georgia,'Times New Roman',serif!important;
+  font:700 12px/1.12 Inter, system-ui, sans-serif!important;
   letter-spacing:0!important;
   text-transform:uppercase;
   text-shadow:none!important;-webkit-text-stroke:0!important;
@@ -173,17 +175,17 @@
 .ledger26-status[data-phase="live"] strong{color:#872f26!important}
 .ledger26-instruction{
   display:block;text-align:right;padding:7px 2px 1px;
-  font:700 10px/1.2 Georgia,'Times New Roman',serif;
+  font:700 10px/1.2 Inter, system-ui, sans-serif;
   letter-spacing:.12em;color:#59442d;
 }
 .ledger26-expand[open] .ledger26-instruction{font-size:0}
 .ledger26-expand[open] .ledger26-instruction::after{
-  content:"CLOSE DETAILS −";font:700 10px/1.2 Georgia,'Times New Roman',serif;
+  content:"CLOSE DETAILS −";font:700 10px/1.2 Inter, system-ui, sans-serif;
 }
 .ledger26-expanded{
-  border-top:3px double #a48b67;
+  border-top:1px solid #a48b67;
   padding:8px 12px 12px;
-  background:#f4ebda;
+  background:#ffffff;
 }
 .ledger26-expanded .sl-game-footer{
   display:flex;gap:10px;flex-wrap:wrap;align-items:center;
@@ -227,40 +229,40 @@
 /* Canonical live status panel. No separate status-label overlays. */
 .ledger26-status--stack{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:0;min-height:0;box-sizing:border-box;overflow:visible;padding:7px 3px}
 .ledger26-status--stack .ledger26-clock,.ledger26-status--stack .ledger26-period,.ledger26-status--stack .ledger26-situation{display:block;flex:0 0 auto;width:100%;min-width:0;max-width:100%;white-space:nowrap;overflow:visible;overflow-wrap:normal;word-break:normal;text-align:center;hyphens:none}
-.ledger26-status--stack .ledger26-clock{color:#802f23!important;font:700 25px/1.12 Georgia,'Times New Roman',serif!important;font-variant-numeric:tabular-nums}
+.ledger26-status--stack .ledger26-clock{color:#802f23!important;font:700 25px/1.12 Inter, system-ui, sans-serif!important;font-variant-numeric:tabular-nums}
 .ledger26-status--stack .ledger26-clock--text{font-size:12px!important}
-.ledger26-status--stack .ledger26-period{color:#382b20;font:700 10px/1.2 Georgia,'Times New Roman',serif;letter-spacing:0}
-.ledger26-status--stack .ledger26-momentum{border-top:1px solid #a88f70;padding-top:3px;color:#55402d;font:700 9px/1.1 Georgia,'Times New Roman',serif;letter-spacing:0}
+.ledger26-status--stack .ledger26-period{color:#382b20;font:700 10px/1.2 Inter, system-ui, sans-serif;letter-spacing:0}
+.ledger26-status--stack .ledger26-momentum{border-top:1px solid #a88f70;padding-top:3px;color:#55402d;font:700 9px/1.1 Inter, system-ui, sans-serif;letter-spacing:0}
 .ledger26-status--stack .ledger26-momentum--run{color:#8d3428}
 @media(max-width:640px){.ledger26-status--stack{gap:3px;padding:6px 2px}.ledger26-status--stack .ledger26-clock{font-size:22px!important}.ledger26-status--stack .ledger26-clock--text{font-size:10px!important}.ledger26-status--stack .ledger26-period{font-size:8px}.ledger26-status--stack .ledger26-momentum{font-size:8px}}
 @media(max-width:360px){.ledger26-status--stack .ledger26-clock{font-size:20px!important}.ledger26-status--stack .ledger26-momentum{font-size:7px}}
 
 /* Pregame Telegraph: separate numeric forecast from team identification. */
 .ledger26-status--pregame{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;overflow:hidden;padding:4px 3px}
-.ledger26-status--pregame .ledger26-pregame-prob{display:block!important;color:#83352a!important;font:700 25px/1 Georgia,'Times New Roman',serif!important;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
-.ledger26-status--pregame .ledger26-pregame-team{display:block;max-width:100%;color:#37271c;font:700 10px/1.05 Georgia,'Times New Roman',serif;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;text-transform:uppercase}
-.ledger26-status--pregame .ledger26-pregame-caption{display:block;color:#68523a;font:700 8px/1.05 Georgia,'Times New Roman',serif;letter-spacing:0;text-align:center;white-space:nowrap}
-.ledger26-status--pregame .ledger26-pregame-edge{display:block;align-self:stretch;border-top:1px solid #ad9878;margin-top:3px;padding-top:4px;color:#34271b;font:700 17px/1 Georgia,'Times New Roman',serif;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ledger26-status--pregame .ledger26-pregame-empty{font:700 12px/1 Georgia,'Times New Roman',serif!important;letter-spacing:.03em}
+.ledger26-status--pregame .ledger26-pregame-prob{display:block!important;color:#83352a!important;font:700 25px/1 Inter, system-ui, sans-serif!important;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+.ledger26-status--pregame .ledger26-pregame-team{display:block;max-width:100%;color:#37271c;font:700 10px/1.05 Inter, system-ui, sans-serif;text-align:center;white-space:normal;overflow-wrap:normal;word-break:normal;hyphens:none;text-transform:uppercase}
+.ledger26-status--pregame .ledger26-pregame-caption{display:block;color:#68523a;font:700 8px/1.05 Inter, system-ui, sans-serif;letter-spacing:0;text-align:center;white-space:nowrap}
+.ledger26-status--pregame .ledger26-pregame-edge{display:block;align-self:stretch;border-top:1px solid #ad9878;margin-top:3px;padding-top:4px;color:#34271b;font:700 17px/1 Inter, system-ui, sans-serif;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ledger26-status--pregame .ledger26-pregame-empty{font:700 12px/1 Inter, system-ui, sans-serif!important;letter-spacing:.03em}
 @media(max-width:640px){.ledger26-status--pregame{gap:3px;padding:4px 2px}.ledger26-status--pregame .ledger26-pregame-prob{font-size:21px!important}.ledger26-status--pregame .ledger26-pregame-team{font-size:8px}.ledger26-status--pregame .ledger26-pregame-edge{font-size:14px}.ledger26-status--pregame .ledger26-pregame-caption{font-size:7px}}
 @media(max-width:360px){.ledger26-status--pregame .ledger26-pregame-prob{font-size:18px!important}.ledger26-status--pregame .ledger26-pregame-team{font-size:7px}.ledger26-status--pregame .ledger26-pregame-edge{font-size:12px}.ledger26-status--pregame .ledger26-pregame-caption{font-size:6px}}
 
 /* Shared right-hand upcoming-game preview and Victorian matchup dialog. */
 .ledger26-scorebug{position:relative}
 .ledger26-status[data-phase="upcoming"]{padding-bottom:29px}
-.ledger26-preview-link{position:absolute;right:0;bottom:0;width:102px;min-height:27px;padding:5px 2px;border:0;border-top:1px solid #a58c69;border-left:1px solid #ac9574;background:#e2ceb0;color:#392b20;font:700 9px/1.2 Georgia,'Times New Roman',serif;letter-spacing:.04em;cursor:pointer;text-align:center}
+.ledger26-preview-link{position:absolute;right:0;bottom:0;width:102px;min-height:27px;padding:5px 2px;border:0;border-top:1px solid #a58c69;border-left:1px solid #ac9574;background:#e2ceb0;color:#392b20;font:700 9px/1.2 Inter, system-ui, sans-serif;letter-spacing:.04em;cursor:pointer;text-align:center}
 .ledger26-preview-link:hover,.ledger26-preview-link:focus-visible{background:#d4bc95;text-decoration:underline}
-.ledger26-preview-dialog{position:fixed;inset:0;margin:auto;width:min(580px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-sizing:border-box;padding:0;border:5px double #6c5335;background:#f7eedc;color:#2b2117;box-shadow:0 14px 50px #0006}
+.ledger26-preview-dialog{position:fixed;inset:0;margin:auto;width:min(580px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;box-sizing:border-box;padding:0;border:1px solid #6c5335;background:#f7eedc;color:#2b2117;box-shadow:0 14px 50px #0006}
 .ledger26-preview-dialog::backdrop{background:#19140fc9}
-.ledger26-preview-paper{padding:20px 24px 24px;font-family:Georgia,'Times New Roman',serif}
-.ledger26-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px double #7f6746;padding-bottom:8px;font:700 10px/1.4 Georgia,serif;letter-spacing:.075em}
-.ledger26-preview-heading button{font:26px/1 Georgia,serif;background:transparent;border:0;cursor:pointer;color:inherit}
-.ledger26-preview-paper h2{font:700 clamp(23px,4vw,36px)/1.1 Georgia,serif;margin:18px 0 8px}
+.ledger26-preview-paper{padding:20px 24px 24px;font-family:Inter, system-ui, sans-serif}
+.ledger26-preview-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #7f6746;padding-bottom:8px;font:700 10px/1.4 Inter, system-ui, sans-serif;letter-spacing:.075em}
+.ledger26-preview-heading button{font:26px/1 Inter, system-ui, sans-serif;background:transparent;border:0;cursor:pointer;color:inherit}
+.ledger26-preview-paper h2{font:700 clamp(23px,4vw,36px)/1.1 Inter, system-ui, sans-serif;margin:18px 0 8px}
 .ledger26-preview-meta{font-size:13px;line-height:1.5;border-bottom:1px solid #a58e70;padding-bottom:14px}
 .ledger26-preview-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0 19px}
 .ledger26-preview-side{border:1px solid #a58e70;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px}
-.ledger26-preview-side strong{font:700 16px/1.2 Georgia,serif}
-.ledger26-preview-paper h3{font:700 12px Georgia,serif;letter-spacing:.08em;border-bottom:3px double #8c7658;padding-bottom:8px}
+.ledger26-preview-side strong{font:700 16px/1.2 Inter, system-ui, sans-serif}
+.ledger26-preview-paper h3{font:700 12px Inter, system-ui, sans-serif;letter-spacing:.08em;border-bottom:1px solid #8c7658;padding-bottom:8px}
 .ledger26-preview-note,.ledger26-preview-unavailable{font-size:12px;color:#654e37}
 @media(max-width:640px){.ledger26-preview-link{width:84px;font-size:8px}.ledger26-preview-paper{padding:15px}.ledger26-preview-teams{gap:8px}}
 
@@ -268,22 +270,22 @@
 .ledger26-preview-link{font-size:8px;letter-spacing:0;padding:5px 2px}
 .ledger26-press-stories{display:grid;gap:0;margin:12px 0 20px}
 .ledger26-press-story{border-bottom:1px solid #ac9473;padding:11px 3px 13px;display:grid;gap:5px}
-.ledger26-press-story small{font:700 10px/1.4 Georgia,serif;letter-spacing:.03em;color:#73573a}
-.ledger26-press-story a{font:700 17px/1.3 Georgia,serif;color:#38251b;text-decoration:none}
+.ledger26-press-story small{font:700 10px/1.4 Inter, system-ui, sans-serif;letter-spacing:.03em;color:#73573a}
+.ledger26-press-story a{font:700 17px/1.3 Inter, system-ui, sans-serif;color:#38251b;text-decoration:none}
 .ledger26-press-story a:hover,.ledger26-press-story a:focus-visible{text-decoration:underline}
 
-.slt-team-press-btn{display:inline-block;box-sizing:border-box;max-width:100%;border:1px solid #8b704f;background:#ead9bb;color:#392918;padding:6px 8px;margin:3px 0;font:700 10px/1.25 Georgia,serif;cursor:pointer;white-space:normal;text-align:center}.slt-team-press-btn:hover,.slt-team-press-btn:focus-visible{background:#d5bb91;text-decoration:underline}
+.slt-team-press-btn{display:inline-block;box-sizing:border-box;max-width:100%;border:1px solid #8b704f;background:#ead9bb;color:#392918;padding:6px 8px;margin:3px 0;font:700 10px/1.25 Inter, system-ui, sans-serif;cursor:pointer;white-space:normal;text-align:center}.slt-team-press-btn:hover,.slt-team-press-btn:focus-visible{background:#d5bb91;text-decoration:underline}
 
 /* Keep the press control above the clickable game-summary surface. */
 .ledger26-scorebug{isolation:isolate;overflow:visible!important}.ledger26-preview-link{z-index:30!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;right:0!important;bottom:0!important}.ledger26-preview-dialog{z-index:2147483647!important}
 
 /* Daily Ledger pregame information: only RETRO forecast, TV and press. */
 .ledger26-meta--pregame{grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,auto);gap:9px}
-.ledger26-meta--pregame .ledger26-line{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:center;border-left:1px solid #b9a78a;padding-left:8px}
-.ledger26-meta--pregame .ledger26-line small{font:700 8px/1.15 Georgia,serif;letter-spacing:.04em;color:#755137}
-.ledger26-meta--pregame .ledger26-line strong{font:700 11px/1.2 Georgia,serif;color:#302316;overflow-wrap:normal;word-break:normal}
+.ledger26-meta--pregame .ledger26-line{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:center;border-left:1px solid #cbd5e1;padding-left:8px}
+.ledger26-meta--pregame .ledger26-line small{font:700 8px/1.15 Inter, system-ui, sans-serif;letter-spacing:.04em;color:#755137}
+.ledger26-meta--pregame .ledger26-line strong{font:700 11px/1.2 Inter, system-ui, sans-serif;color:#302316;overflow-wrap:normal;word-break:normal}
 .ledger26-meta-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}
-.ledger26-meta--pregame .ledger26-meta-actions{border-left:1px solid #b9a78a;padding-left:8px}
+.ledger26-meta--pregame .ledger26-meta-actions{border-left:1px solid #cbd5e1;padding-left:8px}
 @media(max-width:700px){
  /* One editorial information band: kickoff + network/press, then the RETRO pick. */
  .ledger26-meta--pregame{
@@ -295,7 +297,7 @@
  .ledger26-meta--pregame>.ledger26-time{grid-area:kickoff;white-space:nowrap}
  .ledger26-meta--pregame>.ledger26-line{
   grid-area:pick;display:flex;align-items:baseline;justify-content:flex-start;
-  gap:8px;border-left:0;border-top:1px solid #b9a78a;
+  gap:8px;border-left:0;border-top:1px solid #cbd5e1;
   padding:4px 0 0;text-align:left;
  }
  .ledger26-meta--pregame .ledger26-line small{flex:none;font-size:8px}
@@ -328,7 +330,7 @@
   display:flex;align-items:center;justify-content:space-between;
   flex-wrap:wrap;gap:8px 16px;padding:8px 13px;
   border-bottom:1px solid #a99575;background:#efe3ce;
-  font:700 12px/1.25 Georgia,'Times New Roman',serif;
+  font:700 12px/1.25 Inter, system-ui, sans-serif;
 }
 .ledger26-card--refined .ledger26-meta--refined .ledger26-time{
   color:#36271b;white-space:nowrap;font-variant-numeric:tabular-nums;
@@ -339,12 +341,12 @@
   border:0;padding:0;text-align:right;
 }
 .ledger26-card--refined .ledger26-meta--refined .ledger26-network{
-  color:#60482f;font:700 11px/1.2 Georgia,'Times New Roman',serif;
+  color:#60482f;font:700 11px/1.2 Inter, system-ui, sans-serif;
 }
 .ledger26-card--refined .slt-team-press-btn{
   margin:0;padding:6px 11px;min-height:29px;
   background:#e0cfb0;border:1px solid #927554;
-  color:#3b2c1c;font:700 10px/1.2 Georgia,'Times New Roman',serif;
+  color:#3b2c1c;font:700 10px/1.2 Inter, system-ui, sans-serif;
 }
 .ledger26-card--refined .ledger26-summary{padding:10px 12px 5px}
 .ledger26-card--refined .ledger26-scorebug{
@@ -352,7 +354,7 @@
   --ledger26-team-min-height:66px;
   grid-template-columns:minmax(0,1fr) 128px;
   min-height:132px;
-  border:3px double #907958;
+  border:1px solid #907958;
   background:#f9f2e5;
 }
 .ledger26-card--refined .ledger26-monogram{
@@ -393,14 +395,14 @@
 .ledger26-card--refined .ledger26-score-note{
   display:flex;align-items:center;justify-content:space-between;
   flex-wrap:wrap;gap:5px 14px;padding:9px 4px 3px;
-  color:#44331f;font-family:Georgia,'Times New Roman',serif;
+  color:#44331f;font-family:Inter, system-ui, sans-serif;
 }
 .ledger26-card--refined .ledger26-score-note-label{
-  color:#6c5137;font:700 9px/1.2 Georgia,'Times New Roman',serif;
+  color:#6c5137;font:700 9px/1.2 Inter, system-ui, sans-serif;
   letter-spacing:.095em;white-space:nowrap;
 }
 .ledger26-card--refined .ledger26-score-note strong{
-  color:#322417;font:700 13px/1.4 Georgia,'Times New Roman',serif;
+  color:#322417;font:700 13px/1.4 Inter, system-ui, sans-serif;
   overflow-wrap:normal;word-break:normal;
 }
 .ledger26-card--refined .ledger26-score-note strong span{
@@ -410,7 +412,7 @@
   margin:0 8px;color:#a9916d;font-style:normal;font-weight:400;
 }
 .ledger26-card--refined .ledger26-score-note small{
-  color:#7a6750;font:400 10px/1.2 Georgia,'Times New Roman',serif;
+  color:#7a6750;font:400 10px/1.2 Inter, system-ui, sans-serif;
 }
 .ledger26-card--refined .ledger26-instruction{
   padding:6px 2px 3px;color:#59442d;letter-spacing:.08em;
@@ -457,10 +459,10 @@
 }
 
 /* Compact live scorebug signals, shared by desktop and mobile. Keep existing dimensions. */
-.ledger26-timeouts{display:inline-flex;align-items:center;gap:3px;margin-top:3px;vertical-align:middle;color:#59442d;font:700 9px/1 Georgia,serif}
+.ledger26-timeouts{display:inline-flex;align-items:center;gap:3px;margin-top:3px;vertical-align:middle;color:#59442d;font:700 9px/1 Inter, system-ui, sans-serif}
 .ledger26-timeout-label{margin-right:2px}
 .ledger26-timeouts i{display:block;width:5px;height:5px;border-radius:50%;background:#794b31;border:1px solid #794b31}
-.ledger26-possession,.ledger26-team-run{display:inline-block;margin-left:5px;font:700 12px/1 Georgia,serif;color:#713624;white-space:nowrap}
+.ledger26-possession,.ledger26-team-run{display:inline-block;margin-left:5px;font:700 12px/1 Inter, system-ui, sans-serif;color:#713624;white-space:nowrap}
 .ledger26-points--upset{border:2px solid #a12828;border-radius:3px;padding:2px 4px;box-sizing:border-box}
 @media(max-width:640px){
  /* Symbols only: no new prose or panel; keep the original mobile scorebug grid. */
@@ -474,9 +476,9 @@
 /* Pregame forecast uses the existing right-hand status column, not an overlay.
    Only source-provided scores render; compact on narrow phones. */
 .ledger26-pregame-projection{display:flex;flex-direction:column;align-items:center;gap:2px;max-width:100%;padding-top:5px;margin-top:2px;border-top:1px solid #ad9878;font-variant-numeric:tabular-nums}
-.ledger26-pregame-projection strong{font:700 15px/1 Georgia,'Times New Roman',serif;color:#34271b;white-space:nowrap}
+.ledger26-pregame-projection strong{font:700 15px/1 Inter, system-ui, sans-serif;color:#34271b;white-space:nowrap}
 .ledger26-pregame-projection-kicker{font:700 7px/1.2 Arial,sans-serif;letter-spacing:.035em;color:#65513c;text-align:center}
-.ledger26-streak{padding:1px 4px;border:1px solid #b49a77;border-radius:2px;font:700 9px/1.1 Georgia,serif;white-space:nowrap}
+.ledger26-streak{padding:1px 4px;border:1px solid #b49a77;border-radius:2px;font:700 9px/1.1 Inter, system-ui, sans-serif;white-space:nowrap}
 @media(max-width:640px){
  .ledger26-pregame-projection{padding-top:3px;margin-top:1px;gap:1px}
  .ledger26-pregame-projection strong{font-size:12px}
@@ -484,14 +486,14 @@
  .ledger26-streak{font-size:8px;padding:1px 2px}
 }
 /* Pregame scouting uses existing identity whitespace and vanishes on LIVE or FINAL. */
-.ledger26-scout{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px;color:#59442d;font:700 9px/1.15 Georgia,serif;font-variant-numeric:tabular-nums}
+.ledger26-scout{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:2px;color:#59442d;font:700 9px/1.15 Inter, system-ui, sans-serif;font-variant-numeric:tabular-nums}
 .ledger26-scout-stat+.ledger26-scout-stat::before{content:"· ";color:#977e5d}
 /* Vintage scoreboard bulbs: five chronological results, lit W / unlit L. */
 .ledger26-form{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:3px 5px;border:1px solid #4b3c2c;border-radius:4px;background:linear-gradient(180deg,#342d26,#161411);box-shadow:inset 0 1px 2px #000b,0 1px 0 #b49a77}
 .ledger26-form .ledger26-form-bulb{box-sizing:border-box;display:block;flex:0 0 auto;width:10px;height:10px;border-radius:50%;border:1px solid #776c59;background:#25221e;box-shadow:inset 0 2px 3px #000,0 0 0 1px #16120e}
 .ledger26-form .ledger26-form-w{border-color:#ffe2a0;background:radial-gradient(circle at 38% 32%,#fffce9 0%,#ffe99c 25%,#f5ab3f 67%,#9c501c 100%);box-shadow:0 0 4px 1px #ffcf73,0 0 8px #e6a04588,inset 0 0 2px #fff9d6}
 .ledger26-form .ledger26-form-l{border-color:#504940;background:radial-gradient(circle at 35% 28%,#51483c,#27241f 62%,#15130f);box-shadow:inset 0 2px 3px #000c,0 0 0 1px #17140f}
-.ledger26-rivalry{display:block;color:#6d4933;font:700 9px/1.2 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 4px}
+.ledger26-rivalry{display:block;color:#6d4933;font:700 9px/1.2 Inter, system-ui, sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 4px}
 @media(max-width:640px){
  .ledger26-scout{gap:3px;font-size:8px}
  .ledger26-scout-defense{display:none}
@@ -501,7 +503,7 @@
 }
 
 /* Rivalry uses the existing record line; mobile retains the symbol alone. */
-.ledger26-record .ledger26-rivalry{display:inline;font:700 9px/1.15 Georgia,serif;white-space:nowrap}
+.ledger26-record .ledger26-rivalry{display:inline;font:700 9px/1.15 Inter, system-ui, sans-serif;white-space:nowrap}
 @media(max-width:640px){.ledger26-record .ledger26-rivalry-text{display:none}}
 
 /* The precomposed NCAA embossed crests include the complete school artwork
@@ -515,12 +517,12 @@
  min-width:0;white-space:normal;text-align:left;
 }
 .ledger26-time--venue .ledger26-tipoff{
- display:block;font:700 11px/1.2 Georgia,'Times New Roman',serif;
+ display:block;font:700 11px/1.2 Inter, system-ui, sans-serif;
  font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .ledger26-time--venue .ledger26-venue{
  display:block;max-width:100%;min-width:0;white-space:normal;
- font:700 10px/1.25 Georgia,'Times New Roman',serif;
+ font:700 10px/1.25 Inter, system-ui, sans-serif;
  color:#55422e;overflow-wrap:break-word;word-break:normal;
 }
 .ledger26-time--venue .ledger26-venue--missing{font-style:italic;font-weight:400}
@@ -531,7 +533,7 @@
 }
 
 /* After the Final: one small shared ratings strip, no giant empty final box. */
-.ledger26-final-desk{grid-column:1/-1;min-width:0;padding:7px 10px 9px;border-top:3px double #9c8564;background:#f2e5cd;color:#352819;font:12px/1.3 Georgia,"Times New Roman",serif}
+.ledger26-final-desk{grid-column:1/-1;min-width:0;padding:7px 10px 9px;border-top:1px solid #9c8564;background:#f2e5cd;color:#352819;font:12px/1.3 Inter, system-ui, sans-serif}
 .ledger26-final-kicker{display:block;margin-bottom:5px;color:#74523a;font:700 10px/1.3 Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
 .ledger26-final-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ledger26-final-team{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:2px;border-right:1px solid #bca58b;padding-right:7px;min-width:0}
@@ -544,7 +546,7 @@
 .ledger26-final-delta{font-weight:700}
 .ledger26-final-up{color:#376746}
 .ledger26-final-down{color:#9b463c}
-.ledger26-final-note{display:block;margin-top:5px;color:#78634d;font:10px/1.3 Georgia,serif}
+.ledger26-final-note{display:block;margin-top:5px;color:#78634d;font:10px/1.3 Inter, system-ui, sans-serif}
 @media(max-width:520px){
  .ledger26-final-desk{padding:6px 7px 7px}
  .ledger26-final-pair{gap:5px}
@@ -557,10 +559,10 @@
  .ledger26-final-note{font-size:9px}
 }
 
-.ledger26-projected-detail{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #b59d7d;background:#f4e9d4;color:#3b291b;font:12px/1.35 Georgia,serif}
+.ledger26-projected-detail{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #b59d7d;background:#f4e9d4;color:#3b291b;font:12px/1.35 Inter, system-ui, sans-serif}
 .ledger26-projected-detail strong{font-size:10px;letter-spacing:.06em}
-.ledger26-matchup-detail{padding:10px 12px;border-bottom:1px solid #b59d7d;background:#faf3e6;color:#392a1e;font:12px/1.35 Georgia,serif}
-.ledger26-matchup-detail>strong{display:block;font:700 10px/1.25 Georgia,serif;letter-spacing:.06em;margin-bottom:6px}
+.ledger26-matchup-detail{padding:10px 12px;border-bottom:1px solid #b59d7d;background:#faf3e6;color:#392a1e;font:12px/1.35 Inter, system-ui, sans-serif}
+.ledger26-matchup-detail>strong{display:block;font:700 10px/1.25 Inter, system-ui, sans-serif;letter-spacing:.06em;margin-bottom:6px}
 .ledger26-matchup-team{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .ledger26-matchup-team>b{min-width:0;overflow-wrap:anywhere}
 .ledger26-matchup-team>span{text-align:right}
@@ -585,7 +587,7 @@
  gap:0!important;
  min-width:0;
  padding:6px 10px!important;
- border-top:3px double #aa9472;
+ border-top:1px solid #aa9472;
  border-left:0;
  background:#f1e4cc;
 }
@@ -642,7 +644,7 @@
  max-height:none!important;
  margin:0!important;
  padding:0!important;
- font:700 10px/1.15 Georgia,'Times New Roman',serif!important;
+ font:700 10px/1.15 Inter, system-ui, sans-serif!important;
  letter-spacing:0!important;
  text-align:left!important;
  white-space:normal!important;
@@ -817,8 +819,8 @@
 .ledger26-scorebug--pulse{grid-template-columns:minmax(0,1fr)!important}
 .ledger26-scorebug--pulse .ledger26-teams{grid-template-rows:auto 68px auto}
 .ledger26-pulse{background:#eee1c9;border-top:1px solid #9c8665;border-bottom:1px solid #9c8665;min-width:0;height:68px;overflow:hidden;position:relative}
-.ledger26-pulse-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;height:17px;padding:0 8px;white-space:nowrap;font:700 9px/1 Georgia,serif;color:#60482f}
-.ledger26-pulse-heading strong{font:700 11px/1 Georgia,serif;color:#382619}
+.ledger26-pulse-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;height:17px;padding:0 8px;white-space:nowrap;font:700 9px/1 Inter, system-ui, sans-serif;color:#60482f}
+.ledger26-pulse-heading strong{font:700 11px/1 Inter, system-ui, sans-serif;color:#382619}
 .ledger26-pulse[data-phase="live"] .ledger26-pulse-heading strong{color:#a52c1e}
 .ledger26-pulse-heading span{overflow:hidden;text-overflow:ellipsis;font-size:9px}
 .ledger26-pulse-chart{height:50px;position:relative;margin:0 5px}
@@ -826,7 +828,7 @@
 .ledger26-pulse-taps{position:absolute;left:8.78%;right:3.19%;top:2px;bottom:2px}
 .ledger26-pulse-hit{position:absolute;top:0;height:100%;margin:0;padding:0;border:0;min-width:3px;background:transparent;cursor:pointer}
 .ledger26-pulse-hit:hover,.ledger26-pulse-hit:focus-visible{background:rgba(98,65,37,.14);outline:1px solid #91724f}
-.ledger26-pulse-breakdown{display:grid;gap:5px;margin-bottom:8px;padding:9px;border:1px solid #bca27c;background:#eee2c9;color:#392b1b;font:12px/1.35 Georgia,serif}
+.ledger26-pulse-breakdown{display:grid;gap:5px;margin-bottom:8px;padding:9px;border:1px solid #bca27c;background:#eee2c9;color:#392b1b;font:12px/1.35 Inter, system-ui, sans-serif}
 .ledger26-pulse-breakdown ol{max-height:200px;overflow:auto;padding-left:20px;margin:5px 0}
 .ledger26-pulse-breakdown li{margin:0 0 4px}
 @media(max-width:640px){.ledger26-scorebug--pulse .ledger26-teams{grid-template-rows:auto 64px auto}.ledger26-pulse{height:64px}.ledger26-pulse-heading{height:16px;padding:0 4px}.ledger26-pulse-heading span{font-size:8px}.ledger26-pulse-chart,.ledger26-pulse-chart svg{height:47px}}
@@ -844,13 +846,13 @@
 .ledger26-pulse-taps{left:8.81%;right:3.28%;top:18%;bottom:10%}
 .ledger26-pulse-rule{stroke:#c2ae8f;stroke-width:.7;stroke-dasharray:2 3}
 .ledger26-pulse-rule--zero{stroke:#755536;stroke-width:1.7;stroke-dasharray:none}
-.ledger26-pulse-axis{font:700 13px Georgia,"Times New Roman",serif;fill:#4c311b}
+.ledger26-pulse-axis{font:700 13px Inter, system-ui, sans-serif;fill:#4c311b}
 .ledger26-pulse-axis--minor{font-size:11px;fill:#80684d}
 .ledger26-pulse-divider{stroke:#b49b77;stroke-width:1;stroke-dasharray:3 4}
 .ledger26-pulse-divider--half{stroke:#422f1c;stroke-width:2.3;stroke-dasharray:none}
-.ledger26-pulse-break-label{font:700 10px Georgia,serif;fill:#695139}
+.ledger26-pulse-break-label{font:700 10px Inter, system-ui, sans-serif;fill:#695139}
 .ledger26-pulse-ht-box{fill:#3f2c1d}
-.ledger26-pulse-ht{font:700 12px Georgia,serif;fill:#fff8e9}
+.ledger26-pulse-ht{font:700 12px Inter, system-ui, sans-serif;fill:#fff8e9}
 .ledger26-pulse-trace{stroke:#84283a;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .ledger26-pulse-last{fill:#84283a;stroke:#fff4e5;stroke-width:1}
 @media(max-width:700px){
@@ -876,9 +878,9 @@
 .ledger26-pulse-trace{stroke-width:1.5;stroke-linejoin:miter;stroke-linecap:square}
 @media(max-width:700px){.ledger26-pulse-trace{stroke-width:1.65}}
 .ledger26-pulse-closeup{margin:5px 0 6px;padding:7px 8px 5px;background:#faf1de;border:1px solid #baa384;color:#3f2c1c}
-.ledger26-pulse-closeup>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:10px Georgia,serif}
-.ledger26-pulse-closeup>div strong{font:700 10px Georgia,serif;letter-spacing:.03em}
-.ledger26-pulse-closeup>div small{font:10px Georgia,serif}
+.ledger26-pulse-closeup>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;font:10px Inter, system-ui, sans-serif}
+.ledger26-pulse-closeup>div strong{font:700 10px Inter, system-ui, sans-serif;letter-spacing:.03em}
+.ledger26-pulse-closeup>div small{font:10px Inter, system-ui, sans-serif}
 .ledger26-pulse-closeup svg{display:block;width:100%;height:82px}
 @media(max-width:700px){.ledger26-pulse-closeup svg{height:70px}}
 
@@ -893,40 +895,40 @@
 .ledger26-pulse-compact{
  display:grid;grid-template-columns:minmax(85px,.7fr) minmax(0,1.25fr) minmax(0,1.15fr) auto;
  align-items:center;gap:10px;min-height:59px;padding:5px 11px;
- font-family:Georgia,"Times New Roman",serif;
+ font-family:Inter, system-ui, sans-serif;
 }
 .ledger26-pulse-status{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .ledger26-pulse-state{font-size:13px;letter-spacing:.06em;color:#3f2b1e}
-.ledger26-pulse-clock{display:block;font:700 11px/1.1 Georgia,serif;color:#533d28;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
+.ledger26-pulse-clock{display:block;font:700 11px/1.1 Inter, system-ui, sans-serif;color:#533d28;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
 .ledger26-pulse[data-phase=live] .ledger26-pulse-state{color:#a52d20}
 .ledger26-pulse-stat{min-width:0;display:grid;gap:3px;padding-left:10px;border-left:1px solid #b9a180}
-.ledger26-pulse-stat small{font:700 9px/1 Georgia,serif;color:#785c3d;letter-spacing:.04em}
-.ledger26-pulse-stat b{font:700 16px/1.15 Georgia,serif;color:#332417;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ledger26-pulse-invite{font:700 10px Georgia,serif;white-space:nowrap;color:#6b4d31}
+.ledger26-pulse-stat small{font:700 9px/1 Inter, system-ui, sans-serif;color:#785c3d;letter-spacing:.04em}
+.ledger26-pulse-stat b{font:700 16px/1.15 Inter, system-ui, sans-serif;color:#332417;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ledger26-pulse-invite{font:700 10px Inter, system-ui, sans-serif;white-space:nowrap;color:#6b4d31}
 .ledger26-pulse-invite span{font-size:16px}
 .ledger26-pulse-expanded{
  background:#f3e8d5;color:#342619;border:1px solid #ab906b;
  margin:0 0 10px;padding:13px 15px 10px;
- font-family:Georgia,"Times New Roman",serif;
+ font-family:Inter, system-ui, sans-serif;
 }
 .ledger26-pulse-expanded-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:7px}
-.ledger26-pulse-expanded-head strong{font:700 15px Georgia,serif;letter-spacing:.04em}
-.ledger26-pulse-expanded-head span{font:700 11px Georgia,serif;color:#725638}
+.ledger26-pulse-expanded-head strong{font:700 15px Inter, system-ui, sans-serif;letter-spacing:.04em}
+.ledger26-pulse-expanded-head span{font:700 11px Inter, system-ui, sans-serif;color:#725638}
 .ledger26-pulse-expanded-chart{height:258px;position:relative}
 .ledger26-pulse-expanded-chart svg{display:block;width:100%;height:258px}
 .ledger26-pulse-expanded-chart .ledger26-pulse-rule{stroke:#c1ae94;stroke-width:.9;stroke-dasharray:3 4}
 .ledger26-pulse-expanded-chart .ledger26-pulse-rule--zero{stroke:#62452b;stroke-width:1.8;stroke-dasharray:none}
-.ledger26-pulse-expanded-chart .ledger26-pulse-axis{font:700 14px Georgia,serif;fill:#543c29}
+.ledger26-pulse-expanded-chart .ledger26-pulse-axis{font:700 14px Inter, system-ui, sans-serif;fill:#543c29}
 .ledger26-pulse-expanded-chart .ledger26-pulse-divider{stroke:#b8a082;stroke-width:1;stroke-dasharray:3 4}
 .ledger26-pulse-expanded-chart .ledger26-pulse-divider--half{stroke:#49331f;stroke-width:2;stroke-dasharray:none}
 .ledger26-pulse-expanded-chart .ledger26-pulse-trace{stroke:#79223b;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;fill:none;vector-effect:non-scaling-stroke}
 .ledger26-pulse-expanded-chart .ledger26-pulse-last{fill:#79223b;stroke:#fff6e9;stroke-width:1.4}
-.ledger26-pulse-period-label{font:700 13px Georgia,serif;fill:#483222}
-.ledger26-pulse-media-label{font:700 9px Georgia,serif;fill:#7b6042}
-.ledger26-pulse-time{font:700 12px Georgia,serif;fill:#755637}
+.ledger26-pulse-period-label{font:700 13px Inter, system-ui, sans-serif;fill:#483222}
+.ledger26-pulse-media-label{font:700 9px Inter, system-ui, sans-serif;fill:#7b6042}
+.ledger26-pulse-time{font:700 12px Inter, system-ui, sans-serif;fill:#755637}
 .ledger26-pulse-expanded-chart .ledger26-pulse-taps{position:absolute;left:6.5%;right:4.05%;top:14.7%;bottom:13.7%}
 .ledger26-pulse-expanded-chart .ledger26-pulse-hit{min-height:40px;touch-action:manipulation}
-.ledger26-pulse-expanded-foot{border-top:1px solid #c6af8e;margin-top:5px;padding-top:6px;font:700 11px/1.5 Georgia,serif;color:#644a32}
+.ledger26-pulse-expanded-foot{border-top:1px solid #c6af8e;margin-top:5px;padding-top:6px;font:700 11px/1.5 Inter, system-ui, sans-serif;color:#644a32}
 @media(max-width:700px){
  .ledger26-scorebug--pulse .ledger26-teams{grid-template-rows:auto 56px auto!important}
  .ledger26-scorebug--pulse .ledger26-pulse{height:56px!important}
@@ -977,7 +979,7 @@
 /* Verified game stats replace the Pulse strip when play-by-play is unavailable. */
 .ledger26-scorebug--pulse .ledger26-teams:has(.ledger26-pulse--stats){grid-template-rows:auto minmax(60px,auto) auto!important}
 .ledger26-pulse--stats{height:auto!important;min-height:60px!important;overflow:visible!important}
-.ledger26-pulse-quickstats{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 12px;color:#35291a;font:12px/1.35 Georgia,serif}
+.ledger26-pulse-quickstats{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 12px;color:#35291a;font:12px/1.35 Inter, system-ui, sans-serif}
 .ledger26-pulse-quickstats>strong{font-size:11px;letter-spacing:.05em}
 .ledger26-pulse-quickstats span b{font-size:11px;color:#6b4d31}
 @media(max-width:700px){
@@ -1007,7 +1009,7 @@
  font:700 10px/1.35 Arial,sans-serif;overflow-wrap:normal;color:#514839
 }
 .ledger26-final-desk--inline .ledger26-final-rating{
- font:800 12px/1.35 Georgia,serif;font-variant-numeric:tabular-nums
+ font:800 12px/1.35 Inter, system-ui, sans-serif;font-variant-numeric:tabular-nums
 }
 .ledger26-final-desk--inline .ledger26-final-change{
  display:inline;flex:0 0 auto;font:800 10px/1.35 Arial,sans-serif;white-space:nowrap
@@ -1046,7 +1048,7 @@
 }
 .ledger26-final-line-margin{
  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
- font:700 10px/1.1 Georgia,serif;color:#5b5141
+ font:700 10px/1.1 Inter, system-ui, sans-serif;color:#5b5141
 }
 @media(max-width:700px){
  .ledger26-scorebug--pulse .ledger26-teams--final-line, .ledger26-scorebug--pulse .ledger26-teams:has(.ledger26-pulse--final-line){
@@ -1105,7 +1107,7 @@
 }
 
 /* Permanent live clock and half above compact stats, including missing play logs. */
-.ledger26-pulse-quickstats>.ledger26-pulse-status{display:flex;flex-direction:row;align-items:baseline;gap:8px;flex:1 0 100%;width:100%;padding-bottom:3px;border-bottom:1px solid #b9a78a}
+.ledger26-pulse-quickstats>.ledger26-pulse-status{display:flex;flex-direction:row;align-items:baseline;gap:8px;flex:1 0 100%;width:100%;padding-bottom:3px;border-bottom:1px solid #cbd5e1}
 .ledger26-pulse-quickstats>.ledger26-pulse-status .ledger26-pulse-state{font-size:12px}
 .ledger26-pulse-quickstats>.ledger26-pulse-status .ledger26-pulse-clock{font-size:12px;font-weight:700;color:#35291a}
 
@@ -1347,7 +1349,7 @@
  background:#25473e;
  color:#fff8e9;
  text-align:center;
- font:700 13px/1.3 Georgia,serif;
+ font:700 13px/1.3 Inter, system-ui, sans-serif;
  font-variant-numeric:tabular-nums;
 }
 .ledger26-scorebug--pregame .ledger26-team:has(.ledger26-points .ledger26-conference-mark) {
@@ -1396,3 +1398,15 @@
 @media(prefers-reduced-motion:reduce) {
  .ledger26-summary .ledger26-crest:has(> *):active { transform:none; }
 }
+
+
+/* One game-status rail, independent of school colors and rivalry frames. */
+body .ledger26-card { --ledger-status-rail: #64748b; border-left: 5px solid var(--ledger-status-rail) !important; }
+body .ledger26-card:has(.ledger26-status[data-phase="live"]), body .ledger26-card[data-game-phase="live"] { --ledger-status-rail: #16a34a; }
+body .ledger26-card:has(.ledger26-status[data-phase="final"]), body .ledger26-card[data-game-phase="final"] { --ledger-status-rail: #111827; }
+body .ledger26-card[data-exhibition="true"] { --ledger-status-rail: #9333ea; }
+body .ledger26-card[data-game-phase="live"]:has(.ledger26-points--upset), body .ledger26-card:has(.ledger26-status[data-phase="live"]):has(.ledger26-points--upset) { --ledger-status-rail: #dc2626; }
+body .ledger26-card[data-game-phase="live"][data-exhibition="true"] { --ledger-status-rail: #16a34a; }
+body .ledger26-card[data-game-phase="final"][data-exhibition="true"] { --ledger-status-rail: #111827; }
+body .ledger26-card[data-game-interrupted="true"] { --ledger-status-rail: #d97706; }
+body .sl-ledger-page #sl-games > .ledger26-card--rivalry { border-left: 5px solid var(--ledger-status-rail) !important; }
