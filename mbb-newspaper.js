@@ -283,7 +283,7 @@ function directoryTeamPill(t){
  const marks=window.SLTConferenceMarks, mark=marks?.lookup(t.conference);
  const conference=t.conference?'<a class="cbb-team-pill-conference" href="'+esc(confURL(marks?.key(t.conference)||t.conference))+'" title="'+esc(mark?.name||t.conference)+' standings" aria-label="Open '+esc(mark?.name||t.conference)+' standings">'+
   (mark?'<img class="cbb-team-pill-conference-mark" src="'+esc(mark.url)+'" alt="" loading="lazy">':'')+
-  '<b data-team-pill-fallback'+(mark?' hidden':'')+'>'+esc(marks?.buttonLabel(t.conference)||t.conference)+'</b></a>':'';
+  '<b data-team-pill-fallback>'+esc(marks?.buttonLabel(t.conference)||t.conference)+'</b></a>':'';
  return '<article class="cbb-team-pill" style="--team-pill-color:'+school+'">'+watermark+
   '<a class="cbb-team-pill-school" href="'+esc(teamURL(t))+'"><span class="cbb-team-pill-crest">'+logoArt+'</span>'+
   '<span class="cbb-team-pill-identity"><strong class="cbb-team-pill-name">'+esc(t.team)+'</strong>'+retro+'</span></a>'+conference+'</article>';
@@ -301,6 +301,13 @@ function renderTeamDirectory(){
    '<div class="cbb-directory-pagination"><p id="teams-page" role="status" aria-atomic="true"></p>'+
    '<div id="teams-pagination" role="group" aria-label="Team results pages"><button id="teams-prev" type="button">Previous</button>'+
    '<button id="teams-next" type="button">Next</button></div></div><div id="team-directory" class="directory"></div></section>';
+  $('#team-directory').addEventListener('load',event=>{
+   const img=event.target;
+   if(!img.matches?.('.cbb-team-pill-conference-mark'))return;
+   img.dataset.ready='true';
+   const fallback=img.parentElement.querySelector('[data-team-pill-fallback]');
+   if(fallback)fallback.hidden=true;
+  },true);
   $('#team-directory').addEventListener('error',event=>{
    const img=event.target;
    if(!img.matches?.('.cbb-team-pill-conference-mark'))return;
