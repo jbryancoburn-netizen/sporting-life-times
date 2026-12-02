@@ -498,7 +498,7 @@ function provisionalRetro(published,live,engine,women=false){
  }
  rows.sort((a,b)=>b.elo-a.elo||a.team.localeCompare(b.team));
  rows.forEach((t,i)=>{t.rank=i>0&&t.elo===rows[i-1].elo?rows[i-1].rank:i+1});
- return {rankings:rows,pending:extra.length};
+ return {rankings:rows,pending:extra.length,events:all,provisionalIds:extra.map(f=>f.id)};
 }
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
@@ -545,6 +545,7 @@ function allDivisionRecentForm(games,events,ratings){
  return form;
 }
 const preservedRetroForecasts=new Map();
+let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0;
 let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=initialLimit,loading=false,sourceError='';
 function buildPollRankings(polls,registry,women,verifiedTeams){
  const result=new Map();
@@ -573,7 +574,7 @@ function buildPollRankings(polls,registry,women,verifiedTeams){
  return result;
 }
 let pollRankings=new Map();
-let efficiencyByTeam=new Map(),efficiencyDate='';
+let efficiencyByTeam=new Map(),efficiencyPlayersByTeam=new Map(),efficiencyDate='';
 function loadEfficiencySnapshot(data){
  if(data?.season!=='2026-27'||data.gender!==(women?'women':'men')||!Array.isArray(data.teams))return;
  const next=new Map();
@@ -582,9 +583,11 @@ function loadEfficiencySnapshot(data){
   next.set(String(row.team_id),row);
  }
  efficiencyByTeam=next;efficiencyDate=String(data.as_of||'');
+ efficiencyPlayersByTeam=window.SLTRetroMatchup?.indexPlayers(data)||new Map();
 }
+const efficiencyRow=t=>efficiencyByTeam.get(String(t.canonical||''))||efficiencyByTeam.get(String(t.id||''));
 function teamEfficiency(t){
- const row=efficiencyByTeam.get(String(t.canonical||''))||efficiencyByTeam.get(String(t.id||''));
+ const row=efficiencyRow(t);
  if(!row)return null;
  return {offenseRank:row.offense_rank,defenseRank:row.defense_rank,adjO:row.adj_o,adjD:row.adj_d,games:row.games,asOf:efficiencyDate};
 }
@@ -1106,12 +1109,25 @@ function card(original,featured,opened=false){
      '<div class="sl-inline-gamefile ledger26-gamefile" data-inline-game-id="'+esc(g.id)+'"></div>')+
    '</div></details>'+(g.phase==='live'&&!external?'<div class="sl-live-preview" data-ledger-preview hidden></div>':'')+'</article>';
 }
+function gamefileRetroMovement(g){
+ return window.SLTRetroMovement?.analyse(g,retroPublished,retroCurrentEvents,retroProvisionalIds,window.MBB_RETRO,women);
+}
+function gamefileRetroMatchup(g){
+ const profile=t=>{
+  const rating=rankOf(t,ratings,women),eff=efficiencyRow(t);
+  return {name:t.name,record:record(t),elo:rating?.elo,eloRank:rating?.rank,
+   adjO:eff?.adj_o,offRank:eff?.offense_rank,adjD:eff?.adj_d,defRank:eff?.defense_rank,
+   pace:eff?.possessions_per_game,games:eff?.games,
+   players:eff?efficiencyPlayersByTeam.get(String(eff.team_id)):null};
+ };
+ return {away:profile(g.away),home:profile(g.home),eloDate:retroPublished?.as_of||'',efficiencyDate};
+}
 const openGamefile=(details,force=false)=>{
  const base=displayGames().find(x=>String(x.id)===details.dataset.gameId&&x.day===details.dataset.day);
  const panel=details.querySelector('[data-inline-game-id]');
  if(!base||!panel||!window.SLTInlineGamefile)return;
  const g=currentScore(base);
- window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g)},{women,feed:sourceFeed,force,onLiveScore:s=>{
+ window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,movementVersion:retroMovementRevision,getMovement:()=>gamefileRetroMovement(g),onLiveScore:s=>{
    if(!details.isConnected||base.phase!=='live'||s.id!==base.id||s.day!==base.day)return;
    const prior=currentScore(base);
    if((prior.away.score!==null&&s.away<prior.away.score)||
@@ -1423,6 +1439,9 @@ function updateRetroTies(){
 function refreshRETRO(){
  const result=provisionalRetro(retroPublished,liveBoard,window.MBB_RETRO,women);
  retroPending=result.pending;
+ retroCurrentEvents=result.events||retroPublished?.events||[];
+ retroProvisionalIds=result.provisionalIds||[];
+ retroMovementRevision++;
  ratings=rankingsMap(result.rankings?{rankings:result.rankings}:retroPublished);
  updateRetroTies();
 }

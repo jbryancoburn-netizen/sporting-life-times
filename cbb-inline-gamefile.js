@@ -7,7 +7,7 @@
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis,function(global){
  'use strict';
- const cache=new Map(), selectedTabs=new Map(), inFlight=new Map();
+ const cache=new Map(), selectedTabs=new Map(), movementSearches=new Map(), inFlight=new Map();
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const validURL=v=>/^https:\/\/[^\s"'<>]+$/i.test(String(v||''))?String(v):'';
  const num=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
@@ -332,23 +332,70 @@
        esc(p.text)+'</td><td>'+Math.round(p.probability*100)+'%</td><td>'+(delta>0?'+':'')+delta+' pp</td></tr>';}).join('')+
      '</tbody></table>';
  }
- function tabs(key,showPlays,showFallback){
-   const definitions=[['summary','Game summary'],['team','Team statistics'],['players','Player box score'],
+ function matchupObserved(g,raw,box){
+   if(!['live','final'].includes(g.phase))return null;
+   const ratio=(m,a)=>{
+     const made=num(m),attempts=num(a);
+     return made!==null&&attempts>0&&made>=0&&made<=attempts?100*made/attempts:null;
+   };
+   let a=box?.away,h=box?.home,source='NCAA-origin verified team totals';
+   let defs=[
+    ['Field goal %',t=>ratio(t.fgm,t.fga),true],['3-point %',t=>ratio(t.tpm,t.tpa),true],
+    ['Free throw %',t=>ratio(t.ftm,t.fta),true],['Rebounds',t=>num(t.reb)],['Assists',t=>num(t.ast)],
+    ['Turnovers',t=>num(t.tov)],['Steals',t=>num(t.stl)],['Blocks',t=>num(t.blk)]
+   ];
+   const collect=()=>a&&h?defs.flatMap(([label,get,percentage])=>{
+     const values=[get(a),get(h)];
+     const valid=values.every(v=>v!==null&&Number.isFinite(v)&&v>=0&&(!percentage||v<=100));
+     return valid?[{label,values,percentage}]:[];
+   }):[];
+   let rows=collect();
+   if(!rows.length&&checkedSummary(raw,g)){
+     const groups=raw.boxscore?.teams||[];
+     const lookup=side=>{
+       const group=groups.find(x=>String(x.team?.id)===String(side.id));
+       return group?new Map((group.statistics||[]).map(s=>[String(s.name??'').toLowerCase(),
+        num(String(s.displayValue??s.value??'').replace(/%$/,''))])):null;
+     };
+     a=lookup(g.away);h=lookup(g.home);source='Matched ESPN team box score';
+     defs=[
+      ['Field goal %','fieldgoalpct',true],['3-point %','threepointfieldgoalpct',true],
+      ['Free throw %','freethrowpct',true],['Rebounds','totalrebounds'],['Assists','assists'],
+      ['Turnovers','turnovers'],['Steals','steals'],['Blocks','blocks']
+     ].map(([label,key,percentage])=>[label,t=>t.get(key)??null,percentage]);
+     rows=collect();
+   }
+   return rows.length?{title:g.phase==='live'?'Live game comparison':'Final game comparison',source:g.phase==='live'?source+' · totals may change':source,rows}:null;
+ }
+ function tabs(key,showPlays,showFallback,showMatchup,showMovement){
+
+   const definitions=[...(showMatchup?[['retro','RETRO matchup']]:[]),...(showMovement?[['movement','RETRO movement']]:[]),['summary','Game summary'],['team','Team statistics'],['players','Player box score'],
      ...(showPlays?[['plays','Every play']]:showFallback?[['plays','Key stats']]:[])];
    return '<nav class="slt-gf-tabs" role="tablist" aria-label="Game details">'+
      definitions.map(([slug,label])=>'<button type="button" role="tab" data-inline-tab="'+slug+
        '" id="'+key+'-tab-'+slug+'" aria-controls="'+key+'-panel-'+slug+'">'+label+'</button>').join('')+'</nav>';
  }
  function switchTab(node,tab){
-   const choice=node.querySelector('[data-inline-tab="'+tab+'"]')?tab:'summary';
+   const choice=node.querySelector('[data-inline-tab="'+tab+'"]')?tab:(node.querySelector('[data-inline-tab="retro"]')?'retro':'summary');
    node.querySelectorAll('[data-inline-tab]').forEach(b=>{
      const is=b.dataset.inlineTab===choice;b.setAttribute('aria-selected',String(is));b.tabIndex=is?0:-1;
    });
    node.querySelectorAll('[data-inline-panel]').forEach(p=>{p.hidden=p.dataset.inlinePanel!==choice;});
+   if(choice==='movement'){
+     const host=node.querySelector('[data-retro-movement-body]');
+     if(host&&!host.dataset.ready){
+       // Lazy: full exact season replay is only needed when the reader asks for it.
+       host.dataset.ready='true';
+       host.innerHTML=global.SLTRetroMovement?.render(node._gfile?.options?.getMovement?.())||missing('RETRO movement is unavailable.');
+       const saved=movementSearches.get(node.dataset.gfileKey),input=host.querySelector('[data-retro-team-search]');
+       if(saved&&input){input.closest('details').open=true;input.value=saved;filterMovementTeams(input);}
+     }
+   }
  }
- function renderHTML(g,raw,feed,women,key){
+ function renderHTML(g,raw,feed,women,key,showMovement=false){
    const teamBox=checkedBox(g,feed,women,'ncaa_team_boxscores');
    const playerBox=checkedBox(g,feed,women,'ncaa_player_boxscores');
+   const matchup=global.SLTRetroMatchup?.render(g.retroMatchup,matchupObserved(g,raw,teamBox),women)||'';
    const team=ncaaTeamStats(teamBox,g)||espnTeamStats(raw,g)||
      missing('Verified team totals are not available. No statistics have been estimated.');
    const complete=g.phase==='final'&&completePlayerBox(raw,g);
@@ -382,7 +429,8 @@
      '<p>'+esc(g.status||g.phase.toUpperCase())+(g.venue?' · '+esc(g.venue):'')+
      (g.broadcast?' · '+esc(g.broadcast):'')+'</p></div>'+
      '<button type="button" class="slt-gf-refresh" data-inline-refresh>↻ Refresh details</button></div>'+
-     tabs(key,hasPlays,hasFallback)+
+     tabs(key,hasPlays,hasFallback,!!matchup,showMovement)+(matchup?keyPanel('retro',matchup):'')+
+     (showMovement?keyPanel('movement','<div data-retro-movement-body></div>'):'')+
      keyPanel('summary','<h4>Period-by-period scoring</h4>'+periods+
        '<h4>Color Game Flow and scoring segments</h4>'+
        (hasPlays?flow(raw,g,women)+retroTimeline(reportedPlays,g,women):missing('Interactive scoring segments are unavailable: the source did not supply play-by-play events for this game. Period scoring above remains available when reported.')))+
@@ -393,10 +441,18 @@
      '<p class="slt-gf-provenance">'+esc(provenance)+
      '. NCAA-origin totals are shown instead of secondary boxes when their event ID, day and final scores agree. Missing data is never invented.</p>';
  }
+ function filterMovementTeams(input){
+   const host=input.closest('.slt-retro-team-search');if(!host)return;
+   const term=input.value.trim().toLowerCase();
+   let visible=0;
+   host.querySelectorAll('[data-retro-team-row]').forEach(row=>{
+     row.hidden=!row.dataset.retroTeamRow.includes(term);if(!row.hidden)visible++;
+   });
+   host.querySelector('[data-retro-team-empty]').hidden=visible>0;
+ }
  async function mount(node,g,options={}){
    if(!node||!g)return;
    const women=!!options.women,key=gKey(g,women);
-   const prevKey=node.dataset.gfileKey;
    node.dataset.gfileKey=key;
    if(!node.dataset.listeners){
      node.dataset.listeners='true';
@@ -406,6 +462,13 @@
        const tab=b.dataset.inlineTab;
        if(tab){selectedTabs.set(node.dataset.gfileKey,tab);switchTab(node,tab);}
        if(b.hasAttribute('data-inline-refresh')&&node._gfile)mount(node,node._gfile.g,{...node._gfile.options,force:true});
+     });
+     node.addEventListener('input',e=>{
+       const input=e.target.closest('[data-retro-team-search]');
+       if(!input)return;
+       if(input.value.trim())movementSearches.set(node.dataset.gfileKey,input.value);
+       else movementSearches.delete(node.dataset.gfileKey);
+       filterMovementTeams(input);
      });
      node.addEventListener('keydown',e=>{
        const b=e.target.closest('[data-inline-tab]');if(!b||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
@@ -417,17 +480,18 @@
    }
    node._gfile={g,options};
    const prevStamp=node.dataset.snapshot;
-   const stamp=[g.id,g.phase,g.away.score,g.home.score,women,options.force?'forced':''].join('|');
+   const stamp=[g.id,g.phase,g.away.score,g.home.score,women,JSON.stringify(g.retroMatchup??null),options.movementVersion??0,options.force?'forced':''].join('|');
    if(prevStamp===stamp&&!options.force&&node.querySelector('[data-inline-panel]'))return;
+   node.dataset.requestedSnapshot=stamp;
    node.innerHTML='<p class="slt-gf-loading" role="status">Retrieving attributed game details…</p>';
    const raw=await getSummary(g,women,options.force);
-   if(!node.isConnected||node.dataset.gfileKey!==key)return;
+   if(!node.isConnected||node.dataset.gfileKey!==key||node.dataset.requestedSnapshot!==stamp)return;
    const scores=g.phase==='live'?periodScoreSnapshot(g,raw):null;
    if(scores&&!scores.behind&&typeof options.onLiveScore==='function')
      options.onLiveScore({away:scores.awayTotal,home:scores.homeTotal,id:g.id,day:g.day});
-   node.innerHTML=renderHTML(g,raw,options.feed,women,key);
+   node.innerHTML=renderHTML(g,raw,options.feed,women,key,typeof options.getMovement==='function');
    node.dataset.snapshot=stamp;
-   switchTab(node,selectedTabs.get(key)||'summary');
+   switchTab(node,selectedTabs.get(key));
  }
  return {mount,livePreview,getSummary,checkedSummary,checkedBox,periodScoreSnapshot,playLog,renderHTML};
 });
