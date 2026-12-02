@@ -322,6 +322,25 @@ const formatClock=g=>{
   const d=new Date(g.date);
   return Number.isFinite(+d)?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(d):'TIPOFF TBA';
 };
+// Keep the broadcast disclosure independent from the main Gamefile.
+function broadcastStrip(g,opened=false){
+ const venueName=String(g.venue||'').trim();
+ const city=String(g.venueCity||'').trim(),region=String(g.venueRegion||'').trim();
+ const location=[venueName,city&&region?city+', '+region:''].filter(Boolean).join(' · ')||'Location not reported';
+ const network=String(g.broadcast||'').trim();
+ const tv=network?(g.phase==='final'?'<span class="ledger26-network">'+esc(network)+'</span>':tvLinks(network)):'';
+ const tvLabel=network||(g.phase==='upcoming'?'TBA':'Not listed');
+ const time=formatClock(g.timed?{...g,phase:'upcoming'}:g);
+ const press=g.phase==='upcoming'?'<button type="button" class="slt-team-press-btn" data-slt-ledger-press-open data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" aria-label="Read pregame press for '+esc(g.away.name)+' at '+esc(g.home.name)+'">PREGAME PRESS ›</button>':'';
+ const radio=g.kind==='exhibition'?'':'<span data-ledger-radio hidden></span>';
+ return '<details class="sl-broadcast" data-ledger-broadcast="'+esc(gameKey(g.id,g.day))+'"'+(opened?' open':'')+'>'+
+   '<summary class="sl-broadcast-summary" aria-label="'+esc(time+' · TV '+tvLabel+' · Broadcast and venue details')+'">'+
+   '<span class="sl-broadcast-time">'+esc(time)+'</span><span class="sl-broadcast-tv"><b>TV</b> <span title="'+esc(tvLabel)+'">'+esc(tvLabel)+'</span></span>'+
+   '<span class="sl-broadcast-chevron" aria-hidden="true"></span></summary>'+
+   '<div class="sl-broadcast-body"><div class="sl-broadcast-venue"><span>Venue</span> '+esc(location)+'</div>'+
+   (tv?'<div class="sl-tv-row" aria-label="Television"><span>TV</span><div class="sl-tv-links">'+tv+'</div></div>':'')+
+   radio+press+'</div></details>';
+}
 function rankingsMap(rows){return new Map((rows?.rankings||[]).map(t=>[String(t.team_id),t]))}
 const rankOf=(side,ratings,women)=>{
   if(!side)return null;
@@ -1070,33 +1089,18 @@ const currentScore=g=>{
     (g.home.score!==null&&s.home<g.home.score))return g;
  return {...g,away:{...g.away,score:s.away},home:{...g.home,score:s.home}};
 };
-function card(original,featured,opened=false){
+function card(original,featured,opened=false,broadcastOpened=false){
  const g=currentScore(original);
  const external=g.kind==='exhibition';
  const rivalry=rivalryFor(g);
  const source=external?(g.evidence==='secondary'?'Published secondary result':'University / cited result'):
    g.phase==='final'?(g.evidence==='final-source'?'Attributed final':'Reported final'):
    g.phase==='live'?'Live scoreboard':'Sourced fixture + RETRO';
- // Arena, city and state share one line; no visible location heading.
- const venueName=String(g.venue||'').trim();
- const siteCity=String(g.venueCity||'').trim(),siteRegion=String(g.venueRegion||'').trim();
- const locationText=(venueName+(siteCity&&siteRegion?' · '+siteCity+', '+siteRegion:''))||'Location not reported';
- const when='<span class="ledger26-time ledger26-time--venue">'+
-   (g.phase==='upcoming'?'<span class="ledger26-tipoff">'+esc(formatClock(g))+'</span>':'')+
-   '<span class="ledger26-venue'+(venueName?'':' ledger26-venue--missing')+'" title="'+esc('Game location: '+locationText)+'">'+esc(locationText)+'</span></span>';
- const network=String(g.broadcast||'').trim();
- const tv=network?(g.phase==='final'?'<span class="ledger26-network">'+esc(network)+'</span>':tvLinks(network)):g.phase==='upcoming'?'<span class="ledger26-network">TV TBA</span>':'';
- // A press launcher outside <summary> does not toggle the gamefile.
- const press=g.phase==='upcoming'?'<button type="button" class="slt-team-press-btn" data-slt-ledger-press-open data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" aria-label="Read pregame press for '+esc(g.away.name)+' at '+esc(g.home.name)+'">PREGAME PRESS ›</button>':'';
- const radio=external?'':'<span data-ledger-radio hidden></span>';
- const tvRow=tv?'<span class="sl-tv-row" role="group" aria-label="Television"><span class="sl-media-icon" aria-hidden="true">📺</span><span class="sl-tv-links">'+tv+'</span></span>':'';
- const right=tvRow||radio?'<span class="ledger26-meta-actions sl-media-stack">'+tvRow+radio+'</span>':'';
- const left='<span class="sl-game-site">'+when+press+'</span>';
  // The shared scorebug rail is the only pregame forecast presentation.
  // The projected score now lives inside the collapsed forecast rail, not the expanded gamefile.
  return '<article class="sl-game ledger26-card'+(women?' ledger26-card--women':' ledger26-card--men')+(featured?' ledger26-featured':'')+(rivalry?' ledger26-card--rivalry':'')+'" data-game-phase="'+esc(g.phase)+'"'+(/cancel|postpon|suspend|delay/i.test(String(g.status||''))?' data-game-interrupted="true"':'')+(external?' data-exhibition="true"':'')+(rivalry?' data-historic-rivalry="true" style="--rivalry-away:'+rivalry.colors[0]+';--rivalry-home:'+rivalry.colors[1]+'"':'')+'>'+ rivalryCard(rivalry)+
    (featured?'<div class="sl-marquee-label">Marquee matchup</div>':'')+
-   (when||right?'<div class="ledger26-meta'+(g.phase==='upcoming'?' ledger26-meta--pregame':'')+'">'+left+right+'</div>':'')+
+   broadcastStrip(g,broadcastOpened)+
    '<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" data-gender="'+(women?'women':'men')+'" data-home-id="'+esc(g.home.canonical||'')+'" data-away-id="'+esc(g.away.canonical||'')+'" data-home-name="'+esc(g.home.name)+'" data-away-name="'+esc(g.away.name)+'"'+(opened?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(g.away.name)+' at '+esc(g.home.name)+' game details">'+
    ledgerScorebug(g)+'<span class="ledger26-instruction">OPEN GAME DETAILS <span aria-hidden="true">+</span></span></summary>'+
@@ -1309,6 +1313,8 @@ const render=()=>{
  const recent=hubEmbed?slate.filter(g=>g.phase==='final'&&g.kind!=='exhibition'&&g.day<=today()&&g.day!==selected)
    .sort((a,b)=>String(b.date||b.day).localeCompare(String(a.date||a.day))).slice(0,6):[];
  const opened=new Set([...document.querySelectorAll('.sl-game-expansion[open]')].map(d=>d.dataset.day+'|'+d.dataset.gameId));
+ const broadcastOpened=new Set([...document.querySelectorAll('[data-ledger-broadcast][open]')].map(d=>d.dataset.ledgerBroadcast));
+ const focusedBroadcast=document.activeElement?.closest?.('.sl-broadcast-summary')?.parentElement.dataset.ledgerBroadcast;
  document.getElementById('sl-date').textContent=dateLabel(selected,window.matchMedia('(max-width:700px)').matches);
  document.getElementById('sl-count').textContent=games.length+' '+(games.length===1?'game':'games');
  for(const b of document.querySelectorAll('[data-filter]')){const active=b.dataset.filter===filter;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
@@ -1323,13 +1329,14 @@ const render=()=>{
   remaining-=visible.length;
   if(!visible.length)return '';
   return '<h3 class="sl-ledger-section-heading">'+title+'</h3>'+
-   visible.map(g=>card(g,marquee.has(String(g.id)),g===target||opened.has(g.day+'|'+g.id))).join('');
+   visible.map(g=>card(g,marquee.has(String(g.id)),g===target||opened.has(g.day+'|'+g.id),broadcastOpened.has(gameKey(g.id,g.day)))).join('');
  }).join(''):empty;
  const recentMarkup=hubEmbed?'<h2 class="sl-ledger-section-heading">Recent Finals</h2>'+
-   (recent.length?recent.map(g=>card(g,false,opened.has(g.day+'|'+g.id))).join(''):
+   (recent.length?recent.map(g=>card(g,false,opened.has(g.day+'|'+g.id),broadcastOpened.has(gameKey(g.id,g.day)))).join(''):
      '<div class="sl-empty">No other verified finals are available.</div>'):'';
  document.getElementById('sl-games').innerHTML=currentMarkup+recentMarkup;
  addCardExtras([...shown,...recent]);
+ if(focusedBroadcast)[...document.querySelectorAll('[data-ledger-broadcast]')].find(d=>d.dataset.ledgerBroadcast===focusedBroadcast)?.firstElementChild?.focus({preventScroll:true});
  if(target){
    pendingGame='';
    const details=document.querySelectorAll('.sl-game-expansion')[shown.indexOf(target)];
@@ -1552,13 +1559,6 @@ document.getElementById('sl-games').addEventListener('click',e=>{
   }
   return;
  }
- // The date and network strip belongs to the same expandable game card.
- const meta=e.target.closest?.('.ledger26-meta');
- if(meta&&!e.target.closest('a,button,[role="button"]')){
-  const details=meta.closest('.ledger26-card')?.querySelector('.sl-game-expansion');
-  if(details)details.open=!details.open;
-  return;
- }
  if(e.target.id==='sl-retry')refresh();
 });
 document.getElementById('sl-picker').value=selected;
@@ -1579,5 +1579,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,start};
+return{sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,start};
 });

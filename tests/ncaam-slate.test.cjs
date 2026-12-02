@@ -342,3 +342,25 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.match(missing,/title="Daily change unavailable">—<\/small>/);
  assert.doesNotMatch(missing,/data-ledger-retro-change="away"/);
 }
+
+// Broadcast metadata toggles independently of game data and stays opt-in.
+{
+ const g={id:'1234',day:'2026-12-02',phase:'upcoming',timed:true,date:'2026-12-03T00:30:00Z',
+  broadcast:'ESPN2 / FOX',venue:'Hall & Arena',venueCity:'City',venueRegion:'NY',
+  away:{name:'Away'},home:{name:'Home'}};
+ const markup=slate.broadcastStrip(g);
+ assert.match(markup,/^<details class="sl-broadcast" data-ledger-broadcast="1234\|2026-12-02">/);
+ const summary=markup.match(/<summary[^]*?<\/summary>/)[0];
+ assert.match(summary,/7:30 PM EST/);
+ assert.match(summary,/ESPN2 \/ FOX/);
+ assert.doesNotMatch(summary,/<a |Arena|data-ledger-radio|PREGAME PRESS/);
+ assert.match(markup,/Hall &amp; Arena · City, NY/);
+ assert.match(markup,/https:\/\/www\.espn\.com\/watch\/schedule\//);
+ assert.match(markup,/data-ledger-radio hidden/);
+ assert.match(markup,/data-slt-ledger-press-open/);
+ assert.match(slate.broadcastStrip(g,true),/data-ledger-broadcast="1234\|2026-12-02" open/);
+ assert.doesNotMatch(slate.broadcastStrip({...g,kind:'exhibition'}),/data-ledger-radio/);
+ assert.match(slate.broadcastStrip({...g,timed:false,broadcast:'<script>'}),/TIPOFF TBA[^]*&lt;script&gt;/);
+ assert.match(slate.broadcastStrip({...g,broadcast:''}),/TV TBA/);
+ assert.match(slate.broadcastStrip({...g,phase:'live',timed:false,status:'12:08 - 2nd'}),/12:08 - 2nd/);
+}
