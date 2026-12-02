@@ -1224,22 +1224,32 @@ function marqueeGames(slate,day){
  if(marqueeRankCache?.published!==published||marqueeRankCache.day!==day){
   const events=published.events.filter(event=>event.date<day);
   const homeEdge=Number(published.parameters?.home_edge),passes=Number(published.parameters?.passes);
-  const ranked=new Map();
+  const ranked=new Map(),elo=new Map();
   if(events.length&&Number.isFinite(homeEdge)&&Number.isInteger(passes)&&passes>0&&passes<=300){
    const snapshot=engine.calculate(events,{baseline:1500,homeEdge,passes});
    const teams=Object.entries(snapshot.ratings).sort((a,b)=>b[1]-a[1]);
-   teams.forEach(([id,elo],i)=>ranked.set(id,i>0&&elo===teams[i-1][1]?ranked.get(teams[i-1][0]):i+1));
+   teams.forEach(([id,value],i)=>{ranked.set(id,i>0&&value===teams[i-1][1]?ranked.get(teams[i-1][0]):i+1);elo.set(id,value);});
   }
-  marqueeRankCache={published,day,ranked};
+  marqueeRankCache={published,day,ranked,elo,homeEdge};
  }
+ const {ranked,elo,homeEdge}=marqueeRankCache;
+ const n=ranked.size;
+ if(!n)return new Set();
+ const quality=r=>Number.isFinite(r)?Math.max(0,1-(r-1)/Math.max(1,n-1)):0;
  return new Set(slate.filter(g=>g.day===day&&g.kind!=='exhibition'&&
-   ['upcoming','live','final'].includes(g.phase)).map(g=>{
-   const away=marqueeRankCache.ranked.get(String(g.away.canonical))??Infinity;
-   const home=marqueeRankCache.ranked.get(String(g.home.canonical))??Infinity;
-   return {game:g,combined:away+home,stronger:Math.min(away,home),weaker:Math.max(away,home)};
-  }).filter(g=>g.stronger<=25&&g.weaker<=50)
-  .sort((a,b)=>a.combined-b.combined||a.weaker-b.weaker||String(a.game.id).localeCompare(String(b.game.id)))
-  .map(({game})=>String(game.id)));
+   ['upcoming','live','final'].includes(g.phase)&&!/cancel|postpon|suspend/i.test(String(g.status||''))).map(g=>{
+   const aid=String(g.away.canonical),hid=String(g.home.canonical);
+   const away=ranked.get(aid)??Infinity,home=ranked.get(hid)??Infinity;
+   const a=elo.get(aid),h=elo.get(hid);
+   // Reconstruct competitiveness from the same date-frozen RETRO ratings for all phases.
+   const p=Number.isFinite(a)&&Number.isFinite(h)?1/(1+10**((a-h-(g.neutral===true||g.site_verified!==true?0:homeEdge))/400)):null;
+   const competitive=p===null?0:1-2*Math.abs(p-.5);
+   const conference=g.conference_game===true&&!engine.isNonconferenceGame?.(g.day,g.away.canonical,g.home.canonical);
+   const score=40*(quality(away)+quality(home))/2+25*competitive+20*Number(conference)+10*Number(Boolean(rivalryFor(g)))+5*Number(Math.min(away,home)<=25);
+   return {game:g,score,combined:away+home};
+  }).filter(x=>Number.isFinite(x.combined))
+  .sort((a,b)=>b.score-a.score||a.combined-b.combined||String(a.game.id).localeCompare(String(b.game.id)))
+  .slice(0,3).map(({game})=>String(game.id)));
 }
 function ledgerSections(games,marquee){
  const sections=new Map([
