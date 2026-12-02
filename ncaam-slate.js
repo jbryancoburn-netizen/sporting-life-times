@@ -337,6 +337,14 @@ const formatClock=g=>{
   const d=new Date(g.date);
   return Number.isFinite(+d)?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(d):'TIPOFF TBA';
 };
+// Only reorder presentation: the stable sort retains RETRO priority for ties.
+function marqueeTipoffOrder(games){
+ const tipoff=g=>{
+  const ms=g.timed&&g.date?Date.parse(g.date):NaN;
+  return Number.isFinite(ms)?ms:Infinity;
+ };
+ return [...games].sort((a,b)=>tipoff(a)-tipoff(b)||0);
+}
 // Keep the broadcast disclosure independent from the main Gamefile.
 function broadcastStrip(g,opened=false,featured=false){
  const venueName=String(g.venue||'').trim();
@@ -1308,7 +1316,7 @@ function ledgerSections(games,marquee){
  ]);
  const upcoming=new Map(games.filter(g=>g.phase==='upcoming').map(g=>[String(g.id),g]));
  const headliners=new Set([...marquee].filter(id=>upcoming.has(id)).slice(0,3));
- for(const id of headliners)sections.get('Marquee Matchups').push(upcoming.get(id));
+ sections.set('Marquee Matchups',marqueeTipoffOrder([...headliners].map(id=>upcoming.get(id))));
  for(const g of games){
   if(headliners.has(String(g.id)))continue;
   const section=g.phase==='live'?'Live Games':g.phase==='final'?'Completed Games':
@@ -1604,5 +1612,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,start};
+return{sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
 });

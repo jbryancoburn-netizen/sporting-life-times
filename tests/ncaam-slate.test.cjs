@@ -3,6 +3,20 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const slate=require('../ncaam-slate.js');
+// Marquee selection happens first; chronological display preserves RETRO order for ties.
+{
+ const game=(id,date,timed=true)=>({id,date,timed});
+ const selected=[
+  game('late','2026-12-03T03:00:00Z'),
+  game('tba','2026-12-02T12:00:00Z',false),
+  game('early-tie-a','2026-12-02T18:00:00-05:00'),
+  game('early-tie-b','2026-12-02T23:00:00Z'),
+  game('invalid','not a tipoff'),
+ ];
+ assert.deepEqual(slate.marqueeTipoffOrder(selected).map(g=>g.id),
+  ['early-tie-a','early-tie-b','late','tba','invalid']);
+ assert.deepEqual(selected.map(g=>g.id),['late','tba','early-tie-a','early-tie-b','invalid']);
+}
 const json=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const html=fs.readFileSync('ncaam-slate.html','utf8');
 const css=fs.readFileSync('ncaam-slate.css','utf8');
