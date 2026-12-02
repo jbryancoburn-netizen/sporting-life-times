@@ -338,7 +338,7 @@ const formatClock=g=>{
   return Number.isFinite(+d)?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(d):'TIPOFF TBA';
 };
 // Keep the broadcast disclosure independent from the main Gamefile.
-function broadcastStrip(g,opened=false){
+function broadcastStrip(g,opened=false,featured=false){
  const venueName=String(g.venue||'').trim();
  const city=String(g.venueCity||'').trim(),region=String(g.venueRegion||'').trim();
  const location=[venueName,city&&region?city+', '+region:''].filter(Boolean).join(' · ')||'Location not reported';
@@ -348,10 +348,13 @@ function broadcastStrip(g,opened=false){
  const time=formatClock(g.timed?{...g,phase:'upcoming'}:g);
  const press=g.phase==='upcoming'?'<button type="button" class="slt-team-press-btn" data-slt-ledger-press-open data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" aria-label="Read pregame press for '+esc(g.away.name)+' at '+esc(g.home.name)+'">PREGAME PRESS ›</button>':'';
  const radio=g.kind==='exhibition'?'':'<span data-ledger-radio hidden></span>';
+ const marquee=featured?'<span class="sl-broadcast-marquee" title="Marquee Matchup">'+
+  '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg>Marquee</span>':'';
  return '<details class="sl-broadcast" data-ledger-broadcast="'+esc(gameKey(g.id,g.day))+'"'+(opened?' open':'')+'>'+
-   '<summary class="sl-broadcast-summary" aria-label="'+esc(time+' · TV '+tvLabel+' · Broadcast and venue details')+'">'+
-   '<span class="sl-broadcast-time">'+esc(time)+'</span><span class="sl-broadcast-tv"><b>TV</b> <span title="'+esc(tvLabel)+'">'+esc(tvLabel)+'</span></span>'+
-   '<span class="sl-broadcast-chevron" aria-hidden="true"></span></summary>'+
+   '<summary class="sl-broadcast-summary'+(featured?' sl-broadcast-summary--marquee':'')+'" aria-label="'+esc(time+(featured?' · Marquee Matchup':'')+' · TV '+tvLabel+' · Broadcast and venue details')+'">'+
+   '<span class="sl-broadcast-time">'+esc(time)+'</span>'+marquee+
+   '<span class="sl-broadcast-right"><span class="sl-broadcast-tv"><b>TV</b> <span title="'+esc(tvLabel)+'">'+esc(tvLabel)+'</span></span>'+
+   '<span class="sl-broadcast-chevron" aria-hidden="true"></span></span></summary>'+
    '<div class="sl-broadcast-body"><div class="sl-broadcast-venue"><span>Venue</span> '+esc(location)+'</div>'+
    (tv?'<div class="sl-tv-row" aria-label="Television"><span>TV</span><div class="sl-tv-links">'+tv+'</div></div>':'')+
    radio+press+'</div></details>';
@@ -1116,8 +1119,7 @@ function card(original,featured,opened=false,broadcastOpened=false){
  // The shared scorebug rail is the only pregame forecast presentation.
  // The projected score now lives inside the collapsed forecast rail, not the expanded gamefile.
  return '<article class="sl-game ledger26-card'+(women?' ledger26-card--women':' ledger26-card--men')+(featured?' ledger26-featured':'')+(rivalry?' ledger26-card--rivalry':'')+'" data-game-phase="'+esc(g.phase)+'"'+(/cancel|postpon|suspend|delay/i.test(String(g.status||''))?' data-game-interrupted="true"':'')+(external?' data-exhibition="true"':'')+(rivalry?' data-historic-rivalry="true" style="--rivalry-away:'+rivalry.colors[0]+';--rivalry-home:'+rivalry.colors[1]+'"':'')+'>'+ rivalryCard(rivalry)+
-   (featured?'<div class="sl-marquee-label">Marquee matchup</div>':'')+
-   broadcastStrip(g,broadcastOpened)+
+   broadcastStrip(g,broadcastOpened,featured)+
    '<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" data-gender="'+(women?'women':'men')+'" data-home-id="'+esc(g.home.canonical||'')+'" data-away-id="'+esc(g.away.canonical||'')+'" data-home-name="'+esc(g.home.name)+'" data-away-name="'+esc(g.away.name)+'"'+(opened?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(g.away.name)+' at '+esc(g.home.name)+' game details">'+
    scorebug+'<span class="ledger26-lean-open" aria-hidden="true">Gamefile ›</span></summary>'+
