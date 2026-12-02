@@ -44,7 +44,8 @@ class WomenLiveIngestionTests(unittest.TestCase):
         (self.root/"ncaaw-2026-27-verified-games.json").write_text(json.dumps({
             "season":"2026-27","games":[{
                 "id":"prior","date":"2026-11-01T17:00Z","home_id":"1","away_id":"2",
-                "home_score":90,"away_score":89,"neutral":True,"status":"final"}]}))
+                "home_score":90,"away_score":89,"neutral":True,"status":"final",
+                "conference_game":False}]}))
         calls=[]
         def dates(day):
             calls.append(day.isoformat())
@@ -61,6 +62,22 @@ class WomenLiveIngestionTests(unittest.TestCase):
         release=self.load("ncaaw-2026-27-games.json")
         self.assertEqual(len(release["upcoming"]),1)
         self.assertEqual(release["fetch_window"],{"from":"2026-11-02","through":"2026-11-07"})
+
+    def test_refresh_revisits_older_final_missing_conference_evidence(self):
+        prior=event("101","2026-11-01")
+        (self.root/"ncaaw-2026-27-verified-games.json").write_text(json.dumps({
+            "season":"2026-27","games":[wbb.game(prior)]}))
+        prior["competitions"][0]["conferenceCompetition"]=False
+        calls=[]
+        def dates(day):
+            calls.append(day.isoformat())
+            return [prior] if day.isoformat()=="2026-11-01" else []
+        with patch.object(wbb,"daily",side_effect=dates):
+            wbb.live(today=wbb.dt.date(2026,11,5))
+        self.assertEqual(calls,[f"2026-11-0{i}" for i in range(1,8)])
+        certified=self.load("ncaaw-2026-27-verified-games.json")["games"]
+        self.assertEqual(len(certified),1)
+        self.assertIs(certified[0]["conference_game"],False)
 
     def test_outside_division_final_is_published_and_survives_refresh_without_elo(self):
         outside=event("401927975","2026-11-05")
