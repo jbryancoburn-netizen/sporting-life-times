@@ -484,3 +484,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563
 .sl-ledger-page .ledger26-forecast-details .ledger26-status:not(.ledger26-status--compact){
  display:block;padding:6px 8px;border-left:0;text-align:left;
 }
+
+/* Daily Ledger: the left rail grades an upset, not the game clock or margin. */
+body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibition="true"]):not([data-game-interrupted="true"]){
+ --ledger-status-rail:#000;
+}
+body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibition="true"]):not([data-game-interrupted="true"]):has([data-ledger-upset-tier="slight"]){
+ --ledger-status-rail:#df6b76;
+}
+body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibition="true"]):not([data-game-interrupted="true"]):has([data-ledger-upset-tier="clear"]){
+ --ledger-status-rail:#c53545;
+}
+body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibition="true"]):not([data-game-interrupted="true"]):has([data-ledger-upset-tier="major"]){
+ --ledger-status-rail:#a81930;
+}
+body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibition="true"]):not([data-game-interrupted="true"]):has([data-ledger-upset-tier="huge"]){
+ --ledger-status-rail:#67091c;
+}

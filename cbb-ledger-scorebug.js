@@ -652,11 +652,48 @@
    '<span class="ledger26-venue">'+esc(venue||'Location not reported')+'</span></span>'+
    (network?'<span class="ledger26-network">'+esc(network)+'</span>':'')+'</div>';
  }
+ const validProbability=p=>Number.isFinite(p)&&p>=0&&p<=1;
+ function pregameHomeProbability(g){
+  const archived=g.historicalForecast?.probability;
+  if(validProbability(archived))return archived;
+  if(validProbability(g.retroLivePrior))return g.retroLivePrior;
+  const saved=g.livePregameForecast;
+  if(!validProbability(saved?.probability))return null;
+  return saved.team===g.home?.name?saved.probability:
+   saved.team===g.away?.name?1-saved.probability:null;
+ }
+ // Grade by the leading or winning underdog’s original chance, not margin.
+ function judgeUpset(phase,away,home,prior){
+  if((phase!=='live'&&phase!=='final')||away==null||home==null||away===''||home===''||
+     !Number.isFinite(Number(away))||!Number.isFinite(Number(home))||
+     !validProbability(prior)||prior===0.5||Number(away)===Number(home))return null;
+  const side=Number(away)>Number(home)?'away':'home';
+  const chance=side==='away'?1-prior:prior;
+  if(chance>=0.5)return null;
+  const tier=chance<=.15+1e-9?'huge':chance<=.25+1e-9?'major':chance<=.35+1e-9?'clear':'slight';
+  return {side,tier,chance};
+ }
+ const upsetTitle=(phase,upset)=>(phase==='final'?'RETRO upset: pregame underdog won':'RETRO upset watch: pregame underdog leads')+
+   ' ('+Math.min(49.9,Math.round(upset.chance*1000)/10)+'% pregame win chance)';
+ // A newer in-game score can reach the Gamefile before the scheduled card render.
+ function refreshUpsetRail(scorebug,away,home){
+  if(!scorebug?.hasAttribute('data-ledger-upset-tier'))return;
+  const prior=scorebug.dataset.ledgerPregameHomeChance;
+  const upset=judgeUpset('live',away,home,prior===''?null:Number(prior));
+  scorebug.dataset.ledgerUpsetTier=upset?.tier||'none';
+  scorebug.querySelectorAll('.ledger26-points').forEach((node,i)=>{
+   const active=upset?.side===(i===0?'away':'home');
+   if(active){node.classList.add('ledger26-points--upset');node.title=upsetTitle('live',upset);}
+   else if(node.classList.contains('ledger26-points--upset')){node.classList.remove('ledger26-points--upset');node.removeAttribute('title');}
+  });
+ }
  function render(input){
   const g=input||{},phase=['live','final','upcoming'].includes(g.phase)?g.phase:'upcoming';
   const label=(phase==='final'?
     (/^FINAL(?:\s*\/\s*OT|\s*\(OT\)|\s+AFTER\s+EXTRA\s+TIME)?$/i.test(String(g.status||''))?g.status:(g.fullTimeLabel||'FINAL')):
     phase==='upcoming'?([g.tipoff||g.time,g.network||g.tv].filter(Boolean).join(' · ')):g.status||'LIVE');
+  const prior=pregameHomeProbability(g);
+  const upsetResult=g.leanLedger&&disputedForecast(g)?null:judgeUpset(phase,g.away?.score,g.home?.score,prior);
   const team=t=>{
    const x=t||{},poll=x.poll||null;
    const pollParts=poll?['ap','coaches'].filter(k=>Number.isInteger(poll[k])&&poll[k]>=1&&poll[k]<=25):[];
@@ -664,16 +701,7 @@
    const scored=phase==='upcoming'?'—':x.score==null?'—':String(x.score);
    const side=x===g.away?'away':'home';
    const other=side==='away'?g.home:g.away;
-   // Use only the original RETRO pregame probability, never polls or live ratings.
-   const archived=g.historicalForecast?.probability;
-   const saved=g.livePregameForecast;
-   const prior=Number.isFinite(archived)&&archived>=0&&archived<=1?archived:
-     Number.isFinite(g.retroLivePrior)&&g.retroLivePrior>=0&&g.retroLivePrior<=1?g.retroLivePrior:
-     Number.isFinite(saved?.probability)&&saved.probability>=0&&saved.probability<=1?
-       (saved.team===g.home?.name?saved.probability:saved.team===g.away?.name?1-saved.probability:null):null;
-   const underdog=Number.isFinite(prior)&&(side==='home'?prior<0.5:prior>0.5);
-   const upset=(phase==='live'||phase==='final')&&underdog&&x.score!=null&&other?.score!=null&&
-     Number.isFinite(Number(x.score))&&Number.isFinite(Number(other.score))&&Number(x.score)>Number(other.score);
+   const upset=upsetResult?.side===side;
    const timeouts=phase==='live'&&Number.isInteger(x.timeoutsRemaining)&&x.timeoutsRemaining>=0&&x.timeoutsRemaining<=8?
      '<span class="ledger26-timeouts" title="'+x.timeoutsRemaining+' timeouts remaining" aria-label="'+x.timeoutsRemaining+' timeouts remaining">'+
        '<span class="ledger26-timeout-label">TO</span>'+Array.from({length:x.timeoutsRemaining},()=>'<i aria-hidden="true"></i>').join('')+'</span>':'';
@@ -776,7 +804,7 @@
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
     '</small>'+efficiency+finalDelta+scout+timeouts+possession+momentum+'</span>'+
-    '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="'+(phase==='final'?'RETRO upset: pregame underdog won':'RETRO upset watch: pregame underdog leads')+'"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
+    '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="'+esc(upsetTitle(phase,upsetResult))+'"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };
   const middle=pulseShell(g,phase,label);
   // Never reconstruct a game's pretipoff forecast from its postgame rating.
@@ -831,7 +859,7 @@
   if(g.leanLedger&&footer)g.captureDetails?.(footer);
   const sourceNote=g.leanLedger&&phase==='upcoming'&&disputedForecast(g)?
    '<div class="ledger26-lean-source-note" role="status">'+esc(g.status)+'</div>':'';
-  return '<div class="ledger26-scorebug'+(g.showThreeRetroRanks?' ledger26-three-states ledger26-state-'+phase:'')+(g.suppressMonogram?' ledger26-scorebug--plain':'')+(middle||phase==='live'&&g.pulseManagedExternally?' ledger26-scorebug--pulse':'')+(phase==='final'?' ledger26-scorebug--final':'')+(phase==='upcoming'?' ledger26-scorebug--pregame':'')+'" role="group" aria-label="'+esc(g.ariaLabel||((g.away?.name||'Away')+' at '+(g.home?.name||'Home')+' scoreboard'))+'">'+
+  return '<div class="ledger26-scorebug'+(g.showThreeRetroRanks?' ledger26-three-states ledger26-state-'+phase:'')+(g.suppressMonogram?' ledger26-scorebug--plain':'')+(middle||phase==='live'&&g.pulseManagedExternally?' ledger26-scorebug--pulse':'')+(phase==='final'?' ledger26-scorebug--final':'')+(phase==='upcoming'?' ledger26-scorebug--pregame':'')+'"'+(g.leanLedger?' data-ledger-upset-tier="'+(upsetResult?.tier||'none')+'" data-ledger-pregame-home-chance="'+(disputedForecast(g)?'':prior??'')+'"':'')+' role="group" aria-label="'+esc(g.ariaLabel||((g.away?.name||'Away')+' at '+(g.home?.name||'Home')+' scoreboard'))+'">'+
     (g.suppressMonogram?'':'<span class="ledger26-monogram"><img src="assets/slt-engraved-black.svg" width="35" height="49" alt="Sporting Life and Times monogram"></span>')+
     (phase==='live'?'<div class="ledger26-live-headline" role="status" aria-label="Live game clock and period" style="display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px;background:#f1f5f9;color:#17263a;border-bottom:2px solid #64748b;font:700 13px Georgia,serif;letter-spacing:.025em;text-align:center">'+(function(){const raw=String(label||'LIVE');if(/\b(?:HALFTIME|HALF TIME|INTERMISSION)\b/i.test(raw))return 'HALFTIME';const clock=(raw.match(/\b\d{1,2}:\d{2}\b/)||[])[0]||'CLOCK UNAVAILABLE';const p=(raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT)\b/i)||[])[0]||'';const period=p?(/OT$/i.test(p)?(p.length===2?'OVERTIME':p.toUpperCase()):p.toUpperCase()+(g.gender==='women'||g.periodFormat==='quarters'?' QUARTER':' HALF')):'PERIOD UNAVAILABLE';if(g.liveStatusOverride)return esc(g.liveStatusOverride);return esc(clock)+' <span style="color:#475569">·</span> '+esc(period);})()+'</div>':'')+
     (g.showThreeRetroRanks&&phase==='upcoming'&&!g.leanLedger?'<div class="ledger26-state-kicker">PREGAME <span>MATCHUP INTELLIGENCE</span></div>':'')+
@@ -850,6 +878,6 @@
   dialog.showModal();loadPress(dialog);
  }
 
- root.SLTSportsScorebug={render,ledgerMeta,verifiedFormIndex,formAt,formatRetro,openPress,cleanWatermark,version:'shared-letterpress-v19-raw-art-watermark'};
+ root.SLTSportsScorebug={render,ledgerMeta,verifiedFormIndex,formAt,formatRetro,openPress,cleanWatermark,judgeUpset,refreshUpsetRail,version:'shared-letterpress-v19-raw-art-watermark'};
  root.SLTBasketballScorebug=root.SLTSportsScorebug;
 })(typeof window!=='undefined'?window:globalThis);
