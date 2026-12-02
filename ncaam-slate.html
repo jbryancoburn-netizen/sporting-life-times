@@ -23,7 +23,7 @@
 <script defer src="cbb-rivalry-registry.js?v=full-audit-20261120b"></script>
 <script defer src="ncaam-slate.js?v=cancelled-fixture-20261201"></script>
 <script>document.documentElement.classList.toggle('sl-mbb-ledger',new URLSearchParams(location.search).get('gender')!=='women');</script>
-<link rel="stylesheet" href="newspaper-departments.css?v=1"><link rel="stylesheet" href="slt-victorian-global.css?v=20261103-a"><link rel="stylesheet" href="cbb-live-court.css?v=ledger-coordinated-20261116-r1"><link rel="stylesheet" href="cbb-ledger-scorecard.css?v=conference-glass-20261120"><link rel="stylesheet" href="ncaam-slate.css?v=verified-five-lights-20261119"><link rel="stylesheet" href="cbb-inline-gamefile.css?v=live-stat-brief-20261118"><link rel="stylesheet" href="cbb-universal-nav.css?v=edition-switch-20261105b"><script defer src="cbb-shared-navigation.js?v=news-navigation-20261124b"></script><link rel="stylesheet" href="cbb-forecast-receipt.css?v=projection-contrast-20261116"><script defer src="cbb-forecast-receipt.js?v=projection-contrast-20261116"></script><!-- CBB verified gamefile fallback: no empty play log, and refreshed outside-team logo identities. -->
+<link rel="stylesheet" href="newspaper-departments.css?v=1"><link rel="stylesheet" href="slt-victorian-global.css?v=20261103-a"><link rel="stylesheet" href="cbb-live-court.css?v=ledger-coordinated-20261116-r1"><link rel="stylesheet" href="cbb-ledger-scorecard.css?v=conference-glass-20261120"><link rel="stylesheet" href="ncaam-slate.css?v=verified-five-lights-20261119"><link rel="stylesheet" href="cbb-inline-gamefile.css?v=live-stat-brief-20261118"><link rel="stylesheet" href="cbb-universal-nav.css?v=edition-switch-20261105b"><link rel="stylesheet" href="cbb-forecast-receipt.css?v=projection-contrast-20261116"><script defer src="cbb-forecast-receipt.js?v=projection-contrast-20261116"></script><!-- CBB verified gamefile fallback: no empty play log, and refreshed outside-team logo identities. -->
 <style>
 .sl-page-jumps {
   position: fixed;
@@ -86,16 +86,18 @@
 </style>
 <link rel="stylesheet" href="cbb-conference-register.css?v=1"><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
-<link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=inline-conference-record-20261201"></head>
+<link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=inline-conference-record-20261201"><link rel="stylesheet" href="cbb-edition.css?v=1">
+<script defer src="cbb-edition-navigation.js?v=1"></script>
+</head>
 <body class="sl-ledger-page">
 <a class="sl-skip" href="#slate-root">Skip to games</a>
 <div class="sl-shell">
-<header class="sl-header">
+<header class="sl-header cbb-replaced-masthead">
  <div class="sl-meta"><span>INDEPENDENT SPORTS JOURNALISM &amp; DATA</span><span>COLLEGE BASKETBALL / 2026–27</span></div>
  <div class="sl-masthead"><a href="ncaam.html">Sporting Life <i>&amp;</i> Times</a><span>THE COLLEGE BASKETBALL EDITION</span></div>
  <nav class="nav cbb-universal-nav" aria-label="College basketball navigation"><div class="cbb-gender-bar cbb-edition-switch" role="group" aria-label="College basketball edition"><a class="cbb-gender-option" id="sl-men" href="ncaam-slate.html">Men</a><a class="cbb-gender-option" id="sl-women" href="ncaam-slate.html?gender=women">Women</a></div><a href="ncaam.html">The Hardwood Chronicle</a><a href="cbb-game-center.html">Live Game Center</a><a href="ncaam-slate.html">Daily Ledger</a><a href="ncaam-conference.html">Conferences</a><a href="ncaam-tournament.html">Bracket Watch</a><a href="ncaam-elo.html">RETRO Rankings</a><a href="retro-forecast-ledger.html">RETRO Forecast Accuracy</a><a href="ncaam-rivalry.html">Head-to-Head History</a><a href="ncaam-history.html">Elo History: 1985–2019</a><a href="ncaam-players.html">Player Leaders</a><a href="cbb-impact.html">RETRO Game Impact</a><a href="ncaam-predictor.html">Matchup Lab</a><a href="ncaam.html#teams">Find Your Team</a><a href="sports.html">All Sports</a></nav>
 </header>
-<section class="slt-department-band" aria-label="The Daily Ledger"><div class="slt-department-kicker"><span>COLLEGE BASKETBALL / DIVISION I</span><span>2026–27 EDITION</span></div><h1>THE DAILY LEDGER</h1><p>Scores and fixtures. Select a game for period scoring, player and team statistics, and every reported play.</p></section><main id="slate-root">
+<section class="slt-department-band" aria-label="The Daily Ledger"><div class="slt-department-kicker"><span>COLLEGE BASKETBALL / DIVISION I</span><span>2026–27 EDITION</span></div><h1>Daily Ledger</h1><p>Scores and fixtures. Select a game for period scoring, player and team statistics, and every reported play.</p></section><main id="slate-root">
  <section class="sl-toolbar" aria-label="Game controls">
   <div class="sl-day-controls">
    <button type="button" id="sl-prev" aria-label="Previous day">‹</button>
@@ -114,18 +116,18 @@
   </div>
   <label class="sl-search"><span class="sr-only">Search teams</span><input type="search" id="sl-search" autocomplete="off" placeholder="Search any school…"></label>
  </div>
- <details id="sl-rivalry-directory" hidden>
-  <summary>Rivalry directory</summary>
-  <ul aria-label="Basketball rivalries and sources"></ul>
- </details>
  <section class="sl-content" aria-label="College basketball games">
   <div class="sl-content-head"><div><span class="sl-eyebrow">THE SLATE / DIVISION I</span>
-   <h2>Fixtures &amp; Results</h2></div>
+   <h2>Games</h2></div>
    <div class="sl-count-wrap"><strong id="sl-count">Checking games…</strong><button id="sl-reload" type="button">↻ Refresh</button></div>
   </div>
   <div id="sl-games"><div class="sl-empty">Connecting to the basketball desk…</div></div>
   <button id="sl-more" type="button" hidden>Show more games</button>
  </section>
+ <details id="sl-rivalry-directory" hidden>
+  <summary>Rivalry directory</summary>
+  <ul aria-label="Basketball rivalries and sources"></ul>
+ </details>
  <aside class="sl-method" aria-label="Data methodology">
   <div><span class="sl-eyebrow">THE RETRO STANDARD</span><h2>About the Ratings</h2></div>
   <p id="sl-coverage">Live scores, independent ratings and source-backed fixture information.</p>

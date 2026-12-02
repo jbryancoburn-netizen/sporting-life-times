@@ -27,7 +27,7 @@ const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a
 function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);return box.querySelector('[data-efficiency-body]');}
 async function run(){
  const national=path==='ncaam-rankings.html',mode=q.get('poll');
- const root=document.querySelector('main');if(!root)return;
+ const root=document.querySelector('[data-retro-efficiency-root]')||document.querySelector('main');if(!root)return;
  let target=null;
  if(national&&['offense','defense'].includes(mode)){target=document.getElementById('rank-content');document.getElementById('rank-heading').textContent='RETRO '+(mode==='offense'?'Offense':'Defense');}
  else if(path==='ncaam-slate.html'){} 

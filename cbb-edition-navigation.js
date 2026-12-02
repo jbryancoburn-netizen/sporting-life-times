@@ -1,0 +1,224 @@
+(() => {
+  'use strict';
+
+  const page = location.pathname.split('/').pop();
+  const query = new URLSearchParams(location.search);
+  const division = /^d2-/.test(page) ? 2 : /^d3-/.test(page) ? 3 : 1;
+  const gender = /^ncaaw|^d[23]-womens/.test(page) ? 'women'
+    : query.get('gender') === 'women' || document.body.dataset.gender === 'women' ? 'women' : 'men';
+  const view = query.get('view');
+  const anchor = location.hash.slice(1);
+  const lowerPage = /^d[23]-(?:wo)?mens-basketball/.test(page);
+  const lowerSection = { scores: 'Scores', ledger: 'Scores', teams: 'Teams', conferences: 'Conferences',
+    elo: 'Rankings', retro: 'Rankings', sources: 'Sources & coverage' };
+  const sections = {
+    'Scores': ['ncaam-slate.html'],
+    'Teams': ['ncaam-team.html', 'ncaaw-team.html', 'd2-team.html'],
+    'Conferences': ['ncaam-conference.html', 'ncaaw-conference.html'],
+    'Rankings': ['ncaam-rankings.html', 'ncaam-elo.html'],
+    'Brackets': ['ncaam-tournament.html', 'cbb-conference-championship.html'],
+    'Players': ['ncaam-players.html', 'cbb-stats.html', 'cbb-impact.html', 'cbb-player.html'],
+    'RETRO': ['retro-intelligence.html', 'retro-forecast-ledger.html', 'ncaam-predictor.html', 'ncaam-preseason-lab.html'],
+    'News': ['ncaam.html'],
+    'History': ['ncaam-history.html', 'ncaam-rivalry.html', 'cbb-logo-credits.html']
+  };
+  const section = lowerPage
+    ? query.has('team') ? 'Teams' : lowerSection[anchor] || lowerSection[view] || (page === 'd3-mens-basketball.html' ? 'Scores' : 'News')
+    : page === 'college-basketball.html' && /^(teams|wbb-teams)$/.test(anchor) ? 'Teams'
+    : Object.keys(sections).find(label => sections[label].includes(page));
+
+  function destinations(level, edition) {
+    const suffix = '?gender=' + edition;
+    const women = edition === 'women';
+    if (level !== 1) {
+      const base = 'd' + level + '-' + edition + 's-basketball.html';
+      const desk = (view, id) => level === 2 ? base + '?view=' + view
+        : base + (women ? '?view=desks' : '') + '#' + id;
+      return {
+        'Scores': desk('ledger', 'scores'), 'Teams': desk('teams', 'teams'),
+        'Conferences': desk('conferences', 'conferences'), 'Rankings': desk('retro', 'elo'),
+        'News': level === 2 || women ? base : null,
+        'Sources & coverage': desk('sources', 'sources')
+      };
+    }
+    return {
+      'Scores': 'ncaam-slate.html' + suffix,
+      'Teams': 'college-basketball.html' + suffix + (women ? '#wbb-teams' : '#teams'),
+      'Conferences': (women ? 'ncaaw' : 'ncaam') + '-conference.html' + suffix,
+      'Rankings': 'ncaam-rankings.html' + suffix + '&poll=retro',
+      'Brackets': women ? null : 'ncaam-tournament.html' + suffix,
+      'Players': women ? 'cbb-stats.html' + suffix : 'ncaam-players.html' + suffix,
+      'RETRO': 'retro-intelligence.html' + suffix,
+      'News': 'ncaam.html' + suffix,
+      '247Sports': 'ncaam.html' + suffix + '#cbb-247-title',
+      'Player statistics': 'cbb-stats.html' + suffix,
+      'RETRO Game Impact': 'cbb-impact.html' + suffix,
+      'Forecast Ledger': women ? null : 'retro-forecast-ledger.html',
+      'RETRO rating methodology': women ? null : 'ncaam-elo.html?gender=men',
+      'Matchup Lab': women ? null : 'ncaam-predictor.html' + suffix,
+      'Preseason Lab': women ? null : 'ncaam-preseason-lab.html',
+      'Conference championship projections': 'cbb-conference-championship.html' + suffix,
+      'History': 'ncaam-history.html' + suffix,
+      'Rivalry Archive': 'ncaam-rivalry.html' + suffix,
+      'Logo credits': 'cbb-logo-credits.html',
+      'ACC logo archive': 'cbb-acc-1980s-preview.html',
+      'Big East logo archive': 'cbb-big-east-1980s-preview.html',
+      'Big Ten logo archive': 'cbb-big-ten-1980s-preview.html',
+      'SEC logo archive': 'cbb-sec-1980s-preview.html'
+    };
+  }
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text || '';
+    if (className) node.className = className;
+    return node;
+  }
+
+  function link(label, href) {
+    const node = element(href ? 'a' : 'span', label);
+    if (href) node.href = href;
+    else node.append(element('small', 'Unavailable in this edition'));
+    return node;
+  }
+
+  function editionDestination(level, edition) {
+    const available = destinations(level, edition);
+    const target = available[section] || available.News || available.Scores;
+    if (page === 'college-basketball.html' && level === 1 && !anchor) {
+      return 'college-basketball.html?gender=' + edition;
+    }
+    if (level !== 1 || division !== 1) {
+      if (section !== 'Scores') return target;
+      const date = query.get('date') || query.get('day');
+      const url = new URL(target, location.href);
+      if (date) url.searchParams.set('date', date);
+      return url.href;
+    }
+
+    const supportedPages = ['retro-intelligence.html', 'cbb-impact.html', 'cbb-stats.html',
+      'cbb-conference-championship.html', 'ncaam-history.html', 'ncaam-rivalry.html'];
+    const url = new URL(supportedPages.includes(page) ? page : target, location.href);
+    url.searchParams.set('gender', edition);
+    if (page === 'retro-intelligence.html' && query.has('metric')) {
+      url.searchParams.set('metric', query.get('metric'));
+    }
+    const filters = section === 'Scores' ? ['date', 'day', 'view']
+      : section === 'Conferences' ? ['conference'] : section === 'Rankings' ? ['poll'] : [];
+    for (const filter of filters) {
+      if (!query.has(filter)) continue;
+      if (filter === 'poll' && edition === 'women' && query.get(filter) === 'kenpom') continue;
+      url.searchParams.set(filter, query.get(filter));
+    }
+    return url.href;
+  }
+
+  const current = destinations(division, gender);
+  if (page === 'college-basketball.html' && /^(teams|wbb-teams)$/.test(anchor)) {
+    document.body.classList.add('cbb-directory-view');
+  }
+  const header = element('div', '', 'cbb-site-header');
+  const mast = element('div', '', 'cbb-site-mast');
+  const brand = link('Sporting Life & Times', 'college-basketball.html?gender=' + gender);
+  brand.className = 'cbb-site-brand';
+  mast.append(brand, element('span', 'College Basketball', 'cbb-site-label'));
+
+  const switches = element('div', '', 'cbb-site-switches');
+  for (const [label, options] of [['Division', [1, 2, 3]], ['Edition', ['men', 'women']]]) {
+    const group = element('div');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', label);
+    for (const option of options) {
+      const isDivision = label === 'Division';
+      const active = isDivision ? option === division : option === gender;
+      const name = isDivision ? ['DI', 'DII', 'DIII'][option - 1] : option === 'men' ? 'Men' : 'Women';
+      const destination = active ? location.href : isDivision
+        ? editionDestination(option, gender) : editionDestination(division, option);
+      const control = link(name, destination);
+      if (active) control.setAttribute('aria-current', 'true');
+      else if (!isDivision && page === 'retro-intelligence.html') {
+        const metric = document.getElementById('metric');
+        metric?.addEventListener('change', () => {
+          const url = new URL(control.href);
+          url.searchParams.set('metric', metric.value);
+          control.href = url.href;
+        });
+      }
+      group.append(control);
+    }
+    switches.append(group);
+  }
+  mast.append(switches);
+
+  const nav = element('nav', '', 'cbb-site-nav');
+  nav.setAttribute('aria-label', 'College basketball');
+  for (const label of Object.keys(sections).slice(0, 8)) {
+    if (!current[label]) continue;
+    const item = link(label, current[label]);
+    if (section === label) item.setAttribute('aria-current', 'location');
+    if (['Scores', 'Teams', 'Rankings'].includes(label)) item.classList.add('cbb-site-mobile-link');
+    nav.append(item);
+  }
+  const indexLink = link('All CBB Pages', '#cbb-site-index');
+  indexLink.addEventListener('click', () => footer.focus({ preventScroll: true }));
+  nav.append(indexLink);
+  header.append(mast, nav);
+  if (section && (lowerPage && query.has('team') || sections.Teams.includes(page) || page === 'cbb-player.html')) {
+    const back = link('← ' + (page === 'cbb-player.html' ? 'Player statistics' : 'Team directory'), current[section]);
+    back.className = 'cbb-site-return';
+    header.append(back);
+  }
+  const skip = document.body.querySelector(':scope > a[href^="#"]');
+  if (skip) skip.after(header);
+  else document.body.prepend(header);
+
+  const footer = element('footer', '', 'cbb-site-index');
+  footer.id = 'cbb-site-index';
+  footer.tabIndex = -1;
+  footer.append(element('h2', 'All CBB Pages'));
+  const columns = element('div', '', 'cbb-site-index-grid');
+  for (const level of [1, 2, 3]) {
+    for (const edition of ['men', 'women']) {
+      const group = element('section');
+      group.append(element('h3', 'Division ' + ['I', 'II', 'III'][level - 1] + ' · ' + (edition === 'men' ? 'Men' : 'Women')));
+      for (const [label, href] of Object.entries(destinations(level, edition))) {
+        group.append(link(label, href));
+      }
+      columns.append(group);
+    }
+  }
+  footer.append(columns, link('All Sports', 'sports.html'));
+  document.body.append(footer);
+
+  if (page === 'college-basketball.html' && !section) {
+    const hub = element('section', '', 'cbb-hub');
+    hub.append(element('h1', 'College Basketball'));
+    const editions = element('div', '', 'cbb-hub-editions');
+    for (const level of [1, 2, 3]) {
+      for (const edition of ['men', 'women']) {
+        const routes = destinations(level, edition);
+        const card = element('article');
+        card.append(element('h2', (edition === 'men' ? 'Men’s' : 'Women’s') + ' Division ' + ['I', 'II', 'III'][level - 1]));
+        for (const label of ['Scores', 'Teams', 'Conferences', 'Rankings', 'News']) {
+          if (routes[label]) card.append(link(label, routes[label]));
+        }
+        editions.append(card);
+      }
+    }
+    hub.append(editions);
+    header.after(hub);
+  }
+  document.documentElement.classList.add('cbb-edition-ready');
+
+  // Directory and desk pages can create anchor targets after their data loads.
+  if (anchor && anchor !== footer.id && !document.getElementById(anchor)) {
+    const observer = new MutationObserver(() => {
+      const target = document.getElementById(anchor);
+      if (!target) return;
+      observer.disconnect();
+      target.scrollIntoView();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    setTimeout(() => observer.disconnect(), 15000);
+  }
+})();
