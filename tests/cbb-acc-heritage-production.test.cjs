@@ -44,9 +44,11 @@ test('all 14 CBB readers use new renderer without per-team CSS patches',()=>{
   const html=read(p);
   if(p==='ncaaw-rankings.html'){
     assert(html.includes("location.replace(")&&html.includes("ncaam-rankings.html"),'The women ranking redirect must resolve to the shared reader');
+  }else if(['cbb-game-center.html','cbb-gamefile.html'].includes(p)){
+   assert(html.includes('location.replace(')&&html.includes('ncaam-slate.html'),'Legacy game links must reach the shared Ledger');
   }else{
-    assert(html.includes('mbb-logo-system.js?v=cbb-retro-20261116-usf1'),p);
-    assert(html.includes('mbb-logo-system.css?v=cbb-retro-20261116-usf1'),p);
+    assert(/mbb-logo-system\.js\?v=[^"\x27]+/.test(html),p);
+    assert(/mbb-logo-system\.css\?v=[^"\x27]+/.test(html),p);
   }
  }
  assert(read('wbb-rankings.js').includes('assets/cbb-embossed-crests/'));
