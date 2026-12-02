@@ -23,6 +23,9 @@
  const montanaState = 'https://msubobcats.com/sports/2026/11/17/fan-central';
  const affiliates = {
   men: {
+   '2870': ["1380 The Fan (check game schedule for exceptions)","https://gomastodons.com/sports/mens-basketball/schedule"],
+   '2193': ["WXSM 640 AM","https://etsubucs.com/coverage"],
+   '236': ["WFLI 96.1 FM / 100.3 FM / 1070 AM","https://gomocs.com/coverage"],
    '164': ["Rutgers radio listings","https://scarletknights.com/sports/2017/6/23/radio-listings"],
    '57': ["Gators Sports Network · official broadcast calendar","https://floridagators.com/coverage"],
    '41': ["UConn Sports Network","https://uconnhuskies.com/sports/mens-basketball/schedule/"],
@@ -69,6 +72,7 @@
    '130': ['94.7 FM WCSX', 'https://mgoblue.com/sports/2017/6/16/mens-basketball-broadcast-information']
   },
   women: {
+   '236': ["WFLI 96.1 FM / 100.3 FM / 1070 AM","https://gomocs.com/coverage"],
    '164': ["Fox Sports New Jersey 93.5 FM / 1450 AM · WRSU 88.7 FM (select games)","https://scarletknights.com/sports/2017/6/23/radio-listings"],
    '2066': ["KISS 104.1 FM","https://binghamtonbearcats.com/sports/womens-basketball/schedule"],
    '2272': ['HPU SportsLink · Mixlr home-game audio', 'https://highpointpanthers.com/sports/2009/8/24/MBB_0824092137.aspx?tab=liveaudio-mbb'],
