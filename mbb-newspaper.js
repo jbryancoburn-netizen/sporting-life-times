@@ -266,6 +266,28 @@ const directoryView=location.pathname.endsWith('/college-basketball.html');
 const directoryAliases=new Map((cross?.teams||[]).map(t=>[String(t.id),[t.name,t.espn_name]]));
 const searchWords=value=>String(value||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase()
  .replace(/[‘’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function directoryTeamPill(t){
+ const logoArt=logo(t,'score');
+ const art=String(logoArt).match(/\bdata-watermark-art=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g,'&')||'';
+ const watermark=/^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(art)?
+  '<img class="cbb-team-pill-watermark" src="'+esc(art)+'" alt="" aria-hidden="true" loading="lazy">':'';
+ const color=window.MBBLogos.colorForESPN(ids.get(t.team_id))?.primary;
+ const school=/^#[0-9a-f]{6}$/i.test(color||'')?color:'#425671';
+ const rank=live&&Number.isInteger(t.rank)&&t.rank>0&&t.rank<=365?t.rank:null;
+ const tier=window.SLTSportsScorebug?.retroRankTier?.(rank);
+ const rankText=rank?(retroTies.get(rank)>1?'T-':'#')+rank:'—';
+ const rating=live||retroPreseason?number(t.elo):'—';
+ const retro='<span class="cbb-team-pill-retro"><span>RETRO</span>'+
+  '<b class="cbb-team-pill-rank"'+(tier?' data-retro-tier="'+tier+'"':'')+' title="National RETRO rank">'+esc(rankText)+'</b>'+
+  '<span class="cbb-team-pill-rating" title="RETRO rating">'+esc(rating)+'</span></span>';
+ const marks=window.SLTConferenceMarks, mark=marks?.lookup(t.conference);
+ const conference=t.conference?'<a class="cbb-team-pill-conference" href="'+esc(confURL(marks?.key(t.conference)||t.conference))+'" title="'+esc(mark?.name||t.conference)+' standings" aria-label="Open '+esc(mark?.name||t.conference)+' standings">'+
+  (mark?'<img class="cbb-team-pill-conference-mark" src="'+esc(mark.url)+'" alt="" loading="lazy">':'')+
+  '<b data-team-pill-fallback>'+esc(marks?.buttonLabel(t.conference)||t.conference)+'</b></a>':'';
+ return '<article class="cbb-team-pill" style="--team-pill-color:'+school+'">'+watermark+
+  '<a class="cbb-team-pill-school" href="'+esc(teamURL(t))+'"><span class="cbb-team-pill-crest">'+logoArt+'</span>'+
+  '<span class="cbb-team-pill-identity"><strong class="cbb-team-pill-name">'+esc(t.team)+'</strong>'+retro+'</span></a>'+conference+'</article>';
+}
 function renderTeamDirectory(){
  if(!$('#team-conference')){
   document.body.classList.add('cbb-directory-view');
@@ -279,6 +301,20 @@ function renderTeamDirectory(){
    '<div class="cbb-directory-pagination"><p id="teams-page" role="status" aria-atomic="true"></p>'+
    '<div id="teams-pagination" role="group" aria-label="Team results pages"><button id="teams-prev" type="button">Previous</button>'+
    '<button id="teams-next" type="button">Next</button></div></div><div id="team-directory" class="directory"></div></section>';
+  $('#team-directory').addEventListener('load',event=>{
+   const img=event.target;
+   if(!img.matches?.('.cbb-team-pill-conference-mark'))return;
+   img.dataset.ready='true';
+   const fallback=img.parentElement.querySelector('[data-team-pill-fallback]');
+   if(fallback)fallback.hidden=true;
+  },true);
+  $('#team-directory').addEventListener('error',event=>{
+   const img=event.target;
+   if(!img.matches?.('.cbb-team-pill-conference-mark'))return;
+   img.hidden=true;
+   const fallback=img.parentElement.querySelector('[data-team-pill-fallback]');
+   if(fallback)fallback.hidden=false;
+  },true);
   $('#team-search').oninput=()=>{teamDirectoryPage=0;renderTeamDirectory()};
   $('#team-conference').onchange=()=>{teamDirectoryPage=0;renderTeamDirectory()};
   $('#team-clear').onclick=()=>{
@@ -299,8 +335,7 @@ function renderTeamDirectory(){
  const size=24,pages=Math.max(1,Math.ceil(filtered.length/size));
  teamDirectoryPage=Math.max(0,Math.min(teamDirectoryPage,pages-1));
  const start=teamDirectoryPage*size,visible=filtered.slice(start,start+size);
- $('#team-directory').innerHTML=visible.map(t=>'<a href="'+teamURL(t)+'"><span class="team-name">'+logo(t)+esc(t.team)+'</span>'+
-  '<small>'+esc(t.conference)+(live?' · RETRO #'+t.rank:'')+'</small></a>').join('')||
+ $('#team-directory').innerHTML=visible.map(directoryTeamPill).join('')||
   empty('No matching teams. Try another school, nickname, or conference.');
  $('#teams-prev').disabled=teamDirectoryPage===0;
  $('#teams-next').disabled=teamDirectoryPage>=pages-1;

@@ -878,6 +878,6 @@
   dialog.showModal();loadPress(dialog);
  }
 
- root.SLTSportsScorebug={render,ledgerMeta,verifiedFormIndex,formAt,formatRetro,openPress,cleanWatermark,judgeUpset,refreshUpsetRail,version:'shared-letterpress-v19-raw-art-watermark'};
+ root.SLTSportsScorebug={render,ledgerMeta,verifiedFormIndex,formAt,formatRetro,openPress,cleanWatermark,judgeUpset,refreshUpsetRail,retroRankTier,version:'shared-letterpress-v19-raw-art-watermark'};
  root.SLTBasketballScorebug=root.SLTSportsScorebug;
 })(typeof window!=='undefined'?window:globalThis);

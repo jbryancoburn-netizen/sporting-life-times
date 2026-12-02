@@ -2,11 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>College Basketball | Sporting Life &amp; Times</title>
 <meta name="description" content="The college basketball newspaper. Every Division I team, conference races, independent ratings, bracket watch, player statistics and matchup history.">
-<link rel="stylesheet" href="mbb-newspaper.css?v=modern-palette-20261202"><script defer src="mbb-logo-system.js?v=cbb-glass-20261120"></script><script defer src="mbb-engine.js?v=verified-retro-resumes-20261101"></script><script defer src="mbb-newspaper.js?v=team-directory-20261202"></script><link rel="stylesheet" href="mbb-logo-system.css?v=cbb-retro-20261116-usf1"><link rel="stylesheet" href="college-basketball-gender.css?v=modern-palette-20261202"><script defer src="college-basketball-gender.js?v=daily-ledger-20261202"></script><link rel="stylesheet" href="cbb-live-center.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-live-court.css?v=modern-palette-20261202"><script defer src="cbb-live-court.js?v=20261103-slt-source-neutral1"></script><script defer src="cbb-inline-gamefile.js?v=20261103-source-validator1"></script><script defer src="cbb-ledger-scorebug.js?v=modern-palette-20261202"></script><link rel="stylesheet" href="slt-heritage-newspaper.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-ledger-scorecard.css?v=modern-palette-20261202"><link rel="stylesheet" href="slt-victorian-global.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-universal-nav.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
-<script defer src="cbb-conference-marks.js?v=cbb-glass-20261120"></script>
+<link rel="stylesheet" href="mbb-newspaper.css?v=modern-palette-20261202"><script defer src="mbb-logo-system.js?v=cbb-glass-20261120"></script><script defer src="mbb-engine.js?v=verified-retro-resumes-20261101"></script><script defer src="cbb-conference-marks.js?v=conference-buttons-20261202"></script><script defer src="mbb-newspaper.js?v=team-directory-pills-20261202"></script><link rel="stylesheet" href="mbb-logo-system.css?v=cbb-retro-20261116-usf1"><link rel="stylesheet" href="college-basketball-gender.css?v=modern-palette-20261202"><script defer src="college-basketball-gender.js?v=daily-ledger-20261202"></script><link rel="stylesheet" href="cbb-live-center.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-live-court.css?v=modern-palette-20261202"><script defer src="cbb-live-court.js?v=20261103-slt-source-neutral1"></script><script defer src="cbb-inline-gamefile.js?v=20261103-source-validator1"></script><script defer src="cbb-ledger-scorebug.js?v=team-directory-pills-20261202"></script><link rel="stylesheet" href="slt-heritage-newspaper.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-ledger-scorecard.css?v=modern-palette-20261202"><link rel="stylesheet" href="slt-victorian-global.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-universal-nav.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
+
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
 <link rel="stylesheet" href="cbb-edition.css?v=2">
 <script defer src="cbb-edition-navigation.js?v=daily-ledger-20261202"></script>
+<link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=rank-spacing-20261202">
 <style>
 .cbb-directory-view #teams { margin:16px 0 24px; scroll-margin-top:140px; }
 .cbb-directory-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; margin-bottom:14px; }
@@ -20,9 +21,57 @@
 .cbb-directory-pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 10px; margin:12px 0; }
 .cbb-directory-pagination p { margin:0; font:600 13px system-ui,sans-serif; }
 .cbb-directory-pagination #teams-pagination:not([hidden]) { display:flex; gap:6px; }
-.cbb-directory-view #team-directory { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:8px; }
-.cbb-directory-view #team-directory > a { background:#fff; border:1px solid #d6dfe4; border-radius:8px; padding:9px 12px; }
-.cbb-directory-view #team-directory > a:focus-visible { outline:2px solid #005f6a; outline-offset:2px; }
+
+.cbb-directory-view #team-directory{grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr));gap:9px}
+.cbb-team-pill{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;gap:3px;min-width:0;min-height:70px;padding:3px 11px 3px 6px;
+ border:1px solid color-mix(in srgb,var(--team-pill-color,#425671) 28%,#d6dfe4);
+ border-radius:999px;overflow:hidden;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--team-pill-color,#425671) 25%,#fff),#f7f9fc 76%);
+}
+.cbb-team-pill:hover{border-color:color-mix(in srgb,var(--team-pill-color,#425671) 52%,#cbd5e1)}
+.cbb-team-pill-watermark{
+ position:absolute;inset:50% 19% auto auto;width:min(39%,130px);height:135%;
+ transform:translateY(-50%) rotate(-12deg);object-fit:contain;opacity:.12;z-index:-1;pointer-events:none;
+}
+.cbb-directory-view #team-directory .cbb-team-pill-school{
+ display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:6px;
+ min-width:0;min-height:62px;margin:0;padding:0;border:0;border-radius:0;
+ color:#142840;background:transparent;text-decoration:none;
+}
+.cbb-team-pill-crest{width:52px;height:52px;display:grid;place-items:center}
+.cbb-team-pill-crest .mbb-mark{
+ --mbb-size:52px!important;width:52px!important;height:52px!important;
+ min-width:52px!important;min-height:52px!important;margin:0!important;
+}
+.cbb-team-pill-identity{display:grid;min-width:0;gap:3px;padding-block:3px}
+.cbb-team-pill-name{font:800 13px/1.13 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.cbb-team-pill-school:hover .cbb-team-pill-name{text-decoration:underline;text-underline-offset:2px}
+.cbb-team-pill-retro{display:flex;align-items:center;flex-wrap:wrap;gap:2px 5px;color:#26394e;font:700 10px/1.2 Inter,system-ui,sans-serif}
+.cbb-team-pill-rank{
+ border-radius:4px;padding:1px 4px;background:var(--retro-tier-bg,#e4eaf2);
+ color:var(--retro-tier-ink,#26394e);white-space:nowrap;
+}
+.cbb-team-pill-rating{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbb-directory-view #team-directory .cbb-team-pill-conference{
+ display:grid;place-items:center;width:41px;height:32px;margin:0;padding:3px;
+ color:#17263a;border:1px solid #bdcddd;border-radius:9px;
+ background:linear-gradient(#fff,#e8f0f8);box-shadow:0 1px 2px #12223845;
+ text-decoration:none;
+}
+.cbb-team-pill-conference .cbb-team-pill-conference-mark{
+ grid-area:1/1;display:block;width:100%;height:100%;min-height:0;padding:0;border:0;opacity:0;
+ background:none;box-shadow:none;object-fit:contain;
+}
+.cbb-team-pill-conference-mark[data-ready]{opacity:1}
+.cbb-team-pill-conference b{grid-area:1/1;font:850 8px/1.2 Inter,system-ui,sans-serif}
+.cbb-team-pill-conference b[hidden]{display:none!important}
+.cbb-team-pill-conference-mark[hidden]{display:none!important}
+.cbb-team-pill :is(.cbb-team-pill-school,.cbb-team-pill-conference):focus-visible{
+ outline:2px solid #1265ab;outline-offset:-2px;
+}
+
 @media (max-width:650px) {
  .cbb-directory-controls { grid-template-columns:minmax(0,1fr) auto; }
  .cbb-directory-controls label:first-child { grid-column:1/-1; }
