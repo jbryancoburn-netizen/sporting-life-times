@@ -24,7 +24,7 @@
 <script defer src="cbb-player-link.js"></script><link rel="stylesheet" href="cbb-game-impact-card.css?v=modern-palette-20261202"><script defer src="cbb-game-impact.js?v=ledger-card-1"></script><link rel="stylesheet" href="cbb-gamefile-retro.css?v=retro-why-20261202"><script defer src="cbb-gamefile-retro.js?v=retro-why-20261202"></script><script defer src="cbb-gamefile-movement.js?v=retro-why-20261202"></script><script defer src="cbb-inline-gamefile.js?v=retro-why-20261202"></script>
 <script defer src="mbb-retro.js?v=players-era-official-20261127b"></script>
 <script defer src="cbb-retro-live.js?v=1"></script>
-<script defer src="cbb-ledger-scorebug.js?v=ledger-readout-20261202"></script>
+<script defer src="cbb-ledger-scorebug.js?v=retro-rank-colors-20261202"></script>
 <!-- RETRO Pulse v2: compact mobile margin summary and full asymmetric expanded game flow. -->
 <script defer src="wbb-retro-forecast.js?v=wbb-calibration-20261105"></script>
 <script defer src="cbb-radio-calendar.js?v=20261118-radio-midmajors"></script>
@@ -94,7 +94,7 @@
 </style>
 <link rel="stylesheet" href="cbb-conference-register.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
-<link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=ledger-readout-20261202"><link rel="stylesheet" href="cbb-edition.css?v=modern-20261202">
+<link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=retro-rank-colors-20261202"><link rel="stylesheet" href="cbb-edition.css?v=modern-20261202">
 <script defer src="cbb-edition-navigation.js?v=daily-ledger-20261202"></script>
 <style>
 html[data-ledger-embed="hub"] body { margin: 0; padding: 0; background: transparent !important; }
@@ -135,6 +135,10 @@ html[data-ledger-embed="hub"] .sl-ledger-section-heading { margin-top: 1rem; }
    <h2>Games</h2></div>
    <div class="sl-count-wrap"><strong id="sl-count">Checking games…</strong><button id="sl-reload" type="button">↻ Refresh</button></div>
   </div>
+  <details class="sl-retro-rank-key">
+   <summary>RETRO rank colors</summary>
+   <ul aria-label="National rank bands"><li data-retro-tier="10">1–10</li><li data-retro-tier="25">11–25</li><li data-retro-tier="50">26–50</li><li data-retro-tier="100">51–100</li><li data-retro-tier="200">101–200</li><li data-retro-tier="300">201–300</li><li data-retro-tier="365">301–365</li></ul>
+  </details>
   <div id="sl-games"><div class="sl-empty">Connecting to the basketball desk…</div></div>
   <button id="sl-more" type="button" hidden>Show more games</button>
  </section>
