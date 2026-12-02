@@ -463,14 +463,14 @@
 .ledger26-timeout-label{margin-right:2px}
 .ledger26-timeouts i{display:block;width:5px;height:5px;border-radius:50%;background:#334155;border:1px solid #334155}
 .ledger26-possession,.ledger26-team-run{display:inline-block;margin-left:5px;font:700 12px/1 Inter, system-ui, sans-serif;color:#334155;white-space:nowrap}
-.ledger26-points--upset{border:2px solid #a12828;border-radius:3px;padding:2px 4px;box-sizing:border-box}
+body:not(.sl-ledger-page) .ledger26-points--upset{border:2px solid #a12828;border-radius:3px;padding:2px 4px;box-sizing:border-box}
 @media(max-width:640px){
  /* Symbols only: no new prose or panel; keep the original mobile scorebug grid. */
  .ledger26-timeout-label{display:none}
  .ledger26-timeouts{gap:2px;margin-top:2px}
  .ledger26-timeouts i{width:4px;height:4px}
  .ledger26-possession,.ledger26-team-run{font-size:10px;margin-left:3px}
- .ledger26-points--upset{padding:1px 2px}
+ body:not(.sl-ledger-page) .ledger26-points--upset{padding:1px 2px}
 }
 
 /* Pregame forecast uses the existing right-hand status column, not an overlay.
