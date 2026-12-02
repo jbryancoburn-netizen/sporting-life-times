@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 306,
+  "games_played": 308,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -12,15 +12,11 @@
     },
     {
       "team": "HOU",
-      "elo": 1641.915
+      "elo": 1647.908
     },
     {
       "team": "LAL",
       "elo": 1627.332
-    },
-    {
-      "team": "NYK",
-      "elo": 1625.589
     },
     {
       "team": "POR",
@@ -33,6 +29,10 @@
     {
       "team": "PHI",
       "elo": 1612.445
+    },
+    {
+      "team": "NYK",
+      "elo": 1606.467
     },
     {
       "team": "DET",
@@ -84,11 +84,11 @@
     },
     {
       "team": "TOR",
-      "elo": 1475.534
+      "elo": 1469.542
     },
     {
       "team": "CHI",
-      "elo": 1421.189
+      "elo": 1440.311
     },
     {
       "team": "CHA",
@@ -2881,18 +2881,36 @@
       "away_score": 100,
       "date": "2026-12-02T00:30:00.000Z",
       "home_elo_change": 12.171256
+    },
+    {
+      "id": "espn-nba-401910071",
+      "home": "CHI",
+      "away": "NYK",
+      "home_score": 123,
+      "away_score": 117,
+      "date": "2026-12-02T01:00:00.000Z",
+      "home_elo_change": 19.121883
+    },
+    {
+      "id": "espn-nba-401910072",
+      "home": "HOU",
+      "away": "TOR",
+      "home_score": 119,
+      "away_score": 114,
+      "date": "2026-12-02T01:30:00.000Z",
+      "home_elo_change": 5.992425
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-01",
     "daily_change": {
       "SAS": 0,
-      "HOU": 0,
+      "HOU": 5.992425,
       "LAL": 0,
-      "NYK": 0,
       "POR": 0,
       "MIN": 0,
       "PHI": 8.462423,
+      "NYK": -19.121883,
       "DET": 0,
       "MIA": 12.171256,
       "BOS": 0,
@@ -2905,8 +2923,8 @@
       "PHX": 0,
       "GSW": 0,
       "CLE": -22.573872,
-      "TOR": 0,
-      "CHI": 0,
+      "TOR": -5.992425,
+      "CHI": 19.121883,
       "CHA": 0,
       "LAC": 0,
       "NOP": 0,
@@ -2922,10 +2940,10 @@
       "SAS": 1688.893,
       "HOU": 1605.955,
       "LAL": 1637.017,
-      "NYK": 1655.424,
       "POR": 1588.231,
       "MIN": 1612.873,
       "PHI": 1600.179,
+      "NYK": 1655.424,
       "DET": 1607.661,
       "MIA": 1562.353,
       "BOS": 1599.006,
@@ -2938,7 +2956,7 @@
       "PHX": 1535.679,
       "GSW": 1476.866,
       "CLE": 1525.531,
-      "TOR": 1448.842,
+      "TOR": 1448.843,
       "CHI": 1398.025,
       "CHA": 1441.134,
       "LAC": 1431.791,
