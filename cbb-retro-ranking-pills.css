@@ -1,0 +1,86 @@
+
+/* RETRO-only pills. Game slips and the Why disclosure keep their own space. */
+.rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody tr{
+ border:1px solid color-mix(in srgb,var(--rank-school-color,#425671) 32%,#c6d3df);
+ border-radius:24px;margin:6px 0;padding:5px 8px;
+ background:color-mix(in srgb,var(--rank-school-color,#425671) 7%,#fff)!important;
+ align-items:center;
+}
+.rank-team-colors #rank-content .rank-school{
+ position:relative;isolation:isolate;min-height:64px;
+ border-radius:999px;overflow:hidden;align-items:center;
+ padding:3px 7px 3px 4px;gap:5px;
+ grid-template-columns:auto minmax(0,1fr) auto;
+ background:linear-gradient(95deg,color-mix(in srgb,var(--rank-school-color,#425671) 32%,#fff),#f8fafc 93%);
+}
+.rank-team-colors #rank-content .rank-school .mbb-mark{--mbb-size:60px}
+.rank-pill-watermark{
+ position:absolute;inset:50% 19% auto auto;width:min(38%,115px);height:135%;
+ transform:translateY(-50%) rotate(-12deg);object-fit:contain;opacity:.13;
+ z-index:-1;pointer-events:none;
+}
+.rank-team-colors #rank-content .rank-school>a:not(.rank-conference-link){
+ font:800 15px/1.15 Inter,system-ui,sans-serif;
+}
+.rank-team-colors #rank-content .rank-school .rank-conference-link{
+ display:grid;place-items:center;width:48px;height:34px;padding:3px;
+ border:1px solid #b9c9db;border-radius:9px;
+ background:linear-gradient(#fff,#e7eff8);box-shadow:0 1px 2px #12223844;
+}
+.rank-team-colors #rank-content .rank-school .rank-conference-mark{
+ width:100%;height:100%;padding:0;filter:none;box-shadow:none;background:none;
+}
+.retro-pill-rank{
+ display:inline-grid;place-items:center;border-radius:999px;
+ min-width:33px;min-height:27px;padding:2px 5px;
+ background:var(--retro-tier-bg,#e4edf5);color:var(--retro-tier-ink,#17263a);
+ font:850 13px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.rank-team-colors #rank-content .rank-why summary{
+ width:fit-content;max-width:100%;margin:0;border-radius:999px;font-family:Inter,system-ui,sans-serif;
+}
+.rank-team-colors #rank-content .rank-table tbody td.rank-explanation{border-top:0!important}
+@media(min-width:900px){
+ .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:nth-child(2){
+  grid-template-columns:minmax(14rem,2fr) minmax(0,3fr);gap:8px;
+ }
+}
+@media(max-width:650px){
+ .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody tr{
+  grid-template-columns:37px minmax(0,1fr) 58px;gap:2px 4px;padding:4px 5px;border-radius:19px;
+ }
+ .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:first-child{width:auto!important}
+ .rank-team-colors #rank-content .rank-school{min-height:52px}
+ .rank-team-colors #rank-content .rank-school .mbb-mark{--mbb-size:46px}
+ .rank-team-colors #rank-content .rank-school .rank-conference-link{width:31px;height:25px}
+ .rank-team-colors #rank-content .rank-school>a:not(.rank-conference-link){font-size:12px}
+ .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:nth-child(3){font-size:13px}
+ .rank-team-colors #rank-content .retro-pill-rank{font-size:11px;min-width:29px}
+}
+/* The linked men’s Power Index uses the same treatment without changing sorting. */
+.cbb-elo-wrap .cbb-elo-power{
+ position:relative;isolation:isolate;overflow:hidden;min-height:72px;
+ border:1px solid #cbd5e1;border-radius:999px;padding:6px 12px;
+ background:linear-gradient(95deg,color-mix(in srgb,var(--power-school-color,#425671) 26%,#fff),#f8fafc 93%);
+ box-shadow:none;
+}
+.cbb-elo-wrap .cbb-elo-power-name{font-family:Inter,system-ui,sans-serif}
+.cbb-elo-wrap .cbb-elo-table tbody td{
+ border-block:1px solid #cbd5e1;background:color-mix(in srgb,var(--power-school-color,#425671) 13%,#fff);
+}
+.cbb-elo-wrap .cbb-elo-table tbody td:first-child{
+ border-inline-start:1px solid #cbd5e1;border-start-start-radius:23px;border-end-start-radius:23px;
+ background:color-mix(in srgb,var(--power-school-color,#425671) 20%,#fff)!important;
+}
+.cbb-elo-wrap .cbb-elo-table tbody td:last-child{
+ border-inline-end:1px solid #cbd5e1;border-start-end-radius:23px;border-end-end-radius:23px;
+}
+.cbb-elo-wrap .cbb-elo-school{
+ position:relative;isolation:isolate;border-radius:999px;overflow:hidden;padding:3px;
+}
+@media(max-width:650px){
+ .cbb-elo-wrap .cbb-elo-table tbody td:nth-child(5){
+  border-inline-end:1px solid #cbd5e1;border-start-end-radius:19px;border-end-end-radius:19px;
+ }
+ .cbb-elo-wrap .cbb-elo-power{border-radius:23px;padding-inline:8px}
+}
