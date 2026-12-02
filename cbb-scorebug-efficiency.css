@@ -23,14 +23,105 @@
 }
 @media(max-width:350px){.ledger26-eff-stat{gap:2px;padding:2px 3px}.ledger26-eff-value{font-size:8px}}
 
-/* Integrated RETRO text rows for the Daily Ledger. Keep shared standalone
-   badge styles above, and leave the team fills, crests and watermarks alone. */
-.ledger26-three-states .ledger26-efficiency{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;max-width:100%;margin:2px 0;color:var(--ledger26-readable-ink,currentColor)}
-.ledger26-three-states .ledger26-eff-stat{display:inline-flex;align-items:baseline;gap:3px;padding:0;min-width:0;border:0;border-radius:0;box-shadow:none;background:none;color:inherit;white-space:nowrap}
-.ledger26-three-states .ledger26-eff-stat+.ledger26-eff-stat{padding-left:6px;border-left:1px solid color-mix(in srgb,currentColor 36%,transparent)}
-.ledger26-three-states .ledger26-eff-label{font:750 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.035em}
-.ledger26-three-states .ledger26-eff-stat b{font:800 11px/1.2 Inter,system-ui,sans-serif;color:inherit;white-space:nowrap}
-.ledger26-three-states .ledger26-eff-value{border:0;padding:0;font:600 10px/1.2 Inter,system-ui,sans-serif;color:inherit;white-space:nowrap}
+/* The Daily Ledger uses one high-contrast readout, not three floating badges.
+   The crest, school color and raw-art watermark remain the team identity. */
+.sl-ledger-page .ledger26-card:has(.ledger26-three-states){
+ border-radius:14px;
+ box-shadow:0 1px 2px #14243b10,0 7px 18px #14243b0b!important;
+}
+.ledger26-three-states .ledger26-identity{container-type:inline-size}
+.ledger26-three-states .ledger26-record:empty{display:none}
+.ledger26-three-states .ledger26-efficiency{
+ display:grid;grid-template-columns:1.18fr 1fr 1fr;gap:0;
+ width:min(100%,302px);margin:2px 0 1px;
+ border-radius:6px;background:#f8fafc;color:#152438;
+ font-variant-numeric:tabular-nums;
+}
+.ledger26-three-states .ledger26-eff-stat{
+ display:grid;grid-template-columns:auto;grid-template-areas:"label" "value" "rank";
+ align-content:center;justify-items:start;gap:0;min-width:0;padding:2px 5px;
+ color:inherit;border:0;border-radius:0;background:none;box-shadow:none;
+}
+.ledger26-three-states .ledger26-eff-stat+.ledger26-eff-stat{border-left:1px solid #cbd5e1}
+.ledger26-three-states .ledger26-eff-overall{background:#e4edf7;border-radius:6px 0 0 6px}
+.ledger26-three-states .ledger26-eff-label{
+ grid-area:label;color:#334155;font:800 9px/1.1 Inter,system-ui,sans-serif;letter-spacing:.045em;
+}
+.ledger26-three-states .ledger26-eff-value{
+ grid-area:value;color:#152438;font:800 13px/1.05 Inter,system-ui,sans-serif;
+ border:0;padding:0;white-space:nowrap;
+}
+.ledger26-three-states .ledger26-eff-stat b{
+ grid-area:rank;color:#334155;font:700 10px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;
+}
+.ledger26-three-states .ledger26-eff-overall .ledger26-eff-value{font-weight:900}
+.ledger26-three-states .ledger26-team .ledger26-points:not(:has(img)){
+ min-width:0;padding-inline:2px;
+ font-family:Inter,system-ui,sans-serif!important;font-weight:900!important;
+ font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1.05;
+}
+.sl-ledger-page .ledger26-three-states .ledger26-state-kicker{
+ background:#e4edf7;color:#26374d;border-color:#cbd5e1;
+}
+.sl-ledger-page .ledger26-three-states .ledger26-final-desk--inline{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:3px;
+ background:#f8fafc;color:#152438;padding:5px 8px;
+}
+.sl-ledger-page .ledger26-three-states .ledger26-final-kicker{font-size:10px;color:#334155}
+.sl-ledger-page .ledger26-three-states .ledger26-final-pair{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 9px;
+}
+.sl-ledger-page .ledger26-three-states .ledger26-final-team{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+ gap:0 4px;border:0;border-radius:6px;background:#e9f0f7;padding:2px 5px;
+ font:600 11px/1.2 Inter,system-ui,sans-serif;
+}
+.sl-ledger-page .ledger26-three-states .ledger26-final-school{
+ grid-column:1/-1;min-width:0;font:750 11px/1.15 Inter,system-ui,sans-serif;
+ color:#334155;overflow-wrap:anywhere;
+}
+.sl-ledger-page .ledger26-three-states .ledger26-final-rating{font-size:14px}
+.sl-ledger-page .ledger26-three-states .ledger26-final-standing{justify-self:start;font-size:10px;white-space:nowrap}
+.sl-ledger-page .ledger26-three-states .ledger26-final-change{grid-column:3;justify-self:end;font-size:12px}
+.sl-ledger-page .ledger26-three-states button.ledger26-final-change{
+ display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:2px 4px;
+ border-radius:4px;color:#152438;background:#fff;text-decoration:none;
+ box-shadow:inset 0 0 0 1px #cbd5e1;
+}
+.sl-ledger-page .ledger26-three-states button.ledger26-final-change::after{content:"›";color:#334155}
+.sl-ledger-page .ledger26-three-states button.ledger26-final-change:hover{box-shadow:inset 0 0 0 1px #475569;text-decoration:underline}
+@container (min-width: 184px){
+ .ledger26-three-states .ledger26-eff-stat{
+  grid-template-columns:auto 1fr;grid-template-areas:"label rank" "value value";column-gap:2px;
+ }
+ .ledger26-three-states .ledger26-eff-stat b{justify-self:end}
+}
+@container (min-width: 296px){
+ .ledger26-three-states .ledger26-eff-stat{
+  grid-template-columns:auto auto minmax(0,1fr);
+  grid-template-areas:"label value rank";align-items:baseline;column-gap:2px;
+  padding-block:3px;
+ }
+}
+@media(min-width:560px){
+ .sl-ledger-page .ledger26-three-states .ledger26-final-desk--inline{
+  grid-template-columns:112px minmax(0,1fr);align-items:center;gap:6px;
+ }
+ .sl-ledger-page .ledger26-three-states .ledger26-final-team{
+  grid-template-columns:minmax(0,1fr) auto auto auto;
+ }
+ .sl-ledger-page .ledger26-three-states .ledger26-final-school{grid-column:auto}
+ .sl-ledger-page .ledger26-three-states .ledger26-final-change{grid-column:4}
+}
+@media(max-width:355px){
+ .ledger26-three-states .ledger26-eff-stat{padding-inline:3px}
+ .ledger26-three-states .ledger26-eff-value{font-size:12px}
+ .sl-ledger-page .ledger26-three-states .ledger26-final-pair{column-gap:5px}
+ .sl-ledger-page .ledger26-three-states .ledger26-final-team{padding-inline:3px;column-gap:3px}
+ .sl-ledger-page .ledger26-three-states .ledger26-final-rating{font-size:13px}
+ .sl-ledger-page .ledger26-three-states .ledger26-final-change{font-size:11px}
+}
+
 .ledger26-state-kicker{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:#e8eef5;color:#334155;border-bottom:1px solid #94a3b8;font:800 10px/1.2 Arial,sans-serif;letter-spacing:.09em}
 .ledger26-state-kicker span{font-size:9px;font-weight:600}
 .ledger26-state-live .ledger26-live-headline{padding-block:5px!important;border-bottom-width:1px!important;background:#6c271f!important;color:#f8fafc!important;border-color:#411c16!important}
@@ -38,14 +129,6 @@
 .ledger26-state-live .ledger26-points{font-variant-numeric:tabular-nums;font-weight:900}
 .ledger26-state-final .ledger26-live-headline{background:#17263a!important;color:#f8fafc!important;border-color:#94a3b8!important}
 .ledger26-rating-delta{display:inline-block;font:700 10px/1.3 Arial,sans-serif;color:var(--ledger26-readable-ink,currentColor);margin-block:2px}
-@media(max-width:640px){
- .ledger26-three-states .ledger26-efficiency{gap:2px 5px}
- .ledger26-three-states .ledger26-eff-stat{gap:2px}
- .ledger26-three-states .ledger26-eff-stat+.ledger26-eff-stat{padding-left:4px}
- .ledger26-three-states .ledger26-eff-label{font-size:8px}
- .ledger26-three-states .ledger26-eff-stat b,.ledger26-three-states .ledger26-eff-value{font-size:9px}
-}
-
 /* Inline overall / conference record, alongside the school name in all phases. */
 .ledger26-three-states .ledger26-name-record{font:700 11px/1.15 Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ledger26-readable-ink,currentColor);letter-spacing:0;opacity:.95}
 .ledger26-three-states .ledger26-record-divider{opacity:.7}
