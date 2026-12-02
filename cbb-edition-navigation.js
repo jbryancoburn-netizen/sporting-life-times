@@ -43,7 +43,6 @@
     }
     return {
       'Scores': 'ncaam-slate.html' + suffix,
-      'Courtside Desk': 'ncaam-slate.html' + suffix + '&view=live',
       'Teams': 'college-basketball.html' + suffix + (women ? '#wbb-teams' : '#teams'),
       'Conferences': (women ? 'ncaaw' : 'ncaam') + '-conference.html' + suffix,
       'Rankings': 'ncaam-rankings.html' + suffix + '&poll=retro',
@@ -114,6 +113,7 @@
     return url.href;
   }
 
+  const displayLabel = label => label === 'Scores' ? 'Daily Ledger' : label;
   const current = destinations(division, gender);
   if (page === 'college-basketball.html' && /^(teams|wbb-teams)$/.test(anchor)) {
     document.body.classList.add('cbb-directory-view');
@@ -155,7 +155,7 @@
   nav.setAttribute('aria-label', 'College basketball');
   for (const label of Object.keys(sections).slice(0, 8)) {
     if (!current[label]) continue;
-    const item = link(label, current[label]);
+    const item = link(displayLabel(label), current[label]);
     if (section === label) item.setAttribute('aria-current', 'location');
     if (['Scores', 'Teams', 'Rankings'].includes(label)) item.classList.add('cbb-site-mobile-link');
     nav.append(item);
@@ -183,7 +183,7 @@
       const group = element('section');
       group.append(element('h3', 'Division ' + ['I', 'II', 'III'][level - 1] + ' · ' + (edition === 'men' ? 'Men' : 'Women')));
       for (const [label, href] of Object.entries(destinations(level, edition))) {
-        group.append(link(label, href));
+        group.append(link(displayLabel(label), href));
       }
       columns.append(group);
     }
@@ -201,7 +201,7 @@
         const card = element('article');
         card.append(element('h2', (edition === 'men' ? 'Men’s' : 'Women’s') + ' Division ' + ['I', 'II', 'III'][level - 1]));
         for (const label of ['Scores', 'Teams', 'Conferences', 'Rankings', 'News']) {
-          if (routes[label]) card.append(link(label, routes[label]));
+          if (routes[label]) card.append(link(displayLabel(label), routes[label]));
         }
         editions.append(card);
       }

@@ -505,7 +505,6 @@ const root=document.getElementById('slate-root');if(!root)return;
 const url=new URL(location.href),women=url.searchParams.get('gender')==='women';
 const hubEmbed=url.searchParams.get('embed')==='hub';
 const initialLimit=hubEmbed?6:Number.POSITIVE_INFINITY;
-if(hubEmbed)document.querySelector('.slt-department-band h1').textContent='Courtside Desk';
 let selected=/^\d{4}-\d\d-\d\d$/.test(url.searchParams.get('date')||'')?url.searchParams.get('date'):today();
 const requestedGame=cleanId(url.searchParams.get('game'));
 let pendingGame=/^(?:ncaa:)?\d{1,12}$/.test(requestedGame)?requestedGame:'';
