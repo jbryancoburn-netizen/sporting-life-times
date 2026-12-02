@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><link rel="icon" type="image/svg+xml" href="slt-monogram-favicon.svg?v=20261105b"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="slt-basketball-statistics.css?v=20261106"><script defer src="slt-basketball-statistics.js?v=20261106"></script><title>DIII Women’s Basketball | Sporting Life &amp; Times</title>
+<link rel="stylesheet" href="slt-basketball-statistics.css?v=modern-palette-20261202"><script defer src="slt-basketball-statistics.js?v=20261106"></script><title>DIII Women’s Basketball | Sporting Life &amp; Times</title>
 <meta name="description" content="NCAA DIII women's basketball newspaper: verified sources, independent Elo, scores and school gamefiles.">
-<link rel="stylesheet" href="d3-basketball.css?v=20261101-nationwide"><link rel="stylesheet" href="slt-victorian-global.css?v=20261103-a"><link rel="stylesheet" href="slt-front-page.css?v=20261104-editorial1"><script defer src="slt-front-page.js?v=shared-basketball-20261119"></script><link rel="stylesheet" href="slt-sections-nav.css?v=20261109a"><script defer src="slt-sections-nav.js?v=20261109a"></script><link rel="stylesheet" href="cbb-universal-nav.css?v=edition-switch-20261105b"><link rel="stylesheet" href="cbb-chronicle.css?v=shared-basketball-20261119"><link rel="stylesheet" href="mbb-newspaper.css" media="not all" id="d3-chronicle-base"><script defer src="basketball-chronicle-news.js?v=20261119"></script><script>
+<link rel="stylesheet" href="d3-basketball.css?v=modern-palette-20261202"><link rel="stylesheet" href="slt-victorian-global.css?v=modern-palette-20261202"><link rel="stylesheet" href="slt-front-page.css?v=modern-palette-20261202"><script defer src="slt-front-page.js?v=shared-basketball-20261119"></script><link rel="stylesheet" href="slt-sections-nav.css?v=modern-palette-20261202"><script defer src="slt-sections-nav.js?v=20261109a"></script><link rel="stylesheet" href="cbb-universal-nav.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-chronicle.css?v=modern-palette-20261202"><link rel="stylesheet" href="mbb-newspaper.css?v=modern-palette-20261202" media="not all" id="d3-chronicle-base"><script defer src="basketball-chronicle-news.js?v=20261119"></script><script>
 const d3Ledger = location.hash === "#scores" && !new URLSearchParams(location.search).has("team");
 const d3Front = !new URLSearchParams(location.search).has('team') && !/^(?:#scores|#teams|#elo|#conferences|#sources)$/.test(location.hash) &&
   new URLSearchParams(location.search).get('view') !== 'desks';
@@ -9,10 +9,10 @@ if (d3Front) document.getElementById('d3-chronicle-base').media = 'all';
 if (d3Ledger) {
   const style = document.createElement('link');
   style.rel = 'stylesheet';
-  style.href = 'ncaam-slate.css?v=verified-five-lights-20261119';
+  style.href = 'ncaam-slate.css?v=modern-palette-20261202';
   document.head.append(style);
 }
-</script><link rel="stylesheet" href="mbb-big-ten-calendar.css?v=shared-basketball-20261119"><link rel="stylesheet" href="basketball-ranking-layout.css?v=20261119"><link rel="stylesheet" href="cbb-ranking-board.css?v=shared-desks-20261119"><link rel="stylesheet" href="cbb-conference-register.css?v=shared-basketball-20261119"><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
+</script><link rel="stylesheet" href="mbb-big-ten-calendar.css?v=modern-palette-20261202"><link rel="stylesheet" href="basketball-ranking-layout.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-ranking-board.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-conference-register.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
 <link rel="stylesheet" href="cbb-edition.css?v=2">
 <script defer src="cbb-edition-navigation.js?v=2"></script>
@@ -52,6 +52,6 @@ if (d3Ledger) {
 <p class="small"><a target="_blank" rel="noopener" href="https://www.ncaa.com/scoreboard/basketball-women/d3">NCAA Division III Scores ↗</a> · <a target="_blank" rel="noopener" href="https://www.ncaa.org/about-us/membership-directory/membership-composition-and-sport-sponsorship/">NCAA Membership ↗</a></p></section>
 </div></div></section><section id="team-detail" hidden></section><script>if(d3Ledger){for(const node of document.querySelectorAll('[data-d3-ledger-hide], #home-content .panel'))node.hidden=true;document.querySelector('#home-content .columns').style.display='block';}if(d3Front){document.getElementById("d3-front").hidden=false;for(const node of document.querySelectorAll("[data-d3-desk-only], #home-content"))node.hidden=true;}</script></main>
 <footer>SPORTING LIFE &amp; TIMES · NCAA DIII ONLY · School calendars, official conference standings and player stats are published only after source verification.</footer></div>
-<link rel="stylesheet" href="cbb-ledger-scorecard.css?v=verified-five-lights-20261119">
-<script defer src="cbb-ledger-scorebug.js?v=cbb-glass-20261120"></script>
-<script defer src="basketball-desk-layout.js?v=20261119"></script><link rel="stylesheet" href="cbb-game-impact-card.css?v=shared-box-impact-20261119"><script defer src="cbb-game-impact.js?v=shared-box-impact-20261119"></script><script defer src="basketball-box-impact.js?v=20261119"></script><script defer src="d3-basketball.js?v=cbb-schedule-logo-audit-20261120"></script></body></html>
+<link rel="stylesheet" href="cbb-ledger-scorecard.css?v=modern-palette-20261202">
+<script defer src="cbb-ledger-scorebug.js?v=modern-palette-20261202"></script>
+<script defer src="basketball-desk-layout.js?v=20261119"></script><link rel="stylesheet" href="cbb-game-impact-card.css?v=modern-palette-20261202"><script defer src="cbb-game-impact.js?v=shared-box-impact-20261119"></script><script defer src="basketball-box-impact.js?v=20261119"></script><script defer src="d3-basketball.js?v=cbb-schedule-logo-audit-20261120"></script></body></html>

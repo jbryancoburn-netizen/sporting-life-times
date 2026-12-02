@@ -8,7 +8,7 @@ body.epl-newspaper .slt-hero .hero-art{display:flex;flex-direction:column;justif
 body.epl-newspaper .slt-hero .hero-art:before{content:'RETRO · THE LEADING FOUR';display:block;position:static;text-align:center;color:var(--ink);font:600 9px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:1px;margin-bottom:10px}
 .epl-newspaper .epl-power-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
 body.epl-newspaper .slt-hero-club{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;min-width:0;padding:7px 0;color:var(--ink)}
-.epl-newspaper .slt-hero-club img{width:64px;height:64px;object-fit:contain;background:#fffefa;border-radius:50%;padding:7px}
+.epl-newspaper .slt-hero-club img{width:64px;height:64px;object-fit:contain;background:#ffffff;border-radius:50%;padding:7px}
 body.epl-newspaper .slt-hero-club strong{display:block;font:normal 28px/1.1 'Barlow Condensed',Arial,sans-serif;color:var(--ink);margin-top:9px}
 body.epl-newspaper .slt-hero-club small{display:block;color:var(--ink);font:normal 10px/1.35 'DM Sans',Arial,sans-serif;overflow-wrap:normal;word-break:normal;margin-top:4px}
 body.epl-newspaper .slt-hero-art-note{font:normal 10px/1.5 'DM Sans',Arial,sans-serif;color:var(--muted);text-align:center;margin-top:12px}
@@ -43,12 +43,12 @@ body.epl-newspaper .metric b{overflow-wrap:normal;font:normal 25px/1.15 Georgia,
 .epl-newspaper .epl-standings .epl-pts{font:23px 'Barlow Condensed',sans-serif}
 .epl-newspaper .slt-full-table summary,.epl-newspaper .slt-deep-dive summary{cursor:pointer;font:700 12px 'DM Sans',Arial,sans-serif;color:var(--teal);padding:14px 0}
 body.epl-newspaper #slt-news #epl-independent-news{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-body.epl-newspaper #slt-news .epl-news-article{grid-column:auto;min-width:0;border:1px solid var(--line);padding:16px;background:#f8f3e9;overflow-wrap:normal;word-break:normal}
-body.epl-newspaper #slt-news .epl-news-article:first-child{border:3px double #827461;padding:15px}
+body.epl-newspaper #slt-news .epl-news-article{grid-column:auto;min-width:0;border:1px solid var(--line);padding:16px;background:#f8fafc;overflow-wrap:normal;word-break:normal}
+body.epl-newspaper #slt-news .epl-news-article:first-child{border:3px double #64748b;padding:15px}
 body.epl-newspaper #slt-news .epl-news-article h3{font:normal 23px/1.2 Georgia,serif;margin:8px 0 10px;overflow-wrap:normal;word-break:normal}
 body.epl-newspaper #slt-news .epl-news-article:first-child h3{font-size:28px}
 body.epl-newspaper #slt-news .epl-news-article p{font:12px/1.6 'DM Sans',Arial,sans-serif;color:var(--muted);margin:0 0 8px}
-body.epl-newspaper #slt-news .epl-news-article .epl-news-byline{font-size:10px;line-height:1.5;color:#695a48}
+body.epl-newspaper #slt-news .epl-news-article .epl-news-byline{font-size:10px;line-height:1.5;color:#475569}
 body.epl-newspaper #slt-news .epl-news-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;margin:10px 0}
 .epl-newspaper #epl-race-watch,.epl-newspaper #epl-player-leaders,.epl-newspaper #epl-elo-history{border:0;margin:0;padding:0}
 .epl-newspaper .epl-race-grid,.epl-newspaper .epl-player-columns{grid-template-columns:1fr}
@@ -180,37 +180,37 @@ body.epl-newspaper .epl-leader-row .epl-badge{--epl-badge-size:32px;flex-shrink:
 body.epl-newspaper[data-page="home"] .slt-hero{
   grid-template-columns:minmax(0,1fr) minmax(440px,.94fr);
   align-items:center;gap:22px;padding:22px 20px;margin:12px 0 10px;
-  background:transparent!important;border-top:3px double #372c22;
-  border-bottom:3px double #372c22;min-height:0;height:auto;
+  background:transparent!important;border-top:3px double #17263a;
+  border-bottom:3px double #17263a;min-height:0;height:auto;
 }
 body.epl-newspaper[data-page="home"] .slt-hero h1{
-  color:#29241f;font-family:Georgia,'Times New Roman',serif;
+  color:#17263a;font-family:Georgia,'Times New Roman',serif;
   font-size:clamp(30px,3vw,42px);line-height:1.05;
 }
 body.epl-newspaper[data-page="home"] .slt-hero p{
-  color:#4b4136;font:14px/1.5 Georgia,'Times New Roman',serif;
+  color:#334155;font:14px/1.5 Georgia,'Times New Roman',serif;
   max-width:48ch;
 }
 body.epl-newspaper[data-page="home"] .slt-hero .slt-cta{
   font:700 12px/1.35 Georgia,'Times New Roman',serif;color:#243d42;
 }
 body.epl-newspaper[data-page="home"] .slt-hero .hero-art{
-  border:3px double #5c4a36!important;border-radius:0!important;
-  background:#f4ead8!important;padding:13px 14px!important;
+  border:3px double #334155!important;border-radius:0!important;
+  background:#f1f5f9!important;padding:13px 14px!important;
   box-shadow:none!important;min-width:0;overflow:visible;
 }
 body.epl-newspaper[data-page="home"] .slt-hero .hero-art:before{
   content:'RETRO  ·  THE LEADING FOUR';
-  color:#33291e!important;font:700 11px/1.3 Georgia,'Times New Roman',serif!important;
+  color:#17263a!important;font:700 11px/1.3 Georgia,'Times New Roman',serif!important;
   letter-spacing:.12em;margin-bottom:13px;
 }
 body.epl-newspaper[data-page="home"] .epl-power-four{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
-  border-top:1px solid #b9a98f;border-bottom:1px solid #b9a98f;
+  border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;
 }
 body.epl-newspaper[data-page="home"] .slt-hero-club{
-  padding:13px 5px 11px;min-width:0;gap:0;color:#31271e!important;
-  border-right:1px solid #c4b69d;
+  padding:13px 5px 11px;min-width:0;gap:0;color:#17263a!important;
+  border-right:1px solid #cbd5e1;
 }
 body.epl-newspaper[data-page="home"] .slt-hero-club:last-child{border-right:0}
 body.epl-newspaper[data-page="home"] .slt-hero-club img{
@@ -218,17 +218,17 @@ body.epl-newspaper[data-page="home"] .slt-hero-club img{
   flex:none;box-sizing:border-box;object-fit:contain;border-radius:50%!important;
 }
 body.epl-newspaper[data-page="home"] .slt-hero-club strong{
-  color:#25211c!important;opacity:1!important;
+  color:#17263a!important;opacity:1!important;
   font:700 clamp(18px,1.7vw,25px)/1.15 Georgia,'Times New Roman',serif!important;
   margin-top:12px;letter-spacing:-.025em;
 }
 body.epl-newspaper[data-page="home"] .slt-hero-club small{
-  color:#4c3c2f!important;opacity:1!important;
+  color:#334155!important;opacity:1!important;
   font:12px/1.3 Georgia,'Times New Roman',serif!important;
   overflow-wrap:anywhere;margin-top:6px;
 }
 body.epl-newspaper[data-page="home"] .slt-hero-art-note{
-  color:#5b4c3d!important;opacity:1!important;
+  color:#334155!important;opacity:1!important;
   font:11px/1.3 Georgia,'Times New Roman',serif!important;margin-top:11px;
 }
 @media(max-width:970px){
@@ -246,19 +246,19 @@ body.epl-newspaper[data-page="home"] .slt-hero-art-note{
 
 /* EPL Victorian forecast register — 2026-11-05. Single owned treatment. */
 body.epl-newspaper #slt-all-forecasts{
-  background:transparent!important;border:3px double #41372b!important;
+  background:transparent!important;border:3px double #334155!important;
   padding:18px 16px 20px!important;box-shadow:none!important;
 }
-body.epl-newspaper #slt-all-forecasts h2{font-family:Georgia,'Times New Roman',serif;color:#2a241d}
+body.epl-newspaper #slt-all-forecasts h2{font-family:Georgia,'Times New Roman',serif;color:#17263a}
 body.epl-newspaper #slt-all-forecasts > .slt-sub{
-  font:13px/1.45 Georgia,'Times New Roman',serif;color:#5c4c3b;
+  font:13px/1.45 Georgia,'Times New Roman',serif;color:#334155;
 }
 body.epl-newspaper #forecast-grid{gap:15px!important;align-items:stretch}
 body.epl-newspaper #forecast-grid .hub-match,
 body.epl-newspaper #epl-featured .hub-match{
-  position:relative;background:#f8f0e1!important;color:#30291f!important;
-  border:3px double #705b43!important;border-radius:0!important;
-  box-shadow:inset 0 0 0 5px #f8f0e1,inset 0 0 0 6px #c4b397!important;
+  position:relative;background:#f8fafc!important;color:#17263a!important;
+  border:3px double #475569!important;border-radius:0!important;
+  box-shadow:inset 0 0 0 5px #f8fafc,inset 0 0 0 6px #cbd5e1!important;
   padding:19px 15px 15px!important;margin:0!important;min-width:0;
   display:flex;flex-direction:column;overflow:hidden;
 }
@@ -266,29 +266,29 @@ body.epl-newspaper .hub-match::before{
   content:'THE MATCH FORECAST  ·  RETRO';
   display:block;text-align:center;letter-spacing:.13em;
   font:700 10px/1.3 Georgia,'Times New Roman',serif;
-  color:#6a392b;border-bottom:1px solid #b6a389;
+  color:#334155;border-bottom:1px solid #cbd5e1;
   padding-bottom:8px;margin:0 0 9px;
 }
 body.epl-newspaper .hub-match .hub-small{
   font:12px/1.45 Georgia,'Times New Roman',serif!important;
-  color:#514536!important;overflow-wrap:anywhere;
+  color:#334155!important;overflow-wrap:anywhere;
 }
 body.epl-newspaper .hub-match > .hub-small:first-of-type{
   text-align:center;font-size:11px!important;margin:0 0 12px;
-  padding:0 0 9px;border-bottom:1px solid #c6b79b;
+  padding:0 0 9px;border-bottom:1px solid #cbd5e1;
 }
 body.epl-newspaper .hub-match-teams{
   grid-template-columns:minmax(0,1fr) minmax(66px,.57fr) minmax(0,1fr);
   gap:6px;min-height:116px;align-items:center;
 }
 body.epl-newspaper .hub-club-link{
-  color:#282119!important;text-decoration:none;
+  color:#17263a!important;text-decoration:none;
   font:700 13px/1.2 Georgia,'Times New Roman',serif!important;
   gap:9px;min-width:0;
 }
 body.epl-newspaper .hub-club-link strong{
   font:700 13px/1.25 Georgia,'Times New Roman',serif!important;
-  color:#30261e;overflow-wrap:anywhere;text-align:center;
+  color:#17263a;overflow-wrap:anywhere;text-align:center;
 }
 body.epl-newspaper .hub-club-link img{
   width:62px!important;height:62px!important;aspect-ratio:1/1;
@@ -296,27 +296,27 @@ body.epl-newspaper .hub-club-link img{
 }
 body.epl-newspaper .hub-score{
   font:700 clamp(23px,2vw,31px)/1 Georgia,'Times New Roman',serif!important;
-  color:#30251b!important;text-align:center;white-space:nowrap;
+  color:#17263a!important;text-align:center;white-space:nowrap;
 }
 body.epl-newspaper .hub-score small{
   margin-top:8px;letter-spacing:.07em;
   font:700 9px/1.25 Georgia,'Times New Roman',serif!important;
-  color:#6b5643!important;
+  color:#475569!important;
 }
 body.epl-newspaper .hub-prob{
   height:8px!important;margin:15px 0 9px!important;
-  border:1px solid #6b5844!important;border-radius:0!important;
-  background:#d8cbb5!important;
+  border:1px solid #475569!important;border-radius:0!important;
+  background:#dbe4ee!important;
 }
-body.epl-newspaper .hub-prob span:first-child{background:#665042!important}
+body.epl-newspaper .hub-prob span:first-child{background:#334155!important}
 body.epl-newspaper .hub-prob span:nth-child(2){background:#b3b7ad!important}
 body.epl-newspaper .hub-prob span:last-child{background:#8e3d34!important}
 body.epl-newspaper .hub-prob-labels{
   font:700 10px/1.3 Georgia,'Times New Roman',serif!important;
-  color:#45362a!important;gap:7px;
+  color:#334155!important;gap:7px;
 }
 body.epl-newspaper .hub-match > .hub-small:not(:first-of-type){
-  border-top:1px solid #c5b49b;margin:11px 0 0;padding-top:10px;
+  border-top:1px solid #cbd5e1;margin:11px 0 0;padding-top:10px;
 }
 body.epl-newspaper .hub-match > a.hub-small{
   display:block;margin-top:auto!important;padding-top:11px!important;
@@ -354,9 +354,9 @@ body.epl-newspaper .hub-match a:hover{text-decoration:underline}
   flex-wrap: wrap;
   gap: .3rem .7rem;
   padding: .55rem .75rem;
-  border-top: 1px solid #c7af8c;
-  background: #f5e6c8;
-  color: #38291d;
+  border-top: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #17263a;
   font: 600 .78rem/1.4 Georgia, serif;
 }
 .epl-stat-bar {

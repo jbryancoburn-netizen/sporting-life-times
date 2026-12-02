@@ -2,10 +2,10 @@
    Uses the same masthead, department band and folio components as ncaam.html.
    Live data, clubs and the shared game scorebug remain owned by their existing renderers. */
 body.el-heritage-edition{
-  --el-paper:#f7ecda;--el-sheet:#fff6e8;--el-ink:#222c3b;
-  --el-rule:#b99b72;--el-ruby:#973714;--el-muted:#5e5042;
-  --el-navy:#192b43;--el-orange:#a33c17;--el-gold:#dca655;--el-cream:#fff3dd;
-  margin:0;background:#e8cda7;color:var(--el-ink);font:15px/1.48 Georgia,'Times New Roman',serif;
+  --el-paper:#f1f5f9;--el-sheet:#f8fafc;--el-ink:#222c3b;
+  --el-rule:#94a3b8;--el-ruby:#973714;--el-muted:#334155;
+  --el-navy:#192b43;--el-orange:#a33c17;--el-gold:#dca655;--el-cream:#f8fafc;
+  margin:0;background:#dbe4ee;color:var(--el-ink);font:15px/1.48 Georgia,'Times New Roman',serif;
 }
 body.el-heritage-edition .wrap{max-width:1480px;padding:0 clamp(12px,2.25vw,32px);margin:0 auto;background:var(--el-paper);min-width:0}
 body.el-heritage-edition a{color:inherit}
@@ -23,7 +23,7 @@ body.el-heritage-edition .el-press-main>div{min-width:0}
 body.el-heritage-edition .el-press-opening{padding:14px 0 17px;border-bottom:5px double var(--el-ink);margin-bottom:12px}
 body.el-heritage-edition .el-press-opening-folio{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--el-rule);padding-bottom:8px;color:var(--el-muted);font:700 10px/1.4 Georgia,serif;letter-spacing:.09em}
 body.el-heritage-edition .el-press-opening h2{font:800 clamp(29px,4vw,47px)/1.06 Georgia,serif!important;letter-spacing:-.055em;margin:10px 0 6px;color:var(--el-ink)}
-body.el-heritage-edition .el-press-opening p{font:15px/1.48 Georgia,serif;max-width:90ch;color:#524739;margin:0}
+body.el-heritage-edition .el-press-opening p{font:15px/1.48 Georgia,serif;max-width:90ch;color:#334155;margin:0}
 body.el-heritage-edition .el-press-eyebrow{margin:0 0 5px;font:700 10px/1.3 Georgia,serif;letter-spacing:.11em;text-transform:uppercase;color:var(--el-ruby)}
 body.el-heritage-edition .el-press-main .hub-feature,
 body.el-heritage-edition .el-press-main .el-results-strip{
@@ -38,7 +38,7 @@ body.el-heritage-edition .el-press-main .el-results-strip h2{
 body.el-heritage-edition .el-press-section-head{display:flex;justify-content:space-between;gap:12px;align-items:end;min-width:0}
 body.el-heritage-edition .el-press-section-head a{font:700 11px/1.4 Georgia,serif;text-transform:uppercase;color:var(--el-ruby);text-align:right}
 body.el-heritage-edition .hub-small{font:12px/1.45 Georgia,serif;color:var(--el-muted);margin:7px 0 9px}
-body.el-heritage-edition .el-press-method{font:11px/1.45 Georgia,serif!important;color:#655b4d;border-top:1px solid var(--el-rule);margin-top:11px!important;padding-top:8px}
+body.el-heritage-edition .el-press-method{font:11px/1.45 Georgia,serif!important;color:#475569;border-top:1px solid var(--el-rule);margin-top:11px!important;padding-top:8px}
 body.el-heritage-edition .el-press-scoreboard{margin:0!important;padding-top:16px!important}
 body.el-heritage-edition .el-press-scoreboard .el-live-board{min-width:0}
 body.el-heritage-edition .el-press-numbers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:5px 0 19px;border-top:2px solid var(--el-ink);border-bottom:3px double var(--el-ink);background:var(--el-sheet)}
@@ -82,8 +82,8 @@ body.el-heritage-edition .el-bracket-placeholder{background:var(--el-sheet);bord
 body.el-heritage-edition .el-press-supplement #el-insights-grid{display:grid;grid-template-columns:1fr;gap:15px}
 body.el-heritage-edition .el-chart{border:1px solid var(--el-rule);background:var(--el-sheet);padding:11px;box-shadow:none}
 body.el-heritage-edition .el-chart h3{font:700 16px/1.15 Georgia,serif}
-body.el-heritage-edition .el-chart-track{background:#ded0b6;border-radius:0}
-body.el-heritage-edition .el-chart-track i{background:#816a53;border-radius:0}
+body.el-heritage-edition .el-chart-track{background:#dbe4ee;border-radius:0}
+body.el-heritage-edition .el-chart-track i{background:#64748b;border-radius:0}
 body.el-heritage-edition .el-press-register{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin:18px 0 16px}
 body.el-heritage-edition .el-press-register>section+section{border-left:1px solid var(--el-rule);padding-left:22px}
 body.el-heritage-edition #el-player-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -92,8 +92,8 @@ body.el-heritage-edition .el-player-category header{border-bottom:2px solid var(
 body.el-heritage-edition .el-player-category h3{font:700 18px/1.15 Georgia,serif}
 body.el-heritage-edition .el-press-register #el-forecasts{display:grid;grid-template-columns:1fr;gap:8px}
 body.el-heritage-edition .el-forecast{padding:11px;border:1px solid var(--el-rule);background:var(--el-sheet);box-shadow:none}
-body.el-heritage-edition .el-odds-bar{background:#decfb5;border-radius:0}
-body.el-heritage-edition .el-odds-bar i{background:#806047;border-radius:0}
+body.el-heritage-edition .el-odds-bar{background:#dbe4ee;border-radius:0}
+body.el-heritage-edition .el-odds-bar i{background:#475569;border-radius:0}
 body.el-heritage-edition .el-press-archive{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:22px;align-items:start;margin:19px 0 12px}
 body.el-heritage-edition .el-press-archive>section+section{border-left:1px solid var(--el-rule);padding-left:22px}
 body.el-heritage-edition #league-result-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -204,7 +204,7 @@ body.el-heritage-edition .el-press-header .edition-line {color:var(--el-orange)}
   font:700 14px/1.2 Georgia,serif;
 }
 .el-heritage-edition .el-section-menu a:last-child {border-block-end:0}
-.el-heritage-edition .el-section-menu a:is(:hover,[aria-current]) {background:#f4dfc3;color:var(--el-orange)}
+.el-heritage-edition .el-section-menu a:is(:hover,[aria-current]) {background:#e8eef5;color:var(--el-orange)}
 .el-heritage-edition .el-section-menu a:focus-visible {outline-color:var(--el-orange)}
 .el-heritage-edition .el-press-main [id] {scroll-margin-top:1rem}
 body.el-heritage-edition .chronicle-nameplate,
@@ -220,10 +220,10 @@ body.el-heritage-edition .chronicle-desk-grid {border-color:var(--el-orange)}
 body.el-heritage-edition .chronicle-desk-grid h3 {color:var(--el-orange)}
 body.el-heritage-edition #el-live-desk {border-color:var(--el-gold)}
 body.el-heritage-edition #el-live-desk .sl-filters button.is-active {background:var(--el-navy);border-color:var(--el-navy);color:#fff}
-body.el-heritage-edition #el-live-desk .ledger26-meta {background:#f3dfc2;border-top:2px solid var(--el-gold);color:var(--el-navy)}
+body.el-heritage-edition #el-live-desk .ledger26-meta {background:#e8eef5;border-top:2px solid var(--el-gold);color:var(--el-navy)}
 body.el-heritage-edition #el-live-desk .ledger26-venue {color:var(--el-navy)}
 body.el-heritage-edition #el-live-desk .ledger26-instruction {background:var(--el-navy);color:var(--el-cream)}
-body.el-heritage-edition #el-live-desk .ledger26-live-headline {background:#f4dfbd!important;border-color:var(--el-gold)!important}
+body.el-heritage-edition #el-live-desk .ledger26-live-headline {background:#e8eef5!important;border-color:var(--el-gold)!important}
 @media(max-width:560px){
  .el-heritage-edition .el-section-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
  .el-heritage-edition .el-section-nav > a {border-block-end:1px solid #ffffff35}

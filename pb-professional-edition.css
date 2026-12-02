@@ -40,7 +40,7 @@ body.nba-newspaper[data-pro-league] .pb-editorial-grid .nba-team-grid{grid-templ
 
 /* One universal basketball game center: safe two-ring logos, full-width labels and rich box scores */
 body.nba-newspaper[data-pro-league] .pb-game-rail{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))!important;gap:15px;align-items:start}
-body.nba-newspaper[data-pro-league] .pb-expanded-game{padding:0!important;min-width:0;overflow:hidden;background:#fffdfa;border:1px solid #c6d0cd;border-top:4px solid #194c58}
+body.nba-newspaper[data-pro-league] .pb-expanded-game{padding:0!important;min-width:0;overflow:hidden;background:#ffffff;border:1px solid #c6d0cd;border-top:4px solid #194c58}
 body.nba-newspaper[data-pro-league] .pb-expanded-game.pb-is-live{border-top-color:#c74e2b}
 body.nba-newspaper[data-pro-league] .pb-expanded-game[hidden]{display:none!important}
 body.nba-newspaper[data-pro-league] .pb-club-crest{display:inline-flex;align-items:center;justify-content:center;flex:none;border:3px solid var(--pb-outer,#18495d)!important;box-shadow:inset 0 0 0 2px var(--pb-inner,#bc9039)!important;background:#f7f7f5!important;border-radius:50%!important;padding:5px!important;overflow:hidden;box-sizing:border-box}

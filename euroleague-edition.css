@@ -1,34 +1,34 @@
 /* EuroLeague's own newspaper front page, built from the independently published model. */
-body.league-edition[data-league="euroleague"] .el-front-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:3px double #2d2a26;margin:14px 0 18px}
-body.league-edition[data-league="euroleague"] .el-front-number{padding:12px 14px;border-right:1px solid #c7c0b3;min-width:0}
+body.league-edition[data-league="euroleague"] .el-front-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:3px double #17263a;margin:14px 0 18px}
+body.league-edition[data-league="euroleague"] .el-front-number{padding:12px 14px;border-right:1px solid #dbe4ee;min-width:0}
 body.league-edition[data-league="euroleague"] .el-front-number:last-child{border-right:0}
-body.league-edition[data-league="euroleague"] .el-front-number small{display:block;font:10px/1.4 Georgia,serif;letter-spacing:.07em;text-transform:uppercase;color:#5d5851}
+body.league-edition[data-league="euroleague"] .el-front-number small{display:block;font:10px/1.4 Georgia,serif;letter-spacing:.07em;text-transform:uppercase;color:#475569}
 body.league-edition[data-league="euroleague"] .el-front-number strong{display:block;font:600 clamp(18px,2.1vw,29px)/1.15 Georgia,serif;overflow-wrap:anywhere;margin:5px 0}
-body.league-edition[data-league="euroleague"] .el-front-number span{font:11px/1.35 Georgia,serif;color:#6b645b}
+body.league-edition[data-league="euroleague"] .el-front-number span{font:11px/1.35 Georgia,serif;color:#475569}
 body.league-edition[data-league="euroleague"] .el-model-columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
 body.league-edition[data-league="euroleague"] .el-model-columns #el-ratings,body.league-edition[data-league="euroleague"] .el-model-columns #el-standings-panel{min-width:0;margin:0!important}
 body.league-edition[data-league="euroleague"] .el-model-columns .nba-current-table{font-size:12px}
 body.league-edition[data-league="euroleague"] .el-model-columns .nba-current-table th,body.league-edition[data-league="euroleague"] .el-model-columns .nba-current-table td{padding:7px 8px}
-body.league-edition[data-league="euroleague"] .el-results-strip{border-top:3px double #2d2a26;margin:18px 0;padding-top:10px}
+body.league-edition[data-league="euroleague"] .el-results-strip{border-top:3px double #17263a;margin:18px 0;padding-top:10px}
 body.league-edition[data-league="euroleague"] .el-results-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-body.league-edition[data-league="euroleague"] .el-result-card{border:1px solid #c9c3b7;background:#faf8f3;padding:10px;min-width:0}
-body.league-edition[data-league="euroleague"] .el-result-card small{display:block;font:10px Georgia,serif;color:#777066;margin-bottom:6px}
+body.league-edition[data-league="euroleague"] .el-result-card{border:1px solid #dbe4ee;background:#ffffff;padding:10px;min-width:0}
+body.league-edition[data-league="euroleague"] .el-result-card small{display:block;font:10px Georgia,serif;color:#64748b;margin-bottom:6px}
 body.league-edition[data-league="euroleague"] .el-result-row{display:flex;justify-content:space-between;gap:5px;align-items:center;font:12px Georgia,serif;margin:6px 0}
 body.league-edition[data-league="euroleague"] .el-result-row span{display:inline-flex;gap:5px;align-items:center;min-width:0}
 body.league-edition[data-league="euroleague"] .el-result-row b{font:700 15px Georgia,serif;white-space:nowrap}
 body.league-edition[data-league="euroleague"] .el-pulse{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
-body.league-edition[data-league="euroleague"] .el-pulse article{border-top:1px solid #b8b0a5;padding-top:9px;font:13px/1.4 Georgia,serif}
+body.league-edition[data-league="euroleague"] .el-pulse article{border-top:1px solid #cbd5e1;padding-top:9px;font:13px/1.4 Georgia,serif}
 body.league-edition[data-league="euroleague"] .el-pulse article b{display:block;font:700 14px Georgia,serif}
-body.league-edition[data-league="euroleague"] .el-pulse article small{display:block;color:#6f685e}
+body.league-edition[data-league="euroleague"] .el-pulse article small{display:block;color:#475569}
 @media(max-width:900px){body.league-edition[data-league="euroleague"] .el-model-columns{grid-template-columns:1fr}body.league-edition[data-league="euroleague"] .el-results-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){body.league-edition[data-league="euroleague"] .el-front-strip{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-front-number:nth-child(2){border-right:0}body.league-edition[data-league="euroleague"] .el-front-number:nth-child(-n+2){border-bottom:1px solid #c7c0b3}body.league-edition[data-league="euroleague"] .el-results-list{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-pulse{grid-template-columns:1fr}}
+@media(max-width:600px){body.league-edition[data-league="euroleague"] .el-front-strip{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-front-number:nth-child(2){border-right:0}body.league-edition[data-league="euroleague"] .el-front-number:nth-child(-n+2){border-bottom:1px solid #dbe4ee}body.league-edition[data-league="euroleague"] .el-results-list{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-pulse{grid-template-columns:1fr}}
 
 /* Live EuroLeague newspaper scorebugs, not synthetic Elo game states. */
-body.league-edition[data-league="euroleague"] #el-live-desk{margin:14px 0;padding:10px 0;border-block:3px double #302d29}
+body.league-edition[data-league="euroleague"] #el-live-desk{margin:14px 0;padding:10px 0;border-block:3px double #17263a}
 body.league-edition[data-league="euroleague"] .el-live-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-body.league-edition[data-league="euroleague"] .el-live-card{min-width:0;border:1px solid #cbc3b7;background:#faf8f3;padding:10px}
-body.league-edition[data-league="euroleague"] .el-live-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;border-bottom:1px solid #d5cec2;padding-bottom:7px;margin-bottom:7px;font:700 10px/1.4 Georgia,serif}
-body.league-edition[data-league="euroleague"] .el-live-meta small{font:10px Georgia,serif;color:#6d665d}
+body.league-edition[data-league="euroleague"] .el-live-card{min-width:0;border:1px solid #dbe4ee;background:#ffffff;padding:10px}
+body.league-edition[data-league="euroleague"] .el-live-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;border-bottom:1px solid #dbe4ee;padding-bottom:7px;margin-bottom:7px;font:700 10px/1.4 Georgia,serif}
+body.league-edition[data-league="euroleague"] .el-live-meta small{font:10px Georgia,serif;color:#475569}
 body.league-edition[data-league="euroleague"] .el-live-now{color:#ac2626}
 body.league-edition[data-league="euroleague"] .el-live-now:before{content:"●";margin-right:4px}
 body.league-edition[data-league="euroleague"] .el-live-team{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px;align-items:center;margin:6px 0;font:600 12px/1.3 Georgia,serif}
@@ -95,16 +95,16 @@ body.league-edition[data-league="euroleague"] .el-result-row>b{font-size:18px;fo
 /* 2026 editorial analytics: four compact, visual, non-duplicative league lenses. */
 body.league-edition[data-league="euroleague"] .el-insights{border-top:5px solid #ad462f;padding-top:18px;margin:20px 0 28px}
 body.league-edition[data-league="euroleague"] #el-insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-body.league-edition[data-league="euroleague"] .el-chart{min-width:0;background:#f9f7f0;border:1px solid #d7cabc;padding:17px;box-shadow:0 3px 0 #d7cabc}
-body.league-edition[data-league="euroleague"] .el-chart header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid #292722;padding-bottom:10px;margin-bottom:10px}
+body.league-edition[data-league="euroleague"] .el-chart{min-width:0;background:#f8fafc;border:1px solid #dbe4ee;padding:17px;box-shadow:0 3px 0 #dbe4ee}
+body.league-edition[data-league="euroleague"] .el-chart header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:2px solid #17263a;padding-bottom:10px;margin-bottom:10px}
 body.league-edition[data-league="euroleague"] .el-chart h3{font:700 19px/1.1 Georgia,serif;margin:0}
-body.league-edition[data-league="euroleague"] .el-chart header small{font:10px Georgia,serif;color:#766a60;text-align:right}
-body.league-edition[data-league="euroleague"] .el-chart-row{display:grid;grid-template-columns:17px minmax(115px,1.2fr) minmax(42px,1fr) 75px;gap:8px;align-items:center;min-height:45px;border-bottom:1px solid #e0d8cc}
+body.league-edition[data-league="euroleague"] .el-chart header small{font:10px Georgia,serif;color:#475569;text-align:right}
+body.league-edition[data-league="euroleague"] .el-chart-row{display:grid;grid-template-columns:17px minmax(115px,1.2fr) minmax(42px,1fr) 75px;gap:8px;align-items:center;min-height:45px;border-bottom:1px solid #e8eef5}
 body.league-edition[data-league="euroleague"] .el-chart-row:last-child{border-bottom:0}
 body.league-edition[data-league="euroleague"] .el-chart-rank{font:700 17px Georgia,serif;color:#a64c32}
 body.league-edition[data-league="euroleague"] .el-chart-club{display:flex;align-items:center;gap:8px;min-width:0;font:600 11px/1.2 Georgia,serif}
 body.league-edition[data-league="euroleague"] .el-chart-club>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.league-edition[data-league="euroleague"] .el-chart-track{height:9px;background:#e5dfd6;border-radius:10px;overflow:hidden}
+body.league-edition[data-league="euroleague"] .el-chart-track{height:9px;background:#e8eef5;border-radius:10px;overflow:hidden}
 body.league-edition[data-league="euroleague"] .el-chart-track i{display:block;height:100%;background:linear-gradient(90deg,#b84b2e,#e0a34b);border-radius:10px}
 body.league-edition[data-league="euroleague"] .el-chart-row>b{text-align:right;font:700 13px Georgia,serif;font-variant-numeric:tabular-nums}
 /* Keep exactly one existing club-color ring; enlarge only the image inside it slightly. */
@@ -113,12 +113,12 @@ body.league-edition[data-league="euroleague"] .el-chart-row>b{text-align:right;f
 /* Club spotlight — distinct from rankings and standings: visual form, scoring and strength. */
 body.league-edition[data-league="euroleague"] .el-club-spotlight{border-top:5px solid #202c3e;margin:20px 0;padding-top:15px}
 body.league-edition[data-league="euroleague"] #el-club-spotlight{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-body.league-edition[data-league="euroleague"] .el-club-tile{min-width:0;background:#413b34;color:#f8f0df;padding:14px;border:1px solid #827666;border-top:3px solid #ac9575;box-shadow:none}
+body.league-edition[data-league="euroleague"] .el-club-tile{min-width:0;background:#334155;color:#f8fafc;padding:14px;border:1px solid #64748b;border-top:3px solid #94a3b8;box-shadow:none}
 body.league-edition[data-league="euroleague"] .el-club-tile-top{display:flex;align-items:center;gap:9px;min-width:0}
 body.league-edition[data-league="euroleague"] .el-club-rank{font:700 20px Georgia,serif;color:#e5b86a}
 body.league-edition[data-league="euroleague"] .el-club-tile-top>div{min-width:0}
 body.league-edition[data-league="euroleague"] .el-club-tile h3{font:700 13px/1.2 Georgia,serif;margin:0 0 3px}
-body.league-edition[data-league="euroleague"] .el-club-tile small{font:10px Georgia,serif;color:#5c4e40}
+body.league-edition[data-league="euroleague"] .el-club-tile small{font:10px Georgia,serif;color:#334155}
 body.league-edition[data-league="euroleague"] .el-club-elo{font:700 36px/1 Georgia,serif;margin:14px 0 11px}
 body.league-edition[data-league="euroleague"] .el-club-elo span{font:10px Georgia,serif;letter-spacing:.1em;color:#e5b86a}
 body.league-edition[data-league="euroleague"] .el-club-statgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px}
@@ -132,11 +132,11 @@ body.league-edition[data-league="euroleague"] .el-club-winbar i{display:block;he
 /* Player leaders — official statistics only; photo container never shares crest ring. */
 body.league-edition[data-league="euroleague"] .el-player-desk{margin:25px 0;border-top:5px solid #c54b2d;padding-top:17px}
 body.league-edition[data-league="euroleague"] #el-player-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-body.league-edition[data-league="euroleague"] .el-player-category{background:#faf8f3;border:1px solid #d5c9bc;padding:15px;min-width:0}
+body.league-edition[data-league="euroleague"] .el-player-category{background:#ffffff;border:1px solid #dbe4ee;padding:15px;min-width:0}
 body.league-edition[data-league="euroleague"] .el-player-category header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:3px solid #2c2a27;padding-bottom:10px}
 body.league-edition[data-league="euroleague"] .el-player-category h3{font:700 21px Georgia,serif;margin:0}
-body.league-edition[data-league="euroleague"] .el-player-category header small{font:10px Georgia,serif;color:#6e6257}
-body.league-edition[data-league="euroleague"] .el-player-row{display:grid;grid-template-columns:24px 54px minmax(0,1fr) 62px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e2d7cb;min-width:0}
+body.league-edition[data-league="euroleague"] .el-player-category header small{font:10px Georgia,serif;color:#475569}
+body.league-edition[data-league="euroleague"] .el-player-row{display:grid;grid-template-columns:24px 54px minmax(0,1fr) 62px;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e8eef5;min-width:0}
 body.league-edition[data-league="euroleague"] .el-player-row:last-child{border:0}
 body.league-edition[data-league="euroleague"] .el-player-rank{font:700 24px Georgia,serif;color:#ba4a30}
 body.league-edition[data-league="euroleague"] .el-player-avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,#273c4e,#637e90);display:grid;place-items:center;overflow:hidden;position:relative}
@@ -144,7 +144,7 @@ body.league-edition[data-league="euroleague"] .el-player-avatar span{color:#e2e7
 body.league-edition[data-league="euroleague"] .el-player-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:1}
 body.league-edition[data-league="euroleague"] .el-player-name{min-width:0}
 body.league-edition[data-league="euroleague"] .el-player-name strong{display:block;font:700 14px/1.25 Georgia,serif}
-body.league-edition[data-league="euroleague"] .el-player-name small{display:block;font:11px Georgia,serif;color:#74685e;margin-top:4px}
+body.league-edition[data-league="euroleague"] .el-player-name small{display:block;font:11px Georgia,serif;color:#475569;margin-top:4px}
 body.league-edition[data-league="euroleague"] .el-player-value{text-align:right;font:700 25px Georgia,serif}
 @media(max-width:800px){body.league-edition[data-league="euroleague"] #el-player-leaders{grid-template-columns:1fr}}
 @media(max-width:410px){body.league-edition[data-league="euroleague"] .el-player-row{grid-template-columns:20px 43px minmax(0,1fr) 52px;gap:6px}body.league-edition[data-league="euroleague"] .el-player-avatar{width:43px;height:43px}body.league-edition[data-league="euroleague"] .el-player-name strong{font-size:12px}body.league-edition[data-league="euroleague"] .el-player-value{font-size:20px}}
@@ -174,11 +174,11 @@ body.league-edition[data-league="euroleague"] .el-editorial-main .el-player-cate
 @media(max-width:530px){body.league-edition[data-league="euroleague"] .el-editorial-main #el-club-spotlight{grid-template-columns:1fr}}
 
 /* Full-page editorial audit: carry the same visual language below the fold. */
-body.league-edition[data-league="euroleague"] .el-editorial-news{margin:22px 0;padding:18px 0;border-top:5px solid #bd4d32;border-bottom:1px solid #d8cfc4}
+body.league-edition[data-league="euroleague"] .el-editorial-news{margin:22px 0;padding:18px 0;border-top:5px solid #bd4d32;border-bottom:1px solid #dbe4ee}
 body.league-edition[data-league="euroleague"] .el-editorial-news h2{font:700 clamp(26px,3.2vw,42px)/1.05 Georgia,serif;letter-spacing:-.03em;margin:5px 0 9px}
 body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 19px}
-body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-item{padding:13px 0;border-bottom:1px solid #d8cfc4;min-width:0}
-body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-lead{grid-column:span 2;grid-row:span 2;border-right:1px solid #d8cfc4;padding:17px 18px 17px 0}
+body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-item{padding:13px 0;border-bottom:1px solid #dbe4ee;min-width:0}
+body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-lead{grid-column:span 2;grid-row:span 2;border-right:1px solid #dbe4ee;padding:17px 18px 17px 0}
 body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-lead h3{font:700 clamp(23px,2.5vw,34px)/1.13 Georgia,serif}
 body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-item:not(.nba-news-lead) h3{font:700 16px/1.25 Georgia,serif}
 body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-item:nth-child(n+9){display:none}
@@ -187,11 +187,11 @@ body.league-edition[data-league="euroleague"] .el-lower-news-grid .hub-feature{m
 body.league-edition[data-league="euroleague"] .el-lower-news-grid #league-boxscores{border-top:5px solid #253d50;padding-top:16px}
 body.league-edition[data-league="euroleague"] .el-lower-news-grid #league-data-links{border-top:5px solid #bd4d32;padding-top:16px}
 body.league-edition[data-league="euroleague"] #league-result-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px}
-body.league-edition[data-league="euroleague"] #league-result-ledger .league-score-item{margin:0;padding:12px;background:#f8f5ee;border:1px solid #e0d7ca;min-width:0}
+body.league-edition[data-league="euroleague"] #league-result-ledger .league-score-item{margin:0;padding:12px;background:#f8fafc;border:1px solid #e8eef5;min-width:0}
 body.league-edition[data-league="euroleague"] #el-predictions{border-top:5px solid #253d50;margin-top:25px;padding-top:17px}
 body.league-edition[data-league="euroleague"] #el-forecasts{gap:10px 18px}
-body.league-edition[data-league="euroleague"] #el-forecasts .el-forecast{padding:13px;background:#f8f5ee;border:1px solid #ded5c9}
-body.league-edition[data-league="euroleague"] .el-source-coverage{border-top:1px solid #d9cfc1;padding-top:10px;margin-top:20px}
+body.league-edition[data-league="euroleague"] #el-forecasts .el-forecast{padding:13px;background:#f8fafc;border:1px solid #e8eef5}
+body.league-edition[data-league="euroleague"] .el-source-coverage{border-top:1px solid #dbe4ee;padding-top:10px;margin-top:20px}
 body.league-edition[data-league="euroleague"] .el-source-coverage h2{font-size:17px}
 @media(max-width:960px){body.league-edition[data-league="euroleague"] .el-lower-news-grid{grid-template-columns:1fr}}
 @media(max-width:740px){body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-editorial-news .nba-news-lead{grid-column:span 2;grid-row:auto;border-right:0;border-bottom:3px solid #bd4d32}}
@@ -199,25 +199,25 @@ body.league-edition[data-league="euroleague"] .el-source-coverage h2{font-size:1
 
 /* 2026-10-27 scoreboard/forecast redesign: dense, legible and logo-first. */
 body.league-edition[data-league="euroleague"] .el-results-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-body.league-edition[data-league="euroleague"] .el-result-card{padding:8px 10px;min-height:0;background:#fff;border:1px solid #ded7cb;border-left:3px solid #c35436;border-radius:3px}
-body.league-edition[data-league="euroleague"] .el-result-card small{font:10px/1.2 Georgia,serif;letter-spacing:.025em;margin:0 0 6px;color:#70665a}
+body.league-edition[data-league="euroleague"] .el-result-card{padding:8px 10px;min-height:0;background:#fff;border:1px solid #e8eef5;border-left:3px solid #c35436;border-radius:3px}
+body.league-edition[data-league="euroleague"] .el-result-card small{font:10px/1.2 Georgia,serif;letter-spacing:.025em;margin:0 0 6px;color:#475569}
 body.league-edition[data-league="euroleague"] .el-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin:3px 0;font:600 12px/1.2 Georgia,serif;min-height:30px}
 body.league-edition[data-league="euroleague"] .el-result-row>span{display:flex;gap:7px;align-items:center;min-width:0}
 body.league-edition[data-league="euroleague"] .el-result-name{display:block!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 body.league-edition[data-league="euroleague"] .el-result-row b{font:700 18px/1 Georgia,serif;font-variant-numeric:tabular-nums}
 body.league-edition[data-league="euroleague"] #el-forecasts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-body.league-edition[data-league="euroleague"] #el-forecasts .el-forecast{margin:0;padding:10px 12px;background:#fff;border:1px solid #ded7cb;border-top:3px solid #243e54;min-width:0}
-body.league-edition[data-league="euroleague"] #el-forecasts .el-forecast>small{font:10px/1.2 Georgia,serif;color:#655c51;display:block;margin-bottom:7px}
+body.league-edition[data-league="euroleague"] #el-forecasts .el-forecast{margin:0;padding:10px 12px;background:#fff;border:1px solid #e8eef5;border-top:3px solid #243e54;min-width:0}
+body.league-edition[data-league="euroleague"] #el-forecasts .el-forecast>small{font:10px/1.2 Georgia,serif;color:#475569;display:block;margin-bottom:7px}
 body.league-edition[data-league="euroleague"] #el-forecasts .el-match{display:grid;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr);gap:5px;align-items:center;margin:4px 0 9px}
 body.league-edition[data-league="euroleague"] #el-forecasts .el-match>div{display:flex;align-items:center;gap:6px;min-width:0;font:700 12px/1.15 Georgia,serif}
 body.league-edition[data-league="euroleague"] #el-forecasts .el-match>div:last-child{justify-content:flex-end;text-align:right}
 body.league-edition[data-league="euroleague"] #el-forecasts .el-match>div span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-body.league-edition[data-league="euroleague"] #el-forecasts .el-match strong{font:10px Georgia,serif;color:#8c8276}
-body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 9px;border-top:1px solid #e9e2d7;padding-top:8px}
+body.league-edition[data-league="euroleague"] #el-forecasts .el-match strong{font:10px Georgia,serif;color:#64748b}
+body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 9px;border-top:1px solid #f1f5f9;padding-top:8px}
 body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics div{min-width:0}
-body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics span{font:9px/1.1 Georgia,serif;color:#6e655c;text-transform:uppercase;letter-spacing:.03em}
+body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics span{font:9px/1.1 Georgia,serif;color:#475569;text-transform:uppercase;letter-spacing:.03em}
 body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics b{font:700 14px/1.1 Georgia,serif;display:block;overflow-wrap:anywhere}
-body.league-edition[data-league="euroleague"] .el-odds-bar{height:4px;background:#e9ddd2;margin-top:9px;overflow:hidden;border-radius:4px}
+body.league-edition[data-league="euroleague"] .el-odds-bar{height:4px;background:#e8eef5;margin-top:9px;overflow:hidden;border-radius:4px}
 body.league-edition[data-league="euroleague"] .el-odds-bar i{display:block;height:100%;background:#b44e34}
 @media(max-width:1080px){body.league-edition[data-league="euroleague"] .el-results-list{grid-template-columns:repeat(3,minmax(0,1fr))}body.league-edition[data-league="euroleague"] #el-forecasts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){body.league-edition[data-league="euroleague"] .el-results-list{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] #el-forecasts{grid-template-columns:1fr}}
@@ -242,7 +242,7 @@ body.league-edition[data-league="euroleague"] #el-forecasts .el-metrics b{font-s
 
 
 /* Verified EuroLeague live match center cards */
-body[data-league="euroleague"] .el-live-card--enhanced{min-width:0;padding:15px;border:1px solid #d7d0c4;border-top:4px solid #283e58;border-radius:10px;background:linear-gradient(145deg,#fff,#f4f2ed);box-shadow:0 3px 12px #1d2b3910}
+body[data-league="euroleague"] .el-live-card--enhanced{min-width:0;padding:15px;border:1px solid #dbe4ee;border-top:4px solid #283e58;border-radius:10px;background:linear-gradient(145deg,#fff,#f8fafc);box-shadow:0 3px 12px #1d2b3910}
 body[data-league="euroleague"] .el-live-card--enhanced .el-live-team{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:9px;margin:9px 0}
 body[data-league="euroleague"] .el-live-card--enhanced .el-live-team>b{font:800 27px/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 body[data-league="euroleague"] .el-live-card--enhanced .el-live-team>span{min-width:0;overflow-wrap:anywhere}
@@ -253,20 +253,20 @@ body[data-league="euroleague"] .el-live-flow-bar{height:12px;margin:8px 0 5px;ba
 body[data-league="euroleague"] .el-live-flow-bar i{display:block;height:100%;background:#2c5578;transition:width .4s ease}
 body[data-league="euroleague"] .el-live-clock{font:700 12px system-ui,sans-serif;color:#8b2e23}
 body[data-league="euroleague"] .el-live-periods{display:grid;grid-template-columns:minmax(55px,1fr) repeat(4,minmax(23px,1fr));gap:4px;text-align:center;margin:12px 0;font:11px system-ui,sans-serif}
-body[data-league="euroleague"] .el-live-periods>*{padding:4px 1px;background:#e9e6e0;border-radius:3px}
+body[data-league="euroleague"] .el-live-periods>*{padding:4px 1px;background:#f1f5f9;border-radius:3px}
 body[data-league="euroleague"] .el-live-periods>b:first-of-type,body[data-league="euroleague"] .el-live-periods>b:nth-of-type(6){text-align:left;padding-left:6px}
 body[data-league="euroleague"] .el-live-projection{padding:8px 0;font:600 11px/1.5 system-ui,sans-serif;color:#324f65}
-body[data-league="euroleague"] .el-live-foot{border-top:1px solid #dedbd4;padding-top:7px;margin-top:9px;color:#696c70;font:10px system-ui,sans-serif}
+body[data-league="euroleague"] .el-live-foot{border-top:1px solid #e8eef5;padding-top:7px;margin-top:9px;color:#696c70;font:10px system-ui,sans-serif}
 
 
 body[data-league="euroleague"] .el-live-quickstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
 body[data-league="euroleague"] .el-live-stat{min-width:0;background:#eff0ef;padding:9px;border-radius:6px;display:flex;flex-direction:column;gap:4px}
 body[data-league="euroleague"] .el-live-stat small{font:10px/1.3 system-ui,sans-serif;letter-spacing:.02em;color:#505b65}
 body[data-league="euroleague"] .el-live-stat strong{font:800 18px/1.2 system-ui,sans-serif;color:#243b52}
-body[data-league="euroleague"] .el-live-expand{margin-top:8px;border-top:1px solid #d8d5cf}
+body[data-league="euroleague"] .el-live-expand{margin-top:8px;border-top:1px solid #e8eef5}
 body[data-league="euroleague"] .el-live-expand summary{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:12px 0;font:800 12px system-ui,sans-serif;color:#254f71}
 body[data-league="euroleague"] .el-live-expand summary span{font-weight:400;font-size:10px;color:#586573}
-body[data-league="euroleague"] .el-live-expand[open] summary{border-bottom:1px solid #d8d5cf}
+body[data-league="euroleague"] .el-live-expand[open] summary{border-bottom:1px solid #e8eef5}
 body[data-league="euroleague"] .el-live-detail-inner{padding:10px 0}
 body[data-league="euroleague"] .el-live-detail-inner h4{font:800 11px system-ui,sans-serif;letter-spacing:.08em}
 body[data-league="euroleague"] .el-live-detail-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -276,20 +276,20 @@ body[data-league="euroleague"] .el-live-unavailable{font:11px/1.5 system-ui,sans
 /* Press-style playoff register. A thin muted institutional stripe, not a full-color tile.
    Club colors are supplied by the live renderer; authentic crests remain untouched. */
 body.league-edition[data-league="euroleague"] .el-club-tile{
- background:#f3ead8!important;
- color:#29221a!important;
- border:1px solid #b4a187!important;
- border-left:5px solid color-mix(in srgb,var(--el-team-primary) 52%,#746754)!important;
- border-top:2px solid #53483b!important;
+ background:#f1f5f9!important;
+ color:#17263a!important;
+ border:1px solid #94a3b8!important;
+ border-left:5px solid color-mix(in srgb,var(--el-team-primary) 52%,#475569)!important;
+ border-top:2px solid #334155!important;
  box-shadow:none!important;
  border-radius:0!important;
  text-shadow:none!important;
  position:relative;isolation:isolate
 }
-body.league-edition[data-league="euroleague"] .el-club-tile .el-club-seed{font:700 10px/1.3 Georgia,serif;letter-spacing:.08em;color:#6a5542;opacity:1;margin-bottom:8px}
-body.league-edition[data-league="euroleague"] .el-club-tile .el-club-rank{color:#4e392f}
-body.league-edition[data-league="euroleague"] .el-club-tile .el-club-elo span{color:#594b3c}
-body.league-edition[data-league="euroleague"] .el-club-tile .el-club-winbar i{background:#8c6c53}
+body.league-edition[data-league="euroleague"] .el-club-tile .el-club-seed{font:700 10px/1.3 Georgia,serif;letter-spacing:.08em;color:#475569;opacity:1;margin-bottom:8px}
+body.league-edition[data-league="euroleague"] .el-club-tile .el-club-rank{color:#334155}
+body.league-edition[data-league="euroleague"] .el-club-tile .el-club-elo span{color:#334155}
+body.league-edition[data-league="euroleague"] .el-club-tile .el-club-winbar i{background:#64748b}
 body.league-edition[data-league="euroleague"] #el-club-spotlight{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:1200px){body.league-edition[data-league="euroleague"] #el-club-spotlight{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){body.league-edition[data-league="euroleague"] #el-club-spotlight{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -301,21 +301,21 @@ body.league-edition[data-league="euroleague"] #el-club-spotlight{display:block!i
 body.league-edition[data-league="euroleague"] .el-bracket-section{margin:0 0 22px}
 body.league-edition[data-league="euroleague"] .el-bracket-section>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 12px;border-bottom:2px solid #2e3337;padding-bottom:8px}
 body.league-edition[data-league="euroleague"] .el-bracket-section>header h3{font:800 17px Georgia,serif;margin:0}
-body.league-edition[data-league="euroleague"] .el-bracket-section>header p{font:11px Georgia,serif;margin:0;color:#6d6862}
+body.league-edition[data-league="euroleague"] .el-bracket-section>header p{font:11px Georgia,serif;margin:0;color:#475569}
 body.league-edition[data-league="euroleague"] .el-bracket-direct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 body.league-edition[data-league="euroleague"] .el-bracket-playin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-body.league-edition[data-league="euroleague"] .el-bracket-round{border-left:3px solid #d4c8b5;padding-left:12px;display:flex;flex-direction:column;gap:9px}
+body.league-edition[data-league="euroleague"] .el-bracket-round{border-left:3px solid #dbe4ee;padding-left:12px;display:flex;flex-direction:column;gap:9px}
 body.league-edition[data-league="euroleague"] .el-bracket-round h4{font:800 12px/1.35 Georgia,serif;margin:0 0 4px;min-height:32px}
 body.league-edition[data-league="euroleague"] .el-bracket-slot{min-width:0}
 body.league-edition[data-league="euroleague"] .el-bracket-team{padding:12px!important;min-height:0!important}
 body.league-edition[data-league="euroleague"] .el-bracket-identity{display:flex;gap:9px;align-items:center;min-width:0}
 body.league-edition[data-league="euroleague"] .el-bracket-name{min-width:0;flex:1}
 body.league-edition[data-league="euroleague"] .el-bracket-name h3{font:700 15px/1.2 Georgia,serif;margin:0 0 5px}
-body.league-edition[data-league="euroleague"] .el-bracket-record{font:700 22px/1.15 Georgia,serif;color:#29221a}
-body.league-edition[data-league="euroleague"] .el-bracket-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px;border-top:1px solid #b5a48a;padding-top:9px}
+body.league-edition[data-league="euroleague"] .el-bracket-record{font:700 22px/1.15 Georgia,serif;color:#17263a}
+body.league-edition[data-league="euroleague"] .el-bracket-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:12px;border-top:1px solid #cbd5e1;padding-top:9px}
 body.league-edition[data-league="euroleague"] .el-bracket-metrics b{display:block;font:700 17px Georgia,serif}
-body.league-edition[data-league="euroleague"] .el-bracket-metrics small{display:block;font:10px/1.3 Georgia,serif;letter-spacing:.035em;color:#5a4a3a}
-body.league-edition[data-league="euroleague"] .el-bracket-placeholder{display:flex;justify-content:center;flex-direction:column;min-height:130px;border:2px dashed #9c988f;border-radius:6px;padding:14px;font:13px/1.7 Georgia,serif;background:#f4f1eb}
+body.league-edition[data-league="euroleague"] .el-bracket-metrics small{display:block;font:10px/1.3 Georgia,serif;letter-spacing:.035em;color:#334155}
+body.league-edition[data-league="euroleague"] .el-bracket-placeholder{display:flex;justify-content:center;flex-direction:column;min-height:130px;border:2px dashed #94a3b8;border-radius:6px;padding:14px;font:13px/1.7 Georgia,serif;background:#f8fafc}
 @media(max-width:1050px){body.league-edition[data-league="euroleague"] .el-bracket-direct{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-bracket-playin{grid-template-columns:repeat(2,minmax(0,1fr))}body.league-edition[data-league="euroleague"] .el-bracket-outcomes{grid-column:1/-1}}
 @media(max-width:620px){body.league-edition[data-league="euroleague"] .el-bracket-direct,body.league-edition[data-league="euroleague"] .el-bracket-playin{grid-template-columns:1fr}body.league-edition[data-league="euroleague"] .el-bracket-outcomes{grid-column:auto}body.league-edition[data-league="euroleague"] .el-bracket-section>header{display:block}}
 
@@ -327,7 +327,7 @@ body[data-league="euroleague"] #el-club-spotlight .el-bracket-team{width:100%;mi
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-identity{display:grid;grid-template-columns:25px 42px minmax(0,1fr);gap:9px;align-items:start}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-identity .el-club-rank{font-size:17px;line-height:42px}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-name h3{font:700 15px/1.2 Georgia,serif;min-height:38px;margin:0 0 6px;overflow-wrap:break-word}
-body[data-league="euroleague"] #el-club-spotlight .el-bracket-record{display:block;font:700 22px/1.12 Georgia,serif;color:#29221a}
+body[data-league="euroleague"] #el-club-spotlight .el-bracket-record{display:block;font:700 22px/1.12 Georgia,serif;color:#17263a}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-metrics{margin-top:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-metrics b{font-size:16px;white-space:nowrap}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-playin{align-items:stretch}
@@ -342,22 +342,22 @@ body[data-league="euroleague"] #el-club-spotlight .el-playin-opening{display:gri
 body[data-league="euroleague"] #el-club-spotlight .el-playin-match{min-width:0;position:relative}
 body[data-league="euroleague"] #el-club-spotlight .el-playin-match h4,body[data-league="euroleague"] #el-club-spotlight .el-playin-final h4{font:700 12px/1.3 Georgia,serif;min-height:32px;margin:0 0 10px}
 body[data-league="euroleague"] #el-club-spotlight .el-match-pair{display:grid;gap:10px}
-body[data-league="euroleague"] #el-club-spotlight .el-playin-connector{height:50%;border-right:3px solid #a88b54;position:relative;margin:30px 12px 0 0;border-top:3px solid #a88b54;border-bottom:3px solid #a88b54}
-body[data-league="euroleague"] #el-club-spotlight .el-playin-connector:after{content:"";position:absolute;left:100%;top:50%;width:26px;border-top:3px solid #a88b54}
+body[data-league="euroleague"] #el-club-spotlight .el-playin-connector{height:50%;border-right:3px solid #94a3b8;position:relative;margin:30px 12px 0 0;border-top:3px solid #94a3b8;border-bottom:3px solid #94a3b8}
+body[data-league="euroleague"] #el-club-spotlight .el-playin-connector:after{content:"";position:absolute;left:100%;top:50%;width:26px;border-top:3px solid #94a3b8}
 body[data-league="euroleague"] #el-club-spotlight .el-playin-final{padding-left:14px}
 body[data-league="euroleague"] #el-club-spotlight .el-playin-final .el-bracket-placeholder{min-height:150px;display:flex;flex-direction:column;gap:8px;text-align:center;align-items:center;justify-content:center}
-body[data-league="euroleague"] #el-club-spotlight .el-playin-final .el-bracket-placeholder span{font-weight:900;color:#866529}
+body[data-league="euroleague"] #el-club-spotlight .el-playin-final .el-bracket-placeholder span{font-weight:900;color:#475569}
 body[data-league="euroleague"] #el-club-spotlight .el-playin-final .el-bracket-placeholder small{font-size:11px}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-identity{grid-template-columns:24px 44px minmax(0,1fr);align-items:center}
 body[data-league="euroleague"] #el-club-spotlight .el-bracket-name h3{font-size:14px;line-height:1.18}
-@media(max-width:1000px){body[data-league="euroleague"] #el-club-spotlight .el-playin-tree{grid-template-columns:1fr}body[data-league="euroleague"] #el-club-spotlight .el-playin-connector{height:24px;width:50%;margin:12px auto;border-right:3px solid #a88b54;border-left:3px solid #a88b54;border-bottom:3px solid #a88b54;border-top:0}body[data-league="euroleague"] #el-club-spotlight .el-playin-connector:after{top:100%;left:50%;height:18px;width:0;border-top:0;border-left:3px solid #a88b54}body[data-league="euroleague"] #el-club-spotlight .el-playin-final{padding:14px 0 0}}
+@media(max-width:1000px){body[data-league="euroleague"] #el-club-spotlight .el-playin-tree{grid-template-columns:1fr}body[data-league="euroleague"] #el-club-spotlight .el-playin-connector{height:24px;width:50%;margin:12px auto;border-right:3px solid #94a3b8;border-left:3px solid #94a3b8;border-bottom:3px solid #94a3b8;border-top:0}body[data-league="euroleague"] #el-club-spotlight .el-playin-connector:after{top:100%;left:50%;height:18px;width:0;border-top:0;border-left:3px solid #94a3b8}body[data-league="euroleague"] #el-club-spotlight .el-playin-final{padding:14px 0 0}}
 @media(max-width:620px){body[data-league="euroleague"] #el-club-spotlight .el-playin-opening{grid-template-columns:1fr}}
 
 
 /* Keep official EuroLeague marks circular, even inside legacy flex scorecards. */
 body[data-league="euroleague"] .el-playin-tree .el-match-pair{position:relative}
-body[data-league="euroleague"] .el-playin-tree .el-match-pair:after{content:"";position:absolute;right:-10px;top:25%;height:50%;border-right:3px solid #b99758}
-body[data-league="euroleague"] .el-playin-tree .el-match-pair:before{content:"";position:absolute;right:-24px;top:50%;width:14px;border-top:3px solid #b99758}
+body[data-league="euroleague"] .el-playin-tree .el-match-pair:after{content:"";position:absolute;right:-10px;top:25%;height:50%;border-right:3px solid #94a3b8}
+body[data-league="euroleague"] .el-playin-tree .el-match-pair:before{content:"";position:absolute;right:-24px;top:50%;width:14px;border-top:3px solid #94a3b8}
 
 
 /* Newspaper layout: logos are the shared marks; containers never compress them. */
@@ -372,8 +372,8 @@ body[data-league="euroleague"] #el-club-spotlight .el-playin-opening{display:gri
 body[data-league="euroleague"] #el-club-spotlight .el-playin-match{min-width:0}
 body[data-league="euroleague"] #el-club-spotlight .el-playin-connector{display:none!important}
 body[data-league="euroleague"] #el-club-spotlight .el-playin-final{position:relative;max-width:520px;margin:32px auto 0!important;padding:22px 0 0!important}
-body[data-league="euroleague"] #el-club-spotlight .el-playin-final:before{content:"";position:absolute;left:50%;top:-32px;height:54px;border-left:3px solid #b99758}
-body[data-league="euroleague"] #el-club-spotlight .el-playin-final:after{content:"";position:absolute;top:-32px;left:25%;width:50%;border-top:3px solid #b99758}
+body[data-league="euroleague"] #el-club-spotlight .el-playin-final:before{content:"";position:absolute;left:50%;top:-32px;height:54px;border-left:3px solid #94a3b8}
+body[data-league="euroleague"] #el-club-spotlight .el-playin-final:after{content:"";position:absolute;top:-32px;left:25%;width:50%;border-top:3px solid #94a3b8}
 body[data-league="euroleague"] #el-club-spotlight .el-match-pair:before,body[data-league="euroleague"] #el-club-spotlight .el-match-pair:after{display:none!important}
 @media(max-width:850px){body[data-league="euroleague"] #el-club-spotlight .el-bracket-direct{grid-template-columns:1fr!important}body[data-league="euroleague"] #el-club-spotlight .el-playin-opening{grid-template-columns:1fr}}
 

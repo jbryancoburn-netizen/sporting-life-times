@@ -34,23 +34,23 @@ a:hover{color:var(--green)}
 .navigation{display:flex;justify-content:center;gap:clamp(.65rem,3vw,2.45rem);border-bottom:3px double var(--ink);margin:12px 0 17px}
 .navigation a{color:var(--ink);font-size:.875rem;font-weight:700;text-decoration:none;padding:10px 3px 8px;border-bottom:2px solid transparent;white-space:nowrap}
 .navigation a:hover,.navigation a[aria-current]{border-color:var(--wine);color:var(--wine)}
-.retro-hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:240px;overflow:hidden;background:var(--deep);color:#fff8ea;border:1px solid var(--deep)}
-.retro-hero::after{position:absolute;inset:8px;border:1px solid #e5c89351;content:"";z-index:2;pointer-events:none}
+.retro-hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:240px;overflow:hidden;background:var(--deep);color:#ffffff;border:1px solid var(--deep)}
+.retro-hero::after{position:absolute;inset:8px;border:1px solid #dbe4ee51;content:"";z-index:2;pointer-events:none}
 .hero-image{position:absolute;z-index:-1;inset:0 0 0 46%;background:linear-gradient(90deg,var(--deep),transparent 60%),linear-gradient(0deg,#102737ab,transparent 75%),url(./assets/hardwood.jpg) 63% 51%/cover no-repeat;opacity:.64}
 .hero-image::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#10273738 0 1px,transparent 1px 4px)}
 .hero-copy{padding:25px clamp(20px,5vw,61px) 35px;max-width:940px}
-.hero-kicker{display:flex;gap:10px;align-items:center;color:#eed19c;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin-bottom:8px}
+.hero-kicker{display:flex;gap:10px;align-items:center;color:#e8eef5;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin-bottom:8px}
 .hero-kicker span{font-size:1.05rem}
 .retro-hero h1{font:800 clamp(2.7rem,6.7vw,5.3rem)/1.01 var(--display);letter-spacing:-.058em}
 .retro-hero h1 em{font-weight:600}
-.hero-copy>p:last-child{font-size:1rem;margin-top:15px;color:#f2e6cf;max-width:28rem}
+.hero-copy>p:last-child{font-size:1rem;margin-top:15px;color:#f1f5f9;max-width:28rem}
 .load-status{padding:20px 0;color:var(--muted)}
 .toolbar,.toolbar-filters{display:flex;align-items:end;gap:16px}
 .toolbar{justify-content:space-between;margin-top:21px;margin-bottom:15px}
 .segmented{display:flex;align-items:stretch;border:1px solid var(--line);background:var(--cream);width:max-content;max-width:100%;border-radius:3px}
 .segmented button{padding:7px 14px;min-height:42px;background:none;border:none;font-size:.9rem;font-weight:700}
 .segmented button+button{border-left:1px solid var(--line)}
-.segmented button[aria-pressed=true]{background:var(--green);color:#fff9ec}
+.segmented button[aria-pressed=true]{background:var(--green);color:#ffffff}
 .segmented button:is(:hover,:focus-visible):not([aria-pressed=true]){background:var(--sand)}
 .control{display:grid;gap:5px;color:var(--muted);min-width:0}
 select{appearance:none;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:3px;padding:7px 31px 7px 10px;color:var(--ink);background-color:var(--cream);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;font:600 .93rem/1.3 var(--sans);letter-spacing:0;text-transform:none;text-overflow:ellipsis}
@@ -83,7 +83,7 @@ select:hover{border-color:var(--muted)}
 input[type=checkbox]{margin:0;accent-color:var(--green);width:15px;height:15px}
 .chart-wrap{position:relative;margin-top:9px}
 #accuracy-chart{display:block;width:100%;height:223px;touch-action:pan-y}
-.chart-tooltip{position:absolute;z-index:1;pointer-events:none;padding:7px 10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);box-shadow:0 3px 10px #342b1b24;white-space:pre-line;max-width:13rem;font-size:.8rem}
+.chart-tooltip{position:absolute;z-index:1;pointer-events:none;padding:7px 10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);box-shadow:0 3px 10px #17263a24;white-space:pre-line;max-width:13rem;font-size:.8rem}
 .chart-caption{font-size:.84rem;color:var(--muted);margin:5px 0 10px}
 .chart-details,.panel-foot{border-top:1px solid var(--soft-line);padding-top:8px}
 .chart-details summary,.method summary,.text-button{font-size:.88rem;color:var(--wine);font-weight:700}

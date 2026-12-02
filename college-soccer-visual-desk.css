@@ -12,7 +12,7 @@
 .cs-score-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));border-top:1px solid #c9d0d2;border-bottom:1px solid #c9d0d2}
 .cs-score-tile{min-width:0;padding:.7rem .65rem;text-decoration:none!important;color:#27323a!important;border-right:1px solid #d9dfe1;border-bottom:1px solid #eef0f2}
 .cs-score-tile:nth-child(4n){border-right:0}
-.cs-score-tile small,.cs-fixture small{display:block;color:#8a653e;font:700 .62rem Arial,sans-serif;letter-spacing:.04em;margin-bottom:.55rem}
+.cs-score-tile small,.cs-fixture small{display:block;color:#475569;font:700 .62rem Arial,sans-serif;letter-spacing:.04em;margin-bottom:.55rem}
 .cs-score-side{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.3rem 0;border-left:3px solid #c5d0d7;padding-left:.4rem;font-size:.78rem}
 .cs-score-side span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cs-score-side strong{font-size:1.1rem;font-variant-numeric:tabular-nums}
@@ -39,7 +39,7 @@
 .cs-fixture-teams .cs-team{max-width:44%}
 .cs-fixture-teams>span:nth-child(2){font:italic .68rem Georgia,serif;color:#8a959a}
 .cs-prob{display:flex;height:9px;background:#e7ecef;margin:.7rem 0 .35rem;overflow:hidden}
-.cs-prob i{display:block;height:100%}.cs-prob-home{background:#47798b}.cs-prob-draw{background:#b7a583}.cs-prob-away{background:#516786}
+.cs-prob i{display:block;height:100%}.cs-prob-home{background:#47798b}.cs-prob-draw{background:#cbd5e1}.cs-prob-away{background:#516786}
 .cs-prob-labels{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem;font-size:.61rem;color:#556a78}
 .cs-game-link{display:block;color:#365a76;font-size:.65rem;margin-top:.4rem;text-decoration:underline}
 .cs-stat-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
@@ -82,7 +82,7 @@
 .cs-data-freshness strong{letter-spacing:.035em;color:#335a6a}
 .cs-data-freshness span{color:#617782}
 .cs-data-freshness small{flex-basis:100%;font:italic .64rem/1.4 Georgia,serif;color:#78858c}
-.cs-data-freshness.cs-fresh-warn{border-left:3px solid #a56d3c;background:#f9f4eb}
+.cs-data-freshness.cs-fresh-warn{border-left:3px solid #a56d3c;background:#f8fafc}
 .cs-data-freshness.cs-fresh-warn strong{color:#9b552f}
 
 /* Meaningful team-color score rails; winning side has added weight. */

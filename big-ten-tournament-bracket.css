@@ -1,14 +1,14 @@
 /* Big Ten tournament 2027: true 18-team, 6-round newspaper bracket */
-.bten-bracket-section{border:4px double #594631;background:#f5ecdc;padding:10px;max-width:100%;min-width:0}
+.bten-bracket-section{border:4px double #334155;background:#f1f5f9;padding:10px;max-width:100%;min-width:0}
 .bten-bracket-section>h2{font:800 clamp(26px,3.4vw,39px) Georgia,serif}
-.bten-bracket-key{border-top:3px double #7c654a;border-bottom:1px solid #af997b;padding:5px 0;margin:6px 0;font:700 12px/1.45 Georgia,serif}
+.bten-bracket-key{border-top:3px double #475569;border-bottom:1px solid #94a3b8;padding:5px 0;margin:6px 0;font:700 12px/1.45 Georgia,serif}
 .bten-bracket-scroll{overflow-x:visible;max-width:100%;padding:4px 0 8px}
 .bten-bracket-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:7px;min-width:0;width:100%;align-items:start}
 .bten-round{min-width:0}
-.bten-round h3{height:32px;display:grid;place-items:center;background:#e7d8bc;border:3px double #7f6549;text-align:center;padding:3px 2px;margin:0 0 5px;font:700 clamp(9px,.9vw,12px) Georgia,serif}
+.bten-round h3{height:32px;display:grid;place-items:center;background:#e8eef5;border:3px double #475569;text-align:center;padding:3px 2px;margin:0 0 5px;font:700 clamp(9px,.9vw,12px) Georgia,serif}
 .bten-round-track{position:relative;display:grid;grid-template-rows:repeat(16,44px);min-height:704px}
-.bten-game{position:relative;grid-row:span 1;border:3px double #947655;background:#fff9ed;padding:3px 4px;min-height:0;box-shadow:0 2px 0 #d4c3a9;z-index:1}
-.bten-game::after{content:"";position:absolute;left:100%;top:50%;width:7px;border-top:2px solid #806c52}
+.bten-game{position:relative;grid-row:span 1;border:3px double #64748b;background:#ffffff;padding:3px 4px;min-height:0;box-shadow:0 2px 0 #dbe4ee;z-index:1}
+.bten-game::after{content:"";position:absolute;left:100%;top:50%;width:7px;border-top:2px solid #64748b}
 .bten-round:last-child .bten-game::after{display:none}
 /* Align all 17 games to their actual branch within the 18-team bracket. */
 .bten-position-1-1{grid-row:1}.bten-position-1-2{grid-row:9}
@@ -17,30 +17,30 @@
 .bten-position-4-1{grid-row:3}.bten-position-4-2{grid-row:7}.bten-position-4-3{grid-row:11}.bten-position-4-4{grid-row:15}
 .bten-position-5-1{grid-row:5}.bten-position-5-2{grid-row:13}
 .bten-position-6-1{grid-row:9}
-.bten-game-id{font:700 10px Georgia,serif;letter-spacing:.1em;color:#75513c;border-bottom:1px solid #ccb99b;padding-bottom:2px}
-.bten-bracket-team{display:flex;gap:3px;align-items:center;padding:2px 0;border-bottom:1px solid #d5c4aa;font:700 clamp(9px,.85vw,12px) Georgia,serif;min-height:24px}
-.bten-bracket-team a{color:#2d241b;text-decoration:none;overflow-wrap:normal;word-break:normal}
+.bten-game-id{font:700 10px Georgia,serif;letter-spacing:.1em;color:#475569;border-bottom:1px solid #cbd5e1;padding-bottom:2px}
+.bten-bracket-team{display:flex;gap:3px;align-items:center;padding:2px 0;border-bottom:1px solid #dbe4ee;font:700 clamp(9px,.85vw,12px) Georgia,serif;min-height:24px}
+.bten-bracket-team a{color:#17263a;text-decoration:none;overflow-wrap:normal;word-break:normal}
 .bten-bracket-team a:hover{text-decoration:underline}
-.bten-seed{background:#e8d6b6;border:1px solid #a68a68;flex:0 0 18px;text-align:center;padding:2px;font:800 10px Georgia,serif}
-.bten-pick{margin-top:6px;font:italic 11px Georgia,serif;color:#79503e}
+.bten-seed{background:#e8eef5;border:1px solid #94a3b8;flex:0 0 18px;text-align:center;padding:2px;font:800 10px Georgia,serif}
+.bten-pick{margin-top:6px;font:italic 11px Georgia,serif;color:#475569}
 
-.bten-game-id{font-size:9px;line-height:1.1}.bten-game{height:67px;overflow:hidden}.bten-slot{font:italic clamp(8px,.75vw,11px) Georgia,serif;color:#745f49}.bten-bracket-section .note{margin:5px 0;font-size:11px}.bten-bracket-team a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bten-bracket-section>h2{margin:3px 0;font-size:clamp(22px,2.5vw,34px)}@media(max-width:780px){.bten-bracket-grid{column-gap:3px}.bten-game{padding:2px}.bten-bracket-team{gap:1px;font-size:8px}.bten-seed{flex-basis:13px;font-size:8px}.bten-round h3{font-size:8px}.bten-bracket-section{padding:4px}}
+.bten-game-id{font-size:9px;line-height:1.1}.bten-game{height:67px;overflow:hidden}.bten-slot{font:italic clamp(8px,.75vw,11px) Georgia,serif;color:#475569}.bten-bracket-section .note{margin:5px 0;font-size:11px}.bten-bracket-team a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bten-bracket-section>h2{margin:3px 0;font-size:clamp(22px,2.5vw,34px)}@media(max-width:780px){.bten-bracket-grid{column-gap:3px}.bten-game{padding:2px}.bten-bracket-team{gap:1px;font-size:8px}.bten-seed{flex-basis:13px;font-size:8px}.bten-round h3{font-size:8px}.bten-bracket-section{padding:4px}}
 
-.slt-game-day-picker{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:8px 10px;border-top:3px double #806c52;border-bottom:1px solid #a98c69;background:#f4ead8;color:#352b22;font:700 12px Georgia,serif}.slt-game-day-picker input{max-width:185px;min-width:0;border:1px solid #9b846b;border-radius:0;background:#fffaf0;color:#34271d;padding:5px 7px;font:12px Georgia,serif;color-scheme:light}#conference-day-games{min-width:0}
+.slt-game-day-picker{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:8px 10px;border-top:3px double #64748b;border-bottom:1px solid #94a3b8;background:#f1f5f9;color:#17263a;font:700 12px Georgia,serif}.slt-game-day-picker input{max-width:185px;min-width:0;border:1px solid #64748b;border-radius:0;background:#ffffff;color:#17263a;padding:5px 7px;font:12px Georgia,serif;color-scheme:light}#conference-day-games{min-width:0}
 
 /* Shared Victorian conference tournament format register. */
 .conference-format-section{margin-top:12px}
 .conference-format-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px;margin:10px 0}
-.conference-format-round{min-width:0;border:3px double #8c704f;background:#faf3e5;padding:7px}
-.conference-format-round h3{margin:0 0 6px;padding:5px 3px;border-bottom:3px double #997a53;text-align:center;font:700 12px Georgia,serif;color:#4a3525}
-.conference-format-entry{display:flex;align-items:center;gap:7px;border-bottom:1px solid #d4c2a8;padding:6px 3px;font:700 12px Georgia,serif;min-height:33px}
+.conference-format-round{min-width:0;border:3px double #64748b;background:#f8fafc;padding:7px}
+.conference-format-round h3{margin:0 0 6px;padding:5px 3px;border-bottom:3px double #64748b;text-align:center;font:700 12px Georgia,serif;color:#334155}
+.conference-format-entry{display:flex;align-items:center;gap:7px;border-bottom:1px solid #dbe4ee;padding:6px 3px;font:700 12px Georgia,serif;min-height:33px}
 .conference-format-entry:last-child{border-bottom:0}
-.conference-format-entry a{color:#36281c;text-decoration:none}
+.conference-format-entry a{color:#17263a;text-decoration:none}
 .conference-format-entry a:hover{text-decoration:underline}
-.conference-format-placeholder{font-style:italic;color:#78634a;font-weight:400}
+.conference-format-placeholder{font-style:italic;color:#475569;font-weight:400}
 
-.conference-format-game{border:2px double #aa8962;margin:7px 0;background:#f7efdf;padding:3px 5px}
+.conference-format-game{border:2px double #94a3b8;margin:7px 0;background:#f8fafc;padding:3px 5px}
 .conference-format-game .conference-format-entry{min-height:29px;padding:4px 2px}
-.conference-format-game .conference-format-entry+.conference-format-entry{border-top:1px solid #cab492}
+.conference-format-game .conference-format-entry+.conference-format-entry{border-top:1px solid #cbd5e1}
 .conference-format-game .conference-format-entry .bten-seed{flex:0 0 22px;text-align:center}
 .conference-format-section .conference-format-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:start}

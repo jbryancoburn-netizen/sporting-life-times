@@ -1,14 +1,14 @@
 
 /* NBA edition: same editorial system as the college basketball paper. */
 :root{--nba:#133b46;--nba2:#da6532}
-body.nba-newspaper{--teal:#4d5b55;--orange:#79604d;--team:#5a5a50;--nba:#464c48;--nba2:#87735a}
+body.nba-newspaper{--teal:#4d5b55;--orange:#475569;--team:#5a5a50;--nba:#464c48;--nba2:#64748b}
 body.nba-newspaper .nav{gap:clamp(13px,2vw,28px);scrollbar-width:thin}
-body.nba-newspaper .hero{border-radius:0;background:#e9e2d2;color:#292921;border-top:4px double #38372e;border-bottom:4px double #38372e;margin-top:16px;box-shadow:none}
+body.nba-newspaper .hero{border-radius:0;background:#f1f5f9;color:#292921;border-top:4px double #334155;border-bottom:4px double #334155;margin-top:16px;box-shadow:none}
 body.nba-newspaper .hero-art{grid-template-columns:repeat(4,minmax(0,1fr))}
 body.nba-newspaper .hero-team img{max-width:100%}
 body.nba-newspaper .panel-head{align-items:end}
 .nba-score-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin:12px 0 23px}
-.nba-score-rail .score-card{min-width:0;background:#fffdfa;border:1px solid #c8d2d2;border-top:4px solid var(--nba);padding:11px;display:block}
+.nba-score-rail .score-card{min-width:0;background:#ffffff;border:1px solid #c8d2d2;border-top:4px solid var(--nba);padding:11px;display:block}
 .nba-score-rail .score-card.is-live{border-top-color:#d15c31}
 .nba-score-rail .score-card small{font-size:10px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
 .nba-score-rail .score-card>a{text-decoration:none}
@@ -57,18 +57,18 @@ body.nba-newspaper .panel-head{align-items:end}
 .nba-newspaper .nba-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .nba-newspaper .nba-split{display:grid;grid-template-columns:1.7fr 1fr;gap:28px}
 .nba-newspaper .nba-team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.nba-newspaper .nba-team-tile{position:relative;background:#fffefa;border-top:4px solid var(--team-color,#194653);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 8px;text-align:center;min-width:0}
+.nba-newspaper .nba-team-tile{position:relative;background:#ffffff;border-top:4px solid var(--team-color,#194653);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 8px;text-align:center;min-width:0}
 .nba-newspaper .nba-team-tile img{width:60px;height:60px;max-width:100%;object-fit:contain}
 .nba-newspaper .nba-team-tile b{display:block;font-size:11px;line-height:1.35}
 .nba-newspaper .nba-team-tile small{font-size:10px;color:var(--muted)}
 .nba-newspaper .nba-section-band{font:700 13px 'DM Sans',sans-serif;letter-spacing:1.5px;text-transform:uppercase;border-bottom:2px solid var(--ink);padding:14px 0 9px;margin:20px 0 13px}
-.nba-newspaper .nba-division-card{min-width:0;background:#fffefa;border-top:4px solid var(--nba);padding:13px}
+.nba-newspaper .nba-division-card{min-width:0;background:#ffffff;border-top:4px solid var(--nba);padding:13px}
 .nba-newspaper .nba-division-card h3{font-size:24px}
 .nba-newspaper .nba-filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0 20px}
 .nba-newspaper input[type=search],.nba-newspaper select{background:#fff;border:1px solid #adbbbd;padding:11px 12px;border-radius:3px;min-width:200px;max-width:100%}
-.nba-newspaper .nba-projection{background:#e9e2d2;color:#292921;border:1px solid #948b78;padding:18px;margin:15px 0}
+.nba-newspaper .nba-projection{background:#f1f5f9;color:#292921;border:1px solid #94a3b8;padding:18px;margin:15px 0}
 .nba-newspaper .nba-projection h3{font-size:27px}
-.nba-newspaper .nba-projection small{color:#575147}
+.nba-newspaper .nba-projection small{color:#334155}
 .nba-newspaper .nba-seeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .nba-newspaper .nba-seed{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #becdce40}
 .nba-newspaper .nba-seed .seed{font:27px/1 'Barlow Condensed',sans-serif;width:27px;color:#f4c35d}
@@ -76,7 +76,7 @@ body.nba-newspaper .panel-head{align-items:end}
 .nba-newspaper .nba-seed span{min-width:0;flex:1}
 .nba-newspaper .nba-seed b{display:block;font-size:12px}
 .nba-newspaper .nba-seed small{font-size:10px}
-.nba-newspaper .nba-game-card{min-width:0;background:#fffefa;border:1px solid var(--line);border-top:4px solid #14525f;padding:17px;margin:0 0 12px}
+.nba-newspaper .nba-game-card{min-width:0;background:#ffffff;border:1px solid var(--line);border-top:4px solid #14525f;padding:17px;margin:0 0 12px}
 .nba-newspaper .nba-versus{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center}
 .nba-newspaper .nba-versus .vs{font:700 12px 'DM Sans',sans-serif;color:var(--muted)}
 .nba-newspaper .nba-versus img{display:block;margin:0 auto 8px;width:64px;height:64px;object-fit:contain}
@@ -94,10 +94,10 @@ body.nba-newspaper .panel-head{align-items:end}
 .nba-newspaper .nba-section-links a{font-weight:700;font-size:11px;border-bottom:1px solid var(--orange)}
 .nba-newspaper .nba-ticker{font:11px 'DM Sans',sans-serif;display:flex;align-items:center;gap:12px;justify-content:space-between}
 .nba-newspaper .nba-headline-gallery{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
-.nba-newspaper .nba-static-cover{padding:18px;border-top:3px double #77715f;background:#eee8db}
+.nba-newspaper .nba-static-cover{padding:18px;border-top:3px double #64748b;background:#f1f5f9}
 .nba-newspaper .nba-static-cover h2{margin-bottom:6px}
 .nba-newspaper .nba-stat-number{font:46px/1 'Barlow Condensed',sans-serif}
-.nba-edition-shell{font-family:'DM Sans',Arial,sans-serif!important;background:#f5f2ea!important;color:#152a30!important;padding:8px 24px 0!important}
+.nba-edition-shell{font-family:'DM Sans',Arial,sans-serif!important;background:#f8fafc!important;color:#152a30!important;padding:8px 24px 0!important}
 .nba-edition-shell .nba-top{max-width:1460px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #152a30;padding:7px 0;font-size:10px;text-transform:uppercase;letter-spacing:1.5px}
 .nba-edition-shell .nba-brand-mast{font-family:'Libre Caslon Display',Georgia,serif;text-align:center;font-size:clamp(27px,4.2vw,55px);padding:12px 0 0}
 .nba-edition-shell .nba-edition-sub{text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:2px;padding:1px 0 11px}
@@ -111,7 +111,7 @@ body.nba-newspaper .panel-head{align-items:end}
 /* Replace the college-edition hero caption with NBA-specific language. */
 body.nba-newspaper .hero-art::before{content:'RETRO · FOUR LEADING CLUBS'}
 
-.nba-newspaper .nba-live-match{display:block;background:#fffefa;color:var(--ink);border:1px solid var(--line);border-top:4px solid #14525f;padding:12px;text-decoration:none;min-width:0}
+.nba-newspaper .nba-live-match{display:block;background:#ffffff;color:var(--ink);border:1px solid var(--line);border-top:4px solid #14525f;padding:12px;text-decoration:none;min-width:0}
 .nba-newspaper .nba-live-match.playing{border-top-color:#cb5133}
 .nba-newspaper .nba-live-match-head{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:10px;color:var(--muted);margin-bottom:6px}
 .nba-newspaper .nba-live-match-head b{color:var(--teal)}
@@ -121,7 +121,7 @@ body.nba-newspaper .hero-art::before{content:'RETRO · FOUR LEADING CLUBS'}
 .nba-newspaper .nba-live-team b{font:700 13px 'DM Sans',Arial,sans-serif}
 .nba-newspaper .nba-live-team small{display:block;font-size:10px;color:var(--muted)}
 .nba-newspaper .nba-live-team strong{font:700 26px 'Barlow Condensed',Arial,sans-serif}
-.nba-newspaper .rabby-game{background:#fffefa;border:1px solid var(--line);border-top:4px solid #c74d24;padding:14px;min-width:0}
+.nba-newspaper .rabby-game{background:#ffffff;border:1px solid var(--line);border-top:4px solid #c74d24;padding:14px;min-width:0}
 .nba-newspaper .rabby-model{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);margin-top:10px;padding-top:11px;font-size:11px}
 .nba-newspaper .rabby-model strong{display:block;text-transform:uppercase;letter-spacing:.6px;font-size:9px;color:var(--muted)}
 .nba-newspaper .slt-scorebug{min-width:0;background:#e9f0ef;border-radius:4px;overflow:hidden}
@@ -191,12 +191,12 @@ body.nba-newspaper[data-page="rankings"] table.nba-power-table td:nth-child(2) .
 body.nba-newspaper[data-page="rankings"] .nba-power-rank{font:700 20px/1 'Barlow Condensed',Arial,sans-serif;color:var(--teal)}
 body.nba-newspaper[data-page="rankings"] .nba-power-elo strong{font:700 20px/1 'Barlow Condensed',Arial,sans-serif;color:var(--ink)}
 body.nba-newspaper[data-page="rankings"] .nba-power-recent{display:inline-flex;gap:2px;align-items:center}
-body.nba-newspaper[data-page="rankings"] .nba-power-recent i{font:700 9px/1 'DM Sans',Arial,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;width:16px;height:18px;background:#f2dcd7;color:#a53b32;border-radius:2px}
+body.nba-newspaper[data-page="rankings"] .nba-power-recent i{font:700 9px/1 'DM Sans',Arial,sans-serif;font-style:normal;display:flex;align-items:center;justify-content:center;width:16px;height:18px;background:#e8eef5;color:#a53b32;border-radius:2px}
 body.nba-newspaper[data-page="rankings"] .nba-power-recent i.win{background:#d9eee4;color:#16705c}
 body.nba-newspaper[data-page="rankings"] .nba-power-form>small{display:block;font-size:9px;color:var(--muted);line-height:1.1;margin-top:3px}
 body.nba-newspaper[data-page="rankings"] .nba-power-streak{display:inline-flex;align-items:center;justify-content:center;min-width:26px;padding:3px 5px;background:#e5e9e6;border-radius:3px;font-size:11px;font-weight:700}
 body.nba-newspaper[data-page="rankings"] .nba-power-streak.win{background:#d9eee4;color:#16705c}
-body.nba-newspaper[data-page="rankings"] .nba-power-streak.loss{background:#f2dcd7;color:#a53b32}
+body.nba-newspaper[data-page="rankings"] .nba-power-streak.loss{background:#e8eef5;color:#a53b32}
 body.nba-newspaper[data-page="rankings"] .nba-power-difference.pos,
 body.nba-newspaper[data-page="rankings"] .nba-power-change.pos{color:#13725a}
 body.nba-newspaper[data-page="rankings"] .nba-power-difference.neg,
@@ -222,16 +222,16 @@ body.nba-newspaper[data-page="rankings"] table.nba-power-table th:nth-child(-n+2
 
 /* Transparent status of publisher-sourced NBA reporting */
 body.nba-newspaper .nba-news-updated{font:10px/1.4 'DM Sans',Arial,sans-serif;color:#31666d;background:#e5efec;border-left:3px solid #087e83;padding:7px 10px;margin:0 0 10px}
-body.nba-newspaper .nba-news-updated.is-delayed{color:#875a28;background:#f4e9d4;border-left-color:#b58d37}
+body.nba-newspaper .nba-news-updated.is-delayed{color:#475569;background:#f1f5f9;border-left-color:#b58d37}
 
 
 /* NBA interactive player leaderboard */
 .nba-leader-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 8px}
-.nba-leader-tab{cursor:pointer;border:1px solid #d4d8d8;background:#f7f6f1;color:#244354;border-radius:3px;padding:7px 9px;font:700 11px Arial,sans-serif}
+.nba-leader-tab{cursor:pointer;border:1px solid #d4d8d8;background:#f8fafc;color:#244354;border-radius:3px;padding:7px 9px;font:700 11px Arial,sans-serif}
 .nba-leader-tab.is-active,.nba-leader-tab[aria-pressed=true]{background:#123d50;color:white;border-color:#123d50}
-.nba-leader-tab:focus-visible{outline:2px solid #e76e32;outline-offset:2px}
-.nba-leaderboard{display:grid;border-top:1px solid #d9d7d0}
-.nba-leaderboard .nba-leader-compact{display:grid;grid-template-columns:26px 52px minmax(0,1fr) 70px;align-items:center;gap:5px 9px;min-height:0;margin:0;padding:10px 5px;border:0;border-bottom:1px solid #dedbd3;border-left:3px solid var(--leader-team);background:transparent;box-shadow:none}
+.nba-leader-tab:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.nba-leaderboard{display:grid;border-top:1px solid #e8eef5}
+.nba-leaderboard .nba-leader-compact{display:grid;grid-template-columns:26px 52px minmax(0,1fr) 70px;align-items:center;gap:5px 9px;min-height:0;margin:0;padding:10px 5px;border:0;border-bottom:1px solid #e8eef5;border-left:3px solid var(--leader-team);background:transparent;box-shadow:none}
 .nba-leader-compact .nba-leader-place{font:700 18px Georgia,serif;color:#8d938f;text-align:center}
 .nba-leader-compact .nba-leader-photo{display:flex;align-items:flex-end;justify-content:center;width:50px;height:52px;border-radius:6px;background:linear-gradient(150deg,#e9eeef,#d7dfe1);overflow:hidden}
 .nba-leader-compact .nba-leader-photo img{height:100%;width:100%;object-fit:cover;object-position:top}
@@ -244,7 +244,7 @@ body.nba-newspaper .nba-news-updated.is-delayed{color:#875a28;background:#f4e9d4
 .nba-leader-compact .nba-leader-output{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 .nba-leader-compact .nba-leader-output strong{font:700 27px/1 Georgia,serif;color:#092b3c}
 .nba-leader-compact .nba-leader-output span{font:700 9px/1.5 Arial,sans-serif;letter-spacing:.03em;color:#60727a}
-.nba-leader-compact .nba-leader-meter{grid-column:3/5;height:4px;background:#e7e5df;border-radius:4px;overflow:hidden}
+.nba-leader-compact .nba-leader-meter{grid-column:3/5;height:4px;background:#f1f5f9;border-radius:4px;overflow:hidden}
 .nba-leader-compact .nba-leader-meter span{display:block;height:100%;background:var(--leader-team);border-radius:4px}
 @media(max-width:430px){.nba-leaderboard .nba-leader-compact{grid-template-columns:22px 43px minmax(0,1fr) 62px;gap:5px}.nba-leader-compact .nba-leader-photo{width:42px;height:46px}.nba-leader-compact .nba-leader-output strong{font-size:24px}.nba-leader-tab{padding:6px 7px}}
 
@@ -298,58 +298,58 @@ body.nba-newspaper[data-page="rankings"] table.nba-power-table td.nba-power-club
 
 /* Editorial ownership: NBA playoff and player-leader editions.
    Paper, rules and typography replace the obsolete dashboard panels. */
-body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) #app{min-width:0;color:#352b21}
-body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-header{background:#f4ecdf;border-top:4px double #473829;border-bottom:3px double #675440;padding:19px clamp(12px,2vw,24px) 17px;margin:14px 0 17px}
+body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) #app{min-width:0;color:#17263a}
+body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-header{background:#f1f5f9;border-top:4px double #334155;border-bottom:3px double #475569;padding:19px clamp(12px,2vw,24px) 17px;margin:14px 0 17px}
 body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-kicker,body.nba-newspaper[data-page="playoffs"] .nba-race-kicker{font:700 11px/1.3 Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#86463a}
-body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-header h1{font:700 clamp(34px,4.8vw,62px)/1 Georgia,serif;font-variant:small-caps;letter-spacing:-.03em;margin:10px 0;color:#30271d}
-body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-subtitle{font:18px/1.4 Georgia,serif;color:#493d30;margin:0 0 12px}
-body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-qualification{border-top:1px solid #baa990;padding-top:9px;font:12px/1.5 Georgia,serif;color:#625344;margin:0}
-body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-footnote{font:11px/1.5 Georgia,serif;border-top:1px solid #c3b59d;color:#6c5b4b;padding-top:10px;margin:13px 0 0}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 0;border-top:3px double #574735;border-bottom:3px double #574735;background:#eee3d0}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;min-width:0;padding:12px;border-left:3px solid #7a8068;border-right:1px solid #bcaa90;background:transparent}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key>div:nth-child(2){border-left-color:#9a774d}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key>div:nth-child(3){border-left-color:#90847b;border-right:0}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key b{grid-row:1/3;font:700 24px/1 Georgia,serif;color:#32291f;white-space:nowrap}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key strong{font:700 13px/1.3 Georgia,serif;color:#423325}
-body.nba-newspaper[data-page="playoffs"] .nba-race-key small{font:11px/1.3 Georgia,serif;color:#70604c}
+body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-header h1{font:700 clamp(34px,4.8vw,62px)/1 Georgia,serif;font-variant:small-caps;letter-spacing:-.03em;margin:10px 0;color:#17263a}
+body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-subtitle{font:18px/1.4 Georgia,serif;color:#334155;margin:0 0 12px}
+body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-qualification{border-top:1px solid #cbd5e1;padding-top:9px;font:12px/1.5 Georgia,serif;color:#475569;margin:0}
+body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-footnote{font:11px/1.5 Georgia,serif;border-top:1px solid #cbd5e1;color:#475569;padding-top:10px;margin:13px 0 0}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 0;border-top:3px double #334155;border-bottom:3px double #334155;background:#f1f5f9}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;min-width:0;padding:12px;border-left:3px solid #7a8068;border-right:1px solid #cbd5e1;background:transparent}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key>div:nth-child(2){border-left-color:#64748b}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key>div:nth-child(3){border-left-color:#64748b;border-right:0}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key b{grid-row:1/3;font:700 24px/1 Georgia,serif;color:#17263a;white-space:nowrap}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key strong{font:700 13px/1.3 Georgia,serif;color:#334155}
+body.nba-newspaper[data-page="playoffs"] .nba-race-key small{font:11px/1.3 Georgia,serif;color:#475569}
 body.nba-newspaper[data-page="playoffs"] .nba-race-jump{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;margin:11px 0 18px}
-body.nba-newspaper[data-page="playoffs"] .nba-race-jump a{padding:6px 0;background:transparent;color:#47392b;font:700 13px Georgia,serif;text-decoration:underline;text-underline-offset:4px}
+body.nba-newspaper[data-page="playoffs"] .nba-race-jump a{padding:6px 0;background:transparent;color:#334155;font:700 13px Georgia,serif;text-decoration:underline;text-underline-offset:4px}
 body.nba-newspaper[data-page="playoffs"] .nba-race-conferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-body.nba-newspaper[data-page="playoffs"] .nba-race-conference{min-width:0;background:#f8f0e3;border:1px solid #bdaf98;border-top:4px double #564533;padding:clamp(9px,1.2vw,15px)}
-body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:9px;border-bottom:3px double #806d53;margin:0 0 14px;padding-bottom:11px}
-body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head h2{font:700 clamp(25px,2.7vw,34px)/1.07 Georgia,serif;margin:5px 0;color:#34291f}
-body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head p{font:12px/1.35 Georgia,serif;margin:0;color:#6d5d4c}
-body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head>a{font:700 11px/1.2 Georgia,serif;white-space:nowrap;text-decoration:underline;color:#584534}
+body.nba-newspaper[data-page="playoffs"] .nba-race-conference{min-width:0;background:#f8fafc;border:1px solid #cbd5e1;border-top:4px double #334155;padding:clamp(9px,1.2vw,15px)}
+body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:9px;border-bottom:3px double #64748b;margin:0 0 14px;padding-bottom:11px}
+body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head h2{font:700 clamp(25px,2.7vw,34px)/1.07 Georgia,serif;margin:5px 0;color:#17263a}
+body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head p{font:12px/1.35 Georgia,serif;margin:0;color:#475569}
+body.nba-newspaper[data-page="playoffs"] .nba-race-conference-head>a{font:700 11px/1.2 Georgia,serif;white-space:nowrap;text-decoration:underline;color:#334155}
 body.nba-newspaper[data-page="playoffs"] .nba-race-group{margin:14px 0 19px}
-body.nba-newspaper[data-page="playoffs"] .nba-race-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#e6e4d8;border-top:2px solid #7d826e;border-bottom:1px solid #b9ab95;padding:9px}
-body.nba-newspaper[data-page="playoffs"] .nba-race-group.playin .nba-race-group-head{background:#efe3d0;border-top-color:#9b7a51}
-body.nba-newspaper[data-page="playoffs"] .nba-race-group.out .nba-race-group-head{background:#eae5dd;border-top-color:#938880}
-body.nba-newspaper[data-page="playoffs"] .nba-race-group-head h3{font:700 16px/1.25 Georgia,serif;margin:0;color:#3b3024}
-body.nba-newspaper[data-page="playoffs"] .nba-race-group-head p{font:11px/1.3 Georgia,serif;margin:3px 0 0;color:#6d5e4a}
-body.nba-newspaper[data-page="playoffs"] .nba-race-group-head>b{font:700 10px Georgia,serif;white-space:nowrap;color:#65513c}
-body.nba-newspaper[data-page="playoffs"] .nba-race-team{display:grid;grid-template-columns:23px 50px minmax(0,1fr) 60px;gap:8px;align-items:center;min-width:0;padding:8px 4px;border-bottom:1px solid #c7b8a2;background:transparent;text-decoration:none;color:#342b23}
-body.nba-newspaper[data-page="playoffs"] .nba-race-team:hover{background:#eee3d2}
-body.nba-newspaper[data-page="playoffs"] .nba-race-seed{font:700 19px/1 Georgia,serif;text-align:center;color:#7c5742}
+body.nba-newspaper[data-page="playoffs"] .nba-race-group-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f1f5f9;border-top:2px solid #7d826e;border-bottom:1px solid #cbd5e1;padding:9px}
+body.nba-newspaper[data-page="playoffs"] .nba-race-group.playin .nba-race-group-head{background:#f1f5f9;border-top-color:#64748b}
+body.nba-newspaper[data-page="playoffs"] .nba-race-group.out .nba-race-group-head{background:#f1f5f9;border-top-color:#94a3b8}
+body.nba-newspaper[data-page="playoffs"] .nba-race-group-head h3{font:700 16px/1.25 Georgia,serif;margin:0;color:#17263a}
+body.nba-newspaper[data-page="playoffs"] .nba-race-group-head p{font:11px/1.3 Georgia,serif;margin:3px 0 0;color:#475569}
+body.nba-newspaper[data-page="playoffs"] .nba-race-group-head>b{font:700 10px Georgia,serif;white-space:nowrap;color:#334155}
+body.nba-newspaper[data-page="playoffs"] .nba-race-team{display:grid;grid-template-columns:23px 50px minmax(0,1fr) 60px;gap:8px;align-items:center;min-width:0;padding:8px 4px;border-bottom:1px solid #cbd5e1;background:transparent;text-decoration:none;color:#17263a}
+body.nba-newspaper[data-page="playoffs"] .nba-race-team:hover{background:#f1f5f9}
+body.nba-newspaper[data-page="playoffs"] .nba-race-seed{font:700 19px/1 Georgia,serif;text-align:center;color:#475569}
 body.nba-newspaper[data-page="playoffs"] .nba-race-crest{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border:0;background:none;padding:0;margin:0;overflow:visible}
 body.nba-newspaper[data-page="playoffs"] .nba-race-crest>img.nba-team-logo{display:block;width:42px;height:42px;min-width:42px;max-width:42px;min-height:42px;max-height:42px;object-fit:contain;box-sizing:border-box;margin:0;transform:none}
 body.nba-newspaper[data-page="playoffs"] .nba-race-identity{min-width:0}
 body.nba-newspaper[data-page="playoffs"] .nba-race-identity strong{display:block;font:700 13px/1.22 Georgia,serif;white-space:normal;overflow-wrap:break-word}
-body.nba-newspaper[data-page="playoffs"] .nba-race-identity small{display:block;font:10px/1.3 Georgia,serif;color:#6d5d4e;margin-top:3px}
+body.nba-newspaper[data-page="playoffs"] .nba-race-identity small{display:block;font:10px/1.3 Georgia,serif;color:#475569;margin-top:3px}
 body.nba-newspaper[data-page="playoffs"] .nba-race-numbers{display:flex;flex-direction:column;align-items:flex-end;min-width:0;gap:3px;font-variant-numeric:tabular-nums;text-align:right}
-body.nba-newspaper[data-page="playoffs"] .nba-race-record{font:700 15px/1.15 Georgia,serif;white-space:nowrap;color:#30271e}
-body.nba-newspaper[data-page="playoffs"] .nba-race-numbers small{font:10px Georgia,serif;white-space:nowrap;color:#6b5a47}
-body.nba-newspaper[data-page="playoffs"] .nba-race-explainer{border-top:4px double #564431!important;border-bottom:3px double #564431;background:#f5ebdb;padding:17px;margin:23px 0}
+body.nba-newspaper[data-page="playoffs"] .nba-race-record{font:700 15px/1.15 Georgia,serif;white-space:nowrap;color:#17263a}
+body.nba-newspaper[data-page="playoffs"] .nba-race-numbers small{font:10px Georgia,serif;white-space:nowrap;color:#475569}
+body.nba-newspaper[data-page="playoffs"] .nba-race-explainer{border-top:4px double #334155!important;border-bottom:3px double #334155;background:#f1f5f9;padding:17px;margin:23px 0}
 body.nba-newspaper[data-page="playoffs"] .nba-race-explainer h2{font:700 clamp(23px,3vw,32px)/1.2 Georgia,serif;margin:5px 0 14px}
-body.nba-newspaper[data-page="playoffs"] .nba-race-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #b7a98f;border-bottom:1px solid #b7a98f}
-body.nba-newspaper[data-page="playoffs"] .nba-race-steps>div{padding:12px;border-right:1px solid #b7a98f;background:none}
+body.nba-newspaper[data-page="playoffs"] .nba-race-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1}
+body.nba-newspaper[data-page="playoffs"] .nba-race-steps>div{padding:12px;border-right:1px solid #cbd5e1;background:none}
 body.nba-newspaper[data-page="playoffs"] .nba-race-steps>div:last-child{border-right:0}
-body.nba-newspaper[data-page="playoffs"] .nba-race-steps b{font:700 22px Georgia,serif;color:#8c573b;margin-right:7px}
+body.nba-newspaper[data-page="playoffs"] .nba-race-steps b{font:700 22px Georgia,serif;color:#475569;margin-right:7px}
 body.nba-newspaper[data-page="playoffs"] .nba-race-steps strong{display:inline;font:700 14px/1.3 Georgia,serif}
 body.nba-newspaper[data-page="playoffs"] .nba-race-steps p{font:12px/1.4 Georgia,serif;margin:7px 0 0}
 @media(max-width:1120px){body.nba-newspaper[data-page="playoffs"] .nba-race-conferences{grid-template-columns:1fr}}
 @media(max-width:650px){
  body.nba-newspaper[data-page="playoffs"] .nba-race-key{grid-template-columns:1fr}
- body.nba-newspaper[data-page="playoffs"] .nba-race-key>div{padding:9px;grid-template-columns:75px minmax(0,1fr);border-right:0;border-bottom:1px solid #c3b59f}
+ body.nba-newspaper[data-page="playoffs"] .nba-race-key>div{padding:9px;grid-template-columns:75px minmax(0,1fr);border-right:0;border-bottom:1px solid #cbd5e1}
  body.nba-newspaper[data-page="playoffs"] .nba-race-key>div:last-child{border-bottom:0}
  body.nba-newspaper[data-page="playoffs"] .nba-race-key b{font-size:20px}
  body.nba-newspaper[data-page="playoffs"] .nba-race-conference{padding:8px}
@@ -362,7 +362,7 @@ body.nba-newspaper[data-page="playoffs"] .nba-race-steps p{font:12px/1.4 Georgia
  body.nba-newspaper[data-page="playoffs"] .nba-race-record{font-size:13px}
  body.nba-newspaper[data-page="playoffs"] .nba-race-numbers small{font-size:9px}
  body.nba-newspaper[data-page="playoffs"] .nba-race-steps{grid-template-columns:1fr}
- body.nba-newspaper[data-page="playoffs"] .nba-race-steps>div{border-right:0;border-bottom:1px solid #b7a98f}
+ body.nba-newspaper[data-page="playoffs"] .nba-race-steps>div{border-right:0;border-bottom:1px solid #cbd5e1}
  body.nba-newspaper[data-page="playoffs"] .nba-race-steps>div:last-child{border-bottom:0}
  body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-header{padding:15px 12px}
  body.nba-newspaper:is([data-page="playoffs"],[data-page="players"]) .nba-press-subtitle{font-size:15px}
@@ -465,48 +465,48 @@ body.nba-newspaper[data-page="rankings"] table.nba-power-table td.nba-power-club
 /* NBA PLAYER LEADERS — page-owned Victorian register; no sideways mobile tables. */
 body.nba-newspaper[data-page="players"] .nba-player-census{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;
- border-top:3px double #594936;border-bottom:3px double #594936;
- background:#f0e5d3;margin:14px 0 23px;
+ border-top:3px double #334155;border-bottom:3px double #334155;
+ background:#f1f5f9;margin:14px 0 23px;
 }
 body.nba-newspaper[data-page="players"] .nba-player-census>div{
  display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px 15px;
- border-right:1px solid #c0ab8e;
+ border-right:1px solid #cbd5e1;
 }
 body.nba-newspaper[data-page="players"] .nba-player-census>div:last-child{border-right:0}
 body.nba-newspaper[data-page="players"] .nba-player-census b{
- font:700 clamp(25px,3vw,36px)/1 Georgia,serif;color:#342b21;font-variant-numeric:tabular-nums;
+ font:700 clamp(25px,3vw,36px)/1 Georgia,serif;color:#17263a;font-variant-numeric:tabular-nums;
 }
 body.nba-newspaper[data-page="players"] .nba-player-census span{
- font:700 11px/1.3 Georgia,serif;color:#815446;text-transform:uppercase;
+ font:700 11px/1.3 Georgia,serif;color:#475569;text-transform:uppercase;
  letter-spacing:.04em;overflow-wrap:break-word;
 }
 body.nba-newspaper[data-page="players"] .nba-player-charts{margin:19px 0 27px;min-width:0}
 body.nba-newspaper[data-page="players"] .nba-player-section-head{
- border-top:3px double #65523e;border-bottom:1px solid #b4a086;
+ border-top:3px double #334155;border-bottom:1px solid #94a3b8;
  padding:13px 0;margin-bottom:13px;
 }
 body.nba-newspaper[data-page="players"] .nba-player-section-head h2{
  font:700 clamp(25px,3vw,35px)/1.1 Georgia,serif;margin:5px 0;
 }
 body.nba-newspaper[data-page="players"] .nba-player-section-head p{
- font:12px/1.4 Georgia,serif;margin:0;color:#695946;
+ font:12px/1.4 Georgia,serif;margin:0;color:#475569;
 }
 body.nba-newspaper[data-page="players"] .nba-mini-grid{gap:12px}
 body.nba-newspaper[data-page="players"] .nba-player-category{
- border:1px solid #bca990;border-top:3px double #5f4a32!important;
- padding:10px;background:#f7eedf;min-width:0;
+ border:1px solid #cbd5e1;border-top:3px double #334155!important;
+ padding:10px;background:#f1f5f9;min-width:0;
 }
 body.nba-newspaper[data-page="players"] .nba-player-category-head{
- display:flex;align-items:baseline;gap:9px;border-bottom:1px solid #a8977a;padding:5px 2px 9px;
+ display:flex;align-items:baseline;gap:9px;border-bottom:1px solid #94a3b8;padding:5px 2px 9px;
 }
 body.nba-newspaper[data-page="players"] .nba-player-category-head>span{
- font:700 10px Georgia,serif;color:#8d4936;white-space:nowrap;
+ font:700 10px Georgia,serif;color:#475569;white-space:nowrap;
 }
 body.nba-newspaper[data-page="players"] .nba-player-category-head h3{
- flex:1;min-width:0;font:700 20px/1.2 Georgia,serif;margin:0;color:#30261d;
+ flex:1;min-width:0;font:700 20px/1.2 Georgia,serif;margin:0;color:#17263a;
 }
 body.nba-newspaper[data-page="players"] .nba-player-category-head small{
- font:700 10px Georgia,serif;color:#6a5c4b;
+ font:700 10px Georgia,serif;color:#475569;
 }
 body.nba-newspaper[data-page="players"] .nba-player-category .nba-table-wrap{
  overflow:visible;margin:4px 0 0;max-width:100%;
@@ -516,16 +516,16 @@ body.nba-newspaper[data-page="players"] .nba-player-top-ten{
 }
 body.nba-newspaper[data-page="players"] .nba-player-top-ten th{
  font:700 10px Georgia,serif;text-transform:uppercase;letter-spacing:.035em;
- border-bottom:2px solid #6a5641;padding:7px 4px;
+ border-bottom:2px solid #475569;padding:7px 4px;
 }
 body.nba-newspaper[data-page="players"] .nba-player-top-ten td{
- padding:7px 4px;border-bottom:1px solid #d1c4b0;overflow-wrap:break-word;
+ padding:7px 4px;border-bottom:1px solid #dbe4ee;overflow-wrap:break-word;
 }
 body.nba-newspaper[data-page="players"] .nba-player-top-ten td:nth-child(2){width:74px}
-body.nba-newspaper[data-page="players"] .nba-player-top-ten td:last-child strong{color:#51362b}
+body.nba-newspaper[data-page="players"] .nba-player-top-ten td:last-child strong{color:#334155}
 body.nba-newspaper[data-page="players"] .nba-player-club{
  display:inline-flex;align-items:center;gap:6px;min-width:0;
- white-space:nowrap;text-decoration:none;font:700 11px/1.2 Georgia,serif;color:#403429;
+ white-space:nowrap;text-decoration:none;font:700 11px/1.2 Georgia,serif;color:#334155;
 }
 body.nba-newspaper[data-page="players"] .nba-player-club>img{
  display:block;box-sizing:border-box;flex:0 0 33px;
@@ -535,23 +535,23 @@ body.nba-newspaper[data-page="players"] .nba-player-club>img{
 }
 body.nba-newspaper[data-page="players"] .nba-player-club>img[hidden]{display:none}
 body.nba-newspaper[data-page="players"] .nba-player-reference{
- min-width:0;padding:13px 0;border-top:4px double #584532!important;
+ min-width:0;padding:13px 0;border-top:4px double #334155!important;
  background:transparent;margin-top:20px;
 }
 body.nba-newspaper[data-page="players"] .nba-player-reference h2{
- font:700 clamp(24px,3vw,34px)/1.12 Georgia,serif;color:#30261d;margin:7px 0;
+ font:700 clamp(24px,3vw,34px)/1.12 Georgia,serif;color:#17263a;margin:7px 0;
 }
 body.nba-newspaper[data-page="players"] .nba-player-reference>p:not(.nba-press-footnote){
- font:12px/1.45 Georgia,serif;color:#62503f;margin:0;
+ font:12px/1.45 Georgia,serif;color:#334155;margin:0;
 }
 body.nba-newspaper[data-page="players"] .nba-player-reference .nba-filters{gap:9px;margin:14px 0}
 body.nba-newspaper[data-page="players"] .nba-player-reference .nba-filters label{
- font:700 12px Georgia,serif;color:#4b382d;
+ font:700 12px Georgia,serif;color:#334155;
 }
 body.nba-newspaper[data-page="players"] #nba-player-search{
  flex:1;min-width:150px;max-width:420px;min-height:38px;
- background:#faf4e8;border:1px solid #9a8364;border-radius:0;
- font:13px Georgia,serif;color:#34291f;
+ background:#f8fafc;border:1px solid #64748b;border-radius:0;
+ font:13px Georgia,serif;color:#17263a;
 }
 /* The Player Register is a genuine compact two-line ledger, not a table
    reassembled into repeated Player/Club/GP cards. Its team mark is prominent. */
@@ -559,21 +559,21 @@ body.nba-newspaper[data-page="players"] #nba-player-results{
  width:100%;max-width:100%;min-width:0;overflow:visible;
 }
 body.nba-newspaper[data-page="players"] .nba-player-notebook{
- width:100%;max-width:100%;min-width:0;border-top:4px double #5e4a35;
- border-bottom:4px double #5e4a35;
+ width:100%;max-width:100%;min-width:0;border-top:4px double #334155;
+ border-bottom:4px double #334155;
 }
 body.nba-newspaper[data-page="players"] .nba-register-row{
  display:block;box-sizing:border-box;min-width:0;padding:11px 10px 10px;
- border-bottom:1px solid #c7b49a;background:transparent;
+ border-bottom:1px solid #cbd5e1;background:transparent;
 }
 body.nba-newspaper[data-page="players"] .nba-register-row:last-child{border-bottom:0}
-body.nba-newspaper[data-page="players"] .nba-register-row:hover{background:#efe5d5}
+body.nba-newspaper[data-page="players"] .nba-register-row:hover{background:#f1f5f9}
 body.nba-newspaper[data-page="players"] .nba-register-heading{
  display:grid;grid-template-columns:27px 60px minmax(0,1fr) 91px;
  gap:11px;align-items:center;min-width:0;
 }
 body.nba-newspaper[data-page="players"] .nba-register-order{
- align-self:center;text-align:center;color:#947b60;
+ align-self:center;text-align:center;color:#64748b;
  font:700 17px/1 Georgia,serif;font-variant-numeric:tabular-nums;
 }
 body.nba-newspaper[data-page="players"] .nba-register-logo{
@@ -591,11 +591,11 @@ body.nba-newspaper[data-page="players"] .nba-register-logo>img.nba-team-logo{
 body.nba-newspaper[data-page="players"] .nba-register-logo>img[hidden]{display:none}
 body.nba-newspaper[data-page="players"] .nba-register-person{min-width:0}
 body.nba-newspaper[data-page="players"] .nba-register-person strong{
- display:block;color:#33271c;font:700 clamp(17px,2vw,23px)/1.13 Georgia,serif;
+ display:block;color:#17263a;font:700 clamp(17px,2vw,23px)/1.13 Georgia,serif;
  white-space:normal;overflow-wrap:break-word;letter-spacing:-.012em;
 }
 body.nba-newspaper[data-page="players"] .nba-register-person span{
- display:block;margin-top:4px;color:#765f4a;font:12px/1.2 Georgia,serif;
+ display:block;margin-top:4px;color:#475569;font:12px/1.2 Georgia,serif;
  white-space:normal;overflow-wrap:break-word;
 }
 body.nba-newspaper[data-page="players"] .nba-register-ppg{
@@ -604,35 +604,35 @@ body.nba-newspaper[data-page="players"] .nba-register-ppg{
  white-space:nowrap;min-width:0;
 }
 body.nba-newspaper[data-page="players"] .nba-register-ppg b{
- color:#453025;font:700 clamp(23px,2.5vw,30px)/1 Georgia,serif;
+ color:#17263a;font:700 clamp(23px,2.5vw,30px)/1 Georgia,serif;
  font-variant-numeric:tabular-nums;letter-spacing:-.015em;
 }
 body.nba-newspaper[data-page="players"] .nba-register-ppg small{
- color:#8b4c3e;font:700 10px/1 Georgia,serif;
+ color:#475569;font:700 10px/1 Georgia,serif;
  letter-spacing:.035em;
 }
 body.nba-newspaper[data-page="players"] .nba-register-stats{
  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
  min-width:0;margin:7px 0 0 109px;padding-top:7px;
- border-top:1px dotted #c1ae94;
+ border-top:1px dotted #cbd5e1;
 }
 body.nba-newspaper[data-page="players"] .nba-register-stat{
  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
- gap:3px;padding:0 6px;min-width:0;border-right:1px solid #d8cbb7;
+ gap:3px;padding:0 6px;min-width:0;border-right:1px solid #dbe4ee;
  font-variant-numeric:tabular-nums;
 }
 body.nba-newspaper[data-page="players"] .nba-register-stat:first-child{padding-left:0}
 body.nba-newspaper[data-page="players"] .nba-register-stat:last-child{border-right:0}
 body.nba-newspaper[data-page="players"] .nba-register-stat small{
- display:block;white-space:nowrap;color:#81654d;
+ display:block;white-space:nowrap;color:#475569;
  font:700 10px/1.2 Georgia,serif;
 }
 body.nba-newspaper[data-page="players"] .nba-register-stat b{
- display:block;color:#3d3226;font:700 17px/1.15 Georgia,serif;
+ display:block;color:#17263a;font:700 17px/1.15 Georgia,serif;
 }
 body.nba-newspaper[data-page="players"] .nba-player-register-empty{
- padding:24px 12px;font:14px Georgia,serif;color:#6f5b47;
- border-top:3px double #594936;border-bottom:3px double #594936;
+ padding:24px 12px;font:14px Georgia,serif;color:#475569;
+ border-top:3px double #334155;border-bottom:3px double #334155;
 }
 body.nba-newspaper[data-page="players"] .depth-star-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:880px){
@@ -769,7 +769,7 @@ body.nba-newspaper[data-page="home"] #app .nba-hero-rating strong{
 }
 body.nba-newspaper[data-page="home"] #app .nba-hero-rating small{
   display:block;
-  color:#75634e;
+  color:#475569;
   font:600 10px/1.2 Georgia,serif;
   white-space:nowrap;
 }
@@ -791,9 +791,9 @@ body.nba-newspaper[data-page="home"] #app .nba-front-stats{
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:0;
   margin:12px 0 17px;
-  background:#f6eedf;
-  border-top:3px double #514739;
-  border-bottom:3px double #514739;
+  background:#f1f5f9;
+  border-top:3px double #334155;
+  border-bottom:3px double #334155;
 }
 body.nba-newspaper[data-page="home"] #app .nba-front-stats .metric{
   display:flex;
@@ -801,20 +801,20 @@ body.nba-newspaper[data-page="home"] #app .nba-front-stats .metric{
   justify-content:center;
   min-width:0;
   padding:12px clamp(8px,1.5vw,18px);
-  border-right:1px solid #baa991;
+  border-right:1px solid #cbd5e1;
   border-bottom:0;
 }
 body.nba-newspaper[data-page="home"] #app .nba-front-stats .metric:last-child{border-right:0}
 body.nba-newspaper[data-page="home"] #app .nba-front-stats .metric b{
   display:block;
-  color:#302c25;
+  color:#17263a;
   font:700 clamp(25px,3vw,38px)/1 Georgia,serif;
   font-variant-numeric:tabular-nums;
 }
 body.nba-newspaper[data-page="home"] #app .nba-front-stats .metric span{
   display:block;
   margin-top:5px;
-  color:#784e3a;
+  color:#475569;
   font:600 10px/1.3 Georgia,serif;
   letter-spacing:.055em;
   text-transform:uppercase;
@@ -888,7 +888,7 @@ body.nba-newspaper[data-page="matchups"] #nba-rabby-games{
 }
 body.nba-newspaper[data-page="matchups"] .rabby-v2-game{
  box-sizing:border-box;overflow:hidden;min-width:0;
- padding:12px;background:#fffdfa;border:1px solid #c7d2cf;
+ padding:12px;background:#ffffff;border:1px solid #c7d2cf;
  border-top:4px solid #175564;box-shadow:0 2px 4px rgba(11,34,40,.06);
 }
 body.nba-newspaper[data-page="matchups"] .rabby-v2-odds{
@@ -903,7 +903,7 @@ body.nba-newspaper[data-page="matchups"] .rabby-v2-odds small{
  color:#697a7d;text-align:center;flex:1;
 }
 body.nba-newspaper[data-page="matchups"] .rabby-v2-prob-bar{
- height:7px;border-radius:2px;background:#bd715a;margin-top:8px;overflow:hidden;
+ height:7px;border-radius:2px;background:#64748b;margin-top:8px;overflow:hidden;
 }
 body.nba-newspaper[data-page="matchups"] .rabby-v2-prob-bar span{
  display:block;height:100%;background:#176f78;margin-left:auto;
@@ -954,7 +954,7 @@ body.nba-newspaper[data-page="matchups"] .rabby-v2-disagreement{
  margin:9px 0;overflow-wrap:break-word;
 }
 body.nba-newspaper[data-page="matchups"] .rabby-v2-disagreement{
- background:#f5eeda;padding:7px;color:#67533d;
+ background:#f1f5f9;padding:7px;color:#475569;
 }
 body.nba-newspaper[data-page="matchups"] .rabby-v2-game-link{
  display:inline-block;color:#145766;font:700 11px/1.4 'DM Sans',Arial,sans-serif;
@@ -1048,10 +1048,10 @@ body.nba-newspaper[data-page="matchups"] .rabby-audit-note{
 }
 
 /* Victorian NBA desk: live score and box-score renderer rather than decorative section. */
-body.nba-newspaper{--paper:#f1e7d5;--ink:#29221b;--line:#baa990;--muted:#695b4a;--teal:#6b3b2d;--orange:#84362c;--white:#fcf7ed;background:var(--paper);font:15px/1.43 Georgia,serif}
-body.nba-newspaper .hero{background:#eee0c5;color:#2b231b;border:5px double #30261d;border-left:0;border-right:0;border-radius:0}
-body.nba-newspaper .hero p{color:#594939}
-body.nba-newspaper .nba-score-rail{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0;border-top:3px double var(--ink);border-bottom:3px double var(--ink);background:#f7efdf}
+body.nba-newspaper{--paper:#f1f5f9;--ink:#17263a;--line:#cbd5e1;--muted:#475569;--teal:#334155;--orange:#84362c;--white:#f8fafc;background:var(--paper);font:15px/1.43 Georgia,serif}
+body.nba-newspaper .hero{background:#e8eef5;color:#17263a;border:5px double #17263a;border-left:0;border-right:0;border-radius:0}
+body.nba-newspaper .hero p{color:#334155}
+body.nba-newspaper .nba-score-rail{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0;border-top:3px double var(--ink);border-bottom:3px double var(--ink);background:#f8fafc}
 body.nba-newspaper .nba-score-rail .score-card{background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;padding:11px}
 body.nba-newspaper .nba-score-rail .score-card.is-live{border-top:3px solid #813429}
 body.nba-newspaper .nba-score-rail .score-card .score-team strong{font:800 22px/1 Georgia,serif}
@@ -1060,9 +1060,9 @@ body.nba-newspaper .nba-leader strong{font:800 26px Georgia,serif}
 body.nba-newspaper .rank-row .rank{font:800 21px Georgia,serif}
 body.nba-newspaper .rank-row .rank-score{font:800 20px Georgia,serif}
 body.nba-newspaper .nba-story h3{font-family:Georgia,serif;letter-spacing:-.025em}
-body.nba-newspaper .nba-table th{font:700 10px Arial,sans-serif;border-bottom:2px solid #29221b}
+body.nba-newspaper .nba-table th{font:700 10px Arial,sans-serif;border-bottom:2px solid #17263a}
 body.nba-newspaper .nba-table td{padding:7px 5px}
-body.nba-newspaper .nba-table tbody tr:hover{background:#e9dac2}
+body.nba-newspaper .nba-table tbody tr:hover{background:#e8eef5}
 body.nba-newspaper .nba-tag{background:transparent;border:1px solid var(--line);border-radius:0;color:#74382e}
 
 
@@ -1070,17 +1070,17 @@ body.nba-newspaper .nba-tag{background:transparent;border:1px solid var(--line);
 .nba-expand-game{overflow:hidden}
 .nba-expand-game>.nba-expand-trigger{display:block;cursor:pointer;list-style:none;position:relative;padding-bottom:4px}
 .nba-expand-game>.nba-expand-trigger::-webkit-details-marker{display:none}
-.nba-expand-game>.nba-expand-trigger::after{content:"＋ DETAILS";display:block;text-align:center;font:700 10px/1.5 Georgia,serif;letter-spacing:.08em;color:#365260;border-top:1px solid #d2c7ae;margin:6px 12px 0;padding:5px}
+.nba-expand-game>.nba-expand-trigger::after{content:"＋ DETAILS";display:block;text-align:center;font:700 10px/1.5 Georgia,serif;letter-spacing:.08em;color:#365260;border-top:1px solid #dbe4ee;margin:6px 12px 0;padding:5px}
 .nba-expand-game[open]>.nba-expand-trigger::after{content:"− CLOSE DETAILS"}
 .nba-expand-game>.nba-expand-trigger:focus-visible{outline:2px solid #234d58;outline-offset:-2px}
-.nba-expand-game>.nba-expand-content{border-top:1px solid #c9bda4;padding:10px 12px 12px;background:#f5f0e5}
-.nba-live-stat-content{display:grid;gap:12px;font:12px/1.4 Georgia,serif;color:#33291d}
-.nba-live-stat-section h4{margin:5px 0 6px;font:700 13px Georgia,serif;border-bottom:1px solid #aa9a7e;padding-bottom:5px}
+.nba-expand-game>.nba-expand-content{border-top:1px solid #dbe4ee;padding:10px 12px 12px;background:#f8fafc}
+.nba-live-stat-content{display:grid;gap:12px;font:12px/1.4 Georgia,serif;color:#17263a}
+.nba-live-stat-section h4{margin:5px 0 6px;font:700 13px Georgia,serif;border-bottom:1px solid #94a3b8;padding-bottom:5px}
 .nba-live-stat-scroll{max-width:100%;overflow-x:auto}
 .nba-live-stat-scroll table{width:100%;border-collapse:collapse;font:11px/1.35 Georgia,serif;font-variant-numeric:tabular-nums}
-.nba-live-stat-scroll th,.nba-live-stat-scroll td{border-bottom:1px solid #d1c4ad;padding:5px 6px;text-align:right;white-space:nowrap}
+.nba-live-stat-scroll th,.nba-live-stat-scroll td{border-bottom:1px solid #dbe4ee;padding:5px 6px;text-align:right;white-space:nowrap}
 .nba-live-stat-scroll th:first-child{text-align:left;max-width:160px;overflow:hidden;text-overflow:ellipsis}
-.nba-live-stat-scroll thead th{font-weight:700;color:#5d4d37}
+.nba-live-stat-scroll thead th{font-weight:700;color:#334155}
 
 .nba-expand-game .nba-game-hint{font:italic 12px Georgia,serif;color:#4c554e;margin:0 0 6px}
 .nba-expand-game[open]{height:auto}
@@ -1091,38 +1091,38 @@ body.nba-newspaper .nba-live-expand{align-self:start;min-height:0}
 body.nba-newspaper .nba-live-expand>.nba-live-expand-trigger{display:block;list-style:none;cursor:pointer}
 body.nba-newspaper .nba-live-expand>.nba-live-expand-trigger::-webkit-details-marker{display:none}
 body.nba-newspaper .nba-live-expand>.nba-live-expand-trigger:focus-visible{outline:2px solid #254e50;outline-offset:3px}
-body.nba-newspaper .nba-live-expand-label{display:block;border-top:1px solid #d5cab5;margin-top:7px;padding-top:5px;text-align:center;font:700 10px/1.3 Georgia,serif;letter-spacing:.06em;color:#5c4c36}
+body.nba-newspaper .nba-live-expand-label{display:block;border-top:1px solid #dbe4ee;margin-top:7px;padding-top:5px;text-align:center;font:700 10px/1.3 Georgia,serif;letter-spacing:.06em;color:#334155}
 body.nba-newspaper .nba-live-expand[open] .nba-live-expand-label{font-size:0}
 body.nba-newspaper .nba-live-expand[open] .nba-live-expand-label::after{content:'CLOSE DETAILS −';font-size:10px}
-body.nba-newspaper .nba-live-expand-body{border-top:1px solid #d2c4a8;padding-top:7px}
-body.nba-newspaper .nba-live-game-link{display:block;text-align:center;margin:9px 0 2px;padding:7px;border:1px solid #b5a98e;font:700 11px Georgia,serif;text-decoration:none;color:#24505b}
-body.nba-newspaper .nba-live-expand-note{font:12px Georgia,serif;color:#675a43;margin:8px 0}
+body.nba-newspaper .nba-live-expand-body{border-top:1px solid #dbe4ee;padding-top:7px}
+body.nba-newspaper .nba-live-game-link{display:block;text-align:center;margin:9px 0 2px;padding:7px;border:1px solid #cbd5e1;font:700 11px Georgia,serif;text-decoration:none;color:#24505b}
+body.nba-newspaper .nba-live-expand-note{font:12px Georgia,serif;color:#475569;margin:8px 0}
 
 /* The NBA chronicle is an editorial page, not a saturated dashboard. */
 body.nba-newspaper .nba-editorial-lead h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-variant:small-caps;letter-spacing:-.025em;line-height:.95;color:#24251f;text-shadow:none}
 body.nba-newspaper .nba-editorial-lead p{color:#47483f;max-width:48ch;font:15px/1.55 Georgia,serif}
-body.nba-newspaper .nba-editorial-lead .eyebrow{color:#5b5547;letter-spacing:.13em}
+body.nba-newspaper .nba-editorial-lead .eyebrow{color:#475569;letter-spacing:.13em}
 body.nba-newspaper .nba-editorial-lead-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
-body.nba-newspaper .nba-editorial-lead-links a{font:700 12px Georgia,serif;color:#373b35;border-bottom:1px solid #71695a;text-decoration:none}
+body.nba-newspaper .nba-editorial-lead-links a{font:700 12px Georgia,serif;color:#373b35;border-bottom:1px solid #475569;text-decoration:none}
 body.nba-newspaper .nba-editorial-lead .hero-art{background:transparent}
-body.nba-newspaper .nba-editorial-lead .hero-team{border-left:1px solid #aaa08c;text-align:center;color:#31342e;text-decoration:none;background:transparent;min-width:0}
+body.nba-newspaper .nba-editorial-lead .hero-team{border-left:1px solid #94a3b8;text-align:center;color:#31342e;text-decoration:none;background:transparent;min-width:0}
 body.nba-newspaper .nba-editorial-lead .hero-team strong{color:#31342e}
-body.nba-newspaper .nba-editorial-lead .hero-team small{color:#545347;white-space:normal}
+body.nba-newspaper .nba-editorial-lead .hero-team small{color:#334155;white-space:normal}
 body.nba-newspaper .panel{background:transparent;border-radius:0;box-shadow:none}
-body.nba-newspaper .panel-head{border-bottom:3px double #6b675a}
+body.nba-newspaper .panel-head{border-bottom:3px double #475569}
 body.nba-newspaper .panel-head h2,body.nba-newspaper .nba-section-band{font-family:Georgia,'Times New Roman',serif;color:#30332e}
-body.nba-newspaper .nba-score-rail .score-card,body.nba-newspaper .nba-live-match{background:#f1ecdf;border-color:#aaa18d;border-top-width:1px;border-radius:0}
-body.nba-newspaper .nba-team-tile,body.nba-newspaper .nba-division-card,body.nba-newspaper .nba-game-card{background:#f4efe4;border-color:#afa592;border-top-width:2px;border-radius:0}
+body.nba-newspaper .nba-score-rail .score-card,body.nba-newspaper .nba-live-match{background:#f1f5f9;border-color:#94a3b8;border-top-width:1px;border-radius:0}
+body.nba-newspaper .nba-team-tile,body.nba-newspaper .nba-division-card,body.nba-newspaper .nba-game-card{background:#f8fafc;border-color:#cbd5e1;border-top-width:2px;border-radius:0}
 body.nba-newspaper .nba-story h3,body.nba-newspaper .nba-story.lead h3{font-family:Georgia,'Times New Roman',serif}
-body.nba-newspaper .nba-note,body.nba-newspaper .nba-empty{background:#ebe5d6;border-left-color:#817766}
+body.nba-newspaper .nba-note,body.nba-newspaper .nba-empty{background:#f1f5f9;border-left-color:#64748b}
 @media(max-width:620px){body.nba-newspaper .nba-editorial-lead .hero-art{grid-template-columns:repeat(2,minmax(0,1fr))}body.nba-newspaper .nba-editorial-lead h1{font-size:clamp(38px,10vw,58px)}body.nba-newspaper .nba-editorial-lead .hero-team{padding:8px 3px}}
 
 /* Shared NBA newspaper table sizing — CBB proportions, no card-stack layout. */
-body.nba-newspaper .nba-home-table{width:100%;border-top:1px solid #6d6554;margin:8px 0 16px}
-body.nba-newspaper .nba-home-row{display:grid;grid-template-columns:23px minmax(0,1fr) 49px 63px;column-gap:7px;align-items:center;border-bottom:1px solid #b7ad98;padding:7px 2px;min-width:0}
-body.nba-newspaper .nba-home-head{background:transparent;font:700 10px/1.2 Georgia,serif;text-transform:uppercase;letter-spacing:.055em;color:#675f53;padding:7px 2px}
+body.nba-newspaper .nba-home-table{width:100%;border-top:1px solid #475569;margin:8px 0 16px}
+body.nba-newspaper .nba-home-row{display:grid;grid-template-columns:23px minmax(0,1fr) 49px 63px;column-gap:7px;align-items:center;border-bottom:1px solid #cbd5e1;padding:7px 2px;min-width:0}
+body.nba-newspaper .nba-home-head{background:transparent;font:700 10px/1.2 Georgia,serif;text-transform:uppercase;letter-spacing:.055em;color:#475569;padding:7px 2px}
 body.nba-newspaper .nba-home-head span:nth-child(n+3){text-align:right}
-body.nba-newspaper .nba-home-position{font:700 14px/1 Georgia,serif;color:#6e4535}
+body.nba-newspaper .nba-home-position{font:700 14px/1 Georgia,serif;color:#334155}
 body.nba-newspaper .nba-home-club{min-width:0}
 body.nba-newspaper .nba-home-club .team-link{display:flex;gap:7px;align-items:center;min-width:0;font:700 13px/1.25 Georgia,serif}
 body.nba-newspaper .nba-home-club .team-link img{width:35px;height:35px;flex:none;object-fit:contain}
@@ -1143,37 +1143,37 @@ body.nba-newspaper .nba-score-rail .ledger26-teams{min-width:0}
 @media(max-width:620px){body.nba-newspaper .nba-score-rail .ledger26-scorebug{grid-template-columns:37px minmax(0,1fr) 77px;--ledger26-crest-size:39px;--ledger26-team-min-height:54px}}
 
 /* RETRO 30: a deliberately narrow, readable six-field Victorian ledger. */
-body.nba-newspaper[data-page="rankings"] .nba-retro-key{display:flex;flex-wrap:wrap;gap:7px 15px;align-items:center;margin:12px 0;color:#544b3d;font:11px/1.35 Georgia,serif}
+body.nba-newspaper[data-page="rankings"] .nba-retro-key{display:flex;flex-wrap:wrap;gap:7px 15px;align-items:center;margin:12px 0;color:#334155;font:11px/1.35 Georgia,serif}
 body.nba-newspaper[data-page="rankings"] .nba-retro-key>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 body.nba-newspaper[data-page="rankings"] .nba-retro-key small{flex-basis:100%;font:10px/1.4 Georgia,serif}
-body.nba-newspaper[data-page="rankings"] .nba-retro-swatch{width:4px;height:14px;display:inline-block;background:#8d8170}
+body.nba-newspaper[data-page="rankings"] .nba-retro-swatch{width:4px;height:14px;display:inline-block;background:#64748b}
 body.nba-newspaper[data-page="rankings"] .nba-retro-swatch.above{background:#67795c}
-body.nba-newspaper[data-page="rankings"] .nba-retro-swatch.below{background:#936859}
-body.nba-newspaper[data-page="rankings"] .nba-retro-table{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;border:1px solid #8c7a5f;border-top:4px double #635442;border-bottom:4px double #635442;background:#f8f2e7}
-body.nba-newspaper[data-page="rankings"] .nba-retro-row{display:grid;box-sizing:border-box;width:100%;min-width:0;grid-template-columns:39px minmax(0,1fr) 83px 82px 86px 60px 80px;align-items:center;gap:7px;padding:8px 13px 8px 8px;color:#30271e;text-decoration:none;border:3px double #9e8566;margin:0 0 7px;background:#f8efdf;font:12px/1.25 Georgia,serif}
-body.nba-newspaper[data-page="rankings"] a.nba-retro-row{background:#f8efdf}
-body.nba-newspaper[data-page="rankings"] a.nba-retro-row:hover{background:#eee6d7}
-body.nba-newspaper[data-page="rankings"] .nba-retro-row.above{border-left-color:#9e8566}
-body.nba-newspaper[data-page="rankings"] .nba-retro-row.below{border-left-color:#9e8566}
+body.nba-newspaper[data-page="rankings"] .nba-retro-swatch.below{background:#64748b}
+body.nba-newspaper[data-page="rankings"] .nba-retro-table{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;border:1px solid #64748b;border-top:4px double #475569;border-bottom:4px double #475569;background:#f8fafc}
+body.nba-newspaper[data-page="rankings"] .nba-retro-row{display:grid;box-sizing:border-box;width:100%;min-width:0;grid-template-columns:39px minmax(0,1fr) 83px 82px 86px 60px 80px;align-items:center;gap:7px;padding:8px 13px 8px 8px;color:#17263a;text-decoration:none;border:3px double #64748b;margin:0 0 7px;background:#f8fafc;font:12px/1.25 Georgia,serif}
+body.nba-newspaper[data-page="rankings"] a.nba-retro-row{background:#f8fafc}
+body.nba-newspaper[data-page="rankings"] a.nba-retro-row:hover{background:#f1f5f9}
+body.nba-newspaper[data-page="rankings"] .nba-retro-row.above{border-left-color:#64748b}
+body.nba-newspaper[data-page="rankings"] .nba-retro-row.below{border-left-color:#64748b}
 body.nba-newspaper[data-page="rankings"] .nba-retro-row:last-child{margin-bottom:0}
-body.nba-newspaper[data-page="rankings"] .nba-retro-header{border-left-color:#655747;background:#f8f2e7!important;font:700 10px/1.2 Georgia,serif;text-transform:uppercase;letter-spacing:.025em}
+body.nba-newspaper[data-page="rankings"] .nba-retro-header{border-left-color:#475569;background:#f8fafc!important;font:700 10px/1.2 Georgia,serif;text-transform:uppercase;letter-spacing:.025em}
 body.nba-newspaper[data-page="rankings"] .nba-retro-header>span:nth-child(n+3){text-align:right}
-body.nba-newspaper[data-page="rankings"] .nba-retro-rank{display:inline-grid;place-items:center;min-width:34px;min-height:34px;padding:3px 4px;background:#713d2b;color:#fff4dd;border:3px double #efdfc4;outline:1px solid #71402e;font:700 14px/1 Georgia,serif}
+body.nba-newspaper[data-page="rankings"] .nba-retro-rank{display:inline-grid;place-items:center;min-width:34px;min-height:34px;padding:3px 4px;background:#334155;color:#f8fafc;border:3px double #e8eef5;outline:1px solid #2563eb;font:700 14px/1 Georgia,serif}
 body.nba-newspaper[data-page="rankings"] .nba-retro-club{display:flex;align-items:center;gap:9px;min-width:0}
 body.nba-newspaper[data-page="rankings"] .nba-retro-club strong{font:700 12px/1.2 Georgia,serif;min-width:0;overflow-wrap:normal}
 body.nba-newspaper[data-page="rankings"] .nba-retro-club img.nba-retro-logo{display:block;box-sizing:border-box;position:static;grid-area:auto;flex:none;width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;aspect-ratio:1/1;object-fit:contain;border-radius:50%;vertical-align:middle;transform:none}
 body.nba-newspaper[data-page="rankings"] .nba-retro-record b{display:block;font:700 15px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
-body.nba-newspaper[data-page="rankings"] .nba-retro-change{font-weight:600;color:#554d42;font-variant-numeric:tabular-nums}
-body.nba-newspaper[data-page="rankings"] .nba-retro-header{border-bottom:2px solid #7d6d54;letter-spacing:.065em}
+body.nba-newspaper[data-page="rankings"] .nba-retro-change{font-weight:600;color:#334155;font-variant-numeric:tabular-nums}
+body.nba-newspaper[data-page="rankings"] .nba-retro-header{border-bottom:2px solid #64748b;letter-spacing:.065em}
 body.nba-newspaper[data-page="rankings"] .nba-retro-row>span:nth-child(n+3){min-width:0}
 
 body.nba-newspaper[data-page="rankings"] .nba-retro-record,body.nba-newspaper[data-page="rankings"] .nba-retro-elo,body.nba-newspaper[data-page="rankings"] .nba-retro-change{text-align:right;font-variant-numeric:tabular-nums}
-body.nba-newspaper[data-page="rankings"] .nba-retro-record small{display:block;color:#554b3d;font:600 12px/1.4 Georgia,serif}
+body.nba-newspaper[data-page="rankings"] .nba-retro-record small{display:block;color:#334155;font:600 12px/1.4 Georgia,serif}
 body.nba-newspaper[data-page="rankings"] .nba-retro-elo{font-weight:700;font-size:14px}
 body.nba-newspaper[data-page="rankings"] .nba-retro-recent{text-align:right;white-space:nowrap}
 body.nba-newspaper[data-page="rankings"] .nba-retro-recent i{display:inline-block;font:700 10px Georgia,serif;font-style:normal;padding:0 1px}
 body.nba-newspaper[data-page="rankings"] .nba-retro-recent i.win{color:#4d664a}
-body.nba-newspaper[data-page="rankings"] .nba-retro-recent i.loss{color:#8b5448}
+body.nba-newspaper[data-page="rankings"] .nba-retro-recent i.loss{color:#475569}
 @media(max-width:720px){
 body.nba-newspaper[data-page="rankings"] .nba-retro-row{grid-template-columns:31px minmax(0,1fr) 51px 48px 58px;gap:4px;padding:7px 9px 7px 5px;font-size:10px}
 body.nba-newspaper[data-page="rankings"] .nba-retro-header>span:nth-child(n+6),body.nba-newspaper[data-page="rankings"] .nba-retro-change,body.nba-newspaper[data-page="rankings"] .nba-retro-recent{display:none}
@@ -1196,12 +1196,12 @@ body.nba-newspaper[data-page="rankings"] .nba-retro-header>span:nth-child(4){tex
 
 /* 2026-11-07: Compact RETRO rows; retain the engraved square rank numbers declared above. */
 body.nba-newspaper[data-page="rankings"] .nba-retro-table{
-  padding:8px;background:#f7f0e3;border:3px double #8b785b;
+  padding:8px;background:#f8fafc;border:3px double #64748b;
 }
 body.nba-newspaper[data-page="rankings"] .nba-retro-row:not(.nba-retro-header){
   margin:0 0 7px;padding:9px 12px;
-  border:1px solid #b4a185;outline:1px solid #e6d8bd;outline-offset:-4px;
-  background:#fbf6eb;min-height:66px;
+  border:1px solid #94a3b8;outline:1px solid #e8eef5;outline-offset:-4px;
+  background:#f8fafc;min-height:66px;
 }
 body.nba-newspaper[data-page="rankings"] .nba-retro-row:not(.nba-retro-header) .nba-retro-club{
   min-width:0;gap:10px;
@@ -1215,8 +1215,8 @@ body.nba-newspaper[data-page="rankings"] .nba-retro-row:not(.nba-retro-header) .
   font-size:13px;line-height:1.25;
 }
 body.nba-newspaper[data-page="rankings"] .nba-retro-header{
-  margin-bottom:8px;border:0;border-bottom:3px double #8c785e;
-  padding:9px 12px;background:#eae0cc!important;
+  margin-bottom:8px;border:0;border-bottom:3px double #64748b;
+  padding:9px 12px;background:#e8eef5!important;
 }
 @media(max-width:720px){
  body.nba-newspaper[data-page="rankings"] .nba-retro-table{padding:5px}

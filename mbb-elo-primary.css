@@ -1,67 +1,67 @@
 /* The Power Index — native Victorian newspaper presentation.
    Keep RETRO model, selectors, refresh, and the shared logo renderer untouched. */
-.cbb-elo-wrap{max-width:1320px;margin:auto;padding:18px clamp(12px,2.7vw,34px) 55px;color:#2e271f;font-family:Georgia,"Times New Roman",serif}
+.cbb-elo-wrap{max-width:1320px;margin:auto;padding:18px clamp(12px,2.7vw,34px) 55px;color:#17263a;font-family:Georgia,"Times New Roman",serif}
 .cbb-elo-wrap *, .cbb-elo-wrap *::before,.cbb-elo-wrap *::after{box-sizing:border-box}
-.cbb-elo-wrap .eyebrow{font:700 10px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#754c35;margin:6px 0 10px}
-.cbb-elo-title{font:normal clamp(37px,4.8vw,67px)/.99 Georgia,serif;letter-spacing:-.045em;color:#2b241c;margin:9px 0 13px;text-wrap:balance}
-.cbb-elo-intro{max-width:950px;color:#534737;font:15px/1.55 Georgia,serif;margin:0 0 16px}
-.cbb-elo-metrics{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;padding:10px 1px;margin:17px 0;border-block:4px double #51412e;background:transparent}
-.cbb-elo-metrics strong{padding:0;background:transparent;color:#36281d;border-radius:0;font:700 11px/1.5 Arial,sans-serif;letter-spacing:1.4px}
-.cbb-elo-metrics span{font:12px/1.5 Georgia,serif;color:#6c5946}
+.cbb-elo-wrap .eyebrow{font:700 10px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#334155;margin:6px 0 10px}
+.cbb-elo-title{font:normal clamp(37px,4.8vw,67px)/.99 Georgia,serif;letter-spacing:-.045em;color:#17263a;margin:9px 0 13px;text-wrap:balance}
+.cbb-elo-intro{max-width:950px;color:#334155;font:15px/1.55 Georgia,serif;margin:0 0 16px}
+.cbb-elo-metrics{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;padding:10px 1px;margin:17px 0;border-block:4px double #334155;background:transparent}
+.cbb-elo-metrics strong{padding:0;background:transparent;color:#17263a;border-radius:0;font:700 11px/1.5 Arial,sans-serif;letter-spacing:1.4px}
+.cbb-elo-metrics span{font:12px/1.5 Georgia,serif;color:#475569}
 .cbb-elo-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.85fr);gap:16px;margin:18px 0 25px;align-items:start}
-.cbb-elo-card{min-width:0;padding:19px 20px 22px;border:3px double #867057;background:#f6ecda;box-shadow:inset 0 0 0 2px #fbf3e6}
-.cbb-elo-card h2{font:normal small-caps clamp(23px,2.4vw,33px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 11px;padding:0 0 11px;color:#2d261f;border-bottom:3px double #64503d}
-.cbb-elo-card .note{font:13px/1.5 Georgia,serif;color:#6b5a48;margin:8px 0 15px}
-.cbb-elo-power{display:flex;gap:12px;align-items:center;border:3px double #8a7458;padding:10px 12px;text-decoration:none;color:#33271d;min-height:66px;background:#f8efdf;margin:0 0 8px;box-shadow:inset 0 0 0 2px #fdf6e9}
+.cbb-elo-card{min-width:0;padding:19px 20px 22px;border:3px double #64748b;background:#f1f5f9;box-shadow:inset 0 0 0 2px #f8fafc}
+.cbb-elo-card h2{font:normal small-caps clamp(23px,2.4vw,33px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 11px;padding:0 0 11px;color:#17263a;border-bottom:3px double #334155}
+.cbb-elo-card .note{font:13px/1.5 Georgia,serif;color:#475569;margin:8px 0 15px}
+.cbb-elo-power{display:flex;gap:12px;align-items:center;border:3px double #64748b;padding:10px 12px;text-decoration:none;color:#17263a;min-height:66px;background:#f8fafc;margin:0 0 8px;box-shadow:inset 0 0 0 2px #f8fafc}
 .cbb-elo-power:last-child{margin-bottom:0}
-.cbb-elo-power:hover,.cbb-elo-power:focus-visible{background:#ecdec7}
+.cbb-elo-power:hover,.cbb-elo-power:focus-visible{background:#e8eef5}
 .cbb-elo-power .cbb-elo-power-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font:16px/1.2 Georgia,serif}
-.cbb-elo-power .cbb-elo-power-name small{font:11px/1.4 Georgia,serif;color:#73604c}
-.cbb-elo-power>b{font:normal 19px/1 Georgia,serif;color:#3b3026;font-variant-numeric:tabular-nums;white-space:nowrap}
-.cbb-elo-rank{display:inline-grid;place-items:center;min-width:39px;min-height:37px;padding:4px 5px;border:3px double #efdfc4;outline:1px solid #71402e;outline-offset:0;background:#713d2b;color:#fff4dd;font:700 19px/1 Georgia,serif;white-space:nowrap;text-align:center;font-variant-numeric:lining-nums}
+.cbb-elo-power .cbb-elo-power-name small{font:11px/1.4 Georgia,serif;color:#475569}
+.cbb-elo-power>b{font:normal 19px/1 Georgia,serif;color:#17263a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbb-elo-rank{display:inline-grid;place-items:center;min-width:39px;min-height:37px;padding:4px 5px;border:3px double #e8eef5;outline:1px solid #2563eb;outline-offset:0;background:#334155;color:#f8fafc;font:700 19px/1 Georgia,serif;white-space:nowrap;text-align:center;font-variant-numeric:lining-nums}
 .cbb-elo-crest{display:inline-grid;place-items:center;position:relative;width:43px;height:43px;min-width:43px;aspect-ratio:1;border:0;border-radius:50%;background:transparent;overflow:visible}
 .cbb-elo-crest img{position:static;width:100%;height:100%;aspect-ratio:1;object-fit:contain;z-index:2}
 .cbb-elo-crest i{font:700 11px Georgia,serif;color:#695744;font-style:normal}
-.cbb-elo-preseason{padding:22px 7px;color:#3b3127;font:20px/1.4 Georgia,serif}
-.cbb-elo-preseason p{font:14px/1.6 Georgia,serif;color:#635340;margin:12px 0}
+.cbb-elo-preseason{padding:22px 7px;color:#17263a;font:20px/1.4 Georgia,serif}
+.cbb-elo-preseason p{font:14px/1.6 Georgia,serif;color:#475569;margin:12px 0}
 .cbb-elo-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:17px 0 9px}
-.cbb-elo-controls label,.cbb-matchup-form label{display:flex;flex-direction:column;gap:7px;color:#584331;font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
-.cbb-elo-controls input,.cbb-elo-controls select,.cbb-matchup-form select{width:100%;background:#fffaf1;border:1px solid #9d8c71;color:#30271d;border-radius:0;padding:10px 12px;font:15px Georgia,serif;min-height:44px;max-width:100%;letter-spacing:normal;text-transform:none}
-.cbb-elo-controls input:focus-visible,.cbb-elo-controls select:focus-visible,.cbb-matchup-form select:focus-visible{outline:2px solid #865634;outline-offset:2px}
+.cbb-elo-controls label,.cbb-matchup-form label{display:flex;flex-direction:column;gap:7px;color:#334155;font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.cbb-elo-controls input,.cbb-elo-controls select,.cbb-matchup-form select{width:100%;background:#ffffff;border:1px solid #94a3b8;color:#17263a;border-radius:0;padding:10px 12px;font:15px Georgia,serif;min-height:44px;max-width:100%;letter-spacing:normal;text-transform:none}
+.cbb-elo-controls input:focus-visible,.cbb-elo-controls select:focus-visible,.cbb-matchup-form select:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .cbb-elo-controls label:first-child{flex:2 1 240px}
 .cbb-elo-controls label:nth-child(2){flex:1 1 185px}
-.cbb-elo-scroller{border-block:4px double #554431;overflow-x:auto;border-radius:0}
+.cbb-elo-scroller{border-block:4px double #334155;overflow-x:auto;border-radius:0}
 .cbb-elo-table{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:0;font-variant-numeric:tabular-nums}
-.cbb-elo-table th{background:transparent;color:#594631;text-transform:uppercase;letter-spacing:1px;text-align:left;padding:12px 9px 10px;border-bottom:2px solid #614e38;font:700 10px/1.3 Arial,sans-serif}
+.cbb-elo-table th{background:transparent;color:#334155;text-transform:uppercase;letter-spacing:1px;text-align:left;padding:12px 9px 10px;border-bottom:2px solid #334155;font:700 10px/1.3 Arial,sans-serif}
 .cbb-elo-table th.num,.cbb-elo-table td.num{text-align:right}
-.cbb-elo-table td{padding:11px 9px;border-top:3px double #9c8667;border-bottom:3px double #9c8667;background:#f8efdf;font:14px/1.35 Georgia,serif;color:#392f25;vertical-align:middle}
-.cbb-elo-table td:first-child{border-left:3px double #9c8667}
-.cbb-elo-table td:last-child{border-right:3px double #9c8667}
-.cbb-elo-table td.cbb-elo-rank{display:table-cell;min-width:0;min-height:0;border-right:1px solid #bfaa8c;border-radius:0;background:#ecdbc0;font:normal 18px/1 Georgia,serif;text-align:center;color:#553d29}.cbb-elo-table td.cbb-elo-rank .victorian-number{margin:auto}
-.cbb-elo-table tbody tr:hover td{background:#eedfc6}
+.cbb-elo-table td{padding:11px 9px;border-top:3px double #64748b;border-bottom:3px double #64748b;background:#f8fafc;font:14px/1.35 Georgia,serif;color:#17263a;vertical-align:middle}
+.cbb-elo-table td:first-child{border-left:3px double #64748b}
+.cbb-elo-table td:last-child{border-right:3px double #64748b}
+.cbb-elo-table td.cbb-elo-rank{display:table-cell;min-width:0;min-height:0;border-right:1px solid #cbd5e1;border-radius:0;background:#e8eef5;font:normal 18px/1 Georgia,serif;text-align:center;color:#334155}.cbb-elo-table td.cbb-elo-rank .victorian-number{margin:auto}
+.cbb-elo-table tbody tr:hover td{background:#e8eef5}
 .cbb-elo-table tbody tr:nth-child(even){background:transparent}
 .cbb-elo-table tbody tr:hover{background:transparent}
-.cbb-elo-school{display:flex;align-items:center;gap:11px;color:#33271d;text-decoration:none;font:15px/1.2 Georgia,serif;min-width:0}
+.cbb-elo-school{display:flex;align-items:center;gap:11px;color:#17263a;text-decoration:none;font:15px/1.2 Georgia,serif;min-width:0}
 .cbb-elo-school:hover{text-decoration:underline}
 .cbb-elo-school img{flex:0 0 auto}
 .cbb-elo-pos{color:#536543;font-weight:normal}
-.cbb-elo-neg{color:#8a4b3d;font-weight:normal}
-.cbb-elo-flat{color:#8b806f}
+.cbb-elo-neg{color:#475569;font-weight:normal}
+.cbb-elo-flat{color:#64748b}
 .cbb-matchup-form{display:flex;flex-direction:column;gap:13px}
-.cbb-matchup-meter{height:9px;overflow:hidden;border-radius:0;background:#9e6857;margin:16px 0;border:1px solid #705746}
+.cbb-matchup-meter{height:9px;overflow:hidden;border-radius:0;background:#64748b;margin:16px 0;border:1px solid #475569}
 .cbb-matchup-meter span{display:block;background:#6c7760;height:100%}
 .cbb-matchup-sides{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:13px/1.35 Georgia,serif}
-.cbb-matchup-sides b{font:normal 22px Georgia,serif;color:#30271d}
-.cbb-matchup-result p{font:12px/1.55 Georgia,serif;color:#665544}
-.cbb-elo-count{font:12px/1.5 Georgia,serif;color:#725c46;margin:11px 0}
-.cbb-rating-tabs{display:flex;gap:0;flex-wrap:wrap;margin:20px 0 8px;border-block:3px double #68523c}
-.cbb-rating-tabs button{font:700 12px Georgia,serif;border:0;border-right:1px solid #baa98f;border-radius:0;background:transparent;color:#493a2a;padding:12px 17px;cursor:pointer}
-.cbb-rating-tabs button.active,.cbb-rating-tabs button[aria-selected="true"]{background:#493a2a;color:#f7ecdc}
-.cbb-rating-tabs button:focus-visible{outline:2px solid #805735;outline-offset:2px}
-.cbb-rating-source{color:#655240;font:12px Georgia,serif;margin-bottom:18px}
+.cbb-matchup-sides b{font:normal 22px Georgia,serif;color:#17263a}
+.cbb-matchup-result p{font:12px/1.55 Georgia,serif;color:#475569}
+.cbb-elo-count{font:12px/1.5 Georgia,serif;color:#475569;margin:11px 0}
+.cbb-rating-tabs{display:flex;gap:0;flex-wrap:wrap;margin:20px 0 8px;border-block:3px double #475569}
+.cbb-rating-tabs button{font:700 12px Georgia,serif;border:0;border-right:1px solid #cbd5e1;border-radius:0;background:transparent;color:#334155;padding:12px 17px;cursor:pointer}
+.cbb-rating-tabs button.active,.cbb-rating-tabs button[aria-selected="true"]{background:#334155;color:#f1f5f9}
+.cbb-rating-tabs button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.cbb-rating-source{color:#334155;font:12px Georgia,serif;margin-bottom:18px}
 #cbb-retro-content[hidden],#cbb-external-content[hidden]{display:none!important}
 #cbb-external-content{margin-top:20px;min-height:210px}
-#cbb-external-content a{font-weight:normal;color:#65422e}
+#cbb-external-content a{font-weight:normal;color:#334155}
 @media(max-width:900px){.cbb-elo-grid{grid-template-columns:1fr}.cbb-elo-wrap{padding-top:12px}.cbb-elo-card{padding:15px}}
 @media(max-width:650px){
 .cbb-elo-title{font-size:clamp(34px,9vw,47px)}.cbb-elo-intro{font-size:14px}
@@ -77,8 +77,8 @@
 }
 
 /* Actual square badges within the national register's place column */
-.cbb-elo-table td.cbb-elo-rank{background:#f8efdf;color:#553d29}
-.cbb-elo-table td.cbb-elo-rank .victorian-number{display:inline-grid;place-items:center;min-width:34px;min-height:34px;padding:3px 4px;background:#713d2b;border:3px double #efdfc4;outline:1px solid #71402e;color:#fff4dd;font:700 14px/1 Georgia,serif;white-space:nowrap}
+.cbb-elo-table td.cbb-elo-rank{background:#f8fafc;color:#334155}
+.cbb-elo-table td.cbb-elo-rank .victorian-number{display:inline-grid;place-items:center;min-width:34px;min-height:34px;padding:3px 4px;background:#334155;border:3px double #e8eef5;outline:1px solid #2563eb;color:#f8fafc;font:700 14px/1 Georgia,serif;white-space:nowrap}
 @media(max-width:650px){.cbb-elo-table td.cbb-elo-rank .victorian-number{min-width:26px;min-height:28px;font-size:11px;padding:2px}}
 
 /* Compact PLACE boxes: reserve only the badge's actual width, not a wide empty cell. */
@@ -97,10 +97,10 @@
 @media(max-width:650px){.cbb-elo-table th:nth-child(1),.cbb-elo-table td:nth-child(1){width:16%}.cbb-elo-table th:nth-child(2){width:44%}.cbb-elo-table td.cbb-elo-rank{padding:5px 2px}.cbb-elo-table td.cbb-elo-rank .victorian-number{box-sizing:border-box;width:100%;max-width:40px;min-width:0;min-height:32px;padding:3px 1px;font-size:11px;white-space:nowrap}}
 
 /* One frame per team only: the PLACE badge is already its own ornament. */
-.cbb-elo-table td.cbb-elo-rank{border-left:3px double #9c8667;border-right:0!important;background:#f8efdf!important;box-shadow:none!important;outline:0!important}
-.cbb-elo-table td.cbb-elo-rank .victorian-number{outline:1px solid #71402e}
+.cbb-elo-table td.cbb-elo-rank{border-left:3px double #64748b;border-right:0!important;background:#f8fafc!important;box-shadow:none!important;outline:0!important}
+.cbb-elo-table td.cbb-elo-rank .victorian-number{outline:1px solid #2563eb}
 
-.cbb-elo-power .cbb-overall-record{margin-left:auto;text-align:right;font:normal 18px/1.2 Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:5px}.cbb-overall-record small{font:700 10px Arial,sans-serif;letter-spacing:.08em;color:#75604a}.cbb-power-retro{font-weight:bold!important;color:#543829!important}.cbb-mobile-stat-label{display:none}
+.cbb-elo-power .cbb-overall-record{margin-left:auto;text-align:right;font:normal 18px/1.2 Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:5px}.cbb-overall-record small{font:700 10px Arial,sans-serif;letter-spacing:.08em;color:#475569}.cbb-power-retro{font-weight:bold!important;color:#334155!important}.cbb-mobile-stat-label{display:none}
 
 /* Ranking artwork stays in the one shared two-ring mark; no image-size clamp. */
 .cbb-elo-school .cbb-elo-school-title{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -132,7 +132,7 @@
  .cbb-elo-table{display:block;border-spacing:0;table-layout:auto}
  .cbb-elo-table thead{display:none}
  .cbb-elo-table tbody{display:block}
- .cbb-elo-table tbody tr{display:grid;grid-template-columns:48px minmax(0,1fr) 108px;grid-template-rows:auto auto;column-gap:8px;row-gap:0;margin:9px 0;border:3px double #9c8667;background:#f8efdf;padding:9px 8px;min-width:0;align-items:center}
+ .cbb-elo-table tbody tr{display:grid;grid-template-columns:48px minmax(0,1fr) 108px;grid-template-rows:auto auto;column-gap:8px;row-gap:0;margin:9px 0;border:3px double #64748b;background:#f8fafc;padding:9px 8px;min-width:0;align-items:center}
  .cbb-elo-table tbody tr>td{display:block;border:0!important;background:transparent!important;padding:3px 0;font-size:14px;overflow-wrap:normal}
  .cbb-elo-table tbody tr>td:nth-child(1){grid-column:1;grid-row:1 / 3;align-self:center;width:48px!important}
  .cbb-elo-table tbody tr>td:nth-child(2){grid-column:2 / 4;grid-row:1;min-width:0}
@@ -143,7 +143,7 @@
  .cbb-elo-table .cbb-elo-school-title{min-width:0;overflow-wrap:break-word}
  .cbb-elo-table .cbb-elo-record{white-space:nowrap;font-size:13px}
  .cbb-elo-table .cbb-elo-rating b{font-size:16px}
- .cbb-mobile-stat-label{display:inline;font:700 9px Arial,sans-serif;letter-spacing:.04em;color:#735b46}
+ .cbb-mobile-stat-label{display:inline;font:700 9px Arial,sans-serif;letter-spacing:.04em;color:#475569}
  .cbb-elo-mobile-delta{font-size:11px}
  .cbb-elo-power{display:grid;grid-template-columns:37px 78px minmax(0,1fr);gap:7px;padding:9px 7px;min-height:100px}
  .cbb-elo-power>.mbb-mark{grid-column:2;grid-row:1 / 3}

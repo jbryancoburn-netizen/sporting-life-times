@@ -3,23 +3,23 @@ body.edition-interior .nba-paper-layout{display:grid;grid-template-columns:minma
 body.edition-interior .nba-paper-layout .nba-paper-column,
 body.edition-interior .nba-paper-layout .hub-feature{min-width:0;max-width:100%}
 body.edition-interior #nba-news-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-body.edition-interior #nba-news-grid .nba-news-item{min-width:0;border-top:1px solid #d3cdc4;padding:12px 0}
-body.edition-interior #nba-news-grid .nba-news-lead{grid-column:1/-1;border-top:3px solid #403b34;padding-top:14px}
+body.edition-interior #nba-news-grid .nba-news-item{min-width:0;border-top:1px solid #dbe4ee;padding:12px 0}
+body.edition-interior #nba-news-grid .nba-news-lead{grid-column:1/-1;border-top:3px solid #334155;padding-top:14px}
 body.edition-interior #nba-news-grid .nba-news-lead h3{font:700 clamp(22px,2.2vw,32px)/1.15 Georgia,serif;max-width:100%;overflow-wrap:break-word}
 body.edition-interior #nba-news-grid .nba-news-item h3{font:600 17px/1.27 Georgia,serif;overflow-wrap:break-word}
-body.edition-interior #nba-news-grid .nba-news-summary{font:13px/1.48 Georgia,serif;color:#5a544c}
-body.edition-interior #nba-news-grid .nba-more-stories{grid-column:1/-1;border-top:2px solid #403b34;padding:10px 0}
+body.edition-interior #nba-news-grid .nba-news-summary{font:13px/1.48 Georgia,serif;color:#334155}
+body.edition-interior #nba-news-grid .nba-more-stories{grid-column:1/-1;border-top:2px solid #334155;padding:10px 0}
 body.edition-interior #nba-news-grid .nba-more-stories summary{cursor:pointer;font:700 12px Georgia,serif}
 body.edition-interior #nba-news-grid .nba-more-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 body.edition-interior #nba-conference-standings .nba-divisions{display:grid;grid-template-columns:1fr;gap:14px;align-content:start}
 body.edition-interior #nba-conference-standings .nba-division{min-width:0;min-height:0;height:auto;margin:0}
-body.edition-interior #nba-conference-standings .nba-division h3{margin:0 0 7px;padding-top:7px;border-top:2px solid #51483d;font:700 15px Georgia,serif}
+body.edition-interior #nba-conference-standings .nba-division h3{margin:0 0 7px;padding-top:7px;border-top:2px solid #334155;font:700 15px Georgia,serif}
 body.edition-interior #nba-conference-standings table{width:100%;border-collapse:collapse}
 body.edition-interior #nba-conference-standings .nba-mini-table th,
 body.edition-interior #nba-conference-standings .nba-mini-table td{font-size:11px!important;padding:5px 4px!important}
 body.edition-interior #nba-results-rail{display:grid;grid-template-columns:1fr;gap:8px;max-height:none;overflow:visible}
-body.edition-interior #nba-results-rail .nba-scorebug{margin:0;background:#faf8f3;border:1px solid #d1c9bd;border-radius:3px;min-width:0}
-body.edition-interior #nba-rabby-today{background:#f7f4ed;border:1px solid #c9c1b5;border-top:3px solid #403b34;padding:14px}
+body.edition-interior #nba-results-rail .nba-scorebug{margin:0;background:#ffffff;border:1px solid #dbe4ee;border-radius:3px;min-width:0}
+body.edition-interior #nba-rabby-today{background:#f8fafc;border:1px solid #dbe4ee;border-top:3px solid #334155;padding:14px}
 body.edition-interior .nba-paper-layout .nba-current-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:1100px){
  body.edition-interior .nba-paper-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -54,8 +54,8 @@ body.edition-interior .nba-paper-layout .nba-current-table-wrap{max-width:100%;o
 
 
 /* Compact editorial leaderboard: ranked, information-dense, no tall empty cards. */
-.nba-leaderboard{display:grid;gap:0;border-top:1px solid #d9d7d0}
-.nba-leaderboard .nba-leader-compact{display:grid!important;grid-template-columns:32px minmax(0,1fr) 76px;gap:8px 10px;align-items:center;padding:12px 8px 10px!important;margin:0!important;min-height:0!important;border:0!important;border-bottom:1px solid #dedbd3!important;border-left:3px solid var(--leader-team)!important;background:transparent!important;box-shadow:none!important}
+.nba-leaderboard{display:grid;gap:0;border-top:1px solid #e8eef5}
+.nba-leaderboard .nba-leader-compact{display:grid!important;grid-template-columns:32px minmax(0,1fr) 76px;gap:8px 10px;align-items:center;padding:12px 8px 10px!important;margin:0!important;min-height:0!important;border:0!important;border-bottom:1px solid #e8eef5!important;border-left:3px solid var(--leader-team)!important;background:transparent!important;box-shadow:none!important}
 .nba-leader-compact .nba-leader-place{font:700 19px Georgia,serif;color:#8d938f;text-align:center}
 .nba-leader-compact .nba-leader-identity{min-width:0;display:flex;flex-direction:column;gap:2px}
 .nba-leader-compact .nba-leader-identity>b{font-size:15px;line-height:1.2}
@@ -65,6 +65,6 @@ body.edition-interior .nba-paper-layout .nba-current-table-wrap{max-width:100%;o
 .nba-leader-compact .nba-leader-output{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
 .nba-leader-compact .nba-leader-output strong{font:700 29px/1 Georgia,serif;color:#092b3c}
 .nba-leader-compact .nba-leader-output span{font:700 9px/1.5 Arial,sans-serif;letter-spacing:.06em;color:#60727a}
-.nba-leader-compact .nba-leader-meter{grid-column:2/4;height:4px;background:#e7e5df;border-radius:4px;overflow:hidden}
+.nba-leader-compact .nba-leader-meter{grid-column:2/4;height:4px;background:#f1f5f9;border-radius:4px;overflow:hidden}
 .nba-leader-compact .nba-leader-meter span{display:block;height:100%;background:var(--leader-team);border-radius:4px}
 @media(max-width:420px){.nba-leaderboard .nba-leader-compact{grid-template-columns:25px minmax(0,1fr) 66px;gap:7px}.nba-leader-compact .nba-leader-output strong{font-size:25px}}

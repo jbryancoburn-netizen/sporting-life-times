@@ -1,9 +1,9 @@
 :root {
   color-scheme: light;
-  --paper: #f8f2e6;
-  --ink: #271e19;
-  --muted: #66574a;
-  --rule: #cbbba6;
+  --paper: #f8fafc;
+  --ink: #17263a;
+  --muted: #475569;
+  --rule: #dbe4ee;
   --red: #772a2e;
   background: var(--paper);
   color: var(--ink);
@@ -31,7 +31,7 @@ h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.03; }
 select, input, button {
   color: var(--ink);
   font: inherit;
-  background: #fffaf1;
+  background: #ffffff;
   border: 1px solid var(--rule);
   padding: .4rem .55rem;
   min-height: 2.35rem;
@@ -46,8 +46,8 @@ button[disabled] { cursor: default; opacity: .55; }
 table { width: 100%; border-collapse: collapse; font-size: .94rem; font-variant-numeric: tabular-nums; }
 th, td { text-align: right; padding: .45rem .6rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 th:nth-child(2), td:nth-child(2), #compare-table th:first-child { text-align: left; }
-thead th { background: #eadcca; }
-tbody tr:nth-child(even) { background: #f1e8d8; }
+thead th { background: #e8eef5; }
+tbody tr:nth-child(even) { background: #f1f5f9; }
 tbody tr:last-child > * { border-bottom: 0; }
 th button { min-height: 0; padding: 0; background: transparent; border: 0; text-decoration: underline; text-underline-offset: .17em; font-weight: bold; }
 th[aria-sort] button { color: var(--red); }

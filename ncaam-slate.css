@@ -8,7 +8,7 @@ button,input{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c48135;outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sl-skip{position:absolute;top:-200px;left:16px;padding:10px;background:white;z-index:99}
 .sl-skip:focus{top:10px}
@@ -19,20 +19,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c481
 .sl-masthead a:hover{text-decoration:none}
 .sl-masthead i{font-weight:400;font-style:italic}
 .sl-masthead>span{display:block;font:800 10px/1.4 'DM Sans',sans-serif;letter-spacing:.38em;margin-top:7px}
-.sl-nav{display:flex;align-items:center;gap:28px;padding:13px 8px;background:var(--sl-ink);color:#fffaf0;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#75878c var(--sl-ink);border-bottom:3px solid var(--sl-gold)}
+.sl-nav{display:flex;align-items:center;gap:28px;padding:13px 8px;background:var(--sl-ink);color:#ffffff;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;scrollbar-color:#75878c var(--sl-ink);border-bottom:3px solid var(--sl-gold)}
 .sl-nav a{flex:0 0 auto;font:600 14px/1.3 Inter, system-ui, sans-serif;padding:2px 0}
-.sl-nav a[aria-current]{color:#e7bd70;border-bottom:2px solid #e7bd70}
-.sl-eyebrow{font:800 10px/1.5 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#81643a}
+.sl-nav a[aria-current]{color:#dbe4ee;border-bottom:2px solid #dbe4ee}
+.sl-eyebrow{font:800 10px/1.5 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#475569}
 .sl-toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 2px;border-bottom:1px solid var(--sl-line)}
 .sl-day-controls{display:flex;align-items:center;gap:12px;min-width:0}
 .sl-day-controls>button{border:1px solid #c3c9c5;background:transparent;width:38px;height:38px;line-height:1;color:var(--sl-ink);font-size:28px}
 .sl-day-controls>button:hover{background:white}
 .sl-day-picker{display:flex;align-items:center;justify-content:center;gap:10px;position:relative;min-width:0;padding:6px 11px;min-height:42px;border:1px solid #c3c9c5;background:#ffffff;font:clamp(16px,2.4vw,22px)/1.2 Inter, system-ui, sans-serif;cursor:pointer}
 .sl-day-picker :is(#sl-date,#el-date-label){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sl-date-caret{font:700 13px/1 Inter, system-ui, sans-serif;flex:0 0 auto;color:#725936}
+.sl-date-caret{font:700 13px/1 Inter, system-ui, sans-serif;flex:0 0 auto;color:#475569}
 .sl-day-picker input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:2}
 .sl-day-picker input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
-.sl-day-picker:focus-within{outline:3px solid #c48135;outline-offset:2px}
+.sl-day-picker:focus-within{outline:3px solid #2563eb;outline-offset:2px}
 .sl-edition{display:flex;border:1px solid var(--sl-ink);flex:0 0 auto}
 .sl-edition a{font:800 11px/1.3 'DM Sans',sans-serif;letter-spacing:.09em;padding:12px 20px}
 .sl-edition a.is-active{color:white;background:var(--sl-ink)}
@@ -59,7 +59,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c481
 .sl-method{border-top:1px solid var(--sl-ink);border-bottom:1px solid #b5c0b9;padding:27px 8px 30px;margin:34px 0 45px;display:grid;grid-template-columns:.7fr 1fr 1fr;gap:25px;align-items:start}
 .sl-method h2{font:37px/1.1 Inter, system-ui, sans-serif;margin:9px 0}
 .sl-method p{font-size:12px;color:#5e7176;line-height:1.65}
-.sl-method a{color:#765c2b;border-bottom:1px solid #2563eb;font-weight:800;align-self:start}
+.sl-method a{color:#475569;border-bottom:1px solid #2563eb;font-weight:800;align-self:start}
 .sl-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0 30px;border-top:1px solid #b3c0bc;font:800 10px/1.35 'DM Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .sl-footer a{color:#5c6b6b}
 .sl-noscript{margin:25px;background:#fff;padding:20px}
@@ -265,17 +265,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c481
 /* The bulb assembly inherits the verified team primary already bound on
    each scorebug row. Amber=win, recessed unlit=loss on every school. */
 .sl-ledger-page .ledger26-team .ledger26-form{
- border-color:color-mix(in srgb,var(--ledger26-school,#594631) 60%,#fff2d3 40%);
+ border-color:color-mix(in srgb,var(--ledger26-school,#594631) 60%,#f8fafc 40%);
  background:linear-gradient(180deg,
-  color-mix(in srgb,var(--ledger26-school,#594631) 78%,#fff6e5 22%),
-  color-mix(in srgb,var(--ledger26-school,#594631) 78%,#15110e 22%));
+  color-mix(in srgb,var(--ledger26-school,#594631) 78%,#f8fafc 22%),
+  color-mix(in srgb,var(--ledger26-school,#594631) 78%,#0f172a 22%));
  box-shadow:inset 0 1px 2px #0007,0 1px 0 #ffffff38;
 }
 .sl-ledger-page .ledger26-team .ledger26-form-l{
- border-color:color-mix(in srgb,var(--ledger26-school,#594631) 55%,#16120e 45%);
+ border-color:color-mix(in srgb,var(--ledger26-school,#594631) 55%,#0f172a 45%);
  background:radial-gradient(circle at 36% 30%,
-  color-mix(in srgb,var(--ledger26-school,#594631) 55%,#9b8b76 45%),
-  color-mix(in srgb,var(--ledger26-school,#594631) 40%,#17120f 60%) 58%,#17130f);
+  color-mix(in srgb,var(--ledger26-school,#594631) 55%,#94a3b8 45%),
+  color-mix(in srgb,var(--ledger26-school,#594631) 40%,#0f172a 60%) 58%,#0f172a);
  box-shadow:inset 0 2px 3px #000a,0 0 0 1px #0005;
 }
 
@@ -286,13 +286,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c481
  .sl-ledger-page .ledger26-card .ledger26-retro-receipt{
   grid-column:1/-1;
   display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
-  padding:6px 10px;border-top:1px solid #a68b66;
-  background:#ede0c9;color:#3b2c20;
+  padding:6px 10px;border-top:1px solid #94a3b8;
+  background:#e8eef5;color:#17263a;
   font:700 10px/1.3 Inter, system-ui, sans-serif;
   text-align:center;font-variant-numeric:tabular-nums;
  }
  .sl-ledger-page .ledger26-card .ledger26-retro-receipt strong{
-  color:#803b28;letter-spacing:.06em;font-size:9px;
+  color:#334155;letter-spacing:.06em;font-size:9px;
  }
  .sl-ledger-page .ledger26-card .ledger26-scout{
   display:flex;align-items:center;flex-wrap:wrap;

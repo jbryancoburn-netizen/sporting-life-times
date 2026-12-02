@@ -2,7 +2,7 @@
    Scoped to the existing gamefile. Team hues come from each game ledger.
    No new logo shells, data feeds, refresh jobs or score projections. */
 body.nfl-paper[data-page="game"] .nfl-feature-v10{
-  --nfl-ink:#17242c;--nfl-paper-cream:#f8f5ed;
+  --nfl-ink:#17242c;--nfl-paper-cream:#f8fafc;
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-chart,
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-story-model,
@@ -64,7 +64,7 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
 }
 .nfl-paper[data-page="game"] .nfl-live-scoring-footer{
   display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:9px 0;border-top:1px solid #c9c6bc;
+  padding:9px 0;border-top:1px solid #dbe4ee;
   font:800 10px/1.35 Arial,sans-serif;letter-spacing:.10em;color:#5a6668;
 }
 .nfl-paper[data-page="game"] .nfl-live-scoring-footer strong{
@@ -73,7 +73,7 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
 }
 .nfl-paper[data-page="game"] .nfl-score-live-preview{
   margin:8px 0 0;padding:18px 1px;
-  border-top:1px solid #d4d0c7;
+  border-top:1px solid #dbe4ee;
 }
 .nfl-paper[data-page="game"] .nfl-score-live-copy strong{
   display:block;font:900 11px Arial,sans-serif;letter-spacing:.13em;color:#21323b;
@@ -98,11 +98,11 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-story-model{
   position:relative;margin:10px calc(-1 * var(--nfl-page-gutter)) 28px;
   padding:23px var(--nfl-page-gutter) 25px;
-  background:#eae8e0;border-top:0;border-bottom:1px solid #d1cdc2;
+  background:#f1f5f9;border-top:0;border-bottom:1px solid #dbe4ee;
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-story-model:before{
   content:"";display:block;height:5px;position:absolute;top:0;left:0;right:0;
-  background:linear-gradient(90deg,var(--nfl-story-away) 0 48%,#f8f5ed 48% 52%,var(--nfl-story-home) 52% 100%);
+  background:linear-gradient(90deg,var(--nfl-story-away) 0 48%,#f8fafc 48% 52%,var(--nfl-story-home) 52% 100%);
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-section-label{
   color:#283b43;letter-spacing:.12em;font-size:10px;
@@ -141,7 +141,7 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-prob-band{
   display:flex;gap:3px;width:100%;height:11px;margin:13px 0 0;overflow:hidden;
-  background:#c9c8c0;
+  background:#dbe4ee;
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-prob-band .away{
   display:block;background:var(--nfl-story-away);min-width:0;
@@ -165,7 +165,7 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-elo-matchup em{
   font:900 10px Arial,sans-serif;font-style:normal;letter-spacing:.06em;
-  padding:4px 5px;background:#f8f5ee;border-left:3px solid;
+  padding:4px 5px;background:#f8fafc;border-left:3px solid;
 }
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-elo-matchup .away{
   border-color:var(--nfl-story-away);
@@ -240,7 +240,7 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-live-metric[data-metric="possessionTime"] .nfl-live-metric-values b{
   font-size:clamp(19px,2.1vw,25px);letter-spacing:-.055em;
 }
-.nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-live-play b{color:#eee2d5}
+.nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-live-play b{color:#f1f5f9}
 .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-live-play.is-scoring{
   border-left:3px solid var(--nfl-story-home-secondary);
   padding-left:9px;
@@ -275,7 +275,7 @@ body.nfl-paper[data-page="game"] .nfl-feature-v10{
  }
  .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-model-elo>div{
    padding:0 0 12px!important;
-   border-left:0!important;border-bottom:1px solid #c9c7bd;
+   border-left:0!important;border-bottom:1px solid #dbe4ee;
  }
  .nfl-paper[data-page="game"] .nfl-feature-v10 .nfl-feature-model-elo>div:last-child{
    border-bottom:0;

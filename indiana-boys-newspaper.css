@@ -1,14 +1,14 @@
 :root {
-  --paper-rule: #9b876c;
-  --paper-ink: #3d3025;
-  --paper-panel: #fbf5e8;
+  --paper-rule: #94a3b8;
+  --paper-ink: #17263a;
+  --paper-panel: #f8fafc;
   --edition-red: #672d25;
 }
 
 main > header {
   padding: .85rem clamp(.35rem, 2vw, 2rem) 1rem;
   border-block: 5px double var(--paper-ink);
-  background: radial-gradient(ellipse at 50% 12%, #fff9ec, #ebddc5);
+  background: radial-gradient(ellipse at 50% 12%, #ffffff, #e8eef5);
 }
 
 .paper-name {
@@ -61,10 +61,10 @@ main > header {
 .directory h2, .edition-sidebar h2, .team-desk h2 { margin: .1rem 0 .55rem; }
 .directory .filters { padding: 0 0 .65rem; margin-bottom: .75rem; }
 .directory .filters label { flex-basis: 8rem; }
-.directory #status { color: #594638; font-size: .88rem; margin-bottom: .65rem; }
+.directory #status { color: #334155; font-size: .88rem; margin-bottom: .65rem; }
 .directory tbody a.school-identity { font-weight: bold; }
 .directory .number:last-child { font-weight: bold; color: var(--edition-red); }
-.directory tbody tr:hover { background: #e9d8bb; }
+.directory tbody tr:hover { background: #e8eef5; }
 .schedule-panel > label { margin-bottom: .65rem; }
 .schedule-panel table { font-size: .9rem; }
 .schedule-panel td:nth-child(4) { white-space: nowrap; }
@@ -79,7 +79,7 @@ body[data-view="team"] #masthead-title .crest-large { width: clamp(5rem, 17vw, 9
 .team-desk { grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); }
 .team-desk > div { min-width: 0; }
 .school-facts dl { margin: 0; }
-.school-facts dt { border-top: 1px solid #cbbda7; padding-top: .5rem; font-size: .82rem; color: #594638; }
+.school-facts dt { border-top: 1px solid #dbe4ee; padding-top: .5rem; font-size: .82rem; color: #334155; }
 .school-facts dd { margin: .16rem 0 .5rem; font-size: 1.1rem; font-weight: bold; }
 .schedule-source { font-size: .88rem; }
 
@@ -90,7 +90,7 @@ body[data-view="team"] #masthead-title .crest-large { width: clamp(5rem, 17vw, 9
   .team-desk { grid-template-columns: minmax(0, 1fr); }
   .school-facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem .7rem; }
   .school-facts dt { grid-column: 1; }
-  .school-facts dd { grid-column: 2; margin: 0; border-top: 1px solid #cbbda7; padding-top: .4rem; }
+  .school-facts dd { grid-column: 2; margin: 0; border-top: 1px solid #dbe4ee; padding-top: .4rem; }
   .edition-nav { column-gap: .85rem; font-size: .85rem; }
   .schedule-panel table { font-size: .83rem; }
 }

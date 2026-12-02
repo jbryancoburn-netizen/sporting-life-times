@@ -3,7 +3,7 @@
 .cs-match-breadcrumb,.cs-match-links{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;font:700 .75rem Arial,sans-serif;border-bottom:1px solid #c7d0d6;padding:.6rem 0}
 .cs-match-breadcrumb a,.cs-match-links a{color:#365b73!important}
 .cs-match-breadcrumb span{margin-left:auto;color:#7c878b}
-.cs-match-eyebrow{font:700 .69rem Arial,sans-serif;letter-spacing:.12em;color:#815c36;padding:1.4rem 0 .7rem}
+.cs-match-eyebrow{font:700 .69rem Arial,sans-serif;letter-spacing:.12em;color:#475569;padding:1.4rem 0 .7rem}
 .cs-match-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.6fr) minmax(0,1fr);gap:1rem;align-items:center;border-top:5px solid #20394e;border-bottom:2px solid #c1cdd3;background:#f5f8f9;padding:clamp(1.1rem,3vw,2rem)}
 .cs-match-school{display:flex;flex-direction:column;gap:.45rem;align-items:center;text-align:center;min-width:0}
 .cs-match-school>a{font:700 clamp(1.12rem,2.2vw,1.7rem)/1.1 Georgia,serif;text-decoration:none!important;color:#213d51!important;overflow-wrap:anywhere}
@@ -12,7 +12,7 @@
 .cs-match-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .cs-match-badge.has-image{background:transparent;color:transparent}
 .cs-match-badge.has-image img{background:transparent}
-.cs-match-score{text-align:center}.cs-match-score strong{font:700 clamp(2rem,5vw,4.5rem) Georgia,serif;color:#152b3e;white-space:nowrap}.cs-match-score span{display:block;font:700 .65rem Arial,sans-serif;letter-spacing:.07em;color:#8a6b48;margin:.45rem 0}
+.cs-match-score{text-align:center}.cs-match-score strong{font:700 clamp(2rem,5vw,4.5rem) Georgia,serif;color:#152b3e;white-space:nowrap}.cs-match-score span{display:block;font:700 .65rem Arial,sans-serif;letter-spacing:.07em;color:#64748b;margin:.45rem 0}
 .cs-match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,3rem);margin-top:1.1rem}
 .cs-match-panel{padding:.65rem 0 1.2rem;margin:.5rem 0;border-top:3px solid #2b4658}
 .cs-match-panel h2{font:700 1.18rem Georgia,serif;margin:.25rem 0 .9rem;color:#1c3547}
@@ -24,7 +24,7 @@
 .cs-pregame{margin-top:1.5rem}
 .cs-match-prob{display:flex;width:100%;height:18px;background:#e3e8eb;overflow:hidden;margin:1rem 0}
 .cs-match-prob i{display:block;height:100%}
-.cs-match-prob-home{background:#416e84}.cs-match-prob-draw{background:#b5a47c}.cs-match-prob-away{background:#53658c}
+.cs-match-prob-home{background:#416e84}.cs-match-prob-draw{background:#cbd5e1}.cs-match-prob-away{background:#53658c}
 .cs-match-prob-labels,.cs-match-estimates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
 .cs-match-estimates{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.9rem}
 .cs-match-prob-labels .cs-match-fact,.cs-match-estimates .cs-match-fact{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem}
@@ -49,7 +49,7 @@
 .cs-form-group>a{font:700 .81rem Arial,sans-serif;color:#254f65!important;text-decoration:none!important;flex:1;min-width:110px}
 .cs-form-results{display:flex;gap:.3rem}
 .cs-form-pill{width:29px;height:29px;display:grid;place-items:center;color:#fff!important;font:800 .72rem Arial,sans-serif;text-decoration:none!important}
-.cs-form-w{background:#367653}.cs-form-d{background:#9d8751}.cs-form-l{background:#ae5d52}
+.cs-form-w{background:#367653}.cs-form-d{background:#64748b}.cs-form-l{background:#ae5d52}
 .cs-form-group>small{font:.66rem Arial,sans-serif;color:#74858e}
 
 /* Two-ring NCAA soccer match-center badge, never text printed over school artwork. */
