@@ -256,6 +256,11 @@ jobs:
         run: |
           python scripts/publish_college_soccer_dynamic.py --offline
           python scripts/score_college_soccer_forecasts.py --archive data/college-soccer-prospective-v2.json --output data/college-soccer-forecast-scores-v2.json
+      - name: Include both CBB efficiency snapshots in the full newspaper
+        run: |
+          python3 scripts/build_cbb_game_impact.py
+          python3 scripts/build_cbb_retro_efficiency.py
+          python3 scripts/verify_cbb_efficiency_publication.py
       - name: Add current source revision and Pages marker
         run: |
           git rev-parse HEAD > pages-build-sha.txt
@@ -270,6 +275,10 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: ncaa-soccer-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify both public RETRO efficiency snapshots
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/verify_cbb_efficiency_publication.py --public-url "$PAGE_URL"
       - name: Verify live newspaper HTML, JS, CSS and Elo data bytes
         run: python scripts/check_college_soccer_publication.py --attempts 15 --delay 10
       - name: Verify live matchup draw probabilities and archive

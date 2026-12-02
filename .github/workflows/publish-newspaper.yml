@@ -15,6 +15,9 @@ on:
       - 'scripts/stage_pages_artifact.py'
       - 'scripts/build_cbb_player_rankings.py'
       - 'scripts/build_cbb_game_impact.py'
+      - 'scripts/build_cbb_retro_efficiency.py'
+      - 'scripts/verify_cbb_efficiency_publication.py'
+      - 'tests/test_cbb_efficiency_publication.py'
       - 'data/nba-*.json'
       - 'data/indiana-boys-crests*.json'
       - 'data/indiana-boys-crest-colors.json'
@@ -406,10 +409,11 @@ jobs:
       - name: Backfill verified CBB Game Impact box scores
         run: python3 scripts/build_cbb_game_impact.py
       - name: Build RETRO offensive and defensive efficiency
-        continue-on-error: true
         run: |
           python3 -m unittest discover -s tests -p test_cbb_retro_efficiency.py
           python3 scripts/build_cbb_retro_efficiency.py
+          python3 -m unittest discover -s tests -p test_cbb_efficiency_publication.py
+          python3 scripts/verify_cbb_efficiency_publication.py
       - name: Refresh official forecast accuracy against current reader-edition finals
         run: |
           python3 scripts/retro_spread_accuracy.py
@@ -426,6 +430,10 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           timeout: 1200000
+      - name: Verify both public RETRO efficiency snapshots
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: python3 scripts/verify_cbb_efficiency_publication.py --root _pages_site --public-url "$PAGE_URL"
       - name: Verify public AP and Coaches poll data and ranking views
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
