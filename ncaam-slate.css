@@ -504,6 +504,8 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
 
 /* Team-owned scoring leads use one flexible line inside each live pill. */
 .sl-ledger-page .ledger26-card .ledger26-teams[data-team-leads]{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-column:1/-1!important;
  grid-template-rows:auto auto!important;
 }
 .sl-ledger-page .ledger26-team-leads{
