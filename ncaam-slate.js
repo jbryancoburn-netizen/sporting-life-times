@@ -230,6 +230,21 @@ function dedupeFixtures(games){
  }
  return chosen;
 }
+// A fresh fixture can arrive before the published women’s schedule catches up.
+ // Use the same validated model, only before tipoff and with two rated teams.
+function fillWomenForecast(g,home,away,calibration,published,now=Date.now()){
+ if(g.phase!=='upcoming'||g.kind==='exhibition'||!g.timed||
+    !Number.isFinite(Date.parse(g.date))||Date.parse(g.date)<=now||
+    Number.isFinite(g.projectedHomeMargin)||
+    /cancel|postpon|suspend|delay|disput|source conflict|review/i.test(String(g.status||'')))return g;
+ const venue=g.neutral===true?'neutral':g.site_verified===true?'verified-home':'unverified';
+ const prediction=globalThis.WBBRetroForecast?.forecast(home,away,venue,calibration,published);
+ if(!prediction?.calibrated||!Number.isFinite(prediction.projected_home_margin))return g;
+ return {...g,probability:prediction.home_probability,
+  projectedHomeMargin:prediction.projected_home_margin,
+  projectedHomeScore:prediction.projected_home_score,projectedAwayScore:prediction.projected_away_score,
+  forecastStatus:'HISTORICAL_HOLDOUT_VALIDATED'};
+}
 function normalizeWomen(rows,rankings,crossList,calibration=null){
   const cross=new Map((crossList?.teams||[]).map(t=>[String(t.espn_id),t]));
   const rating=new Map((rankings?.rankings||[]).map(t=>[String(t.team_id),t]));
@@ -1231,7 +1246,8 @@ const broadcastPairKey=(gender,day,a,b)=>gender+'|'+day+'|'+[String(a),String(b)
  const broadcaster=(official?.day===g.day?official.network:'')||broadcastByDate.get(g.day)?.get(String(g.id));
  const cached=publishedBroadcasts.get(broadcastPairKey(women?'women':'men',g.day,g.away.id,g.home.id));
  const confirmedTime=confirmedTipoffsByDate.get(g.day)?.get(String(g.id));
- return enrichGameLocation({...g,broadcast:broadcaster||g.broadcast||cached||'',date:g.timed?g.date:(confirmedTime||g.date),timed:g.timed||Boolean(confirmedTime)},site);
+ const game=enrichGameLocation({...g,broadcast:broadcaster||g.broadcast||cached||'',date:g.timed?g.date:(confirmedTime||g.date),timed:g.timed||Boolean(confirmedTime)},site);
+ return women?fillWomenForecast(game,rankOf(game.home,ratings,true),rankOf(game.away,ratings,true),scoreCalibration,retroPublished):game;
 });
 
 function addCardExtras(shown){
@@ -1583,5 +1599,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,start};
+return{sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,start};
 });

@@ -407,3 +407,21 @@ for(const [club,palette] of Object.entries(euroClubs)){
  assert.doesNotMatch(final,/ledger26-final-desk|ledger26-favorite-spread/);
  assert.equal((final.match(/data-ledger-retro-change=/g)||[]).length,2);
 }
+
+// Fresh women’s schedules can get a certified pregame line, never a backfill.
+{
+ require('../wbb-retro-forecast.js');
+ const data=json('data/ncaaw-2026-27-retro-primary.json');
+ const cal=json('data/ncaaw-score-calibration.json');
+ const [home,away]=[data.rankings[0],data.rankings[100]];
+ const now=Date.parse('2026-12-02T20:00:00Z');
+ const game={phase:'upcoming',timed:true,date:'2026-12-02T23:00:00Z',neutral:true};
+ const attach=(v=game,c=cal)=>slate.fillWomenForecast(v,home,away,c,data,now);
+ assert.ok(attach().projectedHomeMargin>0);
+ assert.equal(attach().forecastStatus,'HISTORICAL_HOLDOUT_VALIDATED');
+ assert.equal(attach(game,null),game);
+ for(const change of [{phase:'live'},{timed:false},{date:'2026-12-02T16:00:00Z'},
+  {status:'POSTPONED'},{projectedHomeMargin:-4.5}]){
+  const fixture={...game,...change};assert.equal(attach(fixture),fixture);
+ }
+}
