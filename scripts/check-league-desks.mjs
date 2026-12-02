@@ -9,18 +9,21 @@ assert(index.includes('id="league-search"'),'directory search missing');
 assert(css.includes('@media(max-width:650px)'),'mobile layout missing');
 const found=[...index.matchAll(/class="league-directory-link" href="([^"]+\.html)"/g)].map(m=>m[1]);
 assert.equal(new Set(found).size,found.length,'duplicate desk links');
-assert(found.length>=35,'the broader sports directory is incomplete');
-const basketball=['nba.html','euroleague.html','nbl.html','bbl.html'];
-const pro=index.match(/<h2>Professional Basketball<\/h2>([\s\S]*?)<\/section>/)?.[1]||'';
-const proLinks=[...pro.matchAll(/href="([^"]+\.html)"/g)].map(m=>m[1]);
-assert.deepEqual(proLinks,basketball,'professional basketball must list exactly the four approved desks');
+const expected=[
+ ['nba','euroleague','nbl','bbl','ncaam','d2-mens-basketball','d2-womens-basketball','d3-mens-basketball','d3-womens-basketball'],
+ ['nfl','cfl','college-football','fcs-football','d2-football','d3-football'],
+ ['mlb','college-baseball'],
+ ['nhl','ahl','echl','college-hockey'],
+ ['epl','english-championship','mls','champions-league','europa-league','conference-league','college-soccer']
+].flat().map(slug=>slug+'.html');
+assert.deepEqual(found,expected,'the curated Sports Desks links or department order changed');
 for(const page of found){
  assert(fs.existsSync(page),'missing dedicated page: '+page);
  const html=read(page);
- assert(html.includes('THE SPORTING LIFE')||html.includes('The Sporting Life')||html.includes('SPORTING LIFE AND TIMES')||html.includes('Sporting Life and Times'),'masthead missing: '+page);
+ assert(/sporting life/i.test(html),'masthead missing: '+page);
  // DIII newspapers use a complete inter-division nav linking the main front page,
  // not the later, post-overhaul sports.html return chip.
- assert(html.includes('sports.html')||
+ assert(html.includes('sports.html')||html.includes('cbb-edition-navigation.js')||
    (['d3-mens-basketball.html','d3-womens-basketball.html'].includes(page)&&html.includes('index.html')),
    'return navigation missing: '+page);
  if(page==='college-soccer.html'){
@@ -37,6 +40,9 @@ for(const page of found){
   assert(html.includes('d3-basketball.css'),'DIII newspaper stylesheet missing: '+page);
   for(const id of ['game-grid','elo-board','team-directory','conference-board'])
    assert(html.includes('id="'+id+'"'),'DIII desk '+id+' missing: '+page);
+ }else if(page==='ncaam.html'){
+  assert(html.includes('cbb-edition-navigation.js'),'college basketball edition navigation missing');
+  assert(html.includes('chronicle-main'),'college basketball Chronicle missing');
  }else if(page==='nfl.html'){
   assert(/nfl-edition(?:-v3)?\.js/.test(html),'NFL edition loader missing');
   assert(html.includes('id="nfl-app"'),'NFL edition mount missing');
@@ -45,8 +51,8 @@ for(const page of found){
   assert(html.includes('league-desks.js'),'shared data loader missing: '+page);
  }
  if(page==='college-football.html'){
-  assert(html.includes('cfb-desk.js') || html.includes('cfb-newspaper.js'),'College football newspaper loader missing');
-  assert(html.includes('id="ratings"'),'College football ratings section missing');
+  assert(html.includes('cfb-front-page.js'),'College football newspaper loader missing');
+  assert(html.includes('href="cfb-rankings.html"'),'College football ratings section missing');
  }
  if(page==='college-basketball.html'){
   assert(html.includes('mbb-newspaper.js'),'College basketball newspaper loader missing');
@@ -57,7 +63,7 @@ for(const page of found){
   assert(html.includes('standings-panel'),'EuroLeague standings panel missing');
  }
 }
-for(const page of ['euroleague.html','nbl.html','college-basketball.html','nfl.html','mlb.html','nhl.html','champions-league.html'])assert(found.includes(page),'important league absent: '+page);
+for(const page of ['euroleague.html','nbl.html','ncaam.html','nfl.html','mlb.html','nhl.html','champions-league.html'])assert(found.includes(page),'important league absent: '+page);
 const scores=JSON.parse(read('multi_scoreboards.json'));for(const l of scores.leagues){
  const escaped=JSON.stringify(l.league).slice(1,-1);
  assert(js.includes(escaped),'published scoreboard league not mapped to desk: '+l.league);

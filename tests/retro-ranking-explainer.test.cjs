@@ -15,26 +15,26 @@ test('ranking explanations use verified events and 160-pass fitted model instead
   assert(details.games.every(g=>g.expected>=0&&g.expected<=1&&g.movWeight>=1&&Number.isFinite(g.fitSignal)));
   assert.equal(data.parameters.passes,160);
   const rendered=explainer.render(team,data);
-  assert.match(rendered,/Why #/);
-  assert.match(rendered,/AVG OPP RETRO/);
-  assert.match(rendered,/AVG MARGIN/);
-  assert.match(rendered,/DAILY Δ/);
-  assert.match(rendered,/LAST 5/);
+  assert.match(rendered,/Why is .+ #/);
+  assert.match(rendered,/OPP. STRENGTH/);
+  assert.match(rendered,/AVG. POINT MARGIN/);
+  assert.match(rendered,/RATING CHANGE/);
+  assert.match(rendered,/RECENT RESULTS/);
   const metrics=explainer.cardMetrics(team,data);
   assert.equal(metrics.games,count);
   assert(metrics.avgOpponent>0&&Number.isFinite(metrics.avgMargin));
-  assert.match(rendered,/current fitted ratings/);
-  assert.match(rendered,/not individual Elo-point additions/);
+  assert.match(rendered,/today.s ratings/);
+  assert.match(rendered,/not<\/strong> the number of rating points/);
   assert(!rendered.includes('Starting RETRO'));
  }
 });
 test('analysis is available only on RETRO and ranking cards keep original logos and other polls',()=>{
  const page=fs.readFileSync('ncaam-rankings.html','utf8');
- assert.match(page,/full&&window.SLTRetroExplainer/);
+ assert.match(page,/k==='retro'&&window.SLTRetroExplainer/);
  assert.match(page,/rank-table-wrap--retro/);
  assert.match(page,/schoolLogo\(t\)/);
  assert.match(page,/rank-explanation/);
- assert.match(page,/retro-ranking-explainer\.js\?v=20261115-compact-metrics/);
- assert.match(page,/rank-quick-stats/);
+ assert.match(page,/retro-ranking-explainer\.js\?v=[A-Za-z0-9-]+/);
+ assert.match(fs.readFileSync('retro-ranking-explainer.js','utf8'),/rank-quick-stats/);
  assert.match(page,/rank-retro-edition/);
 });

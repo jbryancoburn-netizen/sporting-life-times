@@ -34,7 +34,8 @@ test('wrong gender, wrong opponent and date never receive university court evide
  assert.equal(api.verifiedHomeCourts({...manifest,games:[{...row,sources:row.sources.slice(0,2)}]}).size,0);
 });
 test('women home-court source reaches newspaper and team pages with cache version',()=>{
- const team=fs.readFileSync('ncaaw-team.html','utf8'),front=fs.readFileSync('college-basketball-gender.js','utf8');
+ const team=fs.readFileSync('wbb-team-newspaper.js','utf8'),front=fs.readFileSync('college-basketball-gender.js','utf8');
+ assert.match(fs.readFileSync('ncaaw-team.html','utf8'),/wbb-team-newspaper\.js\?v=/);
  assert.match(team,/correctedHome\(g,homeProof,id\)/);
  assert.match(front,/correctedHome\(g,homeProof\)/);
  assert.match(front,/Home court confirmed/);

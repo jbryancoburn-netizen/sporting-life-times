@@ -13,9 +13,13 @@
   <script>
     const previous = new URLSearchParams(location.search);
     const ledger = new URL('ncaam-slate.html', location.href);
-    for (const key of ['gender', 'game']) {
+    for (const key of ['gender', 'game', 'view']) {
       if (previous.has(key)) ledger.searchParams.set(key, previous.get(key));
     }
+    if (!previous.has('game') && !previous.has('date') && !previous.has('day') && !previous.has('view')) {
+      ledger.searchParams.set('view', 'live');
+    }
+    ledger.hash = location.hash || '';
     const date = previous.get('date') || previous.get('day');
     if (date) ledger.searchParams.set('date', date);
     document.getElementById('ledger-link').href = ledger.href;
