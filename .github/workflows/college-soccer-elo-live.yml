@@ -226,11 +226,14 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT_NAME: ncaa-soccer-pages-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -266,15 +269,22 @@ jobs:
           git rev-parse HEAD > pages-build-sha.txt
           touch .nojekyll
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload-pages
+        uses: actions/upload-pages-artifact@v3
         with:
           path: .
-          name: ncaa-soccer-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
+      - name: Confirm Pages bundle is ready
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload-pages.outputs.artifact_id }}
+        run: python3 scripts/wait_for_pages_artifact.py
       - name: Publish edition via GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: ncaa-soccer-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
       - name: Verify both public RETRO efficiency snapshots
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
