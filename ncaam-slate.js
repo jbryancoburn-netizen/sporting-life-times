@@ -989,7 +989,7 @@ function ledgerConferenceRecord(t,g){
  const started=p.conference_wins+p.conference_losses>0||[...ratings.values()].some(r=>r.conference===p.conference&&Number(r.conference_wins||0)+Number(r.conference_losses||0)>0);
  return official||started?p.conference_wins+'–'+p.conference_losses:null;
 }
-const ledgerScorebug=g=>{
+const ledgerScorebug=(g,captureDetails)=>{
  // A single first-party scorebug renderer serves both basketball desks.
  // A post-tipoff forecast must come from the immutable pregame archive.
  const matchedHistoricalForecast=g.phase==='upcoming'?null:archivedPregame(g);
@@ -1052,7 +1052,7 @@ const ledgerScorebug=g=>{
  return window.SLTBasketballScorebug?.render({
   gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
-  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true,
+  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, captureDetails,
   date:g.day,tipoff:formatClock(g),venue:g.venue||'',network:g.broadcast||'',suppressPress:true,
   suppressMonogram:true,suppressTipoffFallback:true,
   historicalForecast:matchedHistoricalForecast,
@@ -1093,6 +1093,8 @@ function card(original,featured,opened=false,broadcastOpened=false){
  const g=currentScore(original);
  const external=g.kind==='exhibition';
  const rivalry=rivalryFor(g);
+ let forecastDetails='';
+ const scorebug=ledgerScorebug(g,markup=>{forecastDetails=markup;});
  const source=external?(g.evidence==='secondary'?'Published secondary result':'University / cited result'):
    g.phase==='final'?(g.evidence==='final-source'?'Attributed final':'Reported final'):
    g.phase==='live'?'Live scoreboard':'Sourced fixture + RETRO';
@@ -1103,15 +1105,16 @@ function card(original,featured,opened=false,broadcastOpened=false){
    broadcastStrip(g,broadcastOpened)+
    '<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" data-gender="'+(women?'women':'men')+'" data-home-id="'+esc(g.home.canonical||'')+'" data-away-id="'+esc(g.away.canonical||'')+'" data-home-name="'+esc(g.home.name)+'" data-away-name="'+esc(g.away.name)+'"'+(opened?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(g.away.name)+' at '+esc(g.home.name)+' game details">'+
-   ledgerScorebug(g)+'<span class="ledger26-instruction">OPEN GAME DETAILS <span aria-hidden="true">+</span></span></summary>'+
+   scorebug+'<span class="ledger26-lean-open" aria-hidden="true">Gamefile ›</span></summary>'+
    '<div class="ledger26-expanded">'+
+   (forecastDetails?'<div class="ledger26-forecast-details">'+forecastDetails+'</div>':'')+
    '<div class="sl-game-footer ledger26-links"><span>'+esc(source)+'</span>'+
    (external&&/^https:\/\/[^\s"'<>]+$/.test(g.sourceURL||'')?
      '<a class="sl-details" href="'+esc(g.sourceURL)+'" target="_blank" rel="noopener noreferrer">Cited exhibition result ↗</a>':'')+
    '</div>'+
    (external?'<p class="slt-gf-missing">Exhibition results are recorded separately from official RETRO ratings. Full statistical feeds may not be available.</p>':
      '<div class="sl-inline-gamefile ledger26-gamefile" data-inline-game-id="'+esc(g.id)+'"></div>')+
-   '</div></details>'+(g.phase==='live'&&!external?'<div class="sl-live-preview" data-ledger-preview hidden></div>':'')+'</article>';
+   '</div></details></article>';
 }
 function gamefileRetroMovement(g,request){
  const subject=request?{...g,day:request.day,phase:'final',kind:'regular',status:'',away:{},home:{},retroDailyOnly:true}:g;
@@ -1234,20 +1237,11 @@ const broadcastPairKey=(gender,day,a,b)=>gender+'|'+day+'|'+[String(a),String(b)
 function addCardExtras(shown){
  const cards=[...document.querySelectorAll('#sl-games > .sl-game')];
  const gender=women?'women':'men';
- let liveRequests=0;
  shown.forEach((original,i)=>{
   const g=currentScore(original),card=cards[i];
   const radio=card?.querySelector('[data-ledger-radio]');
   if(radio&&window.SLTRadioCalendar)void window.SLTRadioCalendar.mountGame(radio,g,gender);
-  const preview=card?.querySelector('[data-ledger-preview]');
-  const detail=window.SLTInlineGamefile;
-  if(!preview||!detail?.livePreview||!validId(g.id)||liveRequests>=6)return;
-  liveRequests++;
-  detail.getSummary(g,women,false).then(raw=>{
-   if(!preview.isConnected)return;
-   const markup=detail.livePreview(raw,g);
-   if(markup){preview.innerHTML=markup;preview.hidden=false;}
-  });
+
  });
 }
 // Use only certified results before the slate date, so today's finals cannot
@@ -1546,6 +1540,16 @@ document.getElementById('sl-search').addEventListener('input',e=>{search=e.targe
 document.getElementById('sl-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;limit=initialLimit;render()});
 document.getElementById('sl-more').addEventListener('click',()=>{limit+=18;render()});
 document.getElementById('sl-reload').addEventListener('click',()=>{void refresh();void refreshBroadcasts(selected,true);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVenues(selected,true)});
+// A missing image must not turn a conference action into a broken icon.
+document.getElementById('sl-games').addEventListener('error',event=>{
+ const img=event.target;
+ if(!img.matches?.('.ledger26-conference-mark'))return;
+ const link=img.closest('a.ledger26-conference-link');
+ if(!link)return;
+ const marks=window.SLTConferenceMarks;
+ const label=marks?.buttonLabel?.(marks.keyForLogo(img.src));
+ if(label)link.dataset.conferenceFallback=label;
+},true);
 document.getElementById('sl-games').addEventListener('click',e=>{
  const button=e.target.closest?.('[data-slt-ledger-press-open]');
  if(button){
