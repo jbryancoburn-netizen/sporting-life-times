@@ -13,7 +13,7 @@ const conferenceLogos={
   "Coastal Athletic Association":["Coastal Athletic Association", "coastal"],
   "Conference USA":["Conference USA", "conference_usa"],
   "Ivy League":["Ivy League", "ivy"],
-  "Metro":["Metro Conference", "metro"],
+  "Metro":["Metro Atlantic Athletic Conference", "maac"],
   "Mid-American":["Mid-American Conference", "mid_american"],
   "Mid-Eastern Athletic":["Mid-Eastern Athletic Conference", "meac"],
   "Missouri Valley":["Missouri Valley Conference", "missouri_valley"],
@@ -34,15 +34,28 @@ const conferenceLogos={
   "Summit League":["Summit League", "summit_league"],
   "American":["American Conference", "american"],
 };
-const conferenceAliases={"ACC": "Atlantic Coast", "AAC": "American", "ASUN": "Atlantic Sun", "CAA": "Coastal Athletic Association", "C-USA": "Conference USA", "Horizon": "Horizon League", "MAC": "Mid-American", "MEAC": "Mid-Eastern Athletic", "MVC": "Missouri Valley", "MWC": "Mountain West", "NEC": "Northeast", "OVC": "Ohio Valley", "Patriot": "Patriot League", "SEC": "Southeastern", "SoCon": "Southern", "SWAC": "Southwestern Athletic", "UAC": "United Athletic", "WCC": "West Coast"};
+const conferenceAliases={"MAAC": "Metro", "Metro Atlantic Athletic": "Metro", "ACC": "Atlantic Coast", "AAC": "American", "ASUN": "Atlantic Sun", "CAA": "Coastal Athletic Association", "C-USA": "Conference USA", "Horizon": "Horizon League", "MAC": "Mid-American", "MEAC": "Mid-Eastern Athletic", "MVC": "Missouri Valley", "MWC": "Mountain West", "NEC": "Northeast", "OVC": "Ohio Valley", "Patriot": "Patriot League", "SEC": "Southeastern", "SoCon": "Southern", "SWAC": "Southwestern Athletic", "UAC": "United Athletic", "WCC": "West Coast"};
+// Short readable text when an image request fails; the league is still a link.
+const buttonLabels={
+ "America East":"AE","Atlantic Coast":"ACC","Atlantic 10":"A-10","Big East":"BE",
+ "Big Sky":"BSKY","Big South":"BS","Big Ten":"B1G","Big 12":"XII","Big West":"BW",
+ "Coastal Athletic Association":"CAA","Conference USA":"CUSA","Ivy League":"IVY","Metro":"MAAC",
+ "Mid-American":"MAC","Mid-Eastern Athletic":"MEAC","Missouri Valley":"MVC","Northeast":"NEC",
+ "Ohio Valley":"OVC","Pac-12":"PAC","Patriot League":"PL","Southeastern":"SEC","Southern":"SOC",
+ "Southland":"SLC","Southwestern Athletic":"SWAC","Sun Belt":"SBC","West Coast":"WCC",
+ "United Athletic":"UAC","Mountain West":"MW","Horizon League":"HL","Atlantic Sun":"ASUN",
+ "Summit League":"SUM","American":"AAC"
+};
 const key = value => {
  const name = String(value || '').replace(/ Conference$/, '');
  return conferenceAliases[name] || name;
 };
 window.SLTConferenceMarks = {
  key,
+ buttonLabel(value) {return buttonLabels[key(value)] || '';},
  keyForLogo(src) {
   const slug = String(src).match(/\/ncaa_conf\/500(?:-dark)?\/([^/.]+)\.(?:png|svg|webp)/i)?.[1];
+  if(slug==='metro')return 'Metro';
   return Object.keys(conferenceLogos).find(name => conferenceLogos[name][1] === slug) || '';
  },
  lookup(value) {
