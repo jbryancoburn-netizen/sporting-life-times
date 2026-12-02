@@ -55,7 +55,7 @@
    if(!before||!current)return null;
    day={all,finals,before,current,games:new Map()};cache.set(g.day,day);
   }
-  const token=[id(g.id),g.phase,g.day,home,away,g.neutral,g.site_verified,g.projectedHomeMargin].join('|');
+  const token=g.retroDailyOnly?'daily-only':[id(g.id),g.phase,g.day,home,away,g.neutral,g.site_verified,g.projectedHomeMargin].join('|');
   if(day.games.has(token))return day.games.get(token);
   const {all,finals,before,current}=day;
   const matches=eligible?finals.filter(x=>[x.home_id,x.away_id].map(id).sort().join('|')===[home,away].sort().join('|')):[];
@@ -93,7 +93,7 @@
    })).filter(s=>s.after);
    context=(projected?'Uses the published RETRO margin rounded to a whole point.':'No projected margin available; both outcomes use a 10-point illustration.')+
     ' Both scenarios hold every other result fixed. They are not win probabilities.';
-  }else context=eligible?'This final hasn’t entered the RETRO replay yet.':'This matchup is not eligible for a Division I RETRO rating change.';
+  }else context=g.retroDailyOnly?'Latest published rating day, which can differ from the date of this game.':eligible?'This final hasn’t entered the RETRO replay yet.':'This matchup is not eligible for a Division I RETRO rating change.';
   const pathText=p=>p?.length>1?p.map(k=>names.get(k)||k).join(' → '):'';
   const rows=roster.map(t=>{
    const key=id(t.team_id),direct=key===home||key===away,played=playing.get(key)||[];
@@ -122,8 +122,22 @@
   return rows.filter(t=>!t.direct&&(magnitude(t)>0||rankMove(t)>0)).sort((a,b)=>
    magnitude(b)-magnitude(a)||rankMove(b)-rankMove(a)||a.name.localeCompare(b.name)).slice(0,limit);
  }
- function render(r){
+ function render(r,request){
   if(!r)return '<p class="slt-retro-note">RETRO movement replay is unavailable for this game.</p>';
+  const focus=request?r.rows.find(t=>t.key===request.team):null;
+  if(request&&focus){
+   const daily=focus.daily;
+   const shown=typeof request.displayedElo==='number'&&Number.isFinite(request.displayedElo)?
+    points(request.displayedElo):points(daily.elo);
+   return '<div class="slt-retro-matchup"><header class="slt-retro-intro"><small>RETRO NOW · DAILY CHANGE</small>'+
+    '<h4 data-retro-focused-heading tabindex="-1">'+esc(focus.name)+': why RETRO changed</h4>'+
+    '<p>Rating day: '+esc(r.day)+(r.provisional?' · includes provisional finals':'')+'</p></header>'+
+    '<section class="slt-retro-block slt-retro-move-summary"><section><h5>Elo change</h5><strong>'+esc(shown)+' points</strong></section>'+
+    '<section><h5>National rank</h5><strong>'+(daily.rank?'#'+daily.from+' → #'+daily.to:'Stayed #'+daily.to)+'</strong></section></section>'+
+    '<section class="slt-retro-block"><h5>Why it moved</h5><p>'+esc(focus.dayReason)+'</p><p class="slt-retro-note">'+r.finals+
+    ' completed results entered the replay that day. This is the total daily change, not the effect of only the game you opened.</p>'+
+    '<button type="button" class="slt-gf-refresh" data-retro-movement-reset>Back to matchup effects and team search</button></section></div>';
+  }
   const direct=r.rows.filter(t=>t.direct);
   const shortlist=topAffected(r.rows),topIds=new Set(shortlist.map(t=>t.key));
   const rows=[...shortlist,...r.rows.filter(t=>!topIds.has(t.key))];

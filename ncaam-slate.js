@@ -545,7 +545,7 @@ function allDivisionRecentForm(games,events,ratings){
  return form;
 }
 const preservedRetroForecasts=new Map();
-let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0;
+let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0,retroRatingDay='';
 let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=initialLimit,loading=false,sourceError='';
 function buildPollRankings(polls,registry,women,verifiedTeams){
  const result=new Map();
@@ -976,7 +976,7 @@ const ledgerScorebug=g=>{
  const matchedHistoricalForecast=g.phase==='upcoming'?null:archivedPregame(g);
  const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
    conferenceMark:conferenceMark(t),crest:emblem(t),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
-    retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
+    retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,teamId:String(q.team_id||t.canonical||''),ratingDay:retroRatingDay,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
    teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,efficiency:g.kind==='exhibition'?null:teamEfficiency(t),
    scouting:(()=>{
      const p=seasonStats.get(String(t.canonical||''));
@@ -1033,7 +1033,7 @@ const ledgerScorebug=g=>{
  return window.SLTBasketballScorebug?.render({
   gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
-  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true,
+  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true,
   date:g.day,tipoff:formatClock(g),venue:g.venue||'',network:g.broadcast||'',suppressPress:true,
   suppressMonogram:true,suppressTipoffFallback:true,
   historicalForecast:matchedHistoricalForecast,
@@ -1109,8 +1109,9 @@ function card(original,featured,opened=false){
      '<div class="sl-inline-gamefile ledger26-gamefile" data-inline-game-id="'+esc(g.id)+'"></div>')+
    '</div></details>'+(g.phase==='live'&&!external?'<div class="sl-live-preview" data-ledger-preview hidden></div>':'')+'</article>';
 }
-function gamefileRetroMovement(g){
- return window.SLTRetroMovement?.analyse(g,retroPublished,retroCurrentEvents,retroProvisionalIds,window.MBB_RETRO,women);
+function gamefileRetroMovement(g,request){
+ const subject=request?{...g,day:request.day,phase:'final',kind:'regular',status:'',away:{},home:{},retroDailyOnly:true}:g;
+ return window.SLTRetroMovement?.analyse(subject,retroPublished,retroCurrentEvents,retroProvisionalIds,window.MBB_RETRO,women);
 }
 function gamefileRetroMatchup(g){
  const profile=t=>{
@@ -1123,12 +1124,12 @@ function gamefileRetroMatchup(g){
  };
  return {away:profile(g.away),home:profile(g.home),eloDate:retroPublished?.as_of||'',efficiencyDate};
 }
-const openGamefile=(details,force=false)=>{
+const openGamefile=(details,force=false,movementRequest=null)=>{
  const base=displayGames().find(x=>String(x.id)===details.dataset.gameId&&x.day===details.dataset.day);
  const panel=details.querySelector('[data-inline-game-id]');
  if(!base||!panel||!window.SLTInlineGamefile)return;
  const g=currentScore(base);
- window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,movementVersion:retroMovementRevision,getMovement:()=>gamefileRetroMovement(g),onLiveScore:s=>{
+ const pending=window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,movementVersion:retroMovementRevision,movementRequest,getMovement:request=>gamefileRetroMovement(g,request),onLiveScore:s=>{
    if(!details.isConnected||base.phase!=='live'||s.id!==base.id||s.day!==base.day)return;
    const prior=currentScore(base);
    if((prior.away.score!==null&&s.away<prior.away.score)||
@@ -1137,10 +1138,24 @@ const openGamefile=(details,force=false)=>{
    const points=details.querySelectorAll('.ledger26-points');
    if(points.length===2){points[0].textContent=String(s.away);points[1].textContent=String(s.home);}
  }});
+ if(movementRequest)void pending.then(()=>panel.querySelector('[data-retro-focused-heading]')?.focus());
 };
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest?.('[data-ledger-retro-change]');
+ const details=trigger?.closest('.sl-game-expansion');
+ if(!trigger||!details)return;
+ const team=trigger.dataset.ledgerRetroChange,day=trigger.dataset.retroRatingDay;
+ if(!ratings.has(team)||!/^\d{4}-\d{2}-\d{2}$/.test(day))return;
+ event.preventDefault();event.stopPropagation();
+ if(!details.open){details.dataset.retroShortcutOpen='true';details.open=true;}
+ openGamefile(details,false,{team,day,displayedElo:ratings.get(team)?.daily_change});
+},true);
 document.addEventListener('toggle',event=>{
  const d=event.target;
- if(d.matches?.('.sl-game-expansion')&&d.open)openGamefile(d);
+ if(d.matches?.('.sl-game-expansion')&&d.open){
+  if(d.dataset.retroShortcutOpen){delete d.dataset.retroShortcutOpen;return;}
+  openGamefile(d);
+ }
 },true);
 // Broadcast listings are independent of whether a game has tipped off.
 // Enrich by exact event ID AND date; never borrow another fixture's network.
@@ -1442,6 +1457,7 @@ function refreshRETRO(){
  retroPending=result.pending;
  retroCurrentEvents=result.events||retroPublished?.events||[];
  retroProvisionalIds=result.provisionalIds||[];
+ retroRatingDay=result.events?.at(-1)?.date||retroPublished?.as_of||'';
  retroMovementRevision++;
  ratings=rankingsMap(result.rankings?{rankings:result.rankings}:retroPublished);
  updateRetroTies();

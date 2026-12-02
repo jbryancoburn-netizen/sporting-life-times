@@ -93,3 +93,27 @@ test('only five nonparticipants with the largest single-game change are shown by
  assert.match(rendered,/data-retro-team-row="team 1" hidden/);
  assert.match(rendered,/data-retro-team-row="team 9" hidden/);
  });
+
+test('daily change shortcut explains the selected rating day, independently of the card date',()=>{
+ const report=Movement.analyse({...g,day:'2026-12-02',phase:'final',status:'',away:{},home:{},retroDailyOnly:true},model,[...past,final],[],engine,false);
+ assert.equal(report.scenarios.length,0);
+ const html=Movement.render(report,{team:'1',day:'2026-12-02',displayedElo:4.2});
+ assert.match(html,/Vanderbilt: why RETRO changed/);
+ assert.match(html,/Rating day: 2026-12-02/);
+ assert.match(html,/\+4.20 points/);
+ assert.match(html,/National rank/);
+ assert.match(html,/beat Notre Dame 80–71/);
+ assert.match(html,/Back to matchup effects and team search/);
+ assert.doesNotMatch(html,/Other teams most affected/);
+});
+
+test('only opt-in scorebugs turn finite daily changes into dated team buttons',()=>{
+ require('../cbb-ledger-scorebug.js');
+ const base={...g,phase:'final',showThreeRetroRanks:true,showRetroDesk:true,compactFinal:true,
+   away:{...g.away,score:71,retroSnapshot:{elo:1520,rank:25,dailyChange:0,teamId:'2',ratingDay:'2026-12-03'}},
+   home:{...g.home,score:80,retroSnapshot:{elo:1610,rank:10,dailyChange:4.2,teamId:'1',ratingDay:'2026-12-03'}}};
+ assert.doesNotMatch(globalThis.SLTSportsScorebug.render(base),/data-ledger-retro-change/);
+ const html=globalThis.SLTSportsScorebug.render({...base,explainRetroMovement:true});
+ assert.match(html,/data-ledger-retro-change="2" data-retro-rating-day="2026-12-03"/);
+ assert.match(html,/Explain Vanderbilt daily RETRO change \+4.2 Elo and rank on 2026-12-03/);
+});

@@ -7,7 +7,7 @@
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis,function(global){
  'use strict';
- const cache=new Map(), selectedTabs=new Map(), movementSearches=new Map(), inFlight=new Map();
+ const cache=new Map(), selectedTabs=new Map(), movementSearches=new Map(), movementRequests=new Map(), inFlight=new Map();
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const validURL=v=>/^https:\/\/[^\s"'<>]+$/i.test(String(v||''))?String(v):'';
  const num=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
@@ -383,11 +383,13 @@
    node.querySelectorAll('[data-inline-panel]').forEach(p=>{p.hidden=p.dataset.inlinePanel!==choice;});
    if(choice==='movement'){
      const host=node.querySelector('[data-retro-movement-body]');
-     if(host&&!host.dataset.ready){
+     const request=movementRequests.get(node.dataset.gfileKey);
+     const token=request?[request.day,request.team].join('|'):'matchup';
+     if(host&&host.dataset.ready!==token){
        // Lazy: full exact season replay is only needed when the reader asks for it.
-       host.dataset.ready='true';
-       host.innerHTML=global.SLTRetroMovement?.render(node._gfile?.options?.getMovement?.())||missing('RETRO movement is unavailable.');
-       const saved=movementSearches.get(node.dataset.gfileKey),input=host.querySelector('[data-retro-team-search]');
+       host.dataset.ready=token;
+       host.innerHTML=global.SLTRetroMovement?.render(node._gfile?.options?.getMovement?.(request),request)||missing('RETRO movement is unavailable.');
+       const saved=!request&&movementSearches.get(node.dataset.gfileKey),input=host.querySelector('[data-retro-team-search]');
        if(saved&&input){input.value=saved;filterMovementTeams(input);}
      }
    }
@@ -457,14 +459,19 @@
    if(!node||!g)return;
    const women=!!options.women,key=gKey(g,women);
    node.dataset.gfileKey=key;
+   if(options.movementRequest){movementRequests.set(key,options.movementRequest);selectedTabs.set(key,'movement');}
    if(!node.dataset.listeners){
      node.dataset.listeners='true';
      node.addEventListener('click',e=>{
-       const b=e.target.closest('[data-inline-tab],[data-inline-refresh]');
+       const b=e.target.closest('[data-inline-tab],[data-inline-refresh],[data-retro-movement-reset]');
        if(!b||!node.contains(b))return;
+       if(b.hasAttribute('data-retro-movement-reset')){
+         movementRequests.delete(node.dataset.gfileKey);switchTab(node,'movement');
+         node.querySelector('[data-inline-tab="movement"]')?.focus();return;
+       }
        const tab=b.dataset.inlineTab;
        if(tab){selectedTabs.set(node.dataset.gfileKey,tab);switchTab(node,tab);}
-       if(b.hasAttribute('data-inline-refresh')&&node._gfile)mount(node,node._gfile.g,{...node._gfile.options,force:true});
+       if(b.hasAttribute('data-inline-refresh')&&node._gfile)mount(node,node._gfile.g,{...node._gfile.options,movementRequest:null,force:true});
      });
      node.addEventListener('input',e=>{
        const input=e.target.closest('[data-retro-team-search]');
@@ -484,7 +491,9 @@
    node._gfile={g,options};
    const prevStamp=node.dataset.snapshot;
    const stamp=[g.id,g.phase,g.away.score,g.home.score,women,JSON.stringify(g.retroMatchup??null),options.movementVersion??0,options.force?'forced':''].join('|');
-   if(prevStamp===stamp&&!options.force&&node.querySelector('[data-inline-panel]'))return;
+   if(prevStamp===stamp&&!options.force&&node.querySelector('[data-inline-panel]')){
+     if(options.movementRequest)switchTab(node,'movement');return;
+   }
    node.dataset.requestedSnapshot=stamp;
    node.innerHTML='<p class="slt-gf-loading" role="status">Retrieving attributed game details…</p>';
    const raw=await getSummary(g,women,options.force);
