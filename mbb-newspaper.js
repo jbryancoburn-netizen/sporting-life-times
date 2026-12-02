@@ -299,8 +299,9 @@ function renderTeamDirectory(){
    confs.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select></label>'+
    '<button id="team-clear" type="button" disabled>Clear filters</button></div>'+
    '<div class="cbb-directory-pagination"><p id="teams-page" role="status" aria-atomic="true"></p>'+
+   '<div class="cbb-directory-page-actions"><button id="team-directory-view" type="button" aria-controls="team-directory"></button>'+
    '<div id="teams-pagination" role="group" aria-label="Team results pages"><button id="teams-prev" type="button">Previous</button>'+
-   '<button id="teams-next" type="button">Next</button></div></div><div id="team-directory" class="directory"></div></section>';
+   '<button id="teams-next" type="button">Next</button></div></div></div><div id="team-directory" class="directory"></div></section>';
   $('#team-directory').addEventListener('load',event=>{
    const img=event.target;
    if(!img.matches?.('.cbb-team-pill-conference-mark'))return;
@@ -321,30 +322,40 @@ function renderTeamDirectory(){
    $('#team-search').value='';$('#team-conference').value='';
    teamDirectoryPage=0;renderTeamDirectory();$('#team-search').focus();
   };
+  $('#team-directory-view').onclick=()=>{
+   teamDirectoryBrowseAll=!teamDirectoryBrowseAll;
+   $('#team-search').value='';$('#team-conference').value='';
+   teamDirectoryPage=0;renderTeamDirectory();
+  };
   $('#teams-prev').onclick=()=>{teamDirectoryPage--;renderTeamDirectory()};
   $('#teams-next').onclick=()=>{teamDirectoryPage++;renderTeamDirectory()};
  }
  const raw=$('#team-search').value, conference=$('#team-conference').value;
  const query=searchWords(raw), terms=query.split(' ').filter(Boolean);
- const filtered=teams.filter(t=>{
+ const top25=!teamDirectoryBrowseAll&&!query&&!conference;
+ const eligibleRank=t=>Number.isInteger(t.rank)&&t.rank>=1&&t.rank<=25;
+ const filtered=top25?(live?teams.filter(eligibleRank).sort((a,b)=>a.rank-b.rank||a.team.localeCompare(b.team)):[]):teams.filter(t=>{
   if(conference&&t.conference!==conference)return false;
   const text=searchWords([t.team,t.conference,...(directoryAliases.get(String(t.team_id))||[])].join(' '));
   return terms.every(word=>text.includes(word))||
    (query.length>=2&&text.replaceAll(' ','').includes(query.replaceAll(' ','')));
  }).sort((a,b)=>a.team.localeCompare(b.team));
- const size=24,pages=Math.max(1,Math.ceil(filtered.length/size));
+ // Show the complete ranked field at once, including any schools tied at #25.
+ const size=top25?Math.max(25,filtered.length):24,pages=Math.max(1,Math.ceil(filtered.length/size));
  teamDirectoryPage=Math.max(0,Math.min(teamDirectoryPage,pages-1));
  const start=teamDirectoryPage*size,visible=filtered.slice(start,start+size);
  $('#team-directory').innerHTML=visible.map(directoryTeamPill).join('')||
-  empty('No matching teams. Try another school, nickname, or conference.');
+  empty(top25?'Verified RETRO ranks are not available. Browse all teams or use the filters.':
+   'No matching teams. Try another school, nickname, or conference.');
+ $('#team-directory-view').textContent=teamDirectoryBrowseAll?'Back to RETRO Top 25':'Browse all '+teams.length+' teams';
  $('#teams-prev').disabled=teamDirectoryPage===0;
  $('#teams-next').disabled=teamDirectoryPage>=pages-1;
  $('#teams-pagination').hidden=pages===1;
  $('#team-clear').disabled=!raw&&!conference;
- $('#teams-page').textContent=filtered.length?'Showing '+(start+1)+'–'+(start+visible.length)+' of '+filtered.length+
+ $('#teams-page').textContent=top25?'RETRO Top 25':filtered.length?'Showing '+(start+1)+'–'+(start+visible.length)+' of '+filtered.length+
   (filtered.length===1?' team':' teams'):'No teams found';
 }
-let teamDirectoryPage=0;
+let teamDirectoryPage=0,teamDirectoryBrowseAll=false;
 function home(){
  if(directoryView){renderTeamDirectory();return;}
  $('#app').innerHTML='<div class="hero"><div class="hero-intro"><div class="eyebrow">MEN’S DIVISION I · 2026–27</div>'+
