@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-02T18:22:08+00:00",
+  "updated_at_utc": "2026-12-02T19:18:13+00:00",
   "archived_predictions": 740,
-  "pending_finals": 70,
+  "pending_finals": 69,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -24,11 +24,11 @@
     "espn:401925830"
   ],
   "summary": {
-    "games": 654,
-    "correct_winners": 461,
-    "winner_accuracy": 0.70489,
-    "margin_mae": 12.659,
-    "brier": 0.193559
+    "games": 655,
+    "correct_winners": 462,
+    "winner_accuracy": 0.70534,
+    "margin_mae": 12.642,
+    "brier": 0.193273
   },
   "by_date": {
     "2026-11-06": {
@@ -165,11 +165,11 @@
       "brier": 0.142916
     },
     "2026-12-02": {
-      "games": 1,
-      "correct_winners": 0,
-      "winner_accuracy": 0.0,
-      "margin_mae": 21.0,
-      "brier": 0.444061
+      "games": 2,
+      "correct_winners": 1,
+      "winner_accuracy": 0.5,
+      "margin_mae": 11.25,
+      "brier": 0.225017
     }
   },
   "coverage_by_date": {
@@ -360,8 +360,8 @@
       "coverage": 0.0
     },
     "2026-12-02": {
-      "verified_finals": 1,
-      "scored": 1,
+      "verified_finals": 2,
+      "scored": 2,
       "missing": 0,
       "coverage": 1.0
     }
@@ -9520,6 +9520,20 @@
       "predicted_home_win_probability": 0.666379,
       "winner_correct": false,
       "brier": 0.44406097,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-02T14:26:23.017Z"
+    },
+    {
+      "date": "2026-12-02",
+      "id": "espn:401918989",
+      "home_id": "ncaa:609664",
+      "away_id": "ncaa:609578",
+      "predicted_home_margin": 24.5,
+      "actual_home_margin": 26,
+      "absolute_margin_error": 1.5,
+      "predicted_home_win_probability": 0.922715,
+      "winner_correct": true,
+      "brier": 0.00597297,
       "forecast_model": "retro-central-elo-uncapped-v2",
       "captured_at_utc": "2026-12-02T14:26:23.017Z"
     }
