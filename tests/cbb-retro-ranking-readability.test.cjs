@@ -11,7 +11,7 @@ test('men’s RETRO full register and Power 10 show readable labeled ratings and
  assert.match(css,/grid-template-columns:48px minmax\(0,1fr\) 108px/);
  assert.match(css,/\.cbb-elo-table tbody tr>td:nth-child\(2\)\{grid-column:2 \/ 4;grid-row:1/);
  assert.match(css,/\.cbb-elo-power\{display:grid;grid-template-columns:37px 78px minmax\(0,1fr\)/);
- assert.match(read('ncaam-elo.html'),/mbb-elo-primary\.css\?v=ranking-readable-20261114/);
+ assert.match(read('ncaam-elo.html'),/<link\b[^>]+href="mbb-elo-primary\.css(?:\?v=[^"]+)?"/);
 });
 test('the canonical women’s rankings separate school, rating and record at mobile widths',()=>{
  const html=read('ncaam-rankings.html'),css=read('basketball-ranking-layout.css');
@@ -23,10 +23,17 @@ test('the canonical women’s rankings separate school, rating and record at mob
  assert.match(css,/td:nth-child\(3\)\{grid-column:3;grid-row:1/);
  assert.match(css,/td:nth-child\(4\)\{grid-column:3;grid-row:2/);
 });
-test('alternate national rankings uses stacked mobile metadata only for RETRO, without affecting external polls',()=>{
+test('shared ranking pills preserve external poll sources and omit RETRO scores',()=>{
  const html=read('ncaam-rankings.html');
  assert.match(html,/rank-table-wrap--retro/);
- assert.match(html,/k==='retro'/);
+ assert.match(html,/\['retro','midmajor','ap','coaches'\]\.includes\(k\)/);
+ assert.match(html,/!full&&teamColors\?' rank-table-wrap--published'/);
+ assert.match(html,/k==='retro'\?pillTier\(rank\):''/);
+ assert.match(html,/\(full\?'<td><span class="retro-pill-value"/);
+ assert.match(html,/aria-hidden="true" loading="lazy" decoding="async" onload="window\.SLTBasketballScorebug\?\.cleanWatermark\(this\)"/);
+ const pills=read('cbb-retro-ranking-pills.css');
+ assert.match(pills,/position:relative;isolation:isolate;overflow:clip;align-items:center/);
+ assert.match(pills,/\.rank-conference-link\{[^}]+border:0;[^}]+background:transparent/);
  assert.match(read('basketball-ranking-layout.css'),/\.rank-table-wrap--retro \.rank-table tbody tr\{display:grid/);
  assert.match(read('basketball-ranking-layout.css'),/content:'RATING '/);
  assert.match(read('basketball-ranking-layout.css'),/content:'W–L '/);
