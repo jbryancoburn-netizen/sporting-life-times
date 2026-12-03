@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-02T05:51:14.354903+00:00",
+  "generated_utc": "2026-12-03T10:19:36.804698+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
@@ -754,11 +754,11 @@
     {
       "owner_org_id": 16,
       "source_url": "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-      "readable_rows": 25,
+      "readable_rows": 28,
       "verified_member_opponents": 22,
       "excluded_rows": {
         "identity_not_d3_matched_but_posted": 1,
-        "conditional_or_ambiguous_opponent": 2
+        "conditional_or_ambiguous_opponent": 5
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -1196,9 +1196,9 @@
       "owner_org_id": 84,
       "source_url": "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 19,
+      "verified_member_opponents": 18,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 5,
+        "identity_not_d3_matched_but_posted": 6,
         "conditional_or_ambiguous_opponent": 3
       },
       "status": "parsed",
@@ -2461,9 +2461,10 @@
       "owner_org_id": 284,
       "source_url": "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 25,
-      "verified_member_opponents": 21,
+      "verified_member_opponents": 19,
       "excluded_rows": {
-        "conditional_or_ambiguous_opponent": 4
+        "conditional_or_ambiguous_opponent": 4,
+        "identity_not_d3_matched_but_posted": 2
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -5904,9 +5905,9 @@
       "owner_org_id": 1179,
       "source_url": "https://golinfieldwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 26,
-      "verified_member_opponents": 17,
+      "verified_member_opponents": 18,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 6,
+        "identity_not_d3_matched_but_posted": 5,
         "conditional_or_ambiguous_opponent": 3
       },
       "status": "parsed",
@@ -7849,10 +7850,10 @@
     {
       "owner_org_id": 30236,
       "source_url": "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 26,
+      "readable_rows": 25,
       "verified_member_opponents": 16,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 9,
+        "identity_not_d3_matched_but_posted": 8,
         "conditional_or_ambiguous_opponent": 1
       },
       "status": "parsed",
@@ -8344,9 +8345,9 @@
       ]
     }
   ],
-  "fixture_count": 4561,
-  "reciprocal_fixtures": 2719,
-  "unresolved_opponent_fixture_count": 1568,
+  "fixture_count": 4560,
+  "reciprocal_fixtures": 2718,
+  "unresolved_opponent_fixture_count": 1569,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-women-2026-11-06-73-other-3415eb321a6f",
@@ -14889,6 +14890,21 @@
       "venue_location": "Lookout Mountain, Ga. / Barnes PE Center (Basketball)"
     },
     {
+      "id": "d3-women-2026-12-02-84-other-5e138b2d1dae",
+      "date": "2026-12-02",
+      "source_owner_org_id": 84,
+      "external_opponent_label": "#8 University of Wisconsin-Oshkosh",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "6 p.m.",
+      "venue_location": "Oshkosh, WI"
+    },
+    {
       "id": "d3-women-2026-12-02-134-other-1e5b79d5b803",
       "date": "2026-12-02",
       "source_owner_org_id": 134,
@@ -15054,6 +15070,21 @@
       "venue_location": "Fulton, MO"
     },
     {
+      "id": "d3-women-2026-12-02-798-other-117e469d3be7",
+      "date": "2026-12-02",
+      "source_owner_org_id": 798,
+      "external_opponent_label": "Buena Vista University (Iowa)",
+      "placement": "home",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://uwoshkoshtitans.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "6 p.m.",
+      "venue_location": "Oshkosh, Wis. / Kolf Sports Center"
+    },
+    {
       "id": "d3-women-2026-12-02-1162-other-a73588c8a6d8",
       "date": "2026-12-02",
       "source_owner_org_id": 1162,
@@ -15217,21 +15248,6 @@
       "source_url": "https://athletics.geneva.edu/sports/womens-basketball/schedule?grid=true",
       "tipoff_as_posted": "5:30 PM",
       "venue_location": "Beaver Falls, PA / Metheny Fieldhouse"
-    },
-    {
-      "id": "d3-women-2026-12-02-30236-other-ecae97ee9039",
-      "date": "2026-12-02",
-      "source_owner_org_id": 30236,
-      "external_opponent_label": "UNC Asheville",
-      "placement": "away",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "11:30 a.m.",
-      "venue_location": "Asheville, NC"
     },
     {
       "id": "d3-women-2026-12-03-245-other-84eb0089711a",
@@ -16400,7 +16416,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true",
-      "tipoff_as_posted": "6:00 PM",
+      "tipoff_as_posted": "7:00 PM",
       "venue_location": "Madison, NJ"
     },
     {
@@ -19025,7 +19041,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://athletics.bowdoin.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "",
+      "tipoff_as_posted": "2:00 PM (PT)",
       "venue_location": "Claremont, Calif."
     },
     {
@@ -29004,10 +29020,10 @@
       "venue_location": ""
     },
     {
-      "id": "d3-women-2027-02-22-1254-other-493596b0d664",
+      "id": "d3-women-2027-02-22-1254-other-b7184bab05ab",
       "date": "2027-02-22",
       "source_owner_org_id": 1254,
-      "external_opponent_label": "MAC Commonwealth First Round",
+      "external_opponent_label": "MAC Commonwealth Play-In Game",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -49703,7 +49719,7 @@
       "venue_location": "Alma, Michigan",
       "network_as_posted": "MIAA Sports Network",
       "radio_as_posted": "",
-      "tournament": "Home Opener (Sponsored by Journey Federal Credit Union)",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -51207,7 +51223,7 @@
       "venue_location": "Bluffton, OH",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "L, 82-92",
+      "tournament": "L, 82-92 OT",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -53663,7 +53679,7 @@
       "venue_location": "Alma, Michigan",
       "network_as_posted": "MIAA Sports Network",
       "radio_as_posted": "104.9 WQBX",
-      "tournament": "Veteran & Military Appreciation Night",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -57227,7 +57243,7 @@
       "venue_location": "Alma, Michigan",
       "network_as_posted": "MIAA Sports Network",
       "radio_as_posted": "104.9 WQBX",
-      "tournament": "Youth Team Day",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -58069,18 +58085,20 @@
       "home_org_id": 1179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.goetbutigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://golinfieldwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://golinfieldwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.goetbutigers.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        1062
+        1062,
+        1179
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "9:00 PM (CST)",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "7 p.m.",
       "venue": "",
-      "venue_location": "McMinnville, OR",
+      "venue_location": "McMinnville, Ore.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -59043,7 +59061,7 @@
       "venue_location": "Kalamazoo, MI",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 63-60",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59317,7 +59335,7 @@
       "venue_location": "Worcester, MA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 69-57",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59341,7 +59359,7 @@
       "venue_location": "Harrisonburg, Va.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 46-56",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59393,31 +59411,7 @@
       "venue_location": "Haverford, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
-      "neutral_home_designation_unconfirmed": false
-    },
-    {
-      "id": "d3-women-2026-12-02-84-798",
-      "date": "2026-12-02",
-      "away_org_id": 84,
-      "home_org_id": 798,
-      "neutral": false,
-      "status": "scheduled",
-      "source_url": "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_schedule_sources": [
-        "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "verified_by_org_ids": [
-        84
-      ],
-      "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "6 p.m.",
-      "venue": "",
-      "venue_location": "Oshkosh, WI",
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 54-59",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59465,7 +59459,7 @@
       "venue_location": "Pasadena, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 43-62",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59525,7 +59519,7 @@
       "home_org_id": 455,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://oac.org/schedule.aspx?schedule=2390",
+      "source_url": "https://athletics.capital.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://athletics.capital.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://oac.org/schedule.aspx?schedule=2390"
@@ -59536,12 +59530,12 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 P.M.",
+      "tipoff_as_posted": "7:00 PM",
       "venue": "",
-      "venue_location": "New Concord, OH",
+      "venue_location": "New Concord, Ohio",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 55-74",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59795,7 +59789,7 @@
       "venue_location": "Carlisle, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 35-65",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -59831,7 +59825,7 @@
       "home_org_id": 987,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://heartlandconf.org/schedule.aspx?schedule=4399",
+      "source_url": "https://www.goearlham.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://heartlandconf.org/schedule.aspx?schedule=4399",
         "https://www.goearlham.com/sports/womens-basketball/schedule/2026-27?grid=true"
@@ -59842,9 +59836,9 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 P.M.",
+      "tipoff_as_posted": "7:00 PM",
       "venue": "",
-      "venue_location": "Bluffton, Ohio",
+      "venue_location": "Bluffton, OH",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -59871,7 +59865,7 @@
       "venue_location": "Willimantic, Conn.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 65-73",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60049,7 +60043,7 @@
       "venue_location": "St. Paul, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 65-52",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60109,20 +60103,18 @@
       "home_org_id": 284,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://generalssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://generalssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://generalssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        284,
         752
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00pm",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "7 p.m.",
       "venue": "",
-      "venue_location": "Roanoke, Va.",
+      "venue_location": "Hollins, Va.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -60175,7 +60167,7 @@
       "venue_location": "Newark, NJ",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 51-83",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60525,7 +60517,7 @@
       "venue_location": "Memorial Hall",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 57-68",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60597,7 +60589,7 @@
       "venue_location": "New York, NY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 56-43",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60723,7 +60715,7 @@
       "venue_location": "New York, NY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 38-54",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60973,7 +60965,7 @@
       "venue_location": "Glenside, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 59-45",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -61173,7 +61165,7 @@
       "venue_location": "St. Davids, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 52-73",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -61183,7 +61175,7 @@
       "home_org_id": 939,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://heartlandconf.org/schedule.aspx?schedule=4405",
+      "source_url": "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://heartlandconf.org/schedule.aspx?schedule=4405",
         "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true"
@@ -61194,7 +61186,7 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 P.M.",
+      "tipoff_as_posted": "7:00 PM",
       "venue": "",
       "venue_location": "Anderson, IN",
       "network_as_posted": "",
@@ -61249,7 +61241,7 @@
       "venue_location": "Cincinnati, Ohio",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 59-47",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -61351,7 +61343,7 @@
       "venue_location": "Langhorne, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 37-75",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -61577,7 +61569,7 @@
       "venue_location": "Berea, KY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 28-61",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -61750,7 +61742,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "",
+      "tipoff_as_posted": "7:00 PM",
       "venue": "",
       "venue_location": "Erie, PA",
       "network_as_posted": "",
@@ -64199,18 +64191,16 @@
       "home_org_id": 284,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
-        284,
         565
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
-      "tipoff_as_posted": "2:00pm",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "2:00 PM",
       "venue": "",
       "venue_location": "Roanoke, Va.",
       "network_as_posted": "",
@@ -68025,7 +68015,7 @@
       "home_org_id": 401,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.keeneowls.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://www.beaconsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://www.beaconsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.keeneowls.com/sports/womens-basketball/schedule/2026-2027?grid=true"
@@ -68036,9 +68026,9 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:00 pm",
-      "venue": "Clark Athletic Center",
-      "venue_location": "Boston, Mass.",
+      "tipoff_as_posted": "5:00 PM",
+      "venue": "Clark Athletic Center Gymnasium",
+      "venue_location": "Boston, MA",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -70680,7 +70670,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "5 PM",
+      "tipoff_as_posted": "2 PM",
       "venue": "Gregory Arena",
       "venue_location": "Naperville, Ill.",
       "network_as_posted": "",
@@ -72310,7 +72300,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "2 p.m.",
+      "tipoff_as_posted": "3 p.m.",
       "venue": "Turner Gymnasium",
       "venue_location": "Lynchburg, Va.",
       "network_as_posted": "",
@@ -72360,7 +72350,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "1:00 PM CT",
+      "tipoff_as_posted": "12:00 PM CT",
       "venue": "",
       "venue_location": "Jackson, Miss.",
       "network_as_posted": "",
@@ -75367,7 +75357,7 @@
       "venue_location": "Buffalo, NY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "Women and Girls in Sports Day",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -91424,7 +91414,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "2 p.m.",
+      "tipoff_as_posted": "3 p.m.",
       "venue": "Turner Gymnasium",
       "venue_location": "Lynchburg, Va.",
       "network_as_posted": "",
@@ -140880,7 +140870,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 PM",
+      "tipoff_as_posted": "7:30 PM",
       "venue": "Everett Gymnasium",
       "venue_location": "Rocky Mount, NC",
       "network_as_posted": "",
