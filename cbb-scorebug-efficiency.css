@@ -28,11 +28,10 @@
  border-radius:14px;
  box-shadow:0 1px 2px #14243b10,0 7px 18px #14243b0b!important;
 }
-.ledger26-three-states .ledger26-identity{container-type:inline-size}
 .ledger26-three-states .ledger26-record:empty{display:none}
 .ledger26-three-states .ledger26-efficiency{
  display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:4px;
- width:min(100%,270px);box-sizing:border-box;margin:3px 0 2px;padding:0;
+ width:min(100%,294px);box-sizing:border-box;container:ledger-ratings / inline-size;margin:3px 0 2px;padding:0;
  border:0;background:transparent;
  font-variant-numeric:tabular-nums;
 }
@@ -44,31 +43,32 @@
  box-shadow:0 0 0 1px #f8fafce0;
 }
 .ledger26-three-states .ledger26-eff-label{
- grid-area:label;color:inherit;font:800 9px/1.1 Inter,system-ui,sans-serif;letter-spacing:.045em;
+ grid-area:label;color:inherit;font:800 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.045em;
 }
 .ledger26-three-states .ledger26-eff-value{
- grid-area:value;color:inherit;font:800 13px/1.05 Inter,system-ui,sans-serif;
+ grid-area:value;color:inherit;font:800 13px/1.15 Inter,system-ui,sans-serif;
  border:0;padding:0;white-space:nowrap;
 }
 .ledger26-three-states .ledger26-eff-stat b{
- grid-area:rank;color:inherit;font:700 10px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;
+ grid-area:rank;color:inherit;font:700 10px/1.2 Inter,system-ui,sans-serif;white-space:nowrap;
 }
 .ledger26-three-states .ledger26-eff-overall .ledger26-eff-value{font-weight:900}
-/* Phones get the same single row of chips, even beside two logos or a score. */
-@container (max-width:245px){
- .ledger26-three-states .ledger26-eff-stat{gap:2px;padding-inline:3px}
- .ledger26-three-states .ledger26-eff-stat b{font-size:9px}
- .ledger26-three-states .ledger26-eff-value{font-size:12px}
-}
-@container (max-width:215px){
+/* Use the badges’ actual available width, not the wider team identity. */
+@container ledger-ratings (max-width:290px){
  .ledger26-three-states .ledger26-eff-stat{
   grid-template-columns:minmax(0,1fr) max-content;
   grid-template-areas:"label rank" "value value";
+  gap:4px 3px;padding-inline:4px;
  }
- .ledger26-three-states .ledger26-eff-label{font-size:8px}
- .ledger26-three-states .ledger26-eff-stat b{font-size:8px}
+ .ledger26-three-states .ledger26-eff-stat b{font-size:9px}
 }
-@container (max-width:149px){
+@container ledger-ratings (max-width:218px){
+ .ledger26-three-states .ledger26-eff-stat{gap:4px 2px;padding-inline:3px}
+ .ledger26-three-states .ledger26-eff-label,
+ .ledger26-three-states .ledger26-eff-stat b{font-size:8px}
+ .ledger26-three-states .ledger26-eff-value{font-size:12px}
+}
+@container ledger-ratings (max-width:190px){
  .ledger26-three-states .ledger26-eff-stat{
   grid-template-columns:minmax(0,1fr);
   grid-template-areas:"label" "rank" "value";
