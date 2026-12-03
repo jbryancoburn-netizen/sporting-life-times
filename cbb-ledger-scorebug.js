@@ -787,7 +787,7 @@
    const power=g.showThreeRetroRanks?x.retroSnapshot:null;
    const powerRank=Number.isInteger(power?.rank)&&power.rank>0?(power.tied?'T-':'#')+power.rank:'—';
    const powerValue=typeof power?.elo==='number'&&Number.isFinite(power.elo)?power.elo.toFixed(1):'—';
-   const context=g.showThreeRetroRanks?(String(x.retro||'').includes('PROVISIONAL')?'RETRO PROVISIONAL':''):[x.record||'0–0',retro+daily].join(' · ');
+   const context=g.showThreeRetroRanks?'':[x.record||'0–0',retro+daily].join(' · ');
    const eff=x.efficiency;
    const efficiencyStat=(label,rank,value,kind)=>{
      const ranked=Number.isInteger(rank)&&rank>0;
