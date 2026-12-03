@@ -210,6 +210,19 @@ def ncaa_women_snapshot():
         return {}
 
 
+# Baylor's official box score and Penn State's official recap agree on 82–56.
+# The original Baylor recap headline reported 84–56 before correction.
+# https://baylorbears.com/sports/womens-basketball/stats/2026-27/penn-state/boxscore/29919
+# https://gopsusports.com/news/2026/11/27/womens-basketball-falls-to-baylor-in-first-game-of-the-paradise-jam
+def baylor_penn_state_correction(game_row, previous_score):
+    return (
+        str(game_row.get("id")) == "401916121"
+        and (game_row.get("date"), game_row.get("home_id"), game_row.get("away_id"))
+            == ("2026-11-27T22:30Z", "239", "213")
+        and previous_score == (84, 56)
+        and (game_row.get("home_score"), game_row.get("away_score")) == (82, 56)
+    )
+
 def reconcile_ncaa_origin(game_row,ncaa_rows):
     """Corroborate exact teams and finals, including when ESPN lags a final.
 
@@ -237,6 +250,9 @@ def reconcile_ncaa_origin(game_row,ncaa_rows):
     if min(home,away)<1 or home==away:
         raise RuntimeError("Invalid NCAA-origin women final "+str(game_row["id"]))
     if game_row["status"]=="final" and (game_row["home_score"],game_row["away_score"])!=(home,away):
+        if baylor_penn_state_correction(game_row, (home, away)):
+            game_row["score_evidence"]="school_verified_score_correction"
+            return game_row
         raise RuntimeError("NCAA-origin / ESPN women final score disagreement "+str(game_row["id"]))
     game_row.update(status="final",home_score=home,away_score=away,
                     score_evidence=("espn_and_ncaa_origin" if
@@ -357,14 +373,20 @@ def live(today=None):
                             and (old["home_score"], old["away_score"]) == (66, 71)
                             and (g["home_score"], g["away_score"]) == (69, 71)
                         )
-                        if not confirmed_correction:
+                        baylor_correction = (
+                            all(old.get(k) == g.get(k) for k in ("date", "home_id", "away_id"))
+                            and baylor_penn_state_correction(g, (old["home_score"], old["away_score"]))
+                        )
+                        if not (confirmed_correction or baylor_correction):
                             raise RuntimeError("Disputed game "+g["id"])
+                        if baylor_correction:
+                            g["score_evidence"]="school_verified_score_correction"
                         print("Applied university-confirmed final score correction for", g["id"])
                     # Never downgrade earlier NCAA-origin corroboration merely
                     # because the relay is unavailable on a later ESPN refresh.
                     # The exact identity and score equality gate above is required.
                     if (old and old.get("score_evidence") in
-                        ("espn_and_ncaa_origin","ncaa_origin_final_espn_fixture")
+                        ("espn_and_ncaa_origin","ncaa_origin_final_espn_fixture","school_verified_score_correction")
                         and g.get("score_evidence") in ("espn_only","espn_final_ncaa_pending")):
                         g["score_evidence"]=old["score_evidence"]
                     if old and not isinstance(g.get("conference_game"),bool) and isinstance(old.get("conference_game"),bool):
