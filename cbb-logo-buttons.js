@@ -7,7 +7,7 @@
   document.body.dataset.gender === 'women';
  const marks = '.mbb-mark,.logo-shell,.slt-conference-crest,.ledger26-conference-mark,.impact-conference-crest img,' +
   'img[src*="/teamlogos/ncaa_conf/"],img[src*="/teamlogos/ncaa/"],img[src*="assets/cbb-embossed-crests/"]';
- const decorative = '.ledger26-ghost,.hero-watermark,.team-hero-logo-bg,.story-img,.news-photo,.player-photo,.player-portrait';
+ const decorative = '[data-logo-watermark],.rank-pill-watermark,.re-watermark,.cfp-watermark,.ledger26-ghost,.hero-watermark,.team-hero-logo-bg,.story-img,.news-photo,.player-photo,.player-portrait';
  const teamPage = url => /^(ncaam-team|ncaaw-team|d2-team|d3-(mens|womens)-basketball)\.html\?/.test(url || '');
  const conferencePage = url => /^ncaa[mw]-conference\.html\?/.test(url || '');
  const womenIDs = new Set();
