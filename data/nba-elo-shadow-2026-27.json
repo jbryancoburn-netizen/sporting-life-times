@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 321,
+  "games_played": 322,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -31,11 +31,11 @@
     },
     {
       "team": "MIN",
-      "elo": 1620.164,
-      "games": 22,
+      "elo": 1623.139,
+      "games": 23,
       "forecast_prior": 1579.08,
-      "live_elo": 1630.149,
-      "difference_from_live": -9.985
+      "live_elo": 1636.736,
+      "difference_from_live": -13.597
     },
     {
       "team": "LAL",
@@ -190,14 +190,6 @@
       "difference_from_live": 58.315
     },
     {
-      "team": "LAC",
-      "elo": 1413.618,
-      "games": 20,
-      "forecast_prior": 1534.00725,
-      "live_elo": 1418.113,
-      "difference_from_live": -4.495
-    },
-    {
       "team": "UTA",
       "elo": 1412.672,
       "games": 22,
@@ -212,6 +204,14 @@
       "forecast_prior": 1321.2285,
       "live_elo": 1353.982,
       "difference_from_live": 56.853
+    },
+    {
+      "team": "LAC",
+      "elo": 1410.643,
+      "games": 21,
+      "forecast_prior": 1534.00725,
+      "live_elo": 1411.526,
+      "difference_from_live": -0.883
     },
     {
       "team": "WAS",
@@ -5711,6 +5711,23 @@
       "home_elo_change": 7.762717833771052,
       "home_after": 1480.3692853951595,
       "away_after": 1326.8174533737324
+    },
+    {
+      "id": "espn-nba-401910084",
+      "date": "2026-12-03T03:30:00.000Z",
+      "home": "LAC",
+      "away": "MIN",
+      "home_score": 122,
+      "away_score": 124,
+      "home_before": 1413.6176167441583,
+      "away_before": 1620.1641760565942,
+      "home_win_probability": 0.27713473330757143,
+      "forecast_home_win_probability": 0.3251870742448789,
+      "forecast_prior_weight_home": 0.25,
+      "forecast_prior_weight_away": 0.234375,
+      "home_elo_change": -2.9745220924896234,
+      "home_after": 1410.6430946516687,
+      "away_after": 1623.138698149084
     }
   ]
 }
