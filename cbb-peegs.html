@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Peegs Champions League | Sporting Life &amp; Times</title>
+  <link rel="stylesheet" href="mbb-logo-system.css">
+  <link rel="stylesheet" href="cbb-ledger-scorecard.css?v=modern-palette-20261202">
+  <link rel="stylesheet" href="cbb-edition.css?v=2">
+  <link rel="stylesheet" href="cbb-peegs.css">
+  <script defer src="mbb-logo-system.js"></script>
+  <script defer src="cbb-ledger-scorebug.js"></script>
+  <script defer src="cbb-edition-navigation.js?v=peegs-20261203"></script>
+  <script defer src="cbb-peegs.js"></script>
+</head>
+<body data-gender="men">
+  <main class="peegs-page">
+    <header class="peegs-header">
+      <p>2026–27 · Men’s college basketball</p>
+      <h1>Peegs Champions League</h1>
+      <p>Regular-season conference games only · <a href="https://peegsrotoleague.com/champions_league.html">Official Peegs standings</a></p>
+    </header>
+    <section aria-labelledby="standings-heading">
+      <h2 id="standings-heading">RETRO standings and projections</h2>
+      <p id="peegs-status" role="status">Loading standings…</p>
+      <div id="peegs-standings" class="peegs-table"></div>
+      <p>Projected wins add verified conference wins to the sum of RETRO win probabilities for remaining games. Projected losses use the corresponding loss probabilities. Home-court credit requires a verified venue.</p>
+    </section>
+    <section aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Roster and matchups</h2>
+      <div class="peegs-controls">
+        <label>Entry <select id="peegs-owner"></select></label>
+        <label>School <select id="peegs-school"></select></label>
+        <label>Forecast <select id="peegs-view"><option value="live">Live</option><option value="baseline">December 3 snapshot</option></select></label>
+      </div>
+      <div id="peegs-roster" class="peegs-table"></div>
+      <div id="peegs-games" class="peegs-games"></div>
+    </section>
+  </main>
+</body>
+</html>
