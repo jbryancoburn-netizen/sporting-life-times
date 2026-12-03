@@ -45,14 +45,25 @@
   const final=phase==='final'&&hasScore;
   const result=final?(Number(schoolScore)>Number(opponentScore)?'win':Number(schoolScore)<Number(opponentScore)?'loss':'tie'):'';
   const label=phase==='live'?'Live':final?(result==='win'?'W':result==='loss'?'L':'Final'):'Matchup';
-  const score=hasScore?' '+schoolScore+'–'+opponentScore:'';
-  const crest=String(opponent.crest||'').replace(/<\/?a\b[^>]*>/gi,'');
-  const schoolColor=/^#[0-9a-f]{6}$/i.test(opponent.color||'')?opponent.color:'#405b75';
-  return '<details class="team-game-expand"'+(hasScore?' data-has-score':'')+' style="--summary-school:'+schoolColor+'">'+
-   '<summary class="team-game-summary" aria-label="'+esc('Scorebug vs '+opponent.name+(hasScore?', '+label+score:''))+'">'+
-    (crest?'<span class="team-game-crest" aria-hidden="true">'+crest+'</span>':'')+
-    '<strong class="team-game-opponent">'+esc(opponent.name)+'</strong>'+
-    '<span class="team-game-score'+(result?' team-game-score--'+result:'')+'">'+esc(label+score)+'</span>'+
+  const score=hasScore?', '+away.name+' '+away.score+', '+home.name+' '+home.score:'';
+  const color=x=>/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#405b75';
+  const line=x=>{
+   const crest=String(x.crest||'').replace(/<\/?a\b[^>]*>/gi,'');
+   const retro=x.retroSnapshot;
+   const value=retro&&Number.isFinite(retro.elo)?Number(retro.elo).toFixed(1):'';
+   const rank=Number.isInteger(retro?.rank)&&retro.rank>0?'#'+retro.rank+' ':'';
+   return '<span class="team-game-side" style="--game-side-color:'+color(x)+'">'+
+    '<span class="team-game-crest" aria-hidden="true" inert>'+crest+'</span>'+
+    '<span class="team-game-id"><strong class="team-game-opponent">'+esc(x.name)+'</strong>'+
+    (value?'<small class="team-game-retro">RETRO '+esc(rank+value)+'</small>':'')+'</span>'+
+    (hasScore?'<b class="team-game-points">'+esc(x.score)+'</b>':'')+
+   '</span>';
+  };
+  const gameLabel=away.name+(neutral?' vs. ':' at ')+home.name;
+  return '<details class="team-game-expand"'+(hasScore?' data-has-score':'')+' style="--summary-school:'+color(opponent)+'">'+
+   '<summary class="team-game-summary" aria-label="'+esc(gameLabel+score+'. Show RETRO and matchup details')+'">'+
+    '<span class="team-game-sidepair">'+line(away)+line(home)+'</span>'+
+    '<span class="team-game-score'+(result?' team-game-score--'+result:'')+'">'+esc(label)+'</span>'+
     '<span class="team-game-arrow" aria-hidden="true">›</span>'+
    '</summary><div class="team-game-detail">'+detail+'</div></details>';
  }

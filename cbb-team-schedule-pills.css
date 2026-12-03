@@ -123,3 +123,118 @@ body[data-page="women-team"] #desk .wbb-identity h1 {
 :is(body[data-page="team"],body[data-page="women-team"]) #cbb-team-form{
  border:1px solid #cbd5e1;border-radius:16px;box-shadow:none;
 }
+
+/* A Team Desk schedule row is the pill, not a box containing another card. */
+#full-season-schedule.victorian-team-calendar:has(.team-game-sidepair){
+ border:0;background:transparent;box-shadow:none;padding-inline:0;
+}
+#full-season-schedule.victorian-team-calendar:has(.team-game-sidepair) .panel-head{
+ border:0;border-bottom:1px solid #cbd5e1;padding:0 0 5px;
+}
+#full-season-schedule.victorian-team-calendar:has(.team-game-sidepair) .mbb-schedule-table,
+#full-season-schedule.victorian-team-calendar:has(.team-game-sidepair) .mbb-schedule-table > tbody{
+ display:block;width:100%;min-width:0;border:0;background:transparent;
+}
+#full-season-schedule.victorian-team-calendar table:has(.team-game-sidepair) > thead{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+ white-space:nowrap;
+}
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair){
+ display:grid!important;
+ grid-template-columns:minmax(116px,1fr) minmax(270px,3.1fr) minmax(132px,1fr) minmax(88px,.7fr);
+ grid-template-areas:"date matchup venue elo" "time matchup tv elo" "result result result result";
+ align-items:center;gap:3px 10px;
+ min-height:0!important;height:auto!important;
+ margin:8px 0;padding:7px 10px!important;border:1px solid #cbd5e1!important;
+ border-inline-start:3px solid var(--game-pill-rail,#506b87)!important;
+ border-radius:20px!important;
+ background:linear-gradient(105deg,#ffffff,#f3f7fa)!important;box-shadow:none!important;
+ color:#17263a;font:600 12px/1.2 Inter,system-ui,sans-serif;
+}
+#full-season-schedule tbody > tr[data-calendar-state="live"]{--game-pill-rail:#15803d}
+#full-season-schedule tbody > tr[data-calendar-state="upcoming"]{--game-pill-rail:#2563eb}
+#full-season-schedule tbody > tr[data-calendar-state="final"]{--game-pill-rail:#1b293c}
+#full-season-schedule tbody > tr[data-exhibition="true"]{--game-pill-rail:#794487}
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair) > td{
+ display:block!important;grid-area:var(--team-card-slot,auto)!important;
+ width:auto!important;min-width:0!important;height:auto!important;max-width:none!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;text-align:start!important;
+ font:inherit;
+}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > td::before{display:none!important}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-date-cell{--team-card-slot:date}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-matchup-cell{--team-card-slot:matchup}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-venue-cell{--team-card-slot:venue}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-time-cell{--team-card-slot:time}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-network-cell{--team-card-slot:tv}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-elo-cell{--team-card-slot:elo;color:#425770}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-elo-cell::before{
+ display:block!important;content:"OPP. PREGAME RETRO";font:750 8px/1.15 Inter,system-ui,sans-serif;color:#52657b;
+}
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair) > .sched-result-cell{
+ --team-card-slot:result;display:flex!important;align-items:center;flex-wrap:wrap;gap:3px 8px;
+ font-size:11px;
+}
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair) > .sched-result-cell:not(:has(button,a,.sched-corner:not([hidden]),.cbb-forecast-receipt,.wbb-result-source:not([hidden]),.wbb-win-probability:not([hidden]))){
+ display:none!important;
+}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .sched-month{display:none!important}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .sched-date-cell time{font-weight:800}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) :is(.sched-tip-value,.sched-site-stamp){
+ border:0!important;padding:0 2px!important;background:transparent!important;color:#354c64!important;box-shadow:none!important;
+}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .sched-game-status{margin-inline-start:4px;font-size:9px}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) :is(.sched-venue,.sched-time-cell,.sched-network-cell){
+ color:#425770;font-size:11px;min-height:0!important;
+}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .sched-venue small{margin-top:1px}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .cbb-forecast-receipt{
+ flex:1 0 100%;order:-1;min-width:0;margin:2px 0 0;padding:4px 0 1px;
+ border:0;border-top:1px solid #dbe4ee;background:transparent;
+ font:600 11px/1.2 Inter,system-ui,sans-serif;
+}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .cbb-forecast-heading{margin:0 0 2px}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .cbb-forecast-value{font:750 12px/1.2 Inter,system-ui,sans-serif}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) :is(.cbb-forecast-detail,.cbb-forecast-label){margin-block:1px}
+#full-season-schedule tbody > tr:has(.team-game-sidepair) .sched-corner:has(+ .cbb-forecast-receipt){display:none}
+
+.team-game-summary:has(.team-game-sidepair){
+ display:grid;grid-template-columns:minmax(0,1fr) auto 12px;min-height:0;
+ gap:5px;border:0;border-radius:12px;padding:0 3px 0 0;background:transparent;
+}
+.team-game-summary:has(.team-game-sidepair):hover{background:#eaf1f7}
+.team-game-sidepair{grid-column:1;pointer-events:none;display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;min-width:0}
+.team-game-side{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px;align-items:center;
+ min-width:0;padding:3px 6px;border-radius:999px;
+ background:color-mix(in srgb,var(--game-side-color) 10%,#fff);
+}
+.team-game-side .team-game-opponent{display:block}
+.team-game-side .team-game-crest{grid-column:auto}
+.team-game-side .team-game-crest:empty{display:none}
+.team-game-id{grid-column:2;min-width:0}
+.team-game-retro{display:block;margin-top:1px;color:#475a70;font:730 9px/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.team-game-points{grid-column:3;color:#17263a;font:850 17px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.team-game-summary:has(.team-game-sidepair) .team-game-score{grid-column:2}
+.team-game-summary:has(.team-game-sidepair) .team-game-arrow{grid-column:3}
+@media(max-width:760px){
+ #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair){
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  grid-template-areas:"date time" "matchup matchup" "venue tv" "elo elo" "result result";
+  gap:3px 7px;padding:6px 8px!important;border-radius:16px!important;
+ }
+ #full-season-schedule tbody > tr:has(.team-game-sidepair) > :is(.sched-network-cell,.sched-time-cell){text-align:end!important}
+ #full-season-schedule tbody > tr:has(.team-game-sidepair) > .sched-elo-cell::before{display:inline!important;margin-right:4px}
+}
+@media(max-width:420px){
+ .team-game-side{gap:3px;padding:3px 5px;border-radius:12px;min-height:38px}
+ .team-game-side .team-game-crest :is(.mbb-mark,.wbb-mark){--mbb-size:28px}
+ .team-game-side .team-game-crest img:not(.mbb-mark__img){max-width:28px;max-height:28px}
+ .team-game-side .team-game-opponent{font-size:11px}
+ .team-game-retro{font-size:8px}
+ .team-game-points{font-size:14px}
+}
+@media(max-width:340px){
+ .team-game-sidepair{grid-template-columns:minmax(0,1fr)}
+}
