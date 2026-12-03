@@ -93,7 +93,7 @@
    '<p>Season ratings are the latest published snapshot, not a forecast frozen before tipoff.</p>'+
    (dates?'<p>'+esc(dates)+'</p>':'')+'</header>'+
    '<div class="slt-retro-legend">'+teams.map((t,i)=>'<div class="slt-retro-'+sides[i]+'"><span>'+sides[i]+'</span><strong>'+esc(names[i])+'</strong>'+
-    (t.record?'<small>Record '+esc(t.record)+'</small>':'')+(Number.isInteger(t.games)?'<small>'+t.games+' efficiency games</small>':'')+'</div>').join('')+'</div>'+
+    (t.record?'<small>Record '+esc(t.record)+'</small>':'')+'</div>').join('')+'</div>'+
    '<section class="slt-retro-block"><h5>RETRO team ratings</h5>'+
     (metrics?'<p class="slt-retro-note">Bars start at zero. Both teams use the same scale within each metric. National ranks appear beside available values.</p><div class="slt-retro-metrics">'+metrics+'</div>':
      '<p class="slt-retro-note">No verified season ratings are available for this matchup.</p>')+'</section>'+

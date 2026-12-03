@@ -1696,7 +1696,6 @@ const originalRender=render;
 const refreshPicker=()=>{document.getElementById('sl-picker').value=selected};
 const changeObserver=new MutationObserver(refreshPicker);changeObserver.observe(document.getElementById('sl-date'),{childList:true});
 document.title=(women?'Women’s':'Men’s')+' College Basketball Games | The Sporting Life & Times';
-if(women)document.getElementById('sl-filter-exhibitions').hidden=true;
 refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);
 setInterval(()=>{if(!document.hidden&&shouldRefreshScoreboard(selected))void refreshLive()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshVenues(selected);if(shouldRefreshScoreboard(selected))void refreshLive()}});
