@@ -1,6 +1,75 @@
 (() => {
   'use strict';
 
+  // Keep realized wins/losses separate from remaining probabilities and schedule coverage.
+  function records(dataset) {
+    const rows = Object.fromEntries(Object.keys(dataset.teams).map(id =>
+      [id, {wins: 0, losses: 0, expected: 0, modeled: 0, remaining: 0, regular: 0, tournament: 0}]));
+    for (const game of dataset.games) {
+      const home = rows[game.home], away = rows[game.away];
+      const kind = game.tournament ? 'tournament' : 'regular';
+      home[kind]++;
+      away[kind]++;
+      if (Number.isFinite(game.homeScore) && Number.isFinite(game.awayScore) && game.homeScore !== game.awayScore) {
+        const homeWon = game.homeScore > game.awayScore;
+        home[homeWon ? 'wins' : 'losses']++;
+        away[homeWon ? 'losses' : 'wins']++;
+      } else {
+        home.remaining++;
+        away.remaining++;
+        if (!Number.isFinite(game.p) || game.p < 0 || game.p > 1) continue;
+        home.modeled++;
+        away.modeled++;
+        home.expected += game.p;
+        away.expected += 1 - game.p;
+      }
+    }
+    return rows;
+  }
+
+  const fields = ['wins', 'losses', 'expected', 'modeled', 'remaining', 'planned', 'covered', 'regular', 'tournament'];
+  const round = n => Math.round(n + 1e-9);
+
+  function projectEntry(entry, source) {
+    const schools = entry.teams.map(pick => {
+      const row = source[pick.id];
+      const planned = pick.games + row.tournament;
+      const covered = row.wins + row.losses + row.modeled;
+      return {...row, id: pick.id, planned, covered, excess: Math.max(0, row.regular - pick.games)};
+    });
+    const total = Object.fromEntries(fields.map(field =>
+      [field, schools.reduce((sum, row) => sum + row[field], 0)]));
+    total.excess = schools.reduce((sum, row) => sum + row.excess, 0);
+    // Round the entry once, then distribute integer wins by largest remainder.
+    // Each team's wins stay at floor/ceiling of its expected wins and add up to the entry.
+    const allocations = schools.map(row => {
+      const wins = Math.min(row.modeled, Math.floor(row.expected + 1e-9));
+      return {row, wins, remainder: row.expected - wins};
+    });
+    const roundedWins = round(total.expected);
+    const extra = roundedWins - allocations.reduce((sum, a) => sum + a.wins, 0);
+    allocations.filter(a => a.wins < a.row.modeled)
+      .sort((a, b) => Math.abs(b.remainder - a.remainder) < 1e-9
+        ? a.row.id.localeCompare(b.row.id) : b.remainder - a.remainder)
+      .slice(0, extra).forEach(a => { a.wins++; });
+
+    const apply = (row, additionalWins) => ({
+      ...row,
+      projectedWins: row.wins + additionalWins,
+      projectedLosses: row.losses + row.modeled - additionalWins,
+      winPct: row.covered ? (row.wins + row.expected) / row.covered : null
+    });
+    return {
+      schools: Object.fromEntries(allocations.map(({row, wins}) => [row.id, apply(row, wins)])),
+      total: apply(total, roundedWins)
+    };
+  }
+
+  if (typeof module === 'object' && module.exports) {
+    module.exports = {records, projectEntry};
+    return;
+  }
+
   const byId = id => document.getElementById('peegs-' + id);
   const owner = byId('owner'), school = byId('school'), view = byId('view');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -16,43 +85,20 @@
     rows.map(([head, ...cells]) => '<tr><th scope="row">' + head + '</th>' +
       cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   const pair = (wins, losses) => wins + '–' + losses;
-  const projected = row => pair((row.wins + row.expected).toFixed(1),
-    (row.losses + row.remaining - row.expected).toFixed(1));
+  function projected(row) {
+    const percent = row.winPct == null ? '—' : (row.winPct * 100).toFixed(1) + '%';
+    const coverage = row.excess ? row.excess + ' extra schedule ' + (row.excess === 1 ? 'listing' : 'listings') + ' to verify'
+      : row.covered === row.planned ? row.planned + ' games'
+      : row.covered + '/' + row.planned + ' modeled · ' + (row.planned - row.covered) + ' unprojected';
+    const record = row.excess ? 'Schedule mismatch' : row.covered ? pair(row.projectedWins, row.projectedLosses) : '—';
+    return '<strong class="peegs-projected">' + record + '</strong><small class="peegs-projection-note">' +
+      (row.excess ? '' : percent + ' expected win rate · ') + coverage + '</small>';
+  }
   const teamHref = id => 'ncaam-team.html?team=' + encodeURIComponent(id);
   const dateFormat = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
   const eastern = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'});
   const key = (day, first, second) => [day, ...[String(first), String(second)].sort()].join('|');
   let entries, baseline, live, scoreboard = new Map();
-
-  function records(dataset) {
-    const rows = Object.fromEntries(Object.keys(dataset.teams).map(id =>
-      [id, {wins: 0, losses: 0, expected: 0, remaining: 0, regular: 0}]));
-    for (const game of dataset.games) {
-      const home = rows[game.home], away = rows[game.away];
-      if (!game.tournament) {
-        home.regular++;
-        away.regular++;
-      }
-      if (game.homeScore != null) {
-        const homeWon = game.homeScore > game.awayScore;
-        home[homeWon ? 'wins' : 'losses']++;
-        away[homeWon ? 'losses' : 'wins']++;
-      } else {
-        home.remaining++;
-        away.remaining++;
-        home.expected += game.p;
-        away.expected += 1 - game.p;
-      }
-    }
-    return rows;
-  }
-
-  function aggregate(entry, records) {
-    return entry.teams.reduce((total, pick) => {
-      for (const key of Object.keys(total)) total[key] += records[pick.id][key];
-      return total;
-    }, {wins: 0, losses: 0, expected: 0, remaining: 0});
-  }
 
   function fillSchool() {
     school.replaceChildren(...entries[Number(owner.value)].teams.map(pick =>
@@ -92,23 +138,24 @@
   function render() {
     const frozen = records(baseline), current = records(live);
     const standings = entries.map((entry, i) => ({
-      ...entry, i, frozen: aggregate(entry, frozen), current: aggregate(entry, current)
-    })).sort((a, b) => (b.current.wins + b.current.expected) - (a.current.wins + a.current.expected));
-    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Confirmed games left', 'Dec. 3 projected W–L', 'Live projected W–L'],
+      ...entry, i, frozen: projectEntry(entry, frozen), current: projectEntry(entry, current)
+    })).sort((a, b) => (b.current.total.wins + b.current.total.expected) - (a.current.total.wins + a.current.total.expected));
+    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Confirmed games left', 'Dec. 3 projected W–L / Win %', 'Live projected W–L / Win %'],
       standings.map(row => [
         '<button type="button" data-owner="' + row.i + '">' + esc(row.name) + '</button>',
-        pair(row.current.wins, row.current.losses), row.current.remaining, projected(row.frozen), projected(row.current)
+        pair(row.current.total.wins, row.current.total.losses), row.current.total.remaining,
+        projected(row.frozen.total), projected(row.current.total)
       ]));
-    const entry = entries[Number(owner.value)];
+    const entry = standings.find(row => row.i === Number(owner.value));
     const missing = entry.teams.filter(pick => {
       const row = current[pick.id];
       return row.regular !== pick.games;
     }).length;
-    byId('roster').innerHTML = table(['School', 'Conference', 'Actual W–L', 'Dec. 3 projected W–L', 'Live projected W–L'],
+    byId('roster').innerHTML = table(['School', 'Conference', 'Actual W–L', 'Dec. 3 projected W–L / Win %', 'Live projected W–L / Win %'],
       entry.teams.map(pick => [
         '<a href="' + teamHref(pick.id) + '">' + esc(baseline.teams[pick.id].name) + '</a>',
         esc(pick.conference), pair(current[pick.id].wins, current[pick.id].losses),
-        projected(frozen[pick.id]), projected(current[pick.id])
+        projected(entry.frozen.schools[pick.id]), projected(entry.current.schools[pick.id])
       ]));
     byId('status').textContent = 'Live RETRO data through ' + live.asOf + ' · 14 entries · 140 drafted schools' +
       (missing ? ' · ' + missing + ' schedule discrepancies for this entry' : '');
