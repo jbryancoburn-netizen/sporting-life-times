@@ -4,7 +4,7 @@
  border:0;border-inline-start:3px solid color-mix(in srgb,var(--rank-school-color,#425671) 66%,#8798ab);
  border-radius:16px;margin:4px 0;padding:4px 8px;
  background:color-mix(in srgb,var(--rank-school-color,#425671) 7%,#fff)!important;
- align-items:center;
+ position:relative;isolation:isolate;overflow:clip;align-items:center;
 }
 .rank-team-colors #rank-content .rank-school{
  position:relative;isolation:isolate;min-height:64px;
@@ -14,9 +14,10 @@
  background:linear-gradient(95deg,color-mix(in srgb,var(--rank-school-color,#425671) 32%,#fff),#f8fafc 93%);
 }
 .rank-team-colors #rank-content .rank-school .mbb-mark{--mbb-size:60px}
-.rank-pill-watermark{
- position:absolute;inset:50% 19% auto auto;width:min(38%,115px);height:135%;
- transform:translateY(-50%) rotate(-12deg);object-fit:contain;opacity:.13;
+.rank-pill-watermark,#rank-content .re-watermark{
+ /* Anchor to the whole ranking row, not just the school cell. */
+ position:absolute;inset:50% 24% auto auto;width:auto;max-width:66%;height:150%;
+ transform:translateY(-50%);object-fit:contain;opacity:.14;
  z-index:-1;pointer-events:none;
 }
 .rank-team-colors #rank-content .rank-school>a:not(.rank-conference-link){
@@ -24,8 +25,8 @@
 }
 .rank-team-colors #rank-content .rank-school .rank-conference-link{
  display:grid;place-items:center;box-sizing:border-box;width:76px;height:46px;padding:2px;
- border:1px solid #b9c9db;border-radius:9px;
- background:#f7faff;box-shadow:none;
+ border:0;border-radius:9px;
+ background:transparent;box-shadow:none;
 }
 .rank-team-colors #rank-content .rank-school .rank-conference-mark{
  width:100%;height:100%;min-width:0;min-height:0;padding:0;filter:none;box-shadow:none;background:none;
@@ -57,6 +58,7 @@
   grid-template-columns:37px minmax(0,1fr) 58px;gap:2px 4px;padding:3px 5px;border-radius:12px;
  }
  .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:first-child{width:auto!important}
+ .rank-pill-watermark,#rank-content .re-watermark{inset-inline-end:16%;max-width:78%;height:145%}
  .rank-team-colors #rank-content .rank-school{min-height:52px}
  .rank-team-colors #rank-content .rank-school .mbb-mark{--mbb-size:46px}
  .rank-team-colors #rank-content .rank-school .rank-conference-link{width:54px;height:38px}
@@ -138,10 +140,7 @@
  border-inline-start-color:var(--rank-rail);
 }
 .rank-team-colors #rank-content .rank-scoreline .rank-school{
- background:transparent;border-radius:12px;overflow:hidden;min-height:60px;gap:7px;
-}
-.rank-team-colors #rank-content .rank-scoreline .rank-pill-watermark{
- inset:50% 9% auto auto;width:min(60%,240px);height:184%;opacity:.20;
+ background:transparent;border-radius:12px;overflow:visible;min-height:60px;gap:7px;
 }
 .rank-team-colors #rank-content .rank-scoreline .rank-school>a:not(.rank-conference-link){
  font-size:clamp(12px,1.5vw,19px);
@@ -195,3 +194,25 @@
  grid-template-columns:3.5rem minmax(0,1fr) minmax(52px,max-content);
 }
 .rank-scoreline .cbb-ranking-game__detail{grid-column:auto}
+
+/* AP and Coaches use the same pill, but remain factual polls with no RETRO rating. */
+.rank-team-colors #rank-content .rank-table-wrap--published tr.rank-scoreline{
+ grid-template-columns:42px minmax(0,1fr) minmax(54px,auto);
+}
+.rank-team-colors #rank-content .rank-table-wrap--published tr.rank-scoreline td.rank-record{
+ font:750 13px/1.15 Inter,system-ui,sans-serif;color:#283d54;
+}
+.rank-team-colors #rank-content .rank-table-wrap--published tr.rank-scoreline td.rank-record::before{
+ content:'W–L';
+}
+
+/* Keep the same pill and bare crest on the national efficiency tabs. */
+#rank-content .re-card{position:relative;isolation:isolate;overflow:clip;border-radius:16px}
+#rank-content .re-identity{position:static;isolation:auto;overflow:visible}
+#rank-content .re-school .re-crest{border:0;border-radius:50%;background:transparent;box-shadow:none;filter:none}
+@media(max-width:650px){
+ .rank-team-colors #rank-content .rank-table-wrap--published tr.rank-scoreline{
+  grid-template-columns:37px minmax(0,1fr) minmax(54px,auto);
+ }
+ #rank-content .re-card{border-radius:12px}
+}
