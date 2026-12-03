@@ -426,10 +426,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563
  font:850 8px/1 Inter,system-ui,sans-serif;letter-spacing:0;text-align:center;
 }
 
-/* The closed card ends at the team pills. Full forecast rows live in Gamefile. */
+/* Leave a slim, in-flow Gamefile label below the team artwork. */
 .sl-ledger-page .ledger26-summary{position:relative}
 .sl-ledger-page .ledger26-lean-open{
- position:absolute;right:9px;bottom:1px;z-index:2;
+ display:block;width:max-content;margin:1px 8px 3px auto;
  color:#344e69;background:#f8fafc;border-radius:8px;padding:1px 5px;
  font:750 9px/1.25 Inter,system-ui,sans-serif;
 }
