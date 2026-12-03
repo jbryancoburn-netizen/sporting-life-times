@@ -122,3 +122,69 @@
  }
  :is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__detail{grid-column:auto}
 }
+
+
+/* Scoreline: school identity and core rating first, then one unboxed detail band. */
+.rank-team-colors #rank-content .rank-table-wrap--retro tr.rank-scoreline{
+ --rank-rail:color-mix(in srgb,var(--rank-school-color,#425671) 68%,#64748b);
+ background:linear-gradient(112deg,color-mix(in srgb,var(--rank-school-color,#425671) 14%,#fff),#fff 86%)!important;
+ border-inline-start-color:var(--rank-rail);
+}
+.rank-team-colors #rank-content .rank-scoreline .rank-school{
+ background:transparent;border-radius:0;overflow:visible;min-height:60px;gap:7px;
+}
+.rank-team-colors #rank-content .rank-scoreline .rank-pill-watermark{
+ inset:50% 16% auto auto;width:min(29%,104px);height:92%;opacity:.17;
+}
+.rank-team-colors #rank-content .rank-scoreline .rank-school>a:not(.rank-conference-link){
+ font-size:clamp(12px,1.5vw,19px);
+}
+.rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td:nth-child(3){
+ font:850 20px/1 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#122238;
+}
+.rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td:nth-child(4){
+ font:750 13px/1.15 Inter,system-ui,sans-serif;color:#283d54;
+}
+.rank-team-colors #rank-content .rank-table tbody .rank-scoreline td.rank-explanation{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"stats stats" "games why";
+ align-items:center;gap:4px 9px;padding:4px 0 1px;
+ border-top:1px solid #cbd5e17a!important;
+}
+.rank-scoreline .rank-quick-stats{grid-area:stats}
+.rank-scoreline .rank-quick-stats>span{gap:1px}
+.rank-scoreline .rank-quick-stats b{font-family:Inter,system-ui,sans-serif}
+.rank-scoreline .rank-scoreline-games{grid-area:games;min-width:0}
+.rank-scoreline .rank-scoreline-games:empty{display:none}
+.rank-scoreline .cbb-ranking-games{border:0;padding-inline-start:0;margin:0}
+.rank-scoreline .rank-why{grid-area:why;margin:0;padding:0;border:0}
+.rank-scoreline .rank-why[open]{grid-area:auto;grid-column:1/-1}
+.rank-team-colors #rank-content .rank-scoreline .rank-why summary{
+ background:transparent;color:#213e5d;border:1px solid #a9bdd0;
+ padding:4px 7px;font-size:10px;line-height:1.2;
+}
+@media(min-width:900px){
+ .rank-team-colors #rank-content .rank-table-wrap--retro tr.rank-scoreline{
+  grid-template-columns:42px minmax(0,1fr) minmax(80px,auto) minmax(56px,auto);
+ }
+ .rank-team-colors #rank-content .rank-table-wrap--retro tr.rank-scoreline td:nth-child(2){display:block}
+ .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td.rank-explanation{
+  grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) auto;
+  grid-template-areas:"stats games why";
+ }
+}
+@media(max-width:650px){
+ .rank-team-colors #rank-content .rank-table-wrap--retro tr.rank-scoreline{grid-template-columns:37px minmax(0,1fr) minmax(58px,auto)}
+ .rank-team-colors #rank-content .rank-scoreline .rank-school{min-height:48px;gap:4px}
+ .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td:nth-child(3){font-size:16px}
+ .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td:nth-child(4){font-size:11px}
+ .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td.rank-explanation{
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"stats" "games" "why";row-gap:3px
+ }
+ .rank-scoreline .rank-why{justify-self:end}
+ .rank-scoreline .rank-why[open]{justify-self:stretch}
+}
+/* The full-width game band can carry date and result beside the opponent, even on phones. */
+.rank-scoreline .cbb-ranking-game{
+ grid-template-columns:3.5rem minmax(0,1fr) minmax(52px,max-content);
+}
+.rank-scoreline .cbb-ranking-game__detail{grid-column:auto}
