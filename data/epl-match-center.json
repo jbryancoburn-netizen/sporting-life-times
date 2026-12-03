@@ -1,3073 +1,960 @@
 {
-  "schema_version": 1,
   "competition": "EPL",
-  "status": "provisional_research",
-  "model": "eps-9.2-elo-poisson-50-50-research",
-  "issued_at_utc": "2026-12-03T11:44:23.001631+00:00",
-  "source_provider": "espn-eng1",
-  "source_sha256": "fa5fdf79b1172670d6742c897c77c2d0cb4337d1a477420c8209a3aae3fc20b3",
-  "settled_unique_fixtures": 59,
   "fixtures": [
     {
+      "away": {
+        "elo": 1476.6122864538254,
+        "expected_goals": 1.1305692011771207,
+        "id": "370",
+        "name": "Fulham"
+      },
       "fixture_id": "401878749",
+      "home": {
+        "elo": 1511.1853855709849,
+        "expected_goals": 1.5694307988228793,
+        "id": "367",
+        "name": "Tottenham"
+      },
       "kickoff_utc": "2026-12-03T20:00:00+00:00",
-      "home": {
-        "id": "367",
-        "name": "Tottenham Hotspur",
-        "elo": 1512.00626324862,
-        "expected_goals": 1.2242970046643722
-      },
-      "away": {
-        "id": "370",
-        "name": "Fulham",
-        "elo": 1475.8035114077381,
-        "expected_goals": 0.8985624778914119
-      },
       "probabilities": {
-        "home": 0.4699822826803106,
-        "draw": 0.27115854749536494,
-        "away": 0.25885916982432444
+        "away": 0.24887600843036606,
+        "draw": 0.25,
+        "home": 0.5011239915696339
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14653475003760053,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.15772171160108206,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.363698897023398,
-        "under_2_5": 0.6363011029766019,
-        "both_teams_to_score_yes": 0.41311682677027683,
-        "both_teams_to_score_no": 0.5868831732297232,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4699822826803106,
-        "draw": 0.27115854749536494,
-        "away": 0.2588591698243245
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.3565374833120743,
-        "under_2_5": 0.6434625166879258,
-        "both_teams_to_score_yes": 0.41857007430386395,
-        "both_teams_to_score_no": 0.581429925696136,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 36.2,
-        "expected_goal_difference": 0.326,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1542.6755738529055,
+        "expected_goals": 1.2437001382690533,
+        "id": "364",
+        "name": "Liverpool"
+      },
       "fixture_id": "401879213",
+      "home": {
+        "elo": 1492.4004701511155,
+        "expected_goals": 1.4562998617309466,
+        "id": "363",
+        "name": "Chelsea"
+      },
       "kickoff_utc": "2026-12-05T12:30:00+00:00",
-      "home": {
-        "id": "363",
-        "name": "Chelsea",
-        "elo": 1491.7094110923504,
-        "expected_goals": 1.5172868445435024
-      },
-      "away": {
-        "id": "364",
-        "name": "Liverpool",
-        "elo": 1544.5988802933707,
-        "expected_goals": 1.8499757309126212
-      },
       "probabilities": {
-        "home": 0.3482943781026261,
-        "draw": 0.23727747718155145,
-        "away": 0.4144281447158224
+        "away": 0.36820074678718684,
+        "draw": 0.25,
+        "home": 0.38179925321281316
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.09679438566860794,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.10227842757656472,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6492871887108375,
-        "under_2_5": 0.35071281128916254,
-        "both_teams_to_score_yes": 0.6616994350554549,
-        "both_teams_to_score_no": 0.3383005649445451,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3482943781026258,
-        "draw": 0.23727747718155145,
-        "away": 0.41442814471582246
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6539025873848054,
-        "under_2_5": 0.34609741261519456,
-        "both_teams_to_score_yes": 0.6579368309626795,
-        "both_teams_to_score_no": 0.3420631690373205,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -52.89,
-        "expected_goal_difference": -0.333,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401879210",
-      "kickoff_utc": "2026-12-05T15:00:00+00:00",
-      "home": {
-        "id": "360",
-        "name": "Manchester United",
-        "elo": 1445.0419588671348,
-        "expected_goals": 1.8725159663834798
-      },
       "away": {
-        "id": "388",
-        "name": "Coventry City",
-        "elo": 1473.03137840675,
-        "expected_goals": 1.3154682322355897
+        "elo": 1506.3491602584884,
+        "expected_goals": 1.1461377352774118,
+        "id": "306",
+        "name": "Hull"
       },
-      "probabilities": {
-        "home": 0.4594351452072492,
-        "draw": 0.23774859157510803,
-        "away": 0.30281626321764277
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10162064526230759,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10714176092378454,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6121875765461456,
-        "under_2_5": 0.38781242345385436,
-        "both_teams_to_score_yes": 0.6235100577545394,
-        "both_teams_to_score_no": 0.3764899422454606,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4594351452072495,
-        "draw": 0.237748591575108,
-        "away": 0.302816263217643
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6175828848574552,
-        "under_2_5": 0.38241711514254484,
-        "both_teams_to_score_yes": 0.6191699253648606,
-        "both_teams_to_score_no": 0.3808300746351394,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -27.99,
-        "expected_goal_difference": 0.557,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879211",
-      "kickoff_utc": "2026-12-05T15:00:00+00:00",
-      "home": {
-        "id": "357",
-        "name": "Leeds United",
-        "elo": 1518.3557612340826,
-        "expected_goals": 2.0234259193180155
-      },
-      "away": {
-        "id": "373",
-        "name": "Ipswich Town",
-        "elo": 1461.1911989458963,
-        "expected_goals": 0.926898807835698
-      },
-      "probabilities": {
-        "home": 0.5795963568326667,
-        "draw": 0.22863380786189566,
-        "away": 0.19176983530543765
-      },
-      "projected_score": {
-        "home": 2,
-        "away": 0,
-        "probability": 0.10711119711905709,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.1082477508723531,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5548162340745286,
-        "under_2_5": 0.4451837659254714,
-        "both_teams_to_score_yes": 0.5323001729060118,
-        "both_teams_to_score_no": 0.46769982709398816,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5795963568326664,
-        "draw": 0.22863380786189563,
-        "away": 0.19176983530543776
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5655889665120095,
-        "under_2_5": 0.4344110334879905,
-        "both_teams_to_score_yes": 0.5243417403306051,
-        "both_teams_to_score_no": 0.4756582596693949,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 57.16,
-        "expected_goal_difference": 1.097,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879215",
-      "kickoff_utc": "2026-12-05T15:00:00+00:00",
-      "home": {
-        "id": "362",
-        "name": "Aston Villa",
-        "elo": 1510.7863128742028,
-        "expected_goals": 1.6609680610172486
-      },
-      "away": {
-        "id": "384",
-        "name": "Crystal Palace",
-        "elo": 1425.9287475127753,
-        "expected_goals": 1.0149434555420243
-      },
-      "probabilities": {
-        "home": 0.5454668787087185,
-        "draw": 0.2470037127710057,
-        "away": 0.2075294085202758
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11605651447523548,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.11883438874344612,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5007244314180509,
-        "under_2_5": 0.4992755685819491,
-        "both_teams_to_score_yes": 0.5164635571645233,
-        "both_teams_to_score_no": 0.4835364428354767,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5454668787087189,
-        "draw": 0.24700371277100563,
-        "away": 0.20752940852027574
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5004563892170778,
-        "under_2_5": 0.4995436107829222,
-        "both_teams_to_score_yes": 0.5164661220041632,
-        "both_teams_to_score_no": 0.4835338779958368,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 84.86,
-        "expected_goal_difference": 0.646,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
       "fixture_id": "401879216",
+      "home": {
+        "elo": 1529.2458588004295,
+        "expected_goals": 1.5538622647225881,
+        "id": "349",
+        "name": "Bournemouth"
+      },
       "kickoff_utc": "2026-12-05T15:00:00+00:00",
-      "home": {
-        "id": "349",
-        "name": "AFC Bournemouth",
-        "elo": 1530.943656687965,
-        "expected_goals": 1.3402332125000536
-      },
-      "away": {
-        "id": "306",
-        "name": "Hull City",
-        "elo": 1507.1099778613661,
-        "expected_goals": 0.89282024272265
-      },
       "probabilities": {
-        "home": 0.47887161482763163,
-        "draw": 0.2646753938788383,
-        "away": 0.25645299129353005
+        "away": 0.26473900191466515,
+        "draw": 0.25,
+        "home": 0.48526099808533485
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.143673801376849,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14601291104045017,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.39071224529219406,
-        "under_2_5": 0.6092877547078059,
-        "both_teams_to_score_yes": 0.43228644244184655,
-        "both_teams_to_score_no": 0.5677135575581534,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4788716148276316,
-        "draw": 0.2646753938788382,
-        "away": 0.25645299129353016
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.3861353607028835,
-        "under_2_5": 0.6138646392971165,
-        "both_teams_to_score_yes": 0.43591675218696885,
-        "both_teams_to_score_no": 0.5640832478130311,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 23.83,
-        "expected_goal_difference": 0.447,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1429.4411399439748,
+        "expected_goals": 1.068430950857418,
+        "id": "384",
+        "name": "Crystal Palace"
+      },
+      "fixture_id": "401879215",
+      "home": {
+        "elo": 1510.6179268009114,
+        "expected_goals": 1.631569049142582,
+        "id": "362",
+        "name": "Aston Villa"
+      },
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "probabilities": {
+        "away": 0.18848068809490548,
+        "draw": 0.25,
+        "home": 0.5615193119050945
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1463.1901555111617,
+        "expected_goals": 1.1046616124429844,
+        "id": "373",
+        "name": "Ipswich"
+      },
+      "fixture_id": "401879211",
+      "home": {
+        "elo": 1517.1939461789234,
+        "expected_goals": 1.5953383875570155,
+        "id": "357",
+        "name": "Leeds United"
+      },
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "probabilities": {
+        "away": 0.22308300849764162,
+        "draw": 0.25,
+        "home": 0.5269169915023584
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1474.4346093805482,
+        "expected_goals": 1.212034630984608,
+        "id": "388",
+        "name": "Coventry"
+      },
+      "fixture_id": "401879210",
+      "home": {
+        "elo": 1447.9086361420923,
+        "expected_goals": 1.487965369015392,
+        "id": "360",
+        "name": "Manchester United"
+      },
+      "kickoff_utc": "2026-12-05T15:00:00+00:00",
+      "probabilities": {
+        "away": 0.33411407862620834,
+        "draw": 0.25,
+        "home": 0.41588592137379166
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 1,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1526.6664701203783,
+        "expected_goals": 1.2407300614468288,
+        "id": "331",
+        "name": "Brighton"
+      },
       "fixture_id": "401878747",
+      "home": {
+        "elo": 1478.6189240352567,
+        "expected_goals": 1.459269938553171,
+        "id": "393",
+        "name": "Nott'm Forest"
+      },
       "kickoff_utc": "2026-12-05T17:30:00+00:00",
-      "home": {
-        "id": "393",
-        "name": "Nottingham Forest",
-        "elo": 1477.6851223153012,
-        "expected_goals": 1.15192945922685
-      },
-      "away": {
-        "id": "331",
-        "name": "Brighton & Hove Albion",
-        "elo": 1528.8076084749396,
-        "expected_goals": 1.2740252446173073
-      },
       "probabilities": {
-        "home": 0.3570028957294194,
-        "draw": 0.2621158282887136,
-        "away": 0.38088127598186705
+        "away": 0.3649959498097266,
+        "draw": 0.25,
+        "home": 0.3850040501902734
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.12972544744407505,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.12399404770151767,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.4407325055808928,
-        "under_2_5": 0.5592674944191072,
-        "both_teams_to_score_yes": 0.48969097697009206,
-        "both_teams_to_score_no": 0.5103090230299079,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.35700289572941923,
-        "draw": 0.2621158282887136,
-        "away": 0.38088127598186716
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.4370574714688563,
-        "under_2_5": 0.5629425285311437,
-        "both_teams_to_score_yes": 0.4926637904420261,
-        "both_teams_to_score_no": 0.5073362095579739,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -51.12,
-        "expected_goal_difference": -0.122,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1537.7438819839733,
+        "expected_goals": 1.1922697340070496,
+        "id": "382",
+        "name": "Manchester City"
+      },
       "fixture_id": "401879214",
+      "home": {
+        "elo": 1526.041581478686,
+        "expected_goals": 1.5077302659929503,
+        "id": "337",
+        "name": "Brentford"
+      },
       "kickoff_utc": "2026-12-05T20:00:00+00:00",
-      "home": {
-        "id": "337",
-        "name": "Brentford",
-        "elo": 1528.1457170618714,
-        "expected_goals": 1.7168407190464605
-      },
-      "away": {
-        "id": "382",
-        "name": "Manchester City",
-        "elo": 1539.4964530976795,
-        "expected_goals": 1.1636298928426452
-      },
       "probabilities": {
-        "home": 0.4703613561593377,
-        "draw": 0.24414625153301361,
-        "away": 0.28549239230764867
+        "away": 0.3130101775855637,
+        "draw": 0.25,
+        "home": 0.4369898224144363
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.11209142298453866,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11484499259757955,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5462710156543783,
-        "under_2_5": 0.4537289843456217,
-        "both_teams_to_score_yes": 0.5665730171220029,
-        "both_teams_to_score_no": 0.4334269828779971,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4703613561593377,
-        "draw": 0.2441462515330137,
-        "away": 0.28549239230764906
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5495045833306482,
-        "under_2_5": 0.4504954166693518,
-        "both_teams_to_score_yes": 0.5641252661963299,
-        "both_teams_to_score_no": 0.43587473380367014,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -11.35,
-        "expected_goal_difference": 0.553,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401878748",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "home": {
-        "id": "361",
-        "name": "Newcastle United",
-        "elo": 1509.4998594117912,
-        "expected_goals": 1.7598501610398782
-      },
       "away": {
-        "id": "366",
-        "name": "Sunderland",
-        "elo": 1449.2139602597786,
-        "expected_goals": 1.204085807442997
+        "elo": 1476.6122864538254,
+        "expected_goals": 1.1458103588446238,
+        "id": "370",
+        "name": "Fulham"
       },
-      "probabilities": {
-        "home": 0.5196052880853355,
-        "draw": 0.242270476891053,
-        "away": 0.2381242350236115
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10937349593587231,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.1129780048743328,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.566975223868766,
-        "under_2_5": 0.433024776131234,
-        "both_teams_to_score_yes": 0.5809501078703775,
-        "both_teams_to_score_no": 0.4190498921296225,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5196052880853353,
-        "draw": 0.242270476891053,
-        "away": 0.2381242350236112
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5686817026369521,
-        "under_2_5": 0.43131829736304794,
-        "both_teams_to_score_yes": 0.5795786146489607,
-        "both_teams_to_score_no": 0.42042138535103935,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 60.29,
-        "expected_goal_difference": 0.556,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
       "fixture_id": "401879212",
+      "home": {
+        "elo": 1499.7545173203575,
+        "expected_goals": 1.5541896411553762,
+        "id": "368",
+        "name": "Everton"
+      },
       "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "home": {
-        "id": "368",
-        "name": "Everton",
-        "elo": 1499.204310425132,
-        "expected_goals": 1.2242970046643722
-      },
-      "away": {
-        "id": "370",
-        "name": "Fulham",
-        "elo": 1475.8035114077381,
-        "expected_goals": 0.8985624778914119
-      },
       "probabilities": {
-        "home": 0.46129905478548927,
-        "draw": 0.27115854749536494,
-        "away": 0.2675423977191458
+        "away": 0.2644028882972812,
+        "draw": 0.25,
+        "home": 0.4855971117027188
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14653475003760053,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.15480770054946746,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.36340316551858887,
-        "under_2_5": 0.6365968344814111,
-        "both_teams_to_score_yes": 0.41325011331021105,
-        "both_teams_to_score_no": 0.5867498866897889,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4612990547854893,
-        "draw": 0.27115854749536494,
-        "away": 0.2675423977191457
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.3565374833120743,
-        "under_2_5": 0.6434625166879258,
-        "both_teams_to_score_yes": 0.41857007430386395,
-        "both_teams_to_score_no": 0.581429925696136,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 23.4,
-        "expected_goal_difference": 0.326,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1451.697906109893,
+        "expected_goals": 1.09988445673276,
+        "id": "366",
+        "name": "Sunderland"
+      },
+      "fixture_id": "401878748",
+      "home": {
+        "elo": 1509.284563560323,
+        "expected_goals": 1.60011554326724,
+        "id": "361",
+        "name": "Newcastle United"
+      },
+      "kickoff_utc": "2026-12-06T14:00:00+00:00",
+      "probabilities": {
+        "away": 0.21841762318720026,
+        "draw": 0.25,
+        "home": 0.5315823768127997
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1568.9370063457711,
+        "expected_goals": 1.253668827699715,
+        "id": "359",
+        "name": "Arsenal"
+      },
       "fixture_id": "401879209",
+      "home": {
+        "elo": 1511.1853855709849,
+        "expected_goals": 1.446331172300285,
+        "id": "367",
+        "name": "Tottenham"
+      },
       "kickoff_utc": "2026-12-06T16:30:00+00:00",
-      "home": {
-        "id": "367",
-        "name": "Tottenham Hotspur",
-        "elo": 1512.00626324862,
-        "expected_goals": 1.2085292070689606
-      },
-      "away": {
-        "id": "359",
-        "name": "Arsenal",
-        "elo": 1571.4399105212544,
-        "expected_goals": 1.0874394166521688
-      },
       "probabilities": {
-        "home": 0.3784366555601866,
-        "draw": 0.26665895297018816,
-        "away": 0.35490439146962527
+        "away": 0.3789598178204606,
+        "draw": 0.25,
+        "home": 0.3710401821795394
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.1322926504955006,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.12451390797094626,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.4079018431213036,
-        "under_2_5": 0.5920981568786964,
-        "both_teams_to_score_yes": 0.46088653027643434,
-        "both_teams_to_score_no": 0.5391134697235657,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3784366555601862,
-        "draw": 0.2666589529701882,
-        "away": 0.354904391469625
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.40289183496841846,
-        "under_2_5": 0.5971081650315815,
-        "both_teams_to_score_yes": 0.46494914485297095,
-        "both_teams_to_score_no": 0.535050855147029,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -59.43,
-        "expected_goal_difference": 0.121,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401878743",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "home": {
-        "id": "364",
-        "name": "Liverpool",
-        "elo": 1544.5988802933707,
-        "expected_goals": 1.3094677215739354
-      },
       "away": {
-        "id": "357",
-        "name": "Leeds United",
-        "elo": 1518.3557612340826,
-        "expected_goals": 1.018692350325402
+        "elo": 1526.041581478686,
+        "expected_goals": 1.242572393366481,
+        "id": "337",
+        "name": "Brentford"
       },
-      "probabilities": {
-        "home": 0.4610420318220473,
-        "draw": 0.26392773461025976,
-        "away": 0.27503023356769296
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.13002616996910996,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.13614196366047054,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.41643450844584506,
-        "under_2_5": 0.5835654915541549,
-        "both_teams_to_score_yes": 0.46261711963860824,
-        "both_teams_to_score_no": 0.5373828803613918,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.46104203182204717,
-        "draw": 0.26392773461025987,
-        "away": 0.2750302335676933
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.41141472510348037,
-        "under_2_5": 0.5885852748965197,
-        "both_teams_to_score_yes": 0.4664444345870206,
-        "both_teams_to_score_no": 0.5335555654129793,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 26.24,
-        "expected_goal_difference": 0.291,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878744",
-      "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "home": {
-        "id": "373",
-        "name": "Ipswich Town",
-        "elo": 1461.1911989458963,
-        "expected_goals": 1.4359641562500574
-      },
-      "away": {
-        "id": "361",
-        "name": "Newcastle United",
-        "elo": 1509.4998594117912,
-        "expected_goals": 1.39084851697548
-      },
-      "probabilities": {
-        "home": 0.38457047784337994,
-        "draw": 0.25067446734744137,
-        "away": 0.3647550548091787
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11823724064253885,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11791996395241973,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5371309560351412,
-        "under_2_5": 0.46286904396485884,
-        "both_teams_to_score_yes": 0.5722790508233889,
-        "both_teams_to_score_no": 0.4277209491766111,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3845704778433799,
-        "draw": 0.2506744673474414,
-        "away": 0.3647550548091786
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.536913186719451,
-        "under_2_5": 0.463086813280549,
-        "both_teams_to_score_yes": 0.5724513031087548,
-        "both_teams_to_score_no": 0.4275486968912452,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -48.31,
-        "expected_goal_difference": 0.045,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
       "fixture_id": "401879206",
+      "home": {
+        "elo": 1476.6122864538254,
+        "expected_goals": 1.457427606633519,
+        "id": "370",
+        "name": "Fulham"
+      },
       "kickoff_utc": "2026-12-12T15:00:00+00:00",
-      "home": {
-        "id": "370",
-        "name": "Fulham",
-        "elo": 1475.8035114077381,
-        "expected_goals": 1.3687128157953419
-      },
-      "away": {
-        "id": "337",
-        "name": "Brentford",
-        "elo": 1528.1457170618714,
-        "expected_goals": 1.6337976860330237
-      },
       "probabilities": {
-        "home": 0.35020768569355254,
-        "draw": 0.24529474582621316,
-        "away": 0.4044975684802343
+        "away": 0.36698379803295456,
+        "draw": 0.25,
+        "home": 0.38301620196704544
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.11105468064509881,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.11322659803033032,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5752608960170487,
-        "under_2_5": 0.42473910398295134,
-        "both_teams_to_score_yes": 0.6017052867611256,
-        "both_teams_to_score_no": 0.39829471323887444,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.35020768569355254,
-        "draw": 0.24529474582621316,
-        "away": 0.40449756848023416
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5773721408336742,
-        "under_2_5": 0.42262785916632584,
-        "both_teams_to_score_yes": 0.6000410757673421,
-        "both_teams_to_score_no": 0.3999589242326579,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -52.34,
-        "expected_goal_difference": -0.265,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1509.284563560323,
+        "expected_goals": 1.2381258773988817,
+        "id": "361",
+        "name": "Newcastle United"
+      },
+      "fixture_id": "401878744",
+      "home": {
+        "elo": 1463.1901555111617,
+        "expected_goals": 1.4618741226011183,
+        "id": "373",
+        "name": "Ipswich"
+      },
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "probabilities": {
+        "away": 0.3621866290364728,
+        "draw": 0.25,
+        "home": 0.3878133709635272
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 1,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1517.1939461789234,
+        "expected_goals": 1.1426911631013572,
+        "id": "357",
+        "name": "Leeds United"
+      },
+      "fixture_id": "401878743",
+      "home": {
+        "elo": 1542.6755738529055,
+        "expected_goals": 1.5573088368986427,
+        "id": "364",
+        "name": "Liverpool"
+      },
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "probabilities": {
+        "away": 0.2612057560144927,
+        "draw": 0.25,
+        "home": 0.4887942439855073
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1492.4004701511155,
+        "expected_goals": 1.1162087842228563,
+        "id": "363",
+        "name": "Chelsea"
+      },
       "fixture_id": "401878742",
+      "home": {
+        "elo": 1537.7438819839733,
+        "expected_goals": 1.5837912157771437,
+        "id": "382",
+        "name": "Manchester City"
+      },
       "kickoff_utc": "2026-12-12T17:30:00+00:00",
-      "home": {
-        "id": "382",
-        "name": "Manchester City",
-        "elo": 1539.4964530976795,
-        "expected_goals": 1.8978900838025463
-      },
-      "away": {
-        "id": "363",
-        "name": "Chelsea",
-        "elo": 1491.7094110923504,
-        "expected_goals": 1.2278966605576884
-      },
       "probabilities": {
-        "home": 0.5245510347366438,
-        "draw": 0.23686278617682865,
-        "away": 0.23858617908652752
+        "away": 0.23447969905741317,
+        "draw": 0.25,
+        "home": 0.5155203009425868
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.10231067271047772,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10831837746076606,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6001792261811087,
-        "under_2_5": 0.39982077381889125,
-        "both_teams_to_score_yes": 0.6044169776095694,
-        "both_teams_to_score_no": 0.39558302239043064,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5245510347366446,
-        "draw": 0.23686278617682865,
-        "away": 0.23858617908652743
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6043931010293683,
-        "under_2_5": 0.3956068989706317,
-        "both_teams_to_score_yes": 0.6011098352545474,
-        "both_teams_to_score_no": 0.3988901647454526,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 47.79,
-        "expected_goal_difference": 0.67,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401878741",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "home": {
-        "id": "366",
-        "name": "Sunderland",
-        "elo": 1449.2139602597786,
-        "expected_goals": 1.077911420239361
-      },
       "away": {
-        "id": "393",
-        "name": "Nottingham Forest",
-        "elo": 1477.6851223153012,
-        "expected_goals": 1.0252441406637895
+        "elo": 1529.2458588004295,
+        "expected_goals": 1.1237451366062112,
+        "id": "349",
+        "name": "Bournemouth"
       },
-      "probabilities": {
-        "home": 0.38851763405040973,
-        "draw": 0.2745758723965239,
-        "away": 0.33690649355306634
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.13490297103706766,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14047066386045634,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.3586570997544028,
-        "under_2_5": 0.6413429002455973,
-        "both_teams_to_score_yes": 0.4171045827500799,
-        "both_teams_to_score_no": 0.5828954172499201,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.38851763405040995,
-        "draw": 0.2745758723965239,
-        "away": 0.3369064935530664
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.35122063673530624,
-        "under_2_5": 0.6487793632646938,
-        "both_teams_to_score_yes": 0.4230562000994661,
-        "both_teams_to_score_no": 0.5769437999005339,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -28.47,
-        "expected_goal_difference": 0.053,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878745",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "home": {
-        "id": "331",
-        "name": "Brighton & Hove Albion",
-        "elo": 1528.8076084749396,
-        "expected_goals": 1.9699102564337168
-      },
-      "away": {
-        "id": "368",
-        "name": "Everton",
-        "elo": 1499.204310425132,
-        "expected_goals": 0.6681391766622736
-      },
-      "probabilities": {
-        "home": 0.5880026290231166,
-        "draw": 0.22574725855174016,
-        "away": 0.18625011242514317
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14084976593090492,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.12150789050806034,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.4717341212864655,
-        "under_2_5": 0.5282658787135345,
-        "both_teams_to_score_yes": 0.4310260289639834,
-        "both_teams_to_score_no": 0.5689739710360167,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5880026290231164,
-        "draw": 0.22574725855174013,
-        "away": 0.18625011242514317
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.4910800455552589,
-        "under_2_5": 0.5089199544447411,
-        "both_teams_to_score_yes": 0.4193695646602711,
-        "both_teams_to_score_no": 0.5806304353397289,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 29.6,
-        "expected_goal_difference": 1.302,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
       "fixture_id": "401878746",
+      "home": {
+        "elo": 1568.9370063457711,
+        "expected_goals": 1.576254863393789,
+        "id": "359",
+        "name": "Arsenal"
+      },
       "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "home": {
-        "id": "359",
-        "name": "Arsenal",
-        "elo": 1571.4399105212544,
-        "expected_goals": 1.8791247198645054
-      },
-      "away": {
-        "id": "349",
-        "name": "AFC Bournemouth",
-        "elo": 1530.943656687965,
-        "expected_goals": 1.1887156744485494
-      },
       "probabilities": {
-        "home": 0.5220647493030206,
-        "draw": 0.23753747164973923,
-        "away": 0.24039777904724016
+        "away": 0.24200522983541128,
+        "draw": 0.25,
+        "home": 0.5079947701645887
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.10391720098606931,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10967115584387616,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5874283868560858,
-        "under_2_5": 0.4125716131439142,
-        "both_teams_to_score_yes": 0.5926421019182865,
-        "both_teams_to_score_no": 0.4073578980817135,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5220647493030204,
-        "draw": 0.23753747164973923,
-        "away": 0.24039777904724008
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5918359210947485,
-        "under_2_5": 0.4081640789052515,
-        "both_teams_to_score_yes": 0.5891855570417918,
-        "both_teams_to_score_no": 0.41081444295820824,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 40.5,
-        "expected_goal_difference": 0.69,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1499.7545173203575,
+        "expected_goals": 1.1407840629333057,
+        "id": "368",
+        "name": "Everton"
+      },
+      "fixture_id": "401878745",
+      "home": {
+        "elo": 1526.6664701203783,
+        "expected_goals": 1.5592159370666943,
+        "id": "331",
+        "name": "Brighton"
+      },
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "probabilities": {
+        "away": 0.2592558088173166,
+        "draw": 0.25,
+        "home": 0.4907441911826834
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1478.6189240352567,
+        "expected_goals": 1.2125613572338183,
+        "id": "393",
+        "name": "Nott'm Forest"
+      },
+      "fixture_id": "401878741",
+      "home": {
+        "elo": 1451.697906109893,
+        "expected_goals": 1.4874386427661817,
+        "id": "366",
+        "name": "Sunderland"
+      },
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "probabilities": {
+        "away": 0.33467884444563156,
+        "draw": 0.25,
+        "home": 0.41532115555436844
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 1,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1510.6179268009114,
+        "expected_goals": 1.2249110898938176,
+        "id": "362",
+        "name": "Aston Villa"
+      },
       "fixture_id": "401879208",
+      "home": {
+        "elo": 1474.4346093805482,
+        "expected_goals": 1.4750889101061824,
+        "id": "388",
+        "name": "Coventry"
+      },
       "kickoff_utc": "2026-12-13T16:30:00+00:00",
-      "home": {
-        "id": "388",
-        "name": "Coventry City",
-        "elo": 1473.03137840675,
-        "expected_goals": 1.8289539961291879
-      },
-      "away": {
-        "id": "362",
-        "name": "Aston Villa",
-        "elo": 1510.7863128742028,
-        "expected_goals": 1.603139808214629
-      },
       "probabilities": {
-        "home": 0.41725933107376667,
-        "draw": 0.2369244321008317,
-        "away": 0.34581623682540164
+        "away": 0.34794706213059967,
+        "draw": 0.25,
+        "home": 0.40205293786940033
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.09476212249574452,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.1002974133330755,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6623333338381489,
-        "under_2_5": 0.33766666616185115,
-        "both_teams_to_score_yes": 0.6737246963683106,
-        "both_teams_to_score_no": 0.32627530363168944,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.41725933107376684,
-        "draw": 0.23692443210083172,
-        "away": 0.3458162368254014
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6664100187349298,
-        "under_2_5": 0.3335899812650702,
-        "both_teams_to_score_yes": 0.6704741552277019,
-        "both_teams_to_score_no": 0.32952584477229807,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -37.75,
-        "expected_goal_difference": 0.226,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1447.9086361420923,
+        "expected_goals": 1.2012899949308233,
+        "id": "360",
+        "name": "Manchester United"
+      },
       "fixture_id": "401879207",
+      "home": {
+        "elo": 1429.4411399439748,
+        "expected_goals": 1.4987100050691766,
+        "id": "384",
+        "name": "Crystal Palace"
+      },
       "kickoff_utc": "2026-12-13T19:00:00+00:00",
-      "home": {
-        "id": "384",
-        "name": "Crystal Palace",
-        "elo": 1425.9287475127753,
-        "expected_goals": 1.7353452287933329
-      },
-      "away": {
-        "id": "360",
-        "name": "Manchester United",
-        "elo": 1445.0419588671348,
-        "expected_goals": 1.4826396187489226
-      },
       "probabilities": {
-        "home": 0.43218493828615795,
-        "draw": 0.24081199662960234,
-        "away": 0.3270030650842397
+        "away": 0.32261840776362527,
+        "draw": 0.25,
+        "home": 0.42738159223637473
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.10300739992078257,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.10709347202553607,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.620942448450053,
-        "under_2_5": 0.379057551549947,
-        "both_teams_to_score_yes": 0.6389436916770085,
-        "both_teams_to_score_no": 0.3610563083229915,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.43218493828615756,
-        "draw": 0.24081199662960237,
-        "away": 0.32700306508423926
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6238370731417544,
-        "under_2_5": 0.3761629268582456,
-        "both_teams_to_score_yes": 0.6366587385867867,
-        "both_teams_to_score_no": 0.3633412614132133,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -19.11,
-        "expected_goal_difference": 0.253,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1511.1853855709849,
+        "expected_goals": 1.1831149670833288,
+        "id": "367",
+        "name": "Tottenham"
+      },
       "fixture_id": "401879205",
+      "home": {
+        "elo": 1506.3491602584884,
+        "expected_goals": 1.5168850329166714,
+        "id": "306",
+        "name": "Hull"
+      },
       "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "home": {
-        "id": "306",
-        "name": "Hull City",
-        "elo": 1507.1099778613661,
-        "expected_goals": 1.1961928672377125
-      },
-      "away": {
-        "id": "367",
-        "name": "Tottenham Hotspur",
-        "elo": 1512.00626324862,
-        "expected_goals": 0.9008535886870307
-      },
       "probabilities": {
-        "home": 0.4372211533701428,
-        "draw": 0.2726956141204278,
-        "away": 0.2900832325094294
+        "away": 0.3033060221096564,
+        "draw": 0.25,
+        "home": 0.4466939778903436
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14691478514739587,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.15013861418250768,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.35630841437452665,
-        "under_2_5": 0.6436915856254734,
-        "both_teams_to_score_yes": 0.40883877860025913,
-        "both_teams_to_score_no": 0.5911612213997408,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.43722115337014233,
-        "draw": 0.2726956141204278,
-        "away": 0.2900832325094296
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.34957108714881235,
-        "under_2_5": 0.6504289128511876,
-        "both_teams_to_score_yes": 0.41425279497395495,
-        "both_teams_to_score_no": 0.585747205026045,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -4.9,
-        "expected_goal_difference": 0.295,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1509.284563560323,
+        "expected_goals": 1.1543239761088493,
+        "id": "361",
+        "name": "Newcastle United"
+      },
       "fixture_id": "401879203",
+      "home": {
+        "elo": 1526.041581478686,
+        "expected_goals": 1.5456760238911507,
+        "id": "337",
+        "name": "Brentford"
+      },
       "kickoff_utc": "2026-12-19T12:30:00+00:00",
-      "home": {
-        "id": "337",
-        "name": "Brentford",
-        "elo": 1528.1457170618714,
-        "expected_goals": 1.8011972315088793
-      },
-      "away": {
-        "id": "361",
-        "name": "Newcastle United",
-        "elo": 1509.4998594117912,
-        "expected_goals": 0.9469821727466488
-      },
       "probabilities": {
-        "home": 0.5270677540508999,
-        "draw": 0.23985246107524286,
-        "away": 0.2330797848738573
+        "away": 0.27317703658207004,
+        "draw": 0.25,
+        "home": 0.47682296341792996
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.11535651313613177,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.11406641733123137,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5114912181429441,
-        "under_2_5": 0.48850878185705593,
-        "both_teams_to_score_yes": 0.5156787523205357,
-        "both_teams_to_score_no": 0.4843212476794643,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5270677540508999,
-        "draw": 0.23985246107524288,
-        "away": 0.2330797848738574
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5181030985182566,
-        "under_2_5": 0.48189690148174336,
-        "both_teams_to_score_yes": 0.5110333444985021,
-        "both_teams_to_score_no": 0.48896665550149787,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 18.65,
-        "expected_goal_difference": 0.854,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1474.4346093805482,
+        "expected_goals": 1.1035850007734918,
+        "id": "388",
+        "name": "Coventry"
+      },
       "fixture_id": "401878740",
-      "kickoff_utc": "2026-12-19T15:00:00+00:00",
       "home": {
+        "elo": 1529.2458588004295,
+        "expected_goals": 1.5964149992265084,
         "id": "349",
-        "name": "AFC Bournemouth",
-        "elo": 1530.943656687965,
-        "expected_goals": 1.6694932260777862
+        "name": "Bournemouth"
       },
-      "away": {
-        "id": "388",
-        "name": "Coventry City",
-        "elo": 1473.03137840675,
-        "expected_goals": 0.6761725226266541
-      },
-      "probabilities": {
-        "home": 0.5727525613126578,
-        "draw": 0.24426760656205684,
-        "away": 0.18297983212528537
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.15990975953456416,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14928882044460853,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.41011151229585435,
-        "under_2_5": 0.5898884877041457,
-        "both_teams_to_score_yes": 0.40209147268219303,
-        "both_teams_to_score_no": 0.597908527317807,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5727525613126578,
-        "draw": 0.2442676065620568,
-        "away": 0.18297983212528549
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.4160334667358821,
-        "under_2_5": 0.583966533264118,
-        "both_teams_to_score_yes": 0.39888115165286714,
-        "both_teams_to_score_no": 0.6011188483471328,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 57.91,
-        "expected_goal_difference": 0.993,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879199",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "home": {
-        "id": "382",
-        "name": "Manchester City",
-        "elo": 1539.4964530976795,
-        "expected_goals": 1.654072801288726
-      },
-      "away": {
-        "id": "306",
-        "name": "Hull City",
-        "elo": 1507.1099778613661,
-        "expected_goals": 1.1576680386049287
-      },
       "probabilities": {
-        "home": 0.49383027475282204,
-        "draw": 0.24675745654827752,
-        "away": 0.25941226869890044
+        "away": 0.22202900068926867,
+        "draw": 0.25,
+        "home": 0.5279709993107313
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.11508404875936225,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11661646015855413,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5325170301755042,
-        "under_2_5": 0.4674829698244958,
-        "both_teams_to_score_yes": 0.5552845461396728,
-        "both_teams_to_score_no": 0.4447154538603272,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4938302747528219,
-        "draw": 0.2467574565482776,
-        "away": 0.25941226869890005
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5333403391881383,
-        "under_2_5": 0.4666596608118617,
-        "both_teams_to_score_yes": 0.5546128865408291,
-        "both_teams_to_score_no": 0.4453871134591709,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 32.39,
-        "expected_goal_difference": 0.496,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1476.6122864538254,
+        "expected_goals": 1.1225577870332026,
+        "id": "370",
+        "name": "Fulham"
+      },
       "fixture_id": "401879201",
+      "home": {
+        "elo": 1517.1939461789234,
+        "expected_goals": 1.5774422129667973,
+        "id": "357",
+        "name": "Leeds United"
+      },
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "home": {
-        "id": "357",
-        "name": "Leeds United",
-        "elo": 1518.3557612340826,
-        "expected_goals": 1.2816352148975492
-      },
-      "away": {
-        "id": "370",
-        "name": "Fulham",
-        "elo": 1475.8035114077381,
-        "expected_goals": 0.7244705599571294
-      },
       "probabilities": {
-        "home": 0.5047817617861129,
-        "draw": 0.2707844546444022,
-        "away": 0.2244337835694849
+        "away": 0.2408151639580659,
+        "draw": 0.25,
+        "home": 0.5091848360419341
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.1723946419161635,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.17482970632567513,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.3308062593767819,
-        "under_2_5": 0.6691937406232181,
-        "both_teams_to_score_yes": 0.3676512277915047,
-        "both_teams_to_score_no": 0.6323487722084953,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.504781761786113,
-        "draw": 0.2707844546444021,
-        "away": 0.22443378356948496
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.3249762322291367,
-        "under_2_5": 0.6750237677708633,
-        "both_teams_to_score_yes": 0.3723473951150655,
-        "both_teams_to_score_no": 0.6276526048849345,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 42.55,
-        "expected_goal_difference": 0.557,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1506.3491602584884,
+        "expected_goals": 1.1348070376993533,
+        "id": "306",
+        "name": "Hull"
+      },
+      "fixture_id": "401879199",
+      "home": {
+        "elo": 1537.7438819839733,
+        "expected_goals": 1.5651929623006466,
+        "id": "382",
+        "name": "Manchester City"
+      },
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "probabilities": {
+        "away": 0.25316880484138937,
+        "draw": 0.25,
+        "home": 0.49683119515861063
+      },
+      "projected_score": {
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
+    },
+    {
+      "away": {
+        "elo": 1511.1853855709849,
+        "expected_goals": 1.1346797489574392,
+        "id": "367",
+        "name": "Tottenham"
+      },
       "fixture_id": "401879200",
+      "home": {
+        "elo": 1542.6755738529055,
+        "expected_goals": 1.5653202510425608,
+        "id": "364",
+        "name": "Liverpool"
+      },
       "kickoff_utc": "2026-12-19T17:30:00+00:00",
-      "home": {
-        "id": "364",
-        "name": "Liverpool",
-        "elo": 1544.5988802933707,
-        "expected_goals": 1.1961928672377125
-      },
-      "away": {
-        "id": "367",
-        "name": "Tottenham Hotspur",
-        "elo": 1512.00626324862,
-        "expected_goals": 0.9590321916932197
-      },
       "probabilities": {
-        "home": 0.45621204229798323,
-        "draw": 0.2710795446924923,
-        "away": 0.2727084130095245
+        "away": 0.2530395829557135,
+        "draw": 0.25,
+        "home": 0.4969604170442865
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.1386113706636201,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.15275446137681734,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.3724460307466711,
-        "under_2_5": 0.627553969253329,
-        "both_teams_to_score_yes": 0.4247748476415003,
-        "both_teams_to_score_no": 0.5752251523584997,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.45621204229798307,
-        "draw": 0.2710795446924923,
-        "away": 0.2727084130095246
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.36525734554084094,
-        "under_2_5": 0.634742654459159,
-        "both_teams_to_score_yes": 0.4302703924018519,
-        "both_teams_to_score_no": 0.5697296075981482,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 32.59,
-        "expected_goal_difference": 0.237,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "away": 1,
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401878738",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "home": {
-        "id": "366",
-        "name": "Sunderland",
-        "elo": 1449.2139602597786,
-        "expected_goals": 1.2549650522828097
-      },
       "away": {
-        "id": "384",
-        "name": "Crystal Palace",
-        "elo": 1425.9287475127753,
-        "expected_goals": 0.9630488646754101
+        "elo": 1463.1901555111617,
+        "expected_goals": 1.0920315805210445,
+        "id": "373",
+        "name": "Ipswich"
       },
-      "probabilities": {
-        "home": 0.4579009156619717,
-        "draw": 0.267925065355347,
-        "away": 0.27417401898268123
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.1365716093152629,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.14543011774058412,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.38821368476661483,
-        "under_2_5": 0.6117863152333851,
-        "both_teams_to_score_yes": 0.4373174500728241,
-        "both_teams_to_score_no": 0.5626825499271759,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4579009156619718,
-        "draw": 0.267925065355347,
-        "away": 0.2741740189826811
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.38211250697373944,
-        "under_2_5": 0.6178874930262606,
-        "both_teams_to_score_yes": 0.44201194355480533,
-        "both_teams_to_score_no": 0.5579880564451947,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 23.29,
-        "expected_goal_difference": 0.292,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
       "fixture_id": "401878739",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "home": {
+        "elo": 1526.6664701203783,
+        "expected_goals": 1.6079684194789554,
         "id": "331",
-        "name": "Brighton & Hove Albion",
-        "elo": 1528.8076084749396,
-        "expected_goals": 2.4760493312082295
+        "name": "Brighton"
       },
-      "away": {
-        "id": "373",
-        "name": "Ipswich Town",
-        "elo": 1461.1911989458963,
-        "expected_goals": 0.8526535129007479
-      },
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "probabilities": {
-        "home": 0.6367087947515866,
-        "draw": 0.20607789221776973,
-        "away": 0.15721331303064373
+        "away": 0.21081406819414017,
+        "draw": 0.25,
+        "home": 0.5391859318058598
       },
       "projected_score": {
-        "home": 2,
-        "away": 0,
-        "probability": 0.10986296440875419,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.09615980187351227,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6218979105195168,
-        "under_2_5": 0.3781020894804832,
-        "both_teams_to_score_yes": 0.5437805568849754,
-        "both_teams_to_score_no": 0.4562194431150246,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.6367087947515859,
-        "draw": 0.20607789221776968,
-        "away": 0.1572133130306437
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6463052823988955,
-        "under_2_5": 0.3536947176011045,
-        "both_teams_to_score_yes": 0.5254825583811755,
-        "both_teams_to_score_no": 0.4745174416188245,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 67.62,
-        "expected_goal_difference": 1.623,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
+      "away": {
+        "elo": 1499.7545173203575,
+        "expected_goals": 1.2048474577134678,
+        "id": "368",
+        "name": "Everton"
+      },
       "fixture_id": "401879198",
+      "home": {
+        "elo": 1478.6189240352567,
+        "expected_goals": 1.4951525422865322,
+        "id": "393",
+        "name": "Nott'm Forest"
+      },
       "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "home": {
-        "id": "393",
-        "name": "Nottingham Forest",
-        "elo": 1477.6851223153012,
-        "expected_goals": 1.3217287027531812
-      },
-      "away": {
-        "id": "368",
-        "name": "Everton",
-        "elo": 1499.204310425132,
-        "expected_goals": 0.9008535886870306
-      },
       "probabilities": {
-        "home": 0.4435284233315082,
-        "draw": 0.26559308586314045,
-        "away": 0.29087849080535133
+        "away": 0.32641894906286695,
+        "draw": 0.25,
+        "home": 0.42358105093713305
       },
       "projected_score": {
+        "away": 1,
         "home": 1,
-        "away": 0,
-        "probability": 0.1431815621970247,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.13685773404606888,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.38695061284450655,
-        "under_2_5": 0.6130493871554934,
-        "both_teams_to_score_yes": 0.4321694376624007,
-        "both_teams_to_score_no": 0.5678305623375993,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4435284233315082,
-        "draw": 0.26559308586314045,
-        "away": 0.29087849080535105
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.3833351253335279,
-        "under_2_5": 0.616664874666472,
-        "both_teams_to_score_yes": 0.43543234234480865,
-        "both_teams_to_score_no": 0.5645676576551913,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -21.52,
-        "expected_goal_difference": 0.421,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401879204",
-      "kickoff_utc": "2026-12-20T16:30:00+00:00",
-      "home": {
-        "id": "359",
-        "name": "Arsenal",
-        "elo": 1571.4399105212544,
-        "expected_goals": 1.979162511307153
-      },
       "away": {
-        "id": "360",
-        "name": "Manchester United",
-        "elo": 1445.0419588671348,
-        "expected_goals": 0.784496382674652
+        "elo": 1429.4411399439748,
+        "expected_goals": 1.1469909784454424,
+        "id": "384",
+        "name": "Crystal Palace"
       },
+      "fixture_id": "401878738",
+      "home": {
+        "elo": 1451.697906109893,
+        "expected_goals": 1.5530090215545576,
+        "id": "366",
+        "name": "Sunderland"
+      },
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "probabilities": {
-        "home": 0.6343391087727837,
-        "draw": 0.2281053219833458,
-        "away": 0.1375555692438706
+        "away": 0.2656155085485111,
+        "draw": 0.25,
+        "home": 0.4843844914514889
       },
       "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.12480720244145667,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.12105211011048973,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5133111294030863,
-        "under_2_5": 0.4866888705969137,
-        "both_teams_to_score_yes": 0.4748553057743304,
-        "both_teams_to_score_no": 0.5251446942256697,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.6343391087727837,
-        "draw": 0.2281053219833458,
-        "away": 0.13755556924387055
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5218388527313297,
-        "under_2_5": 0.4781611472686703,
-        "both_teams_to_score_yes": 0.46852622704048197,
-        "both_teams_to_score_no": 0.531473772959518,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 126.4,
-        "expected_goal_difference": 1.195,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879202",
-      "kickoff_utc": "2026-12-21T20:00:00+00:00",
-      "home": {
-        "id": "363",
-        "name": "Chelsea",
-        "elo": 1491.7094110923504,
-        "expected_goals": 2.1293710264851184
-      },
-      "away": {
-        "id": "362",
-        "name": "Aston Villa",
-        "elo": 1510.7863128742028,
-        "expected_goals": 1.7596637440489098
-      },
-      "probabilities": {
-        "home": 0.447453343746385,
-        "draw": 0.2285279804985543,
-        "away": 0.3240186757550606
-      },
-      "projected_score": {
+        "away": 1,
         "home": 2,
-        "away": 1,
-        "probability": 0.0816424502975509,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.08463428496801488,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.7392414604834229,
-        "under_2_5": 0.2607585395165771,
-        "both_teams_to_score_yes": 0.7342685303602199,
-        "both_teams_to_score_no": 0.2657314696397801,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.447453343746385,
-        "draw": 0.22852798049855433,
-        "away": 0.3240186757550605
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.7451824006318016,
-        "under_2_5": 0.25481759936819837,
-        "both_teams_to_score_yes": 0.7294503024815061,
-        "both_teams_to_score_no": 0.2705496975184939,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -19.08,
-        "expected_goal_difference": 0.37,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401878737",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "home": {
-        "id": "362",
-        "name": "Aston Villa",
-        "elo": 1510.7863128742028,
-        "expected_goals": 1.1923009417594979
-      },
       "away": {
-        "id": "357",
-        "name": "Leeds United",
-        "elo": 1518.3557612340826,
-        "expected_goals": 1.0804901693646003
-      },
-      "probabilities": {
-        "home": 0.414007090869385,
-        "draw": 0.2675652844839279,
-        "away": 0.31842762464668717
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.13272296305601736,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.13203000851712757,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.4024393533873915,
-        "under_2_5": 0.5975606466126084,
-        "both_teams_to_score_yes": 0.455575668251513,
-        "both_teams_to_score_no": 0.5444243317484869,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4140070908693846,
-        "draw": 0.2675652844839279,
-        "away": 0.3184276246466871
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.39673331530891065,
-        "under_2_5": 0.6032666846910893,
-        "both_teams_to_score_yes": 0.46007304587539954,
-        "both_teams_to_score_no": 0.5399269541246005,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -7.57,
-        "expected_goal_difference": 0.112,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878731",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "home": {
-        "id": "367",
-        "name": "Tottenham Hotspur",
-        "elo": 1512.00626324862,
-        "expected_goals": 1.647631307835743
-      },
-      "away": {
-        "id": "349",
-        "name": "AFC Bournemouth",
-        "elo": 1530.943656687965,
-        "expected_goals": 1.3650270478042579
-      },
-      "probabilities": {
-        "home": 0.4343204372005376,
-        "draw": 0.24491107631841286,
-        "away": 0.3207684864810495
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.1105656931561763,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11291184995648501,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5779000941685385,
-        "under_2_5": 0.4220999058314615,
-        "both_teams_to_score_yes": 0.6026539403485415,
-        "both_teams_to_score_no": 0.3973460596514585,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.43432043720053776,
-        "draw": 0.24491107631841286,
-        "away": 0.3207684864810495
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.579639928232503,
-        "under_2_5": 0.420360071767497,
-        "both_teams_to_score_yes": 0.6012816944400495,
-        "both_teams_to_score_no": 0.39871830555995047,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -18.94,
-        "expected_goal_difference": 0.283,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878734",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "home": {
-        "id": "370",
-        "name": "Fulham",
-        "elo": 1475.8035114077381,
-        "expected_goals": 1.277465294742319
-      },
-      "away": {
-        "id": "331",
-        "name": "Brighton & Hove Albion",
-        "elo": 1528.8076084749396,
-        "expected_goals": 1.603139808214629
-      },
-      "probabilities": {
-        "home": 0.3413597413620468,
-        "draw": 0.24753170873684005,
-        "away": 0.4111085499011132
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11489195197145077,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11604914958250989,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5477799221059954,
-        "under_2_5": 0.45222007789400465,
-        "both_teams_to_score_yes": 0.5774249394145908,
-        "both_teams_to_score_no": 0.42257506058540917,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3413597413620467,
-        "draw": 0.24753170873684002,
-        "away": 0.4111085499011131
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5495358879858248,
-        "under_2_5": 0.45046411201417524,
-        "both_teams_to_score_yes": 0.5760942730288777,
-        "both_teams_to_score_no": 0.4239057269711223,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -53.0,
-        "expected_goal_difference": -0.326,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879196",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "home": {
-        "id": "373",
-        "name": "Ipswich Town",
-        "elo": 1461.1911989458963,
-        "expected_goals": 1.3687128157953419
-      },
-      "away": {
-        "id": "337",
-        "name": "Brentford",
-        "elo": 1528.1457170618714,
-        "expected_goals": 1.5499455775503734
-      },
-      "probabilities": {
-        "home": 0.3473207187020814,
-        "draw": 0.24786614551549313,
-        "away": 0.4048131357824255
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11457016755407823,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11556505538424601,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5574933851912948,
-        "under_2_5": 0.44250661480870523,
-        "both_teams_to_score_yes": 0.5879761853458186,
-        "both_teams_to_score_no": 0.41202381465418136,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3473207187020813,
-        "draw": 0.24786614551549316,
-        "away": 0.40481313578242545
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5583413091538099,
-        "under_2_5": 0.44165869084619014,
-        "both_teams_to_score_yes": 0.5873123158424889,
-        "both_teams_to_score_no": 0.4126876841575111,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -66.95,
-        "expected_goal_difference": -0.181,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879197",
-      "kickoff_utc": "2026-12-26T15:00:00+00:00",
-      "home": {
-        "id": "368",
-        "name": "Everton",
-        "elo": 1499.204310425132,
-        "expected_goals": 1.8011972315088793
-      },
-      "away": {
-        "id": "366",
-        "name": "Sunderland",
-        "elo": 1449.2139602597786,
-        "expected_goals": 1.0252441406637895
-      },
-      "probabilities": {
-        "home": 0.5386613073778983,
-        "draw": 0.24036394750804047,
-        "away": 0.2209747451140613
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10936558374196603,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11393309607365847,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5328205252627434,
-        "under_2_5": 0.46717947473725663,
-        "both_teams_to_score_yes": 0.5384524341250619,
-        "both_teams_to_score_no": 0.46154756587493806,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.5386613073778985,
-        "draw": 0.24036394750804047,
-        "away": 0.22097474511406126
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5368253563561171,
-        "under_2_5": 0.46317464364388294,
-        "both_teams_to_score_yes": 0.5354132476662936,
-        "both_teams_to_score_no": 0.4645867523337064,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 49.99,
-        "expected_goal_difference": 0.776,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878733",
-      "kickoff_utc": "2026-12-26T17:30:00+00:00",
-      "home": {
-        "id": "306",
-        "name": "Hull City",
-        "elo": 1507.1099778613661,
-        "expected_goals": 1.1961928672377125
-      },
-      "away": {
-        "id": "364",
-        "name": "Liverpool",
-        "elo": 1544.5988802933707,
-        "expected_goals": 1.2740252446173073
-      },
-      "probabilities": {
-        "home": 0.37284389769219434,
-        "draw": 0.2608511888631966,
-        "away": 0.36630491344460914
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.12887751305407014,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.12373043172901428,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.4518546208387925,
-        "under_2_5": 0.5481453791612074,
-        "both_teams_to_score_yes": 0.49983691355577414,
-        "both_teams_to_score_no": 0.5001630864442259,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.37284389769219445,
-        "draw": 0.26085118886319664,
-        "away": 0.3663049134446092
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.4485249325868377,
-        "under_2_5": 0.5514750674131623,
-        "both_teams_to_score_yes": 0.5025198503670987,
-        "both_teams_to_score_no": 0.4974801496329013,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -37.49,
-        "expected_goal_difference": -0.078,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878732",
-      "kickoff_utc": "2026-12-26T20:00:00+00:00",
-      "home": {
-        "id": "361",
-        "name": "Newcastle United",
-        "elo": 1509.4998594117912,
-        "expected_goals": 1.403001130257788
-      },
-      "away": {
-        "id": "382",
-        "name": "Manchester City",
-        "elo": 1539.4964530976795,
-        "expected_goals": 1.68140177613177
-      },
-      "probabilities": {
-        "home": 0.36612834916448056,
-        "draw": 0.24337617971585776,
-        "away": 0.39049547111966165
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10794197512386741,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11096195873058652,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5924018942661933,
-        "under_2_5": 0.4075981057338067,
-        "both_teams_to_score_yes": 0.616223095530129,
-        "both_teams_to_score_no": 0.383776904469871,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3661283491644806,
-        "draw": 0.24337617971585782,
-        "away": 0.39049547111966165
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.595451352489487,
-        "under_2_5": 0.404548647510513,
-        "both_teams_to_score_yes": 0.6137864389476472,
-        "both_teams_to_score_no": 0.3862135610523528,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -30.0,
-        "expected_goal_difference": -0.278,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878736",
-      "kickoff_utc": "2026-12-27T14:00:00+00:00",
-      "home": {
-        "id": "388",
-        "name": "Coventry City",
-        "elo": 1473.03137840675,
-        "expected_goals": 1.7538497385402052
-      },
-      "away": {
-        "id": "363",
-        "name": "Chelsea",
-        "elo": 1491.7094110923504,
-        "expected_goals": 1.438582526415968
-      },
-      "probabilities": {
-        "home": 0.43922880054252267,
-        "draw": 0.24079466488154086,
-        "away": 0.31997653457593656
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10362664714354615,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10774565390061275,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6154589247918894,
-        "under_2_5": 0.38454107520811065,
-        "both_teams_to_score_yes": 0.6331238537550925,
-        "both_teams_to_score_no": 0.3668761462449075,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.43922880054252256,
-        "draw": 0.24079466488154092,
-        "away": 0.31997653457593656
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.618514613552257,
-        "under_2_5": 0.381485386447743,
-        "both_teams_to_score_yes": 0.6307017708114782,
-        "both_teams_to_score_no": 0.36929822918852184,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -18.68,
-        "expected_goal_difference": 0.315,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879195",
-      "kickoff_utc": "2026-12-27T16:30:00+00:00",
-      "home": {
+        "elo": 1447.9086361420923,
+        "expected_goals": 1.0152955063950948,
         "id": "360",
-        "name": "Manchester United",
-        "elo": 1445.0419588671348,
-        "expected_goals": 1.6787454809512226
+        "name": "Manchester United"
       },
-      "away": {
-        "id": "393",
-        "name": "Nottingham Forest",
-        "elo": 1477.6851223153012,
-        "expected_goals": 1.6211516813989162
-      },
-      "probabilities": {
-        "home": 0.402091839299629,
-        "draw": 0.24007799167709562,
-        "away": 0.35783016902327536
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10038790227001244,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10471561770597891,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6375346526951594,
-        "under_2_5": 0.3624653473048406,
-        "both_teams_to_score_yes": 0.6549861000934624,
-        "both_teams_to_score_no": 0.34501389990653764,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.40209183929962905,
-        "draw": 0.24007799167709565,
-        "away": 0.3578301690232754
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6405528804899785,
-        "under_2_5": 0.3594471195100215,
-        "both_teams_to_score_yes": 0.6526081140851786,
-        "both_teams_to_score_no": 0.3473918859148214,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -32.64,
-        "expected_goal_difference": 0.058,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878735",
-      "kickoff_utc": "2026-12-27T19:00:00+00:00",
+      "fixture_id": "401879204",
       "home": {
-        "id": "384",
-        "name": "Crystal Palace",
-        "elo": 1425.9287475127753,
-        "expected_goals": 1.2085292070689606
-      },
-      "away": {
+        "elo": 1568.9370063457711,
+        "expected_goals": 1.6847044936049052,
         "id": "359",
-        "name": "Arsenal",
-        "elo": 1571.4399105212544,
-        "expected_goals": 1.7897256361797678
+        "name": "Arsenal"
       },
+      "kickoff_utc": "2026-12-20T16:30:00+00:00",
       "probabilities": {
-        "home": 0.25267608791251633,
-        "draw": 0.24108376499822487,
-        "away": 0.5062401470892588
+        "away": 0.14133438513759755,
+        "draw": 0.25,
+        "home": 0.6086656148624024
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.10787432119444364,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11201716062785338,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5735377513167419,
-        "under_2_5": 0.4264622486832581,
-        "both_teams_to_score_yes": 0.5864965408174803,
-        "both_teams_to_score_no": 0.41350345918251974,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.2526760879125161,
-        "draw": 0.24108376499822487,
-        "away": 0.5062401470892589
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5764188170994611,
-        "under_2_5": 0.4235811829005389,
-        "both_teams_to_score_yes": 0.5842318581102909,
-        "both_teams_to_score_no": 0.4157681418897091,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -145.51,
-        "expected_goal_difference": -0.581,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "home": 2,
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     },
     {
-      "fixture_id": "401879186",
-      "kickoff_utc": "2026-12-29T19:30:00+00:00",
-      "home": {
-        "id": "367",
-        "name": "Tottenham Hotspur",
-        "elo": 1512.00626324862,
-        "expected_goals": 1.3402332125000536
-      },
       "away": {
-        "id": "331",
-        "name": "Brighton & Hove Albion",
-        "elo": 1528.8076084749396,
-        "expected_goals": 1.2740252446173073
-      },
-      "probabilities": {
-        "home": 0.40688624432827764,
-        "draw": 0.2564508675042271,
-        "away": 0.3366628881674953
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.12502601455118265,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.12195822858002765,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.4873492765668398,
-        "under_2_5": 0.5126507234331602,
-        "both_teams_to_score_yes": 0.5300025487990492,
-        "both_teams_to_score_no": 0.4699974512009508,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.40688624432827747,
-        "draw": 0.2564508675042271,
-        "away": 0.3366628881674948
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.4851440157960224,
-        "under_2_5": 0.5148559842039776,
-        "both_teams_to_score_yes": 0.5317339779981407,
-        "both_teams_to_score_no": 0.4682660220018593,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -16.8,
-        "expected_goal_difference": 0.066,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879190",
-      "kickoff_utc": "2026-12-29T19:30:00+00:00",
-      "home": {
-        "id": "306",
-        "name": "Hull City",
-        "elo": 1507.1099778613661,
-        "expected_goals": 1.3094677215739354
-      },
-      "away": {
-        "id": "357",
-        "name": "Leeds United",
-        "elo": 1518.3557612340826,
-        "expected_goals": 0.9568945312862036
-      },
-      "probabilities": {
-        "home": 0.44227492794303264,
-        "draw": 0.265222810873216,
-        "away": 0.2925022611837514
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.13577699012780065,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 0,
-        "probability": 0.13436781663906938,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.3993485350791709,
-        "under_2_5": 0.6006514649208291,
-        "both_teams_to_score_yes": 0.4460669192571833,
-        "both_teams_to_score_no": 0.5539330807428167,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4422749279430327,
-        "draw": 0.2652228108732159,
-        "away": 0.29250226118375167
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.3950220053887295,
-        "under_2_5": 0.6049779946112706,
-        "both_teams_to_score_yes": 0.44964117800362674,
-        "both_teams_to_score_no": 0.5503588219963733,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -11.25,
-        "expected_goal_difference": 0.353,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879192",
-      "kickoff_utc": "2026-12-29T20:15:00+00:00",
-      "home": {
-        "id": "368",
-        "name": "Everton",
-        "elo": 1499.204310425132,
-        "expected_goals": 1.4359641562500576
-      },
-      "away": {
-        "id": "382",
-        "name": "Manchester City",
-        "elo": 1539.4964530976795,
-        "expected_goals": 1.431664843506093
-      },
-      "probabilities": {
-        "home": 0.3862201491990111,
-        "draw": 0.24967807113776458,
-        "away": 0.3641017796632243
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11683945137980949,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11699029583587006,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5464087407754594,
-        "under_2_5": 0.4535912592245406,
-        "both_teams_to_score_yes": 0.5801166809142996,
-        "both_teams_to_score_no": 0.4198833190857004,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.38622014919901104,
-        "draw": 0.24967807113776455,
-        "away": 0.36410177966322393
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5465096047916481,
-        "under_2_5": 0.4534903952083519,
-        "both_teams_to_score_yes": 0.580036783205416,
-        "both_teams_to_score_no": 0.41996321679458404,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -40.29,
-        "expected_goal_difference": 0.004,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401878730",
-      "kickoff_utc": "2026-12-30T19:30:00+00:00",
-      "home": {
-        "id": "388",
-        "name": "Coventry City",
-        "elo": 1473.03137840675,
-        "expected_goals": 1.528536965773257
-      },
-      "away": {
-        "id": "337",
-        "name": "Brentford",
-        "elo": 1528.1457170618714,
-        "expected_goals": 1.603139808214629
-      },
-      "probabilities": {
-        "home": 0.37013041931477664,
-        "draw": 0.24348518939695427,
-        "away": 0.38638439128826907
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10694916603877584,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.10988942196629949,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6035565003125408,
-        "under_2_5": 0.3964434996874592,
-        "both_teams_to_score_yes": 0.6271866516532434,
-        "both_teams_to_score_no": 0.3728133483467566,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3701304193147766,
-        "draw": 0.24348518939695432,
-        "away": 0.3863843912882691
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6056550249130165,
-        "under_2_5": 0.3943449750869835,
-        "both_teams_to_score_yes": 0.625528259749327,
-        "both_teams_to_score_no": 0.374471740250673,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -55.11,
-        "expected_goal_difference": -0.075,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879187",
-      "kickoff_utc": "2026-12-30T19:30:00+00:00",
-      "home": {
-        "id": "361",
-        "name": "Newcastle United",
-        "elo": 1509.4998594117912,
-        "expected_goals": 1.566829115554474
-      },
-      "away": {
-        "id": "393",
-        "name": "Nottingham Forest",
-        "elo": 1477.6851223153012,
-        "expected_goals": 1.204085807442997
-      },
-      "probabilities": {
-        "home": 0.4774019398346361,
-        "draw": 0.24979233031947862,
-        "away": 0.2728057298458853
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11810982056745394,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11820809515148038,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5241135486005893,
-        "under_2_5": 0.47588645139941066,
-        "both_teams_to_score_yes": 0.5535779647575552,
-        "both_teams_to_score_no": 0.44642203524244484,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.47740193983463575,
-        "draw": 0.24979233031947862,
-        "away": 0.27280572984588536
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5235845132206018,
-        "under_2_5": 0.47641548677939816,
-        "both_teams_to_score_yes": 0.5539326824793044,
-        "both_teams_to_score_no": 0.4460673175206956,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": 31.81,
-        "expected_goal_difference": 0.363,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879188",
-      "kickoff_utc": "2026-12-30T19:30:00+00:00",
-      "home": {
-        "id": "360",
-        "name": "Manchester United",
-        "elo": 1445.0419588671348,
-        "expected_goals": 1.8855537439712984
-      },
-      "away": {
-        "id": "366",
-        "name": "Sunderland",
-        "elo": 1449.2139602597786,
-        "expected_goals": 1.6211516813989162
-      },
-      "probabilities": {
-        "home": 0.4456633240007216,
-        "draw": 0.23535220991730815,
-        "away": 0.31898446608197023
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.09168953089665419,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.09777481456410898,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.6761869301425161,
-        "under_2_5": 0.3238130698574839,
-        "both_teams_to_score_yes": 0.6838731173120782,
-        "both_teams_to_score_no": 0.3161268826879218,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4456633240007216,
-        "draw": 0.23535220991730813,
-        "away": 0.3189844660819704
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.6803912478683575,
-        "under_2_5": 0.3196087521316425,
-        "both_teams_to_score_yes": 0.68057965218219,
-        "both_teams_to_score_no": 0.31942034781781004,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -4.17,
-        "expected_goal_difference": 0.264,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879191",
-      "kickoff_utc": "2026-12-30T19:30:00+00:00",
-      "home": {
-        "id": "370",
-        "name": "Fulham",
-        "elo": 1475.8035114077381,
-        "expected_goals": 1.15192945922685
-      },
-      "away": {
-        "id": "359",
-        "name": "Arsenal",
-        "elo": 1571.4399105212544,
-        "expected_goals": 1.3683539044632083
-      },
-      "probabilities": {
-        "home": 0.3160318776522467,
-        "draw": 0.2584283655728322,
-        "away": 0.42553975677492106
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.12678829540571893,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.12278383166426536,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.46417053843713885,
-        "under_2_5": 0.5358294615628612,
-        "both_teams_to_score_yes": 0.5076821884994768,
-        "both_teams_to_score_no": 0.49231781150052323,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.3160318776522464,
-        "draw": 0.2584283655728323,
-        "away": 0.42553975677492134
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.4613792312098168,
-        "under_2_5": 0.5386207687901832,
-        "both_teams_to_score_yes": 0.5098848016530027,
-        "both_teams_to_score_no": 0.49011519834699735,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -95.64,
-        "expected_goal_difference": -0.216,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879193",
-      "kickoff_utc": "2026-12-30T19:30:00+00:00",
-      "home": {
-        "id": "384",
-        "name": "Crystal Palace",
-        "elo": 1425.9287475127753,
-        "expected_goals": 1.647631307835743
-      },
-      "away": {
-        "id": "349",
-        "name": "AFC Bournemouth",
-        "elo": 1530.943656687965,
-        "expected_goals": 2.2465839145827995
-      },
-      "probabilities": {
-        "home": 0.2934874759845778,
-        "draw": 0.22593365579225386,
-        "away": 0.4805788682231684
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 2,
-        "probability": 0.08465237510247602,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.08434540514836127,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.7388406128434245,
-        "under_2_5": 0.2611593871565755,
-        "both_teams_to_score_yes": 0.7280494044511628,
-        "both_teams_to_score_no": 0.27195059554883716,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.29348747598457775,
-        "draw": 0.2259336557922538,
-        "away": 0.4805788682231682
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.7459831348839404,
-        "under_2_5": 0.2540168651160596,
-        "both_teams_to_score_yes": 0.7220940978097085,
-        "both_teams_to_score_no": 0.27790590219029154,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -105.01,
-        "expected_goal_difference": -0.599,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879189",
-      "kickoff_utc": "2026-12-30T20:15:00+00:00",
-      "home": {
-        "id": "373",
-        "name": "Ipswich Town",
-        "elo": 1461.1911989458963,
-        "expected_goals": 1.5704668371594885
-      },
-      "away": {
-        "id": "363",
-        "name": "Chelsea",
-        "elo": 1491.7094110923504,
-        "expected_goals": 1.39084851697548
-      },
-      "probabilities": {
-        "home": 0.41399393118033156,
-        "draw": 0.24686608971968277,
-        "away": 0.33913997909998567
-      },
-      "projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11303831740147684,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
-        "home": 1,
-        "away": 1,
-        "probability": 0.11449176497573274,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.5670476158437334,
-        "under_2_5": 0.4329523841562666,
-        "both_teams_to_score_yes": 0.5957587981461911,
-        "both_teams_to_score_no": 0.40424120185380885,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.4139939311803315,
-        "draw": 0.2468660897196828,
-        "away": 0.33913997909998556
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.5680873082666665,
-        "under_2_5": 0.43191269173333346,
-        "both_teams_to_score_yes": 0.5949386703047317,
-        "both_teams_to_score_no": 0.4050613296952683,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -30.52,
-        "expected_goal_difference": 0.18,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
-    },
-    {
-      "fixture_id": "401879194",
-      "kickoff_utc": "2026-12-30T20:15:00+00:00",
-      "home": {
+        "elo": 1510.6179268009114,
+        "expected_goals": 1.2009566088663945,
         "id": "362",
-        "name": "Aston Villa",
-        "elo": 1510.7863128742028,
-        "expected_goals": 1.0891615414691158
+        "name": "Aston Villa"
       },
-      "away": {
-        "id": "364",
-        "name": "Liverpool",
-        "elo": 1544.5988802933707,
-        "expected_goals": 1.4385825264159684
+      "fixture_id": "401879202",
+      "home": {
+        "elo": 1492.4004701511155,
+        "expected_goals": 1.4990433911336054,
+        "id": "363",
+        "name": "Chelsea"
       },
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
       "probabilities": {
-        "home": 0.3456683719028519,
-        "draw": 0.2566784466287071,
-        "away": 0.39765318146844103
+        "away": 0.32226254813491795,
+        "draw": 0.25,
+        "home": 0.42773745186508205
       },
       "projected_score": {
-        "home": 1,
         "away": 1,
-        "probability": 0.12509552625163534,
-        "method": "most_likely_exact_score_from_poisson"
-      },
-      "coherent_projected_score": {
         "home": 1,
-        "away": 1,
-        "probability": 0.121923238694518,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_goal_markets": {
-        "over_2_5": 0.46365751097754515,
-        "under_2_5": 0.5363424890224548,
-        "both_teams_to_score_yes": 0.5054184295969741,
-        "both_teams_to_score_no": 0.49458157040302586,
-        "method": "outcome_reconciled_poisson_conditional_scores"
-      },
-      "coherent_outcomes": {
-        "home": 0.34566837190285227,
-        "draw": 0.25667844662870715,
-        "away": 0.39765318146844075
-      },
-      "score_reconciliation_method": "outcome_reconciled_poisson_conditional_scores",
-      "goal_markets": {
-        "over_2_5": 0.463283673184535,
-        "under_2_5": 0.536716326815465,
-        "both_teams_to_score_yes": 0.5060765773174437,
-        "both_teams_to_score_no": 0.4939234226825563,
-        "method": "poisson_only_not_blended_elo"
-      },
-      "scenario_factors": {
-        "elo_difference": -33.81,
-        "expected_goal_difference": -0.349,
-        "historical_results_used": 129
-      },
-      "cold_start": false,
-      "issued_at_utc": "2026-12-03T11:44:23.001631+00:00"
+        "method": "heuristic_unvalidated_goal_rates"
+      }
     }
   ],
-  "disclaimer": "Research forecasts, not verified betting odds. Provider fixture details require independent cross-check."
+  "issued_at_utc": "2026-12-03T13:36:47.286163+00:00",
+  "recent_results": [
+    {
+      "away": "Brighton",
+      "away_score": 0,
+      "fixture_id": "401879223",
+      "home": "Bournemouth",
+      "home_score": 0,
+      "kickoff_utc": "2026-12-02T20:15:00+00:00"
+    },
+    {
+      "away": "Manchester United",
+      "away_score": 1,
+      "fixture_id": "401879217",
+      "home": "Newcastle United",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-02T20:15:00+00:00"
+    },
+    {
+      "away": "Everton",
+      "away_score": 1,
+      "fixture_id": "401878751",
+      "home": "Aston Villa",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-02T20:15:00+00:00"
+    },
+    {
+      "away": "Arsenal",
+      "away_score": 1,
+      "fixture_id": "401878750",
+      "home": "Brentford",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-02T20:15:00+00:00"
+    },
+    {
+      "away": "Crystal Palace",
+      "away_score": 1,
+      "fixture_id": "401879222",
+      "home": "Chelsea",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-02T19:30:00+00:00"
+    },
+    {
+      "away": "Nott'm Forest",
+      "away_score": 1,
+      "fixture_id": "401879220",
+      "home": "Hull",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-02T19:30:00+00:00"
+    },
+    {
+      "away": "Sunderland",
+      "away_score": 1,
+      "fixture_id": "401879219",
+      "home": "Liverpool",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-02T19:30:00+00:00"
+    },
+    {
+      "away": "Leeds United",
+      "away_score": 0,
+      "fixture_id": "401879218",
+      "home": "Manchester City",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-02T19:30:00+00:00"
+    },
+    {
+      "away": "Ipswich",
+      "away_score": 0,
+      "fixture_id": "401879221",
+      "home": "Coventry",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-01T20:00:00+00:00"
+    },
+    {
+      "away": "Manchester City",
+      "away_score": 2,
+      "fixture_id": "401878753",
+      "home": "Arsenal",
+      "home_score": 2,
+      "kickoff_utc": "2026-11-29T16:30:00+00:00"
+    },
+    {
+      "away": "Newcastle United",
+      "away_score": 1,
+      "fixture_id": "401879231",
+      "home": "Brighton",
+      "home_score": 0,
+      "kickoff_utc": "2026-11-29T14:05:00+00:00"
+    },
+    {
+      "away": "Hull",
+      "away_score": 3,
+      "fixture_id": "401879230",
+      "home": "Crystal Palace",
+      "home_score": 2,
+      "kickoff_utc": "2026-11-29T14:05:00+00:00"
+    },
+    {
+      "away": "Bournemouth",
+      "away_score": 2,
+      "fixture_id": "401879228",
+      "home": "Fulham",
+      "home_score": 1,
+      "kickoff_utc": "2026-11-29T14:05:00+00:00"
+    },
+    {
+      "away": "Tottenham",
+      "away_score": 2,
+      "fixture_id": "401879224",
+      "home": "Sunderland",
+      "home_score": 0,
+      "kickoff_utc": "2026-11-29T14:05:00+00:00"
+    },
+    {
+      "away": "Liverpool",
+      "away_score": 1,
+      "fixture_id": "401879229",
+      "home": "Everton",
+      "home_score": 1,
+      "kickoff_utc": "2026-11-29T12:00:00+00:00"
+    },
+    {
+      "away": "Aston Villa",
+      "away_score": 2,
+      "fixture_id": "401878752",
+      "home": "Ipswich",
+      "home_score": 2,
+      "kickoff_utc": "2026-11-28T17:30:00+00:00"
+    },
+    {
+      "away": "Coventry",
+      "away_score": 0,
+      "fixture_id": "401879227",
+      "home": "Leeds United",
+      "home_score": 3,
+      "kickoff_utc": "2026-11-28T15:00:00+00:00"
+    },
+    {
+      "away": "Brentford",
+      "away_score": 4,
+      "fixture_id": "401879226",
+      "home": "Manchester United",
+      "home_score": 0,
+      "kickoff_utc": "2026-11-28T15:00:00+00:00"
+    }
+  ],
+  "schema_version": 1,
+  "status": "provisional_research"
 }
