@@ -17,6 +17,25 @@ const slate=require('../ncaam-slate.js');
   ['early-tie-a','early-tie-b','late','tba','invalid']);
  assert.deepEqual(selected.map(g=>g.id),['late','tba','early-tie-a','early-tie-b','invalid']);
 }
+// A poll may finish the game the reader is looking at. Paint the result in
+// the same slot rather than anchoring the reader to its new section below.
+{
+ const day='2026-12-02';
+ const live={id:'101',day,phase:'live',score:74};
+ const final={...live,phase:'final',score:82};
+ const upcoming={id:'102',day,phase:'upcoming'};
+ const priorFinal={id:'103',day,phase:'final'};
+ const newLive={id:'104',day,phase:'live'};
+ const removed={id:'105',day,phase:'live'};
+ const before=[['Live Games',[live,removed]],['Remaining Schedule',[upcoming]],['Completed Games',[priorFinal]]];
+ const canonical=[['Live Games',[newLive]],['Remaining Schedule',[upcoming]],['Completed Games',[priorFinal,final]]];
+ assert.deepEqual(slate.stableLedgerSections(before,canonical),[
+  ['Live Games',[final,newLive]],['Remaining Schedule',[upcoming]],['Completed Games',[priorFinal]],
+ ]);
+ assert.deepEqual(slate.stableLedgerSections([],canonical),canonical);
+ assert.deepEqual(slate.stableLedgerSections(before,[['Completed Games',[final]]]),[['Live Games',[final]]]);
+ assert.equal(before[0][1][0].score,74);
+}
 const json=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const html=fs.readFileSync('ncaam-slate.html','utf8');
 const css=fs.readFileSync('ncaam-slate.css','utf8');
