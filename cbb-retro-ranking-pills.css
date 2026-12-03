@@ -1,8 +1,8 @@
 
-/* RETRO-only pills. Game slips and the Why disclosure keep their own space. */
+/* RETRO-only pills keep the crest prominent without nested card frames. */
 .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody tr{
- border:1px solid color-mix(in srgb,var(--rank-school-color,#425671) 32%,#c6d3df);
- border-radius:24px;margin:6px 0;padding:5px 8px;
+ border:0;border-inline-start:3px solid color-mix(in srgb,var(--rank-school-color,#425671) 66%,#8798ab);
+ border-radius:16px;margin:4px 0;padding:4px 8px;
  background:color-mix(in srgb,var(--rank-school-color,#425671) 7%,#fff)!important;
  align-items:center;
 }
@@ -25,7 +25,7 @@
 .rank-team-colors #rank-content .rank-school .rank-conference-link{
  display:grid;place-items:center;width:48px;height:34px;padding:3px;
  border:1px solid #b9c9db;border-radius:9px;
- background:linear-gradient(#fff,#e7eff8);box-shadow:0 1px 2px #12223844;
+ background:#f7faff;box-shadow:none;
 }
 .rank-team-colors #rank-content .rank-school .rank-conference-mark{
  width:100%;height:100%;padding:0;filter:none;box-shadow:none;background:none;
@@ -47,7 +47,7 @@
 }
 @media(max-width:650px){
  .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody tr{
-  grid-template-columns:37px minmax(0,1fr) 58px;gap:2px 4px;padding:4px 5px;border-radius:19px;
+  grid-template-columns:37px minmax(0,1fr) 58px;gap:2px 4px;padding:3px 5px;border-radius:12px;
  }
  .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:first-child{width:auto!important}
  .rank-team-colors #rank-content .rank-school{min-height:52px}
