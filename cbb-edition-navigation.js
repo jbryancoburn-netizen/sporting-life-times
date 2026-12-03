@@ -53,6 +53,7 @@
       '247Sports': 'ncaam.html' + suffix + '#cbb-247-title',
       'Player statistics': 'cbb-stats.html' + suffix,
       'RETRO Game Impact': 'cbb-impact.html' + suffix,
+      'Peegs Champions League': women ? null : 'cbb-peegs.html',
       'Forecast Ledger': women ? null : 'retro-forecast-ledger.html',
       'RETRO rating methodology': women ? null : 'ncaam-elo.html?gender=men',
       'Matchup Lab': women ? null : 'ncaam-predictor.html' + suffix,
@@ -159,6 +160,12 @@
     if (section === label) item.setAttribute('aria-current', 'location');
     if (['Scores', 'Teams', 'Rankings'].includes(label)) item.classList.add('cbb-site-mobile-link');
     nav.append(item);
+  }
+  if (current['Peegs Champions League']) {
+    const peegs = link('Peegs Champions League', current['Peegs Champions League']);
+    peegs.className = 'cbb-site-mobile-link';
+    if (page === 'cbb-peegs.html') peegs.setAttribute('aria-current', 'page');
+    nav.append(peegs);
   }
   const indexLink = link('All CBB Pages', '#cbb-site-index');
   indexLink.addEventListener('click', () => footer.focus({ preventScroll: true }));
