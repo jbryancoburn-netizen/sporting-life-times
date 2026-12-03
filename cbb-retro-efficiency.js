@@ -12,16 +12,31 @@ const schoolHref=t=>prefix+'-team.html?team='+encodeURIComponent(t.team_id);
 const schoolId=t=>espnIds.get(String(t.team_id))||'';
 const color=t=>{const p=window.MBBLogos?.colorForESPN?.(schoolId(t))?.primary;return /^#[0-9a-f]{6}$/i.test(p||'')?p:'#75583e'};
 const crest=t=>/^\d+$/.test(schoolId(t))?'<img class="re-crest" src="assets/cbb-embossed-crests/'+schoolId(t)+'.png" alt="" loading="lazy" width="58" height="58" onerror="this.hidden=true">':'';
+const watermark=t=>{
+ const logo=window.MBBLogos?.byESPN?.(schoolId(t),'featured',t.team)||'';
+ const raw=logo.match(/\bdata-watermark-art=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g,'&')||'';
+ return /^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(raw)&&!/\bcbb-embossed-crests\//i.test(raw)?
+  '<img class="re-watermark" src="'+esc(raw)+'" alt="" aria-hidden="true" loading="lazy" decoding="async">':'';
+};
+const rankTier=n=>{
+ const t=window.SLTSportsScorebug?.retroRankTier?.(Number(n));
+ return n!=null&&/^\d+$/.test(t||'')?' data-retro-tier="'+t+'"':'';
+};
 const school=t=>'<a class="re-school" href="'+schoolHref(t)+'">'+crest(t)+'<span><strong>'+esc(t.team)+'</strong><small>'+esc(t.conference||'Independent')+'</small></span></a>';
-const metric=(label,value,r,local,kind)=>'<div class="re-metric re-'+kind+'"><small>'+label+'</small><div><strong>'+fmt(value)+'</strong><span class="re-rank">'+rank(r)+'</span></div>'+(local!=null?'<small>Conf. '+rank(local)+'</small>':'')+'</div>';
+const metric=(label,value,r,local,kind)=>'<div class="re-metric re-'+kind+'"><small>'+label+'</small><div><strong>'+fmt(value)+'</strong><span class="re-rank"'+rankTier(r)+'>'+rank(r)+'</span></div>'+(local!=null?'<small>Conf. '+rank(local)+'</small>':'')+'</div>';
 const details=t=>'<div class="re-secondary"><span>Overall <b>'+rank(t.overall_rank)+'</b></span><span>Net <b>'+fmt(t.adj_em)+'</b></span><span>Poss/G <b>'+fmt(t.possessions_per_game)+'</b></span><span>Player O/D <b>'+fmt(t.player_offense)+' / '+fmt(t.player_defense)+'</b></span><span>Boxes <b>'+t.games+'/'+t.verified_finals+'</b></span></div>';
-const tile=(t,mode,conf)=>'<article class="re-card" style="--re-team:'+color(t)+'"><div class="re-identity"><span class="re-place" aria-label="National '+mode+' rank">'+rank(t[mode+'_rank'])+'</span>'+school(t)+'</div>'+metric('OFFENSE · AdjO',t.adj_o,t.offense_rank,conf?t.conference_offense_rank:null,'off')+metric('DEFENSE · AdjD',t.adj_d,t.defense_rank,conf?t.conference_defense_rank:null,'def')+details(t)+'</article>';
+const tile=(t,mode,conf)=>'<article class="re-card" style="--re-team:'+color(t)+'"><div class="re-identity">'+watermark(t)+'<span class="re-place"'+rankTier(t[mode+'_rank'])+' aria-label="National '+mode+' rank '+esc(t[mode+'_rank']??'unavailable')+'">'+rank(t[mode+'_rank'])+'</span>'+school(t)+'</div>'+metric('OFFENSE · AdjO',t.adj_o,t.offense_rank,conf?t.conference_offense_rank:null,'off')+metric('DEFENSE · AdjD',t.adj_d,t.defense_rank,conf?t.conference_defense_rank:null,'def')+details(t)+'</article>';
 const table=(rows,mode='offense',conf=false)=>'<div class="re-register">'+[...rows].sort((a,b)=>(a[mode+'_rank']??1e9)-(b[mode+'_rank']??1e9)||a.team.localeCompare(b.team)).map(t=>tile(t,mode,conf)).join('')+'</div>';
 const register=(target,rows,mode,conf,coverage)=>{
  target.innerHTML='<div class="re-toolbar"><label>Order by <select data-re-order><option value="offense">Offensive rank</option><option value="defense">Defensive rank</option></select></label><label>Find school <input type="search" placeholder="School or conference" data-re-search></label><span data-re-count></span></div><div data-re-results></div>'+coverage;
  const order=target.querySelector('[data-re-order]'),search=target.querySelector('[data-re-search]');order.value=mode;
  const paint=()=>{const term=search.value.trim().toLowerCase(),filtered=rows.filter(t=>(t.team+' '+t.conference).toLowerCase().includes(term));target.querySelector('[data-re-results]').innerHTML=table(filtered,order.value,conf);target.querySelector('[data-re-count]').textContent=filtered.length+' schools';};
  order.onchange=paint;search.oninput=paint;paint();
+ // Preserve the filters while upgrading artwork if the registry arrived after first paint.
+ window.MBBLogos?.ready?.then(()=>{
+  if(target.isConnected&&target.querySelector('.re-card')&&!target.querySelector('.re-watermark'))paint();
+ }).catch(()=>{});
+
 };
 const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a-z0-9]/g,'').replace('atlanticcoast','acc').replace('southeastern','sec');
 function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);return box.querySelector('[data-efficiency-body]');}
