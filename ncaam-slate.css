@@ -501,3 +501,20 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
 body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibition="true"]):not([data-game-interrupted="true"]):has([data-ledger-upset-tier="huge"]){
  --ledger-status-rail:#67091c;
 }
+
+/* Team-owned scoring leads use one flexible line inside each live pill. */
+.sl-ledger-page .ledger26-card .ledger26-teams[data-team-leads]{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-column:1/-1!important;
+ grid-template-rows:auto auto!important;
+}
+.sl-ledger-page .ledger26-team-leads{
+ display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;margin-top:3px;
+}
+.sl-ledger-page .ledger26-team-leads:empty{display:none}
+.sl-ledger-page .ledger26-team-lead{
+ display:inline-flex;align-items:baseline;gap:3px;padding:2px 5px;border-radius:999px;
+ background:#f7f9fc;color:#17263a;
+ font:700 10px/1.15 Inter,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.sl-ledger-page .ledger26-team-lead b{font-size:11px;color:inherit}

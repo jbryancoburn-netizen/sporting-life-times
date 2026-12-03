@@ -309,12 +309,47 @@
     (result?'<span class="ledger26-final-line-margin">'+esc(result)+'</span>':'')+
     '</div>';
   }
+  const attributes=pulseAttributes(g,phase,label);
+  return attributes?'<div class="ledger26-pulse"'+attributes+
+   '><div class="ledger26-pulse-heading"><strong>'+esc(phase==='final'?'FINAL':'LIVE')+
+   '</strong><span>RETRO PULSE · SCORING HISTORY PENDING</span></div></div>':'';
+ }
+ function pulseAttributes(g,phase,label){
   if(g.pulseManagedExternally||phase==='upcoming'||!g.gameId||!['men','women'].includes(g.gender)||!g.away?.id||!g.home?.id)return '';
-  return '<div class="ledger26-pulse" data-retro-pulse="'+esc(g.gameId)+'" data-away-name="'+esc(g.away.name)+'" data-home-name="'+esc(g.home.name)+'" data-gender="'+g.gender+
+  return ' data-retro-pulse="'+esc(g.gameId)+'" data-away-name="'+esc(g.away.name)+'" data-home-name="'+esc(g.home.name)+'" data-gender="'+g.gender+
    '" data-away="'+esc(g.away.id)+'" data-home="'+esc(g.home.id)+'" data-phase="'+phase+'" data-compact-only="'+(g.pulseCompactOnly?'1':'0')+
-   '" data-live-status="'+esc(label||g.status||'LIVE')+'" data-away-score="'+esc(g.away.score??'')+'" data-home-score="'+esc(g.home.score??'')+'">'+
-   '<div class="ledger26-pulse-heading"><strong>'+esc(phase==='final'?'FINAL':'LIVE')+
-   '</strong><span>RETRO PULSE · SCORING HISTORY PENDING</span></div></div>';
+   '" data-live-status="'+esc(label||g.status||'LIVE')+'" data-away-score="'+esc(g.away.score??'')+'" data-home-score="'+esc(g.home.score??'')+'"';
+ }
+ function liveTeamLeadStats(away,home,points){
+  const result={away:{},home:{}};
+  if(away==null||home==null||away===''||home==='')return result;
+  const a=Number(away),h=Number(home);
+  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(h)||a<0||h<0)return result;
+  const diff=a-h;
+  if(diff>0)result.away.current=diff;
+  if(diff<0)result.home.current=-diff;
+  if(!points?.length)return result; // A score alone cannot establish the game's high-water mark.
+  const margins=points.filter(p=>p.awayScore<=a&&p.homeScore<=h).map(p=>p.awayScore-p.homeScore);
+  const peakAway=Math.max(0,diff,...margins),peakHome=-Math.min(0,diff,...margins);
+  if(peakAway>0&&peakAway>=peakHome)result.away.biggest=peakAway;
+  if(peakHome>0&&peakHome>=peakAway)result.home.biggest=peakHome;
+  return result;
+ }
+ function liveLeadBadges(stats){
+  return [['current','Current Lead'],['biggest','Biggest Lead']].map(([key,label])=>stats[key]?
+   '<span class="ledger26-team-lead"><span>'+label+'</span> <b>+'+stats[key]+'</b></span>':'').join('');
+ }
+ function refreshLiveTeamLeads(scorebug,away,home){
+  const host=scorebug?.querySelector('[data-team-leads]');
+  if(!host)return;
+  host.dataset.awayScore=away??'';
+  host.dataset.homeScore=home??'';
+  const stats=liveTeamLeadStats(away,home,pulseCache.get(host)?.points);
+  for(const side of ['away','home']){
+   const slot=host.querySelector('[data-lead-side="'+side+'"]');
+   const content=liveLeadBadges(stats[side]);
+   if(slot&&slot.innerHTML!==content)slot.innerHTML=content;
+  }
  }
  function liveStatusParts(el){
   if(el.dataset.phase!=='live')return {clock:'',period:'',halftime:false};
@@ -553,11 +588,16 @@
    const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('summary');
    const raw=await response.json();if(!el.isConnected)return;
    const model=pulseBuild(raw,el);
+   if(el.hasAttribute('data-team-leads')){
+    if(model)pulseCache.set(el,model);
+    refreshLiveTeamLeads(el.closest('.ledger26-scorebug'),el.dataset.awayScore,el.dataset.homeScore);
+    return;
+   }
    if(model){pulseDraw(el,model);return;}
    const stats=pulseStatsFallback(raw,el);
    if(stats){el.innerHTML=stats;el.classList.add('ledger26-pulse--stats');}
    else pulseRemoveEmpty(el);
-  }catch{if(el.isConnected)pulseRemoveEmpty(el);}
+  }catch{if(el.isConnected&&!el.hasAttribute('data-team-leads'))pulseRemoveEmpty(el);}
  }
  function pulseSegmentMicrograph(model,item){
   // A separately labeled CLOSE-UP, never silently rescale the main game graph.
@@ -586,7 +626,7 @@
    if(!observer&&root.IntersectionObserver)observer=new IntersectionObserver(entries=>{
     entries.forEach(e=>{if(e.isIntersecting){observer.unobserve(e.target);void pulseLoad(e.target);}});
    },{rootMargin:'240px'});
-   for(const el of document.querySelectorAll('.ledger26-pulse:not([data-observed])')){
+   for(const el of document.querySelectorAll('[data-retro-pulse]:not([data-observed])')){
     el.dataset.observed='1';if(observer)observer.observe(el);else void pulseLoad(el);
    }
   };
@@ -694,6 +734,8 @@
     phase==='upcoming'?([g.tipoff||g.time,g.network||g.tv].filter(Boolean).join(' · ')):g.status||'LIVE');
   const prior=pregameHomeProbability(g);
   const upsetResult=g.leanLedger&&disputedForecast(g)?null:judgeUpset(phase,g.away?.score,g.home?.score,prior);
+  const teamLeads=Boolean(g.leanLedger&&phase==='live');
+  const stats=teamLeads?liveTeamLeadStats(g.away?.score,g.home?.score):null;
   const team=t=>{
    const x=t||{},poll=x.poll||null;
    const pollParts=poll?['ap','coaches'].filter(k=>Number.isInteger(poll[k])&&poll[k]>=1&&poll[k]<=25):[];
@@ -803,10 +845,12 @@
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
-    '</small>'+efficiency+finalDelta+scout+timeouts+possession+momentum+'</span>'+
+    '</small>'+efficiency+finalDelta+scout+timeouts+possession+momentum+
+    (teamLeads?'<span class="ledger26-team-leads" data-lead-side="'+side+'">'+liveLeadBadges(stats[side])+'</span>':'')+'</span>'+
     '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="'+esc(upsetTitle(phase,upsetResult))+'"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };
-  const middle=pulseShell(g,phase,label);
+  const middle=teamLeads?'':pulseShell(g,phase,label);
+  const leadAttributes=teamLeads?' data-team-leads'+pulseAttributes(g,phase,label):'';
   // Never reconstruct a game's pretipoff forecast from its postgame rating.
   const saved=phase==='live'?g.livePregameForecast:null;
   const savedSide=saved?.team===g.home?.name?1:saved?.team===g.away?.name?-1:0;
@@ -866,8 +910,8 @@
     sourceNote+liveRetro+
     (phase==='final'&&g.compactFinal?'<div class="ledger26-live-headline"><strong>'+esc(label)+'</strong>'+
       (finalResult(g)?' · '+esc(finalResult(g)):'')+'</div>':'')+
-    '<div class="ledger26-teams'+(phase==='final'&&!g.compactFinal?' ledger26-teams--final-line':'')+'">'+team(g.away)+middle+team(g.home)+'</div>'+
-    (middle||phase!=='live'||g.pulseManagedExternally||g.liveStatusOverride?'':livePanel(g,label))+(g.leanLedger?'':(phase==='upcoming'&&!middle?pregamePanel(g):'')+(g.showRetroDesk||phase==='final'&&!g.compactFinal?finalRetroDesk(g):'')+receipt)+(phase==='upcoming'&&!g.suppressPress?preview(g).split('<dialog')[0]:'')+'</div>';
+    '<div class="ledger26-teams'+(phase==='final'&&!g.compactFinal?' ledger26-teams--final-line':'')+'"'+leadAttributes+'>'+team(g.away)+middle+team(g.home)+'</div>'+
+    (teamLeads||middle||phase!=='live'||g.pulseManagedExternally||g.liveStatusOverride?'':livePanel(g,label))+(g.leanLedger?'':(phase==='upcoming'&&!middle?pregamePanel(g):'')+(g.showRetroDesk||phase==='final'&&!g.compactFinal?finalRetroDesk(g):'')+receipt)+(phase==='upcoming'&&!g.suppressPress?preview(g).split('<dialog')[0]:'')+'</div>';
  }
  // The Daily Ledger is the universal newspaper model, not a separate sport skin.
  // Keep the old alias for existing college basketball pages.
@@ -878,6 +922,6 @@
   dialog.showModal();loadPress(dialog);
  }
 
- root.SLTSportsScorebug={render,ledgerMeta,verifiedFormIndex,formAt,formatRetro,openPress,cleanWatermark,judgeUpset,refreshUpsetRail,retroRankTier,version:'shared-letterpress-v19-raw-art-watermark'};
+ root.SLTSportsScorebug={render,ledgerMeta,verifiedFormIndex,formAt,formatRetro,openPress,cleanWatermark,judgeUpset,refreshUpsetRail,refreshLiveTeamLeads,liveTeamLeadStats,retroRankTier,version:'shared-letterpress-v19-raw-art-watermark'};
  root.SLTBasketballScorebug=root.SLTSportsScorebug;
 })(typeof window!=='undefined'?window:globalThis);
