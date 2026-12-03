@@ -51,8 +51,11 @@ function mergeVerifiedLogos(teams,approved){
 }
 let scheduleOpponentMarks={};
 function outsideOpponent(name){
- const key=String(name).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
- const repair=scheduleOpponentMarks[key];
+ const key=value=>value.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const fixtureName=String(name)
+  .replace(/^\s*(?:(?:#|No\.\s*)(?:\d+|RV)(?:\/(?:\d+|RV))?|\(RV\)|RV(?:\/RV)?)\s+/i,'')
+  .replace(/(?:\s*\*+|\s*\[#RV\]|\s*\((?:exh?\.?|exhibition|scrimmage|senior day|alumni day)\))+$/i,'');
+ const repair=scheduleOpponentMarks[key(String(name))]||scheduleOpponentMarks[key(fixtureName)];
  return {name,schedule_logo:/^https:\/\//.test(repair?.url||'')?repair.url:'',
   schedule_logo_backup:/^https:\/\//.test(repair?.backup||'')?repair.backup:''};
 }

@@ -85,16 +85,21 @@ def bake(team_id,entry):
 def main():
     # Omit explicitly unverified identities rather than publishing guessed art.
     old_failures=prior.get('failed_this_run',{})
-    def pending(i,v):
-        if not v.get('identity_verification'):return False
-        if str(i) in existing and (ROOT/existing[str(i)].get('path','')).is_file() and existing[str(i)].get('school')==(v.get('school') or v.get('corrected_name')):return False
-        return True
-    all_pending=[(str(i),v) for i,v in registry.items() if pending(i,v)]
+    def is_current(cached, entry):
+        return (entry.get('identity_verification')
+                and cached.get('school') == (entry.get('school') or entry.get('corrected_name'))
+                and cached.get('source')
+                and cached['source'] in (entry.get('logo_url'), entry.get('logo_alternate_url'))
+                and (ROOT / cached.get('path', '')).is_file())
+
+    success = {i: asset for i, asset in existing.items() if is_current(asset, registry.get(i, {}))}
+    all_pending = [(i, entry) for i, entry in registry.items()
+                   if entry.get('identity_verification') and i not in success]
     # Vary which candidates are attempted each run so permanently blocked URLs
     # cannot starve later schools in the registry.
     recent=set(old_failures)
     remaining=([x for x in all_pending if x[0] not in recent]+[x for x in all_pending if x[0] in recent])[:MAX]
-    success=dict(existing);failed={}
+    failed={}
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures={pool.submit(bake,i,v):i for i,v in remaining}
         for f in as_completed(futures):
