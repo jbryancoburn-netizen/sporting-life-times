@@ -32,6 +32,11 @@ const register=(target,rows,mode,conf,coverage)=>{
  const order=target.querySelector('[data-re-order]'),search=target.querySelector('[data-re-search]');order.value=mode;
  const paint=()=>{const term=search.value.trim().toLowerCase(),filtered=rows.filter(t=>(t.team+' '+t.conference).toLowerCase().includes(term));target.querySelector('[data-re-results]').innerHTML=table(filtered,order.value,conf);target.querySelector('[data-re-count]').textContent=filtered.length+' schools';};
  order.onchange=paint;search.oninput=paint;paint();
+ // Preserve the filters while upgrading artwork if the registry arrived after first paint.
+ window.MBBLogos?.ready?.then(()=>{
+  if(target.isConnected&&target.querySelector('.re-card')&&!target.querySelector('.re-watermark'))paint();
+ }).catch(()=>{});
+
 };
 const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a-z0-9]/g,'').replace('atlanticcoast','acc').replace('southeastern','sec');
 function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);return box.querySelector('[data-efficiency-body]');}
