@@ -663,6 +663,49 @@ function stableLedgerSections(previous,current){
  }
  return [...sections];
 }
+// Championships require an exact, sourced fixture, not a conference flag,
+// a rivalry marker, or a tournament name that also appears on earlier rounds.
+const marqueeStakesKey=(day,id,away,home)=>[day,cleanId(id),away,home].join('|');
+const marqueeFixtureId=id=>/^(?:ncaa:)?[0-9]{1,12}$/.test(cleanId(id));
+function indexMarqueeStakes(source,gender){
+ if(source?.season!=='2026-27'||!Array.isArray(source.games))return null;
+ return new Set(source.games.filter(g=>g?.gender===gender&&
+  ['conference-title','ncaa-automatic-bid'].includes(g.stakes)&&
+  /^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(g.day)&&marqueeFixtureId(g.id)&&
+  marqueeFixtureId(g.away_id)&&marqueeFixtureId(g.home_id)&&String(g.away_id)!==String(g.home_id)&&
+  typeof g.source_url==='string'&&/^https:\/\/[^\s/]+\/\S+$/i.test(g.source_url))
+  .map(g=>marqueeStakesKey(g.day,g.id,g.away_id,g.home_id)));
+}
+function marqueeEligible(away,home,underdog,hasVerifiedStakes=false){
+ if(hasVerifiedStakes)return true;
+ if(![away,home].every(r=>Number.isInteger(r)&&r>0))return false;
+ const best=Math.min(away,home),other=Math.max(away,home);
+ if(other<=25)return true;
+ return Number.isFinite(underdog)&&underdog>=.25&&underdog<=.5&&
+  (other<=50||(best<=25&&other<=75));
+}
+function selectMarqueeGames(slate,day,{ranked=new Map(),elo=new Map(),homeEdge=0,stakes=new Set()}={}){
+ const n=ranked.size;
+ const quality=r=>Number.isFinite(r)?Math.max(0,1-(r-1)/Math.max(1,n-1)):0;
+ const candidates=new Map();
+ for(const g of slate){
+  if(g.day!==day||g.kind==='exhibition'||!['upcoming','live','final'].includes(g.phase)||
+   /cancel|postpon|suspend/i.test(String(g.status||'')))continue;
+  const aid=String(g.away.canonical),hid=String(g.home.canonical);
+  const away=ranked.get(aid)??Infinity,home=ranked.get(hid)??Infinity;
+  const a=elo.get(aid),h=elo.get(hid);
+  // Use the same RETRO estimate built from games completed before this date,
+  // regardless of whether the card is pregame, live or final.
+  const p=Number.isFinite(a)&&Number.isFinite(h)?1/(1+10**((a-h-(g.neutral===true||g.site_verified!==true?0:homeEdge))/400)):null;
+  const underdog=p===null?null:Math.min(p,1-p);
+  const hasStakes=stakes.has(marqueeStakesKey(day,g.id,aid,hid));
+  if(!marqueeEligible(away,home,underdog,hasStakes))continue;
+  const score=40*(quality(away)+quality(home))/2+50*(underdog??0);
+  candidates.set(String(g.id),{id:String(g.id),score,combined:away+home,hasStakes});
+ }
+ return new Set([...candidates.values()].sort((a,b)=>Number(b.hasStakes)-Number(a.hasStakes)||
+  b.score-a.score||a.combined-b.combined||a.id.localeCompare(b.id)).slice(0,3).map(g=>g.id));
+}
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
 const url=new URL(location.href),women=url.searchParams.get('gender')==='women';
@@ -1399,9 +1442,10 @@ function addCardExtras(shown){
 // Use only certified results before the slate date, so today's finals cannot
 // displace a marquee matchup or change its label after tipoff.
 let marqueeRankCache;
+let marqueeStakes=new Set();
 function marqueeGames(slate,day){
  const published=retroPublished,engine=window.MBB_RETRO;
- if(!Array.isArray(published?.events)||typeof engine?.calculate!=='function')return new Set();
+ if(!Array.isArray(published?.events)||typeof engine?.calculate!=='function')return selectMarqueeGames(slate,day,{stakes:marqueeStakes});
  if(marqueeRankCache?.published!==published||marqueeRankCache.day!==day){
   const events=published.events.filter(event=>event.date<day);
   const homeEdge=Number(published.parameters?.home_edge),passes=Number(published.parameters?.passes);
@@ -1413,24 +1457,7 @@ function marqueeGames(slate,day){
   }
   marqueeRankCache={published,day,ranked,elo,homeEdge};
  }
- const {ranked,elo,homeEdge}=marqueeRankCache;
- const n=ranked.size;
- if(!n)return new Set();
- const quality=r=>Number.isFinite(r)?Math.max(0,1-(r-1)/Math.max(1,n-1)):0;
- return new Set(slate.filter(g=>g.day===day&&g.kind!=='exhibition'&&
-   ['upcoming','live','final'].includes(g.phase)&&!/cancel|postpon|suspend/i.test(String(g.status||''))).map(g=>{
-   const aid=String(g.away.canonical),hid=String(g.home.canonical);
-   const away=ranked.get(aid)??Infinity,home=ranked.get(hid)??Infinity;
-   const a=elo.get(aid),h=elo.get(hid);
-   // Reconstruct competitiveness from the same date-frozen RETRO ratings for all phases.
-   const p=Number.isFinite(a)&&Number.isFinite(h)?1/(1+10**((a-h-(g.neutral===true||g.site_verified!==true?0:homeEdge))/400)):null;
-   const competitive=p===null?0:1-2*Math.abs(p-.5);
-   const conference=g.conference_game===true&&!engine.isNonconferenceGame?.(g.day,g.away.canonical,g.home.canonical);
-   const score=40*(quality(away)+quality(home))/2+25*competitive+20*Number(conference)+10*Number(Boolean(rivalryFor(g)))+5*Number(Math.min(away,home)<=25);
-   return {game:g,score,combined:away+home};
-  }).filter(x=>Number.isFinite(x.combined))
-  .sort((a,b)=>b.score-a.score||a.combined-b.combined||String(a.game.id).localeCompare(String(b.game.id)))
-  .slice(0,3).map(({game})=>String(game.id)));
+ return selectMarqueeGames(slate,day,{...marqueeRankCache,stakes:marqueeStakes});
 }
 function ledgerSections(games,marquee){
  const sections=new Map([
@@ -1526,7 +1553,10 @@ async function refresh(){
   const womenFiles=['data/ncaaw-2026-27-games.json','data/ncaaw-2026-27-retro-primary.json','data/ncaam-2026-27-espn-team-crosswalk.json','data/dual-ring-team-palette.json','data/ncaaw-2026-27-teams.json','data/mbb-live.json','data/mbb-out-of-division-opponent-logos.json','data/ncaaw-score-calibration.json','data/ncaaw-2026-27-national-polls.json','data/ncaaw-retro-pregame-archive-2026-27.json'];
   const paths=women?womenFiles:menFiles;
   if(!women){try{const b=await fetchJSON('data/cbb-verified-broadcasts-2026-27.json');verifiedBroadcasts.clear();for(const e of b.entries||[])if(e.network&&e.id)verifiedBroadcasts.set(String(e.id),e)}catch{}}
-  const [output,efficiency]=await Promise.all([Promise.all(paths.map(p=>fetchJSON(p).catch(()=>null))),fetchJSON('data/cbb-retro-efficiency-'+(women?'women':'men')+'.json').catch(()=>null)]);
+  const [output,efficiency,stakes]=await Promise.all([Promise.all(paths.map(p=>fetchJSON(p).catch(()=>null))),
+   fetchJSON('data/cbb-retro-efficiency-'+(women?'women':'men')+'.json').catch(()=>null),
+   fetchJSON('data/cbb-marquee-stakes-2026-27.json').catch(()=>null)]);
+  marqueeStakes=indexMarqueeStakes(stakes,women?'women':'men')??marqueeStakes;
   loadEfficiencySnapshot(efficiency);
   if(women){
     const [results,rank,c,pal,wTeams,feed,otherLogos,womenCoefficients,polls,pregameArchive]=output;
@@ -1742,5 +1772,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
+return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
 });
