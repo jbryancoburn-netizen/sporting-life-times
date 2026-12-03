@@ -65,8 +65,16 @@
     };
   }
 
+  const actualWinPct = ({wins, losses}) => wins + losses ? wins / (wins + losses) : null;
+
+  function compareStandings(a, b) {
+    // No results is not the same as a played record with zero wins.
+    const aPct = actualWinPct(a.current.total), bPct = actualWinPct(b.current.total);
+    return (bPct ?? -1) - (aPct ?? -1) || a.name.localeCompare(b.name);
+  }
+
   if (typeof module === 'object' && module.exports) {
-    module.exports = {records, projectEntry};
+    module.exports = {records, projectEntry, actualWinPct, compareStandings};
     return;
   }
 
@@ -85,8 +93,9 @@
     rows.map(([head, ...cells]) => '<tr><th scope="row">' + head + '</th>' +
       cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   const pair = (wins, losses) => wins + '–' + losses;
+  const percentage = value => value == null ? '—' : (value * 100).toFixed(1) + '%';
   function projected(row) {
-    const percent = row.winPct == null ? '—' : (row.winPct * 100).toFixed(1) + '%';
+    const percent = percentage(row.winPct);
     const coverage = row.excess ? row.excess + ' extra schedule ' + (row.excess === 1 ? 'listing' : 'listings') + ' to verify'
       : row.covered === row.planned ? row.planned + ' games'
       : row.covered + '/' + row.planned + ' modeled · ' + (row.planned - row.covered) + ' unprojected';
@@ -139,11 +148,12 @@
     const frozen = records(baseline), current = records(live);
     const standings = entries.map((entry, i) => ({
       ...entry, i, frozen: projectEntry(entry, frozen), current: projectEntry(entry, current)
-    })).sort((a, b) => (b.current.total.wins + b.current.total.expected) - (a.current.total.wins + a.current.total.expected));
-    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Confirmed games left', 'Dec. 3 projected W–L / Win %', 'Live projected W–L / Win %'],
+    })).sort(compareStandings);
+    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Actual Win %', 'Confirmed games left', 'Dec. 3 projected W–L / Win %', 'Live projected W–L / Win %'],
       standings.map(row => [
         '<button type="button" data-owner="' + row.i + '">' + esc(row.name) + '</button>',
-        pair(row.current.total.wins, row.current.total.losses), row.current.total.remaining,
+        pair(row.current.total.wins, row.current.total.losses), percentage(actualWinPct(row.current.total)),
+        row.current.total.remaining,
         projected(row.frozen.total), projected(row.current.total)
       ]));
     const entry = standings.find(row => row.i === Number(owner.value));
