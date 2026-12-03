@@ -84,3 +84,41 @@
  }
  .cbb-elo-wrap .cbb-elo-power{border-radius:23px;padding-inline:8px}
 }
+
+/* Keep completed and upcoming games inside the school row, not in two inset boxes. */
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-games{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:1px 0;max-width:none;
+ border-inline-start:1px solid color-mix(in srgb,var(--rank-school-color,var(--power-school-color,#425671)) 27%,#dbe3eb);
+ padding-inline-start:7px;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game{
+ display:grid;grid-template-columns:3.5rem minmax(0,1fr);align-items:baseline;
+ gap:0 5px;min-width:0;padding:1px 0;background:none;border:0;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game+.cbb-ranking-game{
+ border-top:1px solid #d4dee8;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__label{
+ font:800 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.025em;white-space:nowrap;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__opponent{
+ font:750 11px/1.2 Inter,system-ui,sans-serif;min-width:0;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__detail{
+ grid-column:2;min-width:0;font:500 10px/1.2 Inter,system-ui,sans-serif;gap:2px 5px;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__score{
+ padding:1px 4px;border-radius:999px;font-size:10px;line-height:1.1;white-space:nowrap;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__empty{
+ font:500 10px/1.2 Inter,system-ui,sans-serif;
+}
+:is(.rank-table-wrap--retro,.cbb-elo-power) a.cbb-ranking-game:is(:hover,:focus-visible){
+ background:#e8eef5;outline-offset:1px;border-radius:3px;
+}
+@media(min-width:1100px){
+ :is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game{
+  grid-template-columns:3.5rem minmax(0,1fr) minmax(70px,max-content);
+ }
+ :is(.rank-table-wrap--retro,.cbb-elo-power) .cbb-ranking-game__detail{grid-column:auto}
+}
