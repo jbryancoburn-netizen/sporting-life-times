@@ -4,6 +4,7 @@ Collect only completed games from current and previous 2 Eastern days.
 Retain all previously verified finals; never invent teams, scores, or venues.
 """
 import json
+import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -55,6 +56,35 @@ def valid(event):
                 site_verified=isinstance(neutral,bool),
                 conference_game=competition.get('conferenceCompetition') if isinstance(competition.get('conferenceCompetition'), bool) else None,
                 source='ESPN completed D-I scoreboard', source_event_id=event_id)
+
+def conference_tournament(event):
+    """Capture named spring conference brackets independently of final scores."""
+    if (event.get('season') or {}).get('year') != 2027:
+        return None
+    competition = (event.get('competitions') or [{}])[0]
+    if competition.get('conferenceCompetition') is not True:
+        return None
+    headline = next((note.get('headline', '') for note in competition.get('notes', [])
+                     if re.search(r'\b(?:Tournament|Championship)\b', note.get('headline', ''), re.I)), '')
+    if not headline or re.search(r'\b(?:NCAA|NIT|CBI|CIT|College Basketball Crown)\b', headline, re.I):
+        return None
+    try:
+        tip = datetime.fromisoformat(event['date'].replace('Z', '+00:00')).astimezone(EASTERN)
+    except (KeyError, ValueError, TypeError):
+        return None
+    day = tip.date().isoformat()
+    if not '2027-02-20' <= day <= '2027-03-14':
+        return None
+    ids = {entry.get('homeAway'): TEAM_MAP.get(str(entry.get('team', {}).get('id')))
+           for entry in competition.get('competitors', [])}
+    home, away = ids.get('home'), ids.get('away')
+    eid = str(event.get('id') or '')
+    if not home or not away or home == away or not eid.isdigit():
+        return None
+    return dict(id='espn:'+eid, day=day, home=home, away=away, tournament=headline,
+                time=tip.strftime('%I:%M %p %Z').lstrip('0') if competition.get('timeValid') else '',
+                verified=competition.get('neutralSite') is False)
+
 
 def scoreboard_events(day):
     """Union the complete and Division I scoreboard views by stable event ID.
@@ -138,12 +168,15 @@ def main():
             collected[candidate['id']] = candidate
     now = datetime.now(timezone.utc)
     today = now.astimezone(EASTERN).date()
+    tournament_games = {g['id']: g for g in old.get('conference_tournaments', [])}
     failures = []
     queried = 0
     new = 0
     unavailable_days = []
     missing_days = {g['date'] for g in collected.values() if not isinstance(g.get('conference_game'), bool)}
     offsets = sorted(set(range(3)) | {(today-datetime.fromisoformat(d).date()).days for d in missing_days if d <= today.isoformat()})
+    if '2027-02-18' <= today.isoformat() <= '2027-03-14':
+        offsets = [-2, -1] + offsets
     for offset in offsets:
         day = today-timedelta(days=offset)
         if not ('2026-11-01' <= day.isoformat() <= '2027-04-30'):
@@ -151,11 +184,21 @@ def main():
         try:
             events, feed_errors = scoreboard_events(day)
         except RuntimeError as exc:
-            unavailable_days.append(str(exc))
+            if offset >= 0:
+                unavailable_days.append(str(exc))
             continue
         failures.extend(day.isoformat()+': '+err for err in feed_errors)
         queried += 1
         for event in events:
+            bracket = conference_tournament(event)
+            if bracket:
+                status = event.get('status', {}).get('type', {}).get('name', '')
+                if status in ('STATUS_CANCELED', 'STATUS_POSTPONED'):
+                    tournament_games.pop(bracket['id'], None)
+                else:
+                    tournament_games[bracket['id']] = bracket
+            if offset < 0:
+                continue
             row = valid(event)
             if not row:
                 continue
@@ -203,7 +246,10 @@ def main():
     games = sorted(collected.values(),key=lambda x:(x['date'],x['id']))
     output = {'season':'2026-27','source':'Verified NCAA-origin results preferred over ESPN completed D-I scoreboard',
               'games':games, 'score_conflicts':failures}
-    if not old or old.get('games') != games or old.get('source') != output['source']:
+    if tournament_games or 'conference_tournaments' in old:
+        output['conference_tournaments'] = sorted(tournament_games.values(), key=lambda g: (g['day'], g['id']))
+    if (not old or old.get('games') != games or old.get('source') != output['source'] or
+            old.get('conference_tournaments') != output.get('conference_tournaments')):
         TARGET.write_text(json.dumps(output,indent=2)+'\n')
     print('MBB verified finals:',len(games),'new:',new,'scoreboard days checked:',queried,'errors:',failures)
 if __name__=='__main__':
