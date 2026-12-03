@@ -1,48 +1,63 @@
-/* Shared Team Desk schedule: one school-colored capsule per matchup.
-   The seven real schedule columns and expandable game detail rows remain intact. */
-#full-season-schedule.victorian-team-calendar .sched-matchup{
- --schedule-pill-ink:var(--schedule-team-color,#344a60);
- position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
- min-height:58px;padding:5px 12px 5px 6px;border-radius:36px;
- border:1px solid color-mix(in srgb,var(--schedule-pill-ink) 42%,#b8c3cf);
- background:linear-gradient(105deg,
-  color-mix(in srgb,var(--schedule-pill-ink) 24%,#fff),
-  color-mix(in srgb,var(--schedule-pill-ink) 9%,#fff));
- color:#17263a;
+/* Team Desk uses the Ledger renderer inside the existing schedule columns. */
+.team-desk-scorebug {
+ --team-game-rail: #64748b;
+ min-width: 0;
+ overflow: hidden;
+ border: 1px solid #cbd5e1;
+ border-inline-start: 4px solid var(--team-game-rail);
+ border-radius: 14px;
+ background: #f8fafc;
 }
-#full-season-schedule .sched-matchup .sched-opponent,
-#full-season-schedule .sched-matchup > :is(.mbb-mark,.sched-logo,.badge){position:relative;z-index:1}
-#full-season-schedule .sched-matchup .sched-opponent{padding-inline-end:3px}
-#full-season-schedule .sched-matchup .sched-opponent > strong{color:#17263a}
-#full-season-schedule .sched-matchup .sched-opponent a:focus-visible{outline:2px solid currentColor;outline-offset:-1px}
-#full-season-schedule .sched-matchup .sched-pill-watermark{
- position:absolute;inset-block:0;inset-inline-end:12%;width:40%;display:grid;place-items:center;
- z-index:0;opacity:.16;pointer-events:none;overflow:hidden;user-select:none;
+tr[data-calendar-state="upcoming"] .team-desk-scorebug { --team-game-rail: #2563eb; }
+tr[data-calendar-state="live"] .team-desk-scorebug { --team-game-rail: #15803d; }
+tr[data-calendar-state="final"] .team-desk-scorebug { --team-game-rail: #17263a; }
+tr[data-exhibition="true"] .team-desk-scorebug { --team-game-rail: #794487; }
+
+.team-desk-scorebug .ledger26-scorebug {
+ grid-template-columns: minmax(0, 1fr) !important;
+ min-height: 0;
+ border: 0;
 }
-#full-season-schedule .sched-pill-watermark img{width:min(105px,100%);height:100%;object-fit:contain;transform:scale(1.3)}
-@media(min-width:701px){
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table{border-collapse:separate;border-spacing:0 5px}
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr:not(.victorian-stat-detail) > td{
-  border-top-width:1px!important;border-bottom-width:1px!important;
-  box-shadow:none!important;
- }
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr:not(.victorian-stat-detail) > td:first-child{
-  border-radius:21px 0 0 21px;border-left-style:solid!important;padding-inline-start:10px;
- }
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr:not(.victorian-stat-detail) > td:last-child{
-  border-radius:0 21px 21px 0;border-right-width:1px!important;border-right-style:solid!important;padding-inline-end:9px;
- }
+.team-desk-scorebug .ledger26-teams { grid-template-rows: auto auto; }
+.team-desk-scorebug .ledger26-team { min-height: 66px; }
+.team-desk-scorebug .ledger26-name {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 2px 5px;
+ font: 800 14px/1.15 Inter, system-ui, sans-serif;
 }
-@media(max-width:700px){
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr:not(.victorian-stat-detail){
-  border-radius:21px!important;
-  padding:8px 10px!important;
-  box-shadow:none!important;
- }
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr:not(.victorian-stat-detail) > .sched-date-cell{
-  padding-bottom:4px!important;margin-bottom:6px!important;
- }
- #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr:not(.victorian-stat-detail) > .sched-matchup-cell{
-  padding-bottom:5px!important;
- }
+.team-desk-scorebug .ledger26-live-headline { grid-column: 1/-1; }
+.team-desk-scorebug .ledger26-team-link:focus-visible {
+ outline: 2px solid currentColor;
+ outline-offset: -2px;
+}
+
+/* The detail block retains the historical records, site and linked form. */
+#full-season-schedule.victorian-team-calendar .team-desk-scorebug:not([hidden]) + .sched-matchup {
+ display: block !important;
+ margin-top: 4px;
+ padding: 2px 4px !important;
+ border: 0 !important;
+ border-radius: 0;
+ background: transparent !important;
+ box-shadow: none !important;
+}
+#full-season-schedule .team-desk-scorebug:not([hidden]) + .sched-matchup > :is(.mbb-mark,.badge,.sched-logo),
+#full-season-schedule .team-desk-scorebug:not([hidden]) + .sched-matchup :is(.victorian-heading-school,.wbb-opponent-name,.wbb-opponent-rank) {
+ display: none !important;
+}
+
+/* Team identity follows the rankings pill typography and school accent. */
+body[data-page="team"] #app .team-hero,
+body[data-page="women-team"] #desk .wbb-identity {
+ padding: 10px 14px;
+ border: 1px solid #cbd5e1;
+ border-inline-start: 4px solid var(--team,#425671);
+ border-radius: 20px;
+ background: linear-gradient(95deg,color-mix(in srgb,var(--team,#425671) 19%,white),#f8fafc 93%);
+}
+body[data-page="team"] #app .team-hero h1,
+body[data-page="women-team"] #desk .wbb-identity h1 {
+ font-family: Inter, system-ui, sans-serif;
 }

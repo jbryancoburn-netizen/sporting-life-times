@@ -8,6 +8,7 @@ const load=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Er
 if(!id||!/^[0-9]+$/.test(id)){host.innerHTML='<div class="wbb-panel"><h2>Choose a team</h2><a href="ncaam.html?gender=women#wbb-teams">Women’s team directory →</a></div>';return}
 try{
 await window.MBBLogos.ready;
+const efficiencyRequest=window.SLTCBBTeamScorebug?.loadEfficiency('women');
 const [registry,master,ratings,officialTV,scoreboardTV,palette,artwork,timeConflicts,verifiedFinals,tipoffQuarantine,siteConflictAudit,verifiedNeutralEvidence,verifiedHomeEvidence,publicGames]=await Promise.all([load('data/ncaaw-2026-27-teams.json'),load('data/ncaaw-schedules-2026-27.json'),load('data/ncaaw-2026-27-retro-primary.json').catch(()=>null),load('data/ncaaw-2026-27-official-broadcast-overrides.json').catch(()=>null),load('data/ncaaw-2026-27-scoreboard-broadcast-overlays.json').catch(()=>null),load('data/dual-ring-team-palette.json').catch(()=>null),load('data/mbb-logo-registry.json').catch(()=>null),load('data/ncaaw-2026-27-cross-school-time-discrepancies-2026-10-30.json').catch(()=>null),load('data/ncaaw-2026-27-verified-games.json').catch(()=>null),load('data/ncaaw-2026-27-tipoff-quarantine.json').catch(()=>null),load('data/ncaaw-2026-27-official-site-conflicts.json').catch(()=>null),load('data/ncaaw-2026-27-verified-neutral-sites.json').catch(()=>null),load('data/ncaaw-2026-27-verified-home-courts.json').catch(()=>null),load('data/ncaaw-2026-27-games.json').catch(()=>null)]);
 const teams=registry.teams||[],lookup=new Map(teams.map(t=>[String(t.team_id),t]));
 const t=lookup.get(id),entry=master.teams?.[id];
@@ -76,6 +77,9 @@ for(const game of games){
  formGames.push({id:game.id,date:easternDay(date),home_id:id,away_id:opponent,home_score:+result[1],away_score:+result[2]});
 }
 const retroHistory=window.SLTScheduleLights.retroHistory(ratings?.gender==='women'?ratings:null);
+const efficiency=await efficiencyRequest;
+const scorebugTeams=new Map();
+const schoolCrest=window.MBBLogos.byESPN(id,'schedule',t.team);
 const rows=sorted.map(g=>{
   const opponentId=String(g.opponent_id||'');
   const opp=lookup.get(opponentId);
@@ -139,9 +143,22 @@ const rows=sorted.map(g=>{
     ?'<button type="button" class="slt-team-press-btn" data-press-home="'+esc(String(g.home_id)===id?t.team:g.opponent)+'" data-press-away="'+esc(String(g.away_id)===id?t.team:g.opponent)+'">Pregame Press ›</button>':'';
   const statusLabel={canceled:'Canceled',review:'Result review',final:'Final',past:'Awaiting result',upcoming:'Upcoming'}[state];
   const court=siteClaims.length?'disputed':neutral||g.site==='neutral'?'neutral':officialHome||g.site_verified===true?'verified-home':'unverified';
+  if(window.SLTCBBTeamScorebug){
+   const renderer=window.SLTCBBTeamScorebug;
+   const exhibition=g.exhibition===true||g.classification==='exhibition';
+   scorebugTeams.set(String(g.id),{
+    school:renderer.team({name:t.team,id,espnId:id,crest:schoolCrest,rating:exhibition?null:rating,
+      efficiency:exhibition?null:efficiency?.get(id),gender:'women'}),
+    opponent:renderer.team({name:opponentName,id:opp?.team_id,espnId:opponentId,crest:badge,
+      rating:exhibition?null:other,efficiency:exhibition?null:efficiency?.get(String(opp?.team_id)),gender:'women'}),
+    schoolIsHome:String(g.home_id)===id||(!g.home_id&&g.site==='home'),
+    gender:'women',neutral:!!neutral||g.site==='neutral'
+   });
+  }
+
   const main='<tr class="wbb-game-entry"'+accentStyle+' data-sched-team="'+esc(id)+'" data-sched-opponent="'+esc(String(opp?.team_id||''))+'" data-game-site="'+esc(neutral?'neutral':g.site||'unknown')+'" data-site="'+esc(g.site||'unknown')+'" data-exhibition="'+(g.exhibition===true||g.classification==='exhibition'?'true':'false')+'" data-team-id="'+esc(id)+'" data-opponent-id="'+esc(g.opponent_id||'')+'" data-home-id="'+esc(g.home_id||'')+'" data-away-id="'+esc(g.away_id||'')+'" data-forecast-venue="'+court+'" data-initial-state="'+state+'" data-calendar-state="'+state+'" data-opponent="'+esc((g.opponent||opp?.team||'').toLowerCase())+'" data-game-id="'+esc(g.id)+'" data-game-day="'+esc(archiveDay)+'">'+
     '<td class="sched-date-cell" data-label="Date"><span class="sched-month" hidden>'+esc(Number.isFinite(+d)?month.format(d):'')+'</span><time datetime="'+esc(archiveDay)+'">'+date+'</time><span class="sched-site-stamp">'+esc(site(g)==='TBA'?'Site TBA':site(g))+'</span><span class="sched-game-status sched-status--'+state+'">'+statusLabel+'</span></td>'+
-    '<td class="sched-matchup-cell" data-label="Opponent">'+opponent+'</td>'+
+    '<td class="sched-matchup-cell" data-label="Matchup"><div class="team-desk-scorebug" hidden></div>'+opponent+'</td>'+
     '<td class="sched-venue-cell" data-label="Arena / City">'+location+'</td>'+
     '<td class="sched-time-cell" data-label="Tipoff"'+(hasOfficial&&!disputed?' title="University-sourced listing"':'')+'><span class="sched-tip-value">'+tip+'</span>'+tipNote+'</td>'+
     '<td class="sched-network-cell wbb-broadcast" data-label="TV / Stream">'+television+'</td>'+
@@ -161,7 +178,7 @@ host.innerHTML='<section class="wbb-mast"><div class="wbb-identity">'+logo+'<div
 '<label>Show<select id="wbb-calendar-view"><option value="all">All games</option><option value="upcoming">Upcoming</option><option value="final">Finals</option></select></label>'+
 '<span class="note" id="wbb-calendar-count" aria-live="polite"></span></div>'+
 '<p class="wbb-result-refresh" id="wbb-result-refresh" role="status">'+reconciled.matched+' published finals matched'+(reconciled.conflicts.length?' · '+reconciled.conflicts.length+' identity conflicts withheld':'')+'</p>'+
-'<div class="table-wrap"><table class="mbb-schedule-table" aria-label="'+esc(t.team)+' 2026–2027 game schedule"><thead><tr><th>Date</th><th>Opponent</th><th>Arena / City</th><th>Tipoff</th><th>TV / Stream</th><th>Opp. RETRO</th><th>Result</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+'<div class="table-wrap"><table class="mbb-schedule-table" aria-label="'+esc(t.team)+' 2026–2027 game schedule"><thead><tr><th>Date</th><th>Matchup</th><th>Arena / City</th><th>Tipoff</th><th>TV / Stream</th><th>Opp. pregame RETRO</th><th>Result</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
 '<p class="wbb-muted">Times and venues show the published school evidence where verified. Conflicting reports remain labeled for review; no unverified result enters RETRO.</p></section>'+
 '<div class="wbb-secondary"><section class="wbb-panel" id="team-247-desk" hidden><h2>247Sports Basketball Headlines</h2><a id="cbb-247-school-link" target="_blank" rel="noopener noreferrer" hidden>Open the 247Sports school desk ↗</a><p id="cbb-247-status" class="note"></p><div id="cbb-247-headlines"></div></section><section class="wbb-panel" id="wbb-reporting"><div class="eyebrow">The National Conversation</div><h2>Latest Women’s Basketball Reporting</h2><div id="wbb-team-news">Checking the women’s national newswire…</div></section>'+
 '<section class="wbb-panel" id="wbb-march-file"><div class="eyebrow">The Selection Ledger</div><h2>The March File</h2><div class="wbb-march-register"><div><small>Women’s RETRO</small><strong>'+(rating?.rank?'#'+esc(rating.rank):'—')+'</strong></div><div><small>Season Record</small><strong>'+esc(record)+'</strong></div><div><small>Conference</small><strong>'+esc((rating?.conference_wins||0)+'–'+(rating?.conference_losses||0))+'</strong></div><div><small>Change from 1500</small><strong>'+(rating&&Number.isFinite(Number(rating.elo))?esc(((Number(rating.elo)-1500)>=0?'+':'')+(Number(rating.elo)-1500).toFixed(1)):'—')+'</strong></div></div>'+
@@ -196,6 +213,20 @@ function refreshSchedule(){
      note.includes('certification pending')?'reported':
      /^\d+\s*[–-]\s*\d+/.test(result)&&note?'live':row.dataset.initialState;
    row.dataset.calendarState=state;
+   const scorebug=row.querySelector('.team-desk-scorebug');
+   const teams=scorebugTeams.get(row.dataset.gameId);
+   const points=result.match(/^(?:[WL]\s+)?(\d+)\s*[–-]\s*(\d+)/);
+   const phase=state==='final'||state==='live'?state:'upcoming';
+   const show=teams&&(state==='upcoming'||((state==='final'||state==='live')&&points));
+   const scoreKey=show?JSON.stringify([phase,points?.[1],points?.[2],state==='live'?note:'']):'';
+   if(scorebug.dataset.scoreKey!==scoreKey){
+    scorebug.innerHTML=show?window.SLTCBBTeamScorebug.render({
+     ...teams,phase,schoolScore:points?.[1],opponentScore:points?.[2],status:note
+    }):'';
+    scorebug.hidden=!scorebug.firstElementChild;
+    scorebug.dataset.scoreKey=scoreKey;
+   }
+
    row.querySelector('.wbb-win-probability').hidden=state!=='upcoming';
    row.querySelector('.wbb-result-source').hidden=!note||state==='final'&&!note.includes('disputed');
    const badge=row.querySelector('.sched-game-status');
