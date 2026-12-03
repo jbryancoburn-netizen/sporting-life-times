@@ -16,8 +16,22 @@
     rows.map(([head, ...cells]) => '<tr><th scope="row">' + head + '</th>' +
       cells.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   const pair = (wins, losses) => wins + '–' + losses;
-  const projected = row => pair((row.wins + row.expected).toFixed(1),
-    (row.losses + row.remaining - row.expected).toFixed(1));
+  const winPercent = (wins, games) => games ? (100 * wins / games).toFixed(1) + '%' : '—';
+  const projectionColumns = ['Dec. 3 projected wins', 'Dec. 3 projected losses', 'Dec. 3 projected win %',
+    'Live projected wins', 'Live projected losses', 'Live projected win %'];
+  function projection(row) {
+    const games = row.wins + row.losses + row.remaining;
+    const wins = Math.round(row.wins + row.expected);
+    return [wins, games - wins, winPercent(wins, games)];
+  }
+  function actual(row) {
+    return [pair(row.wins, row.losses), winPercent(row.wins, row.wins + row.losses), row.remaining];
+  }
+  function scheduleTotal(row, scheduledRegularGames) {
+    const confirmed = row.wins + row.losses + row.remaining;
+    return row.regular === scheduledRegularGames ? confirmed :
+      confirmed + ' confirmed (' + row.regular + ' of ' + scheduledRegularGames + ' regular-season)';
+  }
   const teamHref = id => 'ncaam-team.html?team=' + encodeURIComponent(id);
   const dateFormat = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
   const eastern = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'});
@@ -51,7 +65,7 @@
     return entry.teams.reduce((total, pick) => {
       for (const key of Object.keys(total)) total[key] += records[pick.id][key];
       return total;
-    }, {wins: 0, losses: 0, expected: 0, remaining: 0});
+    }, {wins: 0, losses: 0, expected: 0, remaining: 0, regular: 0});
   }
 
   function fillSchool() {
@@ -94,21 +108,23 @@
     const standings = entries.map((entry, i) => ({
       ...entry, i, frozen: aggregate(entry, frozen), current: aggregate(entry, current)
     })).sort((a, b) => (b.current.wins + b.current.expected) - (a.current.wins + a.current.expected));
-    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Confirmed games left', 'Dec. 3 projected W–L', 'Live projected W–L'],
+    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Actual win %', 'Confirmed games left', 'Live schedule total', ...projectionColumns],
       standings.map(row => [
         '<button type="button" data-owner="' + row.i + '">' + esc(row.name) + '</button>',
-        pair(row.current.wins, row.current.losses), row.current.remaining, projected(row.frozen), projected(row.current)
+        ...actual(row.current), scheduleTotal(row.current, row.teams.reduce((sum, pick) => sum + pick.games, 0)),
+        ...projection(row.frozen), ...projection(row.current)
       ]));
     const entry = entries[Number(owner.value)];
     const missing = entry.teams.filter(pick => {
       const row = current[pick.id];
       return row.regular !== pick.games;
     }).length;
-    byId('roster').innerHTML = table(['School', 'Conference', 'Actual W–L', 'Dec. 3 projected W–L', 'Live projected W–L'],
+    byId('roster').innerHTML = table(['School', 'Conference', 'Actual W–L', 'Actual win %', 'Confirmed games left', 'Live schedule total',
+      ...projectionColumns],
       entry.teams.map(pick => [
         '<a href="' + teamHref(pick.id) + '">' + esc(baseline.teams[pick.id].name) + '</a>',
-        esc(pick.conference), pair(current[pick.id].wins, current[pick.id].losses),
-        projected(frozen[pick.id]), projected(current[pick.id])
+        esc(pick.conference), ...actual(current[pick.id]), scheduleTotal(current[pick.id], pick.games),
+        ...projection(frozen[pick.id]), ...projection(current[pick.id])
       ]));
     byId('status').textContent = 'Live RETRO data through ' + live.asOf + ' · 14 entries · 140 drafted schools' +
       (missing ? ' · ' + missing + ' schedule discrepancies for this entry' : '');
