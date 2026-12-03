@@ -1,20 +1,33 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-12-02T20:30:37.590076+00:00",
+  "checked_at_utc": "2026-12-03T11:48:03.795147+00:00",
   "source": "NCAA scoreboard via ncaa-api compatibility endpoint",
   "games": [
     {
-      "match_id": "women-6679649",
+      "match_id": "women-6679661",
+      "cohort": "women-d2",
+      "status": "final",
+      "home_score": 2,
+      "away_score": 1,
+      "home_name": "Roberts Wesleyan",
+      "away_name": "Bethel (IN)",
+      "home_id": "roberts-wesleyan",
+      "away_id": "bethel-in",
+      "period": "FINAL",
+      "source_url": "https://www.ncaa.com/game/6679661"
+    },
+    {
+      "match_id": "women-6679663",
       "cohort": "women-d3",
       "status": "final",
-      "home_score": 3,
+      "home_score": 2,
       "away_score": 2,
-      "home_name": "Northwestern-St. Paul",
-      "away_name": "Houghton",
-      "home_id": "northwestern-st-paul",
-      "away_id": "houghton",
+      "home_name": "Warner",
+      "away_name": "Northwestern-St. Paul",
+      "home_id": "warner-southern",
+      "away_id": "northwestern-st-paul",
       "period": "FINAL",
-      "source_url": "https://www.ncaa.com/game/6679649"
+      "source_url": "https://www.ncaa.com/game/6679663"
     }
   ]
 }
