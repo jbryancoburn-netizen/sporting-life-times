@@ -23,12 +23,12 @@
  font:800 15px/1.15 Inter,system-ui,sans-serif;
 }
 .rank-team-colors #rank-content .rank-school .rank-conference-link{
- display:grid;place-items:center;width:48px;height:34px;padding:3px;
+ display:grid;place-items:center;box-sizing:border-box;width:76px;height:46px;padding:2px;
  border:1px solid #b9c9db;border-radius:9px;
  background:#f7faff;box-shadow:none;
 }
 .rank-team-colors #rank-content .rank-school .rank-conference-mark{
- width:100%;height:100%;padding:0;filter:none;box-shadow:none;background:none;
+ width:100%;height:100%;min-width:0;min-height:0;padding:0;filter:none;box-shadow:none;background:none;
 }
 .retro-pill-rank{
  display:inline-grid;place-items:center;border-radius:999px;
@@ -52,7 +52,7 @@
  .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:first-child{width:auto!important}
  .rank-team-colors #rank-content .rank-school{min-height:52px}
  .rank-team-colors #rank-content .rank-school .mbb-mark{--mbb-size:46px}
- .rank-team-colors #rank-content .rank-school .rank-conference-link{width:31px;height:25px}
+ .rank-team-colors #rank-content .rank-school .rank-conference-link{width:54px;height:38px}
  .rank-team-colors #rank-content .rank-school>a:not(.rank-conference-link){font-size:12px}
  .rank-team-colors #rank-content .rank-table-wrap--retro .rank-table tbody td:nth-child(3){font-size:13px}
  .rank-team-colors #rank-content .retro-pill-rank{font-size:11px;min-width:29px}
