@@ -16,7 +16,7 @@ const watermark=t=>{
  const logo=window.MBBLogos?.byESPN?.(schoolId(t),'featured',t.team)||'';
  const raw=logo.match(/\bdata-watermark-art=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g,'&')||'';
  return /^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(raw)&&!/\bcbb-embossed-crests\//i.test(raw)?
-  '<img class="re-watermark" src="'+esc(raw)+'" alt="" aria-hidden="true" loading="lazy" decoding="async">':'';
+  '<img class="re-watermark" src="'+esc(raw)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onload="window.SLTBasketballScorebug?.cleanWatermark(this)">':'';
 };
 const rankTier=n=>{
  const t=window.SLTSportsScorebug?.retroRankTier?.(Number(n));
