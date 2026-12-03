@@ -64,9 +64,9 @@
  function playerPanel(team,side,metric,women){
   const players=(team.players?.[metric]||[]).filter(p=>finite(p.value));
   if(!players.length)return '<p class="slt-retro-note">No qualified '+metric+' leaders available.</p>';
-  return '<ol class="slt-retro-player-list">'+players.map(p=>{
+  return '<ol class="slt-retro-player-list" role="list">'+players.map((p,i)=>{
    const id=safeId(p.id),label=esc(p.name);
-   return '<li><span>'+(id?'<a href="cbb-player.html?gender='+(women?'women':'men')+'&amp;season=2027&amp;player='+id+'">'+label+'</a>':label)+
+   return '<li><span class="slt-retro-player-number" aria-hidden="true">'+(i+1)+'.</span><span class="slt-retro-player-name">'+(id?'<a href="cbb-player.html?gender='+(women?'women':'men')+'&amp;season=2027&amp;player='+id+'">'+label+'</a>':label)+
     '</span><strong>'+p.value.toFixed(2)+'</strong></li>';
   }).join('')+'</ol>';
  }
