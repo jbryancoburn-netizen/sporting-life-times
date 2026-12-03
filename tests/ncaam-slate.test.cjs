@@ -36,6 +36,42 @@ const slate=require('../ncaam-slate.js');
  assert.deepEqual(slate.stableLedgerSections(before,[['Completed Games',[final]]]),[['Live Games',[final]]]);
  assert.equal(before[0][1][0].score,74);
 }
+// Marquee is earned, not a quota. The threshold is based on pregame RETRO.
+{
+ const {marqueeEligible:eligible,indexMarqueeStakes,selectMarqueeGames}=slate;
+ assert.equal(eligible(1,25,null),true);
+ assert.equal(eligible(25,75,.25),true);
+ assert.equal(eligible(50,50,.25),true);
+ assert.equal(eligible(50,50,.2499),false);
+ assert.equal(eligible(25,76,.50),false);
+ assert.equal(eligible(26,51,.50),false);
+ assert.equal(eligible(51,52,.50),false);
+ assert.equal(eligible(1,Infinity,.50),false);
+ assert.equal(eligible(Infinity,Infinity,null,true),true);
+ const day='2026-12-03';
+ const game=(id,aid,hid,phase='upcoming')=>({id,day,phase,kind:'regular',conference_game:true,
+  away:{canonical:aid},home:{canonical:hid}});
+ const ranks=new Map([['1',86],['2',210],['3',143],['4',209],['5',186],['6',150],
+  ['7',9],['8',23],['9',43],['10',47],['11',12],['12',73],['13',22],['14',24]]);
+ const elo=new Map([...ranks.keys()].map(id=>[id,1600]));
+ const options={ranked:ranks,elo};
+ const reported=[game('101','1','2'),game('102','3','4'),game('103','5','6')];
+ assert.equal(selectMarqueeGames(reported,day,options).size,0);
+ const title={gender:'women',id:'102',day,away_id:'3',home_id:'4',stakes:'ncaa-automatic-bid',
+  source_url:'https://conference.example/bracket/final'};
+ const index=(gender,records)=>indexMarqueeStakes({season:'2026-27',games:records},gender);
+ assert.deepEqual([...selectMarqueeGames(reported,day,{stakes:index('women',[title])})],['102']);
+ assert.equal(selectMarqueeGames(reported,day,{stakes:index('men',[title])}).size,0);
+ const menTitle={...title,gender:'men',id:'ncaa:555',away_id:'ncaa:300',home_id:'ncaa:400'};
+ assert.deepEqual([...selectMarqueeGames([game(menTitle.id,menTitle.away_id,menTitle.home_id)],day,{stakes:index('men',[menTitle])})],['ncaa:555']);
+ assert.equal(selectMarqueeGames(reported,day,{stakes:index('women',[{...title,home_id:'6'},{...title,stakes:'semifinal'},{...title,source_url:''}])}).size,0);
+ const strong=[game('104','7','8'),game('105','9','10'),game('106','11','12'),game('107','13','14')];
+ const selected=selectMarqueeGames([...reported,...strong],day,options);
+ assert.equal(selected.size,3);
+ assert.ok([...selected].every(id=>Number(id)>=104));
+ assert.deepEqual([...selectMarqueeGames(strong.map(g=>({...g,phase:'final'})),day,options)],[...selected]);
+ assert.equal(selectMarqueeGames([{...strong[0],status:'Postponed'},{...strong[1],kind:'exhibition'}],day,options).size,0);
+}
 const json=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const html=fs.readFileSync('ncaam-slate.html','utf8');
 const css=fs.readFileSync('ncaam-slate.css','utf8');
