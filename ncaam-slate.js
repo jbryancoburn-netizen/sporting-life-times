@@ -574,6 +574,67 @@ function provisionalRetro(published,live,engine,women=false){
  rows.forEach((t,i)=>{t.rank=i>0&&t.elo===rows[i-1].elo?rows[i-1].rank:i+1});
  return {rankings:rows,pending:extra.length,events:all,provisionalIds:extra.map(f=>f.id)};
 }
+// A refresh may move a game between sections, or change the height above it.
+const ledgerCardKey=card=>{
+ const d=card.querySelector('.sl-game-expansion');
+ return d?gameKey(d.dataset.gameId,d.dataset.day):null;
+};
+function nodePath(parent,node){
+ const path=[];
+ for(let n=node;n&&n!==parent;n=n.parentElement){
+  if(!n.parentElement)return [];
+  path.unshift([...n.parentElement.children].indexOf(n));
+ }
+ return path;
+}
+function pathNode(parent,path){
+ return path.reduce((n,i)=>n?.children[i],parent);
+}
+function keepLedgerView(host,update){
+ const rect=host.getBoundingClientRect();
+ const y=Math.max(12,Math.min(104,window.innerHeight/4));
+ const x=Math.min(rect.right-2,Math.max(rect.left+2,rect.left+rect.width/4));
+ const visible=rect.width>0&&rect.top<=y&&rect.bottom>y;
+ const hit=visible?document.elementFromPoint(x,y):null;
+ const pointedCard=hit?.closest?.('#sl-games > .sl-game');
+ const adjacent=visible&&!pointedCard?[...host.children].find(c=>c.matches('.sl-game')&&
+  c.getBoundingClientRect().top<window.innerHeight&&c.getBoundingClientRect().bottom>y):null;
+ const card=pointedCard||adjacent;
+ // A precise reading anchor inside an expanded Gamefile, not just its top.
+ const pin=pointedCard?(hit.closest('tr, li, p, h3, h4, h5, h6, [data-inline-tab]')||hit):card;
+ const key=card&&ledgerCardKey(card);
+ const path=pin&&nodePath(card,pin);
+ const before=pin?.getBoundingClientRect().top;
+ const beforeCard=card?.getBoundingClientRect().top;
+ const active=document.activeElement;
+ const focused=active?.closest?.('#sl-games > .sl-game');
+ const focusKey=focused&&ledgerCardKey(focused);
+ const focusPath=focused&&nodePath(focused,active);
+ update();
+ const find=k=>k&&[...host.children].find(e=>e.matches('.sl-game')&&ledgerCardKey(e)===k);
+ if(focused&&document.activeElement!==active){
+  const next=active.isConnected?active:pathNode(find(focusKey),focusPath);
+  if(next?.tagName===active.tagName&&next.getAttribute('href')===active.getAttribute('href'))next.focus({preventScroll:true});
+ }
+ const next=find(key);
+ if(!next)return;
+ const retained=pin.isConnected?pin:pathNode(next,path);
+ const valid=retained?.tagName===pin.tagName&&retained.className===pin.className&&retained.getClientRects().length;
+ const delta=valid?retained.getBoundingClientRect().top-before:next.getBoundingClientRect().top-beforeCard;
+ if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'});
+}
+function replaceLedgerCards(host,markup){
+ const fragment=document.createElement('template');
+ fragment.innerHTML=markup;
+ const previous=new Map([...host.children].filter(c=>c.matches('.sl-game')).map(c=>[ledgerCardKey(c),c]));
+ for(const card of fragment.content.querySelectorAll('.sl-game')){
+  const old=previous.get(ledgerCardKey(card));
+  const panel=old?.querySelector('[data-inline-game-id]');
+  const destination=card.querySelector('[data-inline-game-id]');
+  if(panel&&destination)destination.replaceWith(panel);
+ }
+ host.replaceChildren(fragment.content);
+}
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
 const url=new URL(location.href),women=url.searchParams.get('gender')==='women';
@@ -1188,12 +1249,12 @@ function gamefileRetroMatchup(g){
  };
  return {away:profile(g.away),home:profile(g.home),eloDate:retroPublished?.as_of||'',efficiencyDate};
 }
-const openGamefile=(details,force=false,movementRequest=null)=>{
+const openGamefile=(details,force=false,movementRequest=null,background=false)=>{
  const base=displayGames().find(x=>String(x.id)===details.dataset.gameId&&x.day===details.dataset.day);
  const panel=details.querySelector('[data-inline-game-id]');
  if(!base||!panel||!window.SLTInlineGamefile)return;
  const g=currentScore(base);
- const pending=window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,movementVersion:retroMovementRevision,movementRequest,getMovement:request=>gamefileRetroMovement(g,request),onLiveScore:s=>{
+ const pending=window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,background,updateInView:fn=>keepLedgerView(document.getElementById('sl-games'),fn),movementVersion:retroMovementRevision,movementRequest,getMovement:request=>gamefileRetroMovement(g,request),onLiveScore:s=>{
    if(!details.isConnected||base.phase!=='live'||s.id!==base.id||s.day!==base.day)return;
    const prior=currentScore(base);
    if((prior.away.score!==null&&s.away<prior.away.score)||
@@ -1207,7 +1268,7 @@ const openGamefile=(details,force=false,movementRequest=null)=>{
     window.SLTBasketballScorebug?.refreshLiveTeamLeads?.(scorebug,s.away,s.home);
    }
  }});
- if(movementRequest)void pending.then(()=>panel.querySelector('[data-retro-focused-heading]')?.focus());
+ if(movementRequest)void pending.then(()=>{if(panel.isConnected)panel.querySelector('[data-retro-focused-heading]')?.focus();});
 };
 document.addEventListener('click',event=>{
  const trigger=event.target.closest?.('[data-ledger-retro-change]');
@@ -1223,7 +1284,7 @@ document.addEventListener('toggle',event=>{
  const d=event.target;
  if(d.matches?.('.sl-game-expansion')&&d.open){
   if(d.dataset.retroShortcutOpen){delete d.dataset.retroShortcutOpen;return;}
-  openGamefile(d);
+  openGamefile(d,false,null,true);
  }
 },true);
 // Broadcast listings are independent of whether a game has tipped off.
@@ -1359,7 +1420,7 @@ function ledgerSections(games,marquee){
  }
  return [...sections].filter(([,games])=>games.length);
 }
-const render=()=>{
+const render=(preserveView=true)=>{
  const slate=displayGames();
  const marquee=marqueeGames(slate,selected);
  const sections=ledgerSections(selectGames(slate,selected,filter,search),marquee);
@@ -1371,7 +1432,6 @@ const render=()=>{
    .sort((a,b)=>String(b.date||b.day).localeCompare(String(a.date||a.day))).slice(0,6):[];
  const opened=new Set([...document.querySelectorAll('.sl-game-expansion[open]')].map(d=>d.dataset.day+'|'+d.dataset.gameId));
  const broadcastOpened=new Set([...document.querySelectorAll('[data-ledger-broadcast][open]')].map(d=>d.dataset.ledgerBroadcast));
- const focusedBroadcast=document.activeElement?.closest?.('.sl-broadcast-summary')?.parentElement.dataset.ledgerBroadcast;
  document.getElementById('sl-date').textContent=dateLabel(selected,window.matchMedia('(max-width:700px)').matches);
  document.getElementById('sl-count').textContent=games.length+' '+(games.length===1?'game':'games');
  for(const b of document.querySelectorAll('[data-filter]')){const active=b.dataset.filter===filter;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));
@@ -1391,9 +1451,11 @@ const render=()=>{
  const recentMarkup=hubEmbed?'<h2 class="sl-ledger-section-heading">Recent Finals</h2>'+
    (recent.length?recent.map(g=>card(g,false,opened.has(g.day+'|'+g.id),broadcastOpened.has(gameKey(g.id,g.day)))).join(''):
      '<div class="sl-empty">No other verified finals are available.</div>'):'';
- document.getElementById('sl-games').innerHTML=currentMarkup+recentMarkup;
+ const host=document.getElementById('sl-games');
+ const update=()=>replaceLedgerCards(host,currentMarkup+recentMarkup);
+ if(preserveView&&!target)keepLedgerView(host,update);else update();
  addCardExtras([...shown,...recent]);
- if(focusedBroadcast)[...document.querySelectorAll('[data-ledger-broadcast]')].find(d=>d.dataset.ledgerBroadcast===focusedBroadcast)?.firstElementChild?.focus({preventScroll:true});
+
  if(target){
    pendingGame='';
    const details=document.querySelectorAll('.sl-game-expansion')[shown.indexOf(target)];
@@ -1402,7 +1464,7 @@ const render=()=>{
  // School names navigate; the rest of the scorebug retains the native details toggle.
  document.querySelectorAll('#sl-games .ledger26-team-link').forEach(link=>
    link.addEventListener('click',event=>event.stopPropagation()));
- document.querySelectorAll('.sl-game-expansion[open]').forEach(openGamefile);
+ document.querySelectorAll('.sl-game-expansion[open]').forEach(d=>openGamefile(d,false,null,true));
  document.getElementById('sl-more').hidden=games.length<=shown.length;
  document.getElementById('sl-more').textContent='Show more games ('+(games.length-shown.length)+' remaining)';
  document.getElementById('sl-coverage').textContent=women?
@@ -1594,14 +1656,14 @@ async function refreshLive(){
 function chooseDate(day){
  if(!day)return;
  selected=day;limit=initialLimit;liveBoard=[];liveCheckedAt=0;
- render();void refreshBroadcasts(selected);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVenues(selected);
+ render(false);void refreshBroadcasts(selected);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVenues(selected);
 }
 document.getElementById('sl-prev').addEventListener('click',()=>chooseDate(shift(selected,-1)));
 document.getElementById('sl-next').addEventListener('click',()=>chooseDate(shift(selected,1)));
 document.getElementById('sl-today').addEventListener('click',()=>chooseDate(today()));
 document.getElementById('sl-picker').addEventListener('change',e=>chooseDate(e.target.value));
-document.getElementById('sl-search').addEventListener('input',e=>{search=e.target.value;limit=initialLimit;render()});
-document.getElementById('sl-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;limit=initialLimit;render()});
+document.getElementById('sl-search').addEventListener('input',e=>{search=e.target.value;limit=initialLimit;render(false)});
+document.getElementById('sl-filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;limit=initialLimit;render(false)});
 document.getElementById('sl-more').addEventListener('click',()=>{limit+=18;render()});
 document.getElementById('sl-reload').addEventListener('click',()=>{void refresh();void refreshBroadcasts(selected,true);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVenues(selected,true)});
 // A missing image must not turn a conference action into a broken icon.
@@ -1643,9 +1705,9 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  document.querySelectorAll('.sl-game-expansion[open]').forEach(d=>{
   const g=displayGames().find(x=>String(x.id)===d.dataset.gameId&&x.day===d.dataset.day);
   const panel=d.querySelector('[data-inline-game-id]');
-  if(g?.phase==='live'&&panel)openGamefile(d,true);
+  if(g?.phase==='live'&&panel)openGamefile(d,true,null,true);
  });
 },30000);
 }
-return{indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
+return{keepLedgerView,replaceLedgerCards,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
 });
