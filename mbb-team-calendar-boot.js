@@ -110,7 +110,11 @@ try{
  const exactId=n=>{const ids=matches.get(norm(n));if(ids?.size===1)return [...ids][0];
    const reviewed=schoolAliases[norm(n)];return reviewed&&schoolByCross.has(reviewed)?reviewed:'';};
  const schoolByCross=new Map((cross.teams||[]).map(t=>[String(t.espn_id),t]));
- const ratings=await load('data/ncaam-2026-27-retro-primary.json').catch(()=>null);
+ const [ratings,efficiency]=await Promise.all([
+  load('data/ncaam-2026-27-retro-primary.json').catch(()=>null),
+  window.SLTCBBTeamScorebug?.loadEfficiency('men')
+ ]);
+ const ratingBySchool=new Map((ratings?.rankings||[]).map(x=>[String(x.team_id),x]));
  // Non-counting October results are maintained in their own evidence ledger.
  // NEVER feed these scores to the RETRO model or call them regular-season finals.
  const exhibitionData=await load('data/mbb-exhibition-finals-2026-27.json').catch(()=>null);
@@ -481,7 +485,7 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
     (exhibition?(!!exhibitionFinal||!!verifiedSpecial):Number(teamPoints)!==Number(opponentPoints));
   const gameState=canceled?'CANCELED':exhibition?(hasScore?'EXHIBITION FINAL':
     /closed.scrimmage/i.test(e.name||'')?'CLOSED SCRIMMAGE':'EXHIBITION'):
-    hasScore?'FINAL':completed?'RESULT PENDING':'UPCOMING';
+    hasScore?'FINAL':completed?'RESULT PENDING':e.status?.type?.state==='in'?'LIVE':'UPCOMING';
   const winning=Number(teamPoints)>Number(opponentPoints),tied=Number(teamPoints)===Number(opponentPoints);
   const scoreText=hasScore?'<strong class="sched-result-score '+(tied?'sched-tie':winning?'sched-win':'sched-loss')+'">'+
     (tied?'T ':winning?'W ':'L ')+escape(teamPoints)+'–'+escape(opponentPoints)+'</strong>':
@@ -503,9 +507,8 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
    '<span class="victorian-record-line"><span>'+escape(teamFullName)+'</span><b>'+escape(enteringRecord(team.espn_id,scheduledDate))+'</b></span>'+
    '<span class="victorian-record-line"><span>'+escape(opponentFullName)+'</span><b>'+escape(enteringRecord(opponentId,scheduledDate))+'</b></span></span>';
   const label=escape(school?.name||opponentName);
-  const conferenceById=new Map((ratings?.rankings||[]).map(x=>[String(x.team_id),x.conference]));
-  const ownConference=conferenceById.get(String(team.id));
-  const opponentConference=school?conferenceById.get(String(school.id)):null;
+  const ownConference=ratingBySchool.get(String(team.id))?.conference;
+  const opponentConference=school?ratingBySchool.get(String(school.id))?.conference:null;
   const shortLeagues={'Atlantic 10':'A-10','America East':'Am. East','Summit League':'Summit','Southland':'SLC','Ivy League':'Ivy','Big South':'Big South','Big West':'Big West','Big Sky':'Big Sky','Sun Belt':'Sun Belt'};
   const conferenceTag=!exhibition&&!e.tournament&&ownConference&&opponentConference&&ownConference===opponentConference?
     '<span class="victorian-conference-game" title="'+escape(ownConference)+' conference game"><span class="victorian-conf-full">'+escape(ownConference)+'</span><span class="victorian-conf-short">'+escape(shortLeagues[ownConference]||ownConference)+'</span></span>':'';
@@ -516,7 +519,8 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
   const displayName=escape(compactMichigan?'Mich. St.':(shortNames[rawOpponent]||rawOpponent));
   const title='<span class="victorian-opponent-heading'+(opponentRank?' has-poll-rank':'')+'">'+(opponentRank?'<span class="victorian-heading-rank">'+opponentRank+'</span>':'')+'<span class="victorian-heading-school">'+(school?'<a href="ncaam-team.html?team='+encodeURIComponent(school.id)+'" title="'+label+'">'+displayName+'</a>':'<span class="victorian-school-name" title="'+label+'">'+displayName+'</span>')+'</span><span class="victorian-heading-conference">'+conferenceTag+'</span></span>';
   const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
-  const scheduleState=hasScore?'final':canceled?'canceled':scheduledDate>=today?'upcoming':'past';
+  const live=e.status?.type?.state==='in'&&!completed&&!canceled;
+  const scheduleState=hasScore?'final':canceled?'canceled':live?'live':scheduledDate>=today?'upcoming':'past';
   const gameRatings=exhibition?new Map():retroHistory(final?.date||scheduledDate,final?.id,team.id,school?.id);
   const form=exhibition?'':window.SLTScheduleLights.form(formGames,[[team.id,team.name],[school?.id,school?.name]],final?.date||scheduledDate,gameRatings,escape,false,formNames);
   // Neutral-site school calendars can label both competitors "neutral".
@@ -525,10 +529,25 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
     opponent?.homeAway!=='home'&&(opponent?.homeAway==='away'||String(team.id)<String(school?.id)));
   const scheduleHome=teamIsHome?team.id:school?.id;
   const scheduleAway=teamIsHome?school?.id:team.id;
+  const renderer=window.SLTCBBTeamScorebug;
+  const scorebug=renderer&&['upcoming','live','final'].includes(scheduleState)?renderer.render({
+    school:renderer.team({name:team.name,id:team.id,espnId:team.espn_id,
+      crest:window.MBBLogos.byESPN(team.espn_id,'schedule',team.name),
+      rating:exhibition?null:ratingBySchool.get(String(team.id)),
+      efficiency:exhibition?null:efficiency?.get(String(team.id))}),
+    opponent:renderer.team({name:school?.name||opponentName,id:school?.id,espnId:opponentId,
+      crest:emblem,rating:exhibition?null:ratingBySchool.get(String(school?.id)),
+      efficiency:exhibition?null:efficiency?.get(String(school?.id))}),
+    schoolIsHome:teamIsHome,schoolScore:hasScore||live?teamPoints:null,
+    opponentScore:hasScore||live?opponentPoints:null,
+    phase:hasScore?'final':live?'live':'upcoming',
+    status:e.status?.type?.shortDetail||e.status?.type?.detail,gender:'men',neutral:vs==='NEUTRAL'
+  }):'';
+
   return '<tr'+accentStyle+' data-sched-team="'+escape(team.id)+'" data-sched-opponent="'+escape(school?.id||'')+'" data-cbb-forecast-id="'+escape(String(final?.id||e.id||''))+'" data-cbb-forecast-day="'+escape(String(final?.date||forecastDate))+'" data-home-id="'+escape(String(scheduleHome||''))+'" data-away-id="'+escape(String(scheduleAway||''))+'" data-cbb-home-name="'+escape(teamIsHome?team.name:opponentName)+'" data-cbb-away-name="'+escape(teamIsHome?opponentName:team.name)+'" data-cbb-final-home-margin="'+(final&&Number.isFinite(Number(final.home_score))&&Number.isFinite(Number(final.away_score))?Number(final.home_score)-Number(final.away_score):'')+'" '+'data-game-site="'+(vs==='HOME'?'home':vs==='AWAY'?'away':vs==='NEUTRAL'?'neutral':'unknown')+'" '+(expandable?'class="victorian-completed-game" data-stat-id="'+escape(statId)+'" tabindex="0" aria-label="Expand statistics for '+escape(opponentName)+'" ':'')+'data-calendar-state="'+scheduleState+'" data-exhibition="'+(exhibition?'true':'false')+
     '" data-opponent="'+escape((school?.name||opponentName).toLowerCase())+'">'+
-    '<td class="sched-date-cell"><span class="sched-month" hidden>'+escape(Number.isFinite(+date)?month.format(date):'')+'</span><time datetime="'+escape(scheduledDate)+'">'+escape(day)+'</time><span class="sched-site-stamp">'+escape(vs==='SITE UNVERIFIED'||vs==='SITE TBA'?'Site TBA':vs)+'</span><span class="sched-game-status sched-status--'+(canceled?'canceled':exhibition?'exhibition':hasScore?'final':completed?'pending':'upcoming')+'">'+gameState+'</span></td>'+
-    '<td class="sched-matchup-cell"><div class="sched-matchup"'+accentStyle+'>'+emblem+'<span class="sched-opponent"><strong>'+title+'</strong><small>'+vs.replace('SITE UNVERIFIED','LOCATION UNCONFIRMED')+'</small>'+(e.tournament?'<span class="sched-event-name">'+escape(e.tournament)+'</span>':'')+historicalRecords+(form?'<span class="sched-form">'+form+'</span>':'')+'</span></div></td>'+
+    '<td class="sched-date-cell"><span class="sched-month" hidden>'+escape(Number.isFinite(+date)?month.format(date):'')+'</span><time datetime="'+escape(scheduledDate)+'">'+escape(day)+'</time><span class="sched-site-stamp">'+escape(vs==='SITE UNVERIFIED'||vs==='SITE TBA'?'Site TBA':vs)+'</span><span class="sched-game-status sched-status--'+(canceled?'canceled':exhibition?'exhibition':hasScore?'final':completed?'pending':live?'live':'upcoming')+'">'+gameState+'</span></td>'+
+    '<td class="sched-matchup-cell">'+(scorebug?'<div class="team-desk-scorebug">'+scorebug+'</div>':'')+'<div class="sched-matchup"'+accentStyle+'>'+emblem+'<span class="sched-opponent"><strong>'+title+'</strong><small>'+vs.replace('SITE UNVERIFIED','LOCATION UNCONFIRMED')+'</small>'+(e.tournament?'<span class="sched-event-name">'+escape(e.tournament)+'</span>':'')+historicalRecords+(form?'<span class="sched-form">'+form+'</span>':'')+'</span></div></td>'+
     '<td class="sched-venue-cell"><div class="sched-venue"><strong>'+escape(arena)+'</strong><small>'+escape(city)+'</small></div></td>'+
     '<td class="sched-time-cell"><span class="sched-tip-value">'+tip+'</span></td>'+
     '<td class="sched-network-cell">'+network+'</td>'+
@@ -548,7 +567,7 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
  const source=/^https:\/\/[^\s"'<>]+$/.test(data.source_url||'')&&!/espn\.com|realgm\.com|wikipedia\.org/i.test(data.source_url)?'<a href="'+escape(data.source_url)+'" target="_blank" rel="noopener">School athletics source ↗</a>':'';
  const savedSearch=host.querySelector('#calendar-opponent')?.value||'';
  const savedView=host.querySelector('#calendar-view')?.value||'all';
- host.innerHTML='<section class="panel victorian-team-calendar" id="full-season-schedule"><div class="panel-head"><h2>2026–2027 Schedule</h2></div>'+'<div class="calendar-controls"><label>Opponent <input id="calendar-opponent" class="input" type="search" placeholder="Find an opponent…"></label><label>Show <select id="calendar-view"><option value="all">All games</option><option value="upcoming">Upcoming games</option><option value="final">Finals</option><option value="exhibition">Exhibitions</option></select></label><span id="calendar-count" class="note" aria-live="polite"></span></div><div class="table-wrap"><table class="mbb-schedule-table"><thead><tr><th>Date</th><th>Opponent</th><th>Arena / City</th><th>Tipoff (school listing)</th><th>TV / Stream</th><th>Opp. RETRO</th><th>Result</th></tr></thead><tbody>'+cells+'</tbody></table></div></section>';
+ host.innerHTML='<section class="panel victorian-team-calendar" id="full-season-schedule"><div class="panel-head"><h2>2026–2027 Schedule</h2></div>'+'<div class="calendar-controls"><label>Opponent <input id="calendar-opponent" class="input" type="search" placeholder="Find an opponent…"></label><label>Show <select id="calendar-view"><option value="all">All games</option><option value="upcoming">Upcoming games</option><option value="final">Finals</option><option value="exhibition">Exhibitions</option></select></label><span id="calendar-count" class="note" aria-live="polite"></span></div><div class="table-wrap"><table class="mbb-schedule-table"><thead><tr><th>Date</th><th>Matchup</th><th>Arena / City</th><th>Tipoff (school listing)</th><th>TV / Stream</th><th>Opp. pregame RETRO</th><th>Result</th></tr></thead><tbody>'+cells+'</tbody></table></div></section>';
  const search=host.querySelector('#calendar-opponent'),view=host.querySelector('#calendar-view');
  search.value=savedSearch;view.value=savedView;
  const filter=()=>{let shown=0,lastMonth='';for(const row of host.querySelectorAll('#full-season-schedule > .table-wrap > .mbb-schedule-table > tbody > tr[data-cbb-forecast-id]')){row.hidden=!(row.dataset.opponent.includes(search.value.toLowerCase().trim())&&(view.value==='all'||(view.value==='exhibition'?row.dataset.exhibition==='true':row.dataset.calendarState===view.value)));if(!row.hidden){shown++;const heading=row.querySelector('.sched-month');if(heading){heading.hidden=heading.textContent===lastMonth;lastMonth=heading.textContent;}}const detail=row.nextElementSibling;if(detail?.classList.contains('victorian-stat-detail'))detail.hidden=row.hidden||row.querySelector('.victorian-stat-toggle')?.getAttribute('aria-expanded')!=='true';const forecast=detail?.classList.contains('victorian-stat-detail')?detail.nextElementSibling:detail;if(forecast?.classList.contains('cbb-schedule-forecast-row'))forecast.hidden=row.hidden;}host.querySelector('#calendar-count').textContent=shown+' of '+games.length+' games';};
