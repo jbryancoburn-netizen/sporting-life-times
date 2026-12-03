@@ -154,7 +154,7 @@
 .rank-scoreline .rank-quick-stats>span{gap:1px}
 .rank-scoreline .rank-quick-stats b{font-family:Inter,system-ui,sans-serif}
 .rank-scoreline .rank-scoreline-games{grid-area:games;min-width:0}
-.rank-scoreline .rank-scoreline-games:empty{display:none}
+.rank-scoreline .rank-scoreline-games:empty{min-height:1px}
 .rank-scoreline .cbb-ranking-games{border:0;padding-inline-start:0;margin:0}
 .rank-scoreline .rank-why{grid-area:why;margin:0;padding:0;border:0}
 .rank-scoreline .rank-why[open]{grid-area:auto;grid-column:1/-1}
