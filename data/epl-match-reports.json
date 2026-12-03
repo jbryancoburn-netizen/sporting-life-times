@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 120,
+    "matches_covered": 121,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -226,6 +226,11 @@
       {
         "player": "Antoine Semenyo",
         "team": "Manchester City",
+        "count": 2
+      },
+      {
+        "player": "Brandon Thomas-Asante",
+        "team": "Coventry City",
         "count": 2
       },
       {
@@ -876,6 +881,11 @@
         "count": 3
       },
       {
+        "player": "Jack Rudoni",
+        "team": "Coventry City",
+        "count": 3
+      },
+      {
         "player": "João Pedro",
         "team": "Chelsea",
         "count": 3
@@ -973,11 +983,6 @@
       {
         "player": "Iliman Ndiaye",
         "team": "Manchester City",
-        "count": 2
-      },
-      {
-        "player": "Jack Rudoni",
-        "team": "Coventry City",
         "count": 2
       },
       {
@@ -1494,7 +1499,7 @@
     "own_goals_not_counted": 15,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-02T10:55:34.665123+00:00",
+  "updated_at": "2026-12-03T11:44:47.017309+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -57464,13 +57469,430 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879228"
+    },
+    "401879221": {
+      "home": "Coventry",
+      "away": "Ipswich",
+      "home_score": 2,
+      "away_score": 0,
+      "kickoff_utc": "2026-12-01T20:00:00+00:00",
+      "teams": [
+        {
+          "team": "Coventry City",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "8",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "0",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "4",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "2",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "46.2",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "21",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "8",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "288",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "365",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "5",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "10",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.5",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "61",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "18",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "3",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "17",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "26",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.7",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "10",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "42",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "42",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Ipswich Town",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "13",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "7",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "6",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "53.8",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "13",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "2",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.2",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "332",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "414",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "3",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "22",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.1",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "48",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "19",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.4",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "4",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "10",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "27",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.4",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "5",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "28",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "28",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": "First Half begins.",
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "42'",
+          "text": "Goal! Coventry City 1, Ipswich Town 0. Brandon Thomas-Asante (Coventry City) right footed shot from the right side of the box to the bottom left corner.Goal confirmed following VAR Review.",
+          "type": "Goal",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "42'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "44'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "45'+3'",
+          "text": "First Half ends, Coventry City 1, Ipswich Town 0.",
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Second Half begins Coventry City 1, Ipswich Town 0.",
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "57'",
+          "text": "Abdul Fatawu Issahaku (Ipswich Town) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "58'",
+          "text": "Substitution, Ipswich Town. Jack Clarke replaces Jaden Philogene.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "71'",
+          "text": "Substitution, Ipswich Town. Zian Flemming replaces Emersonn.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Coventry City. Frank Onyeka replaces Victor Torp.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Coventry City. Ephron Mason-Clark replaces Yann Gboho.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "78'",
+          "text": "Jack Clarke (Ipswich Town) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "85'",
+          "text": "Substitution, Ipswich Town. Chuba Akpom replaces Abdoul Ouattara.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "85'",
+          "text": "Substitution, Coventry City. Gustavo Hamer replaces Matt Grimes.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "85'",
+          "text": "Substitution, Ipswich Town. Florentino replaces Exequiel Palacios.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "86'",
+          "text": "Substitution, Ipswich Town. Azor Matusiwa replaces Sasa Lukic.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "88'",
+          "text": "Goal! Coventry City 2, Ipswich Town 0. Brandon Thomas-Asante (Coventry City) left footed shot from the centre of the box to the top left corner. Assisted by Jack Rudoni.",
+          "type": "Goal",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "90'+2'",
+          "text": "Substitution, Coventry City. Sidiki Cherif replaces Jack Rudoni.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "90'+5'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879221"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 120,
-    "detailed_reports": 120
+    "attempted": 1,
+    "season_finals": 121,
+    "detailed_reports": 121
   }
 }
