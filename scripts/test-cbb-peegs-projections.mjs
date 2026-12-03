@@ -2,7 +2,7 @@ import {strict as assert} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import projections from '../cbb-peegs.js';
-const {records, projectEntry} = projections;
+const {records, projectEntry, actualWinPct, compareStandings} = projections;
 const dataset = games => ({teams: {a: {}, b: {}, c: {}}, games});
 const pick = (id, games) => ({id, games});
 
@@ -36,6 +36,20 @@ test('never turns unknown probabilities into losses; flags extra listings', () =
   const rows = records(dataset([{home: 'a', away: 'b', p: null}]));
   const {total} = projectEntry({teams: [pick('a', 0)]}, rows);
   assert.deepEqual([total.excess, total.winPct, total.projectedLosses], [1, null, 0]);
+});
+
+test('orders by exact actual win percentage, independent of RETRO projections or games played', () => {
+  const entry = (name, wins, losses, expected) => ({name, current: {total: {wins, losses, expected}}});
+  const rows = [
+    entry('No results', 0, 0, 20), entry('Lower', 6, 6, 10), entry('Bravo', 4, 2, 0),
+    entry('No wins', 0, 3, 15), entry('Alpha', 2, 1, 1), entry('Undefeated', 1, 0, 0),
+    entry('Larger but lower percentage', 666, 334, 0)
+  ];
+  assert.deepEqual(rows.sort(compareStandings).map(row => row.name), [
+    'Undefeated', 'Alpha', 'Bravo', 'Larger but lower percentage', 'Lower', 'No wins', 'No results'
+  ]);
+  assert.equal(actualWinPct(rows.at(-2).current.total), 0);
+  assert.equal(actualWinPct(rows.at(-1).current.total), null);
 });
 
 const fixtureDir = process.env.PEEGS_FIXTURES;
