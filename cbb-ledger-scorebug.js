@@ -351,6 +351,24 @@
    if(slot&&slot.innerHTML!==content)slot.innerHTML=content;
   }
  }
+ function ledgerLiveTopline(g,label,homePercent){
+  const raw=String(label||'LIVE');
+  const clock=raw.match(/\b\d{1,2}:\d{2}(?:\.\d+)?\b/)?.[0];
+  const period=raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT|OVERTIME)\b/i)?.[0]||'';
+  const periodLabel=/OT|OVERTIME/i.test(period)?(/^\d/.test(period)?period.toUpperCase():'OT'):
+   period?period.toLowerCase()+(g.gender==='women'||g.periodFormat==='quarters'?' Qtr':' Half'):'';
+  const status=g.liveStatusOverride||(/\b(?:halftime|half time|intermission)\b/i.test(raw)?'Halftime':
+   [clock,periodLabel].filter(Boolean).join(' · ')||'Live');
+  const entrant=(team,p)=>{
+   const name=team?.abbreviation||team?.name||'Team';
+   return '<span class="sl-live-entrant" title="'+esc((team?.name||name)+' '+p+'%')+'"><span class="sl-live-entrant-name">'+esc(name)+
+    '</span> <b>'+p+'%</b></span>';
+  };
+  return '<span class="sl-live-clock" title="'+esc(status)+'">'+esc(status)+'</span>'+
+   '<span class="sl-live-odds"><strong>RETRO Live</strong>'+
+   (homePercent===null?'<span aria-label="Live odds not yet available" title="Waiting for a verified score and clock">—</span>':
+    entrant(g.away,100-homePercent)+'<span aria-hidden="true">·</span>'+entrant(g.home,homePercent))+'</span>';
+ }
  function liveStatusParts(el){
   if(el.dataset.phase!=='live')return {clock:'',period:'',halftime:false};
   const status=String(el.dataset.liveStatus||'').trim();
@@ -892,7 +910,9 @@
   // season-wide refit; live rating deltas require a full model replay.
   const movement='';
   const homePercent=Number.isFinite(liveOdds)?Math.round(liveOdds*100):null;
-  const liveRetro=phase==='live'&&g.retroLiveEnabled?
+  const liveInTopline=phase==='live'&&g.leanLedger&&typeof g.captureLiveTopline==='function';
+  if(liveInTopline)g.captureLiveTopline(ledgerLiveTopline(g,label,homePercent));
+  const liveRetro=phase==='live'&&g.retroLiveEnabled&&!liveInTopline?
    '<div class="ledger26-retro-live" aria-label="Live win probability"><strong>RETRO LIVE</strong><span>'+
    (homePercent===null?'Waiting for live score and clock':
     esc(g.away?.abbreviation||g.away?.name)+' '+(100-homePercent)+'% · '+
@@ -905,7 +925,7 @@
    '<div class="ledger26-lean-source-note" role="status">'+esc(g.status)+'</div>':'';
   return '<div class="ledger26-scorebug'+(g.showThreeRetroRanks?' ledger26-three-states ledger26-state-'+phase:'')+(g.suppressMonogram?' ledger26-scorebug--plain':'')+(middle||phase==='live'&&g.pulseManagedExternally?' ledger26-scorebug--pulse':'')+(phase==='final'?' ledger26-scorebug--final':'')+(phase==='upcoming'?' ledger26-scorebug--pregame':'')+'"'+(g.leanLedger?' data-ledger-upset-tier="'+(upsetResult?.tier||'none')+'" data-ledger-pregame-home-chance="'+(disputedForecast(g)?'':prior??'')+'"':'')+' role="group" aria-label="'+esc(g.ariaLabel||((g.away?.name||'Away')+' at '+(g.home?.name||'Home')+' scoreboard'))+'">'+
     (g.suppressMonogram?'':'<span class="ledger26-monogram"><img src="assets/slt-engraved-black.svg" width="35" height="49" alt="Sporting Life and Times monogram"></span>')+
-    (phase==='live'?'<div class="ledger26-live-headline" role="status" aria-label="Live game clock and period" style="display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px;background:#f1f5f9;color:#17263a;border-bottom:2px solid #64748b;font:700 13px Georgia,serif;letter-spacing:.025em;text-align:center">'+(function(){const raw=String(label||'LIVE');if(/\b(?:HALFTIME|HALF TIME|INTERMISSION)\b/i.test(raw))return 'HALFTIME';const clock=(raw.match(/\b\d{1,2}:\d{2}\b/)||[])[0]||'CLOCK UNAVAILABLE';const p=(raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT)\b/i)||[])[0]||'';const period=p?(/OT$/i.test(p)?(p.length===2?'OVERTIME':p.toUpperCase()):p.toUpperCase()+(g.gender==='women'||g.periodFormat==='quarters'?' QUARTER':' HALF')):'PERIOD UNAVAILABLE';if(g.liveStatusOverride)return esc(g.liveStatusOverride);return esc(clock)+' <span style="color:#475569">·</span> '+esc(period);})()+'</div>':'')+
+    (phase==='live'&&!liveInTopline?'<div class="ledger26-live-headline" role="status" aria-label="Live game clock and period" style="display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 10px;background:#f1f5f9;color:#17263a;border-bottom:2px solid #64748b;font:700 13px Georgia,serif;letter-spacing:.025em;text-align:center">'+(function(){const raw=String(label||'LIVE');if(/\b(?:HALFTIME|HALF TIME|INTERMISSION)\b/i.test(raw))return 'HALFTIME';const clock=(raw.match(/\b\d{1,2}:\d{2}\b/)||[])[0]||'CLOCK UNAVAILABLE';const p=(raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT)\b/i)||[])[0]||'';const period=p?(/OT$/i.test(p)?(p.length===2?'OVERTIME':p.toUpperCase()):p.toUpperCase()+(g.gender==='women'||g.periodFormat==='quarters'?' QUARTER':' HALF')):'PERIOD UNAVAILABLE';if(g.liveStatusOverride)return esc(g.liveStatusOverride);return esc(clock)+' <span style="color:#475569">·</span> '+esc(period);})()+'</div>':'')+
     (g.showThreeRetroRanks&&phase==='upcoming'&&!g.leanLedger?'<div class="ledger26-state-kicker">PREGAME <span>MATCHUP INTELLIGENCE</span></div>':'')+
     sourceNote+liveRetro+
     (phase==='final'&&g.compactFinal?'<div class="ledger26-live-headline"><strong>'+esc(label)+'</strong>'+
