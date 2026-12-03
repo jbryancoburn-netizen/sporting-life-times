@@ -69,8 +69,12 @@
 
   function compareStandings(a, b) {
     // No results is not the same as a played record with zero wins.
-    const aPct = actualWinPct(a.current.total), bPct = actualWinPct(b.current.total);
-    return (bPct ?? -1) - (aPct ?? -1) || a.name.localeCompare(b.name);
+    const left = a.current.total, right = b.current.total;
+    const aPct = actualWinPct(left), bPct = actualWinPct(right);
+    return (bPct ?? -1) - (aPct ?? -1)
+      || right.wins - left.wins
+      || left.losses - right.losses
+      || a.name.localeCompare(b.name);
   }
 
   if (typeof module === 'object' && module.exports) {
