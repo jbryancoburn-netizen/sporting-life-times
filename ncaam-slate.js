@@ -590,11 +590,16 @@ function nodePath(parent,node){
 function pathNode(parent,path){
  return path.reduce((n,i)=>n?.children[i],parent);
 }
+const ledgerReadingLine=()=>Math.max(12,Math.min(104,window.innerHeight/4));
+function readingLedger(host,rect=host.getBoundingClientRect()){
+ const y=ledgerReadingLine();
+ return rect.width>0&&rect.top<=y&&rect.bottom>y;
+}
 function keepLedgerView(host,update){
  const rect=host.getBoundingClientRect();
- const y=Math.max(12,Math.min(104,window.innerHeight/4));
+ const y=ledgerReadingLine();
  const x=Math.min(rect.right-2,Math.max(rect.left+2,rect.left+rect.width/4));
- const visible=rect.width>0&&rect.top<=y&&rect.bottom>y;
+ const visible=readingLedger(host,rect);
  const hit=visible?document.elementFromPoint(x,y):null;
  const pointedCard=hit?.closest?.('#sl-games > .sl-game');
  const adjacent=visible&&!pointedCard?[...host.children].find(c=>c.matches('.sl-game')&&
@@ -634,6 +639,29 @@ function replaceLedgerCards(host,markup){
   if(panel&&destination)destination.replaceWith(panel);
  }
  host.replaceChildren(fragment.content);
+}
+// Keep existing card slots while someone is reading, but render the fresh
+// score and phase. A live-to-final transition must not take them to the footer.
+function stableLedgerSections(previous,current){
+ const keyed=new Map(current.flatMap(([,games])=>games.map(g=>[gameKey(g.id,g.day),g])));
+ const sections=new Map();
+ for(const [title,games] of previous){
+  const retained=[];
+  for(const game of games){
+   const key=gameKey(game.id,game.day),fresh=keyed.get(key);
+   if(fresh){retained.push(fresh);keyed.delete(key);}
+  }
+  if(retained.length)sections.set(title,retained);
+ }
+ for(const [title,games] of current){
+  for(const game of games){
+   const key=gameKey(game.id,game.day);
+   if(!keyed.delete(key))continue;
+   if(!sections.has(title))sections.set(title,[]);
+   sections.get(title).push(game);
+  }
+ }
+ return [...sections];
 }
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
@@ -1420,10 +1448,14 @@ function ledgerSections(games,marquee){
  }
  return [...sections].filter(([,games])=>games.length);
 }
+let renderedSections=[];
 const render=(preserveView=true)=>{
+ const host=document.getElementById('sl-games');
  const slate=displayGames();
  const marquee=marqueeGames(slate,selected);
- const sections=ledgerSections(selectGames(slate,selected,filter,search),marquee);
+ const canonicalSections=ledgerSections(selectGames(slate,selected,filter,search),marquee);
+ const sections=preserveView&&!pendingGame&&!hubEmbed&&readingLedger(host)?
+  stableLedgerSections(renderedSections,canonicalSections):canonicalSections;
  const games=sections.flatMap(([,games])=>games);
  const target=pendingGame&&games.find(g=>[g.id,g.espnId,g.ncaaId&&'ncaa:'+g.ncaaId].some(id=>cleanId(id)===pendingGame));
  if(target)limit=Math.max(limit,games.indexOf(target)+1);
@@ -1441,17 +1473,19 @@ const render=(preserveView=true)=>{
  const empty=sourceError?'<div class="sl-empty"><strong>Data source unavailable.</strong><p>'+esc(sourceError)+'</p><button type="button" id="sl-retry">Retry connection</button></div>':
  '<div class="sl-empty"><strong>No games match this view.</strong><p>Change the date or filter. Only source-backed fixtures are shown.</p></div>';
  let remaining=shown.length;
- const currentMarkup=shown.length?sections.map(([title,games])=>{
-  const visible=games.slice(0,remaining);
-  remaining-=visible.length;
-  if(!visible.length)return '';
-  return '<h3 class="sl-ledger-section-heading">'+title+'</h3>'+
+ renderedSections=sections.flatMap(([title,games])=>{
+   const visible=games.slice(0,remaining);
+   remaining-=visible.length;
+   return visible.length?[[title,visible]]:[];
+ });
+ const currentMarkup=shown.length?renderedSections.map(([title,visible])=>{
+   const heading=title==='Live Games'&&visible.some(g=>g.phase==='final')?'Live &amp; Recently Finished':title;
+   return '<h3 class="sl-ledger-section-heading">'+heading+'</h3>'+
    visible.map(g=>card(g,marquee.has(String(g.id)),g===target||opened.has(g.day+'|'+g.id),broadcastOpened.has(gameKey(g.id,g.day)))).join('');
  }).join(''):empty;
  const recentMarkup=hubEmbed?'<h2 class="sl-ledger-section-heading">Recent Finals</h2>'+
    (recent.length?recent.map(g=>card(g,false,opened.has(g.day+'|'+g.id),broadcastOpened.has(gameKey(g.id,g.day)))).join(''):
      '<div class="sl-empty">No other verified finals are available.</div>'):'';
- const host=document.getElementById('sl-games');
  const update=()=>replaceLedgerCards(host,currentMarkup+recentMarkup);
  if(preserveView&&!target)keepLedgerView(host,update);else update();
  addCardExtras([...shown,...recent]);
@@ -1708,5 +1742,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{keepLedgerView,replaceLedgerCards,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
+return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
 });
