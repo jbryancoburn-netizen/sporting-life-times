@@ -631,7 +631,7 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
     }catch(error){body.textContent='Game statistics are currently unavailable from the source.';}
    };
    button.addEventListener('click',toggle);
-   row.addEventListener('click',e=>{if(e.target.closest('button, a'))return;toggle();});
+   row.addEventListener('click',e=>{if(e.target.closest('button, a, .team-desk-scorebug'))return;toggle();});
    row.addEventListener('keydown',e=>{if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle();}});
   });
  }

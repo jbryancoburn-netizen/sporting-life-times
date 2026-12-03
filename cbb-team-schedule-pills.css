@@ -61,3 +61,65 @@ body[data-page="team"] #app .team-hero h1,
 body[data-page="women-team"] #desk .wbb-identity h1 {
  font-family: Inter, system-ui, sans-serif;
 }
+
+/* On a Team Desk the school is already named at the top. Repeat only the opponent. */
+.team-desk-scorebug{border:0;border-radius:13px;background:transparent;overflow:visible}
+.team-game-summary{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto 12px;
+ align-items:center;gap:7px;min-height:50px;padding:4px 9px 4px 6px;
+ list-style:none;cursor:pointer;box-sizing:border-box;
+ border:1px solid color-mix(in srgb,var(--summary-school) 23%,#cbd5e1);
+ border-inline-start:3px solid var(--summary-school);
+ border-radius:12px;
+ background:linear-gradient(95deg,color-mix(in srgb,var(--summary-school) 11%,#fff),#f8fafc);
+ font:700 12px/1.18 Inter,system-ui,sans-serif;color:#17263a;
+}
+.team-game-summary::-webkit-details-marker{display:none}
+.team-game-summary:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+.team-game-summary:hover{background:color-mix(in srgb,var(--summary-school) 15%,#fff)}
+.team-game-opponent{grid-column:2;min-width:0;overflow-wrap:anywhere}
+.team-game-crest{grid-column:1;line-height:0}
+.team-game-crest :is(.mbb-mark,.wbb-mark){--mbb-size:40px}
+.team-game-crest img:not(.mbb-mark__img){max-width:40px;max-height:40px;object-fit:contain}
+.team-game-score{
+ grid-column:3;justify-self:end;white-space:nowrap;
+ font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;
+}
+.team-game-score--win{color:#146142}
+.team-game-score--loss{color:#a12f41}
+.team-game-arrow{grid-column:4;font-size:17px;line-height:1;text-align:center}
+.team-game-expand[open] .team-game-arrow{transform:rotate(90deg)}
+.team-game-detail{margin-top:5px;overflow:hidden;border:1px solid #cbd5e1;border-radius:12px}
+#full-season-schedule.victorian-team-calendar .team-desk-scorebug:has(.team-game-expand:not([open])) + .sched-matchup{display:none!important}
+
+.team-desk-index{
+ display:flex;flex-wrap:wrap;gap:5px 8px;margin:6px 0 9px;
+ color:#233e59;font:750 12px/1.2 Inter,system-ui,sans-serif;
+}
+.team-desk-index a{padding:5px 8px;border:1px solid #cbd5e1;border-radius:999px;text-decoration:none;color:inherit}
+.team-desk-index a:is(:hover,:focus-visible){background:#e1ebf5}
+:is(body[data-page="team"],body[data-page="women-team"]) #full-season-schedule{
+ border:1px solid #cbd5e1;border-radius:16px;box-shadow:none;
+}
+:is(body[data-page="team"],body[data-page="women-team"]) #full-season-schedule > .table-wrap{
+ border:0;border-radius:0;box-shadow:none;
+}
+:is(body[data-page="team"],body[data-page="women-team"]) #retro-efficiency-panel{
+ border:1px solid #cbd5e1;border-radius:16px;box-shadow:none;
+}
+@media(max-width:640px){
+ .team-game-summary{gap:5px;padding-inline:5px;min-height:44px}
+ .team-game-crest :is(.mbb-mark,.wbb-mark){--mbb-size:33px}
+ .team-game-crest img:not(.mbb-mark__img){max-width:33px;max-height:33px}
+}
+
+/* Scores live beside the opponent, not again in a separate result badge. */
+#full-season-schedule tr:has(.team-game-expand[data-has-score]) .sched-result-score,
+#full-season-schedule tr:has(.team-game-expand[data-has-score]) .wbb-result-cell > strong{display:none}
+#full-season-schedule tr:has(.team-game-expand[data-has-score]) .sched-result-cell:not(:has(a,button,.wbb-result-source:not([hidden]))){display:none}
+:is(body[data-page="team"],body[data-page="women-team"]) :is(#cbb-team-form,#full-season-schedule) .panel-head{
+ border-block-color:#cbd5e1;
+}
+:is(body[data-page="team"],body[data-page="women-team"]) #cbb-team-form{
+ border:1px solid #cbd5e1;border-radius:16px;box-shadow:none;
+}

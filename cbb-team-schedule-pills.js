@@ -1,6 +1,7 @@
 /* Adapt the verified team calendars to the shared Daily Ledger renderer. */
 (function(root){
  'use strict';
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
  async function loadEfficiency(gender){
   try{
@@ -33,12 +34,27 @@
  function render({school,opponent,schoolIsHome,schoolScore,opponentScore,phase,status,gender,neutral}){
   const ours={...school,score:schoolScore},theirs={...opponent,score:opponentScore};
   const [away,home]=schoolIsHome?[theirs,ours]:[ours,theirs];
-  return root.SLTBasketballScorebug?.render({
+  const detail=root.SLTBasketballScorebug?.render({
    away,home,phase,status,gender,
    ariaLabel:away.name+(neutral?' vs. ':' at ')+home.name+' scoreboard',
    suppressMonogram:true,suppressPress:true,showThreeRetroRanks:true,
    compactFinal:true,leanLedger:true
   })||'';
+  if(!detail)return '';
+  const hasScore=[schoolScore,opponentScore].every(v=>v!=null&&/^\d+$/.test(String(v)));
+  const final=phase==='final'&&hasScore;
+  const result=final?(Number(schoolScore)>Number(opponentScore)?'win':Number(schoolScore)<Number(opponentScore)?'loss':'tie'):'';
+  const label=phase==='live'?'Live':final?(result==='win'?'W':result==='loss'?'L':'Final'):'Matchup';
+  const score=hasScore?' '+schoolScore+'–'+opponentScore:'';
+  const crest=String(opponent.crest||'').replace(/<\/?a\b[^>]*>/gi,'');
+  const schoolColor=/^#[0-9a-f]{6}$/i.test(opponent.color||'')?opponent.color:'#405b75';
+  return '<details class="team-game-expand"'+(hasScore?' data-has-score':'')+' style="--summary-school:'+schoolColor+'">'+
+   '<summary class="team-game-summary" aria-label="'+esc('Scorebug vs '+opponent.name+(hasScore?', '+label+score:''))+'">'+
+    (crest?'<span class="team-game-crest" aria-hidden="true">'+crest+'</span>':'')+
+    '<strong class="team-game-opponent">'+esc(opponent.name)+'</strong>'+
+    '<span class="team-game-score'+(result?' team-game-score--'+result:'')+'">'+esc(label+score)+'</span>'+
+    '<span class="team-game-arrow" aria-hidden="true">›</span>'+
+   '</summary><div class="team-game-detail">'+detail+'</div></details>';
  }
 
  root.SLTCBBTeamScorebug={team,render,loadEfficiency};

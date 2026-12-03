@@ -47,7 +47,7 @@ async function run(){
  if(national&&['offense','defense'].includes(mode)){target=document.getElementById('rank-content');document.getElementById('rank-heading').textContent='RETRO '+(mode==='offense'?'Offense':'Defense');}
  else if(path==='ncaam-slate.html'){} 
  else if(path==='cbb-player.html'&&q.get('season')&&q.get('season')!=='2027')return;
- else {let wrap=root; if(root.id==='app'||root.id==='desk'){wrap=document.createElement('div');root.before(wrap);}target=host(wrap,'RETRO Offensive & Defensive Ratings');}
+ else {let wrap=root; if(root.id==='app'||root.id==='desk'){wrap=document.createElement('div');if(path.endsWith('-team.html'))root.after(wrap);else root.before(wrap);}target=host(wrap,'RETRO Offensive & Defensive Ratings');}
  let d;try{const r=await fetch('data/cbb-retro-efficiency-'+gender+'.json',{cache:'no-store'});if(!r.ok)throw Error();d=await r.json();if(d.season!=='2026-27'||d.gender!==gender)throw Error();}catch{if(target)target.textContent='Verified efficiency data unavailable.';return;}
  espnIds=new Map(Object.entries(d.espn_to_team||{}).map(([k,v])=>[String(v),k]));
  if(window.MBBLogos?.ready){try{await Promise.race([window.MBBLogos.ready,new Promise(r=>setTimeout(r,1200))]);}catch{}}

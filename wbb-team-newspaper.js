@@ -220,9 +220,11 @@ function refreshSchedule(){
    const show=teams&&(state==='upcoming'||((state==='final'||state==='live')&&points));
    const scoreKey=show?JSON.stringify([phase,points?.[1],points?.[2],state==='live'?note:'']):'';
    if(scorebug.dataset.scoreKey!==scoreKey){
+    const wasOpen=scorebug.querySelector('.team-game-expand')?.open;
     scorebug.innerHTML=show?window.SLTCBBTeamScorebug.render({
      ...teams,phase,schoolScore:points?.[1],opponentScore:points?.[2],status:note
     }):'';
+    if(wasOpen&&scorebug.firstElementChild)scorebug.firstElementChild.open=true;
     scorebug.hidden=!scorebug.firstElementChild;
     scorebug.dataset.scoreKey=scoreKey;
    }
