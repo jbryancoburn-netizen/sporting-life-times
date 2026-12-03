@@ -386,7 +386,7 @@ def live(today=None):
                     # because the relay is unavailable on a later ESPN refresh.
                     # The exact identity and score equality gate above is required.
                     if (old and old.get("score_evidence") in
-                        ("espn_and_ncaa_origin","ncaa_origin_final_espn_fixture")
+                        ("espn_and_ncaa_origin","ncaa_origin_final_espn_fixture","school_verified_score_correction")
                         and g.get("score_evidence") in ("espn_only","espn_final_ncaa_pending")):
                         g["score_evidence"]=old["score_evidence"]
                     if old and not isinstance(g.get("conference_game"),bool) and isinstance(old.get("conference_game"),bool):
