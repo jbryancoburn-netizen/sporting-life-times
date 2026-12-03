@@ -518,3 +518,24 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
  font:700 10px/1.15 Inter,system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .sl-ledger-page .ledger26-team-lead b{font-size:11px;color:inherit}
+
+/* Live clock and odds share the first broadcast disclosure line. */
+.sl-broadcast-summary.sl-broadcast-summary--live{
+ display:flex;align-items:center;gap:6px;padding-inline:8px;
+ min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.sl-live-clock{
+ display:block;max-width:44%;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ color:#841d2e;background:#fff1f1;border-radius:999px;padding:3px 6px;
+}
+.sl-live-odds,.sl-live-entrant{display:flex;align-items:baseline;gap:3px;min-width:0}
+.sl-live-odds{margin-left:auto;color:#173c34}
+.sl-live-odds>strong{flex:none;color:#49615a}
+.sl-live-entrant-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sl-live-marquee{flex:none;color:#81580e;font-size:12px}
+.sl-live-disclosure-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:380px){
+ .sl-broadcast-summary.sl-broadcast-summary--live{font-size:10px;gap:4px;padding-inline:6px}
+ .sl-live-clock{padding-inline:4px}
+ .sl-live-odds,.sl-live-entrant{gap:2px}
+}
