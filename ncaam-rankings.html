@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="cbb-retro-efficiency.css?v=modern-palette-20261202"><script defer src="cbb-retro-efficiency.js?v=20261201b"></script><link rel="stylesheet" href="cbb-edition.css?v=2">
 <script defer src="cbb-edition-navigation.js?v=daily-ledger-20261202"></script>
 <link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=rank-spacing-20261202">
-<link rel="stylesheet" href="cbb-retro-ranking-pills.css?v=compact-game-slips-20261203">
+<link rel="stylesheet" href="cbb-retro-ranking-pills.css?v=ranking-scoreline-20261203">
 </head>
 <body><svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs><filter id="retro-conference-outline" x="-15%" y="-20%" width="130%" height="140%">
@@ -82,6 +82,13 @@ document.getElementById('rank-content').innerHTML=rows.length?'<div class="rank-
 const rankContent=document.getElementById('rank-content');
 if(teamColors){
  for(const row of rankContent.querySelectorAll('.rank-table tbody tr')){
+  const explanation=row.querySelector('.rank-explanation');
+  const games=row.querySelector('[data-ranking-games]');
+  if(k==='retro'&&explanation&&games){
+   row.classList.add('rank-scoreline');
+   games.classList.add('rank-scoreline-games');
+   explanation.insertBefore(games,explanation.querySelector('.rank-why'));
+  }
   const schoolId=row.querySelector('.rank-school [data-espn-id]')?.dataset.espnId;
   const palette=logos?.colorForESPN?.(schoolId);
   if(/^#[0-9a-f]{6}$/i.test(palette?.primary))row.style.setProperty('--rank-school-color',palette.primary);
