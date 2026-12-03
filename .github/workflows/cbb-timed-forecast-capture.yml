@@ -3,10 +3,24 @@ on:
   schedule:
     - cron: '3,18,33,48 * * * *'
   workflow_dispatch:
+  # A fresh scoreboard also wakes capture when GitHub delays the cron.
+  workflow_run:
+    workflows: ['MBB newspaper refresh and publish']
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - scripts/capture_cbb_pretipoff.py
+      - scripts/mbb_verified_home_sites.py
+      - data/cbb-forecast-venue-overrides-2026-27.json
+      - .github/workflows/cbb-timed-forecast-capture.yml
   pull_request:
     paths:
       - scripts/capture_cbb_pretipoff.py
       - scripts/test_capture_cbb_pretipoff.py
+      - scripts/mbb_verified_home_sites.py
+      - data/cbb-forecast-venue-overrides-2026-27.json
       - .github/workflows/cbb-timed-forecast-capture.yml
 permissions:
   contents: read
@@ -23,7 +37,9 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p test_capture_cbb_pretipoff.py
   capture:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name != 'pull_request' && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -38,7 +54,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Capture from the latest main, never overwrite an earlier forecast
+      - name: Verify each venue and capture from the latest main without overwriting a forecast
         id: publish
         run: |
           set -euo pipefail
@@ -75,7 +91,7 @@ jobs:
           import json
           d=json.load(open('/tmp/cbb-capture-coverage.json'))
           for edition,values in d.items():
-              for field in ('scheduled_source_errors','fixture_review','capture_gaps'):
+              for field in ('scheduled_source_errors','fixture_review','venue_rechecks','capture_gaps'):
                   if values[field]:
                       print(f'::warning::{edition}: {len(values[field])} {field}; see coverage artifact')
           if any(v['scheduled_source_errors'] or v['capture_gaps'] for v in d.values()):
