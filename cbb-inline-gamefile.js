@@ -471,7 +471,7 @@
        }
        const tab=b.dataset.inlineTab;
        if(tab){selectedTabs.set(node.dataset.gfileKey,tab);switchTab(node,tab);}
-       if(b.hasAttribute('data-inline-refresh')&&node._gfile)mount(node,node._gfile.g,{...node._gfile.options,movementRequest:null,force:true});
+       if(b.hasAttribute('data-inline-refresh')&&node._gfile)mount(node,node._gfile.g,{...node._gfile.options,movementRequest:null,force:true,background:false});
      });
      node.addEventListener('input',e=>{
        const input=e.target.closest('[data-retro-team-search]');
@@ -494,16 +494,29 @@
    if(prevStamp===stamp&&!options.force&&node.querySelector('[data-inline-panel]')){
      if(options.movementRequest)switchTab(node,'movement');return;
    }
+   if(options.background&&node.dataset.requestedSnapshot===stamp&&node.dataset.loadingSnapshot===stamp)return;
    node.dataset.requestedSnapshot=stamp;
-   node.innerHTML='<p class="slt-gf-loading" role="status">Retrieving attributed game details…</p>';
+   node.dataset.loadingSnapshot=stamp;
+   const populated=!!node.querySelector('[data-inline-panel]');
+   // Do not collapse an open Gamefile into a loading line during score polling.
+   if(!populated)node.innerHTML='<p class="slt-gf-loading" role="status">Retrieving attributed game details…</p>';
    const raw=await getSummary(g,women,options.force);
    if(!node.isConnected||node.dataset.gfileKey!==key||node.dataset.requestedSnapshot!==stamp)return;
    const scores=g.phase==='live'?periodScoreSnapshot(g,raw):null;
-   if(scores&&!scores.behind&&typeof options.onLiveScore==='function')
-     options.onLiveScore({away:scores.awayTotal,home:scores.homeTotal,id:g.id,day:g.day});
-   node.innerHTML=renderHTML(g,raw,options.feed,women,key,typeof options.getMovement==='function');
-   node.dataset.snapshot=stamp;
-   switchTab(node,selectedTabs.get(key));
+   if(scores&&!scores.behind)node._gfile?.options?.onLiveScore?.({away:scores.awayTotal,home:scores.homeTotal,id:g.id,day:g.day});
+   delete node.dataset.loadingSnapshot;
+   const render=renderHTML(g,raw,options.feed,women,key,typeof options.getMovement==='function');
+   if(options.background&&populated&&raw==null)return;
+   if(options.background&&populated&&node.contains(document.activeElement)&&
+      document.activeElement.matches('input,textarea,select,[contenteditable="true"]'))return;
+   if(options.background&&populated&&node._gfileHTML===render){node.dataset.snapshot=stamp;return;}
+   const update=()=>{
+    node.innerHTML=render;
+    node._gfileHTML=render;
+    node.dataset.snapshot=stamp;
+    switchTab(node,selectedTabs.get(key));
+   };
+   if(options.background&&populated&&options.updateInView)options.updateInView(update);else update();
  }
  return {mount,livePreview,getSummary,checkedSummary,checkedBox,periodScoreSnapshot,playLog,renderHTML};
 });
