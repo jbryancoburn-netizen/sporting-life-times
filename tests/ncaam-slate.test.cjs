@@ -523,8 +523,16 @@ for(const [club,palette] of Object.entries(euroClubs)){
  for(const [low,high] of ranges){
   for(const rank of [low,high])assert.equal((make(rank).match(/data-retro-tier="/g)||[]).length,3);
   for(const rank of [low,high]){
-   assert.match(make(rank),new RegExp('data-retro-tier="'+high+'">T-'+rank));
-   assert.equal((make(rank).match(new RegExp('data-retro-tier="'+high+'">#'+rank+'<','g'))||[]).length,2);
+   const card=make(rank);
+   for(const [kind,label,shown,value] of [
+    ['overall','RETRO','T-'+rank,'1576.3'],['off','OFF','#'+rank,'114.2'],['def','DEF','#'+rank,'101.3']
+   ]){
+    const pill=card.match(new RegExp('<span class="ledger26-eff-stat ledger26-eff-'+kind+'" data-retro-tier="'+high+'"[^>]*>(.*?)</span></span>'))?.[1];
+    assert.ok(pill,'tier colors the whole '+kind+' pill');
+    assert.ok(pill.includes('<span class="ledger26-eff-label">'+label+'</span>'));
+    assert.ok(pill.includes('<b>'+shown+'</b>'));
+    assert.ok(pill.includes('<span class="ledger26-eff-value">'+value));
+   }
   }
   assert.match(html,new RegExp('<li data-retro-tier="'+high+'">'+low+'–'+high+'</li>'));
  }
