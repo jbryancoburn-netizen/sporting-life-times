@@ -371,7 +371,7 @@ function marqueeTipoffOrder(games){
  return [...games].sort((a,b)=>tipoff(a)-tipoff(b)||0);
 }
 // Keep the broadcast disclosure independent from the main Gamefile.
-function broadcastStrip(g,opened=false,featured=false){
+function broadcastStrip(g,opened=false,featured=false,liveTopline=''){
  const venueName=String(g.venue||'').trim();
  const city=String(g.venueCity||'').trim(),region=String(g.venueRegion||'').trim();
  const location=[venueName,city&&region?city+', '+region:''].filter(Boolean).join(' · ')||'Location not reported';
@@ -383,12 +383,16 @@ function broadcastStrip(g,opened=false,featured=false){
  const radio=g.kind==='exhibition'?'':'<span data-ledger-radio hidden></span>';
  const marquee=featured?'<span class="sl-broadcast-marquee" title="Marquee Matchup">'+
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg>Marquee</span>':'';
+ const liveSummary=liveTopline&&g.phase==='live'?'<summary class="sl-broadcast-summary sl-broadcast-summary--live">'+
+  liveTopline+(featured?'<span class="sl-live-marquee" aria-label="Marquee Matchup" title="Marquee Matchup">★</span>':'')+
+  '<span class="sl-live-disclosure-label">Broadcast and venue details</span><span class="sl-broadcast-chevron" aria-hidden="true"></span></summary>':'';
  return '<details class="sl-broadcast" data-ledger-broadcast="'+esc(gameKey(g.id,g.day))+'"'+(opened?' open':'')+'>'+
-   '<summary class="sl-broadcast-summary'+(featured?' sl-broadcast-summary--marquee':'')+'" aria-label="'+esc(time+(featured?' · Marquee Matchup':'')+' · TV '+tvLabel+' · Broadcast and venue details')+'">'+
+   (liveSummary||'<summary class="sl-broadcast-summary'+(featured?' sl-broadcast-summary--marquee':'')+'" aria-label="'+esc(time+(featured?' · Marquee Matchup':'')+' · TV '+tvLabel+' · Broadcast and venue details')+'">'+
    '<span class="sl-broadcast-time">'+esc(time)+'</span>'+marquee+
    '<span class="sl-broadcast-right"><span class="sl-broadcast-tv"><b>TV</b> <span title="'+esc(tvLabel)+'">'+esc(tvLabel)+'</span></span>'+
-   '<span class="sl-broadcast-chevron" aria-hidden="true"></span></span></summary>'+
-   '<div class="sl-broadcast-body"><div class="sl-broadcast-venue"><span>Venue</span> '+esc(location)+'</div>'+
+   '<span class="sl-broadcast-chevron" aria-hidden="true"></span></span></summary>')+
+   '<div class="sl-broadcast-body">'+(liveSummary&&g.timed?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(time)+'</div>':'')+
+   '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(location)+'</div>'+
    (tv?'<div class="sl-tv-row" aria-label="Television"><span>TV</span><div class="sl-tv-links">'+tv+'</div></div>':'')+
    radio+press+'</div></details>';
 }
@@ -1043,7 +1047,7 @@ function ledgerConferenceRecord(t,g){
  const started=p.conference_wins+p.conference_losses>0||[...ratings.values()].some(r=>r.conference===p.conference&&Number(r.conference_wins||0)+Number(r.conference_losses||0)>0);
  return official||started?p.conference_wins+'–'+p.conference_losses:null;
 }
-const ledgerScorebug=(g,captureDetails)=>{
+const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  // A single first-party scorebug renderer serves both basketball desks.
  // A post-tipoff forecast must come from the immutable pregame archive.
  const matchedHistoricalForecast=g.phase==='upcoming'?null:archivedPregame(g);
@@ -1106,7 +1110,7 @@ const ledgerScorebug=(g,captureDetails)=>{
  return window.SLTBasketballScorebug?.render({
   gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
-  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, captureDetails,
+  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, captureDetails,captureLiveTopline,
   date:g.day,tipoff:formatClock(g),venue:g.venue||'',network:g.broadcast||'',suppressPress:true,
   suppressMonogram:true,suppressTipoffFallback:true,
   historicalForecast:matchedHistoricalForecast,
@@ -1147,15 +1151,15 @@ function card(original,featured,opened=false,broadcastOpened=false){
  const g=currentScore(original);
  const external=g.kind==='exhibition';
  const rivalry=rivalryFor(g);
- let forecastDetails='';
- const scorebug=ledgerScorebug(g,markup=>{forecastDetails=markup;});
+ let forecastDetails='',liveTopline='';
+ const scorebug=ledgerScorebug(g,markup=>{forecastDetails=markup;},markup=>{liveTopline=markup;});
  const source=external?(g.evidence==='secondary'?'Published secondary result':'University / cited result'):
    g.phase==='final'?(g.evidence==='final-source'?'Attributed final':'Reported final'):
    g.phase==='live'?'Live scoreboard':'Sourced fixture + RETRO';
  // The shared scorebug rail is the only pregame forecast presentation.
  // The projected score now lives inside the collapsed forecast rail, not the expanded gamefile.
- return '<article class="sl-game ledger26-card'+(women?' ledger26-card--women':' ledger26-card--men')+(featured?' ledger26-featured':'')+(rivalry?' ledger26-card--rivalry':'')+'" data-game-phase="'+esc(g.phase)+'"'+(/cancel|postpon|suspend|delay/i.test(String(g.status||''))?' data-game-interrupted="true"':'')+(external?' data-exhibition="true"':'')+(rivalry?' data-historic-rivalry="true" style="--rivalry-away:'+rivalry.colors[0]+';--rivalry-home:'+rivalry.colors[1]+'"':'')+'>'+ rivalryCard(rivalry)+
-   broadcastStrip(g,broadcastOpened,featured)+
+ return '<article class="sl-game ledger26-card'+(women?' ledger26-card--women':' ledger26-card--men')+(featured?' ledger26-featured':'')+(rivalry?' ledger26-card--rivalry':'')+'" data-game-phase="'+esc(g.phase)+'"'+(/cancel|postpon|suspend|delay/i.test(String(g.status||''))?' data-game-interrupted="true"':'')+(external?' data-exhibition="true"':'')+(rivalry?' data-historic-rivalry="true" style="--rivalry-away:'+rivalry.colors[0]+';--rivalry-home:'+rivalry.colors[1]+'"':'')+'>'+ (liveTopline?'':rivalryCard(rivalry))+
+   broadcastStrip(g,broadcastOpened,featured,liveTopline)+(liveTopline?rivalryCard(rivalry):'')+
    '<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" data-gender="'+(women?'women':'men')+'" data-home-id="'+esc(g.home.canonical||'')+'" data-away-id="'+esc(g.away.canonical||'')+'" data-home-name="'+esc(g.home.name)+'" data-away-name="'+esc(g.away.name)+'"'+(opened?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(g.away.name)+' at '+esc(g.home.name)+' game details">'+
    scorebug+'<span class="ledger26-lean-open" aria-hidden="true">Gamefile ›</span></summary>'+
