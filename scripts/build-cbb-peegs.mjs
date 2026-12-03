@@ -32,10 +32,10 @@ const official = [
 const fixtures = new Map();
 const conflicts = new Set();
 const keyFor = (day, home, away) => [day, ...[home, away].sort()].join('|');
-function eligible(day, home, away) {
+function eligible(day, home, away, tournament = false) {
   return teams[home]?.conference && teams[home].conference === teams[away]?.conference &&
     (rosterIds.has(home) || rosterIds.has(away)) &&
-    day >= '2026-11-02' && day <= '2027-03-07' &&
+    day >= '2026-11-02' && day <= (tournament ? '2027-03-14' : '2027-03-07') &&
     !globalThis.MBB_RETRO.isNonconferenceGame(day, home, away);
 }
 
@@ -77,13 +77,19 @@ for (const [day, host, visitor, time] of official) {
   const key = keyFor(day, home, away);
   fixtures.set(key, {day, home, away, time, verified: true});
 }
+for (const bracket of read('mbb-retro-live-finals').conference_tournaments ?? []) {
+  const {day, home, away, time, tournament, verified} = bracket;
+  if (!eligible(day, home, away, true)) continue;
+  fixtures.set(keyFor(day, home, away), {day, home, away, time, tournament, verified});
+}
 for (const event of model.events) {
   const {date: day, home_id: home, away_id: away, home_score: homeScore, away_score: awayScore} = event;
   const key = keyFor(day, home, away);
-  if (!eligible(day, home, away)) continue;
+  const bracket = fixtures.get(key)?.tournament;
+  if (!eligible(day, home, away, Boolean(bracket))) continue;
   fixtures.delete(key);
-  if (event.conference_game === true && homeScore !== awayScore) {
-    fixtures.set(key, {day, home, away, homeScore, awayScore});
+  if ((bracket || event.conference_game === true) && homeScore !== awayScore) {
+    fixtures.set(key, {day, home, away, homeScore, awayScore, ...(bracket && {tournament: bracket})});
   }
 }
 
@@ -107,7 +113,7 @@ const output = JSON.stringify({
 }) + '\n';
 fs.writeFileSync('data/cbb-peegs-live-2027.json', output);
 const totals = new Map([...rosterIds].map(id => [id, 0]));
-for (const game of games) for (const id of [game.home, game.away]) {
+for (const game of games.filter(game => !game.tournament)) for (const id of [game.home, game.away]) {
   if (totals.has(id)) totals.set(id, totals.get(id) + 1);
 }
 const gaps = owners.flatMap(owner => owner.teams).filter(t => totals.get(t.id) !== t.games);

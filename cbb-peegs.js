@@ -26,9 +26,13 @@
 
   function records(dataset) {
     const rows = Object.fromEntries(Object.keys(dataset.teams).map(id =>
-      [id, {wins: 0, losses: 0, expected: 0, remaining: 0}]));
+      [id, {wins: 0, losses: 0, expected: 0, remaining: 0, regular: 0}]));
     for (const game of dataset.games) {
       const home = rows[game.home], away = rows[game.away];
+      if (!game.tournament) {
+        home.regular++;
+        away.regular++;
+      }
       if (game.homeScore != null) {
         const homeWon = game.homeScore > game.awayScore;
         home[homeWon ? 'wins' : 'losses']++;
@@ -81,7 +85,7 @@
       const pick = forecast && phase !== 'final' ?
         '<p>RETRO pick: ' + esc(forecast.team) + ' · ' + Math.round(forecast.probability * 100) + '%</p>' : '';
       return '<article><h3>' + dateFormat.format(new Date(game.day + 'T12:00Z')) +
-        ' · ' + esc(home.conference) + '</h3>' + bug + pick + '</article>';
+        ' · ' + esc(game.tournament || home.conference) + '</h3>' + bug + pick + '</article>';
     }).join('') || '<p>No verified league matchups available.</p>';
   }
 
@@ -90,7 +94,7 @@
     const standings = entries.map((entry, i) => ({
       ...entry, i, frozen: aggregate(entry, frozen), current: aggregate(entry, current)
     })).sort((a, b) => (b.current.wins + b.current.expected) - (a.current.wins + a.current.expected));
-    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Games left', 'Dec. 3 projected W–L', 'Live projected W–L'],
+    byId('standings').innerHTML = table(['Entry', 'Actual W–L', 'Confirmed games left', 'Dec. 3 projected W–L', 'Live projected W–L'],
       standings.map(row => [
         '<button type="button" data-owner="' + row.i + '">' + esc(row.name) + '</button>',
         pair(row.current.wins, row.current.losses), row.current.remaining, projected(row.frozen), projected(row.current)
@@ -98,7 +102,7 @@
     const entry = entries[Number(owner.value)];
     const missing = entry.teams.filter(pick => {
       const row = current[pick.id];
-      return row.wins + row.losses + row.remaining !== pick.games;
+      return row.regular !== pick.games;
     }).length;
     byId('roster').innerHTML = table(['School', 'Conference', 'Actual W–L', 'Dec. 3 projected W–L', 'Live projected W–L'],
       entry.teams.map(pick => [
