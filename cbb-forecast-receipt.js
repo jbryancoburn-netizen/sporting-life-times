@@ -169,10 +169,10 @@ function decorate(){
  document.querySelectorAll('#mbb-calendar-host .mbb-schedule-table tr[data-cbb-forecast-id]').forEach(row=>{
   const dest=row.querySelector('.sched-result-cell');
   if(!dest)return;
-  // The receipt is a separate seven-column table row, never a narrow result-cell sidebar.
-  // Keep the main game's controls and the adjacent expandable stats row unchanged.
-  const old=dest.querySelector(':scope > .cbb-forecast-receipt');
-  old?.remove();
+  // The Team Desk's full-game pill keeps the receipt with the game's controls.
+  // The table-row fallback remains for fixtures without a rendered scorebug.
+  const inGame=row.querySelector('.team-desk-scorebug:not([hidden]) .team-game-sidepair');
+  if(!inGame)dest.querySelector(':scope > .cbb-forecast-receipt')?.remove();
   const previousSummary=dest.querySelector(':scope > .sched-result-summary');
   if(previousSummary){
    while(previousSummary.firstChild)dest.insertBefore(previousSummary.firstChild,previousSummary);
@@ -184,6 +184,13 @@ function decorate(){
   const markup=receipt('men',row.dataset.cbbForecastId,row.dataset.cbbForecastDay,
     phase,number(scored.get(key(row.dataset.cbbForecastDay,row.dataset.cbbForecastId))?.actual_home_margin)??readNumber(row.dataset.cbbFinalHomeMargin),phase==='upcoming'?row.dataset.homeId:null,phase==='upcoming'?row.dataset.awayId:null,row.dataset.cbbHomeName||'Home',row.dataset.cbbAwayName||'Away',projection);
   updateScheduleCorner(row,'men',row.dataset.cbbForecastId,row.dataset.cbbForecastDay);
+  if(inGame){
+   set(dest,markup);
+   let legacy=row.nextElementSibling;
+   if(legacy?.classList.contains('victorian-stat-detail'))legacy=legacy.nextElementSibling;
+   if(legacy?.classList.contains('cbb-schedule-forecast-row'))legacy.remove();
+   return;
+  }
   let band=row.nextElementSibling;
   if(band?.classList.contains('victorian-stat-detail'))band=band.nextElementSibling;
   if(!band?.classList.contains('cbb-schedule-forecast-row')){
