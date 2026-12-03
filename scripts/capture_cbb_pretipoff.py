@@ -47,7 +47,7 @@ def source(gender, day):
     return events, url
 
 
-def candidates(events, ids, now, permitted_days):
+def candidates(events, ids, now, permitted_days, overrides=None):
     """Accept only explicit pregame state and a confirmed, future tip time."""
     games, rejected, blocked = {}, [], set()
     for event, url in events:
@@ -70,6 +70,16 @@ def candidates(events, ids, now, permitted_days):
         record = {'id': 'espn:' + raw_id, 'date': eastern(tip).isoformat(), 'tipoff_at_utc': tip.isoformat(),
                   'home_id': h, 'away_id': a, 'neutral': c.get('neutralSite') is True,
                   'fixture_source_url': url}
+        correction = (overrides or {}).get(raw_id)
+        if correction:
+            official_tip = stamp(correction.get('tipoff_at_utc'))
+            if (not official_tip or eastern(official_tip) != eastern(tip) or
+                ids.get(correction.get('home_espn_id')) != h or ids.get(correction.get('away_espn_id')) != a):
+                rejected.append({'id':raw_id,'reason':'official schedule disagrees on fixture identity'})
+                continue
+            # Only extend the display time; the capture safety gate uses the earlier source.
+            record.update(neutral=correction['neutral'], official_tipoff_source_url=correction['source_url'],
+                          official_tipoff_at_utc=official_tip.isoformat(), tipoff_at_utc=min(tip,official_tip).isoformat())
         key = raw_id
         if key in games and any(games[key][k] != record[k] for k in ('home_id','away_id','tipoff_at_utc','neutral')):
             blocked.add(key)
@@ -189,6 +199,8 @@ def main():
             else:
                 data[g].extend((row,url) for row in events)
     cross=read('ncaam-2026-27-espn-team-crosswalk.json')
+    corrections=read('cbb-timed-fixture-overrides-2026-27.json')
+    if corrections.get('season')!=SEASON: raise ValueError('Invalid fixture correction season')
     report={}
     for g,filename in ARCHIVE.items():
         prefix='ncaam' if g=='men' else 'ncaaw'
@@ -201,7 +213,7 @@ def main():
         ids=({str(t['espn_id']):str(t['id']) for t in cross['teams']} if g=='men' else
              {str(t['team_id']):str(t['team_id']) for t in ratings['rankings']})
         if len(ids)!=expected: raise ValueError('Incomplete canonical crosswalk: '+g)
-        games, rejected=candidates(data[g],ids,dt.datetime.now(UTC),days)
+        games, rejected=candidates(data[g],ids,dt.datetime.now(UTC),days,corrections.get(g))
         asof=dt.date.fromisoformat(ratings['as_of'])
         stale=bool(days and (eastern(now)-asof).days>2)
         archive=read(filename)
