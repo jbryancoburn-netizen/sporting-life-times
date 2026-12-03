@@ -46,10 +46,23 @@ test('orders by exact actual win percentage, independent of RETRO projections or
     entry('Larger but lower percentage', 666, 334, 0)
   ];
   assert.deepEqual(rows.sort(compareStandings).map(row => row.name), [
-    'Undefeated', 'Alpha', 'Bravo', 'Larger but lower percentage', 'Lower', 'No wins', 'No results'
+    'Undefeated', 'Bravo', 'Alpha', 'Larger but lower percentage', 'Lower', 'No wins', 'No results'
   ]);
   assert.equal(actualWinPct(rows.at(-2).current.total), 0);
   assert.equal(actualWinPct(rows.at(-1).current.total), null);
+});
+
+test('breaks actual percentage ties by record, with alphabetical order only for identical records', () => {
+  const entry = (name, wins, losses) => ({name, current: {total: {wins, losses}}});
+  const rows = [
+    entry('DMartin75', 1, 0), entry('rwatts83', 2, 0),
+    entry('abe2016', 0, 3), entry('Daxtox', 0, 1),
+    entry('No games', 0, 0), entry('Alsie32', 2, 0),
+    entry('A .500', 1, 1), entry('B .500', 2, 2)
+  ];
+  assert.deepEqual(rows.sort(compareStandings).map(row => row.name), [
+    'Alsie32', 'rwatts83', 'DMartin75', 'B .500', 'A .500', 'Daxtox', 'abe2016', 'No games'
+  ]);
 });
 
 const fixtureDir = process.env.PEEGS_FIXTURES;
