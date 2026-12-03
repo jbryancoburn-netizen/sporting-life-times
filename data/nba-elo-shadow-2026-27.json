@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 320,
+  "games_played": 321,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -150,20 +150,20 @@
       "difference_from_live": 18.483
     },
     {
+      "team": "PHX",
+      "elo": 1480.369,
+      "games": 21,
+      "forecast_prior": 1498.8225,
+      "live_elo": 1477.789,
+      "difference_from_live": 2.58
+    },
+    {
       "team": "TOR",
       "elo": 1473.091,
       "games": 21,
       "forecast_prior": 1529.99775,
       "live_elo": 1463.915,
       "difference_from_live": 9.176
-    },
-    {
-      "team": "PHX",
-      "elo": 1472.607,
-      "games": 20,
-      "forecast_prior": 1498.8225,
-      "live_elo": 1471.368,
-      "difference_from_live": 1.239
     },
     {
       "team": "CHI",
@@ -247,11 +247,11 @@
     },
     {
       "team": "SAC",
-      "elo": 1334.58,
-      "games": 20,
+      "elo": 1326.817,
+      "games": 21,
       "forecast_prior": 1377.94875,
-      "live_elo": 1293.133,
-      "difference_from_live": 41.447
+      "live_elo": 1286.712,
+      "difference_from_live": 40.105
     }
   ],
   "events": [
@@ -5694,6 +5694,23 @@
       "home_elo_change": 6.608036915382205,
       "home_after": 1625.7412390700563,
       "away_after": 1473.0913701172956
+    },
+    {
+      "id": "espn-nba-401910083",
+      "date": "2026-12-03T02:00:00.000Z",
+      "home": "PHX",
+      "away": "SAC",
+      "home_score": 116,
+      "away_score": 101,
+      "home_before": 1472.6065675613884,
+      "away_before": 1334.5801712075036,
+      "home_win_probability": 0.7359069762508021,
+      "forecast_home_win_probability": 0.7310817140417778,
+      "forecast_prior_weight_home": 0.25,
+      "forecast_prior_weight_away": 0.25,
+      "home_elo_change": 7.762717833771052,
+      "home_after": 1480.3692853951595,
+      "away_after": 1326.8174533737324
     }
   ]
 }

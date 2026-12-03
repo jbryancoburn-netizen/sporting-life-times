@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 320,
+  "games_played": 321,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -76,7 +76,7 @@
     },
     {
       "team": "PHX",
-      "elo": 1471.368
+      "elo": 1477.789
     },
     {
       "team": "GSW",
@@ -124,7 +124,7 @@
     },
     {
       "team": "SAC",
-      "elo": 1293.133
+      "elo": 1286.712
     }
   ],
   "events": [
@@ -3007,6 +3007,15 @@
       "away_score": 109,
       "date": "2026-12-03T01:00:00.000Z",
       "home_elo_change": 5.62641
+    },
+    {
+      "id": "espn-nba-401910083",
+      "home": "PHX",
+      "away": "SAC",
+      "home_score": 116,
+      "away_score": 101,
+      "date": "2026-12-03T02:00:00.000Z",
+      "home_elo_change": 6.421264
     }
   ],
   "movement": {
@@ -3029,7 +3038,7 @@
       "MEM": -8.469118,
       "DAL": -15.07268,
       "CLE": 0,
-      "PHX": 0,
+      "PHX": 6.421264,
       "GSW": 0,
       "TOR": -5.62641,
       "CHI": 0,
@@ -3041,7 +3050,7 @@
       "BKN": 22.972441,
       "WAS": 0,
       "UTA": 0,
-      "SAC": 0
+      "SAC": -6.421264
     },
     "last_week_eastern_date": "2026-11-25",
     "last_week_elo": {
@@ -3062,7 +3071,7 @@
       "MEM": 1507.73,
       "DAL": 1498.909,
       "CLE": 1517.393,
-      "PHX": 1525.852,
+      "PHX": 1525.851,
       "GSW": 1484.087,
       "TOR": 1448.842,
       "CHI": 1412.89,
@@ -3074,7 +3083,7 @@
       "BKN": 1330.511,
       "WAS": 1366.141,
       "UTA": 1308.077,
-      "SAC": 1311.971
+      "SAC": 1311.972
     }
   }
 }
