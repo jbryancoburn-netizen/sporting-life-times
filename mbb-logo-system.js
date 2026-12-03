@@ -6,6 +6,9 @@ const onVictorianLivePage=/\/live-game\.html$/i.test(String(w.location?.pathname
 if(onVictorianLivePage&&!['ncaam','ncaaw'].includes(new URLSearchParams(String(w.location?.search||'')).get('league')))return;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=v=>String(v||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const fixtureNameKey=value=>norm(String(value)
+ .replace(/^\s*(?:(?:#|No\.\s*)(?:\d+|RV)(?:\/(?:\d+|RV))?|\(RV\)|RV(?:\/RV)?)\s+/i,'')
+ .replace(/(?:\s*\*+|\s*\[#RV\]|\s*\((?:exh?\.?|exhibition|scrimmage|senior day|alumni day)\))+$/i,''));
 // Exact ESPN identities of the 18 current Big Ten members; no guessed aliases.
 // Use real original-era mascot artwork over generic helmets or lettermarks.
 const BIG_TEN_HERITAGE=Object.freeze({
@@ -534,7 +537,10 @@ const outsideEntry=outsideID&&outside[outsideID]&&(outsideSchoolId(name)===outsi
 // The exact-school locally baked asset wins over the transient external host.
 const cachedEntry=outsideEntry?outsideLocal[outsideID]:null;
 const cachedPath='assets/cbb-outside-crests/'+outsideID+'.png';
-const cachedCrest=cachedEntry?.path===cachedPath&&norm(cachedEntry.school)===norm(outsideEntry.school||outsideEntry.corrected_name)?cachedPath:'';
+const matchingCachedSource=outsideEntry&&[outsideEntry.logo_url,outsideEntry.logo_alternate_url]
+ .some(url=>url&&safeURL(url)===safeURL(cachedEntry?.source));
+const cachedCrest=cachedEntry?.path===cachedPath&&matchingCachedSource&&
+ norm(cachedEntry.school)===norm(outsideEntry.school||outsideEntry.corrected_name)?cachedPath:'';
 const school=known,brand=known?palette[id]:outsideEntry;
 const heritage=known?(id==='2116'?UCF_CITRONAUT:retroURLForESPN(id)):'';
 // One exact, locally baked pixel asset for every verified current D-I identity.
@@ -542,10 +548,12 @@ const heritage=known?(id==='2116'?UCF_CITRONAUT:retroURLForESPN(id)):'';
 // per logo in a consumer page. All 365 men's and 363 women's IDs are covered.
 const baked=known?'assets/cbb-embossed-crests/'+id+'.png?v=20261116-usf1':'';
 const art=heritage?'flat':known?school.artwork_type:outsideEntry?'flat':'unverified';
-const scheduleRepair=options.size==='schedule'&&!ncaa?scheduleOpponentMarks[norm(name)]:null;
+const scheduleRepair=!known&&!ncaa
+ ?scheduleOpponentMarks[norm(name)]||scheduleOpponentMarks[fixtureNameKey(name)]
+ :null;
+const repairURL=safeURL(scheduleRepair?.url);
 const primary=(id==='2116'?UCF_CITRONAUT:'')||baked||heritage||(known?(school.logo_url_verified?safeURL(school.official_logo_url||school.logo_url):''):
- outsideEntry?(cachedCrest||safeURL(outsideEntry.logo_url)):'')||
- safeURL(scheduleRepair?.url);
+ cachedCrest||repairURL||(outsideEntry?safeURL(outsideEntry.logo_url):''));
 // Keep verified modern artwork as the fallback whenever a vintage local asset fails.
 // No other sport uses this renderer, and the badge retains its two-color ring.
 const modern=known?(school.logo_url_verified?safeURL(school.official_logo_url||school.logo_url):''):'';
@@ -553,10 +561,11 @@ const modern=known?(school.logo_url_verified?safeURL(school.official_logo_url||s
 // logo. If a selected local file is unavailable, fail visibly for audit.
 const existingBackup=id==='2116'?baked:baked||heritage?'':known?(school.provider_logo_candidates||[]).map(safeURL).find(x=>x&&x!==primary)||'':
  outsideEntry?(cachedCrest?safeURL(outsideEntry.logo_url):safeURL(outsideEntry.logo_alternate_url)||''):'';
-const repairURL=safeURL(scheduleRepair?.url);
-const backup=existingBackup||(!known&&repairURL?(repairURL===primary?safeURL(scheduleRepair.backup):repairURL):'');
+const backup=repairURL===primary&&repairURL
+ ?safeURL(scheduleRepair.backup)||(existingBackup!==primary?existingBackup:'')
+ :repairURL||existingBackup;
 // A watermark must use original school art, not a circular baked crest.
-const watermarkArt=heritage||(known?modern:outsideEntry?safeURL(outsideEntry.logo_url):'');
+const watermarkArt=heritage||(known?modern:repairURL||(outsideEntry?safeURL(outsideEntry.logo_url):''));
 const initials=name.split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase();
 const kind=/^(small|score|power|schedule|hero|featured|history)$/.test(options.size||'')?options.size:'small';
 const clr=brand?.primary||'#385866',alt=brand?.secondary||'#597582';
