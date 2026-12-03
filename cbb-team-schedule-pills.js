@@ -49,10 +49,13 @@
   const color=x=>/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#405b75';
   const line=x=>{
    const crest=String(x.crest||'').replace(/<\/?a\b[^>]*>/gi,'');
+   const art=crest.match(/\bdata-watermark-art=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g,'&')||'';
+   const ghost=/^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(art)&&!art.includes('cbb-embossed-crests')
+    ?'<img class="team-game-ghost" src="'+esc(art)+'" alt="" loading="lazy" decoding="async" aria-hidden="true" onload="window.SLTBasketballScorebug?.cleanWatermark(this)">':'';
    const retro=x.retroSnapshot;
    const value=retro&&Number.isFinite(retro.elo)?Number(retro.elo).toFixed(1):'';
    const rank=Number.isInteger(retro?.rank)&&retro.rank>0?'#'+retro.rank+' ':'';
-   return '<span class="team-game-side" style="--game-side-color:'+color(x)+'">'+
+   return '<span class="team-game-side" style="--game-side-color:'+color(x)+'">'+ghost+
     '<span class="team-game-crest" aria-hidden="true" inert>'+crest+'</span>'+
     '<span class="team-game-id"><strong class="team-game-opponent">'+esc(x.name)+'</strong>'+
     (value?'<small class="team-game-retro">RETRO '+esc(rank+value)+'</small>':'')+'</span>'+
