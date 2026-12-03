@@ -72,6 +72,19 @@ const slate=require('../ncaam-slate.js');
  assert.deepEqual([...selectMarqueeGames(strong.map(g=>({...g,phase:'final'})),day,options)],[...selected]);
  assert.equal(selectMarqueeGames([{...strong[0],status:'Postponed'},{...strong[1],kind:'exhibition'}],day,options).size,0);
 }
+// The retired season-only experiment cannot load on either Daily Ledger or
+// either Team Desk. Official RETRO receipts and the schedule scripts stay.
+{
+ const retired=/cbb-season-shadow|slt-shadow-line|SHADOW TEST/i;
+ for(const path of ['ncaam-slate.html','ncaam-slate.js','ncaam-team.html','ncaaw-team.html',
+  'mbb-team-calendar-boot.js','wbb-team-newspaper.js','mbb-big-ten-calendar.css']){
+  assert.doesNotMatch(fs.readFileSync(path,'utf8'),retired,path);
+ }
+ for(const path of ['ncaam-team.html','ncaaw-team.html'])
+  assert.match(fs.readFileSync(path,'utf8'),/cbb-forecast-receipt\.js/);
+ for(const path of ['cbb-season-shadow.js','cbb-season-shadow.css','.github/workflows/cbb-season-shadow-capture.yml'])
+  assert.equal(fs.existsSync(path),false,path);
+}
 const json=path=>JSON.parse(fs.readFileSync(path,'utf8'));
 const html=fs.readFileSync('ncaam-slate.html','utf8');
 const css=fs.readFileSync('ncaam-slate.css','utf8');

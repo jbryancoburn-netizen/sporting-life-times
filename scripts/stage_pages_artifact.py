@@ -20,6 +20,9 @@ EXCLUDED_DIRS = {
     "data/ncaam-historical-bulk-discovery",
     "data/ncaam-historical-roster-extraction", "data/research",
 }
+# Keep the retired CBB experiment's historical captures in Git, not on Pages.
+EXCLUDED_FILES = {"data/cbb-season-shadow-captures-2026-27.json"}
+
 EXCLUDED_EXTENSIONS = {".py", ".pyc", ".md", ".pdf", ".ipynb", ".log"}
 RESEARCH_TOKENS = (
     "audit", "research", "backtest", "bootstrap", "sensitivity",
@@ -54,7 +57,7 @@ def visit(source: Path) -> None:
         return
     if not source.is_file():
         return
-    if source.suffix.lower() in EXCLUDED_EXTENSIONS:
+    if rel in EXCLUDED_FILES or source.suffix.lower() in EXCLUDED_EXTENSIONS:
         skipped.append((rel, source.stat().st_size))
         return
     if relative.parent.as_posix() == "data":

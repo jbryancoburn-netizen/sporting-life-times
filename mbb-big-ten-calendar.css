@@ -272,14 +272,6 @@
   background: #eee5f0 !important;
   border-block-color: #927895 !important;
 }
-#full-season-schedule .mbb-schedule-table > tbody > tr:is(
-  :has(.slt-shadow-line--rivalry),
-  :has(+ .cbb-season-shadow-row .slt-shadow-line--rivalry),
-  :has(+ .victorian-stat-detail + .cbb-season-shadow-row .slt-shadow-line--rivalry)
-) > td {
-  border-top-color: #965653 !important;
-  border-bottom-color: #566e8e !important;
-}
 @media(max-width:700px) {
   #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]) {
     display: grid !important;
