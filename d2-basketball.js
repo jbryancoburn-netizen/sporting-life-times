@@ -491,27 +491,133 @@ function renderScheduleRecovery(d){
  '<div class="recovery-school-grid">'+renderExcluded(excluded)+'</div></details>':'');
 }
 
-function renderTeam(d){const id=new URLSearchParams(location.search).get('team');const t=state.teams.get(id);$('back-link').href=path;const el=$('team-profile');
-const back=$('back-link');if(back)back.textContent='← BACK TO '+(gender==='women'?'WOMEN’S':'MEN’S')+' DII NEWSPAPER';
-for(const a of document.querySelectorAll('.switches a'))a.classList.toggle('selected',gender==='women'?a.href.includes('womens'):a.href.includes('mens'));
-if(!t){el.innerHTML='<div class="note">School not found in the verified team index. <a href="'+path+'">Browse the newspaper</a>.</div>';return}
-const membership=t.membership_status?'<div class="note member-alert"><b>MEMBERSHIP:</b> '+esc(t.membership_status)+'. '+esc(t.membership_note||'')+(t.membership_source?' <a href="'+esc(t.membership_source)+'" target="_blank" rel="noopener noreferrer">OFFICIAL SOURCE ↗</a>':'')+'</div>':'';
-const gs=(d.games||[]).filter(g=>g.away===t.id||g.home===t.id).sort(chronological);
-const ownRecord=(t.w||0)+'–'+(t.l||0);
-const fixtures=gs.map(g=>{
- const home=g.home===t.id,own=home?g.home_score:g.away_score,opponent=home?g.away_score:g.home_score;
- const outcome=g.status==='final'&&Number.isFinite(own)&&Number.isFinite(opponent)&&own!==opponent?(own>opponent?'win':'loss'):'';
- return '<div class="d2-team-fixture'+(outcome?' d2-team-fixture--'+outcome:'')+'"'+(outcome?' aria-label="'+(outcome==='win'?'Team win':'Team loss')+'"':'')+'>'+
-  '<div class="d2-fixture-context"><span>'+esc(g.date)+'</span><span>'+esc(g.neutral?'Neutral site':home?'Home':'Away')+'</span>'+
-  (isLeague(g)?'<span class="d2-league-chip">Conference game</span>':'')+'</div>'+game(g)+'</div>';
-});
-const conf=t.conference?'<a href="'+esc(leagueHref(t.conference))+'">'+esc(t.conference)+'</a>':esc(label(t));
-el.innerHTML=membership+'<div class="team-hero">'+logo(t)+'<div><span class="eyebrow">DII '+esc(gender.toUpperCase())+' · TEAM DESK</span><h1>'+name(t)+'</h1><p>'+conf+' · '+esc(t.city||'Location not yet verified')+'</p></div></div>'+
- '<nav class="d2-team-sections" aria-label="Team Desk sections"><a href="#d2-form-book">Form Book</a><a href="#full-season-schedule">Schedule</a>'+(t.conference?'<a href="'+esc(leagueHref(t.conference))+'">Conference</a>':'')+'</nav>'+
- '<section id="d2-form-book"><h2>Form Book</h2><div class="team-stats metrics"><div class="team-stat metric"><strong>'+ownRecord+'</strong><span>VERIFIED DII RECORD</span></div><div class="team-stat metric"><strong>'+(t.not_eligible_for_dii_elo?'—':Number(t.elo||1500).toFixed(1))+'</strong><span>RETRO</span></div><div class="team-stat metric"><strong>'+gs.length+'</strong><span>PUBLISHED GAMES</span></div></div></section>'+
- '<section id="full-season-schedule"><h2>Full Season Schedule</h2><div class="d2-team-fixtures">'+(fixtures.join('')||'<p>No verified games are published for this school yet.</p>')+'</div></section>';
-if(location.hash==='#full-season-schedule'||location.hash==='#d2-form-book')document.querySelector(location.hash)?.scrollIntoView();
-const reg=window.SLTBasketballStats;if(reg){const summary=reg.fromGames(gs,t.id,{requireFinal:true,requireVerified:true});el.querySelector('.team-stats')?.insertAdjacentHTML('afterend',reg.register(summary,{note:'2026–27 Division II source-verified final scores only; scheduled and disputed games excluded.'}));}}
+function renderTeam(d){
+ const q=new URLSearchParams(location.search),id=q.get('team'),t=state.teams.get(id),el=$('team-profile');
+ const back=$('back-link');
+ back.href=route('teams');back.textContent='← Division II team directory';
+ if(!t){el.innerHTML='<div class="note">School not found in the published team index. <a href="'+path+'">Browse the newspaper</a>.</div>';return}
+ document.title=t.name+' '+edition+' Basketball | Sporting Life & Times';
+ const dateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'});
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+ const dateText=date=>/^\d{4}-\d{2}-\d{2}$/.test(String(date))?dateFormat.format(new Date(date+'T12:00:00Z')):'Date not listed';
+ const gs=(d.games||[]).filter(g=>g.away===t.id||g.home===t.id).sort(chronological);
+ const side=g=>g.neutral?'Neutral':g.home===t.id?'Home':'Away';
+ const opponent=g=>school(g.home===t.id?g.away:g.home);
+ const scoring=g=>g.home===t.id?[g.home_score,g.away_score]:[g.away_score,g.home_score];
+ const usableFinal=g=>g.status==='final'&&g.verified===true&&scoring(g).every(n=>Number.isInteger(n)&&n>=0)&&g.home_score!==g.away_score;
+ const interruption=g=>/cancel|postpon|suspend|delay/i.test(String(g.status||'')+' '+String(g.status_detail||''));
+ const future=g=>!interruption(g)&&(g.status==='live'||g.status==='scheduled'&&g.date>=today);
+ const finals=gs.filter(g=>usableFinal(g)&&!g.exhibition);
+ const rated=finals.filter(g=>g.elo_eligible===true);
+ const upcoming=gs.filter(future);
+ const rank=state.ranks.get(t.id);
+ const schoolRecord=Number.isInteger(t.w)&&Number.isInteger(t.l)&&t.w+t.l?t.w+'–'+t.l:'—';
+ const leagueRecord=rated.filter(isLeague);
+ const leagueWins=leagueRecord.filter(g=>{const [own,opp]=scoring(g);return own>opp;}).length;
+ const average=items=>items.length?items.reduce((sum,value)=>sum+value,0)/items.length:null;
+ const margin=average(rated.map(g=>{const [own,opp]=scoring(g);return own-opp;}));
+ const streakLength=rated.reduceRight((count,g,i)=>{
+   const [a,b]=scoring(g),[c,e]=scoring(rated.at(-1));
+   return count===rated.length-i-1&&(a>b)===(c>e)?count+1:count;
+ },0);
+ const lastScore=rated.length?scoring(rated.at(-1)):null;
+ const streak=streakLength?streakLength+' '+(lastScore[0]>lastScore[1]?'win':'loss')+(streakLength>1?(lastScore[0]>lastScore[1]?'s':'es'):''):'—';
+ const dataAsOf=d.as_of&&Number.isFinite(Date.parse(d.as_of))?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'not reported';
+ const tSource=webUrl(t.membership_source);
+ const membership=t.membership_status?'<p class="d2td-membership"><strong>Membership:</strong> '+esc(t.membership_status)+
+   (t.membership_note?' · '+esc(t.membership_note):'')+(tSource?' · <a href="'+tSource+'" target="_blank" rel="noopener noreferrer">Official source ↗</a>':'')+'</p>':'';
+ const raw=rawD2Watermark(t),art=/^https:\/\/[^\s"'<>]+$/i.test(raw)||/^(?:\.\/)?assets\/[a-zA-Z0-9_./%-]+$/.test(raw)?esc(raw):'';
+ const conf=t.conference?'<a href="'+esc(leagueHref(t.conference))+'">'+esc(t.conference)+'</a>':'';
+ const facts=(label,value,extra='')=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>'+extra+'</div>';
+ function mini(g,label){
+   if(!g)return '<div class="d2td-mini d2td-mini-empty"><span>'+esc(label)+'</span><p>No '+(label==='Next game'?'upcoming fixture':'verified final')+' on file.</p></div>';
+   const scored=usableFinal(g),[a,b]=scoring(g);
+   const outcome=scored?(a>b?'win':'loss'):'scheduled';
+   return '<a class="d2td-mini" data-outcome="'+outcome+'" href="'+esc(gameLink(g))+'"><span>'+esc(label)+' · '+esc(dateText(g.date))+'</span>'+
+    '<strong>'+name(opponent(g))+'</strong><small>'+esc(side(g)+(g.start_time&&!scored?' · '+g.start_time:''))+'</small>'+
+    (scored?'<b aria-label="'+(outcome==='win'?'Win':'Loss')+' '+a+' to '+b+'">'+a+'–'+b+'</b>':'')+'</a>';
+ }
+ const lastFive=rated.slice(-5);
+ const log=lastFive.length?'<ol class="d2td-form-list">'+lastFive.map(g=>{
+   const [a,b]=scoring(g),outcome=a>b?'win':'loss';
+   return '<li><a href="'+esc(gameLink(g))+'" data-outcome="'+outcome+'"><time datetime="'+esc(g.date)+'">'+esc(dateText(g.date))+
+     '</time><span><small>'+esc(side(g))+'</small><strong>'+name(opponent(g))+'</strong></span><b aria-label="'+(outcome==='win'?'Win':'Loss')+' '+a+' to '+b+'">'+a+'–'+b+'</b></a></li>';
+ }).join('')+'</ol>':'<p class="d2td-empty">No verified Division II finals are available for the form line yet.</p>';
+ const sourceLeague=gender==='women'?'basketball-women':'basketball-men';
+ el.innerHTML='<header class="d2td-hero" style="--d2td-team:'+color(t.primary)+';--d2td-accent:'+color(t.secondary)+'">'+
+   (art?'<img class="d2td-watermark" src="'+art+'" alt="" aria-hidden="true" onerror="this.hidden=true">':'')+
+   '<div class="d2td-hero-identity">'+logo(t)+'<div><p class="d2td-kicker">Division II · '+esc(edition)+' Team Desk</p><h1>'+name(t)+'</h1>'+
+   '<p class="d2td-hero-meta">'+[conf,t.city?esc(t.city):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
+   '<dl class="d2td-hero-stats">'+facts('DII record',schoolRecord)+
+     facts('Conference',leagueRecord.length?leagueWins+'–'+(leagueRecord.length-leagueWins):'—')+
+     facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+'</dl></header>'+
+   '<nav class="d2td-nav" aria-label="Team Desk sections"><a href="#d2-form-book">Form Book</a><a href="#full-season-schedule">Schedule</a><a href="#d2-team-coverage">Coverage</a></nav>'+
+   membership+
+   '<section class="d2td-section" id="d2-form-book" aria-labelledby="d2td-form-title"><span id="team-series" class="d2td-anchor"></span>'+
+   '<header class="d2td-heading"><div><p class="d2td-kicker">Recent results</p><h2 id="d2td-form-title">Form Book</h2></div>'+
+   '<p>Based on published, verified Division II finals.</p></header>'+
+   '<div class="d2td-form-layout"><div class="d2td-form-log"><h3>Last five</h3>'+log+'</div>'+
+   '<aside class="d2td-form-aside" aria-label="Form highlights"><dl class="d2td-form-facts">'+facts('Streak',streak)+
+   facts('Average margin',margin===null?'—':(margin>0?'+':'')+margin.toFixed(1))+'</dl>'+
+   mini(finals.at(-1),'Latest final')+mini(upcoming[0],'Next game')+'</aside></div></section>'+
+   '<section class="d2td-section" id="full-season-schedule" aria-labelledby="d2td-schedule-title"><header class="d2td-heading"><div>'+
+   '<p class="d2td-kicker">2026–27 fixtures and results</p><h2 id="d2td-schedule-title">Full Season Schedule</h2></div>'+
+   '<p id="d2td-schedule-count" role="status"></p></header><div class="d2td-toolbar"><div role="group" aria-label="Filter by game status" class="d2td-filters">'+
+   [['all','All games'],['upcoming','Upcoming'],['results','Results'],['conference','Conference games']].map(([value,text])=>
+      '<button type="button" data-filter="'+value+'" aria-pressed="'+(value==='all'?'true':'false')+'">'+text+'</button>').join('')+
+   '</div><div class="d2td-screening"><label>Opponent<input id="d2td-opponent" type="search" placeholder="Find an opponent"></label>'+
+   '<label>Site<select id="d2td-venue"><option value="">Any site</option><option>Home</option><option>Away</option><option>Neutral</option></select></label></div></div>'+
+   '<div id="d2td-fixtures" class="sl-ledger-page d2td-fixtures"></div></section>'+
+   '<section class="d2td-section d2td-coverage" id="d2-team-coverage" aria-labelledby="d2td-coverage-title"><header class="d2td-heading"><div>'+
+   '<p class="d2td-kicker">Sourcebook</p><h2 id="d2td-coverage-title">Coverage &amp; Sources</h2></div></header>'+
+   '<p>This desk uses published NCAA, school and conference fixtures and results. Missing fixtures or arena and broadcast details are not filled in by inference. Conference labels require a published conference designation.</p>'+
+   '<p>Last dataset update: '+esc(dataAsOf)+'. Player production and team efficiency are not shown without verified underlying statistics.</p>'+
+   '<div class="d2td-source-links"><a href="'+esc(route('sources'))+'">Division II coverage audit ›</a>'+
+   '<a href="https://www.ncaa.com/scoreboard/'+sourceLeague+'/d2" target="_blank" rel="noopener noreferrer">NCAA scoreboard ↗</a>'+
+   (conf?'<a href="'+esc(leagueHref(t.conference))+'">Conference desk ›</a>':'')+'</div></section>';
+ const buttons=[...el.querySelectorAll('.d2td-filters button')], search=$('d2td-opponent'),site=$('d2td-venue');
+ let filter='all';
+ function fixture(g){
+   const scored=usableFinal(g),[a,b]=scoring(g);
+   const needsVerification=g.status==='final'&&!scored;
+   const result=scored&&!g.exhibition?(a>b?'win':'loss'):'';
+   const display=needsVerification?{...g,status:'unverified',away_score:null,home_score:null,pred_home_pct:null}:g;
+   return '<div class="d2td-fixture"'+(result?' data-outcome="'+result+'" aria-label="'+(result==='win'?'Team win':'Team loss')+'"':'')+'>'+
+    '<div class="d2td-fixture-context"><time datetime="'+esc(g.date)+'">'+esc(dateText(g.date))+'</time><span>'+esc(side(g))+'</span>'+
+    (isLeague(g)?'<span class="d2td-league-tag">Conference game</span>':'')+
+    (g.exhibition?'<span class="d2td-exh-tag">Exhibition</span>':'')+
+    (needsVerification?'<span>Result awaiting verification</span>':!g.exhibition&&g.status==='scheduled'&&g.date<today?'<span>Final not on file</span>':'')+'</div>'+
+    ledgerGame(display)+'</div>';
+ }
+ function group(heading,games){
+   return games.length?'<section class="d2td-fixture-group"><h3>'+heading+'</h3><div class="d2td-game-grid">'+games.map(fixture).join('')+'</div></section>':'';
+ }
+ function update(){
+   const needle=search.value.trim().toLowerCase();
+   const selection=gs.filter(g=>(filter==='all'||filter==='upcoming'&&future(g)||
+      filter==='results'&&usableFinal(g)||filter==='conference'&&isLeague(g))&&
+      (!site.value||site.value===side(g))&&(!needle||String(opponent(g).name).toLowerCase().includes(needle)));
+   $('d2td-schedule-count').textContent=selection.length+' of '+gs.length+' published '+(gs.length===1?'game':'games');
+   $('d2td-fixtures').innerHTML=group('Upcoming &amp; Live',selection.filter(future))+
+     group('Results',selection.filter(usableFinal).reverse())+
+     group('Other listings',selection.filter(g=>!future(g)&&!usableFinal(g)).reverse())||
+     '<p class="d2td-empty">'+(gs.length?'No games match those filters.':'No games are published for this school yet.')+'</p>';
+ }
+ for(const button of buttons)button.addEventListener('click',()=>{
+   filter=button.dataset.filter;for(const other of buttons)other.setAttribute('aria-pressed',other===button?'true':'false');update();
+ });
+ search.addEventListener('input',update);site.addEventListener('change',update);update();
+ const anchors=[...el.querySelectorAll('.d2td-nav a')];
+ function updateNav(){
+   const boundary=el.querySelector('.d2td-nav').getBoundingClientRect().bottom+14;
+   const active=[...anchors].reverse().find(a=>document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=boundary)||anchors[0];
+   for(const a of anchors){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+ }
+ const observer=new IntersectionObserver(updateNav,{rootMargin:'-12% 0px -66% 0px'});
+ for(const a of anchors)observer.observe(document.getElementById(a.hash.slice(1)));
+ const hash=['#d2-form-book','#team-series','#full-season-schedule','#d2-team-coverage'].includes(location.hash)?location.hash:'';
+ if(hash)document.getElementById(hash.slice(1)).scrollIntoView();updateNav();
+}
 function renderGame(d){
  const id=new URLSearchParams(location.search).get('game');
  const g=(d.games||[]).find(x=>String(x.id)===id);
