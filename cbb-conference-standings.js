@@ -71,7 +71,7 @@
     return cell;
   }
   const fmt = n => n == null ? '—' : n.toFixed(1);
-  function pill(row) {
+  function pill(row, {efficiency=true}={}) {
     const el = make('li', 'cfp-pill');
     el.dataset.team = row.id;
     const school = make('a', 'cfp-school');
@@ -103,7 +103,8 @@
     const overallRank = row.retroRank.match(/^#?(\d+)$/)?.[1];
     const overall = rating('RETRO', row.retroText, finite(overallRank));
     if (!overallRank && row.retroRank !== '—') overall.lastElementChild.append(make('span', 'cfp-rank', row.retroRank));
-    metrics.append(overall, rating('OFF', fmt(row.offense), row.offenseRank, row.localOff), rating('DEF', fmt(row.defense), row.defenseRank, row.localDef));
+    metrics.append(overall);
+    if (efficiency) metrics.append(rating('OFF', fmt(row.offense), row.offenseRank, row.localOff), rating('DEF', fmt(row.defense), row.defenseRank, row.localDef));
     const extra = make('div', 'cfp-extra');
     for (const [label, val] of [['GB', row.gb], ['Streak', row.streak], ['Seed', row.seed], ['PPG', row.ppg]]) {
       if (val == null) continue;
@@ -111,7 +112,8 @@
       span.append(make('small', '', label), make('b', '', val));
       extra.append(span);
     }
-    el.append(school, records, metrics, extra);
+    el.append(school, records, metrics);
+    if (efficiency || extra.childElementCount) el.append(extra);
     return el;
   }
   function start() {
@@ -198,6 +200,7 @@
     mount();
     observer.observe(app, {childList:true, subtree:true});
   }
+  window.SLTConferencePills = {pill};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

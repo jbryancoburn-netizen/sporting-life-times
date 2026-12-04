@@ -26,6 +26,7 @@ function mount(){
  const ledger=desk==='scores';
  const header=$('d2-masthead');
  const banner='<a href="'+path+'">Sporting Life &amp; Times</a>';
+ if(desk==='conferences')document.body.classList.add('d2-conference-page');
  if(ledger){
   document.body.classList.add('sl-ledger-page');
   header.parentElement.className='sl-shell';
@@ -42,6 +43,7 @@ function mount(){
  const [title,deck]=dept[desk]||['THE HARDWOOD CHRONICLE',edition+' Division II basketball'];
  const main=$('d2-main');
  if(desk){
+  if(desk==='conferences')return;
   main.insertAdjacentHTML('beforebegin','<section class="slt-department-band" aria-label="'+title+'"><div class="slt-department-kicker"><span>COLLEGE BASKETBALL / DIVISION II</span><span>2026–27 EDITION</span></div><h1>'+title+'</h1><p>'+deck+'</p></section>');
  }else{
   document.body.setAttribute('data-d2-front','');
@@ -107,7 +109,7 @@ function ledgerBroadcast(g,phase,liveTopline,interrupted){
    (liveTopline&&g.start_time?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(g.start_time)+'</div>':'')+
    '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(venue||'Location not reported')+'</div>'+broadcast+'</div></details>';
 }
-function ledgerGame(g){
+function ledgerGame(g,conferenceCard=false){
  const sb=window.SLTSportsScorebug;
  const phase=g.status==='final'?'final':g.status==='live'?'live':'upcoming';
  const away=school(g.away),home=school(g.home);
@@ -151,11 +153,11 @@ function ledgerGame(g){
  const source=webUrl(g.source_url);
  const open=String(g.id)===new URLSearchParams(location.search).get('game');
  const receipt=eligibleForecast&&phase!=='upcoming'?'<p class="ledger26-detail-note">Published pregame estimate: '+esc(away.name)+' '+(100-g.pred_home_pct).toFixed(1)+'% · '+esc(home.name)+' '+g.pred_home_pct.toFixed(1)+'%</p>':'';
- return '<article class="sl-game ledger26-card ledger26-card--'+gender+'" data-game-phase="'+phase+'"'+
+ return '<article class="sl-game ledger26-card ledger26-card--'+gender+(conferenceCard?' slt-conference-game':'')+'" data-game-phase="'+phase+'"'+
    (g.exhibition?' data-exhibition="true"':'')+(interrupted?' data-game-interrupted="true"':'')+'>'+
    ledgerBroadcast(g,phase,interrupted?'':liveTopline,interrupted?interruptionLabel:'')+'<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'"'+(open?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(matchup)+' game details">'+scorebug+
-   '<span class="ledger26-lean-open" aria-hidden="true">Gamefile ›</span></summary><div class="ledger26-expanded">'+
+   '<span class="'+(conferenceCard?'ledger26-instruction':'ledger26-lean-open')+'" aria-hidden="true">Gamefile ›</span></summary><div class="ledger26-expanded">'+
    (detailsForecast?'<div class="ledger26-forecast-details">'+detailsForecast+'</div>':'')+receipt+
    '<div class="sl-game-footer ledger26-links"><span>'+esc(kind||(final?'Reported final':live?'Published live scoreboard':'Sourced fixture'))+'</span>'+
    (source?'<a class="sl-details" href="'+source+'" target="_blank" rel="noopener noreferrer">Verified source ↗</a>':'')+
@@ -222,7 +224,7 @@ function renderLedger(d,today){
    choice.querySelector('span').textContent=choice.dataset.filter==='all'?onDay.length:onDay.filter(g=>g.status===choice.dataset.filter).length;
   }
   $('sl-count').textContent=selected.length+' '+(selected.length===1?'game':'games');
-  $('sl-games').innerHTML=selected.length?selected.map(ledgerGame).join(''):'<div id="game-grid" class="sl-empty"><strong>No games shown</strong><p>Choose another date or change the filters.</p></div>';
+  $('sl-games').innerHTML=selected.length?selected.map(g=>ledgerGame(g)).join(''):'<div id="game-grid" class="sl-empty"><strong>No games shown</strong><p>Choose another date or change the filters.</p></div>';
  }
  picker.onchange=showDate;
  search.oninput=showDate;
@@ -285,11 +287,24 @@ function renderHome(d){
 if(!desk)return;
 const teams=(d.teams||[]).slice().sort((a,b)=>Number(!!a.not_eligible_for_dii_elo)-Number(!!b.not_eligible_for_dii_elo)||a.name.localeCompare(b.name));
 const games=d.games||[];
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+if(desk==='conferences'){
+ window.SLTD2ConferenceDesk.render({
+  root:$('conferences'),teams,games,model:leagueModel,href:conference=>conference?leagueHref(conference):route('conferences'),
+  teamHref:link,gameHref:gameLink,crest:logo,watermark:rawD2Watermark,rank:t=>state.ranks.get(t.id),compare:chronological,
+  today,edition,renderGame:g=>ledgerGame(g,true),esc,
+  setEditionLink:alias=>{
+   for(const a of document.querySelectorAll('#d2-masthead .cbb-gender-option')){
+    const url=new URL(a.href);url.searchParams.set('conference',alias);a.href=url;
+   }
+  }
+ });
+ return;
+}
 if(desk==='matchup-lab'){renderMatchup(d,teams);return;}
 if(desk==='teams'){renderDirectory(teams);return;}
 const finals=games.filter(g=>g.status==='final'&&g.elo_eligible);
 const transitionCount=teams.filter(t=>t.not_eligible_for_dii_elo).length;
-const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
 if(desk==='scores'){
  renderLedger(d,today);
  return;
@@ -396,31 +411,6 @@ if(desk==='elo'){
  renderTable();
  return;
 }
-const confs=[...new Set(teams.map(t=>t.conference).filter(Boolean))].sort();const sel=$('conference-select');
-sel.innerHTML='<option value="">Select a conference</option>'+confs.map(c=>'<option>'+esc(c)+'</option>').join('');
-const params=new URLSearchParams(location.search);
-const requested=params.get('conference');
-if(confs.includes(requested))sel.value=requested;
-let sortKey='place';
-const percent=n=>n===null?'—':(100*n).toFixed(1)+'%';
-function conference(){
- const board=$('conference-board'), slate=$('conference-slate');
- const data=leagueModel.board(teams,games,sel.value);
- if(!data.rows.length){board.innerHTML='<div class="note">Choose a conference to see its standings and games.</div>';slate.innerHTML='';return;}
- const metric=(title,value,extra='')=>'<span class="d2-pill-stat"><small>'+title+'</small><b>'+value+'</b>'+extra+'</span>';
- const rows=leagueModel.sort(data.rows,sortKey);
- board.innerHTML='<div class="d2-conf-toolbar"><h3>'+esc(sel.value)+'</h3><label>Sort by <select id="d2-conf-sort"><option value="place">Standings</option><option value="league">Conference win %</option><option value="overall">Overall win %</option><option value="retro">RETRO</option><option value="school">School name</option></select></label></div>'+
- '<p class="muted">'+(data.verifiedFinals?data.verifiedFinals+' verified league finals are counted. Order is not an official tiebreaker.':'No verified league finals are published here yet. Standings order starts with RETRO.')+' A dash means no verified record or rating.</p>'+
- '<ol class="d2-conf-list">'+rows.map(t=>'<li class="d2-standings-pill" style="--d2-team:'+color(t.primary)+'"><span class="d2-pill-place" aria-label="Standings place '+t.place+'">'+t.place+'</span>'+logo(t)+'<a class="school-link" href="'+link(t)+'">'+name(t)+memberBadge(t)+'</a>'+
- metric('League',t.leagueRate===null?'—':t.leagueWins+'–'+t.leagueLosses,'<small>'+percent(t.leagueRate)+'</small>')+
- metric('Overall',t.overallRate===null?'—':t.w+'–'+t.l,'<small>'+percent(t.overallRate)+'</small>')+
- metric('RETRO',t.rating===null?'—':t.rating.toFixed(1))+'</li>').join('')+'</ol>';
- const control=$('d2-conf-sort');control.value=sortKey;control.onchange=()=>{sortKey=control.value;conference();$('d2-conf-sort').focus();};
- const published=data.fixtures.slice().sort(chronological).filter(g=>g.status==='live'||g.status==='scheduled'&&g.date>=today);
- slate.innerHTML='<h3>Conference games</h3>'+(published.length?'<p class="muted">Next '+Math.min(8,published.length)+' of '+published.length+' published league games.</p>'+published.slice(0,8).map(g=>game(g)).join(''):'<p class="muted">No upcoming conference fixtures verified here.</p>');
-}
-sel.addEventListener('change',()=>{const url=new URL(location.href);if(sel.value)url.searchParams.set('conference',sel.value);else url.searchParams.delete('conference');history.replaceState(null,'',url);sortKey='place';conference();});
-conference();
 $('coverage').innerHTML='Preliminary Division II edition: <b>'+teams.length+'</b> listed programs, including <b>'+transitionCount+'</b> documented future or conference-transition entries not counted as certified DII opponents. NCAA membership has not yet been fully reconciled. This desk currently lists <b>'+teams.length+'</b> identified programs and <b>'+games.length+'</b> published fixtures or finals.<br>Institutional primary and secondary colors are taken from matched provider records where available. Any generated second-ring tonal accent is a visual treatment, <b>not</b> a verified school secondary color. School-specific conference, venue, television and roster fields appear only when the sources support them. A discovered team is not automatically a certified 2026–27 member.<br><b>Feed:</b> '+esc(d.source||'NCAA')+'<br><b>Quality:</b> '+esc(d.quality?.status||'Refresh pending')+'<br><b>Important:</b> Independent Elo changes require confirmed Division II opponents; exhibitions and cross-division games are excluded.';
 
 const coverageStats=d.quality?.field_coverage;
@@ -567,7 +557,7 @@ async function init(){try{const [res,logoRepairs]=await Promise.all([fetch('data
      art.split('/')[2]===String(repair.source||'').split('/')[2])state.watermarks.set(String(school.id),art);
    if(/^https:\/\//.test(repair.backup||''))school.schedule_logo_backup=repair.backup;
  }
-}state.data=d;state.teams=new Map((d.teams||[]).map(t=>[String(t.id),t]));state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conference-board'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
+}state.data=d;state.teams=new Map((d.teams||[]).map(t=>[String(t.id),t]));state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conferences'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
 mount();
 if(page!=='home'||desk)init();
 if(document.body.dataset.page==='game'){

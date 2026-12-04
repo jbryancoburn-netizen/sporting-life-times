@@ -16,7 +16,14 @@ if (desk) document.documentElement.dataset.d2Desk = desk;
 <link rel="stylesheet" href="mbb-elo-primary.css?v=modern-palette-20261202">
 <link rel="stylesheet" href="cbb-ledger-scorecard.css?v=rail-only-20261202">
 <script>
-if (desk === 'scores') {
+if (desk === 'conferences') {
+ for (const href of ['ncaam-slate.css?v=mobile-room-20261203','cbb-scorebug-efficiency.css?v=mobile-room-20261203','conference-scorebug.css?v=d2-conference-parity-20261204','cbb-conference-standings.css?v=sortable-pills-20261203','d2-conference-desk.css?v=1']) {
+  const sheet = document.createElement('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = href;
+  document.head.append(sheet);
+ }
+} else if (desk === 'scores') {
  const css = document.createElement('link');
  css.rel = 'stylesheet';
  css.href = 'ncaam-slate.css?v=mobile-room-20261203';
@@ -67,7 +74,7 @@ if (desk === 'scores') {
 <p id="d2-directory-empty" class="note" hidden>No schools match your search.</p><ul id="team-directory" class="d2-directory-grid" aria-label="Division II schools"></ul></section>
 </div><div>
 <section class="panel" id="elo"><div class="cbb-elo-metrics"><strong>RETRO · 1500 START</strong><span id="elo-note">Model loading…</span></div><div id="elo-board"></div></section>
-<section class="panel" id="conferences"><div class="section-head"><h2>Conference Standings</h2><span>LEAGUE · OVERALL · RETRO</span></div><label>Select conference <select id="conference-select"></select></label><div id="conference-board"></div><div id="conference-slate"></div></section>
+<section id="conferences" aria-label="Division II Conference Desk"><p class="note">Opening the conference desk…</p></section>
 <section class="panel" id="matchup-lab" aria-live="polite"></section>
 <section class="panel" id="schedule-recovery"><div class="section-head"><h2>SCHEDULE RECOVERY DESK</h2><span>VERIFIED LEDGER GAPS</span></div><div id="schedule-recovery-content" class="note">Auditing school-by-school fixture coverage…</div></section>
 <section class="panel" id="data-accountability"><div class="section-head"><h2>DATA ACCOUNTABILITY</h2><span>THE SOURCEBOOK</span></div><div id="coverage" class="note"></div><p class="small"><a href="https://www.ncaa.com/scoreboard/basketball-men/d2" target="_blank" rel="noopener">NCAA official scoreboard ↗</a> · <a href="https://www.ncaa.org/about-us/membership-directory/membership-composition-and-sport-sponsorship/" target="_blank" rel="noopener">NCAA membership ↗</a></p></section>
@@ -75,4 +82,4 @@ if (desk === 'scores') {
 </main><footer class="footer">SPORTING LIFE &amp; TIMES · Independent rankings only from verified DII results · Source and coverage limits shown alongside every dataset.</footer></div>
 <script defer src="cbb-ledger-scorebug.js?v=di-scorebug-parity-20261204"></script>
 <script defer src="cbb-ranking-games.js?v=linked-game-slips-20261118"></script>
-<script defer src="basketball-desk-layout.js?v=20261119"></script><link rel="stylesheet" href="cbb-game-impact-card.css?v=modern-palette-20261202"><script defer src="cbb-game-impact.js?v=shared-box-impact-20261119"></script><script defer src="basketball-box-impact.js?v=20261119"></script><script defer src="d2-conference-standings.js?v=1"></script><script defer src="d2-basketball.js?v=directory-pillbugs-20261204"></script><script defer src="basketball-chronicle-news.js?v=20261119"></script><script defer src="slt-front-page.js?v=shared-basketball-20261119"></script></body></html>
+<script defer src="basketball-desk-layout.js?v=20261119"></script><link rel="stylesheet" href="cbb-game-impact-card.css?v=modern-palette-20261202"><script defer src="cbb-game-impact.js?v=shared-box-impact-20261119"></script><script defer src="basketball-box-impact.js?v=20261119"></script><script defer src="d2-conference-standings.js?v=2"></script><script defer src="cbb-conference-standings.js?v=d2-conference-parity-20261204"></script><script defer src="d2-conference-desk.js?v=1"></script><script defer src="d2-basketball.js?v=d2-conference-parity-20261204"></script><script defer src="basketball-chronicle-news.js?v=20261119"></script><script defer src="slt-front-page.js?v=shared-basketball-20261119"></script></body></html>
