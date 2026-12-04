@@ -6,6 +6,7 @@ Old Casablanca endpoints were retired for basketball; use NCAA GraphQL with API 
 import argparse
 import copy
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -196,6 +197,7 @@ def school(record):
     conference=(conf[0].get("conferenceName") if conf and isinstance(conf[0],dict) else "") or ""
     div=record.get("division") or record.get("divisionCode") or record.get("teamDivision")
     return {"id":slug(ident),"name":name,"slug":slug(record.get("seoname") or names.get("seo") or ident),
+        "official_ncaa_slug":slug(record.get("seoname") or names.get("seo")),
         "conference":conference,"d2_confirmed":str(div).lower() in ("2","ii","d2"),"source":"NCAA game scoreboard"}
 def normalise_contest(c,date,gender):
     teams=c.get("teams") or []
@@ -700,22 +702,62 @@ def apply_membership_notes(gender,teams):
     return {"annotated":annotated,"excluded_from_dii_elo":excluded,
             "membership_source":"Official athletics, conference and NCAA announcements"}
 
+def apply_published_ncaa_identities(gender, teams):
+    """Apply independently reviewed NCAA identifiers to an exact DII registry."""
+    path=DATA/"d2-ncaa-identity-aliases-2026-27.json"
+    if not path.is_file():
+        return {"applied":0,"revision":None}
+    data=json.loads(path.read_text())
+    if data.get("season")!=SEASON or data.get("source")!="https://www.ncaa.com/json/schools":
+        raise ValueError("DII identity crosswalk provenance or season is wrong")
+    verified=data[gender]
+    reverse={}
+    for ident,row in verified.items():
+        key=row.get("slug")
+        if not isinstance(key,str) or not re.fullmatch(r"[a-z0-9-]+",key) or key in reverse:
+            raise ValueError("Invalid or duplicate NCAA identity in DII crosswalk")
+        reverse[key]=ident
+    for ident,t in teams.items():
+        if ident not in verified and t.get("slug") in reverse and not t.get("not_eligible_for_dii_elo"):
+            raise ValueError(f"A curated NCAA slug conflicts with existing DII identity {ident}")
+    applied=0; changed=0
+    for ident,row in verified.items():
+        t=teams.get(ident)
+        if not t or not t.get("d2_confirmed") or t.get("not_eligible_for_dii_elo"):
+            continue
+        if t.get("name")!=row.get("registry_school") or t.get("city")!=row.get("city"):
+            raise ValueError(f"DII registry changed for {ident}; verify institution before reuse")
+        previous_slug=t.get("slug")
+        if previous_slug != row["slug"]:
+            changed+=1
+            if previous_slug and f"/{previous_slug}.svg" in (t.get("color_source") or ""):
+                for key in ("primary","secondary","color_source","color_provenance"):
+                    t.pop(key,None)
+        t["slug"]=row["slug"]
+        t["ncaa_identity_id"]=row["ncaa_id"]
+        t["ncaa_identity_source"]=data["source"]
+        t["logo_source"]="NCAA schools index"
+        applied+=1
+    return {"applied":applied,"changed":changed,"revision":hashlib.sha256(json.dumps(verified,sort_keys=True).encode()).hexdigest(),
+            "source":data["source"]}
+
 def build_dii_team_lookup(teams):
     """Build a unique, conservative identity map for official NCAA contests."""
-    by_slug={};by_name={}
+    by_slug={};by_name={};curated={}
     for ident,t in teams.items():
         if t.get("not_eligible_for_dii_elo"):continue
         slug_value=t.get("slug")
         if slug_value:by_slug.setdefault(slug_value,set()).add(ident)
+        if slug_value and t.get("ncaa_identity_id"):curated[ident]=slug_value
         names=[t.get("name",""),ident]
         for label in names:
             normalized=normalize_school_name(label)
             if normalized:by_name.setdefault(normalized,set()).add(ident)
-    return by_slug,by_name
+    return by_slug,by_name,curated
 
 def resolve_dii_team_id(source_team,lookup):
     """Return a canonical directory ID only when NCAA identity is unambiguous."""
-    by_slug,by_name=lookup
+    by_slug,by_name,curated=lookup
     candidate=source_team.get("slug")
     if candidate:
         result=by_slug.get(candidate,set())
@@ -726,7 +768,12 @@ def resolve_dii_team_id(source_team,lookup):
     for label in (source_team.get("name"),source_team.get("id")):
         norm=normalize_school_name(label)
         result=by_name.get(norm,set()) if norm else set()
-        if len(result)==1:return next(iter(result))
+        if len(result)==1:
+            ident=next(iter(result))
+            official=source_team.get("official_ncaa_slug")
+            if official and ident in curated and official!=curated[ident]:
+                return None
+            return ident
         if len(result)>1:return None
     return None
 
@@ -1438,9 +1485,16 @@ def update(gender, bootstrap=False, live=False):
             for field in ("primary","secondary","color_source","color_provenance","espn_id"):
                 team.pop(field,None)
     membership_quality=apply_membership_notes(gender,teams)
+    verified_identities=apply_published_ncaa_identities(gender,teams)
+    prior_identity=previous_quality.get("ncaa_identity_recovery") or {}
+
     if rapid:
         color_quality=previous_quality.get("school_color_coverage") or {}
         logo_quality=previous_quality.get("official_logo_index") or {}
+        if verified_identities.get("changed"):
+            color_quality["ncaa_svg_artwork_palette"]=seed_logo_artwork_palettes(teams)
+            logo_quality={**logo_quality,"matched":sum(bool(t.get("slug")) for t in teams.values())}
+            logo_quality["unmatched"]=len(teams)-logo_quality["matched"]
     else:
         color_quality=seed_espn_dii_branding(gender,teams)
         logo_quality=seed_official_logos(teams)
@@ -1504,8 +1558,13 @@ def update(gender, bootstrap=False, live=False):
     # Use the basketball newspaper's Eastern calendar, not UTC midnight.
     # During game hours the UTC date can already be tomorrow.
     today=dt.datetime.now(ZoneInfo("America/New_York")).date()
+    recovery=bool(verified_identities["applied"] and (
+        verified_identities["revision"]!=prior_identity.get("revision") or
+        (not prior_identity.get("scan_completed") and prior_identity.get("last_attempt")!=today.isoformat())))
     if bootstrap:
         start,end=dt.date(2026,10,15),dt.date(2027,4,12)
+    elif recovery:
+        start,end=dt.date(2026,10,15),min(dt.date(2027,4,12),today+dt.timedelta(days=2))
     elif live:
         start=max(dt.date(2026,10,15),today-dt.timedelta(days=2))
         end=min(dt.date(2027,4,12),today+dt.timedelta(days=2))
@@ -1815,6 +1874,9 @@ def update(gender, bootstrap=False, live=False):
         "sample_errors":errors[:5],"verified_dii_finals":finals,"programs_found":len(ordered),
         "official_contests_available":ingestion["added"]+ingestion["updated"]+ingestion["confirmed_duplicate"]>0,
         "ncaa_ingestion":ingestion,
+        "ncaa_identity_recovery":({**verified_identities,"start":start.isoformat(),"end":end.isoformat(),
+             "days_checked":successful,"days_requested":len(days),"scan_completed":successful*100>=len(days)*95,"last_attempt":today.isoformat()}
+             if recovery else prior_identity),
         "verified_tournament_games":sum(1 for g in allgames if g.get("source")=="official tournament organizer"),
         "verified_tournament_source":tournament_source,
         "verified_other_openers":sum(1 for g in allgames if str(g.get("id","")).startswith("d2opening-2026-")),
@@ -1906,7 +1968,7 @@ def update(gender, bootstrap=False, live=False):
     # of timestamp-only Git commits, needless redeploys, and write conflicts
     # with other league newspapers that share this public repository.
     # The regular daily run still publishes its fresh source-health audit.
-    if live and prior and not ledger_changed(prior,ordered,allgames):
+    if live and prior and not recovery and not ledger_changed(prior,ordered,allgames):
         print(gender,"live refresh checked",successful,"days without material data changes")
         return
     tmp=output.with_suffix(".json.tmp");tmp.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+"\n");tmp.replace(output)
