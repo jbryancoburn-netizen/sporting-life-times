@@ -10,6 +10,35 @@ from refresh_cbb_national_news import (
 from verify_cbb_news import verify
 
 
+class Sports247IndexTests(unittest.TestCase):
+    def test_index_requires_current_basketball_and_matching_publisher_school(self):
+        from email.utils import format_datetime
+        from urllib.parse import urlencode
+        from refresh_cbb_247sports import indexed_headlines
+
+        now = datetime.now(timezone.utc)
+        def item(url, title, date=now, description=""):
+            link = "https://www.bing.com/news/apiclick.aspx?" + urlencode({"url": url})
+            return (f"<item><title>{escape(title)}</title><link>{escape(link)}</link>"
+                    f"<pubDate>{format_datetime(date)}</pubDate>"
+                    f"<description>{escape(description)}</description></item>")
+
+        base = "https://247sports.com/college/indiana/article/"
+        items = [
+            item(base + "hoosiers-womens-basketball-recap-123/", "Hoosiers win"),
+            item(base + "new-contract-124/", "Assistant coach retained", description="Basketball starts Friday"),
+            item(base + "football-signing-day-basketball-125/", "Hoosiers sign quarterback"),
+            item(base + "basketball-126/", "Old basketball story", now - timedelta(days=7)),
+            item("https://247sports.com/college/duke/article/basketball-127/", "Duke basketball"),
+            item("https://example.com/college/indiana/article/basketball-128/", "Indiana basketball"),
+        ]
+        rss = "<rss><channel>" + "".join(items) + "</channel></rss>"
+        stories = indexed_headlines(rss, {"indiana": "Indiana", "duke": "Duke"}, now, "indiana")
+        self.assertEqual(list(stories), [123])
+        self.assertEqual(stories[123]["gender"], "women")
+        self.assertEqual(stories[123]["url"], base + "hoosiers-womens-basketball-recap-123/")
+
+
 class Sports247OutageTests(unittest.TestCase):
     def run_collector(self, responses):
         import json
