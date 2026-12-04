@@ -9,6 +9,7 @@ if(!id||!/^[0-9]+$/.test(id)){host.innerHTML='<div class="wbb-panel"><h2>Choose 
 try{
 await window.MBBLogos.ready;
 const efficiencyRequest=window.SLTCBBTeamScorebug?.loadEfficiency('women');
+const conferenceRequest=window.SLTCBBTeamScorebug?.loadConferenceGames('women');
 const [registry,master,ratings,officialTV,scoreboardTV,palette,artwork,timeConflicts,verifiedFinals,tipoffQuarantine,siteConflictAudit,verifiedNeutralEvidence,verifiedHomeEvidence,publicGames]=await Promise.all([load('data/ncaaw-2026-27-teams.json'),load('data/ncaaw-schedules-2026-27.json'),load('data/ncaaw-2026-27-retro-primary.json').catch(()=>null),load('data/ncaaw-2026-27-official-broadcast-overrides.json').catch(()=>null),load('data/ncaaw-2026-27-scoreboard-broadcast-overlays.json').catch(()=>null),load('data/dual-ring-team-palette.json').catch(()=>null),load('data/mbb-logo-registry.json').catch(()=>null),load('data/ncaaw-2026-27-cross-school-time-discrepancies-2026-10-30.json').catch(()=>null),load('data/ncaaw-2026-27-verified-games.json').catch(()=>null),load('data/ncaaw-2026-27-tipoff-quarantine.json').catch(()=>null),load('data/ncaaw-2026-27-official-site-conflicts.json').catch(()=>null),load('data/ncaaw-2026-27-verified-neutral-sites.json').catch(()=>null),load('data/ncaaw-2026-27-verified-home-courts.json').catch(()=>null),load('data/ncaaw-2026-27-games.json').catch(()=>null)]);
 const teams=registry.teams||[],lookup=new Map(teams.map(t=>[String(t.team_id),t]));
 const t=lookup.get(id),entry=master.teams?.[id];
@@ -77,7 +78,11 @@ for(const game of games){
  formGames.push({id:game.id,date:easternDay(date),home_id:id,away_id:opponent,home_score:+result[1],away_score:+result[2]});
 }
 const retroHistory=window.SLTScheduleLights.retroHistory(ratings?.gender==='women'?ratings:null);
-const efficiency=await efficiencyRequest;
+const [efficiency,conferenceGames]=await Promise.all([efficiencyRequest,conferenceRequest]);
+const conferenceResults=new Map();
+for(const game of [...publicGames?.upcoming||[],...publicGames?.finals||[],...ratings?.events||[]]){
+ if(typeof game.conference_game==='boolean')conferenceResults.set(String(game.id).replace(/^espn:/,''),game);
+}
 const scorebugTeams=new Map();
 const schoolCrest=window.MBBLogos.byESPN(id,'schedule',t.team);
 const rows=sorted.map(g=>{
@@ -87,7 +92,6 @@ const rows=sorted.map(g=>{
   const opponentName=opp?.team||registeredName||g.opponent||'Opponent TBA';
   const badge=opponentId&&opponentName!=='Opponent TBA'
     ? window.MBBLogos.byESPN(opponentId,'schedule',opponentName) : '';
-  const conferenceTag=opp&&t.conference&&opp.conference&&t.conference===opp.conference?'<span class="wbb-conference-game" title="Conference matchup">'+esc(leagueLabel(t.conference))+'</span>':'';
   const d=new Date(g.date);
    const archiveDay=Number.isFinite(d.getTime())?easternDay(d):'';
   const date=Number.isNaN(d.getTime())?esc(g.date||'TBA'):esc(d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/New_York'}));
@@ -99,7 +103,7 @@ const rows=sorted.map(g=>{
   const opponent='<div class="sched-matchup"'+accentStyle+'>'+badge+'<span class="sched-opponent"><strong class="wbb-opponent-line">'+
     (other?.rank?'<span class="wbb-opponent-rank" title="Women’s RETRO rank">#'+esc(other.rank)+'</span>':'')+
     '<span class="wbb-opponent-name">'+(opp?'<a href="ncaaw-team.html?team='+encodeURIComponent(opp.team_id)+'">'+esc(opponentName)+'</a>':esc(opponentName))+'</span>'+
-    '</strong><span class="wbb-match-meta"><small class="wbb-site-label">'+esc(site(g))+'</small>'+conferenceTag+
+    '</strong><span class="wbb-match-meta"><small class="wbb-site-label">'+esc(site(g))+'</small>'+
     '<span class="wbb-win-probability">'+(g.cancelled?'Canceled':g.completed?'Final':winChance(rating,other,g))+'</span></span>'+(form?'<span class="sched-form">'+form+'</span>':'')+'</span></div>';
   const tv=tvmap.get(String(g.id)),tvName=tv?.broadcast||g.broadcast||'Network TBA',tvUrl=tv?.source_url||g.broadcast_source_url||'';
   const television=tvUrl.startsWith('https://')?'<a href="'+esc(tvUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(tvName)+' ↗</a>':esc(tvName);const neutral=window.WBBSiteIntegrity?.certifiedNeutral(g,neutralProof);
@@ -156,8 +160,18 @@ const rows=sorted.map(g=>{
    });
   }
 
+  const conferenceResult=conferenceResults.get(String(g.id).replace(/^espn:/,''));
+  const exactResult=conferenceResult&&(/^\d{4}-\d{2}-\d{2}$/.test(conferenceResult.date)?conferenceResult.date:easternDay(new Date(conferenceResult.date)))===archiveDay&&
+    [String(conferenceResult.home_id),String(conferenceResult.away_id)].includes(id)&&
+    [String(conferenceResult.home_id),String(conferenceResult.away_id)].includes(opponentId);
+  const conferenceTag=window.SLTCBBTeamScorebug?.conferenceBadge({
+    league:t.conference,opponentLeague:opp?.conference,day:archiveDay,teamId:id,opponentId,
+    index:conferenceGames,explicit:exactResult?conferenceResult.conference_game:g.conference_game,
+    exhibition:g.exhibition===true||g.classification==='exhibition',canceled:g.cancelled,
+    neutral:!!neutral||g.site==='neutral',tournament:!!g.tournament
+  })||'';
   const main='<tr class="wbb-game-entry"'+accentStyle+' data-sched-team="'+esc(id)+'" data-sched-opponent="'+esc(String(opp?.team_id||''))+'" data-game-site="'+esc(neutral?'neutral':g.site||'unknown')+'" data-site="'+esc(g.site||'unknown')+'" data-exhibition="'+(g.exhibition===true||g.classification==='exhibition'?'true':'false')+'" data-team-id="'+esc(id)+'" data-opponent-id="'+esc(g.opponent_id||'')+'" data-home-id="'+esc(g.home_id||'')+'" data-away-id="'+esc(g.away_id||'')+'" data-forecast-venue="'+court+'" data-initial-state="'+state+'" data-calendar-state="'+state+'" data-opponent="'+esc((g.opponent||opp?.team||'').toLowerCase())+'" data-game-id="'+esc(g.id)+'" data-game-day="'+esc(archiveDay)+'">'+
-    '<td class="sched-date-cell" data-label="Date"><span class="sched-month" hidden>'+esc(Number.isFinite(+d)?month.format(d):'')+'</span><time datetime="'+esc(archiveDay)+'">'+date+'</time><span class="sched-site-stamp">'+esc(site(g)==='TBA'?'Site TBA':site(g))+'</span><span class="sched-game-status sched-status--'+state+'">'+statusLabel+'</span></td>'+
+    '<td class="sched-date-cell" data-label="Date"><span class="sched-month" hidden>'+esc(Number.isFinite(+d)?month.format(d):'')+'</span><time datetime="'+esc(archiveDay)+'">'+date+'</time><span class="sched-site-stamp">'+esc(site(g)==='TBA'?'Site TBA':site(g))+'</span><span class="sched-game-status sched-status--'+state+'">'+statusLabel+'</span>'+conferenceTag+'</td>'+
     '<td class="sched-matchup-cell" data-label="Matchup"><div class="team-desk-scorebug" hidden></div>'+opponent+'</td>'+
     '<td class="sched-venue-cell" data-label="Arena / City">'+location+'</td>'+
     '<td class="sched-time-cell" data-label="Tipoff"'+(hasOfficial&&!disputed?' title="University-sourced listing"':'')+'><span class="sched-tip-value">'+tip+'</span>'+tipNote+'</td>'+

@@ -110,9 +110,10 @@ try{
  const exactId=n=>{const ids=matches.get(norm(n));if(ids?.size===1)return [...ids][0];
    const reviewed=schoolAliases[norm(n)];return reviewed&&schoolByCross.has(reviewed)?reviewed:'';};
  const schoolByCross=new Map((cross.teams||[]).map(t=>[String(t.espn_id),t]));
- const [ratings,efficiency]=await Promise.all([
+ const [ratings,efficiency,conferenceGames]=await Promise.all([
   load('data/ncaam-2026-27-retro-primary.json').catch(()=>null),
-  window.SLTCBBTeamScorebug?.loadEfficiency('men')
+  window.SLTCBBTeamScorebug?.loadEfficiency('men'),
+  window.SLTCBBTeamScorebug?.loadConferenceGames('men')
  ]);
  const ratingBySchool=new Map((ratings?.rankings||[]).map(x=>[String(x.team_id),x]));
  // Non-counting October results are maintained in their own evidence ledger.
@@ -125,6 +126,12 @@ try{
  // Join on exact NCAA/ESPN identities AND official event date, never a fuzzy school name.
  const intervalDate=d=>/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d||'');
  const gameKey=(date,a,b)=>[date,...[String(a),String(b)].sort()].join('|');
+ const conferenceResults=new Map();
+ for(const event of ratings?.events||[]){
+  if(typeof event.conference_game!=='boolean')continue;
+  const a=espnByNcaa.get(String(event.away_id)),h=espnByNcaa.get(String(event.home_id));
+  if(a&&h&&intervalDate(event.date))conferenceResults.set(gameKey(event.date,a,h),event.conference_game);
+ }
  const verifiedFinals=new Map(),exhibitionFinals=new Map();
  if(exhibitionData?.season==='2026-27'&&exhibitionData.retro_included===false&&Array.isArray(exhibitionData.games)){
   for(const g of exhibitionData.games){
@@ -405,7 +412,7 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
   const accent=window.MBBLogos.colorForESPN?.(opponentId)?.primary||window.MBBLogos.colorForESPN?.(team.espn_id)?.primary;
   const accentStyle=/^#[0-9a-f]{6}$/i.test(accent||'')?' style="--schedule-team-color:'+accent+'"':'';
   const emblem=window.MBBLogos.byESPN(opponentId,'schedule',opponentName);
-  const date=new Date(e.date);
+  const date=new Date(intervalDate(e.date)?e.date+'T12:00:00Z':e.date);
   const day=e.dateWindow?e.dateWindow[0].slice(5,7)+'/'+e.dateWindow[0].slice(8,10)+' or '+e.dateWindow[1].slice(5,7)+'/'+e.dateWindow[1].slice(8,10):Number.isFinite(+date)?date.toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}):e.date.slice(0,10);
   const verifiedTip=[e.official_school_time,e.official_time].find(officialClock)||'';
   const confirmed=Boolean(verifiedTip);
@@ -509,15 +516,19 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
   const label=escape(school?.name||opponentName);
   const ownConference=ratingBySchool.get(String(team.id))?.conference;
   const opponentConference=school?ratingBySchool.get(String(school.id))?.conference:null;
-  const shortLeagues={'Atlantic 10':'A-10','America East':'Am. East','Summit League':'Summit','Southland':'SLC','Ivy League':'Ivy','Big South':'Big South','Big West':'Big West','Big Sky':'Big Sky','Sun Belt':'Sun Belt'};
-  const conferenceTag=!exhibition&&!e.tournament&&ownConference&&opponentConference&&ownConference===opponentConference?
-    '<span class="victorian-conference-game" title="'+escape(ownConference)+' conference game"><span class="victorian-conf-full">'+escape(ownConference)+'</span><span class="victorian-conf-short">'+escape(shortLeagues[ownConference]||ownConference)+'</span></span>':'';
+  const conferenceTag=window.SLTCBBTeamScorebug?.conferenceBadge({
+    league:ownConference,opponentLeague:opponentConference,day:forecastDate,teamId:team.espn_id,opponentId,
+    index:conferenceGames,explicit:conferenceResults.get(gameKey(forecastDate,team.espn_id,opponentId))??
+      e.conference_game??e.competitions?.[0]?.conferenceCompetition,
+    exhibition,canceled,neutral:certifiedNeutral||e.neutralSite===true||e.competitions?.[0]?.neutralSite===true,
+    tournament:!!e.tournament
+  })||'';
   const opponentRank=badges(school?.name,school?.espn_name,opponentName);
   const shortNames={'Southern California':'USC','Michigan State':'Mich. St.','Ohio State':'Ohio St.','Penn State':'Penn St.','Western Illinois':'Western Ill.','Bowling Green':'Bowling Green','Northwestern':'Northwestern','Tennessee Tech':'Tennessee Tech','Central Michigan':'Central Mich.','Eastern Michigan':'Eastern Mich.','Western Michigan':'Western Mich.',"St. John's (NY)":"St. John's"};
   const rawOpponent=school?.name||opponentName;
   const compactMichigan=/^michigan\s*(?:state|st\.?)$/i.test(rawOpponent)||/^michigan\s*(?:state|st\.?)$/i.test(opponentName);
   const displayName=escape(compactMichigan?'Mich. St.':(shortNames[rawOpponent]||rawOpponent));
-  const title='<span class="victorian-opponent-heading'+(opponentRank?' has-poll-rank':'')+'">'+(opponentRank?'<span class="victorian-heading-rank">'+opponentRank+'</span>':'')+'<span class="victorian-heading-school">'+(school?'<a href="ncaam-team.html?team='+encodeURIComponent(school.id)+'" title="'+label+'">'+displayName+'</a>':'<span class="victorian-school-name" title="'+label+'">'+displayName+'</span>')+'</span><span class="victorian-heading-conference">'+conferenceTag+'</span></span>';
+  const title='<span class="victorian-opponent-heading'+(opponentRank?' has-poll-rank':'')+'">'+(opponentRank?'<span class="victorian-heading-rank">'+opponentRank+'</span>':'')+'<span class="victorian-heading-school">'+(school?'<a href="ncaam-team.html?team='+encodeURIComponent(school.id)+'" title="'+label+'">'+displayName+'</a>':'<span class="victorian-school-name" title="'+label+'">'+displayName+'</span>')+'</span></span>';
   const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/New_York'});
   const live=e.status?.type?.state==='in'&&!completed&&!canceled;
   const scheduleState=hasScore?'final':canceled?'canceled':live?'live':scheduledDate>=today?'upcoming':'past';
@@ -546,7 +557,7 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
 
   return '<tr'+accentStyle+' data-sched-team="'+escape(team.id)+'" data-sched-opponent="'+escape(school?.id||'')+'" data-cbb-forecast-id="'+escape(String(final?.id||e.id||''))+'" data-cbb-forecast-day="'+escape(String(final?.date||forecastDate))+'" data-home-id="'+escape(String(scheduleHome||''))+'" data-away-id="'+escape(String(scheduleAway||''))+'" data-cbb-home-name="'+escape(teamIsHome?team.name:opponentName)+'" data-cbb-away-name="'+escape(teamIsHome?opponentName:team.name)+'" data-cbb-final-home-margin="'+(final&&Number.isFinite(Number(final.home_score))&&Number.isFinite(Number(final.away_score))?Number(final.home_score)-Number(final.away_score):'')+'" '+'data-game-site="'+(vs==='HOME'?'home':vs==='AWAY'?'away':vs==='NEUTRAL'?'neutral':'unknown')+'" '+(expandable?'class="victorian-completed-game" data-stat-id="'+escape(statId)+'" tabindex="0" aria-label="Expand statistics for '+escape(opponentName)+'" ':'')+'data-calendar-state="'+scheduleState+'" data-exhibition="'+(exhibition?'true':'false')+
     '" data-opponent="'+escape((school?.name||opponentName).toLowerCase())+'">'+
-    '<td class="sched-date-cell"><span class="sched-month" hidden>'+escape(Number.isFinite(+date)?month.format(date):'')+'</span><time datetime="'+escape(scheduledDate)+'">'+escape(day)+'</time><span class="sched-site-stamp">'+escape(vs==='SITE UNVERIFIED'||vs==='SITE TBA'?'Site TBA':vs)+'</span><span class="sched-game-status sched-status--'+(canceled?'canceled':exhibition?'exhibition':hasScore?'final':completed?'pending':live?'live':'upcoming')+'">'+gameState+'</span></td>'+
+    '<td class="sched-date-cell"><span class="sched-month" hidden>'+escape(Number.isFinite(+date)?month.format(date):'')+'</span><time datetime="'+escape(scheduledDate)+'">'+escape(day)+'</time><span class="sched-site-stamp">'+escape(vs==='SITE UNVERIFIED'||vs==='SITE TBA'?'Site TBA':vs)+'</span><span class="sched-game-status sched-status--'+(canceled?'canceled':exhibition?'exhibition':hasScore?'final':completed?'pending':live?'live':'upcoming')+'">'+gameState+'</span>'+conferenceTag+'</td>'+
     '<td class="sched-matchup-cell">'+(scorebug?'<div class="team-desk-scorebug">'+scorebug+'</div>':'')+'<div class="sched-matchup"'+accentStyle+'>'+emblem+'<span class="sched-opponent"><strong>'+title+'</strong><small>'+vs.replace('SITE UNVERIFIED','LOCATION UNCONFIRMED')+'</small>'+(e.tournament?'<span class="sched-event-name">'+escape(e.tournament)+'</span>':'')+historicalRecords+(form?'<span class="sched-form">'+form+'</span>':'')+'</span></div></td>'+
     '<td class="sched-venue-cell"><div class="sched-venue"><strong>'+escape(arena)+'</strong><small>'+escape(city)+'</small></div></td>'+
     '<td class="sched-time-cell"><span class="sched-tip-value">'+tip+'</span></td>'+
