@@ -23,6 +23,7 @@
  const montanaState = 'https://msubobcats.com/sports/2026/11/17/fan-central';
  const affiliates = {
   men: {
+   '270': ["101.7 FM The Truth · Black & Gold Network","https://mkepanthers.com/sports/mens-basketball/schedule"],
    '2870': ["1380 The Fan (check game schedule for exceptions)","https://gomastodons.com/sports/mens-basketball/schedule"],
    '2193': ["WXSM 640 AM","https://etsubucs.com/coverage"],
    '236': ["WFLI 96.1 FM / 100.3 FM / 1070 AM","https://gomocs.com/coverage"],
