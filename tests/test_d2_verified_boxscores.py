@@ -70,6 +70,22 @@ class VerifiedBoxscores(unittest.TestCase):
         self.assertEqual(cover2["published_boxes"],2)
         self.assertEqual(rate2["rated_teams"],0)
 
+    def test_missing_team_box_precedes_player_only_retry(self):
+        missing, partial = game(1), game(2)
+        known = ncaa(partial)
+        known["teamBoxscore"][0]["playerStats"] = []
+        old = official_box(known, partial["ncaa_id"], partial, ["away-slug","home-slug"], "men")
+        calls = []
+        def fetch(cid):
+            calls.append(cid)
+            return ncaa(missing)
+        coverage, _, _, _ = collect(ledger([missing,partial]),CROSSWALK,{partial["id"]:old},
+                                  TODAY,fetch=fetch,budget=1)
+        self.assertEqual(calls,[missing["ncaa_id"]])
+        self.assertEqual(coverage["published_boxes"],2)
+        self.assertEqual(coverage["complete_player_boxes"],1)
+        self.assertEqual(coverage["unavailable"],{})
+
     def test_daily_shards_and_local_school_source_gate(self):
         g=game()
         with tempfile.TemporaryDirectory() as location:
