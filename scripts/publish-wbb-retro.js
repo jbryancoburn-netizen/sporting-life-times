@@ -61,7 +61,7 @@ const output={
   result_source_audit:{ncaa_origin_corroborated:independentCrosschecks,espn_final_without_current_ncaa_crosscheck:events.length-independentCrosschecks,
     note:'The NCAA-origin source is relayed through a third party. Each stored final records score_evidence. A live NCAA/ESPN conflict blocks publication.'},
   status:events.length?'in-season':'preseason-all-tied',games_played:events.length,as_of:date,
-  parameters:{baseline:1500,home_edge:edge,passes:160,
+  parameters:{baseline:1500,rating_bounds:null,home_edge:edge,passes:160,
     calibration:verified?'historical holdout':'pending historical holdout; neutral home edge'},
   note:'Every women’s team starts at 1500. Historical seasons calibrate home advantage only, never seed ratings. Provisional conference standings exclude non-D-I games.',
   rankings,events
