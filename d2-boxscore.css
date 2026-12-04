@@ -1,0 +1,19 @@
+.d2-boxscore{
+ margin-block:.8rem;min-width:0;max-width:100%;padding:.65rem;
+ border:1px solid #d0dae3;border-radius:.8rem;background:#fff;color:#1c3446;
+}
+.d2-boxscore h3,.d2-boxscore h4{margin:.15rem 0 .5rem;color:inherit}
+.d2-boxscore-players{display:grid;gap:.65rem;margin-top:.65rem}
+.d2-boxscore-team{min-width:0}
+.d2-boxscore-scroll{overflow:auto;max-width:100%;border:1px solid #dce5ed;border-radius:.55rem}
+.d2-boxscore-scroll:focus-visible{outline:2px solid #1265ab;outline-offset:2px}
+.d2-boxscore table{margin:0;width:100%;border-collapse:collapse;font:500 .83rem/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.d2-boxscore th,.d2-boxscore td{padding:.4rem .55rem;border-bottom:1px solid #e5edf3;text-align:right;white-space:nowrap}
+.d2-boxscore tr>:first-child{text-align:left}
+.d2-boxscore thead th{background:#eaf2f7;color:#264960}
+.d2-boxscore tbody tr:nth-child(even){background:#f5f8fa}
+.d2-boxscore-team tr>:first-child{position:sticky;left:0;background:inherit}
+.d2-boxscore-team thead tr>:first-child{background:#eaf2f7}
+.d2-boxscore-team tbody tr:nth-child(odd){background:#fff}
+.d2-boxscore-note{margin:.65rem 0 0;font:500 .75rem/1.35 system-ui,sans-serif;color:#435b6d}
+.d2-boxscore .retro-impact-card{margin-top:.75rem}

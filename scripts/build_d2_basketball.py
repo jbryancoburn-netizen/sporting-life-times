@@ -25,11 +25,11 @@ HASH="7287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c"
 try:
     from scripts.d2_elo_chronology import game_sort_key
     from scripts.d2_mens_retro_forecasts import publish as publish_mens_forecasts
-    from scripts.d2_retro_efficiency import update_file as publish_efficiency
+    from scripts.d2_verified_boxscores import publish_boxscores, reconcile_verified_scores
 except ModuleNotFoundError:  # direct python scripts/<name>.py invocation
     from d2_elo_chronology import game_sort_key
     from d2_mens_retro_forecasts import publish as publish_mens_forecasts
-    from d2_retro_efficiency import update_file as publish_efficiency
+    from d2_verified_boxscores import publish_boxscores, reconcile_verified_scores
 
 SEASON="2026-27"
 USER_AGENT="SportingLifeTimes/1.0 (+https://github.com/jbryancoburn-netizen/sporting-life-times)"
@@ -155,8 +155,29 @@ def enrich_published_details_from_espn(records, url, gender, date):
     return records
 
 
+NON_DII_CHARLESTON_GAMES = {
+    "401931655": "https://cofcsports.com/sports/mens-basketball/stats/2026/southern-wesleyan/boxscore/13195",
+    "401926813": "https://cofcsports.com/sports/mens-basketball/stats/2026/newberry/boxscore/13193",
+}
+
+
+def quarantine_non_dii_charleston(games, gender):
+    """College of Charleston is DI; Charleston (WV) is a different school."""
+    excluded = []
+    if gender != "men":
+        return excluded
+    for key,g in list(games.items()):
+        eid = str(g.get("provider_game_id") or str(key).removeprefix("espn-d2-"))
+        if eid in NON_DII_CHARLESTON_GAMES and g.get("home")=="charleston":
+            excluded.append({"espn_id":eid,"source":NON_DII_CHARLESTON_GAMES[eid]})
+            del games[key]
+    return excluded
+
+
 def normalise_espn_game(event,date,gender):
     """Parse site-v2 ESPN scoreboard event; verify DII status on canonical match."""
+    if gender=="men" and str(event.get("id")) in NON_DII_CHARLESTON_GAMES:
+        return None
     competitions=event.get("competitions") or []
     if not competitions:return None
     comp=competitions[0]
@@ -164,6 +185,12 @@ def normalise_espn_game(event,date,gender):
     away=next((x for x in competitors if x.get("homeAway")=="away"),None)
     home=next((x for x in competitors if x.get("homeAway")=="home"),None)
     if not away or not home:return None
+    if gender=="men" and any(
+            str((row.get("team") or {}).get("id"))=="232" or
+            str((row.get("team") or {}).get("displayName","")).strip().lower() in
+            ("charleston cougars","college of charleston cougars")
+            for row in (away,home)):
+        return None
     def institution(row):
         provider=row.get("team") or {}
         n=provider.get("location") or provider.get("shortDisplayName") or ""
@@ -1534,6 +1561,7 @@ def update(gender, bootstrap=False, live=False):
     output=DATA/f"d2-{gender}-2026-27.json"
     prior=json.loads(output.read_text()) if output.exists() else {}
     teams,games=mutable_ledger(prior)
+    excluded_charleston=quarantine_non_dii_charleston(games,gender)
     # Scoreboard polls happen twice an hour. Reusing the last certified
     # directory and logo palette prevents thousands of redundant school SVG,
     # conference and directory requests per game day. The daily run still
@@ -1901,6 +1929,10 @@ def update(gender, bootstrap=False, live=False):
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
+    corrections_file=DATA/"d2-boxscore-sources-2026-27.json"
+    if corrections_file.exists():
+        reconcile_verified_scores(games,json.loads(corrections_file.read_text()),gender)
+
     # Accept fitted parameters ONLY after a real, season-isolated NCAA
     # historical backtest with disjoint validation and unseen test segments.
     # If the archive was unavailable, retain clearly provisional settings.
@@ -2066,7 +2098,9 @@ def update(gender, bootstrap=False, live=False):
         "quality":quality,"teams":ordered,"games":allgames}
     if mens_forecasts is not None:
         payload["model"]["mens_game_forecasts"]=mens_forecasts
-    for key in ("retro_efficiency", "efficiency_box_cache"):
+    if excluded_charleston or prior.get("quality",{}).get("cross_division_identity_quarantine"):
+        quality["cross_division_identity_quarantine"]=excluded_charleston or prior["quality"]["cross_division_identity_quarantine"]
+    for key in ("retro_efficiency","boxscore_attempts","boxscore_coverage"):
         if key in prior:
             payload[key]=prior[key]
     # In rapid game-day mode, record only real changes. This avoids dozens
@@ -2083,18 +2117,22 @@ def main():
     flags=parser.add_mutually_exclusive_group()
     flags.add_argument("--bootstrap",action="store_true",help="Full 180-day season source scan")
     flags.add_argument("--live",action="store_true",help="Lean game-day refresh, two days back and ahead")
+    parser.add_argument("--boxscore-backfill",action="store_true",help="Larger one-time bounded season box-score scan")
     args=parser.parse_args()
     crosswalk=json.loads((DATA/"d2-ncaa-identity-aliases-2026-27.json").read_text())
     for gender in ("men","women"):
         update(gender,bootstrap=args.bootstrap,live=args.live)
         path=DATA/f"d2-{gender}-{SEASON}.json"
         try:
-            report=publish_efficiency(path,crosswalk,dt.datetime.now(ZoneInfo("America/New_York")),
-                                      budget=35 if args.live else 180)
+            coverage,report=publish_boxscores(path,crosswalk,dt.datetime.now(ZoneInfo("America/New_York")),
+                                             budget=1200 if args.boxscore_backfill else 130 if args.live else 425,
+                                             duration=850 if args.boxscore_backfill else 155 if args.live else 500,
+                                             conference_fallback=not args.live)
         except (OSError, ValueError) as error:
             # Do not block verified score/fixture publication on boxscore issues.
             print(gender,"RETRO efficiency collection unavailable:",error)
         else:
+            print(gender,"Verified box-score coverage:",json.dumps(coverage))
             print(gender,"RETRO efficiency:",report["verified_boxes"],"/",report["verified_finals"],
                   "matched finals;",report["rated_teams"],"rated schools; national ranks:",report["national_ranks"])
 if __name__=="__main__":main()

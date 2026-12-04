@@ -189,7 +189,7 @@ test('DII Gamefile is gender-isolated and preserves the existing newspaper layou
  assert.match(js,/page==='game'\)renderGame\(d\)/);
  assert.match(js,/game\(g,false\)/);
  assert.match(css,/\.gamefile-grid/);
- assert.match(js,/Player-by-player box scores are not included until verified player data exists/);
+ assert.match(js,/SLTD2BoxScore\?\.slot\(g,away,home,gender\)/);
  assert.match(js,/This page does not represent real-time play-by-play/);
 });
 test('DII scoreboard and both Elo builders order Eastern tipoffs by meridiem, never text order',()=>{
