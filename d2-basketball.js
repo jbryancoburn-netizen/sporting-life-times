@@ -292,12 +292,29 @@ function rankingSlips(t){
  if(slips)gamesNode.append(slips);
  return gamesNode;
 }
-function rankCard(t,i){
- const card=document.createElement('div');
- card.className='cbb-elo-power';
- card.innerHTML='<span class="cbb-elo-rank">#'+(i+1)+'</span>'+logo(t)+'<span class="cbb-elo-power-name"><strong><a href="'+link(t)+'">'+name(t)+'</a></strong><small>'+esc(label(t))+'</small><small>RETRO '+Number(t.elo).toFixed(1)+'</small></span><b class="cbb-overall-record"><small>W–L</small>'+t.w+'–'+t.l+'</b>';
- card.append(rankingSlips(t));
- return card;
+function retroPill(t,rank){
+ const tier=window.SLTSportsScorebug?.retroRankTier?.(rank);
+ const tierAttr=tier?' data-retro-tier="'+tier+'"':'';
+ const art=rawD2Watermark(t);
+ const watermark=art?'<img class="rank-pill-watermark" src="'+esc(art)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">':'';
+ const conference=t.conference?'<a class="d2-retro-conference" href="'+esc(leagueHref(t.conference))+'" aria-label="'+esc(t.conference)+' standings">'+esc(t.conference)+'</a>':'';
+ const tr=document.createElement('tr');
+ tr.className='rank-scoreline';
+ tr.style.setProperty('--rank-school-color',color(t.primary));
+ tr.innerHTML='<td><span class="retro-pill-rank"'+tierAttr+' aria-label="RETRO rank '+rank+'">#'+rank+'</span>'+watermark+'</td>'+
+  '<td><span class="rank-school">'+logo(t)+'<a href="'+esc(link(t))+'">'+name(t)+'</a></span></td>'+
+  '<td><span class="retro-pill-value"'+tierAttr+'>'+t.elo.toFixed(1)+'</span></td>'+
+  '<td class="rank-record">'+esc(t.w+'–'+t.l)+'</td>'+
+  '<td class="rank-explanation">'+conference+'</td>';
+ const slips=rankingSlips(t);
+ slips.className='rank-scoreline-games';
+ tr.lastElementChild.append(slips);
+ return tr;
+}
+function retroTable(rowsId,label){
+ return '<div class="rank-table-wrap rank-table-wrap--retro"><table class="rank-table" aria-label="'+label+'">'+
+  '<thead><tr><th scope="col">Rank</th><th scope="col">School</th><th scope="col">RETRO rating</th>'+
+  '<th scope="col">Verified DII W–L</th><th scope="col">Conference and games</th></tr></thead><tbody id="'+rowsId+'"></tbody></table></div>';
 }
 $('elo-note').textContent=(hasGames?'Early-season ratings from verified Division II finals; see model calibration status below.':'Every program began at Elo 1500; no artificial carryover or rankings before verified games.')+' · Home edge '+(d.model?.home_elo_edge??'TBA')+' · K '+(d.model?.k??'TBA')+' · '+(d.model?.status||'Calibration pending')+'.';
 if(desk==='elo'){
@@ -328,23 +345,18 @@ if(desk==='elo'){
   return;
  }
  if(!hasGames){board.textContent='No ratings available until eligible games are completed.';return;}
- board.innerHTML='<section class="cbb-elo-card"><h2>The RETRO Power 10</h2><div id="d2-top-ten"></div></section>'+
-  '<section class="cbb-elo-card"><h2>The National Table</h2><label>Find a school <input id="d2-rank-search" type="search" autocomplete="off"></label>'+
-  window.SLTBasketballDeskLayout.rankingTable([],'d2-rank-rows')+'</section>';
- $('d2-top-ten').append(...ranked.slice(0,10).map(rankCard));
+ board.innerHTML='<div class="rank-team-colors"><div id="rank-content" class="d2-retro-rankings">'+
+  '<section><h2>The RETRO Power 10</h2>'+retroTable('d2-top-ten','RETRO Power 10')+'</section>'+
+  '<section><h2>The National Table</h2><label class="d2-retro-filter">Find a school <input id="d2-rank-search" type="search" autocomplete="off"></label>'+
+  '<p id="d2-rank-empty" class="note" role="status" hidden>No ranked schools match your search.</p>'+
+  retroTable('d2-rank-rows','DII RETRO National Table')+'</section></div></div>';
+ $('d2-top-ten').append(...ranked.slice(0,10).map((t,i)=>retroPill(t,i+1)));
  const search=$('d2-rank-search');
  function renderTable(){
   const needle=search.value.trim().toLowerCase();
-  const rows=ranked.map((t,i)=>({t,i})).filter(({t})=>(t.name+' '+label(t)).toLowerCase().includes(needle));
-  const body=$('d2-rank-rows');
-  body.replaceChildren(...rows.map(({t,i})=>{
-   const template=document.createElement('template');
-   template.innerHTML=window.SLTBasketballDeskLayout.rankingRow({rank:i+1,name:t.name,badge:logo(t),href:link(t),note:label(t),
-    color:t.primary,record:t.w+'–'+t.l,rating:Number(t.elo).toFixed(1)});
-   const tr=template.content.firstElementChild;
-   tr.children[1].append(rankingSlips(t));
-   return tr;
-  }));
+  const rows=ranked.map((t,i)=>({t,rank:i+1})).filter(({t})=>(t.name+' '+label(t)).toLowerCase().includes(needle));
+  $('d2-rank-empty').hidden=rows.length>0;
+  $('d2-rank-rows').replaceChildren(...rows.map(({t,rank})=>retroPill(t,rank)));
  }
  search.addEventListener('input',renderTable);
  renderTable();
