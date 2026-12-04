@@ -1,0 +1,55 @@
+/* DII school finder: the DI school pill pattern with the shared glass crest. */
+.d2-directory-controls{
+ display:flex;flex-wrap:wrap;align-items:flex-end;gap:7px 12px;margin-block:8px 14px;
+}
+#teams .d2-directory-controls label{flex:0 1 360px;min-width:0;margin:0;font-weight:700}
+#teams .d2-directory-controls input{min-height:44px;margin-top:3px;border-radius:999px;padding-inline:14px}
+#d2-directory-browse{
+ min-height:44px;padding:6px 14px;border:1px solid #9aafc2;border-radius:999px;
+ background:#fff;color:#18334d;font:750 13px system-ui,sans-serif;cursor:pointer;
+}
+#d2-directory-browse[aria-pressed=true]{background:#18334d;color:#fff}
+.d2-directory-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px;
+ list-style:none;margin:0;padding:0;
+}
+.d2-directory-pill{
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:5px;align-items:center;
+ min-height:77px;padding:4px 10px 4px 6px;border-radius:999px;
+ border:1px solid color-mix(in srgb,var(--school-primary,#425671) 30%,#d6dfe4);
+ background:linear-gradient(100deg,color-mix(in srgb,var(--school-primary,#425671) 25%,#fff),#f7f9fc 79%);
+}
+.d2-directory-watermark{
+ position:absolute;inset:50% 16% auto auto;width:min(48%,165px);height:149%;
+ transform:translateY(-50%) rotate(-10deg);object-fit:contain;opacity:.14;z-index:-1;pointer-events:none;
+}
+.d2-directory-pill .d2-directory-school{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:7px;
+ min-height:64px;min-width:0;border-radius:999px;text-decoration:none;color:#142840;
+}
+.d2-directory-pill .d2-directory-school .d2-crest{--mbb-size:64px;margin:0}
+.d2-directory-identity{display:grid;gap:4px;min-width:0}
+.d2-directory-identity strong{font:800 14px/1.1 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.d2-directory-school:hover .d2-directory-identity strong{text-decoration:underline}
+.d2-directory-stats{
+ display:flex;flex-wrap:wrap;gap:2px 5px;align-items:center;
+ font:650 10px/1.15 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+.d2-directory-rank{
+ border-radius:5px;padding:2px 4px;white-space:nowrap;
+ color:var(--retro-tier-ink,#17263a);background:var(--retro-tier-bg,#e4edf5);
+}
+.d2-directory-pill .d2-directory-conference{
+ display:grid;place-items:center;max-width:75px;min-height:34px;
+ padding:3px 5px;border:1px solid #b9cadd;border-radius:9px;
+ background:linear-gradient(#fff,#e8f0f8);color:#16283a;text-align:center;
+ font:750 9px/1.12 Inter,system-ui,sans-serif;text-decoration:none;overflow-wrap:anywhere;
+}
+.d2-directory-pill :is(a):focus-visible{outline:2px solid #1265ab;outline-offset:-2px}
+@media(max-width:650px){
+ .d2-directory-grid{grid-template-columns:minmax(0,1fr)}
+ .d2-directory-pill{min-height:70px}
+ .d2-directory-pill .d2-directory-school{min-height:57px}
+ .d2-directory-pill .d2-directory-school .d2-crest{--mbb-size:56px}
+}
