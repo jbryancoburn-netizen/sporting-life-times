@@ -1,19 +1,19 @@
-.impact-schedule {
-  margin: 1rem 0;
-  padding: .7rem;
-  border: 1px solid #cbd5e1;
-  border-top: 4px double #b48945;
-  background: #ffffff;
-  color: #0d2935;
+.impact-schedule{
+  margin:10px 0 0;padding:10px 12px;border:1px solid #cdd8e3;border-radius:15px;
+  background:#f8fafc;color:#17263a;font:13px/1.3 Inter,system-ui,sans-serif;scroll-margin-top:5rem;
 }
-.impact-schedule > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem .75rem; }
-.impact-schedule > header h3 { margin: 0; font: 700 1.2rem Georgia, serif; }
-.impact-schedule > header a { font-size: .85rem; }
-.impact-schedule-season { margin: .55rem 0 .2rem; }
-.impact-schedule-season strong { color: #6b2530; font-size: 1.35rem; }
-.impact-schedule-note { margin: .2rem 0 .55rem; color: #334155; font-size: .82rem; }
-.impact-schedule-scroll { overflow-x: auto; }
-.impact-schedule table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.impact-schedule th, .impact-schedule td { padding: .35rem .45rem; text-align: left; border-bottom: 1px solid #dbe4ee; }
-.impact-schedule th { background: #e8eef5; }
-.impact-schedule :is(th,td):last-child { text-align: right; font-weight: bold; }
+.impact-schedule>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}
+.impact-schedule>header h3{margin:0;font:800 1.05rem Inter,system-ui,sans-serif}
+.impact-schedule>header a,.impact-schedule a{color:#244770}
+.impact-schedule-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}
+.impact-schedule-summary>div{min-width:0;padding:4px 7px;border-radius:9px;background:#e9f0f7}
+.impact-schedule-summary dt{font-size:10px;color:#42556b;font-weight:700}
+.impact-schedule-summary dd{margin:0;color:#192e45;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.impact-schedule-list{display:grid;gap:4px;list-style:none;padding:0;margin:6px 0}
+.impact-game-pill{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:7px;align-items:center;padding:4px 7px;border:1px solid #dae5ef;border-radius:12px;background:#edf3f9}
+.impact-game-pill time,.impact-schedule-leaders,.impact-schedule-note{color:#43566a;font-size:11px}
+.impact-game-pill strong{padding:3px 6px;border-radius:999px;background:#263e5a;color:#fff;font-variant-numeric:tabular-nums}
+.impact-game-identity{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline;min-width:0}
+.impact-game-identity>a{font-weight:750}
+.impact-schedule details>summary{cursor:pointer;font-weight:750;color:#263e5a}
+.impact-schedule-note{margin:6px 0 0}

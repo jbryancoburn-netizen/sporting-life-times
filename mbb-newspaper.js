@@ -512,6 +512,7 @@ const branding=await get('data/mbb-branding.json');const color=branding?.teams?.
  const positionFilter = production.querySelector('[data-roster-position]');
  const yearFilter = production.querySelector('[data-roster-year]');
  const tableHost = production.querySelector('#team-player-production-table');
+ let playerImpact=()=>null;
  const filterPlayers = () => {
    const query = search.value.trim().toLowerCase();
    for (const row of tableHost.querySelectorAll('tbody tr')) {
@@ -529,7 +530,7 @@ const branding=await get('data/mbb-branding.json');const color=branding?.teams?.
    const sortDir = activeTable?.dataset.sortDir;
    const rows = (currentPlayers?.season==='2026-27' ? currentPlayers.players||[] : []).filter(p=>p.team_id===t.team_id && p.name);
    const merged = window.SLTCBBRosterProduction.join(rosterRows, rows)
-     .map(({player,stats})=>({...stats,name:player?.name||stats.name,roster:player,team_id:t.team_id}))
+     .map(({player,stats})=>({...stats,name:player?.name||stats?.name,roster:player,team_id:t.team_id,impact:playerImpact(player?.athleteId,player?.name||stats?.name)}))
      .sort((a,b)=>(b.pts??-Infinity)-(a.pts??-Infinity)||a.name.localeCompare(b.name));
    tableHost.innerHTML = playerTable(merged,true);
    if (sortKey) {
@@ -540,10 +541,13 @@ const branding=await get('data/mbb-branding.json');const color=branding?.teams?.
      if (selector) selector.value=sortKey;
    }
    production.querySelector('.victorian-production-source').textContent =
-     'Season averages from completed-game box scores · Last collection: '+when(currentPlayers?.as_of);
+     'Season averages from completed-game box scores · Last collection: '+when(currentPlayers?.as_of)+'. Impact covers verified appearances.';
    filterPlayers();
  };
  renderTeamProduction();
+ window.SLTCBBImpact?.teamSeason('men',t.team_id).then(lookup=>{
+   if(production.isConnected){playerImpact=lookup;renderTeamProduction();}
+ }).catch(()=>{});
  $('#app').querySelector('.metrics')?.after(calendarHost);
  const select=$('#opponent');
  let seriesArchive,seriesRevision=0,nextRevision=0,selectedOpponent=false,nextKey='';
@@ -682,8 +686,9 @@ const branding=await get('data/mbb-branding.json');const color=branding?.teams?.
 function playerTable(rows,teamRoster=false){
  if(!rows.length)return empty('No verified player production has been published yet.');
  const stats=[['GP','games'],[teamRoster?'PPG':'PTS','pts'],[teamRoster?'RPG':'REB','reb'],[teamRoster?'APG':'AST','ast'],[teamRoster?'SPG':'STL','stl'],[teamRoster?'BPG':'BLK','blk'],['FG%','fg'],['TS%','ts']];
+ if(teamRoster)stats.push(['Impact','impact']);
  const headings=[[teamRoster?'Player':'Player / team','name'],...stats];
- const mobileSort='<label class="slt-mobile-production-tools">Sort players <select class="slt-mobile-production-sort" aria-label="Sort player production"><option value="pts">Points</option><option value="reb">Rebounds</option><option value="ast">Assists</option><option value="stl">Steals</option><option value="blk">Blocks</option><option value="fg">Field-goal percentage</option><option value="ts">True-shooting percentage</option><option value="games">Games played</option><option value="name">Name</option></select></label>';
+ const mobileSort='<label class="slt-mobile-production-tools">Sort players <select class="slt-mobile-production-sort" aria-label="Sort player production"><option value="pts">Points</option><option value="reb">Rebounds</option><option value="ast">Assists</option><option value="stl">Steals</option><option value="blk">Blocks</option><option value="fg">Field-goal percentage</option><option value="ts">True-shooting percentage</option><option value="games">Games played</option>'+(teamRoster?'<option value="impact">RETRO Game Impact</option>':'')+'<option value="name">Name</option></select></label>';
  const playerCell = p => {
    if (!teamRoster) return '<strong>'+esc(p.name)+'</strong><br><small>'+
      (teamMap.has(p.team_id)?'<a href="'+teamURL(teamMap.get(p.team_id))+'">'+esc(teamMap.get(p.team_id).team)+'</a>':'')+'</small>';
@@ -702,8 +707,10 @@ function playerTable(rows,teamRoster=false){
  headings.map(([label,key])=>'<th scope="col" aria-sort="none"><button type="button" class="slt-sort-heading" data-sort="'+key+'" aria-label="Sort by '+label+'">'+label+' <span class="slt-sort-arrow" aria-hidden="true">↕</span></button></th>').join('')+
  '</tr></thead><tbody>'+rows.map(p=>'<tr'+(teamRoster?' data-position="'+esc(p.roster?.position)+'" data-year="'+esc(p.roster?.year)+'"':'')+ '>'+
  '<td data-label="Player">'+playerCell(p)+'</td>'+
- '<td data-label="GP">'+esc(p.games??'—')+'</td>'+
- stats.slice(1).map(([label,key])=>'<td data-label="'+label+'">'+number(p[key])+'</td>').join('')+'</tr>').join('')+
+ '<td data-label="GP"><span>'+esc(p.games??'—')+'</span></td>'+
+ stats.slice(1).map(([label,key])=>key==='impact'?
+  '<td data-label="Impact" title="'+(p.impact?p.impact.games+' verified appearances':'No verified Impact appearances')+'"><span>'+number(p.impact?.average,2)+'</span></td>':
+  '<td data-label="'+label+'"><span>'+number(p[key])+'</span></td>').join('')+'</tr>').join('')+
  '</tbody></table></div>';
 }
 // Mobile uses the same sort buttons as desktop; one shared ordering algorithm.
@@ -722,7 +729,7 @@ document.addEventListener('change',event=>{
 document.addEventListener('click',e=>{
  const button=e.target.closest('.slt-sortable-production .slt-sort-heading');if(!button)return;
  const table=button.closest('table'),body=table.tBodies[0],key=button.dataset.sort;
- const keys=['name','games','pts','reb','ast','stl','blk','fg','ts'],col=keys.indexOf(key);
+ const keys=['name','games','pts','reb','ast','stl','blk','fg','ts','impact'],col=keys.indexOf(key);
  if(col<0||!body)return;
  const ascending=table.dataset.sortKey===key?table.dataset.sortDir!=='asc':key==='name';
  const arr=[...body.rows];

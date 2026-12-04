@@ -154,6 +154,47 @@
     return impactMarkup(groups, 'professional');
   }
 
+  const seasonFeeds = new Map();
+  function loadSeason(gender) {
+    if (!['men','women'].includes(gender)) return Promise.reject(Error('Unexpected Impact edition'));
+    if (!seasonFeeds.has(gender)) {
+      seasonFeeds.set(gender, fetch('data/cbb-game-impact-' + gender + '.json', {cache:'no-cache'})
+        .then(async response => {
+          if (!response.ok) throw Error('Impact feed unavailable');
+          const doc = await response.json();
+          if (doc.gender !== gender || doc.season !== '2026-27' || doc.version !== 1) throw Error('Impact feed mismatch');
+          return doc;
+        }).catch(error => { seasonFeeds.delete(gender); throw error; }));
+    }
+    return seasonFeeds.get(gender);
+  }
+
+  async function teamSeason(gender, teamId) {
+    const doc = await loadSeason(gender), players = new Map();
+    const index = Object.keys(doc.teams).find(key => String(doc.teams[key][0]) === String(teamId));
+    if (index == null) return () => null;
+    for (const game of Object.values(doc.games)) {
+      const side = String(game.signature[0]) === index ? 'home' : String(game.signature[1]) === index ? 'away' : '';
+      if (!side) continue;
+      for (const [id, name, ...stats] of game[side]) {
+        const key = String(id), row = players.get(key) || {id:key, total:0, games:0, names:new Set()};
+        if (!/^\d+$/.test(key) || stats.length !== fields.length || !stats.every(Number.isFinite)) continue;
+        row.total += score(stats);
+        row.games++;
+        row.names.add(String(name).trim().toLowerCase());
+        players.set(key,row);
+      }
+    }
+    const names = new Map();
+    for (const row of players.values()) for (const name of row.names) {
+      names.set(name, names.has(name) && names.get(name) !== row ? null : row);
+    }
+    return (id,name) => {
+      const row = id ? players.get(String(id)) : names.get(String(name).trim().toLowerCase());
+      return row ? {average: row.total / row.games / 1000, games:row.games} : null;
+    };
+  }
+
   const desk = document.querySelector('[data-impact-team-link]');
   const team = new URLSearchParams(location.search).get('team');
   if (desk && /^(?:ncaa:)?\d+$/.test(team || '')) {
@@ -161,5 +202,5 @@
     target.searchParams.set('team', team);
     desk.href = target.href;
   }
-  window.SLTCBBImpact = {fields, score, format, details, profile, escape, gameMarkup, boxMarkup};
+  window.SLTCBBImpact = {fields, score, format, details, profile, escape, gameMarkup, boxMarkup, loadSeason, teamSeason};
 })();

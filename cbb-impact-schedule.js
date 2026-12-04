@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const {score, format, escape, profile} = window.SLTCBBImpact;
+  const {score, format, escape, profile, loadSeason} = window.SLTCBBImpact;
   const params = new URLSearchParams(location.search);
   const playerPage = document.getElementById('player-game-log');
   const gender = /ncaaw-team\.html$/.test(location.pathname) || (playerPage && params.get('gender') === 'women') ? 'women' : 'men';
@@ -15,14 +15,6 @@
   const desk = () => link('cbb-impact.html', {
     gender, ...(playerPage ? {q: playerName || ''} : {team})
   }, 'Open RETRO Game Impact');
-  const read = async () => {
-    const response = await fetch('data/cbb-game-impact-' + gender + '.json', {cache:'no-cache'});
-    if (!response.ok) throw Error('Impact feed unavailable');
-    const doc = await response.json();
-    if (doc.gender !== gender || doc.season !== '2026-27' || doc.version !== 1) throw Error('Impact feed mismatch');
-    return doc;
-  };
-
   function performances(doc) {
     let playerId = /^\d+$/.test(player || '') ? player : '';
     if (playerPage && !playerId && team && playerName) {
@@ -42,7 +34,7 @@
     for (const [id, game] of Object.entries(doc.games)) {
       for (const [index, side] of [[0, 'home'], [1, 'away']]) {
         const [teamId, name] = doc.teams[game.signature[index]];
-        if (!playerPage && teamId !== team) continue;
+        if (!playerPage && String(teamId) !== team) continue;
         const players = game[side].map(([id, name, ...stats]) => ({id, name, impact:score(stats)}));
         const person = players.find(row => row.id === playerId);
         if (playerPage && !person) continue;
@@ -60,19 +52,22 @@
     if (!rows.length) return '<p>No verified Impact entries for this schedule yet.</p>';
     const average = rows.reduce((sum,row) => sum + row.impact, 0) / rows.length;
     const high = Math.max(...rows.map(row => row.impact));
-    return '<p class="impact-schedule-season"><strong>' + format(average) + '</strong> Impact per game <span>· ' +
-      rows.length + ' covered ' + (rows.length === 1 ? 'game' : 'games') + ' · Best ' + format(high) + '</span></p>' +
-      '<p class="impact-schedule-note">' + (playerPage ? 'Season figures use verified box-score appearances.' :
-      'Team Impact is the sum of its players’ scores in verified box scores.') +
-      ' The figures cover Division I matchups with complete box scores.</p>' +
-      '<div class="impact-schedule-scroll"><table><thead><tr><th scope="col">Date</th><th scope="col">Opponent</th>' +
-      (playerPage ? '' : '<th scope="col">Impact leader</th>') +
-      '<th scope="col">Impact</th></tr></thead><tbody>' + rows.map(row =>
-        '<tr><td>' + escape(row.day.slice(5).replace('-', '/')) + '</td><td>' +
-        link('ncaam-slate.html',{gender,date:row.day,game:row.id},row.opponent) + '</td>' +
-        (playerPage ? '' : '<td>' + row.leaders.map(leader => profile(leader.id,leader.name,gender) +
-          ' ' + format(leader.impact)).join(', ') + '</td>') +
-        '<td>' + format(row.impact) + '</td></tr>').join('') + '</tbody></table></div>';
+    const list = entries => '<ol class="impact-schedule-list">' + entries.map(row => {
+      const lead = playerPage ? '' : '<small class="impact-schedule-leaders">Leader · ' +
+        row.leaders.map(leader => profile(leader.id,leader.name,gender) + ' ' + format(leader.impact)).join(', ') + '</small>';
+      return '<li class="impact-game-pill"><time datetime="' + escape(row.day) + '">' +
+        escape(row.day.slice(5).replace('-', '/')) + '</time><span class="impact-game-identity">' +
+        link('ncaam-slate.html',{gender,date:row.day,game:row.id},row.opponent) + lead +
+        '</span><strong>' + format(row.impact) + '</strong></li>';
+    }).join('') + '</ol>';
+    const newest = rows.slice().reverse();
+    return '<dl class="impact-schedule-summary"><div><dt>Impact / game</dt><dd>' + format(average) +
+      '</dd></div><div><dt>Covered games</dt><dd>' + rows.length +
+      '</dd></div><div><dt>Best game</dt><dd>' + format(high) + '</dd></div></dl>' +
+      list(newest.slice(0,6)) + (newest.length > 6 ? '<details><summary>Show ' + (newest.length-6) +
+      ' earlier games</summary>' + list(newest.slice(6)) + '</details>' : '') +
+      '<p class="impact-schedule-note">Division I games with complete box scores. ' +
+      (playerPage ? 'Averages use verified appearances.' : 'Team Impact sums player scores.') + '</p>';
   }
 
   let loaded;
@@ -81,10 +76,11 @@
     if (!schedule || schedule.querySelector('.impact-schedule')) return;
     const section = document.createElement('section');
     section.className = 'impact-schedule';
+    if (!playerPage) section.id = 'team-game-impact';
     section.innerHTML = '<header><h3>RETRO Game Impact</h3>' + desk() +
       '</header><div aria-live="polite">Loading Impact…</div>';
     schedule.append(section);
-    loaded ||= read().then(performances).catch(() => null);
+    loaded ||= loadSeason(gender).then(performances).catch(() => null);
     loaded.then(rows => {
       if (section.isConnected) section.lastElementChild.innerHTML = rows ? markup(rows) :
         '<p>Impact figures are temporarily unavailable.</p>';
