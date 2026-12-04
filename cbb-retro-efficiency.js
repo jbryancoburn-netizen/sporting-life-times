@@ -39,7 +39,7 @@ const register=(target,rows,mode,conf,coverage)=>{
 
 };
 const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a-z0-9]/g,'').replace('atlanticcoast','acc').replace('southeastern','sec');
-function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);return box.querySelector('[data-efficiency-body]');}
+function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);if(path.endsWith('-team.html')){box.dataset.cbbFormAttachment='efficiency';window.SLTCBBTeamForm?.attach(box);}return box.querySelector('[data-efficiency-body]');}
 async function run(){
  const national=path==='ncaam-rankings.html',mode=q.get('poll');
  const root=document.querySelector('[data-retro-efficiency-root]')||document.querySelector('main');if(!root)return;

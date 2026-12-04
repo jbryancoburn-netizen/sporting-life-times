@@ -30,7 +30,7 @@
     const teamRows = teams => teams.map(t => '<div class="line">' + link(t) +
       '<span>' + esc(t.conference) + '</span></div>').join('');
     const opening = field.opening.map(game => '<article class="match"><small>' + esc(game.bid) +
-      ' · ' + esc(label(game.region)) + '</small>' +
+      ' · ' + esc(label(game.region)) + ' · ' + esc(game.site?.city || 'Campus host pending') + '</small>' +
       game.teams.map(team => slotHTML({...game,teams:[team]})).join('') +
       '<small>Winner → ' + esc(label(game.region)) + ' #' + game.seed + '</small></article>').join('');
     root.innerHTML = '<header class="tournament-dek"><div class="eyebrow">2027 NCAA tournament · Women’s Division I</div>'+
@@ -47,10 +47,10 @@
       '<div><h3>Last four in</h3>'+teamRows(field.at.slice(-4))+'</div>'+
       '<div><h3>First four out</h3>'+teamRows(field.bubble.slice(0,4))+'</div></div></section>'+
       '<section class="panel" id="method"><h2>Projection methodology</h2>'+
-      '<p>Conference representatives and at-large selections use women’s RETRO and verified results. Regions are numbered until site assignments are available. Eligibility and future conference rematches still require review.</p>'+
+      '<p>Conference representatives and at-large selections use women’s RETRO and verified results. The bracket shows projected campus hosts. The NCAA awards hosting after reviewing bids. Philadelphia’s Xfinity Mobile Arena and Las Vegas’s T-Mobile Arena are the announced regional venues. Regional assignments, full overall-record eligibility, APR clearance, and future rematches remain subject to verification.</p>'+
       '<details><summary>Bracket checks</summary><ul>'+field.audit.map(a=>'<li>'+esc(a.label)+' · '+(a.pass?'Pass':'Review')+'</li>').join('')+'</ul>'+
       (field.violations.length?'<p>'+esc(field.violations.join(' '))+'</p>':'')+'</details>'+
-      '<p><a href="https://www.ncaa.org/championships/march-madness/selections-101/division-i-womens-basketball-championship/">NCAA selection and bracketing principles</a></p></section>';
+      '<p><a href="https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/d1/women/2026-27D1WBB_BasketballSelectionPrinciplesProcedures.pdf">NCAA selection and bracketing principles</a></p></section>';
     window.SLTBracketWatch.bind(root);
     document.getElementById('data-stamp').textContent = 'Women’s RETRO · ' + ratings.as_of;
   } catch (error) {
