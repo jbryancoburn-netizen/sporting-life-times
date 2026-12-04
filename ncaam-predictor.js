@@ -1,4 +1,5 @@
 (async()=>{"use strict";
+if(new URLSearchParams(location.search).get("gender")==="women")return;
 const $=id=>document.getElementById(id);
 await window.MBBLogos.ready;
 const get=async path=>{try{const r=await fetch(path,{cache:"no-store"});return r.ok?await r.json():null}catch{return null}};

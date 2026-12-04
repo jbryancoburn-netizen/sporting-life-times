@@ -55,9 +55,13 @@ function resume(teams,games,net={}){
  });
 }
 const postseasonBans={"New Haven":"https://necsports.com/news/2026/7/24/MBB_WBB_Schedule_Reveal_2627.aspx","Mercyhurst":"https://necsports.com/news/2026/7/24/MBB_WBB_Schedule_Reveal_2627.aspx","West Georgia":"https://uwgathletics.com/story.aspx?file_date=8%2F6%2F2025&filename=athletics-uwg-to-fully-join-ncaa-division-i-by-fall-2027-under-accelerated-plan","West Ga.":"https://uwgathletics.com/news/2026/6/24/general-university-cc1-1-of-west-georgia-advances-to-year-three-of-ncaa-division-i-reclassification-process.aspx","Alabama A&M":"https://aamusports.com/news/2026/5/5/general-alabama-am-university-receives-ncaa-apr-penalties.aspx","Detroit Mercy":"https://detroittitans.com/news/2026/5/4/a-statement-on-mens-basketball-apr-report.aspx"};
-function field(teams,games=[]){
- const excluded=teams.filter(t=>postseasonBans[t.team]).map(t=>({...t,source:postseasonBans[t.team]}));
- const ranked=resume(teams,games).filter(t=>!postseasonBans[t.team]).sort((a,b)=>b.selectionScore-a.selectionScore||a.team.localeCompare(b.team));
+function field(teams,games=[],{women=false}={}){
+ const womenReclassifying = new Set(["2441","2385","2698"]);
+ const banSource=t=>women?(womenReclassifying.has(String(t.team_id))?
+  (String(t.team_id)==="2698"?postseasonBans["West Georgia"]:postseasonBans["New Haven"]):null):postseasonBans[t.team];
+ const banned=t=>Boolean(banSource(t));
+ const excluded=teams.filter(banned).map(t=>({...t,source:banSource(t)}));
+ const ranked=resume(teams,games).filter(t=>!banned(t)).sort((a,b)=>b.selectionScore-a.selectionScore||a.team.localeCompare(b.team));
  const confs=[...new Set(ranked.map(t=>t.conference).filter(Boolean))];
  if(confs.length!==32)throw Error('The field needs 32 verified conference groups.');
  const auto=confs.map(c=>ranked.find(t=>t.conference===c)).sort((a,b)=>b.selectionScore-a.selectionScore);
@@ -100,7 +104,7 @@ function field(teams,games=[]){
  };
  function addCost(slot,line,r,grid){
   let cost=0;
-  if(byu(slot)&&['East','Midwest'].includes(regions[r]))cost+=10000000;
+  if(!women&&byu(slot)&&['East','Midwest'].includes(regions[r]))cost+=10000000;
   for(let j=1;j<line;j++){const prev=grid[r][j-1];if(!prev)continue;
    if(line<=4&&prev.teams.some(t=>slot.teams.some(u=>t.conference===u.conference)))cost+=slot.teams.some(t=>topCount.get(t.conference)>4)?100000:100000000;
    cost+=early(slot,prev,round(line,j));
@@ -136,6 +140,7 @@ function field(teams,games=[]){
   else if(a.conference!==b.conference&&m&&rd===1)violations.push(regions[r]+': '+a.team+' / '+b.team+' — nonconference rematch.');
  }
  const sums=grid.map(row=>row.slice(0,4).reduce((n,s)=>n+s.trueSeed,0));if(Math.max(...sums)-Math.min(...sums)>6)violations.push('Top-four seed balance exceeds six true-seed points.');
+ if(!women){
  const usage=new Map(sites.map(s=>[s.city,0]));
  const pods=[];for(const region of regions)for(const seeds of [[1,16,8,9],[4,13,5,12],[3,14,6,11],[2,15,7,10]])pods.push({region,seeds,slots:seeds.map(s=>bracket[region][s])});
  pods.sort((a,b)=>Number(b.slots.some(s=>s.opening))-Number(a.slots.some(s=>s.opening))||a.slots[0].trueSeed-b.slots[0].trueSeed);
@@ -165,6 +170,11 @@ function field(teams,games=[]){
  if(!assign(0))violations.push('Site assignment impossible under the currently modeled pod restrictions.');
  pods.forEach((pod,i)=>{const site=assignments.get(i);if(site)pod.slots.forEach(slot=>slot.site=site);});
  opening.forEach((o,i)=>{const target=Object.values(bracket).flatMap(r=>Object.values(r)).find(s=>s.teams[0].team_id===o.teams[0].team_id);Object.assign(o,{seed:target.seed,region:regions.find(r=>Object.values(bracket[r]).includes(target)),site:target.site,openingSite:i%2?'Wichita':'Dayton',openingDate:target.site?.fri?'March 17':'March 16'});});
+ }else{
+  for(const region of regions)for(const slot of Object.values(bracket[region])){
+   if(slot.opening)Object.assign(opening.find(o=>o.teams===slot.teams),{seed:slot.seed,region});
+  }
+ }
  // Audit every generated field, including lower-seed assignments, before publication.
  const flat=regions.flatMap(r=>Object.values(bracket[r]));
  const placed=flat.flatMap(s=>s.teams);
@@ -173,7 +183,7 @@ function field(teams,games=[]){
  const sameSet=(a,b)=>a.length===b.length&&new Set(a).size===a.length&&a.every(v=>b.includes(v));
  const check=(label,pass)=>({label,pass:!!pass});
  const audit=[
-  check('Known postseason-ineligible teams excluded',placed.every(t=>!postseasonBans[t.team])),
+  check('Known postseason-ineligible teams excluded',placed.every(t=>!banned(t))),
   check('76 unique teams in 64 bracket slots',placed.length===76&&flat.length===64&&sameSet(placed.map(t=>t.team_id),selected.map(t=>t.team_id))),
   check('32 automatic qualifiers and 44 at-large teams',auto.length===32&&at.length===44&&new Set(auto.map(t=>t.conference)).size===32),
   check('Four slots on each of the 16 seed lines',Array.from({length:16},(_,i)=>flat.filter(s=>s.seed===i+1).length===4).every(Boolean)),
@@ -182,7 +192,7 @@ function field(teams,games=[]){
   check('Two AQ games on seed 15; four AQ games on seed 16',actualOpening.filter(s=>s.bid==='AQ'&&s.seed===15).length===2&&actualOpening.filter(s=>s.bid==='AQ'&&s.seed===16).length===4),
   check('AQ pairings follow true seeds 65–76 in adjacent pairs',actualOpening.filter(s=>s.bid==='AQ').every(s=>{const a=s.teams.map(t=>t.trueSeed).sort((a,b)=>a-b);return a[0]>=65&&a[0]%2===1&&a[1]===a[0]+1})),
   check('All placements within one line of initial bracket slot',regions.every((r,j)=>Object.values(bracket[r]).every(s=>Math.abs(s.seed-original.get(grid[j][s.seed-1]))<=1))),
-  check('Opening Round site/date capacity and next-round turnaround',opening.every(o=>o.site&&o.openingDate===(o.site.fri?'March 17':'March 16'))&&['Dayton','Wichita'].every(city=>['March 16','March 17'].every(d=>opening.filter(o=>o.openingSite===city&&o.openingDate===d).length===3))),
+  ...(!women?[check('Opening Round site/date capacity and next-round turnaround',opening.every(o=>o.site&&o.openingDate===(o.site.fri?'March 17':'March 16'))&&['Dayton','Wichita'].every(city=>['March 16','March 17'].every(d=>opening.filter(o=>o.openingSite===city&&o.openingDate===d).length===3)))]:[]),
   check('Top-four regional true-seed totals differ by no more than six',Math.max(...sums)-Math.min(...sums)<=6),
   check('No detected conference separation or known rematch conflicts',violations.length===0)
  ];

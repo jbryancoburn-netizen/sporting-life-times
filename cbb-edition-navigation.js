@@ -46,17 +46,17 @@
       'Teams': 'college-basketball.html' + suffix + (women ? '#wbb-teams' : '#teams'),
       'Conferences': (women ? 'ncaaw' : 'ncaam') + '-conference.html' + suffix,
       'Rankings': 'ncaam-rankings.html' + suffix + '&poll=retro',
-      'Brackets': women ? null : 'ncaam-tournament.html' + suffix,
-      'Players': women ? 'cbb-stats.html' + suffix : 'ncaam-players.html' + suffix,
+      'Brackets': 'ncaam-tournament.html' + suffix,
+      'Players': 'ncaam-players.html' + suffix,
       'RETRO': 'retro-intelligence.html' + suffix,
       'News': 'ncaam.html' + suffix,
       '247Sports': 'ncaam.html' + suffix + '#cbb-247-title',
       'Player statistics': 'cbb-stats.html' + suffix,
       'RETRO Game Impact': 'cbb-impact.html' + suffix,
       'Peegs Champions League': women ? null : 'cbb-peegs.html',
-      'Forecast Ledger': women ? null : 'retro-forecast-ledger.html',
-      'RETRO rating methodology': women ? null : 'ncaam-elo.html?gender=men',
-      'Matchup Lab': women ? null : 'ncaam-predictor.html' + suffix,
+      'Forecast Ledger': 'retro-forecast-ledger.html' + suffix,
+      'RETRO rating methodology': women ? 'retro-intelligence.html?gender=women#methodology' : 'ncaam-elo.html?gender=men',
+      'Matchup Lab': 'ncaam-predictor.html' + suffix,
       'Preseason Lab': women ? null : 'ncaam-preseason-lab.html',
       'Conference championship projections': 'cbb-conference-championship.html' + suffix,
       'History': 'ncaam-history.html' + suffix,
@@ -98,13 +98,15 @@
     }
 
     const supportedPages = ['retro-intelligence.html', 'cbb-impact.html', 'cbb-stats.html',
-      'cbb-conference-championship.html', 'ncaam-history.html', 'ncaam-rivalry.html'];
+      'cbb-conference-championship.html', 'ncaam-history.html', 'ncaam-rivalry.html',
+      'ncaam-predictor.html', 'retro-forecast-ledger.html'];
     const url = new URL(supportedPages.includes(page) ? page : target, location.href);
     url.searchParams.set('gender', edition);
     if (page === 'retro-intelligence.html' && query.has('metric')) {
       url.searchParams.set('metric', query.get('metric'));
     }
-    const filters = section === 'Scores' ? ['date', 'day', 'view']
+    const filters = page === 'cbb-stats.html' ? ['view', 'stat', 'min', 'q']
+      : section === 'Scores' ? ['date', 'day', 'view']
       : section === 'Conferences' ? ['conference'] : section === 'Rankings' ? ['poll'] : [];
     for (const filter of filters) {
       if (!query.has(filter)) continue;
@@ -190,7 +192,7 @@
       const group = element('section');
       group.append(element('h3', 'Division ' + ['I', 'II', 'III'][level - 1] + ' · ' + (edition === 'men' ? 'Men' : 'Women')));
       for (const [label, href] of Object.entries(destinations(level, edition))) {
-        group.append(link(displayLabel(label), href));
+        if (href || label !== 'Peegs Champions League') group.append(link(displayLabel(label), href));
       }
       columns.append(group);
     }

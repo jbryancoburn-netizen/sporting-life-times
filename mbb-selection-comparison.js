@@ -1,6 +1,6 @@
 /* MBB conference and selection comparison, independent of Elo publication. */
 (()=>{'use strict';
-if(!['conference','tournament'].includes(document.body.dataset.page))return;
+if(new URLSearchParams(location.search).get('gender')==='women'||!['conference','tournament'].includes(document.body.dataset.page))return;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fetchJSON=async p=>{try{const r=await fetch(p,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
 const getId=g=>[g.home_id||g.home,g.away_id||g.away];

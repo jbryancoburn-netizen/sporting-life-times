@@ -68,6 +68,18 @@ try{
  }
  if(!selected){failure('Conference not found in the women’s 2026–27 registry.');return;}
  const c=selected,{items,played,compare}=ordered(c),leader=items[0];
+ const seeds=new Map();
+ try {
+  const bracket=MBBEngine.field(rankings,MBBEngine.verifiedGames(model),{women:true});
+  for(const [region,slots] of Object.entries(bracket.bracket)){
+   for(const slot of Object.values(slots)){
+    const number=bracket.regions.indexOf(region)+1;
+    for(const team of slot.teams)seeds.set(String(team.team_id),'#'+slot.seed+' · Region '+number);
+   }
+  }
+ }catch(error){console.warn('Women’s conference bracket projection unavailable',error);}
+ const bracketURL='ncaam-tournament.html?gender=women';
+
  const gb=t=>!played?'—':(cw(leader)-cw(t)+cl(t)-cl(leader))/2;
  const table='<div class="conference-ledger-scroll"><table class="conference-ledger">'+
  '<colgroup><col class="ledger-place-col"><col class="ledger-team-col"><col class="ledger-conf-col">'+
@@ -92,9 +104,9 @@ try{
    '<td class="ledger-streak">'+streak(t)+'</td>'+
    '<td class="ledger-retro"><span class="ledger-retro-value">'+elo(t)+'</span>'+
    '<span class="ledger-retro-rank">('+(retroTies.get(n(t.rank))>1?'T-':'')+rank.replace('#','')+')</span></td>'+
-   '<td class="ledger-projection">—</td></tr>';
+   '<td class="ledger-projection">'+(seeds.has(String(t.team_id))?'<a href="'+bracketURL+'">'+esc(seeds.get(String(t.team_id)))+'</a>':seeds.size?'Outside field':'—')+'</td></tr>';
  }).join('')+'</tbody></table></div>'+
- '<p class="note victorian-seed-note">*Conference record determines the order once league play begins. Overall record breaks conference ties and sets the order before league play. RETRO breaks equal records. GB = conference games behind the leader. Streak includes verified women’s Division I finals only. Projected NCAA seeds are withheld until a validated women’s tournament projection is published.</p>';
+ '<p class="note victorian-seed-note">*Conference record determines the order once league play begins. Overall record breaks conference ties and sets the order before league play. RETRO breaks equal records. GB = conference games behind the leader. Streak includes verified women’s Division I finals only. Projected NCAA seeds come from <a href="'+bracketURL+'">Women’s Bracket Watch</a>.</p>';
   const gameMap=new Map(),memberIds=new Set(items.map(t=>String(t.team_id)));
  for(const [id,school] of Object.entries(master.teams||{})){if(!memberIds.has(String(id)))continue;
   for(const g of school.games||[]){if(!/^\d+$/.test(String(g.id||'')))continue;

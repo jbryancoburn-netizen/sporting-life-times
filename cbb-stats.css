@@ -56,3 +56,43 @@ th[aria-sort] button { color: var(--red); }
 .pagination { display: flex; justify-content: center; align-items: center; gap: .7rem; padding: .7rem 0; }
 small { color: var(--muted); }
 details p { max-width: 82ch; }
+
+/* Match the shared Player Leaders cards while keeping the register’s full stat set. */
+#leaderboard.stats-player-board {
+  border: 0;
+  overflow: visible;
+}
+.stats-player-list { font-family: Inter, system-ui, sans-serif; }
+.stats-player-list .player-pill {
+  grid-template-columns: 34px 54px minmax(120px, 1fr) minmax(0, 3.2fr) 35px;
+}
+.stats-player-list .player-pill-rank {
+  width: 33px;
+  font-size: 10px;
+}
+.stats-player-list .player-pill-stats {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(38px, 1fr));
+}
+.stats-player-list .player-pill-school a,
+.stats-player-list .player-pill-name a { color: inherit; }
+.stats-player-list .pick {
+  border-radius: 50%;
+  justify-self: end;
+  font-weight: 750;
+}
+@media (max-width: 900px) {
+  .stats-player-list .player-pill {
+    grid-template-columns: 34px 52px minmax(0, 1fr) 35px;
+  }
+  .stats-player-list .player-pill-stats {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid #cad8e4;
+    padding-top: 3px;
+  }
+  .stats-player-list .pick {
+    grid-column: 4;
+    grid-row: 1;
+  }
+}

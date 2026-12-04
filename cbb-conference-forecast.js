@@ -94,8 +94,48 @@ async function mount(){
  const rows=project(teams,games);
  const provisional=games.filter(g=>!g.explicit).length;
  const name=t=>'<a href="'+prefix+'-team.html?team='+encodeURIComponent(t.team_id)+'">'+esc(t.team)+'</a>';
- const table='<div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Projected place*</th><th>Team</th><th>Actual</th><th>Projected W–L</th><th>80% likely record range</th><th>Expected wins</th><th>Avg. finish</th><th>0–1 loss chance</th><th>Favorite-pick record</th><th>Title chance</th><th>Top 4 chance</th><th>Remaining</th></tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(i+1)+'</td><td>'+name(t)+'</td><td>'+rec(n(t.conference_wins),n(t.conference_losses))+'</td><td>'+rec(t.projectedWins,t.projectedLosses)+'</td><td>'+rec(t.low,t.total-t.low)+' to '+rec(t.high,t.total-t.high)+'</td><td>'+t.ew.toFixed(1)+'</td><td>'+t.avgPlace.toFixed(1)+'</td><td>'+(100*t.oneLoss/N).toFixed(1)+'%</td><td>'+rec(t.w,t.l)+'</td><td>'+(100*t.title/N).toFixed(1)+'%</td><td>'+(100*t.top/N).toFixed(1)+'%</td><td>'+t.remaining+'</td></tr>').join('')+'</tbody></table></div>';
- host.innerHTML='<div class="panel-head"><div><div class="eyebrow">The regular-season race · RETRO '+esc(model.as_of)+'</div><h2>Projected Conference Standings</h2></div></div><p><strong>Projected leader: '+name(rows[0])+'</strong> · '+games.length+' remaining fixtures · 25,000 simulations</p>'+table+'<p class="note">*Order by average simulated finishing position. Projected W–L is the feasible integer outcome closest to expected wins across the whole league, assigning one winner and one loser per fixture. The likely range is the middle 80% of simulated win totals (discrete percentiles). Favorite-pick records are shown separately and are not season expectations. Title and top-four odds include ties; average finish splits tied positions. No official tiebreakers or historical probability recalibration applied. '+provisional+' fixtures inferred from same-conference, non-neutral December–March schedules; provisional, not official league certification. '+missing+' missing school files; '+conflicts.size+' conflicting fixtures withheld; '+excluded+' excluded schedule entries (including duplicate source entries). Unknown venues receive no home edge. Incomplete calendars may understate final records.</p><details><summary>Game-by-game conference predictions</summary><div style="overflow-x:auto"><table class="conference-ledger"><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Predicted winner</th><th>Win chance</th><th>League status</th></tr></thead><tbody>'+games.map(g=>'<tr><td>'+esc(g.date)+'</td><td>'+name(byId.get(g.away))+'</td><td>'+name(byId.get(g.home))+'</td><td>'+name(byId.get(g.p>=.5?g.home:g.away))+'</td><td>'+(100*Math.max(g.p,1-g.p)).toFixed(1)+'%</td><td>'+(g.explicit?'Source flagged':'Inferred')+'</td></tr>').join('')+'</tbody></table></div></details>';
+ const crest=t=>(women?window.MBBLogos?.byESPN(t.team_id,'small',t.team):window.MBBLogos?.byNCAA(t.team_id,'small',t.team))||'';
+ const percentage=value=>(100*value/N).toFixed(1)+'%';
+ const odds=value=>'<div class="conference-forecast-odds"><strong>'+percentage(value)+'</strong>'+
+  '<span class="conference-forecast-track" aria-hidden="true"><i style="width:'+percentage(value)+'"></i></span></div>';
+ const headings=['Place','Team','Current','Projected','80% record range','Title chance','Top four'];
+ const table='<div class="conference-forecast-scroll" tabindex="0" role="region" aria-label="Projected standings table">'+
+  '<table class="conference-forecast-table"><thead><tr>'+headings.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead><tbody>'+
+  rows.map((t,i)=>'<tr><td><span class="conference-forecast-rank">'+(i+1)+'</span></td>'+
+   '<th scope="row"><span class="conference-forecast-school">'+crest(t)+name(t)+'</span></th>'+
+   '<td>'+rec(n(t.conference_wins),n(t.conference_losses))+'</td>'+
+   '<td><strong class="conference-forecast-record">'+rec(t.projectedWins,t.projectedLosses)+'</strong></td>'+
+   '<td>'+rec(t.low,t.total-t.low)+' to '+rec(t.high,t.total-t.high)+'</td>'+
+   '<td>'+odds(t.title)+'</td><td>'+odds(t.top)+'</td></tr>').join('')+'</tbody></table></div>';
+ const detailTable=(headers,body)=>'<div class="conference-forecast-scroll" tabindex="0" role="region" aria-label="Forecast details table">'+
+  '<table class="conference-forecast-table"><thead><tr>'+headers.map(label=>'<th scope="col">'+label+'</th>').join('')+
+  '</tr></thead><tbody>'+body+'</tbody></table></div>';
+ const more=detailTable(['Team','Expected wins','Avg. finish','0–1 loss chance','Favorite-pick record','Games left'],
+  rows.map(t=>'<tr><th scope="row">'+name(t)+'</th><td>'+t.ew.toFixed(1)+'</td><td>'+t.avgPlace.toFixed(1)+
+   '</td><td>'+percentage(t.oneLoss)+'</td><td>'+rec(t.w,t.l)+'</td><td>'+t.remaining+'</td></tr>').join(''));
+ const predictions=detailTable(['Date','Away','Home','Predicted winner','Win chance','League status'],
+  games.map(g=>'<tr><td>'+esc(g.date)+'</td><td>'+name(byId.get(g.away))+'</td><td>'+name(byId.get(g.home))+
+   '</td><td>'+name(byId.get(g.p>=.5?g.home:g.away))+'</td><td>'+(100*Math.max(g.p,1-g.p)).toFixed(1)+
+   '%</td><td>'+(g.explicit?'Source flagged':'Inferred')+'</td></tr>').join(''));
+ const openDetails=[...host.querySelectorAll('details')].map(details=>details.open);
+ const scrollPositions=[...host.querySelectorAll('.conference-forecast-scroll')].map(table=>table.scrollLeft);
+ if(host.contains(document.activeElement)){lastHost=host;lastAt=Date.now();return;}
+ host.innerHTML='<div class="panel-head"><div><div class="eyebrow">Regular season · RETRO '+esc(model.as_of)+
+  '</div><h2>Projected Conference Standings</h2></div></div>'+
+  '<div class="conference-forecast-summary"><div class="conference-forecast-leader">'+crest(rows[0])+
+  '<div><span>Projected leader</span><strong>'+name(rows[0])+'</strong></div></div>'+
+  '<dl><div><dt>Projected record</dt><dd>'+rec(rows[0].projectedWins,rows[0].projectedLosses)+
+  '</dd></div><div><dt>Title chance</dt><dd>'+percentage(rows[0].title)+
+  '</dd></div><div><dt>League games left</dt><dd>'+games.length+'</dd></div></dl></div>'+table+
+  '<p class="conference-forecast-note">Ordered by average finish across '+N.toLocaleString('en-US')+
+  ' simulations. Title and top-four chances include ties.</p>'+
+  '<details><summary>More team projections</summary>'+more+'</details>'+
+  '<details><summary>Game-by-game conference predictions</summary>'+predictions+'</details>'+
+  '<details><summary>Method and schedule coverage</summary><p class="conference-forecast-note">Projected records are balanced across the league with one winner and one loser per fixture. The range shows the middle 80% of simulated win totals. Favorite-pick records use the most likely winner in each game. Average finish splits tied positions. Official tiebreakers and historical probability recalibration are outside this model. '+
+  provisional+' fixtures use inferred conference status. '+missing+' school files missing, '+conflicts.size+
+  ' conflicting fixtures withheld, and '+excluded+' schedule entries excluded, including duplicate source entries. Unknown venues receive zero home-court adjustment. Incomplete calendars may understate final records.</p></details>';
+ host.querySelectorAll('details').forEach((details,i)=>{details.open=Boolean(openDetails[i]);});
+ host.querySelectorAll('.conference-forecast-scroll').forEach((table,i)=>{table.scrollLeft=scrollPositions[i]||0;});
  lastHost=host;lastAt=Date.now();
  }catch(e){host.innerHTML='<h2>RETRO Projected Conference Standings</h2><p class="note">Forecast unavailable: '+esc(e.message)+'</p>';lastHost=host;lastAt=Date.now()}
  finally{running=false}
