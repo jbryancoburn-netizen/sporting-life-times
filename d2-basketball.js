@@ -51,7 +51,7 @@ function mount(){
   main.insertAdjacentHTML('afterbegin','<section class="chronicle-nameplate"><h1>The Hardwood Chronicle</h1><p>'+edition+' Division II Basketball</p></section><section class="cbb-front-edition" data-d2-news data-chronicle-wire aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">The Leading Stories</h2><span class="slt-front-status chronicle-news-stamp" role="status">Opening the news desk…</span></div><div class="slt-front-grid chronicle-news-content" aria-live="polite"><p>Checking current verified reports…</p></div></section><section class="chronicle-desks" aria-labelledby="chronicle-desks-title"><h2 id="chronicle-desks-title">Basketball Desks</h2><div class="chronicle-desk-grid"><section><h3>Games &amp; Teams</h3><a href="'+route('ledger')+'">Daily Ledger</a><a href="'+route('conferences')+'">Conference Standings</a><a href="'+route('teams')+'">Team Directory</a></section><section><h3>RETRO &amp; Statistics</h3><a href="'+route('retro')+'">RETRO Rankings</a><a href="'+route('matchup')+'">Matchup Lab</a></section><section><h3>Sources &amp; Records</h3><a href="'+route('sources')+'">Sources and Coverage</a></section></div></section>');
  }
 }
-const state={data:null,teams:new Map(),form:null,ranks:new Map()};
+const state={data:null,teams:new Map(),form:null,ranks:new Map(),watermarks:new Map()};
 const link=t=>'d2-team.html?gender='+encodeURIComponent(gender)+'&team='+encodeURIComponent(t.id);
 const name=t=>esc(t?.name||t?.id||'Unknown school');
 const gameLink=g=>'d2-game.html?gender='+encodeURIComponent(gender)+'&game='+encodeURIComponent(g.id);
@@ -62,8 +62,10 @@ const label=t=>t?.conference||'Conference unverified';
 const memberBadge=t=>t?.not_eligible_for_dii_elo?'<small class="member-tag" title="'+esc(t.membership_status||t.membership_note||'Not eligible for 2026–27 DII Elo')+'">NOT IN 2026–27 DII ELO</small>':'';
 const color=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#274c5e';
 // The crest and its glass/rings are only for the clickable foreground button.
-// A schedule crest can be a precomposed image. Only allow raw NCAA art here.
+// Use separately reviewed school art, never assume a foreground crest is raw.
 function rawD2Watermark(t){
+ const reviewed=state.watermarks.get(String(t?.id||''));
+ if(reviewed)return reviewed;
  const patched=String(t?.schedule_logo||'');
  if(/^https:\/\/(?:www\.ncaa\.com\/sites\/default\/files\/images\/logos\/schools\/bgl|ncaa-api\.henrygd\.me\/logo)\/[a-z0-9-]+\.svg$/i.test(patched))return patched;
  const slug=String(t?.slug||'');
@@ -506,10 +508,14 @@ function renderGame(d){
  '<p class="muted">Published ledger updated '+esc(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'at an unknown time')+'. Refresh to check for newly published results. This page does not represent real-time play-by-play.</p></section>';
 }
 async function init(){try{const [res,logoRepairs]=await Promise.all([fetch('data/d2-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
-    .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');for(const school of d.teams||[]){
+    .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');state.watermarks.clear();for(const school of d.teams||[]){
  const repair=logoRepairs?.d2?.[school.id];
  if((repair?.school===school.name||repair?.aliases?.includes(school.name))&&/^https:\/\//.test(repair.url||'')){
    school.schedule_logo=repair.url;
+   // A manually reviewed watermark must come from the school's cited origin.
+   const art=String(repair.watermark_url||'');
+   if(/^https:\/\/[a-z0-9.-]+\/[a-z0-9_./%-]+\.(?:png|webp|svg)$/i.test(art)&&
+     art.split('/')[2]===String(repair.source||'').split('/')[2])state.watermarks.set(String(school.id),art);
    if(/^https:\/\//.test(repair.backup||''))school.schedule_logo_backup=repair.backup;
  }
 }state.data=d;state.teams=new Map((d.teams||[]).map(t=>[String(t.id),t]));state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conference-board'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target)target.innerHTML='<div class="note">'+esc(e.message)+'</div>';}}
