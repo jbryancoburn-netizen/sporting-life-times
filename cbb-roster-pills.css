@@ -44,8 +44,10 @@
   display:block;margin-top:3px;color:#475569;font-size:.69rem;
 }
 #team-player-production-table .mbb-player-image-wrap{
-  display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;flex:0 0 39px;
-  width:39px;min-width:39px;height:41px;margin:0;border-radius:50%;background:#e2ecf6;border:1px solid #b9c9da;
+  display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  flex:0 0 var(--roster-portrait-width,52px);width:var(--roster-portrait-width,52px);
+  min-width:var(--roster-portrait-width,52px);height:var(--roster-portrait-height,64px);
+  margin:0;border-radius:13px;background:#e2ecf6;border:1px solid #b9c9da;
 }
 #team-player-production-table .mbb-player-photo{
   position:absolute;inset:0;z-index:1;width:100%;height:100%;min-width:0;margin:0;object-fit:contain;object-position:center bottom;
@@ -74,6 +76,7 @@
   min-height:36px;border:1px solid #becbd8;border-radius:12px;background:#f8fafc;color:#17263a;
 }
 @media(max-width:720px){
+  #team-player-production-table{--roster-portrait-width:50px;--roster-portrait-height:60px}
   #team-player-production-table .roster-table-wrap{overflow:visible}
   #team-player-production-table .slt-mobile-production-tools{display:block;margin:5px 0 8px;font-size:.75rem}
   #team-player-production-table .slt-sortable-production{display:block;min-width:0}
