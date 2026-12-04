@@ -123,3 +123,30 @@
     background: #f6f8fb;
   }
 }
+
+#retro-conference-forecast .conference-forecast-table { border-collapse: separate; border-spacing: 0 5px; }
+#retro-conference-forecast .conference-forecast-table tbody :is(td,th) { background: #f2f6fa; border: 0; }
+#retro-conference-forecast .conference-forecast-table tbody td:first-child { border-radius: 14px 0 0 14px; }
+#retro-conference-forecast .conference-forecast-table tbody td:last-child { border-radius: 0 14px 14px 0; }
+#retro-conference-forecast .conference-forecast-record { border-radius: 999px; }
+#retro-conference-forecast .conference-forecast-locked { color: #3d5267; background: #e3ebf3; }
+#retro-conference-forecast .conference-forecast-live { color: #fff; background: #263e5a; }
+.ae-tournament,.slt-impact-register { min-width:0; font-family:Inter,system-ui,sans-serif; }
+.ae-tournament-dates{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+.ae-tournament-dates span{padding:4px 8px;border-radius:999px;background:#eaf1f8;font-size:.77rem}
+.ae-tournament-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ae-tournament-game{background:#f2f6fa;border:1px solid #d9e4ef;border-radius:14px;padding:4px 6px}
+.ae-tournament-slot{display:grid;grid-template-columns:28px auto minmax(0,1fr) auto;gap:5px;align-items:center;padding:3px 0;font-size:.79rem}
+.ae-tournament-slot + .ae-tournament-slot{border-top:1px solid #d9e4ef}
+.ae-tournament-slot .mbb-mark{--mbb-size:22px}
+.ae-tournament-slot .conference-forecast-rank{padding:2px 4px;text-align:center}
+.conference-impact-pills .player-pill{min-height:49px;grid-template-columns:28px 38px minmax(0,1.1fr) minmax(0,1fr);border-radius:15px}
+.conference-impact-pills .player-pill-crest .mbb-mark{--mbb-size:34px}
+.conference-impact-pills .player-pill-identity small{font-size:10px;color:#475569}
+.slt-impact-register>p,.slt-impact-register>.player-pill-toolbar{margin:5px 0;font-size:.77rem}
+@media(max-width:600px){
+ .ae-tournament-grid{grid-template-columns:1fr}
+ .conference-impact-pills .player-pill{grid-template-columns:28px 38px minmax(0,1fr)}
+ .conference-impact-pills .player-pill-stats{grid-column:1/-1}
+}
+.conference-forecast-lock-chance{display:block;margin-top:2px;color:#475569;font-size:.69rem}

@@ -14,7 +14,7 @@ const positionKey = position => {
 };
 async function mount(host, members, gender, espnIds) {
  const {score, format, escape} = window.SLTCBBImpact;
- host.innerHTML = '<section class="panel slt-impact-register"><h2>RETRO Game Impact by Position</h2><p role="status">Loading conference box scores and roster positions…</p></section>';
+ host.innerHTML = '<section class="panel slt-impact-register"><h2>RETRO Game Impact by Player</h2><p role="status">Loading conference box scores and roster positions…</p></section>';
  const status = host.querySelector('[role=status]');
  const women = gender === 'women';
  const rosters = women ? get('data/ncaaw-rosters-2026-27.json').then(doc => members.map(t => doc?.teams?.[t.team_id])) :
@@ -63,16 +63,34 @@ async function mount(host, members, gender, espnIds) {
  const positions = [...new Set(rows.map(row => row.position))].sort();
  const teamURL = row => (women?'ncaaw':'ncaam')+'-team.html?team='+encodeURIComponent(row.team);
  const playerURL = row => 'cbb-player.html?'+new URLSearchParams({player:row.id, season:'2027',gender,name:row.name,team:row.team});
- status.textContent = rows.length+' players with verified box scores. League members only. Impact per game uses all available games, including nonconference play.';
- status.insertAdjacentHTML('afterend','<label>Position <select><option value="">All positions</option>'+positions.map(p=>'<option>'+escape(p)+'</option>').join('')+'</select></label>'+
-  '<div class="table-wrap"><table><thead><tr><th scope="col">Place</th><th scope="col">Player / School</th><th scope="col">Position</th><th scope="col">GP</th><th scope="col">Impact / G</th><th scope="col">Total</th></tr></thead><tbody></tbody></table></div>');
- const select=host.querySelector('select'), body=host.querySelector('tbody');
+ const schoolIdentity = row => {
+  const logos=window.MBBLogos;
+  const espn=women?row.team:espnIds?.get(row.team);
+  const color=logos?.colorForESPN(espn)?.primary;
+  return {crest:(women?logos?.byESPN(row.team,'small',row.school):logos?.byNCAA(row.team,'small',row.school))||'',
+    color:/^#[0-9a-f]{6}$/i.test(color||'')?color:'#446581'};
+ };
+ status.textContent = rows.length+' league players with verified box scores. Averages include nonconference games.';
+ status.insertAdjacentHTML('afterend','<div class="player-pill-toolbar"><label>Position <select><option value="">All positions</option>'+
+  positions.map(p=>'<option>'+escape(p)+'</option>').join('')+
+  '</select></label></div><ol class="player-pill-list conference-impact-pills" aria-label="Conference player Impact"></ol>');
+ const select=host.querySelector('select'), body=host.querySelector('ol');
  const render = () => {
-  body.innerHTML=rows.filter(row=>!select.value || row.position===select.value).slice(0,25).map((r,i)=>
-   '<tr><td>'+(i+1)+'</td><td><a href="'+escape(playerURL(r))+'">'+escape(r.name)+'</a><small><a href="'+teamURL(r)+'">'+escape(r.school)+'</a></small></td><td>'+escape(r.position)+'</td><td>'+r.games+'</td><td><strong>'+format(average(r))+'</strong></td><td>'+format(r.total)+'</td></tr>').join('');
+  body.innerHTML=rows.filter(row=>!select.value || row.position===select.value).slice(0,25).map((r,i)=>{
+   const {crest,color}=schoolIdentity(r);
+   return '<li class="player-pill" style="--player-school:'+color+'">'+
+    '<span class="player-pill-rank" aria-label="Rank '+(i+1)+'">'+(i+1)+'</span>'+
+    '<a href="'+teamURL(r)+'" class="player-pill-crest" aria-label="'+escape(r.school)+'">'+crest+'</a>'+
+    '<div class="player-pill-identity"><a class="player-pill-name" href="'+escape(playerURL(r))+'">'+escape(r.name)+'</a>'+
+    '<a class="player-pill-school" href="'+teamURL(r)+'">'+escape(r.school)+'</a><small>'+escape(r.position)+'</small></div>'+
+    '<dl class="player-pill-stats"><div><dt>GP</dt><dd>'+r.games+'</dd></div>'+
+    '<div class="player-pill-active-stat"><dt>Impact / G</dt><dd>'+format(average(r))+'</dd></div>'+
+    '<div><dt>Total</dt><dd>'+format(r.total)+'</dd></div></dl></li>';
+  }).join('');
  };
  select.addEventListener('change',render);
  render();
+ window.MBBLogos?.ready?.then(()=>{if(host.isConnected)render();}).catch(()=>{});
 }
-window.SLTConferenceImpact = {mount};
+window.SLTCBBConferenceImpact = {mount};
 })();
