@@ -1,0 +1,25 @@
+.desk-game-box,.desk-section-jump{font:500 .86rem/1.35 Inter,system-ui,sans-serif;color:#17263a}
+.desk-game-box{display:grid;gap:.45rem;min-width:0;text-align:start}
+.desk-box-section{min-width:0;border:1px solid #d7e2ed;border-radius:16px;background:#f5f8fc}
+.desk-box-section summary,.desk-section-jump summary{cursor:pointer;font-weight:750;padding:.65rem .85rem}
+.desk-box-section[open]>summary{border-bottom:1px solid #d7e2ed}
+.desk-box-content{display:grid;gap:.4rem;padding:.55rem}
+.desk-box-content h3,.desk-box-content p{margin:.15rem 0}
+.desk-box-content label{display:inline-flex;align-items:center;gap:.35rem;margin:0 .6rem .45rem 0;font-size:.76rem;font-weight:700}
+.desk-box-content select{width:auto;max-width:100%;min-height:32px;padding:.2rem .45rem;border:1px solid #a9bbcb;border-radius:9px;color:#17263a;background:white;text-transform:none;font:inherit}
+.desk-box-content ul{display:grid;gap:.35rem;list-style:none;margin:0;padding:0}
+.desk-box-player{display:grid;grid-template-columns:minmax(7rem,1fr) minmax(0,3fr);gap:.4rem;align-items:center;padding:.45rem .55rem;border:1px solid #dce6ef;border-inline-start:3px solid var(--team,#456582);border-radius:13px;background:white}
+.desk-box-player>strong{overflow-wrap:anywhere}
+.desk-stat-pills{display:flex;flex-wrap:wrap;gap:.25rem}
+.desk-stat-pill{display:inline-flex;align-items:baseline;gap:.25rem;padding:.2rem .42rem;border-radius:999px;background:#eaf1f8;color:#17263a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.desk-stat-pill>span{color:#405672;font-size:.66rem;font-weight:750}
+.desk-stat-pill>strong{font-size:.78rem}
+.desk-section-jump{position:fixed;inset:auto max(.65rem,env(safe-area-inset-right)) max(.65rem,env(safe-area-inset-bottom)) auto;z-index:1000;max-width:calc(100vw - 1.3rem);border-radius:18px;color:#fff;background:#172c43;box-shadow:0 3px 16px #10253a38}
+.desk-section-jump summary{min-height:44px;box-sizing:border-box}
+.desk-section-jump nav{position:absolute;inset:auto 0 calc(100% + .35rem) auto;width:max-content;min-width:100%;max-width:calc(100vw - 1.3rem);max-height:65vh;overflow:auto;padding:.3rem;border:1px solid #c7d5e4;border-radius:15px;background:#fff;box-shadow:0 3px 16px #10253a38}
+.desk-section-jump a{display:block;padding:.6rem .75rem;border-radius:10px;color:#172c43;text-decoration:none;font-weight:700}
+.desk-section-jump a[hidden]{display:none}
+.desk-section-jump a:is(:hover,:focus-visible){background:#eaf1f8}
+:is(#full-season-schedule,#team-player-production,#roster,#team-game-impact,#retro-efficiency-panel,#team-recent-meetings,#team-series){scroll-margin-top:5rem}
+body:has(.desk-section-jump){padding-bottom:3.6rem}
+@media(max-width:550px){.desk-box-player{grid-template-columns:1fr}}

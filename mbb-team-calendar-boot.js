@@ -576,6 +576,11 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
  }).length;
  const method=data.verified_from_school?'Official university athletics calendar':data.verified_by_opponents?'Opponent universities confirmed these games; partial coverage':'Published schedule feed; official verification pending';
  const source=/^https:\/\/[^\s"'<>]+$/.test(data.source_url||'')&&!/espn\.com|realgm\.com|wikipedia\.org/i.test(data.source_url)?'<a href="'+escape(data.source_url)+'" target="_blank" rel="noopener">School athletics source ↗</a>':'';
+ const openDetails=new Map([...host.querySelectorAll('.victorian-completed-game')].flatMap(row=>{
+  const detail=row.nextElementSibling;
+  return detail?.dataset.loaded&&row.querySelector('.victorian-stat-toggle')?.getAttribute('aria-expanded')==='true'
+    ? [[row.dataset.statId,detail]] : [];
+ }));
  const savedSearch=host.querySelector('#calendar-opponent')?.value||'';
  const savedView=host.querySelector('#calendar-view')?.value||'all';
  host.innerHTML='<section class="panel victorian-team-calendar" id="full-season-schedule"><div class="panel-head"><h2>2026–2027 Schedule</h2></div>'+'<div class="calendar-controls"><label>Opponent <input id="calendar-opponent" class="input" type="search" placeholder="Find an opponent…"></label><label>Show <select id="calendar-view"><option value="all">All games</option><option value="upcoming">Upcoming games</option><option value="final">Finals</option><option value="exhibition">Exhibitions</option></select></label><span id="calendar-count" class="note" aria-live="polite"></span></div><div class="table-wrap"><table class="mbb-schedule-table"><thead><tr><th>Date</th><th>Matchup</th><th>Arena / City</th><th>Tipoff (school listing)</th><th>TV / Stream</th><th>Opp. pregame RETRO</th><th>Result</th></tr></thead><tbody>'+cells+'</tbody></table></div></section>';
@@ -583,53 +588,27 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
  search.value=savedSearch;view.value=savedView;
  const filter=()=>{let shown=0,lastMonth='';for(const row of host.querySelectorAll('#full-season-schedule > .table-wrap > .mbb-schedule-table > tbody > tr[data-cbb-forecast-id]')){row.hidden=!(row.dataset.opponent.includes(search.value.toLowerCase().trim())&&(view.value==='all'||(view.value==='exhibition'?row.dataset.exhibition==='true':row.dataset.calendarState===view.value)));if(!row.hidden){shown++;const heading=row.querySelector('.sched-month');if(heading){heading.hidden=heading.textContent===lastMonth;lastMonth=heading.textContent;}}const detail=row.nextElementSibling;if(detail?.classList.contains('victorian-stat-detail'))detail.hidden=row.hidden||row.querySelector('.victorian-stat-toggle')?.getAttribute('aria-expanded')!=='true';const forecast=detail?.classList.contains('victorian-stat-detail')?detail.nextElementSibling:detail;if(forecast?.classList.contains('cbb-schedule-forecast-row'))forecast.hidden=row.hidden;}host.querySelector('#calendar-count').textContent=shown+' of '+games.length+' games';};
  if(host.querySelector('.victorian-completed-game')){
-  const statTable=(heading,entries)=>'<div class="victorian-stat-block"><h3>'+escape(heading)+'</h3><table><tbody>'+entries.map(([label,values])=>'<tr><th>'+escape(label)+'</th>'+values.map(v=>'<td>'+escape(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   host.querySelectorAll('.victorian-completed-game').forEach(row=>{
-   const button=row.querySelector('.victorian-stat-toggle'),detail=row.nextElementSibling;
+   const button=row.querySelector('.victorian-stat-toggle');
+   let detail=row.nextElementSibling;
+   const previous=openDetails.get(row.dataset.statId);
+   if(previous){
+    detail.replaceWith(previous);detail=previous;
+    button.setAttribute('aria-expanded','true');button.textContent='CLOSE STATS ▴';
+   }
    const toggle=async()=>{
     const opening=button.getAttribute('aria-expanded')!=='true';
     button.setAttribute('aria-expanded',String(opening));button.textContent=opening?'CLOSE STATS ▴':'GAME STATS ▾';detail.hidden=!opening;
-    if(!opening||detail.dataset.loaded)return;
+    if(!opening||detail.dataset.loaded||detail.dataset.pending)return;
+    detail.dataset.pending='true';
     const body=detail.querySelector('.victorian-stat-content');body.textContent='Retrieving verified game statistics…';
     try{
      const data=await load('https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event='+encodeURIComponent(row.dataset.statId));
-     const box=data.boxscore||{},teamStats=box.teams||[];
-     const periods=data.header?.competitions?.[0]?.competitors||[];
      let html='';
-     if(periods.some(t=>t.linescores?.length)){
-      const max=Math.max(...periods.map(t=>t.linescores?.length||0));
-      html+='<div class="victorian-stat-block"><h3>Period by Period</h3><table><thead><tr><th>Team</th>'+Array.from({length:max},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'<th>Final</th></tr></thead><tbody>'+periods.map(t=>'<tr><th>'+escape(t.team?.shortDisplayName||t.team?.name||t.team?.displayName||'Team')+'</th>'+Array.from({length:max},(_,i)=>'<td>'+escape(t.linescores?.[i]?.displayValue??t.linescores?.[i]?.value??'—')+'</td>').join('')+'<td>'+escape(t.score??'—')+'</td></tr>').join('')+'</tbody></table></div>';
-     }
-     if(teamStats.length){
-      const labels=[...new Set(teamStats.flatMap(t=>(t.statistics||[]).map(v=>v.label||v.name).filter(Boolean)))];
-      const teamHeading=t=>{
-       const full=String(t.team?.displayName||t.team?.shortDisplayName||t.team?.name||'Team');
-       const short=String(t.team?.abbreviation||full.replace(/[^a-z]/gi,'').slice(0,4).toUpperCase()||'TEAM');
-       return '<th scope="col"><span class="victorian-team-full">'+escape(full)+'</span><abbr class="victorian-team-short" title="'+escape(full)+'">'+escape(short)+'</abbr></th>';
-      };
-      if(labels.length)html+='<div class="victorian-stat-block victorian-team-box-block"><h3>Team Box Score</h3><table class="victorian-team-box"><thead><tr><th scope="col">Statistic</th>'+teamStats.map(teamHeading).join('')+'</tr></thead><tbody>'+labels.map(label=>'<tr><th scope="row">'+escape(label)+'</th>'+teamStats.map(t=>{const stat=(t.statistics||[]).find(x=>(x.label||x.name)===label);return '<td>'+escape(stat?.displayValue??stat?.value??'—')+'</td>';}).join('')+'</tr>').join('')+'</tbody></table></div>';
-     }
-     // Full player box scores, grouped by team, stay inside the expanded game card.
-     for(const teamBox of box.players||[]){
-      const players=teamBox.statistics?.[0];
-      const athletes=players?.athletes||[];
-      if(!athletes.length)continue;
-      const columns=players.labels||[];
-      const playerName=p=>{
-       const name=escape(p.athlete?.displayName||p.athlete?.shortName||'Player');
-       const href=window.SLTCBBPlayer?.href(p.athlete,data.header?.season?.year,'men',row.dataset.statId,
-        data.header?.competitions?.[0]?.date?.slice(0,10)||'',selected);
-       return href?'<a href="'+escape(href)+'">'+name+'</a>':name;
-      };
-      html+='<div class="victorian-stat-block"><h3>'+escape(teamBox.team?.displayName||teamBox.team?.name||'Player Box Score')+'</h3><table class="victorian-player-box"><thead><tr><th>Player</th>'+columns.map(c=>'<th>'+escape(c)+'</th>').join('')+'</tr></thead><tbody>'+
-       athletes.map(p=>'<tr><th scope="row">'+playerName(p)+'</th>'+
-        columns.map((label,i)=>'<td data-label="'+escape(label||'Stat '+(i+1))+'">'+escape(p.stats?.[i]??'—')+'</td>').join('')+'</tr>').join('')+
-       '</tbody></table></div>';
-     }
      const details=data.header?.competitions?.[0]||{};
      const venue=details.venue||{};
      if(venue.fullName||venue.address?.city||details.attendance){
-      html+='<div class="victorian-stat-block"><h3>Game Details</h3><p>'+
+      html+='<div class="victorian-stat-block"><p>'+
        [venue.fullName,[venue.address?.city,venue.address?.state].filter(Boolean).join(', '),details.attendance?'Attendance: '+Number(details.attendance).toLocaleString('en-US'):''].filter(Boolean).map(escape).join(' · ')+'</p></div>';
      }
      const leaders=data.leaders||[];
@@ -637,9 +616,10 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
       html+='<div class="victorian-stat-block"><h3>Game Leaders</h3>'+
        leaders.map(t=>'<p><strong>'+escape(t.team?.displayName||'Team')+'</strong> · '+(t.leaders||[]).map(v=>escape(v.displayName||v.name||'')+': '+(v.leaders||[]).slice(0,2).map(p=>escape(p.athlete?.displayName||'')+' '+escape(p.displayValue||'')).join(', ')).join(' | ')+'</p>').join('')+'</div>';
      }
-     body.innerHTML=html||'<p>Detailed statistics have not been published for this game.</p>';
+     window.SLTTeamDeskBox.render(body,data,'men',row.dataset.statId,selected,html);
      detail.dataset.loaded='true';
     }catch(error){body.textContent='Game statistics are currently unavailable from the source.';}
+    finally{delete detail.dataset.pending;}
    };
    button.addEventListener('click',toggle);
    row.addEventListener('click',e=>{if(e.target.closest('button, a, .team-desk-scorebug'))return;toggle();});
@@ -650,7 +630,7 @@ const formGames=finalArchive.map(g=>({...g,home_id:ncaaByEspn.get(g.home),away_i
  search.addEventListener('input',filter);view.addEventListener('change',filter);filter();
  const requestedGame=new URLSearchParams(location.search).get('game');
  if(/^\d+$/.test(requestedGame||'')){
-  host.querySelector('[data-stat-id="'+requestedGame+'"] .victorian-stat-toggle')?.click();
+  host.querySelector('[data-stat-id="'+requestedGame+'"] .victorian-stat-toggle[aria-expanded="false"]')?.click();
  }
  host.dataset.scheduleLoaded=selected;
  if(!host.dataset.calendarPolling){host.dataset.calendarPolling='true';setInterval(()=>{if(!document.hidden)refreshCalendar();},60000);}

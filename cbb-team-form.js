@@ -175,7 +175,7 @@
       node.id = 'cbb-team-form';
       node.className = 'cbb-team-form';
       node.setAttribute('aria-label', 'The Form Book, verified season results');
-      node.innerHTML = '<div data-form-summary><h2>The Form Book</h2><p class="cbb-form-status" role="status">Checking published final scores…</p></div><div class="cbb-form-additions" data-form-additions></div><div data-form-results></div>';
+      node.innerHTML = '<div data-form-summary><h2>The Form Book</h2><p class="cbb-form-status" role="status">Checking published final scores…</p></div><div data-form-results></div><div class="cbb-form-additions" data-form-additions></div>';
     }
     if (node.previousElementSibling !== target) target.insertAdjacentElement('afterend', node);
     for (const part of document.querySelectorAll('[data-cbb-form-attachment]')) place(node, part);
@@ -219,20 +219,20 @@
       }).join('')
       : '<li class="cbb-form-empty">No published finals yet.</li>';
     node.querySelector('[data-form-summary]').innerHTML =
-      '<div class="cbb-form-heading"><div><span class="cbb-form-kicker">The statistical notebook · 2026–27</span>' +
+      '<div class="cbb-form-heading"><div>' +
       '<h2>The Form Book</h2></div><span class="cbb-form-asof">' +
       (form.latest ? 'Finals through ' + dateText(form.latest) : 'Awaiting finals') +
       '</span></div><div class="cbb-form-stats">' +
       cell('Verified record', form.wins + '–' + form.losses) +
       cell('Points scored / game', form.ppg) +
       cell('Points allowed / game', form.allowed) +
-      cell('Current streak', form.streak) +
+      '<div class="cbb-form-stat cbb-form-streak"><small>Current streak</small><strong>' +
+      esc(form.streak) + '</strong><div class="cbb-form-marks" aria-label="Last five results">' +
+      formMarks + '</div></div>' +
       '</div>';
     node.querySelector('[data-form-results]').innerHTML =
-      '<div class="cbb-form-lower"><div class="cbb-form-last">' +
-      '<h3>Last five</h3><div class="cbb-form-marks">' + formMarks + '</div>' +
-      '</div><div class="cbb-form-recent"><h3>Recent verified results</h3><ol>' + recent +
-      '</ol></div></div><p class="cbb-form-status">' + esc(source.source) +
+      '<div class="cbb-form-recent"><h3>Recent results</h3><ol>' + recent +
+      '</ol></div><p class="cbb-form-status">' + esc(source.source) +
       '. Exhibition games excluded. ' + esc(source.note) + '</p>';
     node.dataset.rendered = 'true';
     return true;
