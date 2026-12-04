@@ -67,13 +67,14 @@ function logo(t){
  const fallback=t.schedule_logo_backup||(slug?'https://ncaa-api.henrygd.me/logo/'+encodeURIComponent(slug)+'.svg':'');
  const branded=/^#[0-9a-f]{6}$/i.test(t?.primary||'')&&/^#[0-9a-f]{6}$/i.test(t?.secondary||'');
  const initials=String(t?.name||'?').replace(/\b(?:university|college|of|at|the)\b/gi,'').trim().split(/\s+/).slice(0,2).map(v=>v[0]||'').join('').toUpperCase();
- const colors='style="--c1:'+color(t?.primary)+';--c2:'+color(t?.secondary)+'"';
+ const colors='style="--mbb-primary:'+(branded?color(t.primary):'#415969')+';--mbb-secondary:'+(branded?color(t.secondary):'#94a5af')+'"';
  const description=branded?(t?.color_provenance||'School colors from source provider'):'Brand colors unavailable; neutral rings used';
- return '<span class="logo-shell '+(branded?'branded':'unbranded')+'" data-cbb-team-href="'+esc(state.teams.has(String(t.id))?link(t):'')+'" data-cbb-team-name="'+esc(t.name||'Team')+'" title="'+esc(description)+'" '+colors+'>'+
- (imgSrc?'<img loading="lazy" alt="" src="'+esc(imgSrc)+'" '+
- (fallback?'data-logo-fallback="'+esc(fallback)+'" ':'')+
- 'onerror="if(this.dataset.logoFallback){this.src=this.dataset.logoFallback;delete this.dataset.logoFallback}else this.remove()">':'')+
- '<small class="logo-initials">'+esc(initials)+'</small></span>';
+ return '<span class="logo-shell d2-crest mbb-mark mbb-mark--art-flat '+(branded?'branded':'unbranded')+
+  (imgSrc?'':' mbb-mark--missing')+'" data-ring-count="2" data-cbb-team-href="'+esc(state.teams.has(String(t.id))?link(t):'')+'" data-cbb-team-name="'+esc(t.name||'Team')+'" title="'+esc(description)+'" '+colors+'>'+
+  (imgSrc?'<img class="mbb-mark__img" loading="lazy" decoding="async" alt="" src="'+esc(imgSrc)+'" '+
+  (fallback?'data-logo-fallback="'+esc(fallback)+'" ':'')+
+  'onerror="if(this.dataset.logoFallback){this.src=this.dataset.logoFallback;delete this.dataset.logoFallback}else{this.parentElement.classList.add(\'mbb-mark--missing\');this.remove()}">':'')+
+  '<span class="mbb-mark__initials" aria-hidden="true">'+esc(initials)+'</span></span>';
 }
 function school(id){return state.teams.get(String(id))||{id:String(id),name:id,slug:''}}
 function row(t,i,withRank=true){return '<div class="board-row"><span class="rank-cell">'+(withRank?i+1:'')+'</span>'+logo(t)+'<a class="school-link" href="'+link(t)+'">'+name(t)+memberBadge(t)+'</a><span>'+(t.w||0)+'–'+(t.l||0)+'</span><span>'+Math.round(pct(t)*1000)/10+'%</span><span class="elo">'+Number(t.elo||1500).toFixed(0)+'</span></div>'}
@@ -83,7 +84,7 @@ function game(g,includeLink=true){
  const time=g.start_time||(g.tipoff_as_posted?g.tipoff_as_posted+' · TIME ZONE UNCONFIRMED':'Tipoff TBA');
  const mode=final?'final':live?'live':'upcoming';
  const line=t=>({name:t.name||'Unverified school',score:scoreShown?(t.id===away.id?g.away_score:g.home_score):null,
-   crest:logo(t),teamHref:link(t),scouting:window.SLTSportsScorebug?.formAt?.(state.form,t.id,g.date,g.id,mode),
+   crest:logo(t),teamHref:state.teams.has(String(t.id))?link(t):'',scouting:window.SLTSportsScorebug?.formAt?.(state.form,t.id,g.date,g.id,mode),
    watermarkArt:t.slug?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+encodeURIComponent(t.slug)+'.svg':'',
    color:color(t.primary),record:(t.w||0)+'–'+(t.l||0),
    retro:!t.not_eligible_for_dii_elo&&Number.isFinite(Number(t.elo))?'RETRO '+Math.round(Number(t.elo)):'RETRO —'});
@@ -214,7 +215,32 @@ function rankCard(t,i){
 }
 $('elo-note').textContent=(hasGames?'Early-season ratings from verified Division II finals; see model calibration status below.':'Every program began at Elo 1500; no artificial carryover or rankings before verified games.')+' · Home edge '+(d.model?.home_elo_edge??'TBA')+' · K '+(d.model?.k??'TBA')+' · '+(d.model?.status||'Calibration pending')+'.';
 if(desk==='elo'){
+ const params=new URLSearchParams(location.search),coaches=params.get('poll')==='coaches';
+ const nav=document.createElement('nav');nav.className='d2-poll-tabs';nav.setAttribute('aria-label','Division II rankings');
+ const pollLabel=gender==='women'?'WBCA Coaches':'NABC Coaches';
+ nav.innerHTML=navLink('RETRO',route('retro'),!coaches)+navLink(pollLabel,route('retro')+'&amp;poll=coaches',coaches);
+ $('elo-board').before(nav);
  const board=$('elo-board');
+ if(coaches){
+  $('elo-note').textContent='Published coaches poll, separate from the independent RETRO ratings.';
+  board.textContent='Opening the '+pollLabel+' poll…';
+  fetch('data/d2-coaches-poll-'+gender+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(p=>{
+   if(p.gender!==gender||p.division!==2||p.season!==d.season||!Array.isArray(p.rows)||p.rows.length<25)throw Error('Unavailable');
+   const ranks=new Map();
+   for(const row of p.rows)ranks.set(row.rank,(ranks.get(row.rank)||0)+1);
+   const source=gender==='women'?'https://wbca.org/polls-ncaa-division-ii-coaches/':'https://www.ncaa.com/rankings/basketball-men/d2/nabc-coaches';
+   const metric=(title,value)=>'<span class="d2-pill-stat"><small>'+title+'</small><b>'+esc(value)+'</b></span>';
+   board.innerHTML='<h2>'+pollLabel+' Top 25</h2><p class="muted">'+esc(p.published_on?'Published '+p.published_on:'Through games '+p.games_through)+
+    ' · <a href="'+source+'" target="_blank" rel="noopener noreferrer">Official poll source</a></p><ol class="d2-conf-list">'+p.rows.map(x=>{
+     const t=state.teams.get(x.team_id);
+     const place=(ranks.get(x.rank)>1?'T':'')+x.rank;
+     return '<li class="d2-standings-pill" style="--d2-team:'+color(t?.primary)+'"><span class="d2-pill-place">'+esc(place)+'</span>'+
+      (t?logo(t):'<span></span>')+(t?'<a class="school-link" href="'+link(t)+'">'+esc(x.school)+'</a>':'<span class="school-link">'+esc(x.school)+'</span>')+
+      metric('W–L',x.record)+metric('Points',x.points)+metric('Previous',x.previous||'—')+'</li>';
+    }).join('')+'</ol>';
+  }).catch(()=>{board.textContent='A verified coaches poll is unavailable. Open RETRO for the independent DII rankings.';});
+  return;
+ }
  if(!hasGames){board.textContent='No ratings available until eligible games are completed.';return;}
  board.innerHTML='<section class="cbb-elo-card"><h2>The RETRO Power 10</h2><div id="d2-top-ten"></div></section>'+
   '<section class="cbb-elo-card"><h2>The National Table</h2><label>Find a school <input id="d2-rank-search" type="search" autocomplete="off"></label>'+

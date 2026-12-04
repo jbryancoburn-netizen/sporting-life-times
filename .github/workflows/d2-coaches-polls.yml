@@ -1,0 +1,42 @@
+name: Refresh DII coaches polls
+on:
+  schedule:
+    - cron: '20 22 * * 2,3'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: d2-coaches-polls
+  cancel-in-progress: false
+jobs:
+  polls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh only source-checked NABC and WBCA results
+        run: |
+          python -m unittest discover -s tests -p test_d2_coaches_polls.py
+          status=0
+          for gender in men women; do
+            if ! python scripts/refresh_d2_coaches_polls.py "$gender" \
+              --ledger "data/d2-$gender-2026-27.json" \
+              --out "data/d2-coaches-poll-$gender.json"; then
+              echo "::warning::A valid $gender release could not be read. Keeping its last verified poll."
+              status=1
+            fi
+          done
+          git add data/d2-coaches-poll-men.json data/d2-coaches-poll-women.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh NCAA DII coaches poll snapshots"
+            for i in 1 2 3; do
+              if git push origin HEAD:main; then exit "$status"; fi
+              git pull --rebase origin main || exit 1
+            done
+            exit 1
+          fi
+          exit "$status"
