@@ -61,6 +61,14 @@ const pct=t=>((t.w||0)+(t.l||0))?((t.w||0)/((t.w||0)+(t.l||0))):0;
 const label=t=>t?.conference||'Conference unverified';
 const memberBadge=t=>t?.not_eligible_for_dii_elo?'<small class="member-tag" title="'+esc(t.membership_status||t.membership_note||'Not eligible for 2026–27 DII Elo')+'">NOT IN 2026–27 DII ELO</small>':'';
 const color=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#274c5e';
+// The crest and its glass/rings are only for the clickable foreground button.
+// A schedule crest can be a precomposed image. Only allow raw NCAA art here.
+function rawD2Watermark(t){
+ const patched=String(t?.schedule_logo||'');
+ if(/^https:\/\/(?:www\.ncaa\.com\/sites\/default\/files\/images\/logos\/schools\/bgl|ncaa-api\.henrygd\.me\/logo)\/[a-z0-9-]+\.svg$/i.test(patched))return patched;
+ const slug=String(t?.slug||'');
+ return /^[a-z0-9-]+$/i.test(slug)?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+slug+'.svg':'';
+}
 function logo(t){
  const slug=String(t?.slug||'').replace(/[^a-z0-9-]/gi,'');
  const imgSrc=t.schedule_logo|| (slug?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+encodeURIComponent(slug)+'.svg':'');
@@ -122,7 +130,7 @@ function ledgerGame(g){
    crest:logo(t),
    teamHref:state.teams.has(String(t.id))?link(t):'',
    color:color(t.primary),
-   watermarkArt:t.schedule_logo||(t.slug?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+encodeURIComponent(t.slug)+'.svg':''),
+   watermarkArt:rawD2Watermark(t),
    record:Number.isInteger(t.w)&&Number.isInteger(t.l)?t.w+'–'+t.l:'',
    retroSnapshot:state.ranks.has(t.id)?{elo:t.elo,rank:state.ranks.get(t.id)}:null,
    scouting:sb?.formAt?.(state.form,t.id,g.date,g.id,phase)
@@ -161,7 +169,7 @@ function game(g,includeLink=true){
  const mode=final?'final':live?'live':'upcoming';
  const line=t=>({name:t.name||'Unverified school',score:scoreShown?(t.id===away.id?g.away_score:g.home_score):null,
    crest:logo(t),teamHref:state.teams.has(String(t.id))?link(t):'',scouting:window.SLTSportsScorebug?.formAt?.(state.form,t.id,g.date,g.id,mode),
-   watermarkArt:t.slug?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+encodeURIComponent(t.slug)+'.svg':'',
+   watermarkArt:rawD2Watermark(t),
    color:color(t.primary),record:(t.w||0)+'–'+(t.l||0),
    retro:!t.not_eligible_for_dii_elo&&Number.isFinite(Number(t.elo))?'RETRO '+Math.round(Number(t.elo)):'RETRO —'});
  const scorebug=window.SLTSportsScorebug?.render({phase:mode,compactFinal:true,
