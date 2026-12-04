@@ -11,6 +11,9 @@ test('DII watermarks never use baked or unverified foreground buttons',()=>{
  assert.equal(resolve({slug:'../bad'}),'');
  for(const id of ['vanguard','vanguard-university'])assert.equal(resolve({id,schedule_logo:baked}),official);
  assert.equal(resolve({id:'uncurated',schedule_logo:official}),'');
- assert.equal((renderer.match(/watermarkArt:rawD2Watermark\(t\)/g)||[]).length,2);
+ for(const [start,end] of [['function ledgerGame','function game('],['function game(','function renderLedger'],['function gamefileScore','function gamefileTabs']]){
+  const scope=renderer.slice(renderer.indexOf(start),renderer.indexOf(end,renderer.indexOf(start)+1));
+  assert.match(scope,/watermarkArt:rawD2Watermark\(t\)/);
+ }
  assert.match(renderer,/data-ring-count="2"/);
 });

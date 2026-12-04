@@ -191,5 +191,5 @@
   next.addEventListener('click',()=>{if(following){day.value=following;renderSlate();}});
   renderSlate();
  }
- window.SLTD2ConferenceDesk={render};
+ window.SLTD2ConferenceDesk={render,conferenceInfo:info};
 })();

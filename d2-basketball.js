@@ -91,8 +91,8 @@ function school(id){return state.teams.get(String(id))||{id:String(id),name:id,s
 const rankedTeams=teams=>teams.filter(t=>!t.not_eligible_for_dii_elo&&
  Number.isFinite(t.elo)&&(t.w||0)+(t.l||0)>0).sort((a,b)=>b.elo-a.elo||b.w-a.w||a.name.localeCompare(b.name));
 const webUrl=value=>/^https:\/\/[^\s"'<>]+$/i.test(String(value||''))?esc(value):'';
-function ledgerBroadcast(g,phase,liveTopline,interrupted,pick){
- const time=interrupted||String(g.start_time||'').trim()||(phase==='final'?'Final':phase==='live'?'Live':'TBA');
+function ledgerBroadcast(g,phase,liveTopline,interrupted,pick,compactFinalLabel=""){
+ const time=interrupted||compactFinalLabel||String(g.start_time||'').trim()||(phase==='final'?'Final':phase==='live'?'Live':'TBA');
  const network=String(g.network||'').trim();
  const venue=String(g.venue||g.venue_city||'').trim();
  const right='<span class="sl-broadcast-right">'+(network?'<span class="sl-broadcast-tv"><b>TV</b> <span title="'+
@@ -108,7 +108,7 @@ function ledgerBroadcast(g,phase,liveTopline,interrupted,pick){
  const broadcast=(stream||network)?'<div class="sl-tv-row" aria-label="Television"><span>TV</span><div class="sl-tv-links">'+
    (stream?'<a href="'+stream+'" rel="noopener noreferrer" target="_blank">'+esc(network||'Watch stream')+'</a>':esc(network))+'</div></div>':'';
  return '<details class="sl-broadcast">'+summary+'<div class="sl-broadcast-body">'+
-   (liveTopline&&g.start_time?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(g.start_time)+'</div>':'')+
+   ((liveTopline||compactFinalLabel)&&g.start_time?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(g.start_time)+'</div>':'')+
    '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(venue||'Location not reported')+'</div>'+broadcast+'</div></details>';
 }
 function mensPick(g,away,home){
@@ -132,6 +132,7 @@ function mensPickLine(p,away,home){
  return esc(away.name+' '+(100-p.homePct).toFixed(1)+'% · '+home.name+' '+p.homePct.toFixed(1)+'%'+spread);
 }
 function ledgerGame(g,conferenceCard=false){
+ const leanD2=page==='home'&&desk==='scores'&&!conferenceCard;
  const sb=window.SLTSportsScorebug;
  const phase=g.status==='final'?'final':g.status==='live'?'live':'upcoming';
  const away=school(g.away),home=school(g.home);
@@ -180,11 +181,16 @@ function ledgerGame(g,conferenceCard=false){
  const open=String(g.id)===new URLSearchParams(location.search).get('game');
  const receipt=gender==='men'?(pick?'<p class="ledger26-detail-note">'+(phase==='upcoming'?'RETRO pregame projection: ':'Saved RETRO pregame pick: ')+mensPickLine(pick,away,home)+'</p>':
    phase!=='upcoming'?'<p class="ledger26-detail-note">No saved pregame RETRO pick.</p>':''):eligibleForecast&&phase!=='upcoming'?'<p class="ledger26-detail-note">Published pregame estimate: '+esc(away.name)+' '+(100-g.pred_home_pct).toFixed(1)+'% · '+esc(home.name)+' '+g.pred_home_pct.toFixed(1)+'%</p>':'';
+ const header=ledgerBroadcast(g,phase,interrupted?'':liveTopline,interrupted?interruptionLabel:'',
+   phase==='upcoming'?pick:null,leanD2&&final?status:'');
  return '<article class="sl-game ledger26-card ledger26-card--'+gender+(conferenceCard?' slt-conference-game':'')+'" data-game-phase="'+phase+'"'+
-   (g.exhibition?' data-exhibition="true"':'')+(interrupted?' data-game-interrupted="true"':'')+'>'+
-   ledgerBroadcast(g,phase,interrupted?'':liveTopline,interrupted?interruptionLabel:'',phase==='upcoming'?pick:null)+'<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'"'+(open?' open':'')+'>'+
+   (g.exhibition?' data-exhibition="true"':'')+(interrupted?' data-game-interrupted="true"':'')+(leanD2?' data-d2-ledger-compact':'')+'>'+
+   (leanD2?'<div class="d2-ledger-topline">'+header+'<a class="d2-ledger-gamefile" href="'+esc(gameLink(g))+
+    '" aria-label="Open '+esc(matchup)+' Gamefile">Gamefile <span aria-hidden="true">›</span></a></div>':header)+
+   '<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'"'+(open?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(matchup)+' game details">'+scorebug+
-   '<span class="'+(conferenceCard?'ledger26-instruction':'ledger26-lean-open')+'" aria-hidden="true">Gamefile ›</span></summary><div class="ledger26-expanded">'+
+   (leanD2?'':'<span class="'+(conferenceCard?'ledger26-instruction':'ledger26-lean-open')+'" aria-hidden="true">Gamefile ›</span>')+
+   '</summary><div class="ledger26-expanded">'+
    (detailsForecast?'<div class="ledger26-forecast-details">'+detailsForecast+'</div>':'')+receipt+
    '<div class="sl-game-footer ledger26-links"><span>'+esc(kind||(final?'Reported final':live?'Published live scoreboard':'Sourced fixture'))+'</span>'+
    (source?'<a class="sl-details" href="'+source+'" target="_blank" rel="noopener noreferrer">Verified source ↗</a>':'')+
@@ -285,12 +291,17 @@ function directoryPill(t){
   (memberBadge(t)||'<span>No verified DII rating yet</span>');
  const art=rawD2Watermark(t);
  const crest=logo(t);
+ const conf=window.SLTD2ConferenceDesk?.conferenceInfo?.(t.conference)||{name:t.conference,short:t.conference};
+ const confLink=t.conference?'<a class="d2-directory-conference'+(conf.art?' d2-directory-conference--mark':'')+
+  (conf.dark?' d2-directory-conference--dark':'')+'" href="'+esc(leagueHref(t.conference))+'" aria-label="'+
+  esc(conf.name)+' standings" title="'+esc(conf.name)+'">'+
+  (conf.art?'<img src="'+esc(conf.art)+'" alt="" data-logo-watermark loading="lazy" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()">':'')+
+  '<b'+(conf.art?' hidden':'')+'>'+esc(conf.name==='Independent'?'Independent':conf.short)+'</b></a>':'';
  return '<li class="d2-directory-pill" style="--school-primary:'+color(t.primary)+'">'+
   (art?'<img class="d2-directory-watermark" data-logo-watermark src="'+esc(art)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">':'')+
   '<a class="d2-directory-school" href="'+esc(link(t))+'">'+crest+
   '<span class="d2-directory-identity"><strong>'+name(t)+'</strong><span class="d2-directory-stats">'+stats+'</span></span></a>'+
-  (t.conference?'<a class="d2-directory-conference" href="'+esc(leagueHref(t.conference))+'" aria-label="'+esc(t.conference)+' standings">'+esc(t.conference)+'</a>':'')+
-  '</li>';
+  confLink+'</li>';
 }
 function renderDirectory(teams){
  const search=$('team-search'), board=$('team-directory'),browse=$('d2-directory-browse'),count=$('directory-count');
@@ -679,38 +690,106 @@ function renderTeam(d){
  const hash=['#d2-form-book','#team-series','#full-season-schedule','#d2-team-coverage'].includes(location.hash)?location.hash:'';
  if(hash)document.getElementById(hash.slice(1)).scrollIntoView();updateNav();
 }
+function gamefileScore(g,away,home,phase){
+ const sb=window.SLTSportsScorebug;
+ const status=[g.clock,g.status_detail||g.period].filter(Boolean).join(' · ');
+ const pick=mensPick(g,away,home);
+ const line=(t,score)=>({id:String(t.id),name:t.name,score:phase==='upcoming'?null:score,
+   crest:logo(t),teamHref:state.teams.has(String(t.id))?link(t):'',
+   color:color(t.primary),watermarkArt:rawD2Watermark(t),record:Number.isInteger(t.w)&&Number.isInteger(t.l)?t.w+'–'+t.l:'',
+   retroSnapshot:state.ranks.has(t.id)?{elo:t.elo,rank:state.ranks.get(t.id)}:null,
+   efficiency:t.efficiency?{offenseRank:t.efficiency.offense_rank,defenseRank:t.efficiency.defense_rank,
+    adjO:t.efficiency.adj_o,adjD:t.efficiency.adj_d,asOf:state.data.retro_efficiency?.through}:null,
+   scouting:sb?.formAt?.(state.form,t.id,g.date,g.id,phase)});
+ return sb?.render({phase,gender,status,compactFinal:true,leanLedger:true,showThreeRetroRanks:true,
+  omitUnavailableRatings:true,omitUnavailableLiveOdds:true,suppressPress:true,suppressMonogram:true,
+  forecast:phase==='upcoming'?pick:null,away:line(away,g.away_score),home:line(home,g.home_score),
+  livePregameForecast:phase==='live'&&pick?{team:pick.team,probability:pick.probability,margin:pick.margin===null?null:Math.abs(pick.margin)}:null
+ })||'<p class="d2gf-empty">The scoreboard is unavailable.</p>';
+}
+function gamefileTabs(el){
+ const tabs=[...el.querySelectorAll('[role="tab"][data-d2gf-tab]')];
+ if(!tabs.length)return;
+ const find=(hash)=>tabs.find(tab=>'#'+tab.getAttribute('aria-controls')===hash);
+ function select(tab,update=false){
+  for(const item of tabs){
+   const active=item===tab;
+   item.setAttribute('aria-selected',String(active));
+   item.tabIndex=active?0:-1;
+   document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
+  }
+  if(update)history.replaceState(null,'','#'+tab.getAttribute('aria-controls'));
+ }
+ select(find(location.hash)||tabs[0]);
+ for(const [i,tab] of tabs.entries()){
+  tab.addEventListener('click',()=>select(tab,true));
+  tab.addEventListener('keydown',e=>{
+   const target=e.key==='ArrowRight'?tabs[(i+1)%tabs.length]:e.key==='ArrowLeft'?tabs[(i+tabs.length-1)%tabs.length]:
+    e.key==='Home'?tabs[0]:e.key==='End'?tabs[tabs.length-1]:null;
+   if(target){e.preventDefault();select(target,true);target.focus();}
+  });
+ }
+}
 function renderGame(d){
  const id=new URLSearchParams(location.search).get('game');
  const games=d.games||[];
  const g=games.find(x=>String(x.id)===id)||games.find(x=>Array.isArray(x.game_id_aliases)&&x.game_id_aliases.includes(id));
  const el=$('gamefile-profile'),back=$('back-link');
- back.href=path+'?view=ledger'+(g?'&date='+encodeURIComponent(g.date):'');back.textContent='← BACK TO THE DAILY LEDGER';
- for(const a of document.querySelectorAll('.switches a'))a.classList.toggle('selected',gender==='women'?a.href.includes('womens'):a.href.includes('mens'));
- if(!g){el.innerHTML='<div class="note">Game not found in published '+esc(gender)+' Division II records. <a href="'+path+'">Back to the newspaper</a>.</div>';return;}
+ back.href=path+'?view=ledger'+(g?'&date='+encodeURIComponent(g.date):'');back.textContent='← Daily Ledger';
+ if(!g){el.innerHTML='<p class="d2gf-empty">Game not found in the published '+esc(gender)+' Division II records.</p>';return;}
  const away=school(g.away),home=school(g.home);
  const src=[],seen=new Set();
- function add(url,txt){if(!/^https:\/\//.test(String(url||''))||seen.has(url))return;seen.add(url);src.push('<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>');}
- add(g.source_url,'Game result or fixture source');
+ function add(url,txt){
+  const safe=webUrl(url);
+  if(!safe||seen.has(url))return;
+  seen.add(url);src.push('<a href="'+safe+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>');
+ }
+ add(g.source_url,'Game result or fixture');
  for(const u of (Array.isArray(g.official_schedule_sources)?g.official_schedule_sources:[]))add(u,
   Array.isArray(g.game_id_aliases)?(u==='https://www.ncaa.com/game/'+g.ncaa_id?'NCAA scoreboard':'Official tournament source'):'University or conference schedule');
  add(g.tipoff_source_url,'Tipoff verification');add(g.venue_source_url,'Venue verification');
+ add(g.neutral_site_evidence,'Neutral-site verification');
+ for(const u of (g.score_correction?.evidence||[]))add(u,'Official score correction');
  add(g.broadcast_source_url,'Broadcast verification');add(g.stream_url,'Watch stream');
- const fmt=v=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(1):'Not available';
- const live=g.status==='live',final=g.status==='final';
+ const fmt=v=>Number.isFinite(v)?v.toFixed(1):'—';
+ const phase=g.status==='final'?'final':g.status==='live'?'live':'upcoming';
  const pick=mensPick(g,away,home);
- const pregame=(typeof g.pred_home_pct==='number'&&Number.isFinite(g.pred_home_pct));
- el.innerHTML='<div class="gamefile-title cbb-gamefile-hero"><span class="cbb-gamefile-eyebrow">DII '+esc(gender.toUpperCase())+' · '+esc(g.date)+' · '+esc(final?'FINAL':live?'LIVE (published feed)':'SCHEDULED')+'</span><h1>'+name(away)+(g.neutral?' <em>vs.</em> ':' <em>at</em> ')+name(home)+'</h1><p>'+esc(g.neutral?'Neutral site: team order is the published designation, not home court.':'Away first · home second')+'</p></div>'+
- '<div class="gamefile-score" data-gamefile-panel="summary">'+game(g,false)+'</div><div class="gamefile-grid">'+
- '<section class="gamefile-box"><h2>THE RETRO MODEL</h2><div class="gamefile-facts"><div><small>AWAY PREGAME ELO</small><strong>'+esc(fmt(g.pregame_elo_away))+'</strong></div><div><small>HOME PREGAME ELO</small><strong>'+esc(fmt(g.pregame_elo_home))+'</strong></div></div>'+
- '<p>'+(gender==='men'?(pick?(live||final?'Saved pregame pick: ':'Pregame projection: ')+mensPickLine(pick,away,home):live||final?'No pre-tip pick was saved.':'No verified pregame projection available.')+(pick?'<br><small>RETRO model estimate, not a sportsbook line.</small>':''):pregame?'Pre-game win chances: <b>'+esc((100-g.pred_home_pct).toFixed(1))+'%</b> '+name(away)+'; <b>'+esc(g.pred_home_pct.toFixed(1))+'%</b> '+name(home)+'.':'No evidence-backed win estimate.')+'</p>'+
- '<p class="muted">'+(gender==='men'?'Picks use verified results from earlier dates and the published home/neutral designation. The Elo values above come from the results replay, not the saved pick. ':'')+'Independent 1500-start Elo. Home edge: '+esc(g.neutral?'none (neutral site)':d.model?.home_elo_edge??'unavailable')+' · K: '+esc(d.model?.k??'unavailable')+'. <b>'+(d.model?.calibrated?'Parameters fitted on official 2025–26 NCAA Division II finals; season Elo reset remains 1500.':'Division II parameters are provisional, not historically calibrated.')+'</b></p></section>'+
- '<section class="gamefile-box"><h2>GAME INTELLIGENCE</h2><p><b>Tipoff:</b> '+esc(g.start_time||'Unconfirmed')+'<br><b>Arena:</b> '+esc(g.venue||'Unconfirmed')+
- (g.venue_city?'<br><b>Published location:</b> '+esc(g.venue_city):'')+
- '<br><b>Network / stream:</b> '+esc(g.network||'Not verified')+
- (g.tournament?'<br><b>Tournament:</b> '+esc(g.tournament):'')+'</p></section></div>'+
- (window.SLTD2BoxScore?.slot(g,away,home,gender)||'')+
- '<section class="gamefile-box gamefile-source-box"><h2>VERIFY THE REPORTING</h2><div class="gamefile-source-links">'+(src.length?src.join(''):'<span class="muted">No game-specific source link is currently stored.</span>')+'</div>'+
- '<p class="muted">Published ledger updated '+esc(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'at an unknown time')+'. Refresh to check for newly published results. This page does not represent real-time play-by-play.</p></section>';
+ const pregame=Number.isFinite(g.pred_home_pct);
+ const matchup=name(away)+(g.neutral?' <span>vs.</span> ':' <span>at</span> ')+name(home);
+ const venue=[g.venue,g.venue_city&&!String(g.venue||'').includes(g.venue_city)?g.venue_city:''].filter(Boolean).join(' · ');
+ const tipoff=g.start_time||(g.tipoff_as_posted?g.tipoff_as_posted+' · time zone unconfirmed':'');
+ const date=/^\d{4}-\d{2}-\d{2}$/.test(g.date)?new Date(g.date+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}):g.date;
+ const publishedStatus=g.status_detail||(/^(?:final|live|scheduled)$/i.test(g.status)?'':g.status);
+ const chips=[
+   [date, 'Date'],[tipoff,'Tipoff'],[venue,'Venue'],[g.network,'TV'],[g.neutral?'Neutral site':isLeague(g)?'Conference game':'','Game type'],
+   [g.tournament,'Event'],[publishedStatus&&phase==='upcoming'?publishedStatus:'','Game status']
+  ].filter(([v])=>v).map(([v,k])=>'<span title="'+esc(k)+'">'+esc(v)+'</span>').join('');
+ const box=window.SLTD2BoxScore?.slot(g,away,home,gender)||'';
+ const openPick=gender==='women'&&pregame?'Published estimate: <b>'+esc((100-g.pred_home_pct).toFixed(1))+'%</b> '+name(away)+' · <b>'+esc(g.pred_home_pct.toFixed(1))+'%</b> '+name(home):
+   pick?(phase==='upcoming'?'Pregame projection: ':'Saved pregame pick: ')+mensPickLine(pick,away,home):
+    phase==='upcoming'?'No verified pregame projection available.':'No pre-tip pick was saved.';
+ const move=(n)=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(1):'';
+ const replay=(t,rating,shift)=>'<div><dt>'+name(t)+'</dt><dd>'+esc(fmt(rating))+(phase==='final'&&move(shift)?' <small>'+esc(move(shift))+' Elo</small>':'')+'</dd></div>';
+ const tabs=[
+   ...(box?[['boxscore','Box score',box]]:[]),
+   ['retro','RETRO','<h2>Pregame RETRO</h2><p class="d2gf-pick">'+openPick+'</p>'+
+    '<h3>Ratings from the results replay</h3><dl class="d2gf-ratings">'+replay(away,g.pregame_elo_away,g.elo_change_away)+replay(home,g.pregame_elo_home,g.elo_change_home)+'</dl>'+
+    '<p class="d2gf-note">Independent 1500-start Elo. Home edge: '+esc(g.neutral?'none (neutral site)':d.model?.home_elo_edge??'unavailable')+
+    ' · K: '+esc(d.model?.k??'unavailable')+'. '+(d.model?.calibrated?'Parameters fitted on official 2025–26 DII finals.':'Parameters remain provisional.')+
+    (gender==='men'?' The replay is separate from saved picks.':'')+(pick?' RETRO is a model estimate, not a sportsbook line.':'')+'</p>'],
+   ['sources','Sources','<h2>Reporting sources</h2><div class="d2gf-sources">'+(src.join('')||'<p class="d2gf-note">No game-specific source links are stored.</p>')+
+    '</div><p class="d2gf-note">Published ledger updated '+esc(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'at an unknown time')+
+    '. Updates are not real-time play-by-play.</p>']
+ ];
+ const tabId=(key)=>'d2gf-'+key;
+ el.innerHTML='<header class="d2gf-matchhead"><p class="d2gf-kicker">Gamefile <span aria-hidden="true">/</span> DII '+esc(edition)+'</p>'+
+   '<h1>'+matchup+'</h1><div class="d2gf-meta" aria-label="Game information">'+chips+'</div></header>'+
+   '<div class="d2gf-score sl-ledger-page" data-gamefile-panel="summary"><article class="ledger26-card" data-game-phase="'+phase+'">'+
+    gamefileScore(g,away,home,phase)+'</article></div>'+
+   '<div class="d2gf-sections"><div class="d2gf-tabs" role="tablist" aria-label="Gamefile sections">'+tabs.map(([key,label])=>
+    '<button type="button" role="tab" id="'+tabId(key)+'-tab" data-d2gf-tab aria-controls="'+tabId(key)+'">'+esc(label)+'</button>').join('')+'</div>'+
+    tabs.map(([key,label,content])=>'<section class="d2gf-panel" id="'+tabId(key)+'" role="tabpanel" aria-labelledby="'+tabId(key)+'-tab">'+content+'</section>').join('')+'</div>';
+ gamefileTabs(el);
 }
 async function init(){try{const [res,logoRepairs]=await Promise.all([fetch('data/d2-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
     .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');state.watermarks.clear();for(const school of d.teams||[]){

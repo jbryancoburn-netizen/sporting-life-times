@@ -41,3 +41,15 @@ class SchoolBoxscore(unittest.TestCase):
         self.assertEqual(discover(html,url,[{**game,"away_score":25,"home_score":23}],teams,{},"men"),{})
         self.assertEqual(discover(html,url,[game],teams,{},"women"),{})
         self.assertEqual(discover(html,url,[game,{**game,"id":"duplicate"}],teams,{},"men"),{})
+
+
+    def test_verified_hawaii_local_date_can_map_to_next_eastern_day(self):
+        html='<title>Men\'s Basketball vs Away on 12/3/2026 - Box Score - School Athletics</title>'
+        html+=side("Home School",25,"10-20")+side("Away School",23,"9-20")
+        g={"id":"1","date":"2026-12-04","away":"a","home":"h","away_score":23,"home_score":25}
+        proof={"away_name":"Away School","home_name":"Home School","url":"https://school.example/boxscore",
+               "source_timezone":"Pacific/Honolulu","local_date":"2026-12-03","ledger_date":"2026-12-04",
+               "local_tipoff":"19:00","time_source":"https://host.example/schedule"}
+        self.assertIsNotNone(parse_school_boxscore(html,g,proof,"men"))
+        self.assertIsNone(parse_school_boxscore(html,g,{**proof,"local_tipoff":"17:00"},"men"))
+        self.assertIsNone(parse_school_boxscore(html,g,{**proof,"time_source":""},"men"))
