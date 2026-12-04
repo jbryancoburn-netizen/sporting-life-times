@@ -12,7 +12,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 CSS='<link rel="stylesheet" href="shared-team-crests.css?v=20261026cfb4">'
-JS='<script src="shared-team-crests.js?v=20261027nbaexclusion14" defer></script>'
+JS='<script src="shared-team-crests.js?v=20261204watermarkguard1" defer></script>'
 TAG=CSS+JS
 FAVICON='<script src="site-tab-icons.js?v=20261028allpapers1" defer></script>'
 assert (ROOT/'site-tab-icons.js').is_file(), 'Universal browser tab icon controller missing'
@@ -53,8 +53,11 @@ for path in files:
                 path.write_text(clean,encoding="utf-8")
                 changed+=1
         continue
-    # Every D-I men's college basketball page has one roundel-aware renderer.
-    if "mbb-logo-system.js" in source or re.match(r"ncaam(?:[-.]|$)|college-basketball\.html$", path.name, re.IGNORECASE):
+    # DII basketball already owns the foreground crest. A generic wrapper
+    # mistakes raw decorative scoreboard art for a second foreground crest.
+    d2_basketball=re.fullmatch(r'd2-(?:mens-basketball|womens-basketball|team|game)\.html',path.name,re.I)
+    # One roundel-aware renderer per basketball page.
+    if d2_basketball or "mbb-logo-system.js" in source or re.match(r"ncaam(?:[-.]|$)|college-basketball\.html$", path.name, re.IGNORECASE):
         if CHECK and ("shared-team-crests.css" in source or "shared-team-crests.js" in source):
             missing.append(path.name + " must not load shared-team-crests")
         elif not CHECK:
