@@ -64,7 +64,8 @@ async function render(teamId,production){
  const year=host.querySelector('[data-roster-year]');
  let photos=new Map(),statRows=[];
  const identities=new Map();
- const columns=[['Player','name'],['GP','games'],['PPG','pts'],['RPG','reb'],['APG','ast'],['SPG','stl'],['BPG','blk'],['FG%','fg'],['TS%','ts']];
+ const columns=[['Player','name'],['GP','games'],['PPG','pts'],['RPG','reb'],['APG','ast'],['SPG','stl'],['BPG','blk'],['FG%','fg'],['TS%','ts'],['Impact','impact']];
+ let playerImpact=()=>null;
  const value=(stats,key)=>{
   const pairs=stats?.stats||[];
   const names={games:['GP'],pts:['PPG','PTS'],reb:['RPG','REB'],ast:['APG','AST'],stl:['SPG','STL'],blk:['BPG','BLK'],fg:['FG%'],ts:['TS%']};
@@ -86,6 +87,7 @@ async function render(teamId,production){
    const key=normalName(name)+'|'+jersey(player?.number);
    const rosterId=player?identities.get(key):null,statsId=stats?.athleteId;
    const athleteId=rosterId&&statsId&&String(rosterId)!==String(statsId)?null:rosterId||statsId;
+   const impact=rosterId&&statsId&&String(rosterId)!==String(statsId)?null:playerImpact(athleteId,name);
    const profile=w.SLTCBBRosterProduction.profileHref(athleteId,name,'women',teamId);
    const photo=player?photos.get(key):'';
    const initials=nameInitials(name);
@@ -95,7 +97,7 @@ async function render(teamId,production){
     (photo?'<img class="mbb-player-photo" loading="lazy" decoding="async" src="'+esc(photo)+'" alt="">':'')+
     '<span class="mbb-photo-missing" aria-hidden="true">'+esc(initials)+'</span></span>'+
     '<span><strong>'+link+'</strong><small>'+esc(details)+'</small></span></div>';
-   return {name,playerHTML,values:columns.slice(1).map(([,k])=>value(stats,k))};
+   return {name,playerHTML,impact,values:columns.slice(1).map(([,k])=>k==='impact'?(impact?.average.toFixed(2)??'—'):value(stats,k))};
   });
   const index=columns.findIndex(([,k])=>k===sortKey);
   records.sort((a,b)=>{
@@ -109,7 +111,8 @@ async function render(teamId,production){
   const mobile='<label class="slt-mobile-production-tools">Sort players <select class="slt-mobile-production-sort" aria-label="Sort player production">'+columns.map(([label,k])=>'<option value="'+k+'"'+(k===sortKey?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label>';
   tableHost.innerHTML=records.length?mobile+'<div class="table-wrap roster-table-wrap"><table class="slt-sortable-production" data-sort-key="'+sortKey+'" data-sort-dir="'+sortDir+'"><thead><tr>'+
    columns.map(([label,k])=>'<th scope="col" aria-sort="'+(k===sortKey?(sortDir==='asc'?'ascending':'descending'):'none')+'"><button type="button" class="slt-sort-heading" data-sort="'+k+'">'+label+' <span class="slt-sort-arrow" aria-hidden="true">'+(k===sortKey?(sortDir==='asc'?'↑':'↓'):'↕')+'</span></button></th>').join('')+
-   '</tr></thead><tbody>'+records.map(r=>'<tr><td data-label="Player">'+r.playerHTML+'</td>'+r.values.map((v,i)=>'<td data-label="'+columns[i+1][0]+'">'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':
+   '</tr></thead><tbody>'+records.map(r=>'<tr><td data-label="Player">'+r.playerHTML+'</td>'+r.values.map((v,i)=>'<td data-label="'+columns[i+1][0]+'"'+(columns[i+1][1]==='impact'?
+    ' title="'+(r.impact?r.impact.games+' verified appearances':'No verified Impact appearances')+'"':'')+'><span>'+esc(v)+'</span></td>').join('')+'</tr>').join('')+'</tbody></table></div>':
    '<p class="wbb-roster-empty">'+(players.length||statRows.length?'No players match this filter.':'Current-season roster and player statistics are unavailable.')+'</p>';
   tableHost.querySelectorAll('.mbb-player-photo').forEach(img=>img.addEventListener('error',()=>img.remove()));
  };
@@ -125,11 +128,12 @@ async function render(teamId,production){
   const table=tableHost.querySelector('table');table.dataset.sortKey=event.target.value;table.dataset.sortDir=event.target.value==='name'?'asc':'desc';draw();
  });
  note.textContent='Loading current-season player statistics…';draw();
+ w.SLTCBBImpact?.teamSeason('women',teamId).then(lookup=>{if(host.isConnected){playerImpact=lookup;draw();}}).catch(()=>{});
  Promise.resolve(production).then(data=>{
   if(!host.isConnected)return;
   statRows=data?.players||[];
   note.innerHTML=(players.length?'':'Verified roster unavailable. ')+
-   (statRows.length?'2026–27 season averages · Dashes indicate unavailable statistics. '+(safe(data.url)?'<a href="'+esc(safe(data.url))+'" target="_blank" rel="noopener noreferrer">Statistics source ↗</a>':''):'Current-season player statistics are unavailable.');
+   (statRows.length?'2026–27 season averages · Impact covers verified appearances. Dashes indicate unavailable statistics. '+(safe(data.url)?'<a href="'+esc(safe(data.url))+'" target="_blank" rel="noopener noreferrer">Statistics source ↗</a>':''):'Current-season player statistics are unavailable.');
   draw();
  });
  if(!players.length)return;
