@@ -235,3 +235,35 @@ body[data-d2-layout] .ledger26-scorebug .ledger26-ghost img{
 @media(max-width:640px){
  body[data-d2-layout] .ledger26-scorebug .ledger26-ghost{width:82%;height:280%;right:1%}
 }
+
+/* DII uses the DI rank scoreline, with bigger school art and no unverified stats. */
+.rank-team-colors #rank-content.d2-retro-rankings .rank-school .d2-crest{
+ --mbb-size:78px;
+}
+.d2-retro-rankings section+section{margin-block-start:22px}
+.d2-retro-rankings .d2-retro-filter{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-block:4px 10px}
+.d2-retro-rankings .d2-retro-filter input{width:min(100%,22rem);margin:0;padding:6px 10px;border-radius:999px}
+.rank-team-colors #rank-content.d2-retro-rankings .rank-school{
+ grid-template-columns:auto minmax(0,1fr);
+}
+.rank-team-colors #rank-content.d2-retro-rankings .rank-explanation{
+ grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+ grid-template-areas:"conference games";
+}
+.d2-retro-conference{
+ grid-area:conference;justify-self:start;min-width:0;overflow-wrap:anywhere;
+ font:700 11px/1.2 Inter,system-ui,sans-serif;
+}
+@media(max-width:650px){
+ .rank-team-colors #rank-content.d2-retro-rankings .rank-school .d2-crest{--mbb-size:62px}
+ .rank-team-colors #rank-content.d2-retro-rankings .rank-explanation{
+  grid-template-columns:minmax(0,1fr);grid-template-areas:"conference" "games";
+ }
+ .d2-retro-rankings .rank-scoreline .cbb-ranking-game{
+  grid-template-columns:3.1rem minmax(0,1fr) minmax(48px,max-content);
+ }
+}
+@media(max-width:360px){
+ .rank-team-colors #rank-content.d2-retro-rankings .rank-school .d2-crest{--mbb-size:54px}
+ .d2-retro-rankings .rank-scoreline .cbb-ranking-game__detail{grid-column:2 / -1}
+}
