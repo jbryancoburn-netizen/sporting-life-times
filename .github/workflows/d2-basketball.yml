@@ -9,6 +9,15 @@ on:
       - 'd2-*-basketball.html'
       - 'd2-team.html'
       - 'scripts/build_d2_basketball.py'
+      - 'scripts/d2_verified_boxscores.py'
+      - 'scripts/d2_school_boxscore.py'
+      - 'scripts/d2_conference_boxscore_sources.py'
+      - 'data/d2-boxscore-sources-2026-27.json'
+      - 'tests/test_d2_verified_boxscores.py'
+      - 'tests/test_d2_school_boxscore.py'
+      - 'tests/d2-boxscore.test.cjs'
+      - 'd2-boxscore.js'
+      - 'd2-boxscore.css'
       - 'data/d2-ncaa-identity-aliases-2026-27.json'
       - 'tests/test_d2_ncaa_identity_recovery.py'
       - 'tests/test_d2_ncaa_season_year.py'
@@ -93,6 +102,8 @@ jobs:
       - name: Verify new papers and separate 1500 Elo systems
         run: |
           node --check d2-basketball.js
+          node --check d2-boxscore.js
+          node --test tests/d2-boxscore.test.cjs
           node --test tests/d2-basketball.test.cjs
           python -m py_compile scripts/build_d2_basketball.py
           python -m unittest discover -s tests -p 'test_d2_*.py' -v
@@ -102,6 +113,8 @@ jobs:
             python scripts/build_d2_basketball.py --bootstrap
           elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "11 7 * * *" ]; then
             python scripts/build_d2_basketball.py
+          elif ! test -d data/d2-boxscores/men || ! test -d data/d2-boxscores/women; then
+            python scripts/build_d2_basketball.py --live --boxscore-backfill
           else
             python scripts/build_d2_basketball.py --live
           fi
@@ -114,6 +127,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/d2-men-2026-27.json data/d2-women-2026-27.json data/d2-logo-artwork-palette-2026.json data/d2-publishing-audit.json
+          if test -d data/d2-boxscores; then git add -A -- data/d2-boxscores; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh verified DII men's and women's NCAA game ledgers"
           for n in 1 2 3 4; do

@@ -189,7 +189,7 @@ function ledgerGame(g,conferenceCard=false){
    '<div class="sl-game-footer ledger26-links"><span>'+esc(kind||(final?'Reported final':live?'Published live scoreboard':'Sourced fixture'))+'</span>'+
    (source?'<a class="sl-details" href="'+source+'" target="_blank" rel="noopener noreferrer">Verified source ↗</a>':'')+
    '<a class="sl-details" href="'+esc(gameLink(g))+'">Open full Gamefile ↗</a></div>'+
-   (final&&g.verified?window.SLTBoxImpact?.ncaaSlot(g,away,home,gender,2)||'':'')+'</div></details></article>';
+   (window.SLTD2BoxScore?.slot(g,away,home,gender)||'')+'</div></details></article>';
 }
 function game(g,includeLink=true){
  const away=school(g.away),home=school(g.home),final=g.status==='final';
@@ -221,7 +221,7 @@ function game(g,includeLink=true){
   link(home)+'">'+name(home)+'</a></p>'+
   (g.source_url&&/^https:\/\//.test(g.source_url)?'<p><a href="'+esc(g.source_url)+
   '" target="_blank" rel="noopener noreferrer">VIEW VERIFIED SOURCE ↗</a></p>':'')+
-  (final&&g.verified?window.SLTBoxImpact?.ncaaSlot(g,away,home,gender,2)||'':'')+
+  (includeLink?window.SLTD2BoxScore?.slot(g,away,home,gender)||'':'')+
   (includeLink?'<p><a href="'+gameLink(g)+'">OPEN FULL GAMEFILE ↗</a></p>':'')+
   '</div>';
  return '<article class="game-card ledger26-card ledger26-card--'+mode+'"><div class="ledger26-meta"><span class="ledger26-venue"><strong class="d2-visible-tipoff">'+esc(final?'FINAL':live?(g.status_detail||'LIVE'):time)+'</strong> · '+esc(venue)+
@@ -707,7 +707,8 @@ function renderGame(d){
  '<section class="gamefile-box"><h2>GAME INTELLIGENCE</h2><p><b>Tipoff:</b> '+esc(g.start_time||'Unconfirmed')+'<br><b>Arena:</b> '+esc(g.venue||'Unconfirmed')+
  (g.venue_city?'<br><b>Published location:</b> '+esc(g.venue_city):'')+
  '<br><b>Network / stream:</b> '+esc(g.network||'Not verified')+
- (g.tournament?'<br><b>Tournament:</b> '+esc(g.tournament):'')+'</p><p class="muted">Player-by-player box scores are not included until verified player data exists. No statistics are invented.</p></section></div>'+
+ (g.tournament?'<br><b>Tournament:</b> '+esc(g.tournament):'')+'</p></section></div>'+
+ (window.SLTD2BoxScore?.slot(g,away,home,gender)||'')+
  '<section class="gamefile-box gamefile-source-box"><h2>VERIFY THE REPORTING</h2><div class="gamefile-source-links">'+(src.length?src.join(''):'<span class="muted">No game-specific source link is currently stored.</span>')+'</div>'+
  '<p class="muted">Published ledger updated '+esc(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'at an unknown time')+'. Refresh to check for newly published results. This page does not represent real-time play-by-play.</p></section>';
 }
