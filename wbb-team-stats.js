@@ -59,24 +59,18 @@ function validatedESPN(data,teamId){
 async function render(id){
  const host=document.getElementById('wbb-team-stats');
  if(!host)return;
- host.innerHTML='<p class="wbb-muted">Checking published 2026–27 women’s final scores…</p>';
- let source=null;
- try{
-  const r=await fetch('data/ncaaw-2026-27-verified-games.json',{cache:'no-store'});
-  if(!r.ok)throw Error('final scoreboard unavailable');
-  source=await r.json();
- }catch{}
- const summary=summarizeFinals(source,id);
- host.innerHTML=summary?teamMarkup(summary):'<div class="wbb-season-awaiting"><strong>Verified team statistics unavailable</strong><p>The women’s final-score ledger could not be validated. We will not substitute men’s or earlier-season results.</p></div>';
+ host.innerHTML='<p class="wbb-muted">Loading shooting and possession statistics…</p>';
  const url='https://site.web.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/'+encodeURIComponent(id)+'/athletes/statistics?season=2027';
  try{
   const resp=await fetch(url,{signal:AbortSignal.timeout(12000)});
   if(!resp.ok)throw Error('statistics source unavailable');
   const data=validatedESPN(await resp.json(),id);
   if(!data)throw Error('current-season player statistics not yet validated');
+  host.replaceChildren();
   if(data.fields.length){
    host.insertAdjacentHTML('beforeend',(window.SLTBasketballStats?.extras(data.fields.map(([key,label])=>[label,data.totals.get(key).displayValue||Number(data.totals.get(key).value).toFixed(1)]),{heading:'Shooting & possession',note:'2026–27 source-reported women’s totals · '+data.totals.get('gamesPlayed').displayValue+' games.'})||'')+'<p class="wbb-muted"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Statistics source ↗</a></p>');
   }
+  if(!data.fields.length)host.textContent='Shooting and possession statistics are unavailable.';
   const stats = [
     ['GP','gamesPlayed'], ['PPG','avgPoints'], ['RPG','avgRebounds'],
     ['APG','avgAssists'], ['SPG','avgSteals'], ['BPG','avgBlocks'], ['FG%','fieldGoalPct']
@@ -91,6 +85,7 @@ async function render(id){
     })
   }))};
  }catch{
+  host.textContent='Current-season shooting and possession statistics are unavailable.';
   return null;
  }
 }

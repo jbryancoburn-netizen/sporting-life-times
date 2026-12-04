@@ -41,3 +41,17 @@
 .cbb-form-unknown{color:#475569;font-size:11px}
 @media(max-width:980px){.cbb-form-recent ol{grid-template-columns:1fr}}
 @media(max-width:650px){.cbb-team-form{padding:12px}.cbb-form-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cbb-form-lower{grid-template-columns:1fr}}
+
+.cbb-form-additions:empty{display:none}
+.cbb-form-additions{display:grid;gap:10px;margin:12px 0 0}
+.cbb-form-additions>section{min-width:0}
+.cbb-form-additions #team-march-file,.cbb-form-additions #wbb-march-file{
+  margin:0;padding:9px 11px;border:1px solid #d6e2ed;border-radius:13px;background:#f6f9fc;
+}
+.cbb-form-additions :is(#team-march-file,#wbb-march-file)>h3{margin:0 0 6px;font-size:15px}
+.cbb-form-additions .note,.cbb-form-additions .wbb-muted{margin:5px 0 0;font-size:11px}
+.cbb-form-additions #retro-efficiency-panel{margin:0;padding:8px 10px;border:1px solid #d6e2ed;border-radius:13px;background:#f6f9fc;box-shadow:none}
+.cbb-form-additions #retro-efficiency-panel .re-mast>small{display:none}
+.cbb-form-additions #retro-efficiency-panel .re-mast h2{font-size:15px;margin:0}
+.cbb-form-additions #retro-efficiency-panel>p{margin:4px 0 6px;font-size:11px}
+.cbb-form-additions #retro-efficiency-panel .re-coverage{margin:5px 0 0;padding-top:4px;font-size:11px}
