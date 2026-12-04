@@ -63,8 +63,10 @@
    '</span>';
   };
   const gameLabel=away.name+(neutral?' vs. ':' at ')+home.name;
-  return '<details class="team-game-expand"'+(hasScore?' data-has-score':'')+' style="--summary-school:'+color(opponent)+'">'+
-   '<summary class="team-game-summary" aria-label="'+esc(gameLabel+score+'. Show RETRO and matchup details')+'">'+
+  const verdict=result==='win'?', '+school.name+' win':result==='loss'?', '+school.name+' loss':'';
+  const resultAttr=verdict?' data-team-game-result="'+result+'"':'';
+  return '<details class="team-game-expand"'+(hasScore?' data-has-score':'')+resultAttr+' style="--summary-school:'+color(opponent)+'">'+
+   '<summary class="team-game-summary" aria-label="'+esc(gameLabel+score+verdict+'. Show RETRO and matchup details')+'">'+
     '<span class="team-game-sidepair">'+line(away)+line(home)+'</span>'+
     '<span class="team-game-score'+(result?' team-game-score--'+result:'')+'">'+esc(label)+'</span>'+
     '<span class="team-game-arrow" aria-hidden="true">›</span>'+

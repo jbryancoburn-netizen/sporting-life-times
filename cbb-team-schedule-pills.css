@@ -148,13 +148,20 @@ body[data-page="women-team"] #desk .wbb-identity h1 {
  margin:6px 0;padding:6px 9px!important;border:1px solid #cbd5e1!important;
  border-inline-start:3px solid var(--game-pill-rail,#506b87)!important;
  border-radius:17px!important;
- background:linear-gradient(105deg,#ffffff,#f3f7fa)!important;box-shadow:none!important;
+ background:linear-gradient(105deg,var(--game-pill-start,#ffffff),var(--game-pill-end,#f3f7fa))!important;box-shadow:none!important;
  color:#17263a;font:600 12px/1.2 Inter,system-ui,sans-serif;
 }
 #full-season-schedule tbody > tr[data-calendar-state="live"]{--game-pill-rail:#15803d}
 #full-season-schedule tbody > tr[data-calendar-state="upcoming"]{--game-pill-rail:#2563eb}
 #full-season-schedule tbody > tr[data-calendar-state="final"]{--game-pill-rail:#1b293c}
-#full-season-schedule tbody > tr[data-exhibition="true"]{--game-pill-rail:#794487}
+/* A finished game's shell reflects the Team Desk's school; both teams keep their own strips. */
+#full-season-schedule tbody > tr:has(.team-game-expand[data-team-game-result="win"]){
+ --game-pill-start:#e9f8ed;--game-pill-end:#ccebd7;--game-pill-rail:#167145;
+}
+#full-season-schedule tbody > tr:has(.team-game-expand[data-team-game-result="loss"]){
+ --game-pill-start:#fff1f1;--game-pill-end:#f4d5d9;--game-pill-rail:#a1263c;
+}
+#full-season-schedule tbody > tr[data-exhibition="true"]:has(.team-game-sidepair){--game-pill-rail:#794487}
 #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair) > td{
  display:block!important;grid-area:var(--team-card-slot,auto)!important;
  width:auto!important;min-width:0!important;height:auto!important;max-width:none!important;
