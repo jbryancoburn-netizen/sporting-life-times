@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from itertools import chain
 import json
 from pathlib import Path
 import re
@@ -17,6 +18,15 @@ OUTPUT = ROOT / "data/cbb-247sports-headlines.json"
 ARTICLE = re.compile(r"/college/([a-z0-9-]+)/(?:article|longformarticle)/[^/]+/", re.I)
 WOMEN = re.compile(r"\bwomen(?:['’]s)?\b|\bWBB\b|\bNCAA W(?:BK|B)\b", re.I)
 OTHER_SPORT = re.compile(r"\bfootball\b|\bNFL\b|\bquarterback\b", re.I)
+
+
+BLOCKED_RESPONSES = {"publisher browser challenge", "HTTP 403", "HTTP 429"}
+
+
+def is_client_challenge(html):
+    """A successful HTTP status is not proof the publisher served news."""
+    return bool(re.search(r"<title>\s*Client Challenge\s*</title>", html, re.I))
+
 
 
 def headlines(html, schools, now, expected_school=None):
@@ -90,13 +100,18 @@ def main():
                 })
                 with urlopen(request, timeout=8) as response:
                     html = response.read(3_000_000).decode("utf-8", errors="replace")
+                if is_client_challenge(html):
+                    return slug, None, "publisher browser challenge"
                 if '"postTime"' in html and '"urlSlug"' in html:
                     stories = headlines(html, schools, now, slug)
                     if stories is not None and (not index or stories):
                         return slug, stories, None
                 failures.append("missing school news")
             except HTTPError as error:
-                failures.append(f"HTTP {error.code}")
+                reason = f"HTTP {error.code}"
+                if reason in BLOCKED_RESPONSES:
+                    return slug, None, reason
+                failures.append(reason)
             except OSError as error:
                 failures.append(type(error).__name__)
         return slug, None, " / ".join(failures)
@@ -104,10 +119,16 @@ def main():
     articles = {item["id"]: item for item in prior.get("articles", [])
                 if item.get("verified_school_origin") and item["slug"] in schools
                 and now - datetime.fromisoformat(item["published_at"]) <= timedelta(days=5)}
-    successful = 0
+    successful_schools = 0
     failures = Counter()
     with ThreadPoolExecutor(max_workers=10) as pool:
-        for slug, stories, failure in pool.map(collect, [None, *rotation[:args.schools]]):
+        targets = [None, *rotation[:max(0, args.schools)]]
+        probes = list(pool.map(collect, targets[:4]))
+        if len(probes) >= 2 and all(reason in BLOCKED_RESPONSES for _, _, reason in probes):
+            print(f"247Sports restricted automated access on all {len(probes)} probes; "
+                  "skipped the rest of this run and kept the last verified wire.")
+            return 3
+        for slug, stories, failure in chain(probes, pool.map(collect, targets[4:])):
             if slug:
                 previous = checked.get(slug, {})
                 checked[slug] = {
@@ -118,13 +139,13 @@ def main():
             if stories is None:
                 failures[failure] += 1
                 continue
-            successful += 1
+            successful_schools += bool(slug)
             articles.update((story["id"], story) for story in stories)
     if failures:
         print(f"247Sports incomplete checks: {dict(failures)}")
-    if not successful:
-        print("247Sports sources unavailable. Retained the last published wire.")
-        return
+    if not successful_schools or not articles:
+        print("No usable 247Sports school collection. Retained the last verified wire.")
+        return 1
     ordered = sorted(articles.values(), key=lambda item: item["published_at"], reverse=True)
     OUTPUT.write_text(json.dumps({"updated_at": now.isoformat(), "checked": checked,
                                   "articles": ordered}, ensure_ascii=False, indent=2) + "\n")
@@ -132,4 +153,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

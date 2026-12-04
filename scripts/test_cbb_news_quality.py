@@ -10,6 +10,57 @@ from refresh_cbb_national_news import (
 from verify_cbb_news import verify
 
 
+class Sports247OutageTests(unittest.TestCase):
+    def run_collector(self, responses):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import MagicMock, patch
+        import refresh_cbb_247sports as collector
+
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "directory.json"
+            wire = Path(tmp) / "wire.json"
+            directory.write_text(json.dumps({slug: slug for slug in
+                                             ["indiana", "duke", "kansas", "kentucky", "purdue"]}))
+            original = b'{"updated_at":"2026-11-30T10:00:00+00:00","articles":[]}'
+            wire.write_bytes(original)
+
+            def response(request, timeout):
+                out = MagicMock()
+                out.__enter__.return_value.read.return_value = responses(request.full_url)
+                return out
+
+            with patch.object(collector, "DIRECTORY", directory), patch.object(collector, "OUTPUT", wire), \
+                    patch.object(collector, "urlopen", side_effect=response) as fetch, patch("sys.argv", ["collector"]):
+                status = collector.main()
+                return status, fetch.call_count, wire.read_bytes() == original
+
+    def test_challenge_stops_after_probes_and_keeps_original_wire(self):
+        self.assertEqual(self.run_collector(lambda _: b"<title>Client Challenge</title>"), (3, 4, True))
+
+    def test_national_only_response_does_not_mark_school_wire_fresh(self):
+        self.assertEqual(self.run_collector(lambda url: b'<title>Client Challenge</title>' if '/college/' in url
+                                            else b'"postTime":"bad","urlSlug":""'), (1, 6, True))
+
+    def test_working_school_can_refresh_during_partial_outage(self):
+        import json
+        school = json.dumps({"key": 17, "author": "Reporter",
+                              "urlSlug": "https://247sports.com/college/indiana/article/hoosiers-recap-123/",
+                              "attributionUrl": "https://247sports.com/college/indiana/",
+                              "postTime": datetime.now(timezone.utc).isoformat(),
+                              "sport": "Basketball", "siteKey": 277, "label": "NCAA BK",
+                              "title": "Indiana basketball recap"}, separators=(",", ":"))
+        page = ('"siteData":{"key":277,"siteType":3,"name":"Indiana"} ' + school).encode()
+        self.assertEqual(self.run_collector(lambda url: page if '/college/indiana/' in url
+                                            else b'<title>Client Challenge</title>'), (None, 6, False))
+
+    def test_legitimate_article_mentions_do_not_trigger_block_detection(self):
+        from refresh_cbb_247sports import is_client_challenge
+        self.assertFalse(is_client_challenge("<title>Indiana hoops</title><p>Client Challenge</p>"))
+
+
+
 class HardwoodChronicleNewsTests(unittest.TestCase):
     def setUp(self):
         self.now = datetime.now(timezone.utc)
