@@ -44,14 +44,14 @@
   const hasScore=[schoolScore,opponentScore].every(v=>v!=null&&/^\d+$/.test(String(v)));
   const final=phase==='final'&&hasScore;
   const result=final?(Number(schoolScore)>Number(opponentScore)?'win':Number(schoolScore)<Number(opponentScore)?'loss':'tie'):'';
-  const label=phase==='live'?'Live':final?(result==='win'?'W':result==='loss'?'L':'Final'):'Matchup';
+  const label=phase==='live'?'Live':final?'Final':'Matchup';
   const score=hasScore?', '+away.name+' '+away.score+', '+home.name+' '+home.score:'';
   const color=x=>/^#[0-9a-f]{6}$/i.test(x.color||'')?x.color:'#405b75';
   const line=x=>{
    const crest=String(x.crest||'').replace(/<\/?a\b[^>]*>/gi,'');
    const art=crest.match(/\bdata-watermark-art=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g,'&')||'';
    const ghost=/^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(art)&&!art.includes('cbb-embossed-crests')
-    ?'<img class="team-game-ghost" src="'+esc(art)+'" alt="" loading="lazy" decoding="async" aria-hidden="true" onload="window.SLTBasketballScorebug?.cleanWatermark(this)">':'';
+    ?'<img class="team-game-ghost" data-logo-watermark src="'+esc(art)+'" alt="" loading="lazy" decoding="async" aria-hidden="true" onload="window.SLTBasketballScorebug?.cleanWatermark(this)">':'';
    const retro=x.retroSnapshot;
    const value=retro&&Number.isFinite(retro.elo)?Number(retro.elo).toFixed(1):'';
    const rank=Number.isInteger(retro?.rank)&&retro.rank>0?'#'+retro.rank+' ':'';
@@ -68,7 +68,7 @@
   return '<details class="team-game-expand"'+(hasScore?' data-has-score':'')+resultAttr+' style="--summary-school:'+color(opponent)+'">'+
    '<summary class="team-game-summary" aria-label="'+esc(gameLabel+score+verdict+'. Show RETRO and matchup details')+'">'+
     '<span class="team-game-sidepair">'+line(away)+line(home)+'</span>'+
-    '<span class="team-game-score'+(result?' team-game-score--'+result:'')+'">'+esc(label)+'</span>'+
+    (verdict?'':'<span class="team-game-score">'+esc(label)+'</span>')+
     '<span class="team-game-arrow" aria-hidden="true">›</span>'+
    '</summary><div class="team-game-detail">'+detail+'</div></details>';
  }

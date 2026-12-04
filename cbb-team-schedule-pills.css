@@ -85,8 +85,6 @@ body[data-page="women-team"] #desk .wbb-identity h1 {
  grid-column:3;justify-self:end;white-space:nowrap;
  font-size:11px;font-weight:850;font-variant-numeric:tabular-nums;
 }
-.team-game-score--win{color:#146142}
-.team-game-score--loss{color:#a12f41}
 .team-game-arrow{grid-column:4;font-size:17px;line-height:1;text-align:center}
 .team-game-expand[open] .team-game-arrow{transform:rotate(90deg)}
 .team-game-detail{margin-top:5px;overflow:hidden;border:1px solid #cbd5e1;border-radius:12px}
@@ -225,6 +223,9 @@ body[data-page="women-team"] #desk .wbb-identity h1 {
 .team-game-points{grid-column:3;color:#17263a;font:850 17px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .team-game-summary:has(.team-game-sidepair) .team-game-score{grid-column:2}
 .team-game-summary:has(.team-game-sidepair) .team-game-arrow{grid-column:3}
+.team-game-expand[data-team-game-result] > .team-game-summary{grid-template-columns:minmax(0,1fr) 12px}
+.team-game-expand[data-team-game-result] > .team-game-summary .team-game-arrow{grid-column:2}
+
 @media(max-width:620px){
  #full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair){
   grid-template-columns:minmax(0,1.4fr) minmax(0,.75fr) minmax(0,1fr);
