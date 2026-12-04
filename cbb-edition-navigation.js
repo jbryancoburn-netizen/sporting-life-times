@@ -105,7 +105,8 @@
     if (page === 'retro-intelligence.html' && query.has('metric')) {
       url.searchParams.set('metric', query.get('metric'));
     }
-    const filters = section === 'Scores' ? ['date', 'day', 'view']
+    const filters = page === 'cbb-stats.html' ? ['view', 'stat', 'min', 'q']
+      : section === 'Scores' ? ['date', 'day', 'view']
       : section === 'Conferences' ? ['conference'] : section === 'Rankings' ? ['poll'] : [];
     for (const filter of filters) {
       if (!query.has(filter)) continue;

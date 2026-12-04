@@ -122,10 +122,13 @@
     }
   }
 
-  function teamLink(id, name) {
+  function teamURL(id) {
     const path = edition.value === 'women' ? 'ncaaw-team.html' : 'ncaam-team.html';
-    return '<a href="' + path + '?' + escape(new URLSearchParams({team: id, gender: edition.value}))
-      + '">' + escape(name) + '</a>';
+    return path + '?' + new URLSearchParams({team: id, gender: edition.value});
+  }
+
+  function teamLink(id, name) {
+    return '<a href="' + escape(teamURL(id)) + '">' + escape(name) + '</a>';
   }
 
   function entityLink(row) {
@@ -175,6 +178,47 @@
         picks.map(row => '<td>' + value(row) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
   }
 
+  function comparisonButton(row) {
+    const active = selected.has(row.id);
+    return '<button class="pick" type="button" data-pick="' + escape(row.id)
+      + '" aria-pressed="' + active + '" aria-label="Compare ' + escape(row.name) + '"'
+      + (!active && selected.size === 4 ? ' disabled' : '') + '>' + (active ? '✓' : '+') + '</button>';
+  }
+
+  function playerCards(visible, national, activeMetric) {
+    const logos = window.MBBLogos;
+    const identity = new Map();
+    const schoolIdentity = row => {
+      if (!identity.has(row.teamId)) {
+        const crest = edition.value === 'women'
+          ? logos?.byESPN(row.teamId, 'power', row.school)
+          : logos?.byNCAA(row.teamId, 'power', row.school);
+        const color = crest?.match(/--mbb-primary:(#[0-9a-f]{6})(?:;|")/i)?.[1] || '#446581';
+        const art = crest?.match(/data-watermark-art="([^"]+)"/)?.[1]?.replace(/&amp;/g,'&');
+        const watermark = /^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(art || '')
+          ? '<img class="player-pill-watermark" src="' + escape(art) + '" loading="lazy" decoding="async" alt="" aria-hidden="true" onload="window.SLTBasketballScorebug?.cleanWatermark(this)">' : '';
+        identity.set(row.teamId, {crest, color, watermark});
+      }
+      return identity.get(row.teamId);
+    };
+    return '<ol class="player-pill-list stats-player-list" aria-label="National player statistics">' +
+      visible.map(row => {
+        const {crest, color, watermark} = schoolIdentity(row);
+        const rank = rankText(national.get(row.id));
+        return '<li class="player-pill" style="--player-school:' + color + '">' + watermark +
+          '<span class="player-pill-rank" aria-label="Division I rank ' + rank + '">' + rank + '</span>' +
+          '<a class="player-pill-crest" href="' + escape(teamURL(row.teamId)) + '" aria-label="' + escape(row.school) +
+          ' team page">' + (crest || '<span>' + escape(row.school.slice(0,2).toUpperCase()) + '</span>') + '</a>' +
+          '<div class="player-pill-identity"><span class="player-pill-name">' + entityLink(row) +
+          '</span><span class="player-pill-school">' + teamLink(row.teamId, row.school) +
+          ' · ' + escape(row.conference) + '</span></div>' +
+          '<dl class="player-pill-stats"><div><dt>GP</dt><dd>' + row.games + '</dd></div>' +
+          metrics.map(stat => '<div' + (stat === activeMetric ? ' class="player-pill-active-stat"' : '') +
+            '><dt>' + labels[stat] + '</dt><dd>' + format(stat, row.stats[stat]) + '</dd></div>').join('') + '</dl>' +
+          comparisonButton(row) + '</li>';
+      }).join('') + '</ol>';
+  }
+
   function render(focusSelector) {
     if (!rows.length) return;
     const players = mode.value === 'players', key = metric.value;
@@ -193,24 +237,22 @@
     $('count').textContent = matches.length.toLocaleString() + ' matches · ' + national.size.toLocaleString()
       + ' ranked in ' + labels[key] + ' · ' + selected.size + ' of 4 selected';
     $('method').textContent = (players
-      ? 'Season player statistics · ' + snapshot + '. The table includes players below the selected ranking thresholds.'
+      ? 'Season player statistics · ' + snapshot + '. The register includes players below the selected ranking thresholds.'
       : 'Team rates and records use completed Division I vs. Division I games in the published RETRO dataset · through ' + snapshot + '.');
-    $('leaderboard').innerHTML = visible.length ? '<table><thead><tr><th scope="col">D-I rank</th><th scope="col">'
-      + (players ? 'Player / school' : 'Team') + '</th><th scope="col">GP</th>'
+    $('leaderboard').classList.toggle('stats-player-board', players);
+    $('leaderboard').innerHTML = visible.length ? (players ? playerCards(visible, national, key) : '<table><thead><tr><th scope="col">D-I rank</th><th scope="col">'
+      + 'Team</th><th scope="col">GP</th>'
       + metrics.map(stat => '<th scope="col"' + (stat === key ? ' aria-sort="' +
         (lowerIsBetter.has(key) ? 'ascending' : 'descending') + '"' : '') +
         '><button type="button" data-stat="' + stat + '">' + labels[stat] + '</button></th>').join('')
       + '<th scope="col">Compare</th></tr></thead><tbody>'
       + visible.map(row => {
-        const active = selected.has(row.id);
         return '<tr><td>' + rankText(national.get(row.id)) + '</td><th scope="row">' + entityLink(row)
-          + '<br><small>' + (players ? teamLink(row.teamId, row.school) + ' · ' : '') + escape(row.conference)
+          + '<br><small>' + escape(row.conference)
           + '</small></th><td>' + row.games + '</td>'
           + metrics.map(stat => '<td>' + format(stat, row.stats[stat]) + '</td>').join('')
-          + '<td><button class="pick" type="button" data-pick="' + escape(row.id)
-          + '" aria-pressed="' + active + '" aria-label="Compare ' + escape(row.name) + '"'
-          + (!active && selected.size === 4 ? ' disabled' : '') + '>' + (active ? '✓' : '+') + '</button></td></tr>';
-      }).join('') + '</tbody></table>' : '<p>No matches. Try a different name or conference.</p>';
+          + '<td>' + comparisonButton(row) + '</td></tr>';
+      }).join('') + '</tbody></table>') : '<p>No matches. Try a different name or conference.</p>';
     $('pagination').hidden = lastPage === 0;
     $('page').textContent = 'Page ' + (page + 1) + ' of ' + (lastPage + 1);
     $('previous').disabled = page === 0;
@@ -251,4 +293,5 @@
     if (document.activeElement === document.body) search.focus();
   });
   load();
+  window.MBBLogos?.ready?.then(() => { if (mode.value === 'players') render(); }).catch(() => {});
 })();
