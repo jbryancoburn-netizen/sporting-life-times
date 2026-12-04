@@ -6,8 +6,8 @@
   "elo_approved": false,
   "source": "ESPN site API, completed finals since NBL27 regular-season opening",
   "season_start": "2026-09-19",
-  "updated_at": "2026-12-04T04:30:32.158384+00:00",
-  "games_replayed": 77,
+  "updated_at": "2026-12-04T15:00:03.914004+00:00",
+  "games_replayed": 79,
   "teams": 10,
   "rows": [
     {
@@ -21,14 +21,14 @@
       "points_pct": 105.49
     },
     {
-      "team": "Sydney Kings",
-      "wins": 9,
-      "losses": 5,
-      "played": 14,
-      "win_pct": 0.643,
-      "points_for": 1386,
-      "points_against": 1281,
-      "points_pct": 108.2
+      "team": "Melbourne United",
+      "wins": 10,
+      "losses": 6,
+      "played": 16,
+      "win_pct": 0.625,
+      "points_for": 1577,
+      "points_against": 1477,
+      "points_pct": 106.77
     },
     {
       "team": "Cairns Taipans",
@@ -41,14 +41,14 @@
       "points_pct": 97.44
     },
     {
-      "team": "Melbourne United",
+      "team": "Sydney Kings",
       "wins": 9,
       "losses": 6,
       "played": 15,
       "win_pct": 0.6,
-      "points_for": 1470,
-      "points_against": 1378,
-      "points_pct": 106.68
+      "points_for": 1473,
+      "points_against": 1381,
+      "points_pct": 106.66
     },
     {
       "team": "Adelaide 36ers",
@@ -82,13 +82,13 @@
     },
     {
       "team": "Illawarra Hawks",
-      "wins": 6,
+      "wins": 7,
       "losses": 11,
-      "played": 17,
-      "win_pct": 0.353,
-      "points_for": 1647,
-      "points_against": 1763,
-      "points_pct": 93.42
+      "played": 18,
+      "win_pct": 0.389,
+      "points_for": 1747,
+      "points_against": 1850,
+      "points_pct": 94.43
     },
     {
       "team": "South East Melbourne Phoenix",
@@ -103,15 +103,39 @@
     {
       "team": "New Zealand Breakers",
       "wins": 5,
-      "losses": 11,
-      "played": 16,
-      "win_pct": 0.312,
-      "points_for": 1456,
-      "points_against": 1475,
-      "points_pct": 98.71
+      "losses": 12,
+      "played": 17,
+      "win_pct": 0.294,
+      "points_for": 1555,
+      "points_against": 1582,
+      "points_pct": 98.29
     }
   ],
   "recent_finals": [
+    {
+      "id": "401875323",
+      "played_at": "2026-12-04T08:30Z",
+      "home": "Illawarra Hawks",
+      "away": "Sydney Kings",
+      "home_score": 100,
+      "away_score": 87,
+      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875323/kings-hawks",
+      "verified": false,
+      "provider": "espn",
+      "state": "candidate"
+    },
+    {
+      "id": "401875321",
+      "played_at": "2026-12-04T06:30Z",
+      "home": "New Zealand Breakers",
+      "away": "Melbourne United",
+      "home_score": 99,
+      "away_score": 107,
+      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875321/united-breakers",
+      "verified": false,
+      "provider": "espn",
+      "state": "candidate"
+    },
     {
       "id": "401875304",
       "played_at": "2026-12-03T09:00Z",
@@ -204,30 +228,6 @@
       "home_score": 103,
       "away_score": 97,
       "source_url": "https://www.espn.com/nbl/game/_/gameId/401875305/36ers-hawks",
-      "verified": false,
-      "provider": "espn",
-      "state": "candidate"
-    },
-    {
-      "id": "401875306",
-      "played_at": "2026-11-18T06:30Z",
-      "home": "New Zealand Breakers",
-      "away": "South East Melbourne Phoenix",
-      "home_score": 96,
-      "away_score": 101,
-      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875306/phoenix-breakers",
-      "verified": false,
-      "provider": "espn",
-      "state": "candidate"
-    },
-    {
-      "id": "401875300",
-      "played_at": "2026-11-15T06:00Z",
-      "home": "Brisbane Bullets",
-      "away": "Tasmania JackJumpers",
-      "home_score": 92,
-      "away_score": 104,
-      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875300/jackjumpers-bullets",
       "verified": false,
       "provider": "espn",
       "state": "candidate"

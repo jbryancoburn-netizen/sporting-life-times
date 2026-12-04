@@ -3,9 +3,9 @@
   "production_approved": false,
   "model": "nbl-retro-season-network-v1",
   "season": "2026-27",
-  "calculated_at": "2026-12-04T04:30:32.228813+00:00",
+  "calculated_at": "2026-12-04T15:00:03.969029+00:00",
   "historical_training_games": 337,
-  "current_regular_season_games": 77,
+  "current_regular_season_games": 79,
   "parameters": {
     "k": 20,
     "home_advantage_elo": 65,
@@ -17,12 +17,12 @@
     "Adelaide 36ers": 1508.64,
     "Brisbane Bullets": 1478.46,
     "Cairns Taipans": 1537.45,
-    "Illawarra Hawks": 1473.36,
-    "Melbourne United": 1525.7,
-    "New Zealand Breakers": 1455.93,
+    "Illawarra Hawks": 1483.07,
+    "Melbourne United": 1535.57,
+    "New Zealand Breakers": 1446.07,
     "Perth Wildcats": 1497.33,
     "South East Melbourne Phoenix": 1448.96,
-    "Sydney Kings": 1528.18,
+    "Sydney Kings": 1518.47,
     "Tasmania JackJumpers": 1545.99
   },
   "season_start_elo": 1500,
@@ -36,95 +36,75 @@
     {
       "rank": 1,
       "team": "Tasmania JackJumpers",
-      "elo": 1595.03,
+      "elo": 1595.39,
       "wins": 10,
       "losses": 4
     },
     {
       "rank": 2,
       "team": "Cairns Taipans",
-      "elo": 1567.34,
+      "elo": 1567.24,
       "wins": 10,
       "losses": 6
     },
     {
       "rank": 3,
-      "team": "Sydney Kings",
-      "elo": 1565.48,
-      "wins": 9,
-      "losses": 5
+      "team": "Melbourne United",
+      "elo": 1557.95,
+      "wins": 10,
+      "losses": 6
     },
     {
       "rank": 4,
-      "team": "Melbourne United",
-      "elo": 1543.82,
+      "team": "Sydney Kings",
+      "elo": 1544.85,
       "wins": 9,
       "losses": 6
     },
     {
       "rank": 5,
       "team": "Adelaide 36ers",
-      "elo": 1512.06,
+      "elo": 1514.55,
       "wins": 8,
       "losses": 7
     },
     {
       "rank": 6,
       "team": "Perth Wildcats",
-      "elo": 1490.24,
+      "elo": 1489.55,
       "wins": 8,
       "losses": 7
     },
     {
       "rank": 7,
       "team": "Brisbane Bullets",
-      "elo": 1468.2,
+      "elo": 1467.38,
       "wins": 7,
       "losses": 9
     },
     {
       "rank": 8,
       "team": "Illawarra Hawks",
-      "elo": 1438.57,
-      "wins": 6,
+      "elo": 1455.59,
+      "wins": 7,
       "losses": 11
     },
     {
       "rank": 9,
       "team": "New Zealand Breakers",
-      "elo": 1424.34,
+      "elo": 1410.02,
       "wins": 5,
-      "losses": 11
+      "losses": 12
     },
     {
       "rank": 10,
       "team": "South East Melbourne Phoenix",
-      "elo": 1405.92,
+      "elo": 1408.26,
       "wins": 5,
       "losses": 11
     }
   ],
   "recent_results": [
-    {
-      "id": "401875300",
-      "played_at": "2026-11-15T06:00Z",
-      "home": "Brisbane Bullets",
-      "away": "Tasmania JackJumpers",
-      "home_score": 92,
-      "away_score": 104,
-      "elo_delta_home": -10.8,
-      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875300/jackjumpers-bullets"
-    },
-    {
-      "id": "401875306",
-      "played_at": "2026-11-18T06:30Z",
-      "home": "New Zealand Breakers",
-      "away": "South East Melbourne Phoenix",
-      "home_score": 96,
-      "away_score": 101,
-      "elo_delta_home": -12.439,
-      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875306/phoenix-breakers"
-    },
     {
       "id": "401875305",
       "played_at": "2026-11-19T08:30Z",
@@ -204,6 +184,26 @@
       "away_score": 101,
       "elo_delta_home": -11.991,
       "source_url": "https://www.espn.com/nbl/game/_/gameId/401875304/wildcats-bullets"
+    },
+    {
+      "id": "401875321",
+      "played_at": "2026-12-04T06:30Z",
+      "home": "New Zealand Breakers",
+      "away": "Melbourne United",
+      "home_score": 99,
+      "away_score": 107,
+      "elo_delta_home": -9.863,
+      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875321/united-breakers"
+    },
+    {
+      "id": "401875323",
+      "played_at": "2026-12-04T08:30Z",
+      "home": "Illawarra Hawks",
+      "away": "Sydney Kings",
+      "home_score": 100,
+      "away_score": 87,
+      "elo_delta_home": 9.707,
+      "source_url": "https://www.espn.com/nbl/game/_/gameId/401875323/kings-hawks"
     }
   ],
   "prediction_certified": false,
