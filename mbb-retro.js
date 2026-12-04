@@ -24,7 +24,8 @@ function retro(games,opts={}){
   }
   for(const [id,old] of ratings){
    const next=old+18*((gradient.get(id)||0)-.006*(old-base))/(3+counts.get(id));
-   ratings.set(id,Math.max(1100,Math.min(1900,next)));
+   // Regularization toward the baseline remains; neither tail is clipped.
+   ratings.set(id,next);
   }
  }
  return {games:events.length,ratings:Object.fromEntries(ratings)};
@@ -42,5 +43,5 @@ function isNonconferenceGame(date,a,b){
  '2026-11-27|ncaa:609490|ncaa:609630'
  ]).has(date+'|'+pair);
 }
-root.MBB_RETRO={calculate:retro,isNonconferenceGame,version:'basketball-retro-experimental-v1'};
+root.MBB_RETRO={calculate:retro,isNonconferenceGame,version:'basketball-retro-unclamped-v2'};
 })(typeof window!=='undefined'?window:globalThis);
