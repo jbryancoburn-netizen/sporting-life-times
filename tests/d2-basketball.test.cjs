@@ -460,3 +460,11 @@ test('DII saved mens school grids reconcile source-backed opponent aliases witho
  }
  assert.equal(evidence.certification_assertions.length,0);
 });
+
+test('DII directory contains foreground art inside the glass face without clipping the crest or watermark',()=>{
+ const css=fs.readFileSync('d2-team-directory.css','utf8');
+ assert.match(css,/\.d2-directory-pill \.d2-directory-school \.d2-crest\.mbb-mark>img\.mbb-mark__img\{\s*clip-path:circle\(50% at 50% 50%\)!important/);
+ assert.doesNotMatch(css,/\.d2-directory-watermark\s*\{[^}]*clip-path/);
+ for(const file of ['d2-mens-basketball.html','d2-womens-basketball.html'])
+  assert.match(fs.readFileSync(file,'utf8'),/d2-team-directory\.css\?v=crest-face-20261204/);
+});
