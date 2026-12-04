@@ -62,6 +62,14 @@ window.SLTConferenceMarks = {
   const entry = conferenceLogos[key(value)];
   return entry ? {name:entry[0], url:'https://a.espncdn.com/i/teamlogos/ncaa_conf/500/'+entry[1]+'.png'} : null;
  },
+ directoryBadge(value) {
+  const mark = this.lookup(value), label = this.buttonLabel(value);
+  // The card heading already names the league; avoid announcing the image again.
+  if(!mark || !label)return '';
+  return '<span class="di-conference-emblem" aria-hidden="true">'+
+   '<img src="'+mark.url+'" alt="" loading="lazy" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()">'+
+   '<b hidden>'+label+'</b></span>';
+ },
  header(value) {
   const mark = this.lookup(value);
   return mark ? '<img class="slt-conference-crest" src="'+mark.url+'" alt="'+mark.name+'">' : '';
