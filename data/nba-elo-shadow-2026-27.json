@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 323,
+  "games_played": 324,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -158,6 +158,14 @@
       "difference_from_live": 2.58
     },
     {
+      "team": "CLE",
+      "elo": 1477.018,
+      "games": 22,
+      "forecast_prior": 1575.834,
+      "live_elo": 1496.572,
+      "difference_from_live": -19.554
+    },
+    {
       "team": "TOR",
       "elo": 1473.091,
       "games": 21,
@@ -166,28 +174,20 @@
       "difference_from_live": 9.176
     },
     {
-      "team": "CHI",
-      "elo": 1470.449,
-      "games": 20,
-      "forecast_prior": 1374.9705000000001,
-      "live_elo": 1440.311,
-      "difference_from_live": 30.138
-    },
-    {
-      "team": "CLE",
-      "elo": 1462.053,
-      "games": 21,
-      "forecast_prior": 1575.834,
-      "live_elo": 1481.978,
-      "difference_from_live": -19.925
-    },
-    {
       "team": "IND",
       "elo": 1460.753,
       "games": 22,
       "forecast_prior": 1352.5605,
       "live_elo": 1402.438,
       "difference_from_live": 58.315
+    },
+    {
+      "team": "CHI",
+      "elo": 1455.484,
+      "games": 21,
+      "forecast_prior": 1374.9705000000001,
+      "live_elo": 1425.717,
+      "difference_from_live": 29.767
     },
     {
       "team": "UTA",
@@ -5745,6 +5745,23 @@
       "home_elo_change": 3.8024039536996046,
       "home_after": 1562.7475894314205,
       "away_after": 1404.7621742038377
+    },
+    {
+      "id": "espn-nba-401910087",
+      "date": "2026-12-04T01:00:00.000Z",
+      "home": "CHI",
+      "away": "CLE",
+      "home_score": 104,
+      "away_score": 116,
+      "home_before": 1470.4491006129585,
+      "away_before": 1462.053389235833,
+      "home_win_probability": 0.5692000461049005,
+      "forecast_home_win_probability": 0.4956805932473549,
+      "forecast_prior_weight_home": 0.25,
+      "forecast_prior_weight_away": 0.24193548387096775,
+      "home_elo_change": -14.964657839262458,
+      "home_after": 1455.4844427736962,
+      "away_after": 1477.0180470750954
     }
   ]
 }
