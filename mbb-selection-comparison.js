@@ -3,26 +3,16 @@
 if(new URLSearchParams(location.search).get('gender')==='women'||!['conference','tournament'].includes(document.body.dataset.page))return;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fetchJSON=async p=>{try{const r=await fetch(p,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
-const getId=g=>[g.home_id||g.home,g.away_id||g.away];
 const name=t=>'<a href="ncaam-team.html?team='+encodeURIComponent(t.team_id)+'">'+esc(t.team)+'</a>';
 const record=t=>((t.conference_wins||0)+'–'+(t.conference_losses||0));
-const winner=g=>Number(g.home_score)>Number(g.away_score)?getId(g)[0]:getId(g)[1];
-const completed=g=>g.home_score!==undefined&&g.home_score!==null&&g.away_score!==undefined&&g.away_score!==null;
-function order(members,games){
- const scores=new Map(members.map(t=>[t.team_id,{t,w:0,l:0}]));
- for(const g of games){if(!completed(g))continue;const [h,a]=getId(g);if(!scores.has(h)||!scores.has(a))continue;const w=winner(g),loser=w===h?a:h;scores.get(w).w++;scores.get(loser).l++;}
- const any=[...scores.values()].some(x=>x.w+x.l);
- if(!any)return {rows:[...members].sort((a,b)=>b.elo-a.elo),earned:false,records:scores};
- const rows=[...members].sort((a,b)=>{const x=scores.get(a.team_id),y=scores.get(b.team_id);const px=x.w/(x.w+x.l||1),py=y.w/(y.w+y.l||1);return py-px||b.elo-a.elo;});
- return {rows,earned:true,records:scores};
-}
-function projectedBracket(rows){
- let stage=rows.map((t,i)=>({seed:i+1,team:t}));
- const rounds=[];let r=0;
- while(stage.length>1&&r<7){const n=2**Math.ceil(Math.log2(stage.length)),byes=n-stage.length,matchups=[];let contestants=[...stage];if(r===0){const upper=contestants.slice(0,byes);const lower=contestants.slice(byes);const pairs=[];while(lower.length>1){pairs.push([lower.shift(),lower.pop()]);}if(lower.length)pairs.push([lower.shift(),null]);matchups.push(...upper.map(x=>({teams:[x],bye:true})),...pairs.map(p=>({teams:p.filter(Boolean),bye:false})));}else{for(let i=0;i<contestants.length;i+=2)matchups.push({teams:contestants.slice(i,i+2)});}
- rounds.push(matchups);stage=matchups.map(m=>m.teams.reduce((a,b)=>a.seed<b.seed?a:b));r++;
- }
- return rounds;
+function currentConferenceOrder(members){
+ const percentage=(w,l)=>w+l?w/(w+l):0;
+ const played=members.some(t=>Number(t.conference_wins||0)+Number(t.conference_losses||0)>0);
+ const rows=members.slice().sort((a,b)=>{
+  return (played?percentage(b.conference_wins||0,b.conference_losses||0)-percentage(a.conference_wins||0,a.conference_losses||0):0)||
+   b.elo-a.elo||a.team.localeCompare(b.team);
+ });
+ return {played,rows};
 }
 function bigTenBracket(members,seedRows){
  const seeded=seedRows.map((t,i)=>({team:t,seed:i+1}));
@@ -49,9 +39,43 @@ function bigTenBracket(members,seedRows){
   '<div class="bten-round"><h3>'+labels[index]+'</h3><div class="bten-round-track">'+round.map((m,i)=>
     '<div class="bten-game bten-position-'+(index+1)+'-'+(i+1)+'"><div class="bten-game-id">GAME '+m.id.slice(1)+'</div>'+teamLine(m.a,m.one)+teamLine(m.b,m.two)+'</div>').join('')+'</div></div>').join('')+'</div></div>';
 }
+function americaEastField(members){
+ const {played,rows}=currentConferenceOrder(members);
+ return {played,qualified:rows.slice(0,8),outside:rows.slice(8)};
+}
+function americaEastBracket(members){
+ const {played,qualified,outside}=americaEastField(members);
+ if(qualified.length!==8)return '<p class="note">America East membership is incomplete.</p>';
+ const source='https://americaeast.com/news/2026/7/29/2026-27_championship_calendar.aspx';
+ const slot=(team,seed)=>'<div class="ae-tournament-slot"><span class="conference-forecast-rank">'+seed+'</span>'+
+  (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team)+
+  '<span>'+Number(team.conference_wins||0)+'–'+Number(team.conference_losses||0)+'</span></div>';
+ const quarterfinals=[[1,8],[4,5],[3,6],[2,7]].map(([a,b])=>'<article class="ae-tournament-game">'+
+  slot(qualified[a-1],a)+slot(qualified[b-1],b)+'</article>').join('');
+ return '<p class="note">'+(played?'Today’s field uses current conference winning percentage. RETRO orders tied teams until official seeds are set.':
+   'League play begins January 2. Today’s preview uses current RETRO order.')+'</p>'+
+  '<div class="ae-tournament-dates"><span><strong>Mar 6</strong> Quarterfinals</span>'+
+  '<span><strong>Mar 9</strong> Semifinals</span><span><strong>Mar 13</strong> Championship</span></div>'+
+  '<div class="ae-tournament-grid">'+quarterfinals+'</div>'+
+  '<p class="note">Eight teams qualify. The higher seed hosts each round. Later-round opponents depend on the results.</p>'+
+  (outside.length?'<p class="note">Below today’s cut: '+outside.map(name).join(', ')+'</p>':'')+
+  '<p class="note"><a href="'+source+'">America East championship calendar</a></p>';
+}
 function buildConference(app,teams,games,conference){
  const members=teams.filter(t=>t.conference===conference);if(!members.length)return;
- const o=order(members,games),rounds=projectedBracket(o.rows),noFinals=!o.earned;
+ if(conference==='America East'){
+  let section=app.querySelector('#conference-tournament-watch');
+  if(!section){
+   section=document.createElement('section');section.id='conference-tournament-watch';
+   section.className='panel ae-tournament';
+   const target=app.querySelector('.grid.two')||app;
+   target.after(section);
+  }
+  section.innerHTML='<div class="eyebrow">America East · Field today</div><h2>Road to the automatic bid</h2>'+
+   americaEastBracket(members);
+  return;
+ }
+ const o=currentConferenceOrder(members);
  if(conference==='Big Ten'){
   const section=document.createElement('section');section.className='panel bten-bracket-section';section.id='conference-tournament-watch';
   section.innerHTML='<div class="eyebrow">2027 Big Ten Men’s Basketball Tournament</div><h2>Road to the automatic bid</h2>'+
@@ -262,7 +286,13 @@ function buildTournament(app,teams,games,polls){
   if(!approved)return;
   teams=fresh.rankings;
   games=MBBEngine.verifiedGames(fresh,latestLedger);
-  render();
+  const app=document.getElementById('app');
+  const conference=new URLSearchParams(location.search).get('conference');
+  const existing=app?.querySelector('#conference-tournament-watch');
+  if(document.body.dataset.page==='conference'&&conference&&existing){
+   if(conference!=='America East')existing.remove();
+   buildConference(app,teams,games,conference);
+  }else render();
  });
  if(render())return;const observer=new MutationObserver(()=>{if(render())observer.disconnect()});observer.observe(document.getElementById('app'),{childList:true,subtree:false});setTimeout(()=>observer.disconnect(),20000);
 })().catch(e=>console.error('MBB comparison desk:',e));
