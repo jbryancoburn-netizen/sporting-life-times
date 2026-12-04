@@ -93,6 +93,7 @@ html[data-d2-desk] body[data-page="home"] .columns,
 html[data-d2-desk="scores"] #scores,
 html[data-d2-desk="teams"] #teams,
 html[data-d2-desk="elo"] #elo,
+html[data-d2-desk="matchup-lab"] #matchup-lab,
 html[data-d2-desk="conferences"] #conferences,
 html[data-d2-desk="schedule-recovery"] #schedule-recovery,
 html[data-d2-desk="schedule-recovery"] #data-accountability { display: block; }
@@ -144,3 +145,42 @@ html[data-d2-desk="scores"] .sl-search {min-width:180px;max-width:100%}
  html[data-d2-desk="scores"] .sl-search,
  html[data-d2-desk="scores"] .sl-search input {width:100%;max-width:none}
 }
+
+/* Division II uses the shared scorebug, with one rounded shell per fixture. */
+.d2-team-sections{display:flex;position:sticky;top:0;z-index:5;flex-wrap:wrap;gap:.45rem;padding:.6rem 0;background:var(--paper)}
+.d2-team-sections a,.d2-league-chip{padding:.27rem .65rem;border:1px solid #bdcbd8;border-radius:100px;background:#fff;color:#20394f;text-decoration:none;font-weight:700}
+#full-season-schedule,#d2-form-book{scroll-margin-top:4.5rem}
+.d2-team-fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.d2-team-fixture{min-width:0;background:#f8fafc;border:1px solid #cdd7e2;border-radius:24px;overflow:hidden;padding:.4rem}
+.d2-team-fixture--win{background:#e1f2e6;border-color:#8abc98}
+.d2-team-fixture--loss{background:#fbe7e6;border-color:#d6aaaa}
+.d2-fixture-context{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem .55rem;color:#334b64;font-size:.72rem;font-weight:700;padding:.18rem}
+.d2-league-chip{padding:.1rem .48rem}
+.d2-team-fixture .ledger26-card,#conference-slate .ledger26-card{border-radius:19px;margin:0;box-shadow:none}
+.d2-team-fixture .ledger26-card{background:transparent;border:0}
+.d2-team-fixture .ledger26-instruction{display:block;width:max-content;max-width:100%;margin:.12rem auto;padding:.15rem .55rem;border:1px solid #aebfce;border-radius:100px;color:#263d52;font-size:.66rem;font-weight:800;line-height:1.4}
+#conference-slate .ledger26-card{margin-bottom:.45rem}
+.d2-conf-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.d2-conf-toolbar h3,#conference-slate h3{font-size:1.2rem;margin:.5rem 0}
+.d2-conf-toolbar label{margin:0}
+.d2-conf-toolbar select,#conference-select{border-radius:18px}
+.d2-conf-list{display:grid;gap:.4rem;list-style:none;padding:0;margin:.7rem 0 1.1rem}
+.d2-standings-pill{display:grid;grid-template-columns:1.75rem 2.4rem minmax(0,1fr) minmax(2.5rem,.22fr) minmax(2.7rem,.24fr) minmax(2.8rem,.24fr);gap:.35rem;align-items:center;padding:.35rem .65rem;min-width:0;border:1px solid #c9d6e0;border-left:4px solid var(--d2-team);border-radius:24px;background:linear-gradient(99deg,color-mix(in srgb,var(--d2-team) 11%,white),#fff 55%)}
+.d2-standings-pill .logo-shell{width:2.25rem;height:2.25rem;margin:0}
+.d2-standings-pill .school-link{font-weight:800;overflow-wrap:anywhere}
+.d2-pill-place{text-align:center;color:#334b64;font-weight:800}
+.d2-pill-stat{display:grid;text-align:center;color:#243c54;line-height:1.25;font-variant-numeric:tabular-nums}
+.d2-pill-stat small{font-size:.65rem}
+.d2-pill-stat b{white-space:nowrap}
+@media(max-width:760px){.d2-team-fixtures{grid-template-columns:1fr}}
+@media(max-width:450px){.d2-standings-pill{gap:.25rem;padding:.3rem .38rem;grid-template-columns:1.2rem 1.9rem minmax(0,1fr) 2.45rem 2.45rem 2.65rem}.d2-standings-pill .logo-shell{width:1.8rem;height:1.8rem}.d2-standings-pill .school-link,.d2-pill-stat b{font-size:.75rem}.d2-pill-stat small{font-size:.59rem}}
+body[data-page="team"] .team-hero > div{min-width:0;overflow-wrap:anywhere}
+.d2-lab-controls,.d2-lab-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.d2-lab-controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+.d2-lab-controls select{border-radius:16px}
+.d2-lab-side{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.1rem .5rem;align-items:center;padding:.55rem;border:1px solid #c6d4e1;border-radius:23px;background:white;color:#263e55}
+.d2-lab-side .logo-shell,.d2-lab-side strong{grid-row:span 2}
+.d2-lab-side a{font-weight:800;overflow-wrap:anywhere}
+.d2-lab-side small{grid-column:2}
+.d2-lab-side strong{grid-column:3;text-align:right;grid-row:1 / span 2;font-size:1.1rem}
+@media(max-width:560px){.d2-lab-controls,.d2-lab-result{grid-template-columns:1fr}.d2-lab-controls{gap:.2rem}.d2-lab-controls label{margin:0}}

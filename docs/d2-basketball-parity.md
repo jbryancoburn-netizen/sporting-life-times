@@ -1,0 +1,25 @@
+# Division II basketball parity with Division I
+
+Both editions stay on the Division II data pipeline. Game, team, conference, player and postseason identifiers must never fall back to a Division I dataset. A feature can share presentation or a formula without sharing input ratings or assuming equivalent coverage.
+
+| DI experience | DII today / this change | What still has to be built or verified |
+| --- | --- | --- |
+| Hardwood Chronicle, team directory, Latest Stories | Separate published editions, directory and common navigation are already present | Audit school and conference reporting coverage; use DII publishers instead of blindly mirroring a DI-only publication feed. |
+| Daily Ledger, status, venue and Gamefile | Existing date, search, status and Gamefile use DII fixtures and shared scorebugs | Confirm completeness and per-game freshness; bring marquee, upsets, and live game metadata and verified archived RETRO detail to parity. |
+| Team Desk, Form Book and schedule | This change brings full-game result pills, conference labels and section shortcuts to the DII schedule | Bring over team-season form graphics, verified rosters, player production, links, and photos. Require school-season roster identity. |
+| Conference standings, fixtures and projections | This change includes deep links, sortable standing pills and exact-source league fixtures | Expand exact league fixture classification, then add conference-specific projected records and actual tiebreakers; do not infer from shared membership. |
+| RETRO rankings, Offense/Defense, polls | DII has its own calibrated Elo and national table | Match DI pill layout; publish opponent-adjusted Offense/Defense only after box-score completeness is measured. Add dated [NABC](https://www.ncaa.com/rankings/basketball-men/d2/nabc-coaches) and [WBCA](https://wbca.org/polls-ncaa-division-ii-coaches/) releases; use official DII products, not DI AP/NET data. |
+| Player leaders, player pages, RETRO Game Impact | Gamefile supports verified NCAA box scores for matched finals | Build a season register with stable namespaced player IDs, school links and documented coverage; show Game Impact per player plus team and opponent comparisons. |
+| Forecast Ledger, Matchup Lab, RETRO Intelligence | Gamefile exposes published DII Elo win chances. This change adds a DII Matchup Lab with neutral/home comparison and verified current-season meetings. | Add division-scoped pre-tip capture, replay and backtests, venue checks and advance matchup detail. Do not describe regenerated historical Elo as a frozen pick. |
+| Bracket Watch, conference titles | No DII equivalent yet | Use DII men's and women's [NCAA championship](https://www.ncaa.org/championship/division-ii/mens-basketball/) [rules](https://www.ncaa.org/championship/division-ii/womens-basketball/) and [NPI](https://www.ncaa.org/championships/general-championship-resources/ncaa-power-index/) where applicable, with division/region eligibility and exact auto-qualifying rules. |
+| Rivalries and head-to-head | This season's verified DII fixtures exist | Start with exact current-season results, then add older verified histories. Do not advertise all-time results while coverage is partial. |
+
+## Baseline measured December 4, 2026
+
+- Men: 3,787 published fixtures or finals, 529 with named venues, 764 verified Elo-eligible finals (743 with NCAA IDs). The snapshot classified 2,235 same-league fixtures, including 119 verified finals.
+- Women: 3,827 fixtures or finals, 228 with named venues, 768 verified Elo-eligible finals (755 with NCAA IDs). The snapshot classified 887 same-league fixtures, including 18 verified finals.
+- These describe publication coverage, not the number of actual games played or a certification that the fixture list is complete.
+
+## Release gates
+
+Validate links and interactions in both editions at 320px and desktop, verify division and season on every new data route, compare confirmed fixture counts against primary schedules, and verify uploaded assets on public Pages after approval. A missing record is labeled unavailable rather than treated as zero. Verify conference league rows from an exact source-backed designation, excluding exhibitions, neutral-site tournaments and ineligible membership records.

@@ -6,14 +6,18 @@ const gender=(document.body.dataset.gender||new URLSearchParams(location.search)
 const path=gender==='women'?'d2-womens-basketball.html':'d2-mens-basketball.html';
 const page=document.body.dataset.page;
 const desk=document.documentElement.dataset.d2Desk;
-const views={scores:'ledger',elo:'retro',teams:'teams',conferences:'conferences','schedule-recovery':'sources'};
+const views={scores:'ledger',elo:'retro',teams:'teams',conferences:'conferences','matchup-lab':'matchup','schedule-recovery':'sources'};
 const view=views[desk]||'';
+const leagueModel=window.SLTD2ConferenceStandings;
+const leagueHref=conference=>path+'?'+new URLSearchParams({view:'conferences',conference});
+const isLeague=g=>leagueModel?.isLeagueGame(g,state.teams)===true;
 const edition=gender==='women'?'Women’s':'Men’s';
 const dept={
  scores:['THE DAILY LEDGER','Scores and fixtures. Select a game for RETRO analysis and the full Gamefile.'],
  elo:['THE POWER INDEX','The independent national RETRO table and the games behind it.'],
  teams:['THE SCHOOL DIRECTORY','Find any school and open its season schedule.'],
- conferences:['THE CONFERENCE DESK','Browse schools and their verified overall records.'],
+ conferences:['THE CONFERENCE DESK','Sort league and overall records or RETRO, and see the conference fixture list.'],
+ 'matchup-lab':['MATCHUP LAB','Compare two Division II teams using current RETRO ratings and their verified meetings.'],
  'schedule-recovery':['THE SOURCEBOOK','Published fixture coverage and verification by school.']
 };
 const route=(v,base=path)=>base+(v?'?view='+v:'');
@@ -33,7 +37,7 @@ function mount(){
   '<nav class="nav cbb-universal-nav chronicle-nav" aria-label="College basketball navigation"><div class="cbb-gender-bar cbb-edition-switch" role="group" aria-label="Division II edition">'+
   ['men','women'].map(sex=>'<a class="cbb-gender-option" href="'+route(view,'d2-'+sex+'s-basketball.html')+'"'+(sex===gender?' aria-current="page"':'')+'>'+(sex==='men'?'Men':'Women')+'</a>').join('')+'</div>'+
   navLink('Chronicle',path,page==='home'&&!desk)+navLink('Daily Ledger',route('ledger'),ledger)+navLink('RETRO Rankings',route('retro'),desk==='elo')+navLink('Conferences',route('conferences'),desk==='conferences')+
-  '<details class="chronicle-more"><summary>More</summary><div class="chronicle-more-list">'+navLink('Find Your Team',route('teams'),desk==='teams')+navLink('Sources and Coverage',route('sources'),desk==='schedule-recovery')+navLink('Division I','ncaam.html?gender='+gender)+navLink('All Sports','sports.html')+'</div></details></nav>';
+  '<details class="chronicle-more"><summary>More</summary><div class="chronicle-more-list">'+navLink('Find Your Team',route('teams'),desk==='teams')+navLink('Matchup Lab',route('matchup'),desk==='matchup-lab')+navLink('Sources and Coverage',route('sources'),desk==='schedule-recovery')+navLink('Division I','ncaam.html?gender='+gender)+navLink('All Sports','sports.html')+'</div></details></nav>';
  if(page!=='home')return;
  const [title,deck]=dept[desk]||['THE HARDWOOD CHRONICLE',edition+' Division II basketball'];
  const main=$('d2-main');
@@ -44,7 +48,7 @@ function mount(){
   document.body.classList.add('chronicle-front-page');
   header.classList.add('chronicle-masthead');
   main.classList.add('chronicle-main');
-  main.insertAdjacentHTML('afterbegin','<section class="chronicle-nameplate"><h1>The Hardwood Chronicle</h1><p>'+edition+' Division II Basketball</p></section><section class="cbb-front-edition" data-d2-news data-chronicle-wire aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">The Leading Stories</h2><span class="slt-front-status chronicle-news-stamp" role="status">Opening the news desk…</span></div><div class="slt-front-grid chronicle-news-content" aria-live="polite"><p>Checking current verified reports…</p></div></section><section class="chronicle-desks" aria-labelledby="chronicle-desks-title"><h2 id="chronicle-desks-title">Basketball Desks</h2><div class="chronicle-desk-grid"><section><h3>Games &amp; Teams</h3><a href="'+route('ledger')+'">Daily Ledger</a><a href="'+route('conferences')+'">Conference Standings</a><a href="'+route('teams')+'">Team Directory</a></section><section><h3>RETRO &amp; Statistics</h3><a href="'+route('retro')+'">RETRO Rankings</a></section><section><h3>Sources &amp; Records</h3><a href="'+route('sources')+'">Sources and Coverage</a></section></div></section>');
+  main.insertAdjacentHTML('afterbegin','<section class="chronicle-nameplate"><h1>The Hardwood Chronicle</h1><p>'+edition+' Division II Basketball</p></section><section class="cbb-front-edition" data-d2-news data-chronicle-wire aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">The Leading Stories</h2><span class="slt-front-status chronicle-news-stamp" role="status">Opening the news desk…</span></div><div class="slt-front-grid chronicle-news-content" aria-live="polite"><p>Checking current verified reports…</p></div></section><section class="chronicle-desks" aria-labelledby="chronicle-desks-title"><h2 id="chronicle-desks-title">Basketball Desks</h2><div class="chronicle-desk-grid"><section><h3>Games &amp; Teams</h3><a href="'+route('ledger')+'">Daily Ledger</a><a href="'+route('conferences')+'">Conference Standings</a><a href="'+route('teams')+'">Team Directory</a></section><section><h3>RETRO &amp; Statistics</h3><a href="'+route('retro')+'">RETRO Rankings</a><a href="'+route('matchup')+'">Matchup Lab</a></section><section><h3>Sources &amp; Records</h3><a href="'+route('sources')+'">Sources and Coverage</a></section></div></section>');
  }
 }
 const state={data:null,teams:new Map(),form:null};
@@ -96,7 +100,7 @@ function game(g,includeLink=true){
  const venue=g.venue||(g.venue_city?g.venue_city+' · Arena not confirmed':'Venue awaiting official confirmation');
  const broadcast=g.network||'Broadcast unconfirmed';
  const details='<div class="ledger26-expanded"><p class="ledger26-detail-note">'+
-  esc(g.date+' · '+time+(g.neutral?' · NEUTRAL SITE':''))+'</p>'+odds+
+  esc(g.date+' · '+time+(g.neutral?' · NEUTRAL SITE':'')+(isLeague(g)?' · CONFERENCE GAME':''))+'</p>'+odds+
   '<p class="ledger26-detail-note"><a href="'+link(away)+'">'+name(away)+'</a> · <a href="'+
   link(home)+'">'+name(home)+'</a></p>'+
   (g.source_url&&/^https:\/\//.test(g.source_url)?'<p><a href="'+esc(g.source_url)+
@@ -107,7 +111,7 @@ function game(g,includeLink=true){
  return '<article class="game-card ledger26-card ledger26-card--'+mode+'"><div class="ledger26-meta"><span class="ledger26-venue"><strong class="d2-visible-tipoff">'+esc(final?'FINAL':live?(g.status_detail||'LIVE'):time)+'</strong> · '+esc(venue)+
   '</span><span class="ledger26-network">'+esc(broadcast)+'</span></div><details class="ledger26-expand"><summary class="ledger26-summary">'+
   (scorebug||'<p class="note">Scorebug unavailable</p>')+
-  '<span class="ledger26-instruction">OPEN GAME DETAILS +</span></summary>'+details+'</details></article>';
+  '<span class="ledger26-instruction">Game details</span></summary>'+details+'</details></article>';
 }
 function renderLedger(d,today){
  const picker=$('game-date');
@@ -161,6 +165,7 @@ function renderHome(d){
 if(!desk)return;
 const teams=(d.teams||[]).slice().sort((a,b)=>Number(!!a.not_eligible_for_dii_elo)-Number(!!b.not_eligible_for_dii_elo)||a.name.localeCompare(b.name));
 const games=d.games||[];
+if(desk==='matchup-lab'){renderMatchup(d,teams);return;}
 const finals=games.filter(g=>g.status==='final'&&g.elo_eligible);
 const transitionCount=teams.filter(t=>t.not_eligible_for_dii_elo).length;
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
@@ -236,15 +241,30 @@ if(desk==='elo'){
 function directory(q){const found=teams.filter(t=>(t.name+' '+label(t)).toLowerCase().includes(q));$('team-directory').innerHTML=found.length?found.map((t,i)=>row(t,i,false)).join(''):'<div class="note">No teams match the search or the registry has not yet been verified.</div>'}
 $('team-search').addEventListener('input',e=>directory(e.target.value.trim().toLowerCase()));directory('');
 const confs=[...new Set(teams.map(t=>t.conference).filter(Boolean))].sort();const sel=$('conference-select');
-sel.innerHTML='<option value="">Select a verified conference</option>'+confs.map(c=>'<option>'+esc(c)+'</option>').join('');
+sel.innerHTML='<option value="">Select a conference</option>'+confs.map(c=>'<option>'+esc(c)+'</option>').join('');
+const params=new URLSearchParams(location.search);
+const requested=params.get('conference');
+if(confs.includes(requested))sel.value=requested;
+let sortKey='place';
+const percent=n=>n===null?'—':(100*n).toFixed(1)+'%';
 function conference(){
- const list=teams.filter(t=>t.conference&&t.conference===sel.value).sort((a,b)=>pct(b)-pct(a)||b.elo-a.elo);
- $('conference-board').innerHTML=list.length?'<p class="muted">Overall records only until official conference games and tiebreakers are verified.</p>'+
-  window.SLTBasketballDeskLayout.standingsTable(['Place','School','W–L','PCT','RETRO'],list.map(t=>({
-   name:t.name,href:link(t),badge:logo(t),values:[t.w+'–'+t.l,pct(t).toFixed(3),Number(t.elo).toFixed(1)]
-  }))):'<div class="note">Conference memberships and official standings are not yet verified for this edition.</div>';
+ const board=$('conference-board'), slate=$('conference-slate');
+ const data=leagueModel.board(teams,games,sel.value);
+ if(!data.rows.length){board.innerHTML='<div class="note">Choose a conference to see its standings and games.</div>';slate.innerHTML='';return;}
+ const metric=(title,value,extra='')=>'<span class="d2-pill-stat"><small>'+title+'</small><b>'+value+'</b>'+extra+'</span>';
+ const rows=leagueModel.sort(data.rows,sortKey);
+ board.innerHTML='<div class="d2-conf-toolbar"><h3>'+esc(sel.value)+'</h3><label>Sort by <select id="d2-conf-sort"><option value="place">Standings</option><option value="league">Conference win %</option><option value="overall">Overall win %</option><option value="retro">RETRO</option><option value="school">School name</option></select></label></div>'+
+ '<p class="muted">'+(data.verifiedFinals?data.verifiedFinals+' verified league finals are counted. Order is not an official tiebreaker.':'No verified league finals are published here yet. Standings order starts with RETRO.')+' A dash means no verified record or rating.</p>'+
+ '<ol class="d2-conf-list">'+rows.map(t=>'<li class="d2-standings-pill" style="--d2-team:'+color(t.primary)+'"><span class="d2-pill-place" aria-label="Standings place '+t.place+'">'+t.place+'</span>'+logo(t)+'<a class="school-link" href="'+link(t)+'">'+name(t)+memberBadge(t)+'</a>'+
+ metric('League',t.leagueRate===null?'—':t.leagueWins+'–'+t.leagueLosses,'<small>'+percent(t.leagueRate)+'</small>')+
+ metric('Overall',t.overallRate===null?'—':t.w+'–'+t.l,'<small>'+percent(t.overallRate)+'</small>')+
+ metric('RETRO',t.rating===null?'—':t.rating.toFixed(1))+'</li>').join('')+'</ol>';
+ const control=$('d2-conf-sort');control.value=sortKey;control.onchange=()=>{sortKey=control.value;conference();$('d2-conf-sort').focus();};
+ const published=data.fixtures.slice().sort(chronological).filter(g=>g.status==='live'||g.status==='scheduled'&&g.date>=today);
+ slate.innerHTML='<h3>Conference games</h3>'+(published.length?'<p class="muted">Next '+Math.min(8,published.length)+' of '+published.length+' published league games.</p>'+published.slice(0,8).map(g=>game(g)).join(''):'<p class="muted">No upcoming conference fixtures verified here.</p>');
 }
-sel.addEventListener('change',conference);conference();
+sel.addEventListener('change',()=>{const url=new URL(location.href);if(sel.value)url.searchParams.set('conference',sel.value);else url.searchParams.delete('conference');history.replaceState(null,'',url);sortKey='place';conference();});
+conference();
 $('coverage').innerHTML='Preliminary Division II edition: <b>'+teams.length+'</b> listed programs, including <b>'+transitionCount+'</b> documented future or conference-transition entries not counted as certified DII opponents. NCAA membership has not yet been fully reconciled. This desk currently lists <b>'+teams.length+'</b> identified programs and <b>'+games.length+'</b> published fixtures or finals.<br>Institutional primary and secondary colors are taken from matched provider records where available. Any generated second-ring tonal accent is a visual treatment, <b>not</b> a verified school secondary color. School-specific conference, venue, television and roster fields appear only when the sources support them. A discovered team is not automatically a certified 2026–27 member.<br><b>Feed:</b> '+esc(d.source||'NCAA')+'<br><b>Quality:</b> '+esc(d.quality?.status||'Refresh pending')+'<br><b>Important:</b> Independent Elo changes require confirmed Division II opponents; exhibitions and cross-division games are excluded.';
 
 const coverageStats=d.quality?.field_coverage;
@@ -263,6 +283,30 @@ $('coverage').innerHTML+='<br><b>Logo rings:</b> '+brandedSchools.length+' of '+
  ' teams currently have institution-matched palette data ('+officialPairs+' ESPN-published two-color pairs).'+
  ' When a university lists white as its secondary, a nonwhite <em>editorial tonal accent</em> is used and marked in the source data; it is not represented as an official second school color.'+
  ' Schools without a verified primary remain in neutral paper styling.';
+}
+function renderMatchup(d,teams) {
+ const target=$('matchup-lab'), q=new URLSearchParams(location.search);
+ const eligible=teams.filter(t=>t.d2_confirmed===true&&!t.not_eligible_for_dii_elo&&Number.isFinite(t.elo));
+ const options='<option value="">Choose Division II school</option>'+eligible.map(t=>'<option value="'+esc(t.id)+'">'+name(t)+'</option>').join('');
+ target.innerHTML='<div class="d2-lab-controls"><label>Away team<select id="d2-matchup-away">'+options+'</select></label>'+
+ '<label>Home team<select id="d2-matchup-home">'+options+'</select></label><label>Site<select id="d2-matchup-site"><option value="home">Home court</option><option value="neutral">Neutral court</option></select></label></div>'+
+ '<div id="d2-matchup-output"></div>';
+ const awaySelect=$('d2-matchup-away'),homeSelect=$('d2-matchup-home'),site=$('d2-matchup-site'),out=$('d2-matchup-output');
+ awaySelect.value=q.get('away')||'';homeSelect.value=q.get('home')||'';site.value=q.get('site')==='neutral'?'neutral':'home';
+ function show(write){
+  const away=state.teams.get(awaySelect.value),home=state.teams.get(homeSelect.value),neutral=site.value==='neutral';
+  if(write){const url=new URL(location.href);for(const [key,value] of [['away',awaySelect.value],['home',homeSelect.value],['site',site.value]]){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key);}history.replaceState(null,'',url);}
+  const p=leagueModel.preview(away,home,d.model?.home_elo_edge,neutral);
+  if(!p){out.innerHTML='<p class="note">'+(away&&home&&away===home?'Pick two different schools.':'Choose two Division II schools with ratings to compare.')+'</p>';return;}
+  const pctHome=Math.round(p.home*1000)/10,pctAway=100-pctHome;
+  const line=(t,v)=>'<div class="d2-lab-side">'+logo(t)+'<a href="'+link(t)+'">'+name(t)+'</a><small>RETRO '+t.elo.toFixed(1)+'</small><strong>'+v.toFixed(1)+'%</strong></div>';
+  const ids=new Set([home.id,away.id]);
+  const finals=d.games.filter(g=>g.home!==g.away&&ids.has(g.home)&&ids.has(g.away)&&g.status==='final'&&g.verified===true&&Number.isInteger(g.home_score)&&Number.isInteger(g.away_score)&&!g.exhibition).sort((a,b)=>chronological(b,a));
+  out.innerHTML='<div class="d2-lab-result">'+line(away,pctAway)+line(home,pctHome)+'</div><p class="muted">Current DII RETRO projection, not a saved pregame forecast. '+(neutral?'No home-court adjustment.':'Home-court adjustment: '+esc(d.model.home_elo_edge)+' rating points.')+'</p>'+
+   '<h3>Verified meetings · 2026–27</h3>'+(finals.length?finals.map(g=>game(g)).join(''):'<p>No verified meetings between those schools in the current season dataset.</p>');
+ }
+ for(const node of [awaySelect,homeSelect,site])node.addEventListener('change',()=>show(true));
+ show(false);
 }
 function renderScheduleRecovery(d){
  const target=$('schedule-recovery-content');if(!target)return;
@@ -307,17 +351,20 @@ for(const a of document.querySelectorAll('.switches a'))a.classList.toggle('sele
 if(!t){el.innerHTML='<div class="note">School not found in the verified team index. <a href="'+path+'">Browse the newspaper</a>.</div>';return}
 const membership=t.membership_status?'<div class="note member-alert"><b>MEMBERSHIP:</b> '+esc(t.membership_status)+'. '+esc(t.membership_note||'')+(t.membership_source?' <a href="'+esc(t.membership_source)+'" target="_blank" rel="noopener noreferrer">OFFICIAL SOURCE ↗</a>':'')+'</div>':'';
 const gs=(d.games||[]).filter(g=>g.away===t.id||g.home===t.id).sort(chronological);
-const schedule=gs.map(g=>{
- const home=g.home===t.id,opponent=school(home?g.away:g.home),phase=g.status==='final'||g.status==='live'?g.status:'upcoming';
- const own=home?g.home_score:g.away_score,against=home?g.away_score:g.home_score;
- const outcome=phase==='final'&&Number.isFinite(own)&&Number.isFinite(against)&&own!==against?(own>against?'W':'L'):'';
- const rating=home?g.pregame_elo_home:g.pregame_elo_away;
- return {date:g.date,phase,site:g.neutral?'neutral':home?'home':'away',opponent:opponent.name,teamHref:link(opponent),badge:logo(opponent),
-  color:opponent.primary,venue:g.venue_location||g.venue,tipoff:g.start_time||g.tipoff_as_posted,network:g.network||g.broadcast,
-  retro:Number.isFinite(rating)?rating.toFixed(1):null,outcome,gameHref:gameLink(g),
-  result:outcome?outcome+' '+own+'–'+against:phase==='final'?'Final':phase==='live'?'Live':null};
+const ownRecord=(t.w||0)+'–'+(t.l||0);
+const fixtures=gs.map(g=>{
+ const home=g.home===t.id,own=home?g.home_score:g.away_score,opponent=home?g.away_score:g.home_score;
+ const outcome=g.status==='final'&&Number.isFinite(own)&&Number.isFinite(opponent)&&own!==opponent?(own>opponent?'win':'loss'):'';
+ return '<div class="d2-team-fixture'+(outcome?' d2-team-fixture--'+outcome:'')+'"'+(outcome?' aria-label="'+(outcome==='win'?'Team win':'Team loss')+'"':'')+'>'+
+  '<div class="d2-fixture-context"><span>'+esc(g.date)+'</span><span>'+esc(g.neutral?'Neutral site':home?'Home':'Away')+'</span>'+
+  (isLeague(g)?'<span class="d2-league-chip">Conference game</span>':'')+'</div>'+game(g)+'</div>';
 });
-el.innerHTML=membership+'<div class="team-hero">'+logo(t)+'<div><span class="eyebrow">DII '+esc(gender.toUpperCase())+' · SCHOOL DESK</span><h1>'+name(t)+'</h1><p>'+esc(label(t))+' · '+esc(t.city||'Location not yet verified')+'</p></div></div><div class="team-stats metrics"><div class="team-stat metric"><strong>'+(t.w||0)+'–'+(t.l||0)+'</strong><span>VERIFIED DII RECORD</span></div><div class="team-stat metric"><strong>'+Number(t.elo||1500).toFixed(0)+'</strong><span>INDEPENDENT ELO</span></div><div class="team-stat metric"><strong>'+gs.length+'</strong><span>PUBLISHED SCHEDULE ENTRIES</span></div></div>'+window.SLTBasketballDeskLayout.schedule(schedule,'No verified games are published for this school yet.')+'<p class="note">Team-page fields will expand as official rosters, venues, broadcasts, and conference classifications are verified. No placeholders are presented as facts.</p>';
+const conf=t.conference?'<a href="'+esc(leagueHref(t.conference))+'">'+esc(t.conference)+'</a>':esc(label(t));
+el.innerHTML=membership+'<div class="team-hero">'+logo(t)+'<div><span class="eyebrow">DII '+esc(gender.toUpperCase())+' · TEAM DESK</span><h1>'+name(t)+'</h1><p>'+conf+' · '+esc(t.city||'Location not yet verified')+'</p></div></div>'+
+ '<nav class="d2-team-sections" aria-label="Team Desk sections"><a href="#d2-form-book">Form Book</a><a href="#full-season-schedule">Schedule</a>'+(t.conference?'<a href="'+esc(leagueHref(t.conference))+'">Conference</a>':'')+'</nav>'+
+ '<section id="d2-form-book"><h2>Form Book</h2><div class="team-stats metrics"><div class="team-stat metric"><strong>'+ownRecord+'</strong><span>VERIFIED DII RECORD</span></div><div class="team-stat metric"><strong>'+(t.not_eligible_for_dii_elo?'—':Number(t.elo||1500).toFixed(1))+'</strong><span>RETRO</span></div><div class="team-stat metric"><strong>'+gs.length+'</strong><span>PUBLISHED GAMES</span></div></div></section>'+
+ '<section id="full-season-schedule"><h2>Full Season Schedule</h2><div class="d2-team-fixtures">'+(fixtures.join('')||'<p>No verified games are published for this school yet.</p>')+'</div></section>';
+if(location.hash==='#full-season-schedule'||location.hash==='#d2-form-book')document.querySelector(location.hash)?.scrollIntoView();
 const reg=window.SLTBasketballStats;if(reg){const summary=reg.fromGames(gs,t.id,{requireFinal:true,requireVerified:true});el.querySelector('.team-stats')?.insertAdjacentHTML('afterend',reg.register(summary,{note:'2026–27 Division II source-verified final scores only; scheduled and disputed games excluded.'}));}}
 function renderGame(d){
  const id=new URLSearchParams(location.search).get('game');
@@ -355,7 +402,7 @@ async function init(){try{const [res,logoRepairs]=await Promise.all([fetch('data
    school.schedule_logo=repair.url;
    if(/^https:\/\//.test(repair.backup||''))school.schedule_logo_backup=repair.backup;
  }
-}state.data=d;state.teams=new Map((d.teams||[]).map(t=>[String(t.id),t]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):$('elo-board'));if(target)target.innerHTML='<div class="note">'+esc(e.message)+'</div>';}}
+}state.data=d;state.teams=new Map((d.teams||[]).map(t=>[String(t.id),t]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conference-board'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target)target.innerHTML='<div class="note">'+esc(e.message)+'</div>';}}
 mount();
 if(page!=='home'||desk)init();
 if(document.body.dataset.page==='game'){
