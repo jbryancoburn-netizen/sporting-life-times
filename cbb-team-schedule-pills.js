@@ -16,6 +16,31 @@
   }catch{return new Map();}
  }
 
+ const fixtureKey=(day,a,b)=>day+'|'+[String(a),String(b)].sort().join('-');
+
+ async function loadConferenceGames(gender){
+  const confirmed=new Set();
+  try{
+   const response=await fetch('data/cbb-conference-game-tags-'+gender+'-2027.json',{signal:AbortSignal.timeout(6000)});
+   if(!response.ok)return confirmed;
+   const data=await response.json();
+   if(data.gender!==gender||data.season!=='2026-27')return confirmed;
+   for(const [day,pairs] of Object.entries(data.days||{})){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Array.isArray(pairs))continue;
+    for(const pair of pairs)if(typeof pair==='string'&&/^\d+-\d+$/.test(pair))confirmed.add(day+'|'+pair);
+   }
+  }catch{/* Missing evidence must not remove the schedule or guess league status. */}
+  return confirmed;
+ }
+
+ function conferenceBadge({league,opponentLeague,day,teamId,opponentId,index,explicit,exhibition,canceled,neutral,tournament}){
+  if(!league||league!==opponentLeague||/^independents?$/i.test(league)||
+    exhibition||canceled||neutral||tournament||explicit===false)return '';
+  if(explicit!==true&&!index?.has(fixtureKey(day,teamId,opponentId)))return '';
+  const label=esc(league.replace(/\s+conference$/i,''))+' conference game';
+  return '<span class="team-game-conference-tag" title="'+label+'" aria-label="'+label+'">Conference game</span>';
+ }
+
  function team({name,id,espnId,crest,rating,efficiency,gender}){
   const conference=rating?.conference;
   const mark=root.SLTConferenceMarks?.lookup(conference);
@@ -73,5 +98,5 @@
    '</summary><div class="team-game-detail">'+detail+'</div></details>';
  }
 
- root.SLTCBBTeamScorebug={team,render,loadEfficiency};
+ root.SLTCBBTeamScorebug={team,render,loadEfficiency,loadConferenceGames,conferenceBadge};
 })(window);
