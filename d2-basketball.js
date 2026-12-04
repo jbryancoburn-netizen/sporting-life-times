@@ -159,6 +159,8 @@ function ledgerGame(g,conferenceCard=false){
    watermarkArt:rawD2Watermark(t),
    record:Number.isInteger(t.w)&&Number.isInteger(t.l)?t.w+'–'+t.l:'',
    retroSnapshot:state.ranks.has(t.id)?{elo:t.elo,rank:state.ranks.get(t.id)}:null,
+   efficiency:t.efficiency?{offenseRank:t.efficiency.offense_rank,defenseRank:t.efficiency.defense_rank,
+    adjO:t.efficiency.adj_o,adjD:t.efficiency.adj_d,asOf:state.data.retro_efficiency?.through}:null,
    scouting:sb?.formAt?.(state.form,t.id,g.date,g.id,phase)
  });
  const clock=String(g.clock||'').trim();
@@ -312,7 +314,7 @@ function renderDirectory(teams){
 }
 function renderHome(d){
 if(!desk)return;
-const teams=(d.teams||[]).slice().sort((a,b)=>Number(!!a.not_eligible_for_dii_elo)-Number(!!b.not_eligible_for_dii_elo)||a.name.localeCompare(b.name));
+const teams=[...state.teams.values()].sort((a,b)=>Number(!!a.not_eligible_for_dii_elo)-Number(!!b.not_eligible_for_dii_elo)||a.name.localeCompare(b.name));
 const games=d.games||[];
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
 if(desk==='conferences'){
@@ -368,7 +370,7 @@ function rankingSlips(t){
  if(slips)gamesNode.append(slips);
  return gamesNode;
 }
-function retroPill(t,rank){
+function retroPill(t,rank,value=t.elo,metric="RETRO"){
  const tier=window.SLTSportsScorebug?.retroRankTier?.(rank);
  const tierAttr=tier?' data-retro-tier="'+tier+'"':'';
  const art=rawD2Watermark(t);
@@ -377,9 +379,9 @@ function retroPill(t,rank){
  const tr=document.createElement('tr');
  tr.className='rank-scoreline';
  tr.style.setProperty('--rank-school-color',color(t.primary));
- tr.innerHTML='<td><span class="retro-pill-rank"'+tierAttr+' aria-label="RETRO rank '+rank+'">#'+rank+'</span>'+watermark+'</td>'+
+ tr.innerHTML='<td><span class="retro-pill-rank"'+tierAttr+' aria-label="'+esc(metric+(rank==null?' not ranked':' rank '+rank))+'">'+(rank==null?'—':'#'+rank)+'</span>'+watermark+'</td>'+
   '<td><span class="rank-school">'+logo(t)+'<a href="'+esc(link(t))+'">'+name(t)+'</a></span></td>'+
-  '<td><span class="retro-pill-value"'+tierAttr+'>'+t.elo.toFixed(1)+'</span></td>'+
+  '<td><span class="retro-pill-value"'+tierAttr+'>'+value.toFixed(1)+'</span></td>'+
   '<td class="rank-record">'+esc(t.w+'–'+t.l)+'</td>'+
   '<td class="rank-explanation">'+conference+'</td>';
  const slips=rankingSlips(t);
@@ -387,19 +389,48 @@ function retroPill(t,rank){
  tr.lastElementChild.append(slips);
  return tr;
 }
-function retroTable(rowsId,label){
+function retroTable(rowsId,label,metric="RETRO rating",coverage=false){
  return '<div class="rank-table-wrap rank-table-wrap--retro"><table class="rank-table" aria-label="'+label+'">'+
-  '<thead><tr><th scope="col">Rank</th><th scope="col">School</th><th scope="col">RETRO rating</th>'+
-  '<th scope="col">Verified DII W–L</th><th scope="col">Conference and games</th></tr></thead><tbody id="'+rowsId+'"></tbody></table></div>';
+  '<thead><tr><th scope="col">Rank</th><th scope="col">School</th><th scope="col">'+esc(metric)+'</th>'+
+  '<th scope="col">'+(coverage?'Verified boxes':'Verified DII W–L')+'</th><th scope="col">Conference and games</th></tr></thead><tbody id="'+rowsId+'"></tbody></table></div>';
 }
 $('elo-note').textContent=(hasGames?'Early-season ratings from verified Division II finals; see model calibration status below.':'Every program began at Elo 1500; no artificial carryover or rankings before verified games.')+' · Home edge '+(d.model?.home_elo_edge??'TBA')+' · K '+(d.model?.k??'TBA')+' · '+(d.model?.status||'Calibration pending')+'.';
 if(desk==='elo'){
- const params=new URLSearchParams(location.search),coaches=params.get('poll')==='coaches';
+ const poll=new URLSearchParams(location.search).get('poll'),coaches=poll==='coaches';
+ const split=poll==='offense'||poll==='defense';
  const nav=document.createElement('nav');nav.className='d2-poll-tabs';nav.setAttribute('aria-label','Division II rankings');
  const pollLabel=gender==='women'?'WBCA Coaches':'NABC Coaches';
- nav.innerHTML=navLink('RETRO',route('retro'),!coaches)+navLink(pollLabel,route('retro')+'&amp;poll=coaches',coaches);
+ nav.innerHTML=navLink('RETRO',route('retro'),!coaches&&!split)+navLink('RETRO Offense',route('retro')+'&amp;poll=offense',poll==='offense')+
+  navLink('RETRO Defense',route('retro')+'&amp;poll=defense',poll==='defense')+navLink(pollLabel,route('retro')+'&amp;poll=coaches',coaches);
  $('elo-board').before(nav);
  const board=$('elo-board');
+ if(split){
+  const e=d.retro_efficiency, offense=poll==='offense', value=offense?'adj_o':'adj_d',
+   rank=offense?'offense_rank':'defense_rank',title=offense?'RETRO Offense':'RETRO Defense';
+  $('elo-note').textContent=e?e.verified_boxes+' of '+e.verified_finals+' verified DII finals have matched box scores. '+
+   e.rated_teams+' schools meet the coverage minimum. '+(e.national_ranks?'Ranks are among qualified schools.':'National ranks are withheld while box score coverage builds.')+
+   ' '+(offense?'Higher is better.':'Lower is better.'):'Collecting verified DII box scores. No ratings have been published yet.';
+  const rows=teams.filter(t=>Number.isFinite(t.efficiency?.[value])).sort((a,b)=>
+    (offense?-1:1)*(a.efficiency[value]-b.efficiency[value])||a.name.localeCompare(b.name));
+  if(!rows.length){board.textContent='No schools meet the coverage minimum yet.';return;}
+  board.innerHTML='<div class="rank-team-colors"><div id="rank-content" class="d2-retro-rankings"><section><h2>'+title+'</h2>'+
+   '<label class="d2-retro-filter">Find a school <input id="d2-efficiency-search" type="search" autocomplete="off"></label>'+
+   '<p id="d2-efficiency-empty" class="note" hidden>No rated schools match your search.</p>'+
+   retroTable('d2-efficiency-rows',title,'Adjusted pts / 100 possessions',true)+'</section></div></div>';
+  const search=$('d2-efficiency-search');
+  function fill(){
+   const q=search.value.trim().toLowerCase();
+   const found=rows.filter(t=>t.name.toLowerCase().includes(q));
+   $('d2-efficiency-empty').hidden=!!found.length;
+   $('d2-efficiency-rows').replaceChildren(...found.map(t=>{
+    const row=retroPill(t,t.efficiency[rank]??null,t.efficiency[value],title);
+    row.querySelector('.rank-record').textContent=t.efficiency.games+'/'+t.efficiency.verified_finals;
+    row.querySelector('.rank-record').title=t.efficiency.games+' of '+t.efficiency.verified_finals+' verified finals matched';
+    return row;
+   }));
+  }
+  search.addEventListener('input',fill);fill();return;
+ }
  if(coaches){
   $('elo-note').textContent='Published coaches poll, separate from the independent RETRO ratings.';
   board.textContent='Opening the '+pollLabel+' poll…';
@@ -575,9 +606,11 @@ function renderTeam(d){
    (art?'<img class="d2td-watermark" src="'+art+'" alt="" aria-hidden="true" onerror="this.hidden=true">':'')+
    '<div class="d2td-hero-identity">'+logo(t)+'<div><p class="d2td-kicker">Division II · '+esc(edition)+' Team Desk</p><h1>'+name(t)+'</h1>'+
    '<p class="d2td-hero-meta">'+[conf,t.city?esc(t.city):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
-   '<dl class="d2td-hero-stats">'+facts('DII record',schoolRecord)+
+   '<dl class="d2td-hero-stats'+(t.efficiency?' d2td-hero-stats--rated':'')+'">'+facts('DII record',schoolRecord)+
      facts('Conference',leagueRecord.length?leagueWins+'–'+(leagueRecord.length-leagueWins):'—')+
-     facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+'</dl></header>'+
+     facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+
+     (t.efficiency?facts('RETRO Offense',t.efficiency.adj_o.toFixed(1))+
+       facts('RETRO Defense',t.efficiency.adj_d.toFixed(1)):'')+'</dl></header>'+
    '<nav class="d2td-nav" aria-label="Team Desk sections"><a href="#d2-form-book">Form Book</a><a href="#full-season-schedule">Schedule</a><a href="#d2-team-coverage">Coverage</a></nav>'+
    membership+
    '<section class="d2td-section" id="d2-form-book" aria-labelledby="d2td-form-title"><span id="team-series" class="d2td-anchor"></span>'+
@@ -598,7 +631,8 @@ function renderTeam(d){
    '<section class="d2td-section d2td-coverage" id="d2-team-coverage" aria-labelledby="d2td-coverage-title"><header class="d2td-heading"><div>'+
    '<p class="d2td-kicker">Sourcebook</p><h2 id="d2td-coverage-title">Coverage &amp; Sources</h2></div></header>'+
    '<p>This desk uses published NCAA, school and conference fixtures and results. Missing fixtures or arena and broadcast details are not filled in by inference. Conference labels require a published conference designation.</p>'+
-   '<p>Last dataset update: '+esc(dataAsOf)+'. Player production and team efficiency are not shown without verified underlying statistics.</p>'+
+   '<p>Last dataset update: '+esc(dataAsOf)+'. Player production is not shown without verified underlying statistics.</p>'+
+   (t.efficiency?'<p>RETRO Offense/Defense: opponent-adjusted points scored or allowed per 100 estimated possessions, based on '+t.efficiency.games+' of '+t.efficiency.verified_finals+' verified DII finals.</p>':'<p>RETRO Offense/Defense is unavailable until enough verified box scores match this school.</p>')+
    '<div class="d2td-source-links"><a href="'+esc(route('sources'))+'">Division II coverage audit ›</a>'+
    '<a href="https://www.ncaa.com/scoreboard/'+sourceLeague+'/d2" target="_blank" rel="noopener noreferrer">NCAA scoreboard ↗</a>'+
    (conf?'<a href="'+esc(leagueHref(t.conference))+'">Conference desk ›</a>':'')+'</div></section>';
@@ -693,7 +727,7 @@ async function init(){try{const [res,logoRepairs]=await Promise.all([fetch('data
      art.split('/')[2]===String(repair.source||'').split('/')[2])state.watermarks.set(String(school.id),art);
    if(/^https:\/\//.test(repair.backup||''))school.schedule_logo_backup=repair.backup;
  }
-}state.data=d;state.teams=new Map((d.teams||[]).map(t=>[String(t.id),t]));state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conferences'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
+}state.data=d;const effRows=d.retro_efficiency?.version==='d2-box-efficiency-v1'&&Array.isArray(d.retro_efficiency.teams)?new Map(d.retro_efficiency.teams.map(r=>[r.team_id,r])):new Map();state.teams=new Map((d.teams||[]).map(t=>[String(t.id),{...t,efficiency:effRows.get(String(t.id))||null}]));state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conferences'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
 mount();
 if(page!=='home'||desk)init();
 if(document.body.dataset.page==='game'){

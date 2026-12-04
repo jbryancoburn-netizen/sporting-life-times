@@ -25,9 +25,11 @@ HASH="7287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c"
 try:
     from scripts.d2_elo_chronology import game_sort_key
     from scripts.d2_mens_retro_forecasts import publish as publish_mens_forecasts
+    from scripts.d2_retro_efficiency import update_file as publish_efficiency
 except ModuleNotFoundError:  # direct python scripts/<name>.py invocation
     from d2_elo_chronology import game_sort_key
     from d2_mens_retro_forecasts import publish as publish_mens_forecasts
+    from d2_retro_efficiency import update_file as publish_efficiency
 
 SEASON="2026-27"
 USER_AGENT="SportingLifeTimes/1.0 (+https://github.com/jbryancoburn-netizen/sporting-life-times)"
@@ -2064,6 +2066,9 @@ def update(gender, bootstrap=False, live=False):
         "quality":quality,"teams":ordered,"games":allgames}
     if mens_forecasts is not None:
         payload["model"]["mens_game_forecasts"]=mens_forecasts
+    for key in ("retro_efficiency", "efficiency_box_cache"):
+        if key in prior:
+            payload[key]=prior[key]
     # In rapid game-day mode, record only real changes. This avoids dozens
     # of timestamp-only Git commits, needless redeploys, and write conflicts
     # with other league newspapers that share this public repository.
@@ -2079,5 +2084,17 @@ def main():
     flags.add_argument("--bootstrap",action="store_true",help="Full 180-day season source scan")
     flags.add_argument("--live",action="store_true",help="Lean game-day refresh, two days back and ahead")
     args=parser.parse_args()
-    for gender in ("men","women"):update(gender,bootstrap=args.bootstrap,live=args.live)
+    crosswalk=json.loads((DATA/"d2-ncaa-identity-aliases-2026-27.json").read_text())
+    for gender in ("men","women"):
+        update(gender,bootstrap=args.bootstrap,live=args.live)
+        path=DATA/f"d2-{gender}-{SEASON}.json"
+        try:
+            report=publish_efficiency(path,crosswalk,dt.datetime.now(ZoneInfo("America/New_York")),
+                                      budget=35 if args.live else 180)
+        except (OSError, ValueError) as error:
+            # Do not block verified score/fixture publication on boxscore issues.
+            print(gender,"RETRO efficiency collection unavailable:",error)
+        else:
+            print(gender,"RETRO efficiency:",report["verified_boxes"],"/",report["verified_finals"],
+                  "matched finals;",report["rated_teams"],"rated schools; national ranks:",report["national_ranks"])
 if __name__=="__main__":main()

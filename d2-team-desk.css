@@ -121,3 +121,8 @@ body[data-d2-layout][data-page="team"] .d2td-profile {
  .d2td-filters button {padding-inline:.39rem;font-size:.68rem}
  .d2td-nav a {padding-inline:.53rem;font-size:.71rem}
 }
+
+/* Keep the five rating/record cells readable on narrow Team Desks. */
+@media(max-width:560px){
+ .d2td-hero-stats--rated{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+}

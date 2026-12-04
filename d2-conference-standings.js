@@ -47,6 +47,15 @@
       : retro(a,b)||overall(a,b)||name(a,b)).map((row,i)=>({...row,place:i+1})), fixtures, verifiedFinals};
   }
   function sort(rows, key, reversed=false) {
+    if (key==='offense'||key==='defense') {
+      const field=key==='offense'?'adj_o':'adj_d';
+      const direction=(key==='offense'?-1:1)*(reversed?-1:1);
+      return rows.slice().sort((a,b)=>{
+        const x=a.efficiency?.[field],y=b.efficiency?.[field];
+        if(Number.isFinite(x)!==Number.isFinite(y))return Number.isFinite(x)?-1:1;
+        return (Number.isFinite(x)?direction*(x-y):0)||a.place-b.place;
+      });
+    }
     const comparator = {league:leagueOrder,overall,retro,school:name}[key];
     const metric = {league:'leagueRate',overall:'overallRate',retro:'rating'}[key];
     const direction = reversed ? -1 : 1;
