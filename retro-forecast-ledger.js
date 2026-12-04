@@ -1,6 +1,14 @@
+import {loadEdition} from './retro-intelligence/data.js';
+import {indexEdition, summarize} from './retro-intelligence/metrics.js';
+
 (() => {
   'use strict';
 
+  const gender = new URLSearchParams(location.search).get('gender') === 'women' ? 'women' : 'men';
+  if (gender === 'women') {
+    document.querySelector('.cbb-forecast-context').textContent = 'Women’s Division I · 2026–27';
+    document.querySelector('a[href^="retro-intelligence.html"]').href = 'retro-intelligence.html?gender=women';
+  }
   const byId = id => document.getElementById(id);
   const period = byId('forecast-period');
   const measure = byId('forecast-measure');
@@ -24,7 +32,7 @@
       const match = /^espn:(\d+)$/.exec(game.id);
       if (match) {
         const link = node('a', label);
-        link.href = 'ncaam-slate.html?' + new URLSearchParams({ gender: 'men', date: game.date, game: match[1] });
+        link.href = 'ncaam-slate.html?' + new URLSearchParams({ gender, date: game.date, game: match[1] });
         row.append(link);
       } else {
         row.append(node('strong', label));
@@ -98,19 +106,38 @@
     renderGames(data, names);
 
     status.textContent = rows.length
-      ? rows[0].date + ' through ' + rows.at(-1).date + ' · Last audit ' + (data.updated_at_utc || 'unavailable')
+      ? rows[0].date + ' through ' + rows.at(-1).date + ' · Data through ' + (data.updated_at_utc || 'unavailable')
       : 'No dated forecasts are available.';
   }
 
-  fetch('data/retro-spread-accuracy-2026-27.json', { cache: 'no-store' })
+  async function womenReport() {
+    const {edition} = await loadEdition('women');
+    const index = indexEdition(edition);
+    const by_date = {}, coverage_by_date = {}, games = [];
+    for (const date of index.days.keys()) {
+      const s = summarize(index, [date]);
+      by_date[date] = {games: s.graded.length, correct_winners: s.graded.filter(g => g.correct).length,
+        winner_accuracy: s.win, margin_mae: s.mae, brier: s.brier};
+      coverage_by_date[date] = {verified_finals: s.finals, coverage: s.coverage};
+      games.push(...s.graded.map(g => ({date, id: 'espn:' + g.id,
+        away_id: g.away.id, home_id: g.home.id,
+        predicted_home_margin: g.margin, actual_home_margin: g.final.margin})));
+    }
+    return {by_date, coverage_by_date, games, archived_predictions: edition.forecasts.length,
+      pending_finals: [...index.forecasts.values()].flat().filter(g => !g.final && g.date >= index.last).length,
+      updated_at_utc: edition.asOf, names: new Map(edition.teams.map(t => [t.id, t.name]))};
+  }
+
+  const report = gender === 'women' ? womenReport() :
+    fetch('data/retro-spread-accuracy-2026-27.json', { cache: 'no-store' })
     .then(response => {
       if (!response.ok) throw new Error('Forecast feed unavailable');
       return response.json();
-    })
-    .then(async data => {
-      const teams = await fetch('data/ncaam-2026-27-espn-team-crosswalk.json', { signal: AbortSignal.timeout(5000) })
+    });
+  report.then(async data => {
+      const teams = data.names ? null : await fetch('data/ncaam-2026-27-espn-team-crosswalk.json', { signal: AbortSignal.timeout(5000) })
         .then(response => response.ok ? response.json() : null).catch(() => null);
-      const names = new Map((teams?.teams || []).map(team => [String(team.id).replace(/^ncaa:/, ''), team.name]));
+      const names = data.names || new Map((teams?.teams || []).map(team => [String(team.id).replace(/^ncaa:/, ''), team.name]));
       byId('forecast-archive-summary').textContent = 'Season archive · '
         + (data.archived_predictions ?? '—') + ' predictions · ' + (data.pending_finals ?? '—') + ' awaiting finals';
       byId('forecast-controls').hidden = false;

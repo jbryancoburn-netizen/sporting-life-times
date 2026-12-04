@@ -307,7 +307,11 @@ function renderMethods() {
 function renderEdition() {
   stats = new Map(describeTeams(edition).map(row => [row.team.id, row]));
   byId('snapshot-date').textContent = formatDate(edition.last, longDate);
-  byId('forecast-ledger-link').hidden = state.gender !== 'men';
+  const ledger = byId('forecast-ledger-link');
+  ledger.hidden = false;
+  const link = ledger.querySelector('a');
+  link.href = 'retro-forecast-ledger.html?gender=' + state.gender;
+  link.textContent = 'Forecast Ledger';
   const dates = [...edition.forecasts.keys()].sort().reverse();
   setOptions('forecast-date', dates.map(day => [day, formatDate(day, choiceDate)]));
   const conferenceList = [...new Set([...edition.teams.values()].map(team => team.conf).filter(Boolean))].sort(naturalOrder);
