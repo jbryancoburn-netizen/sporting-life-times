@@ -170,17 +170,25 @@
     const target = anchor();
     if (!target) return null;
     let node = document.getElementById('cbb-team-form');
-    if (!node || node.previousElementSibling !== target) {
-      if (node) node.remove();
+    if (!node) {
       node = document.createElement('section');
       node.id = 'cbb-team-form';
       node.className = 'cbb-team-form';
       node.setAttribute('aria-label', 'The Form Book, verified season results');
-      node.innerHTML = '<h2>The Form Book</h2><p class="cbb-form-status" role="status">Checking published final scores…</p>';
-      target.insertAdjacentElement('afterend', node);
+      node.innerHTML = '<div data-form-summary><h2>The Form Book</h2><p class="cbb-form-status" role="status">Checking published final scores…</p></div><div class="cbb-form-additions" data-form-additions></div><div data-form-results></div>';
     }
+    if (node.previousElementSibling !== target) target.insertAdjacentElement('afterend', node);
+    for (const part of document.querySelectorAll('[data-cbb-form-attachment]')) place(node, part);
     return node;
   }
+  function place(node, part) {
+    if (!part || !node) return;
+    const target = node.querySelector('[data-form-additions]');
+    if (part.parentNode === target) return;
+    if (part.dataset.cbbFormAttachment === 'march') target.prepend(part);
+    else target.append(part);
+  }
+  global.SLTCBBTeamForm = {attach: part => place(mount(), part)};
   const stamp = () => Math.floor(Date.now() / 60000);
   async function load(path) {
     const divider = path.includes('?') ? '&' : '?';
@@ -210,7 +218,7 @@
           mark(g) + ' ' + esc(g.ours) + '–' + esc(g.theirs) + '</strong></li>';
       }).join('')
       : '<li class="cbb-form-empty">No published finals yet.</li>';
-    node.innerHTML =
+    node.querySelector('[data-form-summary]').innerHTML =
       '<div class="cbb-form-heading"><div><span class="cbb-form-kicker">The statistical notebook · 2026–27</span>' +
       '<h2>The Form Book</h2></div><span class="cbb-form-asof">' +
       (form.latest ? 'Finals through ' + dateText(form.latest) : 'Awaiting finals') +
@@ -219,7 +227,9 @@
       cell('Points scored / game', form.ppg) +
       cell('Points allowed / game', form.allowed) +
       cell('Current streak', form.streak) +
-      '</div><div class="cbb-form-lower"><div class="cbb-form-last">' +
+      '</div>';
+    node.querySelector('[data-form-results]').innerHTML =
+      '<div class="cbb-form-lower"><div class="cbb-form-last">' +
       '<h3>Last five</h3><div class="cbb-form-marks">' + formMarks + '</div>' +
       '</div><div class="cbb-form-recent"><h3>Recent verified results</h3><ol>' + recent +
       '</ol></div></div><p class="cbb-form-status">' + esc(source.source) +
