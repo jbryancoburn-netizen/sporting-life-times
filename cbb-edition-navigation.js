@@ -10,7 +10,7 @@
   const anchor = location.hash.slice(1);
   const lowerPage = /^d[23]-(?:wo)?mens-basketball/.test(page);
   const lowerSection = { scores: 'Scores', ledger: 'Scores', teams: 'Teams', conferences: 'Conferences',
-    elo: 'Rankings', retro: 'Rankings', sources: 'Sources & coverage' };
+    elo: 'Rankings', retro: 'Rankings', matchup: 'RETRO', 'matchup-lab': 'RETRO', sources: 'Sources & coverage' };
   const sections = {
     'Scores': ['ncaam-slate.html'],
     'Teams': ['ncaam-team.html', 'ncaaw-team.html', 'd2-team.html'],
@@ -38,6 +38,7 @@
         'Scores': desk('ledger', 'scores'), 'Teams': desk('teams', 'teams'),
         'Conferences': desk('conferences', 'conferences'), 'Rankings': desk('retro', 'elo'),
         'News': level === 2 || women ? base : null,
+        ...(level === 2 ? {'RETRO': desk('matchup', 'matchup-lab'), 'Matchup Lab': desk('matchup','matchup-lab')} : {}),
         'Sources & coverage': desk('sources', 'sources')
       };
     }
@@ -85,7 +86,8 @@
 
   function editionDestination(level, edition) {
     const available = destinations(level, edition);
-    const target = available[section] || available.News || available.Scores;
+    const isMatchup = page === 'ncaam-predictor.html' || (division === 2 && section === 'RETRO');
+    const target = (isMatchup ? available['Matchup Lab'] : null) || available[section] || available.News || available.Scores;
     if (page === 'college-basketball.html' && level === 1 && !anchor) {
       return 'college-basketball.html?gender=' + edition;
     }
@@ -116,7 +118,7 @@
     return url.href;
   }
 
-  const displayLabel = label => label === 'Scores' ? 'Daily Ledger' : label;
+  const displayLabel = (label,level=division) => label === 'Scores' ? 'Daily Ledger' : label === 'RETRO'&&level===2?'Matchup Lab':label;
   const current = destinations(division, gender);
   if (page === 'college-basketball.html' && /^(teams|wbb-teams)$/.test(anchor)) {
     document.body.classList.add('cbb-directory-view');
@@ -192,7 +194,8 @@
       const group = element('section');
       group.append(element('h3', 'Division ' + ['I', 'II', 'III'][level - 1] + ' · ' + (edition === 'men' ? 'Men' : 'Women')));
       for (const [label, href] of Object.entries(destinations(level, edition))) {
-        if (href || label !== 'Peegs Champions League') group.append(link(displayLabel(label), href));
+        if (level === 2 && label === 'RETRO') continue;
+        if (href || label !== 'Peegs Champions League') group.append(link(displayLabel(label,level), href));
       }
       columns.append(group);
     }
