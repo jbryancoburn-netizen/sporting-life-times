@@ -1446,6 +1446,58 @@ def apply_official_school_grid_snapshots(gender, games, teams, today=None, regis
         counts["unmatched_grid_owner_ids"]))
     return counts
 
+def reconcile_verified_tournament_date_aliases(gender, games, evidence):
+    """Unify only organizer/NCAA finals with exact reviewed IDs, time and scores."""
+    def scores(game):
+        values=(game.get("away_score"),game.get("home_score"))
+        if not all(type(v) is int and v>=0 for v in values) or values[0]==values[1]:
+            return None
+        return {game.get("away"):values[0],game.get("home"):values[1]}
+
+    merges=0
+    for rule in evidence:
+        if rule.get("gender")!=gender:continue
+        retained=games.get(str(rule.get("organizer_id") or ""))
+        retired_id=str(rule.get("ncaa_id") or "")
+        retired=games.get(retired_id)
+        if not retained or not retired or not retired_id.isdigit():continue
+        if (retained.get("source")!="official tournament organizer" or retained.get("neutral") is not True or
+            retired.get("source")!="NCAA scoreboard" or
+            retired.get("ncaa_id",retired_id)!=retired_id or
+            retired.get("source_url")!=f"https://www.ncaa.com/game/{retired_id}"):
+            continue
+        if not all(g.get("id")==key and g.get("status")=="final" and g.get("verified") is True
+                   for key,g in [(rule.get("organizer_id"),retained),(retired_id,retired)]):
+            continue
+        if scores(retained)!=rule.get("team_scores") or scores(retired)!=scores(retained):
+            continue
+        try:
+            moment=dt.datetime.fromisoformat(rule["start_time_utc"].replace("Z","+00:00"))
+        except (ValueError,TypeError,KeyError,AttributeError):
+            continue
+        if moment.utcoffset()!=dt.timedelta(0):continue
+        if retired.get("start_time_utc") not in (None,"",rule["start_time_utc"]):continue
+        local=moment.astimezone(ZoneInfo("Pacific/Honolulu"))
+        eastern=moment.astimezone(ZoneInfo("America/New_York"))
+        if (local.date()==eastern.date() or retained.get("date")!=local.date().isoformat() or
+            retired.get("date")!=eastern.date().isoformat() or
+            retained.get("start_time")!=local.strftime("%I:%M %p").lstrip("0")+" HST" or
+            retired.get("start_time")!=eastern.strftime("%I:%M %p").lstrip("0")+" ET"):
+            continue
+        # First-render and prior snapshots use the NCAA ID as the retired
+        # game's URL. Keep that deep link and the supporting score source.
+        retained["ncaa_id"]=retired_id
+        retained["start_time_utc"]=rule["start_time_utc"]
+        retained["game_id_aliases"]=list(dict.fromkeys([*(retained.get("game_id_aliases") or []),retired_id]))
+        retained["official_schedule_sources"]=list(dict.fromkeys([
+            *(retained.get("official_schedule_sources") or []),rule["organizer_url"],retired["source_url"]]))
+        for field in ("broadcast_source_url","network","stream_url","broadcast_type","venue","venue_city"):
+            if retired.get(field) and not retained.get(field):retained[field]=retired[field]
+        del games[retired_id]
+        merges+=1
+    return merges
+
+
 def enforce_dii_elo_member_gate(games, teams):
     """Keep sourced cross-division fixtures, but exclude them from DII Elo.
 
@@ -1541,7 +1593,13 @@ def update(gender, bootstrap=False, live=False):
         previous=games.get(fixture["id"])
         # Never roll a final backward to a scheduled game during an import.
         if previous and previous.get("status")=="final" and fixture["status"]!="final":continue
-        games[fixture["id"]]={**fixture,"elo_eligible":True,"verified":True}
+        # Preserve official NCAA aliases/metadata already reconciled into a
+        # tournament record; the verified organizer fixture still owns scores.
+        organizer={**(previous or {}),**fixture,"elo_eligible":True,"verified":True}
+        if previous and previous.get("game_id_aliases"):
+            for field in ("network","stream_url","broadcast_type","broadcast_source_url","venue_city"):
+                if previous.get(field) and not organizer.get(field):organizer[field]=previous[field]
+        games[fixture["id"]]=organizer
 
     # Independently corroborated early-season DII contests from official
     # university athletics recaps. Keep them separate from Hawaii and from
@@ -1833,6 +1891,8 @@ def update(gender, bootstrap=False, live=False):
         from d2_mec_men_official import enrich_mec_men
         if not rapid or not mec_men_quality or mec_men_quality.get("status")!="MEC 2026-27 exact two-university men's fixtures verified":
             mec_men_quality=enrich_mec_men(games,teams,today)
+    tournament_date_aliases=reconcile_verified_tournament_date_aliases(
+        gender,games,tournament.get("ncaa_cross_date_aliases",[]))
     enforce_dii_elo_member_gate(games, teams)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
@@ -1910,6 +1970,9 @@ def update(gender, bootstrap=False, live=False):
              if recovery else prior_identity),
         "verified_tournament_games":sum(1 for g in allgames if g.get("source")=="official tournament organizer"),
         "verified_tournament_source":tournament_source,
+        "verified_tournament_cross_date_duplicates_removed":tournament_date_aliases,
+        "verified_tournament_cross_date_aliases":sum(len(g.get("game_id_aliases") or [])
+            for g in allgames if g.get("source")=="official tournament organizer"),
         "verified_other_openers":sum(1 for g in allgames if str(g.get("id","")).startswith("d2opening-2026-")),
         "verified_holiday_fixtures":sum(1 for g in allgames if str(g.get("id","")).startswith("d2holiday-2026-")),
         "verified_holiday_source":holiday_source,

@@ -620,7 +620,8 @@ function renderTeam(d){
 }
 function renderGame(d){
  const id=new URLSearchParams(location.search).get('game');
- const g=(d.games||[]).find(x=>String(x.id)===id);
+ const games=d.games||[];
+ const g=games.find(x=>String(x.id)===id)||games.find(x=>Array.isArray(x.game_id_aliases)&&x.game_id_aliases.includes(id));
  const el=$('gamefile-profile'),back=$('back-link');
  back.href=path+'?view=ledger'+(g?'&date='+encodeURIComponent(g.date):'');back.textContent='← BACK TO THE DAILY LEDGER';
  for(const a of document.querySelectorAll('.switches a'))a.classList.toggle('selected',gender==='women'?a.href.includes('womens'):a.href.includes('mens'));
@@ -629,7 +630,8 @@ function renderGame(d){
  const src=[],seen=new Set();
  function add(url,txt){if(!/^https:\/\//.test(String(url||''))||seen.has(url))return;seen.add(url);src.push('<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>');}
  add(g.source_url,'Game result or fixture source');
- for(const u of (Array.isArray(g.official_schedule_sources)?g.official_schedule_sources:[]))add(u,'University or conference schedule');
+ for(const u of (Array.isArray(g.official_schedule_sources)?g.official_schedule_sources:[]))add(u,
+  Array.isArray(g.game_id_aliases)?(u==='https://www.ncaa.com/game/'+g.ncaa_id?'NCAA scoreboard':'Official tournament source'):'University or conference schedule');
  add(g.tipoff_source_url,'Tipoff verification');add(g.venue_source_url,'Venue verification');
  add(g.broadcast_source_url,'Broadcast verification');add(g.stream_url,'Watch stream');
  const fmt=v=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(1):'Not available';
