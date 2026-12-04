@@ -1,0 +1,96 @@
+/* Shared team roster styling. Keep the production table and its sort controls. */
+#team-player-production,#roster.wbb-roster-full{
+  --roster-accent:var(--team,#385784);
+  font-family:Inter,system-ui,sans-serif;
+}
+#roster.wbb-roster-full{--roster-accent:var(--accent,#385784)}
+#team-player-production-table .roster-table-wrap{border:0;background:transparent}
+#team-player-production-table .slt-sortable-production{
+  width:100%;border-collapse:separate;border-spacing:0 5px;background:transparent;
+  font:650 .82rem/1.25 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+#team-player-production-table .slt-sortable-production thead th{
+  background:transparent;border:0;color:#33465a;text-align:center;padding:5px 6px;
+}
+#team-player-production-table .slt-sortable-production thead th:first-child{text-align:left}
+#team-player-production-table .slt-sort-heading{
+  border:0;border-radius:999px;padding:5px 8px;background:#eaf1f7;color:#21384d;
+  font:750 .72rem Inter,system-ui,sans-serif;cursor:pointer;
+}
+#team-player-production-table th:is([aria-sort="ascending"],[aria-sort="descending"]) .slt-sort-heading{
+  background:#243c57;color:#fff;
+}
+#team-player-production-table .slt-sortable-production tbody tr{
+  --roster-row:color-mix(in srgb,var(--roster-accent,#385784) 11%,#f8fafc);
+  background:transparent;
+}
+#team-player-production-table .slt-sortable-production tbody td{
+  background:var(--roster-row);color:#192d43;border:0;padding:7px 6px;text-align:center;
+}
+#team-player-production-table .slt-sortable-production tbody td:first-child{
+  text-align:left;border-start-start-radius:22px;border-end-start-radius:22px;
+  border-inline-start:3px solid var(--roster-accent,#385784);padding-inline-start:9px;white-space:normal;
+}
+#team-player-production-table .slt-sortable-production tbody td:last-child{
+  border-start-end-radius:22px;border-end-end-radius:22px;
+}
+#team-player-production-table .mbb-production-player{
+  display:flex;gap:10px;align-items:center;min-width:0;line-height:1.18;
+}
+#team-player-production-table .mbb-production-player strong{
+  display:block;color:#17263a;font-size:.93rem;overflow-wrap:anywhere;
+}
+#team-player-production-table .mbb-production-player small{
+  display:block;margin-top:3px;color:#475569;font-size:.69rem;
+}
+#team-player-production-table .mbb-player-image-wrap{
+  display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;flex:0 0 48px;
+  width:48px;min-width:48px;height:49px;margin:0;border-radius:50%;background:#e2ecf6;border:1px solid #b9c9da;
+}
+#team-player-production-table .mbb-player-photo{
+  position:absolute;inset:0;z-index:1;width:100%;height:100%;min-width:0;margin:0;object-fit:contain;object-position:center bottom;
+}
+#team-player-production-table .mbb-photo-missing{color:#405673;font-size:.72rem;font-weight:800}
+#team-player-production-table .slt-sortable-production[data-sort-key="games"] td[data-label="GP"],
+#team-player-production-table .slt-sortable-production[data-sort-key="pts"] td[data-label="PPG"],
+#team-player-production-table .slt-sortable-production:not([data-sort-key]) td[data-label="PPG"],
+#team-player-production-table .slt-sortable-production[data-sort-key="reb"] td[data-label="RPG"],
+#team-player-production-table .slt-sortable-production[data-sort-key="ast"] td[data-label="APG"],
+#team-player-production-table .slt-sortable-production[data-sort-key="stl"] td[data-label="SPG"],
+#team-player-production-table .slt-sortable-production[data-sort-key="blk"] td[data-label="BPG"],
+#team-player-production-table .slt-sortable-production[data-sort-key="fg"] td[data-label="FG%"],
+#team-player-production-table .slt-sortable-production[data-sort-key="ts"] td[data-label="TS%"]{
+  background:color-mix(in srgb,var(--roster-accent,#385784) 22%,#fff);font-weight:850;
+}
+:is(#team-player-production,#roster.wbb-roster-full) .mbb-production-filters{
+  display:flex;flex-wrap:wrap;gap:7px 12px;margin:8px 0 12px;
+}
+:is(#team-player-production,#roster.wbb-roster-full) .mbb-production-filters label{
+  display:grid;gap:3px;color:#33465a;font-size:.74rem;font-weight:700;
+}
+:is(#team-player-production,#roster.wbb-roster-full) .mbb-production-filters :is(input,select),
+#team-player-production-table .slt-mobile-production-sort{
+  min-height:36px;border:1px solid #becbd8;border-radius:12px;background:#f8fafc;color:#17263a;
+}
+@media(max-width:720px){
+  #team-player-production-table .roster-table-wrap{overflow:visible}
+  #team-player-production-table .slt-mobile-production-tools{display:block;margin:5px 0 8px;font-size:.75rem}
+  #team-player-production-table .slt-sortable-production{display:block;min-width:0}
+  #team-player-production-table .slt-sortable-production thead{display:none}
+  #team-player-production-table .slt-sortable-production tbody{display:grid;gap:7px}
+  #team-player-production-table .slt-sortable-production tbody tr{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:var(--roster-row);
+    margin:0;padding:6px 8px;border-radius:17px;border:0;border-inline-start:3px solid var(--roster-accent,#385784);
+  }
+  #team-player-production-table .slt-sortable-production tbody tr[hidden]{display:none}
+  #team-player-production-table .slt-sortable-production tbody td{
+    display:block;min-width:0;background:transparent;border:0;border-radius:8px;padding:4px 2px;
+  }
+  #team-player-production-table .slt-sortable-production tbody td:first-child{
+    grid-column:1/-1;border:0;text-align:left;padding:2px 2px 5px;
+  }
+  #team-player-production-table .slt-sortable-production tbody td:not(:first-child)::before{
+    content:attr(data-label);display:block;margin:0;color:#48596d;font-size:.625rem;font-weight:700;
+  }
+  #team-player-production-table .slt-sortable-production tbody td:first-child::before{content:none}
+}
