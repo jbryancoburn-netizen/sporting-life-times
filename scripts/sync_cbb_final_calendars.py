@@ -55,6 +55,69 @@ def day_delta(a, b):
         return 999
 
 
+
+# Source-verified school box IDs, not fuzzy opponent names. Each record is
+# scoped to the school, date and ESPN matchup so unrelated games stay untouched.
+# https://nsuspartans.com/sports/mens-basketball/stats/2026-27
+MEN_SCHOOL_FINALS = {
+    ("2450", "401925898"): ("2026-11-29", "7982", "264", "Univ. of Washington", 59, 68),
+    ("2450", "401917553"): ("2026-12-01", "7983", "2547", "Univ. of Seattle", 38, 89),
+}
+
+
+def reconcile_school_final(events, final, team_id, opponent_id):
+    event_id = str(final["id"]).removeprefix("espn:")
+    evidence = MEN_SCHOOL_FINALS.get((team_id, event_id))
+    if not evidence:
+        return False
+    day, source_game_id, verified_opponent, label, away_score, home_score = evidence
+    if (final.get("date"), opponent_id, final.get("away_score"), final.get("home_score")) != (
+            day, verified_opponent, away_score, home_score):
+        return False
+
+    def sides(event):
+        return (event.get("competitions") or [{}])[0].get("competitors", [])
+
+    school = [event for event in events
+              if event.get("official_source") is True and event.get("site_verified") is True
+              and event.get("neutralSite") is False and str(event.get("date", ""))[:10] == day
+              and str(event.get("source_game_id")) == source_game_id
+              and event.get("school_source_url", "").startswith("https://nsuspartans.com/")]
+    if len(school) != 1:
+        return False
+    event = school[0]
+    school_sides = sides(event)
+    home = [x for x in school_sides if x.get("homeAway") == "home"]
+    away = [x for x in school_sides if x.get("homeAway") == "away"]
+    if (len(school_sides) != 2 or len(home) != 1 or len(away) != 1
+            or str(away[0]["team"].get("id")) != team_id
+            or home[0]["team"].get("displayName") != label
+            or str(home[0]["team"].get("id") or "") not in ("", opponent_id)):
+        return False
+    other = [e for e in events if e is not event and
+             str(e.get("id", "")).removeprefix("espn:") == event_id]
+    if len(other) > 1:
+        return False
+    if other:
+        duplicate = other[0]
+        expected_scores = {team_id: str(away_score), opponent_id: str(home_score)}
+        if (duplicate.get("date_time_placeholder") is not True
+                or duplicate.get("retro_verified_final") != final["id"]
+                or str(duplicate.get("date", ""))[:10] != day
+                or len(sides(duplicate)) != 2
+                or {str(x["team"].get("id")): str(x.get("score"))
+                    for x in sides(duplicate)} != expected_scores):
+            return False
+        events.remove(duplicate)
+    if str(event.get("id")) == event_id and str(home[0]["team"].get("id")) == opponent_id:
+        return bool(other)
+    event.setdefault("school_schedule_event_id", event["id"])
+    event["id"] = event_id
+    home[0]["team"]["id"] = opponent_id
+    if not home[0]["team"].get("logo"):
+        home[0]["team"]["logo"] = f"https://a.espncdn.com/i/teamlogos/ncaa/500/{opponent_id}.png"
+    return True
+
 def men(check=False):
     ratings = read(DATA / "ncaam-2026-27-retro-primary.json")
     cross = read(DATA / "ncaam-2026-27-espn-team-crosswalk.json")
@@ -85,6 +148,7 @@ def men(check=False):
         for final, team, opponent in fixtures:
             event_id = str(final["id"]).removeprefix("espn:")
             other_id = str(opponent["espn_id"])
+            dirty |= reconcile_school_final(events, final, team_id, other_id)
             matches = []
             for event in events:
                 sides = (event.get("competitions") or [{}])[0].get("competitors", [])
