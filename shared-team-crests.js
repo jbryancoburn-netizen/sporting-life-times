@@ -102,7 +102,8 @@ function initials(img){
 }
 function classify(img){
  // A dedicated NCAA badge owns its artwork and both rings on every page.
- if(img.closest(".mbb-mark,.ledger26-ghost,[data-logo-watermark],.rank-pill-watermark,.re-watermark"))return false;
+ if(img.closest(".mbb-mark"))return false;
+ if(img.closest(".ledger26-ghost,[data-logo-watermark],.rank-pill-watermark,.re-watermark"))return false;
  if(img.dataset.euroleagueCode&&document.body.dataset.league==='euroleague'&&!img.dataset.sltMarkState)return true;
  if(img.dataset.sltMarkState||img.closest(ORIGINAL)||img.matches(COVER)||img.closest(COVER))return false;
  if(NOT_LOGO.test(String(img.className||''))||NOT_LOGO.test(String(img.parentElement?.className||'')))return false;
