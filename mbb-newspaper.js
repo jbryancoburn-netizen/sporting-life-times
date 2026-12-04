@@ -190,9 +190,10 @@ function fitLedgerFrame(frame){
  frame.src='ncaam-slate.html?gender=men&embed=hub';
 }
 function stories(team=null,conference=null){
+ const teamHeadline=a=>a.category!=='CFB'&&!/\b(?:all time basketball recruits|basketball scholarship distribution|basketball (?:visits|offers|commits|prospects) in|football roster)\b/i.test(a.title||'');
  const curated=(team&&teamNews?.team_id===team.team_id)?teamNews.articles||[]:[];
  const conferenceCurated=conference==='Big Ten'?(bigTenNews?.articles||[]):[];
- const list=[...curated,...conferenceCurated,...(news?.articles||[]),...(wire?.articles||[]),...(archiveNews?.articles||[])].filter(a=>a.category!=='WBB'&&a.title&&url(a.url)&&(curated.includes(a)||conferenceCurated.includes(a)||/college basketball|ncaa basketball|march madness|ncaam|men.s basketball/i.test([a.title,a.summary,a.category].join(' '))||a.category==='MBB'));
+ const list=[...curated,...conferenceCurated,...(news?.articles||[]),...(wire?.articles||[]),...(archiveNews?.articles||[])].filter(a=>a.category!=='WBB'&&a.title&&url(a.url)&&(!team||teamHeadline(a))&&(curated.includes(a)||conferenceCurated.includes(a)||/college basketball|ncaa basketball|march madness|ncaam|men.s basketball/i.test([a.title,a.summary,a.category].join(' '))||a.category==='MBB'));
  const seen=new Set(),headlines=new Set();let filtered=list.sort((a,b)=>(Date.parse(b.published_at)||0)-(Date.parse(a.published_at)||0)).filter(a=>{const key=String(a.title).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(seen.has(a.url)||headlines.has(key))return false;seen.add(a.url);headlines.add(key);return true;});
  if(team||conference){const names=team?[team.team,...((cross?.teams||[]).find(t=>t.id===team.team_id)?.espn_name?[cross.teams.find(t=>t.id===team.team_id).espn_name]:[])]:teams.filter(t=>t.conference===conference).map(t=>t.team);filtered=filtered.filter(a=>curated.includes(a)||conferenceCurated.includes(a)||names.some(n=>String(a.title||'').toLowerCase().includes(n.toLowerCase()))||(conference==='Big Ten'&&/\bbig ten\b|\bb1g\b|\bpenn state\b|\bohio state\b|\bmichigan state\b|\bboilermakers\b|\bhoosiers\b|\bbruins\b|\bspartans\b/i.test(a.title||''))).filter(a=>!conference||!/ex[- ](?:purdue|michigan|indiana|ucla|illinois|wisconsin|iowa|nebraska|rutgers|maryland|oregon|washington|northwestern|penn state|usc) (?:star|player)|former (?:purdue|michigan|indiana|ucla|illinois) (?:star|player)/i.test(a.title||''));}
  return filtered.length?filtered.slice(0,team||conference?12:9).map((a,i)=>'<article class="story '+(!i?'lead':'')+'">'+(!i&&url(a.image_url)?'<img class="story-img" alt="" loading="lazy" src="'+url(a.image_url)+'">':'')+'<div class="source">'+esc(a.source||'Reporting')+' · '+when(a.published_at)+'</div><h3><a href="'+url(a.url)+'" target="_blank" rel="noopener">'+esc(a.title)+'</a></h3>'+(i<3&&a.summary?'<p>'+esc(a.summary.slice(0,210))+'</p>':'')+'</article>').join(''):empty(team||conference?'No matching stories in the current reporting feed.':'No current attributed basketball stories were returned. Last successful stories will remain when a feed fails.');
@@ -495,9 +496,9 @@ const displayStats=hasOverall?{
 }:seasonStats;
 const statsSheet=statisticalRegister?.register(displayStats,{note:ledgerComplete?'2026–27 verified completed-game results.':'2026–27 verified overall record. Scoring averages withheld until the completed-game score ledger catches up.'})||'';
 const r=resumes.get(t.team_id);const branding=await get('data/mbb-branding.json');const color=branding?.teams?.[ids.get(t.team_id)]?.color||window.MBBLogos.colorForESPN(ids.get(t.team_id))?.primary?.replace('#','');if(/^[a-f0-9]{6}$/i.test(color||''))document.documentElement.style.setProperty('--team','#'+color);
- $('#app').innerHTML='<div class="eyebrow"><a href="'+confURL(t.conference)+'">'+esc(t.conference)+'</a> / Team desk</div><div class="team-hero">'+logo(t,'hero')+'<div><div class="eyebrow">2026–27</div><h1>'+pollRankBadge(t)+esc(t.team)+'</h1><p>'+esc(t.conference)+' · '+rec(t)+' overall · '+(t.conference_wins||0)+'–'+(t.conference_losses||0)+' conference</p></div></div><div class="metrics">'+metric(live?'#'+t.rank:'Tied','RETRO national rank')+metric(number(t.elo,0),'RETRO Elo')+metric((t.overall_wins??t.wins??0)+(t.overall_losses??t.losses??0),'2026–27 games played')+metric(esc(seedFor(t)),'Projected NCAA placement')+'</div>'+statsSheet+'<div class="grid two"><div class="column"><section class="panel" id="team-247-desk" hidden><h2>247Sports Basketball Headlines</h2><a id="cbb-247-school-link" target="_blank" rel="noopener noreferrer" hidden>Open the 247Sports school desk ↗</a><p id="cbb-247-status" class="note"></p><div id="cbb-247-headlines"></div></section><section class="panel">'+header('The team notebook','Latest Reporting')+'<div id="news-list">'+stories(t)+'</div></section><section class="panel orange">'+header('The matchup archive','Who Has the Edge?')+'<p class="note">Target coverage: every verified game since 1985, including postseason. Until historical backfill is complete, records are labeled partial.</p><label for="opponent">Choose an opponent</label><select class="input" id="opponent">'+teams.filter(x=>x.team_id!==t.team_id).sort((a,b)=>a.team.localeCompare(b.team)).map(x=>'<option value="'+esc(x.team_id)+'">'+esc(x.team)+'</option>').join('')+'</select><div id="series"></div></section></div><div class="column">' + '<section class="panel">'+header('The selection ledger','The March File')+
+ $('#app').innerHTML='<div class="eyebrow"><a href="'+confURL(t.conference)+'">'+esc(t.conference)+'</a> / Team desk</div><div class="team-hero">'+logo(t,'hero')+'<div><div class="eyebrow">2026–27</div><h1>'+pollRankBadge(t)+esc(t.team)+'</h1><p>'+esc(t.conference)+' · '+rec(t)+' overall · '+(t.conference_wins||0)+'–'+(t.conference_losses||0)+' conference</p></div></div><div class="metrics">'+metric(live?'#'+t.rank:'Tied','RETRO national rank')+metric(number(t.elo,0),'RETRO Elo')+metric((t.overall_wins??t.wins??0)+(t.overall_losses??t.losses??0),'2026–27 games played')+metric(esc(seedFor(t)),'Projected NCAA placement')+'</div>'+statsSheet+'<div class="grid two"><div class="column"><section class="panel" id="team-247-desk" hidden><h2>247Sports Basketball Headlines</h2><a id="cbb-247-school-link" target="_blank" rel="noopener noreferrer" hidden>Open the 247Sports school desk ↗</a><p id="cbb-247-status" class="note"></p><div id="cbb-247-headlines"></div></section><section class="panel">'+header('The team notebook','Latest Reporting')+'<div id="news-list">'+stories(t)+'</div></section><section class="panel team-matchup-panel" id="team-series">'+header('Head-to-head history','Who Has the Edge?')+'<label class="team-opponent-picker" for="opponent">Choose an opponent <select class="input" id="opponent">'+teams.filter(x=>x.team_id!==t.team_id).sort((a,b)=>a.team.localeCompare(b.team)).map(x=>'<option value="'+esc(x.team_id)+'">'+esc(x.team)+'</option>').join('')+'</select></label><div id="series"></div></section></div><div class="column">' + '<section class="panel">'+header('The selection ledger','The March File')+
 (r.n?'<div class="metrics">'+metric(number(r.wab,2),'Experimental Elo WAB')+metric(number(r.sos,0),'Opponent Elo')+metric(r.road,'Road wins')+'</div><p class="note">Based on '+r.n+' verified games. Not an official NET or selection projection.</p>':'<p class="note"><strong>Awaiting verified regular-season results.</strong> The March résumé populates after final games. No invented NET or quadrant figures.</p>')+
-'<p class="note"><a href="ncaam-elo.html">RETRO rankings →</a> · <a href="ncaam-tournament.html">Bracket watch →</a></p></section><section class="panel">'+header('The game log','Recent Meetings')+history.slice(0,4).map(g=>gameCard(g,true)).join('')+'</section></div></div>';
+'<p class="note"><a href="ncaam-elo.html">RETRO rankings →</a> · <a href="ncaam-tournament.html">Bracket watch →</a></p></section><section class="panel team-matchup-panel" id="team-recent-meetings">'+header('Verified results','Recent Meetings')+meetingList(verifiedMeetings(history).slice(0,4))+'</section></div></div>';
  window.SLTCBB247?.mount($('#team-247-desk'), t.team, 'men');
  const production = document.createElement('section');
  production.id = 'team-player-production';
@@ -551,27 +552,61 @@ const r=resumes.get(t.team_id);const branding=await get('data/mbb-branding.json'
  };
  renderTeamProduction();
  $('#app').querySelector('.metrics')?.after(calendarHost);
- const known=history.map(g=>gid(g).find(id=>id!==t.team_id)).find(id=>teamMap.has(id));if(known)$('#opponent').value=known;
- const series=async()=>{const opp=teamMap.get($('#opponent').value);if(!opp)return;const node=$('#series');const choice=opp.team_id;node.innerHTML='<p class="note">Checking historical game archive…</p>';
- const teamArchiveId=t.team_id.replace(':','-');
- let archive=null;
- try{const response=await fetch('data/mbb-head-to-head-1985/'+teamArchiveId+'.json',{cache:'force-cache',signal:AbortSignal.timeout(45000)});if(response.ok)archive=await response.json();else throw Error('Historical archive HTTP '+response.status);}catch(err){console.error('MBB historical archive',err);}
- if($('#opponent').value!==choice)return;
- const historical=Array.isArray(archive?.games)?archive.games.filter(g=>gid(g).includes(choice)):[];
- const sample=history.filter(g=>gid(g).includes(choice));
- const dedup=new Map([...historical,...sample].map(g=>[[g.date,...gid(g).slice().sort()].join('|'),g]));
- const rows=[...dedup.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
- const wins=rows.filter(g=>{const h=gid(g)[0]===t.team_id;return (h?g.home_score:g.away_score)>(h?g.away_score:g.home_score)}).length;
- const archiveStart=Number(archive?.coverage_start_year);
- const archiveEnd=Number(archive?.coverage_end_year);
- const datedRange=Number.isInteger(archiveStart)&&Number.isInteger(archiveEnd)?archiveStart+'–'+archiveEnd:'available seasons';
- const label=historical.length?
-  'Documented results '+datedRange+' · '+(archive?.coverage_status==='PARTIAL_SOURCE_BACKFILL'?'partial identity-recovered archive':'historical source not certified complete')+' · not an all-time record':
-  'Historical archive incomplete or unavailable · showing only available recent verified meetings; not an all-time record';
- const gamesHTML=rows.length?rows.map(g=>gameCard(g,true)).join(''):empty('No verified games loaded for this matchup; this is not an all-time record.');
- node.innerHTML='<div class="vs-panel"><div class="big-result"><div>'+logo(t)+'<br><b>'+wins+'</b><br>'+esc(t.team)+'</div><span>WINS</span><div>'+logo(opp)+'<br><b>'+(rows.length-wins)+'</b><br>'+esc(opp.team)+'</div></div><p class="muted">'+rows.length+' games shown · '+label+'</p></div>'+gamesHTML;
- };const teamStats=$('#app .metrics');if(teamStats)teamStats.after(calendarHost);
- $('#opponent').onchange=series;series();
+ const known=verifiedMeetings(history).map(g=>gid(g).find(id=>id!==t.team_id)).find(id=>teamMap.has(id));
+ const select=$('#opponent');
+ if(known)select.value=known;
+ let seriesArchive,seriesRevision=0;
+ function verifiedMeetings(list){
+  const seen=new Set();
+  return list.filter(g=>{
+   const [h,a]=gid(g),home=g.home_score,away=g.away_score;
+   if(!h||!a||h===a||!g.date||home==null||away==null||
+      home===''||away===''||!Number.isInteger(Number(home))||!Number.isInteger(Number(away))||
+      Number(home)<0||Number(away)<0||Number(home)===Number(away))return false;
+   const key=[easternGameDay(g.date),...[h,a].sort()].join('|');
+   if(seen.has(key))return false;
+   seen.add(key);
+   return true;
+  }).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ }
+ function meetingList(rows){
+  if(!rows.length)return empty('No verified meetings in the available archive.');
+  return '<ol class="team-meeting-list">'+rows.map(g=>{
+   const [home,away]=gid(g),ours=home===t.team_id?Number(g.home_score):Number(g.away_score);
+   const theirs=home===t.team_id?Number(g.away_score):Number(g.home_score);
+   const other=home===t.team_id?away:home,opp=teamMap.get(other);
+   const opponent=opp?.team||(home===t.team_id?g.away_team:g.home_team)||'Archived opponent';
+   const day=easternGameDay(g.date),id=/^espn:(\d+)$/.exec(String(g.id||''))?.[1];
+   const link=id&&day?'ncaam-slate.html?'+new URLSearchParams({gender:'men',date:day,game:id}):'';
+   const result=ours>theirs?'win':'loss';
+   const info='<span class="team-meeting-name">'+(opp?logo(opp):'')+'<span>'+esc(opponent)+
+     '<time datetime="'+esc(day)+'">'+esc(day)+'</time></span></span>'+
+     '<strong class="team-meeting-score">'+(ours>theirs?'W':'L')+' '+ours+'–'+theirs+'</strong>';
+   return '<li class="team-meeting-pill is-'+result+'">'+(link?'<a href="'+esc(link)+'">'+info+'</a>':'<div>'+info+'</div>')+'</li>';
+  }).join('')+'</ol>';
+ }
+ async function series(){
+  const choice=select.value,opp=teamMap.get(choice),node=$('#series');
+  if(!opp||!node)return;
+  const revision=++seriesRevision;
+  node.innerHTML='<p class="note" role="status">Checking the historical archive…</p>';
+  seriesArchive ||= get('data/mbb-head-to-head-1985/'+encodeURIComponent(t.team_id.replace(':','-'))+'.json');
+  const archive=await seriesArchive;
+  if(!archive)seriesArchive=null;
+  if(revision!==seriesRevision||!node.isConnected)return;
+  const historical=Array.isArray(archive?.games)?archive.games.filter(g=>gid(g).includes(choice)):[];
+  const rows=verifiedMeetings([...history.filter(g=>gid(g).includes(choice)),...historical]);
+  const wins=rows.filter(g=>gid(g)[0]===t.team_id?Number(g.home_score)>Number(g.away_score):Number(g.away_score)>Number(g.home_score)).length;
+  const losses=rows.length-wins;
+  const badge=(team,count)=>'<div class="team-series-score">'+logo(team,'small')+'<span>'+esc(team.team)+
+    '</span><strong>'+count+'</strong><small>Wins</small></div>';
+  const coverage=historical.length?'Documented archive coverage is partial.':'Showing available recent results. Historical coverage is incomplete.';
+  node.innerHTML=(rows.length?'<div class="team-series-scoreboard">'+badge(t,wins)+badge(opp,losses)+'</div>':'')+
+    '<p class="note">'+rows.length+' verified '+(rows.length===1?'meeting':'meetings')+' · '+coverage+'</p>'+
+    meetingList(rows.slice(0,5))+(rows.length>5?'<details class="team-series-more"><summary>Show '+(rows.length-5)+' earlier meetings</summary>'+meetingList(rows.slice(5))+'</details>':'');
+ }
+ select.addEventListener('change',series);
+ series();
  // Calendar renders through persistent #mbb-calendar-host above the team content.
 }
 function playerTable(rows,teamRoster=false){
