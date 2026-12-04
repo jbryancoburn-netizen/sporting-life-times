@@ -46,9 +46,14 @@
     return {rows:[...rows.values()].sort((a,b) => verifiedFinals ? leagueOrder(a,b)||overall(a,b)||retro(a,b)||name(a,b)
       : retro(a,b)||overall(a,b)||name(a,b)).map((row,i)=>({...row,place:i+1})), fixtures, verifiedFinals};
   }
-  function sort(rows, key) {
+  function sort(rows, key, reversed=false) {
     const comparator = {league:leagueOrder,overall,retro,school:name}[key];
-    return rows.slice().sort((a,b) => (comparator ? comparator(a,b) : 0) || a.place-b.place);
+    const metric = {league:'leagueRate',overall:'overallRate',retro:'rating'}[key];
+    const direction = reversed ? -1 : 1;
+    return rows.slice().sort((a,b) => {
+      if (metric && (a[metric] === null) !== (b[metric] === null)) return a[metric] === null ? 1 : -1;
+      return comparator ? direction*comparator(a,b) || a.place-b.place : direction*(a.place-b.place);
+    });
   }
   function preview(away, home, homeEdge, neutral) {
     if (!away || !home || away.id === home.id || ![away,home].every(t => t.d2_confirmed === true &&
