@@ -65,7 +65,10 @@ function field(teams,games=[],{women=false}={}){
  const confs=[...new Set(ranked.map(t=>t.conference).filter(Boolean))];
  if(confs.length!==32)throw Error('The field needs 32 verified conference groups.');
  const auto=confs.map(c=>ranked.find(t=>t.conference===c)).sort((a,b)=>b.selectionScore-a.selectionScore);
- const autoIds=new Set(auto.map(t=>t.team_id));const at=ranked.filter(t=>!autoIds.has(t.team_id)).slice(0,44);
+ const autoIds=new Set(auto.map(t=>t.team_id));
+ const atLargePool=ranked.filter(t=>!autoIds.has(t.team_id)&&(!women||(t.wins+t.losses>0&&t.wins>=t.losses)));
+ const at=atLargePool.slice(0,44);
+ if(at.length!==44)throw Error('The field needs 44 eligible projected at-large teams.');
  const selected=[...auto,...at].sort((a,b)=>b.selectionScore-a.selectionScore).map((t,i)=>({...t,trueSeed:i+1,bid:autoIds.has(t.team_id)?'Projected AQ':'At-large'}));
  const selectedMap=new Map(selected.map(t=>[t.team_id,t]));
  const opening=[];const openingIds=new Set();
@@ -96,14 +99,17 @@ function field(teams,games=[],{women=false}={}){
   for(const t of a.teams)for(const u of b.teams){
    const m=count(t,u);
    if(t.conference===u.conference){
-    const projected=Math.max(m,Math.min(3,m+1),2); const min=projected>=3?4:3;
+    const projected=Math.max(m,Math.min(3,m+1),2); const min=women?3:projected>=3?4:3;
     if(r<min)cost+=(confCount.get(t.conference)>=9?100000:1000000);
     cost+=r===1?20000:r===2?300:r===3?30:0;
    }else if(r===1&&m)cost+=10000;
   }return cost;
  };
+ const womenPods=[[1,16,8,9],[5,12,4,13],[6,11,3,14],[7,10,2,15]];
+ const womenPod=seed=>womenPods.findIndex(pod=>pod.includes(seed));
  function addCost(slot,line,r,grid){
   let cost=0;
+  if(women&&slot.opening&&grid[r].some((prior,i)=>prior.opening&&womenPod(i+1)===womenPod(line)))cost+=1000000000;
   if(!women&&byu(slot)&&['East','Midwest'].includes(regions[r]))cost+=10000000;
   for(let j=1;j<line;j++){const prev=grid[r][j-1];if(!prev)continue;
    if(line<=4&&prev.teams.some(t=>slot.teams.some(u=>t.conference===u.conference)))cost+=slot.teams.some(t=>topCount.get(t.conference)>4)?100000:100000000;
@@ -115,7 +121,7 @@ function field(teams,games=[],{women=false}={}){
  let beam=[{grid:[[],[],[],[]],cost:0}];
  for(let line=1;line<=16;line++){
   const group=slots.slice((line-1)*4,line*4),next=[];
-  for(const state of beam)for(const perm of (line===1?[group]:permutations(group))){
+  for(const state of beam)for(const perm of (women&&line<=4?[line%2?group:group.slice().reverse()]:line===1?[group]:permutations(group))){
    let cost=state.cost;
    const grid=state.grid.map((row,r)=>{cost+=addCost(perm[r],line,r,state.grid);return [...row,perm[r]]});
    if(line===4){const sums=grid.map(row=>row.reduce((n,s)=>n+s.trueSeed,0));cost+=Math.max(0,Math.max(...sums)-Math.min(...sums)-6)*1000;}
@@ -131,12 +137,18 @@ function field(teams,games=[],{women=false}={}){
  let cost=scoreGrid();for(let pass=0;pass<3;pass++){let changed=false;
   for(let i=4;i<14;i++)for(let r=0;r<4;r++)for(let q=0;q<4;q++){const a=grid[r][i],b=grid[q][i+1];if(a.opening||b.opening||Math.abs(original.get(a)-(i+2))>1||Math.abs(original.get(b)-(i+1))>1)continue;
    grid[r][i]=b;grid[q][i+1]=a;const c=scoreGrid();if(c<cost){cost=c;changed=true}else{grid[r][i]=a;grid[q][i+1]=b}
-  }if(!changed)break;
+  }
+  if(women)for(let i=4;i<16;i++)for(let r=0;r<4;r++)for(let q=r+1;q<4;q++){
+   const a=grid[r][i],b=grid[q][i];
+   grid[r][i]=b;grid[q][i]=a;const c=scoreGrid();
+   if(c<cost){cost=c;changed=true;}else{grid[r][i]=a;grid[q][i]=b;}
+  }
+  if(!changed)break;
  }
  for(let r=0;r<4;r++)for(let i=0;i<16;i++)bracket[regions[r]][i+1]={...grid[r][i],seed:i+1};
  for(let r=0;r<4;r++)for(let i=0;i<16;i++)for(let j=0;j<i;j++)for(const a of grid[r][i].teams)for(const b of grid[r][j].teams){
   const m=count(a,b),rd=round(i+1,j+1);
-  if(a.conference===b.conference&&((i<4&&j<4)||rd<(Math.max(m,Math.min(3,m+1),2)>=3?4:3)))violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
+  if(a.conference===b.conference&&((!women&&i<4&&j<4)||rd<(women?3:Math.max(m,Math.min(3,m+1),2)>=3?4:3)))violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
   else if(a.conference!==b.conference&&m&&rd===1)violations.push(regions[r]+': '+a.team+' / '+b.team+' — nonconference rematch.');
  }
  const sums=grid.map(row=>row.slice(0,4).reduce((n,s)=>n+s.trueSeed,0));if(Math.max(...sums)-Math.min(...sums)>6)violations.push('Top-four seed balance exceeds six true-seed points.');
@@ -171,8 +183,17 @@ function field(teams,games=[],{women=false}={}){
  pods.forEach((pod,i)=>{const site=assignments.get(i);if(site)pod.slots.forEach(slot=>slot.site=site);});
  opening.forEach((o,i)=>{const target=Object.values(bracket).flatMap(r=>Object.values(r)).find(s=>s.teams[0].team_id===o.teams[0].team_id);Object.assign(o,{seed:target.seed,region:regions.find(r=>Object.values(bracket[r]).includes(target)),site:target.site,openingSite:i%2?'Wichita':'Dayton',openingDate:target.site?.fri?'March 17':'March 16'});});
  }else{
-  for(const region of regions)for(const slot of Object.values(bracket[region])){
-   if(slot.opening)Object.assign(opening.find(o=>o.teams===slot.teams),{seed:slot.seed,region});
+  for(const region of regions){
+   const slots=bracket[region];
+   for(const pod of womenPods){
+    const hostSeed=Math.min(...pod),host=slots[hostSeed].teams[0];
+    const hostLabel=host.team+' · projected campus host';
+    for(const seed of pod){
+     const slot=slots[seed];
+     slot.site={city:hostLabel,hostId:String(host.team_id)};
+     if(slot.opening)Object.assign(opening.find(o=>o.teams===slot.teams),{seed,region,site:slot.site});
+    }
+   }
   }
  }
  // Audit every generated field, including lower-seed assignments, before publication.
@@ -194,10 +215,18 @@ function field(teams,games=[],{women=false}={}){
   check('All placements within one line of initial bracket slot',regions.every((r,j)=>Object.values(bracket[r]).every(s=>Math.abs(s.seed-original.get(grid[j][s.seed-1]))<=1))),
   ...(!women?[check('Opening Round site/date capacity and next-round turnaround',opening.every(o=>o.site&&o.openingDate===(o.site.fri?'March 17':'March 16'))&&['Dayton','Wichita'].every(city=>['March 16','March 17'].every(d=>opening.filter(o=>o.openingSite===city&&o.openingDate===d).length===3)))]:[]),
   check('Top-four regional true-seed totals differ by no more than six',Math.max(...sums)-Math.min(...sums)<=6),
+  ...(women?[
+   check('Women’s top-four seed lines follow true-seed order',regions.every((region,i)=>
+    [i+1,8-i,9+i,16-i].every((seed,j)=>bracket[region][j+1].trueSeed===seed))),
+   check('Women’s Opening Round feeds 12 separate projected campus sites',
+    new Set(opening.map(game=>game.site?.hostId)).size===12),
+   check('Women’s projected at-large teams are at least .500 in current Division I results',
+    at.every(team=>team.wins+team.losses>0&&team.wins>=team.losses))
+  ]:[]),
   check('No detected conference separation or known rematch conflicts',violations.length===0)
  ];
  for(const a of audit)if(!a.pass)violations.push('Audit: '+a.label);
- return {selected,auto,at,bubble:ranked.filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites};
+ return {selected,auto,at,bubble:(women?atLargePool:ranked).filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites};
 }
 const api={resume,field,verifiedGames,regions,pairs,sites,regionSites};if(typeof module!=='undefined')module.exports=api;root.MBBEngine=api;
 })(typeof window!=='undefined'?window:globalThis);

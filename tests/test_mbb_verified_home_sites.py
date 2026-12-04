@@ -33,6 +33,26 @@ class VerifiedHomeSiteTests(unittest.TestCase):
         self.assertEqual(c["verified_home"], 1)
         self.assertEqual(g["venue_evidence_key"], "2026-11-08|222|111")
 
+    def test_official_city_and_state_prefix_match(self):
+        self.sites["games"]["2026-11-08|222|111"].update(city="High Point", state="NC")
+        self.registry["teams"]["111"]["home_arena"] = "High Point, N.C. The Home Arena"
+        self.assertEqual(self.check()[0]["venue_verification"], "verified_home")
+
+    def test_traditional_state_label_in_fixture(self):
+        self.sites["games"]["2026-11-08|222|111"].update(city="West Haven", state="Conn")
+        self.registry["teams"]["111"]["home_arena"] = "West Haven, Conn. The Home Arena"
+        self.assertEqual(self.check()[0]["venue_verification"], "verified_home")
+
+    def test_same_arena_name_in_different_city_fails_closed(self):
+        self.sites["games"]["2026-11-08|222|111"].update(city="High Point", state="NC")
+        self.registry["teams"]["111"]["home_arena"] = "Greensboro, N.C. The Home Arena"
+        self.assertEqual(self.check()[0]["venue_verification"], "unverified")
+
+    def test_same_arena_name_in_different_state_fails_closed(self):
+        self.sites["games"]["2026-11-08|222|111"].update(city="Springfield", state="IL")
+        self.registry["teams"]["111"]["home_arena"] = "Springfield, MO The Home Arena"
+        self.assertEqual(self.check()[0]["venue_verification"], "unverified")
+
     def test_neutral_never_receives_home_edge(self):
         self.sites["games"]["2026-11-08|222|111"]["neutral"] = True
         g, c = self.check()

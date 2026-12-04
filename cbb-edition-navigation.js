@@ -57,7 +57,7 @@
       'Forecast Ledger': 'retro-forecast-ledger.html' + suffix,
       'RETRO rating methodology': women ? 'retro-intelligence.html?gender=women#methodology' : 'ncaam-elo.html?gender=men',
       'Matchup Lab': 'ncaam-predictor.html' + suffix,
-      'Preseason Lab': women ? null : 'ncaam-preseason-lab.html',
+      'Preseason Lab': 'ncaam-preseason-lab.html' + suffix,
       'Conference championship projections': 'cbb-conference-championship.html' + suffix,
       'History': 'ncaam-history.html' + suffix,
       'Rivalry Archive': 'ncaam-rivalry.html' + suffix,
@@ -99,7 +99,7 @@
 
     const supportedPages = ['retro-intelligence.html', 'cbb-impact.html', 'cbb-stats.html',
       'cbb-conference-championship.html', 'ncaam-history.html', 'ncaam-rivalry.html',
-      'ncaam-predictor.html', 'retro-forecast-ledger.html'];
+      'ncaam-predictor.html', 'retro-forecast-ledger.html', 'ncaam-preseason-lab.html'];
     const url = new URL(supportedPages.includes(page) ? page : target, location.href);
     url.searchParams.set('gender', edition);
     if (page === 'retro-intelligence.html' && query.has('metric')) {
