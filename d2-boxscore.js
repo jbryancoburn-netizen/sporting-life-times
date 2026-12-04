@@ -39,12 +39,14 @@
  function playerRows(rows){
   return Array.isArray(rows)?rows.filter(x=>x&&typeof x.name==='string'&&x.name.trim()):[];
  }
- function playerTable(rows,name){
+ function playerTable(rows,name,gender,team){
+  const profile=n=>typeof team==='string'&&/^[a-z0-9][a-z0-9_-]{0,120}$/i.test(team)?
+   '<a href="d2-players.html?'+esc(new URLSearchParams({gender,team,name:n}))+'">'+esc(n)+'</a>':esc(n);
   if(!rows.length)return '<section class="d2-boxscore-team"><h4>'+esc(name)+'</h4><p>Verified player totals are not available for this team.</p></section>';
   return '<section class="d2-boxscore-team"><h4>'+esc(name)+'</h4>'+
     '<div class="d2-boxscore-scroll" tabindex="0" role="region" aria-label="'+esc(name)+' player box score, scroll for more columns"><table>'+
     '<thead><tr><th scope="col">Player</th>'+playerFields.map(([h])=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
-    rows.map(r=>'<tr><th scope="row">'+esc(r.name)+'</th>'+playerFields.map(([,get])=>'<td>'+esc(get(r))+'</td>').join('')+'</tr>').join('')+
+    rows.map(r=>'<tr><th scope="row">'+profile(r.name)+'</th>'+playerFields.map(([,get])=>'<td>'+esc(get(r))+'</td>').join('')+'</tr>').join('')+
     '</tbody></table></div></section>';
  }
  function impactGroup(rows,name,score){
@@ -60,7 +62,7 @@
    '<div class="d2-boxscore-scroll" role="region" aria-label="Team box score" tabindex="0"><table><thead><tr><th scope="col">Team totals</th>'+
    '<th scope="col">'+esc(match.awayName)+'</th><th scope="col">'+esc(match.homeName)+'</th></tr></thead><tbody>'+
    teamFields.map(([label,get])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+stat(g.away_stats,get)+'</td><td>'+stat(g.home_stats,get)+'</td></tr>').join('')+
-   '</tbody></table></div><div class="d2-boxscore-players">'+playerTable(away,match.awayName)+playerTable(home,match.homeName)+'</div>'+
+   '</tbody></table></div><div class="d2-boxscore-players">'+playerTable(away,match.awayName,match.gender,match.away)+playerTable(home,match.homeName,match.gender,match.home)+'</div>'+
    '<p class="d2-boxscore-note">FG, 3PT and FT show made–attempted. A dash means the source did not supply the stat.'+
    (url?' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Box-score source ↗</a>':'')+'</p>'+impact;
  }

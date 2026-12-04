@@ -42,7 +42,7 @@ test('team and player displays distinguish missing stats from zeros and escape n
  assert.match(html,/12:30/);
  assert.match(html,/Verified player totals are not available/);
  assert.match(html,/<a href="https:\/\/www\.ncaa\.com\/game\/1234"/);
- assert.doesNotMatch(box.render({...record,official_url:'javascript:alert(1)'},match),/href=/);
+ assert.doesNotMatch(box.render({...record,official_url:'javascript:alert(1)'},match),/href="(?:javascript:|https?:)/i);
  const disjoint=box.render({...record,home_stats:{points:81,ast:0}},match);
  assert.match(disjoint,/Assists<\/th><td>—<\/td><td>0<\/td>/);
 });

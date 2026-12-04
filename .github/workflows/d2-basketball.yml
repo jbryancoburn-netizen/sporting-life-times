@@ -10,6 +10,16 @@ on:
       - 'd2-team.html'
       - 'scripts/build_d2_basketball.py'
       - 'scripts/d2_verified_boxscores.py'
+      - 'scripts/build_d2_player_pages.py'
+      - 'scripts/d2_player_photos.py'
+      - 'data/d2-player-roster-sources-2026-27.json'
+      - 'data/d2-player-photo-evidence-2026-27.json'
+      - 'd2-players.html'
+      - 'd2-players.js'
+      - 'd2-players.css'
+      - 'tests/test_d2_player_pages.py'
+      - 'tests/test_d2_player_photos.py'
+      - 'tests/d2-players.test.cjs'
       - 'scripts/d2_school_boxscore.py'
       - 'scripts/d2_conference_boxscore_sources.py'
       - 'data/d2-boxscore-sources-2026-27.json'
@@ -103,6 +113,8 @@ jobs:
         run: |
           node --check d2-basketball.js
           node --check d2-boxscore.js
+          node --check d2-players.js
+          node --test tests/d2-players.test.cjs
           node --test tests/d2-boxscore.test.cjs
           node --test tests/d2-basketball.test.cjs
           python -m py_compile scripts/build_d2_basketball.py
@@ -122,12 +134,26 @@ jobs:
         run: |
           python scripts/audit_d2_publication.py --strict
           node --test tests/d2-basketball.test.cjs
+      - name: Refresh verified official DII roster and portrait references
+        if: github.event_name == 'schedule' && github.event.schedule == '11 7 * * *'
+        continue-on-error: true
+        run: >-
+          python scripts/d2_player_photos.py
+          --map data/d2-player-roster-sources-2026-27.json
+          --grids data/d2-official-school-grids-2026-27.json
+          --output data/d2-player-photo-evidence-2026-27.json
+          --retain-unavailable
+      - name: Build DII player profiles from the published game archive and roster evidence
+        continue-on-error: true
+        run: python scripts/build_d2_player_pages.py
       - name: Commit verified DII-only data (never overwrite DI)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/d2-men-2026-27.json data/d2-women-2026-27.json data/d2-logo-artwork-palette-2026.json data/d2-publishing-audit.json
           if test -d data/d2-boxscores; then git add -A -- data/d2-boxscores; fi
+          if test -d data/d2-players; then git add -A -- data/d2-players; fi
+          git add data/d2-player-photo-evidence-2026-27.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh verified DII men's and women's NCAA game ledgers"
           for n in 1 2 3 4; do
