@@ -10,7 +10,9 @@ assert.ok(Array.isArray(d.teams));assert.ok(Array.isArray(d.games));}
 });
 test('single common team desk routes to separate gender-specific dataset',()=>{
 const s=fs.readFileSync('d2-team.html','utf8');assert.match(s,/d2-basketball\.js/);
-const js=fs.readFileSync('d2-basketball.js','utf8');assert.match(js,/elo_eligible/);assert.match(js,/game-grid/);assert.match(js,/conference-board/);
+const js=fs.readFileSync('d2-basketball.js','utf8');assert.match(js,/elo_eligible/);assert.match(js,/game-grid/);assert.match(js,/SLTD2ConferenceDesk\.render\(/);
+const conference=fs.readFileSync('d2-conference-desk.js','utf8');
+assert.match(conference,/id="conference-board"/);assert.match(conference,/SLTConferencePills\.pill\(/);
 });
 
 test('sanctioned 2026 Hawaii games are present, neutral and counted exactly once',()=>{
@@ -132,7 +134,10 @@ test('official December holiday tournament fixtures are included in DII women on
 test('DII newspaper provides date navigation, winner markings and exact official sources',()=>{
  const js=fs.readFileSync('d2-basketball.js','utf8');
  const css=fs.readFileSync('d2-basketball.css','utf8');
- assert.match(js,/sl-prev.*sl-next/);assert.match(js,/OFFICIAL SOURCE/);
+ assert.match(js,/sl-prev.*sl-next/);assert.match(js,/const source=webUrl\(g.source_url\)/);
+ assert.match(js,/source\?'<a[^>]+href="\x27\+source/);
+ assert.match(js,/Verified source ↗/);
+ assert.match(js,/add\(g.source_url,'Game result or fixture source'\)/);
  assert.match(js,/SLTSportsScorebug/);assert.match(js,/ledger26-expand/);
  assert.match(js,/sl-today/);assert.match(js,/experimental RETRO model/);
 });
