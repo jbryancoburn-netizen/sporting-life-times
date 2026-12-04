@@ -37,6 +37,123 @@
   const safe=s=>{try{const u=new URL(s);return /^https?:$/.test(u.protocol)?esc(u.href):'';}catch{return '';}};
   const get=async p=>{try{const r=await fetch(p,{cache:'no-store',signal:AbortSignal.timeout(15000)});return r.ok?await r.json():null;}catch{return null;}};
   const empty=s=>'<p class="empty">'+esc(s)+'</p>';
+  const link=id=>'ncaaw-team.html?team='+encodeURIComponent(id);
+  if(file==='college-basketball.html'&&['#wbb-teams','#teams'].includes(location.hash)){
+    void drawStandaloneDirectory();
+    return;
+  }
+  async function drawStandaloneDirectory(){
+    document.body.classList.add('cbb-directory-view','cbb-wbb-directory');
+    document.title='Find a Women’s Division I Team | The Sporting Life & Times';
+    const sectionId=location.hash.slice(1);
+    app.innerHTML='<section class="panel" id="'+sectionId+'" aria-labelledby="wbb-teams-heading"><div class="cbb-directory-heading">'+
+      '<div><p class="eyebrow">Women’s Division I · 2026–27</p><h1 id="wbb-teams-heading">Find a team</h1></div>'+
+      '<a href="ncaam-slate.html?gender=women">Open Daily Ledger →</a></div>'+
+      '<div class="cbb-directory-controls"><label for="wbb-team-search">School or nickname<input id="wbb-team-search" class="input" type="search" placeholder="e.g. Connecticut or Huskies" disabled></label>'+
+      '<label for="wbb-team-conference">Conference<select id="wbb-team-conference" disabled><option value="">All conferences</option></select></label>'+
+      '<button id="wbb-team-clear" type="button" disabled>Clear filters</button></div>'+
+      '<div class="cbb-directory-pagination"><p id="wbb-teams-status" role="status" aria-atomic="true">Loading teams…</p>'+
+      '<div class="cbb-directory-page-actions"><button id="wbb-team-directory-view" type="button" aria-controls="team-directory" disabled>Browse all teams</button>'+
+      '<div id="teams-pagination" role="group" aria-label="Team results pages" hidden><button id="wbb-teams-prev" type="button">Previous</button>'+
+      '<button id="wbb-teams-next" type="button">Next</button></div></div></div><div id="team-directory" class="directory"></div></section>';
+    const $=id=>document.getElementById(id);
+    const grid=$('team-directory'), status=$('wbb-teams-status'), query=$('wbb-team-search'), conference=$('wbb-team-conference'),
+      clear=$('wbb-team-clear'), toggle=$('wbb-team-directory-view'), pagination=$('teams-pagination'),
+      previous=$('wbb-teams-prev'), next=$('wbb-teams-next');
+    const [directory, model, conferenceRegistry]=await Promise.all([
+      get('data/ncaaw-2026-27-teams.json'),get('data/ncaaw-2026-27-retro-primary.json'),
+      get('data/ncaaw-2026-27-conferences.json'),window.MBBLogos?.ready
+    ]);
+    const schools=directory?.teams;
+    if(directory?.season!=='2026-27'||schools?.length!==363||
+      new Set(schools.map(t=>String(t.team_id))).size!==363){
+      status.textContent='The women’s team directory is unavailable. Reload this page to try again.';
+      return;
+    }
+    const modelRows=model?.gender==='women'&&model.season==='2026-27'&&
+      model.model==='retro-clean-slate'&&model.starting_elo===1500&&model.rankings?.length===363?model.rankings:[];
+    const byId=new Map(modelRows.map(t=>[String(t.team_id),t]));
+    const rankings=byId.size===363&&schools.every(t=>byId.has(String(t.team_id)))?byId:new Map();
+    const marks=window.SLTConferenceMarks;
+    const verifiedLeague=conferenceRegistry?.gender==='women'&&conferenceRegistry.season==='2026-27'&&
+      conferenceRegistry.verified_team_count===363?conferenceRegistry.teams:null;
+    const leagues=[...new Set(schools.map(t=>t.conference).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+    conference.insertAdjacentHTML('beforeend',leagues.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join(''));
+    const clean=value=>String(value||'').normalize('NFKD').replace(/\p{Diacritic}/gu,'').toLowerCase()
+      .replace(/[‘’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const verifiedRank=t=>t&&(Number(t.wins)+Number(t.losses)>0)&&Number.isInteger(t.rank)&&t.rank>0&&t.rank<=363?t.rank:null;
+    const tied=new Map();
+    for(const t of rankings.values()){
+      const r=verifiedRank(t);
+      if(r)tied.set(r,(tied.get(r)||0)+1);
+    }
+    const all=schools.map(t=>({...t,rating:rankings.get(String(t.team_id)),search:clean([
+      t.team,t.conference,marks?.key(t.conference),marks?.buttonLabel(t.conference),window.MBBLogos?.schoolNameForESPN(t.team_id)
+    ].join(' '))})).sort((a,b)=>a.team.localeCompare(b.team));
+    const top=all.filter(t=>{const r=verifiedRank(t.rating);return r&&r<=25})
+      .sort((a,b)=>a.rating.rank-b.rating.rank||a.team.localeCompare(b.team));
+    const number=new Intl.NumberFormat('en-US',{maximumFractionDigits:1,minimumFractionDigits:1});
+    function pill(t){
+      const id=String(t.team_id);
+      const crest=window.MBBLogos?.byESPN(id,'score',t.team)||'';
+      const art=crest.match(/\bdata-watermark-art=["']([^"']+)["']/i)?.[1]?.replace(/&amp;/g,'&')||t.logo||'';
+      const watermark=/^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(art)?
+        '<img class="cbb-team-pill-watermark" src="'+esc(art)+'" alt="" aria-hidden="true" loading="lazy">':'';
+      const color=window.MBBLogos?.colorForESPN(id)?.primary||('#'+t.color);
+      const school=/^#[0-9a-f]{6}$/i.test(color)?color:'#425671';
+      const r=verifiedRank(t.rating), tier=window.SLTSportsScorebug?.retroRankTier?.(r);
+      const retro='<span class="cbb-team-pill-retro"><span>RETRO</span>'+
+        '<b class="cbb-team-pill-rank"'+(tier?' data-retro-tier="'+tier+'"':'')+' title="National RETRO rank">'+
+        (r?((tied.get(r)>1?'T-':'#')+r):'—')+'</b><span class="cbb-team-pill-rating" title="RETRO rating">'+
+        (Number.isFinite(t.rating?.elo)?number.format(t.rating.elo):'—')+'</span></span>';
+      const leagueName=t.conference, mark=marks?.lookup(leagueName);
+      const league=leagueName&&verifiedLeague?.[id]?.conference===leagueName?
+        '<a class="cbb-team-pill-conference" href="ncaaw-conference.html?conference='+encodeURIComponent(leagueName)+
+        '" title="'+esc(leagueName)+' standings" aria-label="Open '+esc(leagueName)+' standings">'+
+        (mark?'<img class="cbb-team-pill-conference-mark" src="'+esc(mark.url)+'" alt="" loading="lazy">':'')+
+        '<b data-team-pill-fallback>'+esc(marks?.buttonLabel(leagueName)||leagueName)+'</b></a>':'';
+      return '<article class="cbb-team-pill" style="--team-pill-color:'+school+'">'+watermark+
+        '<a class="cbb-team-pill-school" href="'+link(id)+'"><span class="cbb-team-pill-crest">'+crest+'</span>'+
+        '<span class="cbb-team-pill-identity"><strong class="cbb-team-pill-name">'+esc(t.team)+'</strong>'+retro+'</span></a>'+
+        league+'</article>';
+    }
+    let browseAll=false,page=0;
+    function render(){
+      const q=clean(query.value), terms=q.split(' ').filter(Boolean), c=conference.value;
+      const defaultView=!browseAll&&!q&&!c;
+      const filtered=defaultView?top:all.filter(t=>(!c||t.conference===c)&&(
+        terms.every(word=>t.search.includes(word))||
+        (q.length>=2&&t.search.replaceAll(' ','').includes(q.replaceAll(' ','')))));
+      const size=defaultView?Math.max(25,top.length):24;
+      const pages=Math.max(1,Math.ceil(filtered.length/size));
+      page=Math.max(0,Math.min(page,pages-1));
+      const start=page*size, visible=filtered.slice(start,start+size);
+      grid.innerHTML=visible.map(pill).join('')||
+        empty(defaultView?'Verified RETRO ranks are not available. Browse all teams or search by school or conference.':'No matching teams. Try another school, nickname, or conference.');
+      status.textContent=defaultView?'RETRO Top 25':visible.length?
+        'Showing '+(start+1)+'–'+(start+visible.length)+' of '+filtered.length+(filtered.length===1?' team':' teams'):'No teams found';
+      toggle.textContent=browseAll?'Back to RETRO Top 25':'Browse all '+all.length+' teams';
+      clear.disabled=!query.value&&!c;
+      pagination.hidden=pages===1;
+      previous.disabled=page===0;next.disabled=page>=pages-1;
+    }
+    for(const type of ['load','error'])grid.addEventListener(type,({target:img})=>{
+      if(!img.matches?.('.cbb-team-pill-conference-mark'))return;
+      const loaded=type==='load';
+      if(loaded)img.dataset.ready='true';
+      img.hidden=!loaded;
+      img.parentElement.querySelector('[data-team-pill-fallback]').hidden=loaded;
+    },true);
+    query.oninput=conference.onchange=()=>{page=0;render()};
+    clear.onclick=()=>{query.value='';conference.value='';page=0;render();query.focus()};
+    toggle.onclick=()=>{browseAll=!browseAll;query.value='';conference.value='';page=0;render()};
+    previous.onclick=()=>{page--;render()};next.onclick=()=>{page++;render()};
+    query.disabled=conference.disabled=toggle.disabled=false;
+    const stamp=$('data-stamp');
+    if(stamp)stamp.textContent='Women’s Division I · '+all.length+' teams · '+leagues.length+' conferences'+
+      (rankings.size&&model.as_of?' · RETRO '+model.as_of:'');
+    render();
+  }
   const localDay=s=>{const d=new Date(s);return Number.isFinite(+d)?d.toLocaleDateString('en-CA',{timeZone:'America/New_York'}):'';};
   const today=()=>localDay(new Date());
   const fmt=s=>{const d=new Date(s);return Number.isFinite(+d)?d.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}):'Time TBA';};
@@ -53,7 +170,6 @@
     return midnight?label+' · Time TBA':fmt(g.date);
   };
   const head=(k,h)=>'<div class="panel-head"><div><div class="eyebrow">'+k+'</div><h2>'+h+'</h2></div></div>';
-  const link=id=>'ncaaw-team.html?team='+encodeURIComponent(id);
   let ratings=null,teams=new Map(),games=new Map(),live=new Map(),siteDisputes=new Map(),neutralProof=new Map(),homeProof=new Map(),selected='',manualDate=false,busy=false;
   app.innerHTML='<section class="wbb-edition-lead"><div><div class="eyebrow">Women’s Division I · The national desk</div><h1>The women’s college game.</h1><p>363 programs. Every conference. A clean slate at 1500, and the season’s story as it unfolds.</p></div><div id="wbb-summary" class="wbb-edition-summary">Opening the season ledger…</div></section>'+
     '<div class="grid two"><div class="column"><section class="panel" id="wbb-news">'+head('The national conversation','Across the Women’s Game')+'<div id="wbb-stories">Loading attributed reporting…</div></section><section class="panel" id="wbb-standings">'+head('The conference races','Conference Standings')+'<label class="wbb-team-search">Conference <select id="wbb-conference-select"></select></label><div id="wbb-conference-list"></div><a id="wbb-open-conference" href="ncaaw-conference.html">Open full conference desk →</a></section></div>'+
