@@ -61,8 +61,8 @@ try{
   app.innerHTML='<div class="eyebrow">Women’s Division I · 2026–27</div><h1>The conference desks.</h1>'+
    '<p>Each of the 32 conferences has a complete league newspaper, from the Big Ten to the smallest Division I leagues.</p>'+
    '<p class="note">All 363 teams have verified conference membership and a women-only RETRO rating. Current ratings dated '+esc(model.as_of||'not supplied')+'.</p>'+
-   '<div class="conf-grid">'+names.map(c=>{const items=members(c),leader=ordered(c).items[0];
-    return '<a class="conf-card" href="'+url(c)+'"><div class="eyebrow">'+items.length+' member programs</div><h3>'+esc(label(c))+'</h3>'+
+   '<div class="conf-grid di-conference-grid">'+names.map(c=>{const items=members(c),leader=ordered(c).items[0];
+    return '<a class="conf-card" href="'+url(c)+'">'+(window.SLTConferenceMarks?.directoryBadge?.(c)||'')+'<div class="eyebrow">'+items.length+' member programs</div><h3>'+esc(label(c))+'</h3>'+
      '<div class="logos">'+items.slice(0,5).map(badge).join('')+'</div><small>'+esc(leader.team)+' · RETRO '+elo(leader)+' →</small></a>'}).join('')+'</div>';
   return;
  }
