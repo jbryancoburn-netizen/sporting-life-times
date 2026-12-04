@@ -298,11 +298,15 @@ if(season0.games_played===0){
 }
 // 2027 Bracket Watch: the official 76-team structure, not a two-column 152-row wall.
 const bracketJS=fs.readFileSync(path.join(root,'mbb-newspaper.js'),'utf8');
+const bracketLayout=fs.readFileSync(path.join(root,'cbb-bracket-watch-layout.js'),'utf8');
+const womenBracket=fs.readFileSync(path.join(root,'wbb-bracket-watch.js'),'utf8');
+const bracketPage=fs.readFileSync(path.join(root,'ncaam-tournament.html'),'utf8');
+assert(bracketPage.includes('cbb-bracket-watch-layout.js')&&bracketJS.includes('SLTBracketWatch.render')&&womenBracket.includes('SLTBracketWatch.render'),'both editions render the shared bracket layout');
 const compareJS=fs.readFileSync(path.join(root,'mbb-selection-comparison.js'),'utf8');
 const bracketCSS=fs.readFileSync(path.join(root,'mbb-newspaper.css'),'utf8');
-assert(bracketJS.includes('tournament-dek')&&bracketJS.includes('bracket-region-tabs'),'regional brackets precede model analysis');
-assert(bracketJS.includes('data-bracket-panel')&&bracketJS.includes('aria-selected'),'four regions are selectable without scrolling through four brackets');
-assert(bracketJS.includes('bracket-pod-feed')&&bracketJS.includes('match(pairs[2*i+1],game+1)'),'first-round games stay grouped in advancement order');
+assert(bracketJS.includes('tournament-dek')&&bracketLayout.includes('bracket-region-tabs'),'regional brackets precede model analysis');
+assert(bracketLayout.includes('data-bracket-panel')&&bracketLayout.includes('aria-selected'),'four regions are selectable without scrolling through four brackets');
+assert(bracketLayout.includes('bracket-pod-feed')&&bracketLayout.includes('match(pairs[2*i+1],game+1)'),'first-round games stay grouped in advancement order');
 assert(bracketJS.includes('<dt>Projected AQs</dt><dd>32</dd>')&&bracketJS.includes('<dt>At-large bids</dt><dd>44</dd>'),'official field structure is shown');
 assert(compareJS.includes("const method=app.querySelector('#method')"),'supplemental model comparison belongs after the field and opening-round bracket');
 assert(compareJS.includes('selection-all')&&compareJS.includes('<details'),'full 76-team lists must collapse by default');
