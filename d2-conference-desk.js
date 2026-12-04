@@ -110,6 +110,7 @@
   const openingDay=allDays.includes(today)?today:remaining[0]?.date||allDays.at(-1)||today;
   const leader=data.verifiedFinals?data.rows.find(t=>t.leagueRate!=null)?.name:'To be determined';
   const transitions=data.rows.filter(t=>t.not_eligible_for_dii_elo).length;
+  const hasEfficiency=data.rows.some(t=>Number.isFinite(t.efficiency?.adj_o));
   const metric=(value,label)=>'<div class="metric"><strong>'+esc(value)+'</strong><span>'+label+'</span></div>';
   document.title=conf.name+' Basketball | The Sporting Life & Times';
   root.innerHTML='<nav class="d2-conference-nav" aria-label="Conference navigation"><a href="'+esc(href(''))+'">← All conferences</a>'+
@@ -132,7 +133,7 @@
   picker.addEventListener('change',()=>location.assign(href(picker.value)));
   const board=$('conference-board');
   board.innerHTML='<div class="cfp-register d2-conference-register"><div class="cfp-toolbar"><label><span class="cfp-sort-label">Sort by</span><select id="d2-conf-sort">'+
-   fields.map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+'</select></label><button type="button" class="cfp-direction" id="d2-conf-direction"></button>'+
+   (hasEfficiency?[...fields,['offense','RETRO Offense'],['defense','RETRO Defense']]:fields).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+'</select></label><button type="button" class="cfp-direction" id="d2-conf-direction"></button>'+
    '<span class="cfp-status">'+data.rows.length+' schools · '+(data.verifiedFinals?data.verifiedFinals+' verified league finals':'No verified league finals; ordered by RETRO')+'</span></div>'+
    '<ol class="cfp-list" id="d2-conference-pill-list" aria-label="Division II conference standings"></ol>'+
    '<p class="cfp-note">Records reflect verified games in this dataset. # in the RETRO chip is the national DII rank. Order is not an official tiebreaker.'+
@@ -146,8 +147,10 @@
    const placeLabel=String(t.place), national=rank(t);
    const row={id:t.id,school:t.name,href:teamHref(t),mark:badge,placeLabel,confText:t.leagueRate==null?'—':t.leagueWins+'–'+t.leagueLosses,
     overallText:t.overallRate==null?'—':t.w+'–'+t.l,confPct:pct(t.leagueRate),overallPct:pct(t.overallRate),
-    retroText:national!=null?t.rating.toFixed(1):'—',retroRank:national!=null?'#'+national:'—'};
-   const node=window.SLTConferencePills.pill(row,{efficiency:false});
+    retroText:national!=null?t.rating.toFixed(1):'—',retroRank:national!=null?'#'+national:'—',
+    offense:t.efficiency?.adj_o,defense:t.efficiency?.adj_d,
+    offenseRank:t.efficiency?.offense_rank,defenseRank:t.efficiency?.defense_rank};
+   const node=window.SLTConferencePills.pill(row,{efficiency:hasEfficiency});
    if(t.not_eligible_for_dii_elo){
     const flag=document.createElement('small');
     flag.className='d2-conference-transition';
@@ -160,7 +163,7 @@
   function renderStandings(){
    const order=model.sort(data.rows,sort,reversed);
    list.replaceChildren(...order.map(t=>nodes.get(t.id)));
-   direction.textContent=sort==='school'?(reversed?'Z → A':'A → Z'):sort==='place'?(reversed?'Leader last ↓':'Leader first ↑'):(reversed?'Low first ↑':'High first ↓');
+   direction.textContent=sort==='school'?(reversed?'Z → A':'A → Z'):sort==='place'?(reversed?'Leader last ↓':'Leader first ↑'):sort==='defense'?(reversed?'High first ↓':'Low first ↑'):(reversed?'Low first ↑':'High first ↓');
    direction.setAttribute('aria-label','Reverse sort order. Current order: '+direction.textContent);
   }
   sorter.addEventListener('change',()=>{sort=sorter.value;reversed=false;renderStandings();});
