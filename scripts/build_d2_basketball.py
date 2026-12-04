@@ -24,8 +24,10 @@ DATA=ROOT/"data"
 HASH="7287cda610a9326931931080cb3a604828febe6fe3c9016a7e4a36db99efdb7c"
 try:
     from scripts.d2_elo_chronology import game_sort_key
+    from scripts.d2_mens_retro_forecasts import publish as publish_mens_forecasts
 except ModuleNotFoundError:  # direct python scripts/<name>.py invocation
     from d2_elo_chronology import game_sort_key
+    from d2_mens_retro_forecasts import publish as publish_mens_forecasts
 
 SEASON="2026-27"
 USER_AGENT="SportingLifeTimes/1.0 (+https://github.com/jbryancoburn-netizen/sporting-life-times)"
@@ -2051,13 +2053,17 @@ def update(gender, bootstrap=False, live=False):
         "schedule_certified":False,
         "notes":"Partial coverage; school-level schedule and venue certification remain outstanding"
     }
+    snapshot_at=dt.datetime.now(dt.timezone.utc)
+    mens_forecasts=publish_mens_forecasts(games,teams,prior,snapshot_at,k,home_edge) if gender=="men" else None
     payload={"season":SEASON,"gender":gender,"division":"II","team_target":298,"starting_elo":1500,
-        "as_of":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"NCAA official GraphQL; ncaa-api mirror fallback",
+        "as_of":snapshot_at.isoformat(),"source":"NCAA official GraphQL; ncaa-api mirror fallback",
         "model":{"name":"USRS RETRO","starting_elo":1500,"k":k,"home_elo_edge":home_edge,
             "status":model_status,"calibrated":bool(calibration),
             "historical_sample_games":calibration.get("sample_games",0) if calibration else 0,
             "historical_source_season":"2025-26" if calibration else None},
         "quality":quality,"teams":ordered,"games":allgames}
+    if mens_forecasts is not None:
+        payload["model"]["mens_game_forecasts"]=mens_forecasts
     # In rapid game-day mode, record only real changes. This avoids dozens
     # of timestamp-only Git commits, needless redeploys, and write conflicts
     # with other league newspapers that share this public repository.
