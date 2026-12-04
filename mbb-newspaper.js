@@ -545,6 +545,9 @@ const branding=await get('data/mbb-branding.json');const color=branding?.teams?.
    filterPlayers();
  };
  renderTeamProduction();
+ window.SLTCBBPlayerPortraits?.load('men',ids.get(t.team_id)).then(added=>{
+   if(added&&production.isConnected)renderTeamProduction();
+ });
  window.SLTCBBImpact?.teamSeason('men',t.team_id).then(lookup=>{
    if(production.isConnected){playerImpact=lookup;renderTeamProduction();}
  }).catch(()=>{});
@@ -694,12 +697,15 @@ function playerTable(rows,teamRoster=false){
      (teamMap.has(p.team_id)?'<a href="'+teamURL(teamMap.get(p.team_id))+'">'+esc(teamMap.get(p.team_id).team)+'</a>':'')+'</small>';
    const roster = p.roster;
    const details = roster ? [roster.jersey!=null&&roster.jersey!==''?'#'+roster.jersey:'',roster.position,roster.year].filter(Boolean).join(' · ') : 'Roster unconfirmed';
-   const image = url(roster?.image);
+   const existingImage = url(roster?.image);
+   const recoveredImage = roster ? url(window.SLTCBBPlayerPortraits?.url('men',ids.get(p.team_id),p.name,roster.athleteId)) : '';
+   const image = recoveredImage || existingImage;
+   const fallback = recoveredImage && existingImage && recoveredImage!==existingImage ? existingImage : '';
    const initials = p.name.trim().split(/\s+/).slice(0,2).map(part=>part[0]).join('');
    const profile=window.SLTCBBRosterProduction.profileHref(roster?.athleteId,p.name,'men',p.team_id);
    const name=profile?'<a class="slt-player-profile-link" href="'+esc(profile)+'">'+esc(p.name)+'</a>':esc(p.name);
    return '<div class="mbb-production-player"><span class="mbb-player-image-wrap">'+
-     (image?'<img class="mbb-player-photo" loading="lazy" decoding="async" width="64" height="72" src="'+image+'" alt="" onerror="this.remove()">':'')+
+     (image?'<img class="mbb-player-photo" loading="lazy" decoding="async" width="64" height="72" src="'+image+'" alt=""'+(fallback?' data-fallback="'+fallback+'"':'')+' onerror="if(this.dataset.fallback){const src=this.dataset.fallback;delete this.dataset.fallback;this.src=src}else{this.remove()}">':'')+
      '<span class="mbb-photo-missing" aria-hidden="true">'+esc(initials)+'</span></span>'+
      '<span><strong>'+name+'</strong><small>'+esc(details)+'</small></span></div>';
  };
