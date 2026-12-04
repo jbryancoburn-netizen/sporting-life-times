@@ -12,6 +12,8 @@
   edition.value = (params.get('gender') || preference) === 'women' ? 'women' : 'men';
   view.value = params.get('view') === 'games' ? 'games' : 'season';
   search.value = params.get('q') || '';
+  sort.value = params.get('sort') === 'led' ? 'led' : 'average';
+  low.checked = params.get('low') === '1';
 
   function prepare(doc) {
     const players = new Map(), lines = [];
@@ -101,7 +103,7 @@
   };
   const schoolColor = row => {
     const value = window.MBBLogos?.colorForESPN(row.logoId)?.primary;
-    return /^#[0-9a-f]{6}$/i.test(value) ? value : '#795239';
+    return /^#[0-9a-f]{6}$/i.test(value) ? value : '#345173';
   };
 
   function filter() {
@@ -128,21 +130,28 @@
     $('status').textContent = visible.length ? (from + 1) + '–' + (from + visible.length) +
       ' of ' + matches.length.toLocaleString() + ' results' : '0 results';
     const metric = (label, value) => '<div><dt>' + label + '</dt><dd>' + value + '</dd></div>';
+    const ranking = view.value !== 'games' && sort.value === 'led';
+    const scoreForRank = games ? row => row.total : ranking ? row => row.led : average;
+    let rank = from + 1;
+    for (let i = from; i > 0 && scoreForRank(matches[i]) === scoreForRank(matches[i-1]); i--) rank = i;
     $('results').innerHTML = visible.length ? '<ol class="impact-grid" start="' + (from + 1) + '">' +
       visible.map((row, index) => {
+        const position = from + index;
+        if (index > 0 && scoreForRank(row) !== scoreForRank(matches[position-1])) rank = position + 1;
         const marks = games
-          ? metric('FGA', row.stats[7]) + metric('Rebounds', row.stats[1] + row.stats[2]) + metric('Blocks', row.stats[5])
-          : metric('Games played', row.games) + metric('Games led', row.led + ' / ' + row.games);
-        return '<li class="impact-card" style="--impact-school:'+schoolColor(row)+'"><div class="impact-card-heading">'+
-          photo(row)+'<div class="impact-identity"><h3>'+profile(row.id, row.name, edition.value) + '</h3><p>' +
-          linkTeam(row) + ' · ' + escape(row.conference) + '</p><div class="impact-logos">'+schoolCrest(row)+conferenceCrest(row)+
-          '</div></div><span class="impact-place" aria-label="Rank '+(from+index+1)+'">'+(from+index+1)+
-          '</span></div><div class="impact-primary"><span>' +
-          (games ? 'Game Impact' : 'Impact per game') + '</span><strong>' +
-          format(games ? row.total : average(row)) + '</strong></div><dl>' + marks + '</dl><div class="impact-card-game">' +
-          (games ? linkGame(row) : '<span>Best game · ' + format(row.best.total) + '</span>' + linkGame(row.best)) +
-          '</div>' + (games ? '<div class="impact-calculation">' + details(row.stats).replace(/<summary>.*?<\/summary>/,
-          '<summary>View calculation</summary>') + '</div>' : '') + '</li>';
+          ? metric('PTS', row.stats[0]) + metric('REB', row.stats[1] + row.stats[2]) + metric('AST', row.stats[3]) +
+            metric('STL', row.stats[4]) + metric('BLK', row.stats[5]) + metric('FGA', row.stats[7])
+          : metric('Games', row.games) + (ranking ? metric('Impact / game', format(average(row))) : metric('Led team', row.led));
+        const game = (games ? '' : '<strong>Best: ' + format(row.best.total) + '</strong> · ') + linkGame(games ? row : row.best);
+        return '<li class="impact-card" style="--impact-school:' + schoolColor(row) + '"><div class="impact-card-heading">' +
+          photo(row) + '<div class="impact-identity"><h3><span class="impact-place" aria-label="Rank ' + rank + '">#' + rank + '</span>' +
+          profile(row.id, row.name, edition.value) + '</h3><div class="impact-logos">' +
+          schoolCrest(row) + linkTeam(row) + conferenceCrest(row) + '<span>' + escape(row.conference) + '</span></div></div>' +
+          '<div class="impact-primary"><strong>' + (ranking ? row.led : format(games ? row.total : average(row))) + '</strong><span>' +
+          (games ? 'Game Impact' : ranking ? 'Games led' : 'Impact / game') + '</span></div></div>' +
+          '<dl class="impact-facts">' + marks + '</dl><div class="impact-card-game"><span class="impact-link">' + game + '</span></div>' +
+          (games ? '<div class="impact-calculation">' + details(row.stats).replace(/<summary>.*?<\/summary>/,
+            '<summary>View calculation</summary>') + '</div>' : '') + '</li>';
       }).join('') + '</ol>' : '<p>No matching performances. Try another search or team.</p>';
     const last = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
     $('pagination').hidden = last === 0;
@@ -154,11 +163,27 @@
   $('results').addEventListener('error', event => {
     if (event.target.matches?.('.impact-portrait')) event.target.hidden = true;
   }, true);
-  edition.addEventListener('change', () => { team = ''; load(); });
+  edition.addEventListener('change', () => {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({
+      gender:edition.value, team:'', view:view.value === 'games' ? 'games' : '',
+      q:search.value.trim(), sort:sort.value === 'led' ? 'led' : '', low:low.checked ? '1' : ''
+    })) {
+      if (value) url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+    }
+    location.assign(url);
+  });
   teamSelect.addEventListener('change', () => { team = teamSelect.value; filter(); });
   for (const control of [view, sort, low]) control.addEventListener('change', filter);
   search.addEventListener('input', filter);
-  const turnPage = delta => { page += delta; render(); $('table-title').scrollIntoView({block:'start'}); };
+  const turnPage = delta => {
+    const nextPage = page + delta;
+    if (nextPage < 0 || nextPage * pageSize >= matches.length) return;
+    page = nextPage;
+    render();
+    $('table-title').scrollIntoView({block:'start'});
+  };
   $('previous').addEventListener('click', () => turnPage(-1));
   $('next').addEventListener('click', () => turnPage(1));
   load();
