@@ -9,6 +9,9 @@ on:
       - 'd2-*-basketball.html'
       - 'd2-team.html'
       - 'scripts/build_d2_basketball.py'
+      - 'data/d2-ncaa-identity-aliases-2026-27.json'
+      - 'tests/test_d2_ncaa_identity_recovery.py'
+      - 'tests/test_d2_ncaa_season_year.py'
       - 'scripts/d2_rmac_official.py'
       - 'scripts/d2_nsic_official.py'
       - 'scripts/d2_carolinas_official.py'
@@ -74,7 +77,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 24
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
