@@ -91,23 +91,45 @@ function school(id){return state.teams.get(String(id))||{id:String(id),name:id,s
 const rankedTeams=teams=>teams.filter(t=>!t.not_eligible_for_dii_elo&&
  Number.isFinite(t.elo)&&(t.w||0)+(t.l||0)>0).sort((a,b)=>b.elo-a.elo||b.w-a.w||a.name.localeCompare(b.name));
 const webUrl=value=>/^https:\/\/[^\s"'<>]+$/i.test(String(value||''))?esc(value):'';
-function ledgerBroadcast(g,phase,liveTopline,interrupted){
+function ledgerBroadcast(g,phase,liveTopline,interrupted,pick){
  const time=interrupted||String(g.start_time||'').trim()||(phase==='final'?'Final':phase==='live'?'Live':'TBA');
  const network=String(g.network||'').trim();
  const venue=String(g.venue||g.venue_city||'').trim();
  const right='<span class="sl-broadcast-right">'+(network?'<span class="sl-broadcast-tv"><b>TV</b> <span title="'+
    esc(network)+'">'+esc(network)+'</span></span>':'')+'<span class="sl-broadcast-chevron" aria-hidden="true"></span></span>';
+ const pickText=pick?'RETRO '+Math.round(pick.probability*100)+'%':'';
+ const pickLabel=pick?(pick.team==='Even'?'RETRO win chance: 50% each':pick.team+' '+Math.round(pick.probability*100)+'% RETRO win chance'):'';
  const summary=liveTopline?
    '<summary class="sl-broadcast-summary sl-broadcast-summary--live">'+liveTopline+
    '<span class="sl-live-disclosure-label">Broadcast and venue details</span><span class="sl-broadcast-chevron" aria-hidden="true"></span></summary>':
-   '<summary class="sl-broadcast-summary" aria-label="'+esc(time+(network?' · TV '+network:'')+' · Broadcast and venue details')+'">'+
-   '<span class="sl-broadcast-time">'+esc(time)+'</span>'+right+'</summary>';
+   '<summary class="sl-broadcast-summary" aria-label="'+esc(time+(network?' · TV '+network:'')+(pickLabel?' · '+pickLabel:'')+' · Broadcast and venue details')+'">'+
+   '<span class="sl-broadcast-time" title="'+esc(pickLabel)+'">'+esc(time)+(pickText?' · '+esc(pickText):'')+'</span>'+right+'</summary>';
  const stream=webUrl(g.stream_url);
  const broadcast=(stream||network)?'<div class="sl-tv-row" aria-label="Television"><span>TV</span><div class="sl-tv-links">'+
    (stream?'<a href="'+stream+'" rel="noopener noreferrer" target="_blank">'+esc(network||'Watch stream')+'</a>':esc(network))+'</div></div>':'';
  return '<details class="sl-broadcast">'+summary+'<div class="sl-broadcast-body">'+
    (liveTopline&&g.start_time?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(g.start_time)+'</div>':'')+
    '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(venue||'Location not reported')+'</div>'+broadcast+'</div></details>';
+}
+function mensPick(g,away,home){
+ if(gender!=='men'||g.elo_eligible!==true||g.exhibition||!['scheduled','live','final'].includes(g.status)||
+    /cancel|postpon|suspend|delay|disput|conflict|review/i.test([g.status,g.status_detail].join(' ')))return null;
+ const pick=g.retro_mens_pick;
+ if(pick?.model!=='d2-men-retro-v1'||pick.away!==g.away||pick.home!==g.home||pick.neutral!==g.neutral||
+    !Number.isFinite(pick.home_win_pct)||pick.home_win_pct<0||pick.home_win_pct>100||
+    !(Date.parse(pick.captured_at)<Date.parse(pick.tipoff)))return null;
+ if(g.status==='scheduled'&&Date.now()>=Date.parse(pick.tipoff))return null;
+ const margin=Number.isFinite(pick.home_margin)?pick.home_margin:null;
+ const side=pick.home_win_pct===50?'even':pick.home_win_pct>50?'home':'away';
+ return {team:side==='even'?'Even':side==='home'?home.name:away.name,
+  probability:Math.max(pick.home_win_pct,100-pick.home_win_pct)/100,
+  margin,homePct:pick.home_win_pct};
+}
+function mensPickLine(p,away,home){
+ if(!p)return '';
+ const spread=p.margin?(' · '+p.team+' −'+Math.abs(p.margin).toFixed(1)+' projected'):
+    p.margin===0?' · Even projected margin':'';
+ return esc(away.name+' '+(100-p.homePct).toFixed(1)+'% · '+home.name+' '+p.homePct.toFixed(1)+'%'+spread);
 }
 function ledgerGame(g,conferenceCard=false){
  const sb=window.SLTSportsScorebug;
@@ -123,9 +145,11 @@ function ledgerGame(g,conferenceCard=false){
  const probability=eligibleForecast?g.pred_home_pct/100:null;
  // Published DII win probability is not a predicted point spread, live price, or archived DI receipt.
  const favorite=probability!==null&&probability>=.5?home:away;
- const forecast=phase==='upcoming'&&probability!==null?{
+ const pick=mensPick(g,away,home);
+ const forecast=phase==='upcoming'?(gender==='men'?pick:probability!==null?{
    team:favorite.name,probability:Math.max(probability,1-probability)
- }:null;
+ }:null):null;
+ const saved=live&&pick?{team:pick.team,probability:pick.probability,margin:pick.margin===null?null:Math.abs(pick.margin)}:null;
  let detailsForecast='',liveTopline='';
  const toLine=(t,score)=>({
    id:String(t.id),name:t.name,score:phase==='upcoming'?null:score,
@@ -148,14 +172,15 @@ function ledgerGame(g,conferenceCard=false){
    showThreeRetroRanks:true,omitUnavailableRatings:true,leanLedger:true,
    omitUnavailableLiveOdds:true,suppressPress:true,suppressMonogram:true,suppressTipoffFallback:true,
    captureDetails:markup=>{detailsForecast=markup;},captureLiveTopline:markup=>{liveTopline=markup;},
-   forecast,away:toLine(away,g.away_score),home:toLine(home,g.home_score)
+   forecast,livePregameForecast:saved,away:toLine(away,g.away_score),home:toLine(home,g.home_score)
  })||'<p class="sl-empty">Scorebug temporarily unavailable.</p>';
  const source=webUrl(g.source_url);
  const open=String(g.id)===new URLSearchParams(location.search).get('game');
- const receipt=eligibleForecast&&phase!=='upcoming'?'<p class="ledger26-detail-note">Published pregame estimate: '+esc(away.name)+' '+(100-g.pred_home_pct).toFixed(1)+'% · '+esc(home.name)+' '+g.pred_home_pct.toFixed(1)+'%</p>':'';
+ const receipt=gender==='men'?(pick?'<p class="ledger26-detail-note">'+(phase==='upcoming'?'RETRO pregame projection: ':'Saved RETRO pregame pick: ')+mensPickLine(pick,away,home)+'</p>':
+   phase!=='upcoming'?'<p class="ledger26-detail-note">No saved pregame RETRO pick.</p>':''):eligibleForecast&&phase!=='upcoming'?'<p class="ledger26-detail-note">Published pregame estimate: '+esc(away.name)+' '+(100-g.pred_home_pct).toFixed(1)+'% · '+esc(home.name)+' '+g.pred_home_pct.toFixed(1)+'%</p>':'';
  return '<article class="sl-game ledger26-card ledger26-card--'+gender+(conferenceCard?' slt-conference-game':'')+'" data-game-phase="'+phase+'"'+
    (g.exhibition?' data-exhibition="true"':'')+(interrupted?' data-game-interrupted="true"':'')+'>'+
-   ledgerBroadcast(g,phase,interrupted?'':liveTopline,interrupted?interruptionLabel:'')+'<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'"'+(open?' open':'')+'>'+
+   ledgerBroadcast(g,phase,interrupted?'':liveTopline,interrupted?interruptionLabel:'',phase==='upcoming'?pick:null)+'<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'"'+(open?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(matchup)+' game details">'+scorebug+
    '<span class="'+(conferenceCard?'ledger26-instruction':'ledger26-lean-open')+'" aria-hidden="true">Gamefile ›</span></summary><div class="ledger26-expanded">'+
    (detailsForecast?'<div class="ledger26-forecast-details">'+detailsForecast+'</div>':'')+receipt+
@@ -174,12 +199,14 @@ function game(g,includeLink=true){
    watermarkArt:rawD2Watermark(t),
    color:color(t.primary),record:(t.w||0)+'–'+(t.l||0),
    retro:!t.not_eligible_for_dii_elo&&Number.isFinite(Number(t.elo))?'RETRO '+Math.round(Number(t.elo)):'RETRO —'});
- const scorebug=window.SLTSportsScorebug?.render({phase:mode,compactFinal:true,
+ const pick=mensPick(g,away,home);
+ const scorebug=window.SLTSportsScorebug?.render({phase:mode,compactFinal:true,forecast:mode==='upcoming'?pick:null,
+  suppressTipoffFallback:gender==='men',
   status:live?(g.status_detail||g.period||'LIVE'):'',away:line(away),home:line(home)});
  const probability=(g.pred_home_pct===null||g.pred_home_pct===undefined)?null:Number(g.pred_home_pct);
  const validPct=Number.isFinite(probability)&&probability>=0&&probability<=100;
  const change=v=>(Number(v)>0?'+':'')+Number(v).toFixed(1);
- const odds=validPct?'<p class="ledger26-detail-note">Pregame home win chance: '+probability.toFixed(1)+
+ const odds=gender==='men'?(pick?'<p class="ledger26-detail-note">'+(mode==='upcoming'?'RETRO pregame projection: ':'Saved RETRO pregame pick: ')+mensPickLine(pick,away,home)+'</p>':''):validPct?'<p class="ledger26-detail-note">Pregame home win chance: '+probability.toFixed(1)+
   '% · experimental RETRO model</p>'+
   (final&&Number.isFinite(Number(g.elo_change_home))?
    '<p class="ledger26-detail-note">RETRO change: '+esc(away.name)+' '+esc(change(g.elo_change_away))+
@@ -636,12 +663,13 @@ function renderGame(d){
  add(g.broadcast_source_url,'Broadcast verification');add(g.stream_url,'Watch stream');
  const fmt=v=>typeof v==='number'&&Number.isFinite(v)?v.toFixed(1):'Not available';
  const live=g.status==='live',final=g.status==='final';
+ const pick=mensPick(g,away,home);
  const pregame=(typeof g.pred_home_pct==='number'&&Number.isFinite(g.pred_home_pct));
  el.innerHTML='<div class="gamefile-title cbb-gamefile-hero"><span class="cbb-gamefile-eyebrow">DII '+esc(gender.toUpperCase())+' · '+esc(g.date)+' · '+esc(final?'FINAL':live?'LIVE (published feed)':'SCHEDULED')+'</span><h1>'+name(away)+(g.neutral?' <em>vs.</em> ':' <em>at</em> ')+name(home)+'</h1><p>'+esc(g.neutral?'Neutral site: team order is the published designation, not home court.':'Away first · home second')+'</p></div>'+
  '<div class="gamefile-score" data-gamefile-panel="summary">'+game(g,false)+'</div><div class="gamefile-grid">'+
  '<section class="gamefile-box"><h2>THE RETRO MODEL</h2><div class="gamefile-facts"><div><small>AWAY PREGAME ELO</small><strong>'+esc(fmt(g.pregame_elo_away))+'</strong></div><div><small>HOME PREGAME ELO</small><strong>'+esc(fmt(g.pregame_elo_home))+'</strong></div></div>'+
- '<p>'+(pregame?'Pre-game win chances: <b>'+esc((100-g.pred_home_pct).toFixed(1))+'%</b> '+name(away)+'; <b>'+esc(g.pred_home_pct.toFixed(1))+'%</b> '+name(home)+'.':'No evidence-backed win estimate.')+'</p>'+
- '<p class="muted">Independent 1500-start Elo. Home edge: '+esc(g.neutral?'none (neutral site)':d.model?.home_elo_edge??'unavailable')+' · K: '+esc(d.model?.k??'unavailable')+'. <b>'+(d.model?.calibrated?'Parameters fitted on official 2025–26 NCAA Division II finals; season Elo reset remains 1500.':'Division II parameters are provisional, not historically calibrated.')+'</b></p></section>'+
+ '<p>'+(gender==='men'?(pick?(live||final?'Saved pregame pick: ':'Pregame projection: ')+mensPickLine(pick,away,home):live||final?'No pre-tip pick was saved.':'No verified pregame projection available.')+(pick?'<br><small>RETRO model estimate, not a sportsbook line.</small>':''):pregame?'Pre-game win chances: <b>'+esc((100-g.pred_home_pct).toFixed(1))+'%</b> '+name(away)+'; <b>'+esc(g.pred_home_pct.toFixed(1))+'%</b> '+name(home)+'.':'No evidence-backed win estimate.')+'</p>'+
+ '<p class="muted">'+(gender==='men'?'Picks use verified results from earlier dates and the published home/neutral designation. The Elo values above come from the results replay, not the saved pick. ':'')+'Independent 1500-start Elo. Home edge: '+esc(g.neutral?'none (neutral site)':d.model?.home_elo_edge??'unavailable')+' · K: '+esc(d.model?.k??'unavailable')+'. <b>'+(d.model?.calibrated?'Parameters fitted on official 2025–26 NCAA Division II finals; season Elo reset remains 1500.':'Division II parameters are provisional, not historically calibrated.')+'</b></p></section>'+
  '<section class="gamefile-box"><h2>GAME INTELLIGENCE</h2><p><b>Tipoff:</b> '+esc(g.start_time||'Unconfirmed')+'<br><b>Arena:</b> '+esc(g.venue||'Unconfirmed')+
  (g.venue_city?'<br><b>Published location:</b> '+esc(g.venue_city):'')+
  '<br><b>Network / stream:</b> '+esc(g.network||'Not verified')+
