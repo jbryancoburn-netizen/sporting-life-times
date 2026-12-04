@@ -89,7 +89,7 @@ async function render(teamId,production){
    const athleteId=rosterId&&statsId&&String(rosterId)!==String(statsId)?null:rosterId||statsId;
    const impact=rosterId&&statsId&&String(rosterId)!==String(statsId)?null:playerImpact(athleteId,name);
    const profile=w.SLTCBBRosterProduction.profileHref(athleteId,name,'women',teamId);
-   const photo=player?photos.get(key):'';
+   const photo=player?(safe(w.SLTCBBPlayerPortraits?.url('women',teamId,name,athleteId))||photos.get(key)):'';
    const initials=nameInitials(name);
    const details=player?[player.number!=null&&player.number!==''?'#'+player.number:'',prettyPos(player.position),prettyClass(player.class)].filter(Boolean).join(' · '):'Roster unconfirmed';
    const link=profile?'<a class="slt-player-profile-link" href="'+esc(profile)+'">'+esc(name)+'</a>':esc(name);
@@ -137,8 +137,9 @@ async function render(teamId,production){
   draw();
  });
  if(!players.length)return;
+ w.SLTCBBPlayerPortraits?.load('women',teamId).then(added=>{if(added&&host.isConnected)draw();});
  try{
-  const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/'+encodeURIComponent(teamId)+'/roster',{signal:AbortSignal.timeout(8000)});
+  const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/'+encodeURIComponent(teamId)+'/roster?season=2027',{signal:AbortSignal.timeout(8000)});
   if(!response.ok||!host.isConnected)return;
   photos=verifiedPortraits(await response.json(),players,teamId,identities);
   if(photos.size||identities.size)draw();
