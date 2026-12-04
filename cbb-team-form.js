@@ -124,6 +124,7 @@
       const theirs = home ? g.awayScore : g.homeScore;
       const other = home ? g.away : g.home;
       return {...g, ours, theirs, won: ours > theirs,
+        opponentId: g.outside ? null : other,
         opponent: g.outside ? g.otherName : (register.names.get(other) || 'Opponent unavailable'),
         listedSide: home ? 'home' : 'away',
         location: g.neutral ? 'neutral' : !g.siteVerified ? 'unverified' : home ? 'home' : 'away'};
@@ -200,8 +201,11 @@
       : '<span class="cbb-form-unknown">No final games yet</span>';
     const recent = form.recent.length
       ? form.recent.map(g => {
-        return '<li><time datetime="' + esc(g.date) + '">' + dateText(g.date) + '</time>' +
-          '<span>' + esc(opponentLabel(g)) + '</span>' +
+        const logos = window.MBBLogos;
+        const crest = g.opponentId && (women ? logos?.byESPN(g.opponentId, 'small', g.opponent)
+          : logos?.byNCAA(g.opponentId, 'small', g.opponent));
+        return '<li class="' + (g.won ? 'is-win' : 'is-loss') + '"><time datetime="' + esc(g.date) + '">' + dateText(g.date) + '</time>' +
+          '<span class="cbb-form-opponent">' + (crest || '') + '<span>' + esc(opponentLabel(g)) + '</span></span>' +
           '<strong class="' + (g.won ? 'is-win' : 'is-loss') + '">' +
           mark(g) + ' ' + esc(g.ours) + '–' + esc(g.theirs) + '</strong></li>';
       }).join('')
