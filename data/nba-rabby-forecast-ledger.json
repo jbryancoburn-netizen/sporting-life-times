@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-04T01:29:52.074Z",
+  "updated_at": "2026-12-04T13:35:39.436Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -6179,6 +6179,31 @@
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "3f3c52e73f35f98d8db8c8896f695dc72d6e7fb0015d42c1b0e09e2ac01c6425"
       }
+    },
+    {
+      "id": "espn-nba-401909451",
+      "date": "2026-12-05T02:30Z",
+      "away": "SAS",
+      "home": "DAL",
+      "phase": "early",
+      "captured_at": "2026-12-04T13:35:39.436Z",
+      "away_score": 115,
+      "home_score": 107,
+      "total": 222.424,
+      "margin": -7.69,
+      "pace": 101.408,
+      "home_win_prob": 0.393057,
+      "league_total_baseline": 224.29,
+      "source_games": 325,
+      "away_games": 23,
+      "home_games": 21,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "55df1bb504097cf68976b1e379ae1e0d54912e3755eb019345f45728de7a3551",
+        "boxscores_sha256": "fe065ef4b112be99c3163344ad8b205c84cd4ecfe0c291575037ab63ebbb7b80",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "0189cee9e168b6f4dee73fd7a96a55c54ea7b03942f45b967fd6aabf1091ddb8"
+      }
     }
   ],
   "results": {
@@ -7677,47 +7702,63 @@
       "home_score": 122,
       "verified_at": "2026-12-04T01:29:52.074Z",
       "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401910086": {
+      "away": "WAS",
+      "home": "MIA",
+      "away_score": 121,
+      "home_score": 125,
+      "verified_at": "2026-12-04T13:35:39.436Z",
+      "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401910089": {
+      "away": "UTA",
+      "home": "POR",
+      "away_score": 109,
+      "home_score": 118,
+      "verified_at": "2026-12-04T13:35:39.436Z",
+      "source": "USRS 1500-reset earned Elo verified final"
     }
   },
   "metrics": {
     "early": {
-      "sample": 186,
-      "team_score_mae": 9.398,
-      "margin_mae": 10.328,
-      "total_mae": 15.216,
-      "league_total_baseline_mae": 15.493,
-      "elo_brier": 0.227,
-      "elo_winner_accuracy": 0.634
+      "sample": 187,
+      "team_score_mae": 9.39,
+      "margin_mae": 10.301,
+      "total_mae": 15.221,
+      "league_total_baseline_mae": 15.527,
+      "elo_brier": 0.226,
+      "elo_winner_accuracy": 0.636
     },
     "near_tipoff": {
-      "sample": 58,
-      "team_score_mae": 9.707,
-      "margin_mae": 11.528,
-      "total_mae": 15.111,
-      "league_total_baseline_mae": 15.251,
-      "elo_brier": 0.239,
-      "elo_winner_accuracy": 0.569
+      "sample": 59,
+      "team_score_mae": 9.576,
+      "margin_mae": 11.37,
+      "total_mae": 14.922,
+      "league_total_baseline_mae": 15.04,
+      "elo_brier": 0.236,
+      "elo_winner_accuracy": 0.576
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 247,
+        "forecasts": 248,
         "early": {
-          "sample": 186,
-          "team_score_mae": 9.398,
-          "margin_mae": 10.328,
-          "total_mae": 15.216,
-          "league_total_baseline_mae": 15.493,
-          "elo_brier": 0.227,
-          "elo_winner_accuracy": 0.634
+          "sample": 187,
+          "team_score_mae": 9.39,
+          "margin_mae": 10.301,
+          "total_mae": 15.221,
+          "league_total_baseline_mae": 15.527,
+          "elo_brier": 0.226,
+          "elo_winner_accuracy": 0.636
         },
         "near_tipoff": {
-          "sample": 58,
-          "team_score_mae": 9.707,
-          "margin_mae": 11.528,
-          "total_mae": 15.111,
-          "league_total_baseline_mae": 15.251,
-          "elo_brier": 0.239,
-          "elo_winner_accuracy": 0.569
+          "sample": 59,
+          "team_score_mae": 9.576,
+          "margin_mae": 11.37,
+          "total_mae": 14.922,
+          "league_total_baseline_mae": 15.04,
+          "elo_brier": 0.236,
+          "elo_winner_accuracy": 0.576
         }
       }
     }
