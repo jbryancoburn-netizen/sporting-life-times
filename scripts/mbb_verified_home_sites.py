@@ -16,6 +16,32 @@ def normalized_arena(value):
     return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
 
+# Older school schedules use traditional state abbreviations in arena labels.
+STATE_LABELS = {
+    "CT": ("Conn.", "Connecticut"),
+    "NC": ("N.C.", "North Carolina"),
+    "NY": ("N.Y.", "New York"),
+    "RI": ("R.I.", "Rhode Island"),
+}
+
+
+def without_location_prefix(value, city, state):
+    label = str(value or "").strip()
+    prefix, comma, remainder = label.partition(",")
+    state = str(state or "").strip().upper()
+    if not comma or not city or normalized_arena(prefix) != normalized_arena(city):
+        return label
+    state = next((code for code, aliases in STATE_LABELS.items()
+                  if normalized_arena(state) in {normalized_arena(alias) for alias in aliases}), state)
+    if not re.fullmatch(r"[A-Z]{2}", state):
+        return label
+    for alias in sorted((state, *STATE_LABELS.get(state, ())), key=len, reverse=True):
+        match = re.match(r"^\s*" + re.escape(alias) + r"(?:[\s,]+)(?=\S)", remainder, re.I)
+        if match:
+            return remainder[match.end():]
+    return label
+
+
 def official_url(value):
     if not isinstance(value, str):
         return False
@@ -90,7 +116,9 @@ def apply_verified_home_sites(fixtures, crosswalk, official_sites, registry):
             continue
         reference = arenas.get(home, {})
         arena_name = normalized_arena(site.get("arena"))
-        home_name = normalized_arena(reference.get("home_arena"))
+        home_name = normalized_arena(without_location_prefix(
+            reference.get("home_arena"), site.get("city"), site.get("state"),
+        ))
         if (len(arena_name) < 6 or arena_name != home_name
                 or not official_url(reference.get("home_arena_source"))):
             fixture["venue_verification"] = "unverified"
