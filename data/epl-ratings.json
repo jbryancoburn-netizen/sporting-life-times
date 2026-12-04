@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2026-12-03",
-  "completed_matches": 129,
+  "as_of_date": "2026-12-04",
+  "completed_matches": 130,
   "elo_history": {
     "Arsenal": [
       {
@@ -973,6 +973,13 @@
         "fixture_id": "401879228",
         "match": 12,
         "opponent": "Bournemouth"
+      },
+      {
+        "date": "2026-12-03",
+        "elo": 1479.13477,
+        "fixture_id": "401878749",
+        "match": 13,
+        "opponent": "Tottenham"
       }
     ],
     "Hull": [
@@ -1946,6 +1953,13 @@
         "fixture_id": "401879224",
         "match": 12,
         "opponent": "Sunderland"
+      },
+      {
+        "date": "2026-12-03",
+        "elo": 1508.66291,
+        "fixture_id": "401878749",
+        "match": 13,
+        "opponent": "Fulham"
       }
     ]
   },
@@ -2014,11 +2028,11 @@
       "L"
     ],
     "Fulham": [
-      "W",
       "D",
       "D",
       "D",
-      "L"
+      "L",
+      "D"
     ],
     "Hull": [
       "D",
@@ -2085,10 +2099,10 @@
     ],
     "Tottenham": [
       "W",
-      "W",
       "L",
       "W",
-      "W"
+      "W",
+      "D"
     ]
   },
   "last_match_elo_delta": {
@@ -2101,7 +2115,7 @@
     "Coventry": 8.59755,
     "Crystal Palace": -7.09925,
     "Everton": -8.60895,
-    "Fulham": -10.62907,
+    "Fulham": 2.52248,
     "Hull": -2.47119,
     "Ipswich": -8.59755,
     "Leeds United": -8.32053,
@@ -2111,7 +2125,7 @@
     "Newcastle United": 7.14338,
     "Nott'm Forest": 2.47119,
     "Sunderland": -6.34123,
-    "Tottenham": 10.66637
+    "Tottenham": -2.52248
   },
   "model_status": "provisional_unvalidated",
   "note": "Independent 1500-initialized Elo, K=20, 55-point home advantage, heuristic draw prior; not independently calibrated.",
@@ -2120,8 +2134,8 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 129,
-    "source_sha256": "30e0e58cc2f65917ce5f2a71016e2a65eaf397fa11d8cd78eefa75088f471588"
+    "source_fixtures": 130,
+    "source_sha256": "3ebbecc6997460ef231fffff192aad977c86b8999c13c7ae7af9ee30b8f434cd"
   },
   "ratings": {
     "Arsenal": 1568.93701,
@@ -2133,7 +2147,7 @@
     "Coventry": 1474.43461,
     "Crystal Palace": 1429.44114,
     "Everton": 1499.75452,
-    "Fulham": 1476.61229,
+    "Fulham": 1479.13477,
     "Hull": 1506.34916,
     "Ipswich": 1463.19016,
     "Leeds United": 1517.19395,
@@ -2143,7 +2157,7 @@
     "Newcastle United": 1509.28456,
     "Nott'm Forest": 1478.61892,
     "Sunderland": 1451.69791,
-    "Tottenham": 1511.18539
+    "Tottenham": 1508.66291
   },
   "season_results": [
     {
@@ -3177,6 +3191,14 @@
       "home": "Bournemouth",
       "home_score": 0,
       "kickoff_utc": "2026-12-02T20:15:00+00:00"
+    },
+    {
+      "away": "Fulham",
+      "away_score": 1,
+      "fixture_id": "401878749",
+      "home": "Tottenham",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-03T20:00:00+00:00"
     }
   ],
   "standings": [
@@ -3258,6 +3280,17 @@
       "won": 5
     },
     {
+      "club": "Tottenham",
+      "drawn": 4,
+      "ga": 12,
+      "gd": 3,
+      "gf": 15,
+      "lost": 4,
+      "played": 13,
+      "points": 19,
+      "won": 5
+    },
+    {
       "club": "Chelsea",
       "drawn": 1,
       "ga": 24,
@@ -3289,17 +3322,6 @@
       "played": 13,
       "points": 18,
       "won": 4
-    },
-    {
-      "club": "Tottenham",
-      "drawn": 3,
-      "ga": 11,
-      "gd": 3,
-      "gf": 14,
-      "lost": 4,
-      "played": 12,
-      "points": 18,
-      "won": 5
     },
     {
       "club": "Aston Villa",
@@ -3346,6 +3368,17 @@
       "won": 3
     },
     {
+      "club": "Fulham",
+      "drawn": 6,
+      "ga": 16,
+      "gd": -3,
+      "gf": 13,
+      "lost": 5,
+      "played": 13,
+      "points": 12,
+      "won": 2
+    },
+    {
       "club": "Ipswich",
       "drawn": 3,
       "ga": 26,
@@ -3355,17 +3388,6 @@
       "played": 13,
       "points": 12,
       "won": 3
-    },
-    {
-      "club": "Fulham",
-      "drawn": 5,
-      "ga": 15,
-      "gd": -3,
-      "gf": 12,
-      "lost": 5,
-      "played": 12,
-      "points": 11,
-      "won": 2
     },
     {
       "club": "Sunderland",

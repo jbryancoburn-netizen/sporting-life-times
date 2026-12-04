@@ -1,6 +1,22 @@
 {
   "competition": "EPL",
   "graded": {
+    "401878749": {
+      "away": "Fulham",
+      "away_score": 1,
+      "baseline": {
+        "brier": 0.8598249000389894,
+        "log_loss": 1.3862943611198906
+      },
+      "fixture_id": "401878749",
+      "home": "Tottenham",
+      "home_score": 1,
+      "outcome": "draw",
+      "research": {
+        "brier": 0.8509341300824643,
+        "log_loss": 1.3738432185114111
+      }
+    },
     "401878750": {
       "away": "Arsenal",
       "away_score": 1,
@@ -2151,19 +2167,19 @@
   "schema_version": 1,
   "status": "research_only_not_for_live_promotion",
   "summary": {
-    "graded_count": 49,
+    "graded_count": 50,
     "locked_count": 80,
-    "new_grades": 8,
-    "new_locks": 1,
+    "new_grades": 1,
+    "new_locks": 0,
     "note": "Paired pregame outcomes only; a small sample cannot validate superiority.",
     "scores": {
       "baseline": {
-        "brier": 0.612538,
-        "log_loss": 1.02336
+        "brier": 0.617484,
+        "log_loss": 1.030618
       },
       "research": {
-        "brier": 0.619001,
-        "log_loss": 1.032423
+        "brier": 0.62364,
+        "log_loss": 1.039251
       }
     }
   }
