@@ -214,3 +214,9 @@ body[data-page="team"] .team-hero > div{min-width:0;overflow-wrap:anywhere}
 body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:54px}
 @media(max-width:430px){body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:48px}}
 @media(max-width:350px){body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:42px}}
+
+/* The DI disclosure leaves room for verified RETRO Live odds. Align the
+   chevron identically when the DII source supplies only the live clock. */
+.sl-ledger-page[data-d2-layout] .sl-broadcast-summary--live:not(:has(.sl-live-odds)) > .sl-broadcast-chevron {
+ margin-inline-start:auto;
+}

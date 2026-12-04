@@ -364,8 +364,9 @@
    return '<span class="sl-live-entrant" title="'+esc((team?.name||name)+' '+p+'%')+'"><span class="sl-live-entrant-name">'+esc(name)+
     '</span> <b>'+p+'%</b></span>';
   };
-  return '<span class="sl-live-clock" title="'+esc(status)+'">'+esc(status)+'</span>'+
-   '<span class="sl-live-odds"><strong>RETRO Live</strong>'+
+  const headline='<span class="sl-live-clock" title="'+esc(status)+'">'+esc(status)+'</span>';
+  if(g.omitUnavailableLiveOdds&&homePercent===null)return headline;
+  return headline+'<span class="sl-live-odds"><strong>RETRO Live</strong>'+
    (homePercent===null?'<span aria-label="Live odds not yet available" title="Waiting for a verified score and clock">—</span>':
     entrant(g.away,100-homePercent)+'<span aria-hidden="true">·</span>'+entrant(g.home,homePercent))+'</span>';
  }
@@ -795,8 +796,13 @@
      const title='RETRO '+(kind==='off'?'offensive':'defensive')+' efficiency · '+(ranked?'National rank #'+rank:'Not ranked')+(measured?' · '+value.toFixed(1)+' points per 100 possessions':'')+(eff?.asOf?' · Current through '+eff.asOf:'');
      return '<span class="ledger26-eff-stat ledger26-eff-'+kind+'"'+(g.showThreeRetroRanks?retroTierAttribute(rank):'')+' title="'+esc(title)+'" aria-label="'+esc(title)+'"><span class="ledger26-eff-label">'+label+'</span><b>'+(ranked?'#'+rank:'—')+'</b><span class="ledger26-eff-value">'+(measured?value.toFixed(1):'—')+'</span></span>';
    };
-   const overallBadge=g.showThreeRetroRanks?'<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(power?.rank)+' title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
-   const efficiency=(eff||g.showThreeRetroRanks)?'<span class="ledger26-efficiency" role="group" aria-label="Current RETRO overall, offensive and defensive national rankings">'+overallBadge+efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off')+efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def')+'</span>':'';
+   const overallBadge=g.showThreeRetroRanks&&(!g.omitUnavailableRatings||power)?'<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(power?.rank)+' title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
+   const canShow=(rank,value)=>!g.omitUnavailableRatings||Number.isInteger(rank)&&rank>0||Number.isFinite(value);
+   const off=canShow(eff?.offenseRank,eff?.adjO)?efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off'):'';
+   const def=canShow(eff?.defenseRank,eff?.adjD)?efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def'):'';
+   const metrics=overallBadge+off+def;
+   const efficiency=(eff||g.showThreeRetroRanks)&&metrics?'<span class="ledger26-efficiency" role="group" aria-label="'+
+     (g.omitUnavailableRatings?'Published RETRO ratings':'Current RETRO overall, offensive and defensive national rankings')+'">'+metrics+'</span>':'';
    const finalDelta=g.showThreeRetroRanks&&phase==='final'&&(g.leanLedger||!g.showRetroDesk&&g.compactFinal)&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,(g.leanLedger?'Day ':'Daily RETRO ')+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1)+(g.leanLedger?' <span aria-hidden="true">›</span>':''),'ledger26-rating-delta'):'';
 
 
