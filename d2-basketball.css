@@ -184,3 +184,33 @@ body[data-page="team"] .team-hero > div{min-width:0;overflow-wrap:anywhere}
 .d2-lab-side small{grid-column:2}
 .d2-lab-side strong{grid-column:3;text-align:right;grid-row:1 / span 2;font-size:1.1rem}
 @media(max-width:560px){.d2-lab-controls,.d2-lab-result{grid-template-columns:1fr}.d2-lab-controls{gap:.2rem}.d2-lab-controls label{margin:0}}
+.d2-poll-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.d2-poll-tabs a{display:block;border:1px solid #b3c5d2;border-radius:100px;padding:.35rem .8rem;background:#fff;color:#213d57;font-weight:800;text-decoration:none}
+.d2-poll-tabs a[aria-current]{background:#213d57;color:#fff;border-color:#213d57}
+
+/* The DI badge supplies both rings and the Ledger supplies its glass lens.
+   DII provides its own verified school artwork and palette, not DI identities. */
+.logo-shell.d2-crest.mbb-mark{
+ --mbb-size:41px;
+ --mbb-ring:clamp(3px,calc(var(--mbb-size) * .064),5px);
+ box-shadow:0 2px 3px #12232c48!important;
+}
+.logo-shell.d2-crest.mbb-mark>img.mbb-mark__img{
+ width:calc(100% - var(--mbb-ring) * 2 - 2px)!important;
+ height:calc(100% - var(--mbb-ring) * 2 - 2px)!important;
+ max-width:100%!important;max-height:100%!important;
+}
+.logo-shell.d2-crest.cbb-glass-mark::after{content:""!important;display:block!important}
+.team-hero .logo-shell.d2-crest{--mbb-size:92px}
+.board-row .logo-shell.d2-crest{--mbb-size:30px}
+.d2-standings-pill .logo-shell.d2-crest{--mbb-size:2.25rem}
+.ledger26-scorebug{--ledger26-crest-size:59px}
+@media(max-width:640px){.ledger26-scorebug{--ledger26-crest-size:49px}}
+@media(max-width:450px){
+ .ledger26-scorebug{--ledger26-crest-size:43px}
+ .team-hero .logo-shell.d2-crest{--mbb-size:62px}
+ .d2-standings-pill .logo-shell.d2-crest{--mbb-size:1.8rem}
+}
+body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:54px}
+@media(max-width:430px){body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:48px}}
+@media(max-width:350px){body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:42px}}
