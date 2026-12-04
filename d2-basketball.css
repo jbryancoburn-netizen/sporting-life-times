@@ -220,3 +220,18 @@ body[data-d2-layout] .ledger26-scorebug{--ledger26-crest-size:54px}
 .sl-ledger-page[data-d2-layout] .sl-broadcast-summary--live:not(:has(.sl-live-odds)) > .sl-broadcast-chevron {
  margin-inline-start:auto;
 }
+
+/* Enlarge only the raw DII mascot watermark, not the clickable glass crest.
+   The shared scorebug clips it to its own team row, behind all foreground text. */
+body[data-d2-layout] .ledger26-scorebug .ledger26-ghost{
+ width:min(91%,440px);
+ height:340%;
+ right:2%;
+ border:0;outline:0;box-shadow:none;background:none;border-radius:0;
+}
+body[data-d2-layout] .ledger26-scorebug .ledger26-ghost img{
+ border:0;outline:0;box-shadow:none;background:none;border-radius:0;
+}
+@media(max-width:640px){
+ body[data-d2-layout] .ledger26-scorebug .ledger26-ghost{width:82%;height:280%;right:1%}
+}
