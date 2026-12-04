@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 324,
+  "games_played": 325,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -32,7 +32,7 @@
     },
     {
       "team": "POR",
-      "elo": 1600.252
+      "elo": 1604.393
     },
     {
       "team": "MIA",
@@ -115,12 +115,12 @@
       "elo": 1353.982
     },
     {
-      "team": "UTA",
-      "elo": 1341.015
-    },
-    {
       "team": "WAS",
       "elo": 1339.272
+    },
+    {
+      "team": "UTA",
+      "elo": 1336.874
     },
     {
       "team": "SAC",
@@ -3043,6 +3043,15 @@
       "away_score": 116,
       "date": "2026-12-04T01:00:00.000Z",
       "home_elo_change": -14.594459
+    },
+    {
+      "id": "espn-nba-401910089",
+      "home": "POR",
+      "away": "UTA",
+      "home_score": 118,
+      "away_score": 109,
+      "date": "2026-12-04T03:00:00.000Z",
+      "home_elo_change": 4.140621
     }
   ],
   "movement": {
@@ -3054,7 +3063,7 @@
       "LAL": 0,
       "PHI": 0,
       "DET": 0,
-      "POR": 0,
+      "POR": 4.140621,
       "MIA": 3.932573,
       "BOS": 0,
       "NYK": 0,
@@ -3075,8 +3084,8 @@
       "MIL": 0,
       "NOP": 0,
       "BKN": 0,
-      "UTA": 0,
       "WAS": -3.932573,
+      "UTA": -4.140621,
       "SAC": 0
     },
     "last_week_eastern_date": "2026-11-26",
@@ -3108,8 +3117,8 @@
       "MIL": 1313.349,
       "NOP": 1359.137,
       "BKN": 1330.511,
-      "UTA": 1308.077,
       "WAS": 1366.141,
+      "UTA": 1308.077,
       "SAC": 1311.972
     }
   }

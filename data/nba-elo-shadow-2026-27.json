@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 324,
+  "games_played": 325,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -47,11 +47,11 @@
     },
     {
       "team": "POR",
-      "elo": 1590.626,
-      "games": 21,
+      "elo": 1595.678,
+      "games": 22,
       "forecast_prior": 1520.0812500000002,
-      "live_elo": 1600.252,
-      "difference_from_live": -9.626
+      "live_elo": 1604.393,
+      "difference_from_live": -8.715
     },
     {
       "team": "BOS",
@@ -190,14 +190,6 @@
       "difference_from_live": 29.767
     },
     {
-      "team": "UTA",
-      "elo": 1412.672,
-      "games": 22,
-      "forecast_prior": 1321.938,
-      "live_elo": 1341.015,
-      "difference_from_live": 71.657
-    },
-    {
       "team": "BKN",
       "elo": 1410.835,
       "games": 21,
@@ -220,6 +212,14 @@
       "forecast_prior": 1414.635,
       "live_elo": 1376.276,
       "difference_from_live": 31.991
+    },
+    {
+      "team": "UTA",
+      "elo": 1407.619,
+      "games": 23,
+      "forecast_prior": 1321.938,
+      "live_elo": 1336.874,
+      "difference_from_live": 70.745
     },
     {
       "team": "WAS",
@@ -5762,6 +5762,23 @@
       "home_elo_change": -14.964657839262458,
       "home_after": 1455.4844427736962,
       "away_after": 1477.0180470750954
+    },
+    {
+      "id": "espn-nba-401910089",
+      "date": "2026-12-04T03:00:00.000Z",
+      "home": "POR",
+      "away": "UTA",
+      "home_score": 118,
+      "away_score": 109,
+      "home_before": 1590.6261648418913,
+      "away_before": 1412.6717117623314,
+      "home_win_probability": 0.7781031883040278,
+      "forecast_home_win_probability": 0.7822479265823854,
+      "forecast_prior_weight_home": 0.24193548387096775,
+      "forecast_prior_weight_away": 0.234375,
+      "home_elo_change": 5.052235179519089,
+      "home_after": 1595.6784000214104,
+      "away_after": 1407.6194765828122
     }
   ]
 }
