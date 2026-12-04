@@ -109,7 +109,7 @@
         const meta = document.createElement('p');
         meta.className = 'cbb-news-eyebrow';
         meta.textContent = story.school + ' · 247Sports · ' + clock.format(new Date(story.published_at)) +
-          ' ET' + (story.vip ? ' · VIP' : '');
+          ' ET' + (story.vip ? ' · VIP' : '') + (story.collection_source === 'bing_news' ? ' · via Bing News' : '');
         const heading = document.createElement('h4');
         const original = document.createElement('a');
         original.href = publisherURL(story);
