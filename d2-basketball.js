@@ -21,6 +21,7 @@ const dept={
  'schedule-recovery':['THE SOURCEBOOK','Published fixture coverage and verification by school.']
 };
 const route=(v,base=path)=>base+(v?'?view='+v:'');
+const playersLink=(team)=>'d2-players.html?'+new URLSearchParams(team?{gender,team}:{gender});
 const navLink=(text,href,active)=>'<a href="'+href+'"'+(active?' aria-current="page"':'')+'>'+text+'</a>';
 function mount(){
  const ledger=desk==='scores';
@@ -38,7 +39,7 @@ function mount(){
   '<nav class="nav cbb-universal-nav chronicle-nav" aria-label="College basketball navigation"><div class="cbb-gender-bar cbb-edition-switch" role="group" aria-label="Division II edition">'+
   ['men','women'].map(sex=>'<a class="cbb-gender-option" href="'+route(view,'d2-'+sex+'s-basketball.html')+'"'+(sex===gender?' aria-current="page"':'')+'>'+(sex==='men'?'Men':'Women')+'</a>').join('')+'</div>'+
   navLink('Chronicle',path,page==='home'&&!desk)+navLink('Daily Ledger',route('ledger'),ledger)+navLink('RETRO Rankings',route('retro'),desk==='elo')+navLink('Conferences',route('conferences'),desk==='conferences')+
-  '<details class="chronicle-more"><summary>More</summary><div class="chronicle-more-list">'+navLink('Find Your Team',route('teams'),desk==='teams')+navLink('Matchup Lab',route('matchup'),desk==='matchup-lab')+navLink('Sources and Coverage',route('sources'),desk==='schedule-recovery')+navLink('Division I','ncaam.html?gender='+gender)+navLink('All Sports','sports.html')+'</div></details></nav>';
+  '<details class="chronicle-more"><summary>More</summary><div class="chronicle-more-list">'+navLink('Find Your Team',route('teams'),desk==='teams')+navLink('Player Directory',playersLink())+navLink('Matchup Lab',route('matchup'),desk==='matchup-lab')+navLink('Sources and Coverage',route('sources'),desk==='schedule-recovery')+navLink('Division I','ncaam.html?gender='+gender)+navLink('All Sports','sports.html')+'</div></details></nav>';
  if(page!=='home')return;
  const [title,deck]=dept[desk]||['THE HARDWOOD CHRONICLE',edition+' Division II basketball'];
  const main=$('d2-main');
@@ -622,7 +623,7 @@ function renderTeam(d){
      facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+
      (t.efficiency?facts('RETRO Offense',t.efficiency.adj_o.toFixed(1))+
        facts('RETRO Defense',t.efficiency.adj_d.toFixed(1)):'')+'</dl></header>'+
-   '<nav class="d2td-nav" aria-label="Team Desk sections"><a href="#d2-form-book">Form Book</a><a href="#full-season-schedule">Schedule</a><a href="#d2-team-coverage">Coverage</a></nav>'+
+   '<nav class="d2td-nav" aria-label="Team Desk sections"><a href="#d2-form-book">Form Book</a><a href="#full-season-schedule">Schedule</a><a href="'+esc(playersLink(t.id))+'">Players</a><a href="#d2-team-coverage">Coverage</a></nav>'+
    membership+
    '<section class="d2td-section" id="d2-form-book" aria-labelledby="d2td-form-title"><span id="team-series" class="d2td-anchor"></span>'+
    '<header class="d2td-heading"><div><p class="d2td-kicker">Recent results</p><h2 id="d2td-form-title">Form Book</h2></div>'+
@@ -679,7 +680,7 @@ function renderTeam(d){
    filter=button.dataset.filter;for(const other of buttons)other.setAttribute('aria-pressed',other===button?'true':'false');update();
  });
  search.addEventListener('input',update);site.addEventListener('change',update);update();
- const anchors=[...el.querySelectorAll('.d2td-nav a')];
+ const anchors=[...el.querySelectorAll('.d2td-nav a[href^="#"]')];
  function updateNav(){
    const boundary=el.querySelector('.d2td-nav').getBoundingClientRect().bottom+14;
    const active=[...anchors].reverse().find(a=>document.getElementById(a.hash.slice(1)).getBoundingClientRect().top<=boundary)||anchors[0];
