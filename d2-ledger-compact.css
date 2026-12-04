@@ -1,0 +1,47 @@
+/* DII Daily Ledger only. Keep the shared crest, colors and rail; use a
+   single metadata line and remove the spare space surrounding the two pills. */
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .d2-ledger-topline{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+ min-width:0;background:#f8fafc;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .sl-broadcast{margin:0}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .sl-broadcast-summary{
+ min-height:26px;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .d2-ledger-gamefile{
+ box-sizing:border-box;min-height:26px;display:flex;align-items:center;gap:4px;
+ padding:1px 8px;border:solid #dbe4ef;border-width:0 0 1px 1px;
+ color:#27415f;background:#f8fafc;font:750 11px/1.15 Inter,system-ui,sans-serif;
+ text-decoration:none;white-space:nowrap;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .d2-ledger-gamefile:hover{text-decoration:underline}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .d2-ledger-gamefile:focus-visible{
+ outline:2px solid #2563eb;outline-offset:-2px;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] > .sl-game-expansion{margin:0}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-summary{padding:0 0 2px}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-scorebug--final > .ledger26-live-headline{display:none}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-scorebug .ledger26-team{
+ min-height:0;padding-block:3px;margin-block:1px;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-identity{padding-block:0}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-three-states .ledger26-efficiency{
+ display:flex;flex-wrap:wrap;align-items:center;gap:3px;width:auto;container-type:normal;
+ margin:2px 0 1px;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-three-states .ledger26-eff-stat{
+ display:inline-flex;align-items:baseline;gap:3px;border-radius:7px;padding:2px 4px;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-three-states :is(.ledger26-eff-label,.ledger26-eff-stat b){
+ font-size:9px;letter-spacing:0;
+}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-three-states .ledger26-eff-value{font-size:11px}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-team .ledger26-scout{margin-top:1px}
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-team-leads{margin-top:2px}
+
+/* Long TV names can shorten before the clock or forecast wrap. */
+@media(max-width:385px){
+ .sl-ledger-page .sl-game[data-d2-ledger-compact] .sl-broadcast-summary{gap:4px;padding-inline:5px}
+ .sl-ledger-page .sl-game[data-d2-ledger-compact] .d2-ledger-gamefile{padding-inline:6px}
+ .sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-three-states .ledger26-eff-stat{padding-inline:3px}
+}

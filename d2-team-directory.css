@@ -58,3 +58,18 @@
  .d2-directory-pill .d2-directory-school{min-height:57px}
  .d2-directory-pill .d2-directory-school .d2-crest{--mbb-size:56px}
 }
+
+/* Conference button uses the official mark, not the school's background crest. */
+.d2-directory-pill .d2-directory-conference--mark{
+ box-sizing:border-box;width:52px;min-height:40px;padding:4px;border-radius:12px;
+ box-shadow:0 1px 3px #50678530,inset 0 1px #fff;
+}
+.d2-directory-pill .d2-directory-conference--mark img{
+ display:block;width:100%;height:29px;object-fit:contain;object-position:center;
+}
+.d2-directory-pill .d2-directory-conference b[hidden]{display:none}
+.d2-directory-pill .d2-directory-conference--dark{
+ border-color:#64768b;background:linear-gradient(#33465e,#16273f);
+ color:#fff;box-shadow:0 1px 3px #24334750,inset 0 1px #ffffff45;
+}
+.d2-directory-pill .d2-directory-conference:hover{border-color:#45688c}

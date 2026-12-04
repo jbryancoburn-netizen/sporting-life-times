@@ -1,0 +1,81 @@
+/* Dedicated entry point, same modern scorebug and tab rhythm as the DI Ledger. */
+.d2-gamefile-page {
+ --d2gf-ink:#17263a;--d2gf-muted:#475569;--d2gf-hairline:#cbd5e1;
+ max-width:1040px;margin:auto;padding:0 clamp(10px,3.1vw,30px);color:var(--d2gf-ink);
+ font:14px/1.45 Inter,system-ui,sans-serif;
+}
+.d2-gamefile-page .topline {font-size:9px;padding:6px 0}
+.d2-gamefile-page .masthead {margin:9px 0 4px;letter-spacing:-.04em;font:800 clamp(24px,4vw,46px)/1.05 Inter,system-ui,sans-serif}
+.d2-gamefile-page .edition-line {margin-bottom:7px}
+.d2-gamefile-page .nav {scrollbar-width:thin}
+.d2gf-tools {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 8px}
+.d2gf-tools a,.d2gf-tools button,.d2gf-sources a {
+ display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid var(--d2gf-hairline);
+ border-radius:999px;background:#fff;color:var(--d2gf-ink);font:750 12px/1.2 Inter,system-ui,sans-serif;
+}
+.d2gf-tools a:hover,.d2gf-tools button:hover,.d2gf-sources a:hover {background:#e9f0f8}
+.d2gf-matchhead {padding:4px 2px 9px}
+.d2gf-kicker {margin:0 0 4px;color:var(--d2gf-muted);font:850 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.d2gf-kicker span {padding:0 .18rem;color:#657a94}
+.d2gf-matchhead h1 {
+ margin:0 0 6px;color:var(--d2gf-ink);font:850 clamp(21px,3.6vw,40px)/1.08 Inter,system-ui,sans-serif;
+ letter-spacing:-.045em;overflow-wrap:anywhere;
+}
+.d2gf-matchhead h1 span {color:var(--d2gf-muted);font-size:.74em;font-weight:650}
+.d2gf-meta {display:flex;gap:4px;flex-wrap:wrap;color:var(--d2gf-muted)}
+.d2gf-meta span {border-radius:999px;background:#e7eef5;padding:2px 7px;font-size:11px;font-weight:650}
+.d2gf-score>.ledger26-card {margin:0;padding:3px 5px 4px;box-shadow:none;overflow:hidden;border-radius:16px;background:#fff}
+body[data-d2-layout] .d2gf-score .ledger26-scorebug {
+ --ledger26-crest-size:58px;--ledger26-team-min-height:66px;
+ display:flex!important;flex-direction:column;gap:3px;width:100%;min-height:0;
+ border:none;background:transparent;color:var(--d2gf-ink);
+}
+.d2gf-score .ledger26-scorebug .ledger26-teams {display:grid;width:100%;gap:4px;grid-template-rows:repeat(2,minmax(0,auto))}
+.d2gf-score .ledger26-scorebug .ledger26-team {min-height:var(--ledger26-team-min-height);border-radius:999px;padding:3px 10px 3px 5px}
+.d2gf-score .ledger26-scorebug .ledger26-live-headline {
+ display:flex;justify-content:center;gap:3px;padding:2px 6px;margin:0;background:transparent;border:0;
+ font:750 11px/1.2 Inter,system-ui,sans-serif;text-align:center;color:#34485c;
+}
+.d2gf-score .ledger26-scorebug .ledger26-name {font-size:clamp(13px,2vw,19px)!important}
+.d2gf-score .ledger26-scorebug .ledger26-points {font-size:clamp(22px,4vw,38px)!important;line-height:1}
+.d2gf-sections {margin-top:9px;border-top:1px solid var(--d2gf-hairline);min-width:0}
+.d2gf-tabs {display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.d2gf-tabs button {
+ min-height:37px;border-radius:999px;border:1px solid var(--d2gf-hairline);padding:4px 13px;background:#fff;
+ color:var(--d2gf-ink);font:800 12px/1.2 Inter,system-ui,sans-serif;
+}
+.d2gf-tabs button[aria-selected="true"] {background:#17263a;color:#fff;border-color:#17263a}
+.d2gf-panel {padding:7px 2px 5px;min-width:0}
+.d2gf-panel[hidden] {display:none!important}
+.d2gf-panel h2,.d2gf-panel h3,.d2gf-panel h4 {font-family:Inter,system-ui,sans-serif;color:inherit}
+.d2gf-panel h2,.d2gf-panel .d2-boxscore h3 {font-size:18px;font-weight:850;margin:0 0 6px}
+.d2gf-panel h3,.d2gf-panel .d2-boxscore h4 {font-size:14px;font-weight:800;margin:7px 0 4px}
+.d2gf-panel .d2-boxscore {padding:0;background:transparent;border:0;margin:0}
+.d2gf-panel .d2-boxscore-players {gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.d2gf-panel .d2-boxscore-scroll {border-radius:10px;background:#fff}
+.d2gf-ratings,.d2gf-sources {display:flex;flex-wrap:wrap;gap:5px 6px;min-width:0;margin:0 0 7px}
+.d2gf-ratings div {display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;max-width:100%;border-radius:999px;padding:4px 9px;background:#e7eef5}
+.d2gf-ratings dt {font-size:12px;font-weight:700}
+.d2gf-ratings dd {margin:0;font-weight:900;font-variant-numeric:tabular-nums}
+.d2gf-ratings small {font-size:10px;font-weight:700;color:var(--d2gf-muted)}
+.d2gf-pick,.d2gf-note,.d2gf-empty {margin:0 0 7px;color:var(--d2gf-muted)}
+.d2gf-note,.d2gf-footer {font-size:11px}
+.d2gf-footer {display:flex;flex-wrap:wrap;gap:3px 10px;border-top:1px solid var(--d2gf-hairline);margin:11px 0 20px;padding-top:6px;color:var(--d2gf-muted)}
+@media(max-width:640px){
+ body[data-d2-layout] .d2gf-score .ledger26-scorebug {--ledger26-crest-size:48px;--ledger26-team-min-height:56px}
+ .d2gf-panel .d2-boxscore-players {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:350px){
+ body[data-d2-layout] .d2gf-score .ledger26-scorebug {--ledger26-crest-size:42px;--ledger26-team-min-height:51px}
+}
+/* Missing OFF/DEF must not stretch the one available RETRO stat into a slab.
+   Keep all three labels and their values together when new ratings arrive. */
+.d2gf-score .ledger26-three-states .ledger26-efficiency {
+ display:flex;flex-wrap:wrap;width:auto;max-width:100%;container-type:normal;gap:3px;margin:2px 0;
+}
+.d2gf-score .ledger26-three-states .ledger26-eff-stat {
+ display:inline-flex;align-items:baseline;gap:3px;max-width:100%;
+ padding:2px 5px;border-radius:999px;box-shadow:none;
+}
+.d2gf-score .ledger26-three-states .ledger26-eff-label,.d2gf-score .ledger26-three-states .ledger26-eff-stat b {font-size:8px}
+.d2gf-score .ledger26-three-states .ledger26-eff-value {font-size:11px}

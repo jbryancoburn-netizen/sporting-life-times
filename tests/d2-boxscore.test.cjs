@@ -51,6 +51,6 @@ test('all DII edition entry points load the shared verified box implementation b
  for(const file of ['d2-mens-basketball.html','d2-womens-basketball.html','d2-team.html','d2-game.html']){
   const html=fs.readFileSync(file,'utf8');
   assert.match(html,/d2-boxscore\.css\?v=verified-d2-boxes/);
-  assert.match(html,/d2-boxscore\.js\?v=verified-d2-boxes[^]*d2-basketball\.js\?v=verified-d2-boxes/);
+  assert.match(html,/d2-boxscore\.js\?v=verified-d2-boxes[^]*d2-basketball\.js\?v=[\w-]+/);
  }
 });

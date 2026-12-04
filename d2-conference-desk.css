@@ -60,3 +60,38 @@
 .d2-conference-page #conferences :is(.conference-identity-main,.conference-nameplate,.cfp-school-name) {min-width:0;overflow-wrap:anywhere}
 .d2-conference-transition {display:block;color:#566578;font-size:.62rem;font-weight:700;margin-top:2px}
 .d2-conference-emblem.d2-conference-emblem--dark {background:#253c54;color:white}
+
+/* Standings: let the ringless art fill each pill, behind rather than inside
+   the school-name link. The independent foreground crest retains its rings. */
+.d2-conference-page #conference-board .cfp-pill{
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.d2-conference-page #conference-board .cfp-school{
+ position:static;isolation:auto;overflow:visible;
+}
+.d2-conference-page #conference-board .cfp-watermark{
+ inset-block-start:50%;inset-inline-start:clamp(3.5rem,17%,8rem);
+ transform:translateY(-50%);width:min(50%,15rem);max-width:none;height:94%;
+ object-fit:contain;object-position:center;opacity:.11;
+}
+
+/* Keep the heading, the two touch-size controls, and the standings close. */
+.d2-conference-page #conferences .victorian-unified-ledger > .panel-head{margin-bottom:2px}
+.d2-conference-page #conferences .victorian-unified-ledger > .panel-head h2{margin-bottom:2px}
+.d2-conference-page #conferences .victorian-unified-ledger > .victorian-seed-crown{margin-bottom:2px}
+.d2-conference-page #conference-board .cfp-toolbar{
+ display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+ align-items:center;gap:3px 6px;padding:1px 0 4px;
+}
+.d2-conference-page #conference-board .cfp-toolbar label,
+.d2-conference-page #conference-board .cfp-toolbar :is(select,button){margin:0;min-width:0}
+.d2-conference-page #conference-board .cfp-toolbar :is(select,button){
+ min-height:44px;line-height:1.15;
+}
+@media(max-width:620px){
+ .d2-conference-page #conference-board .cfp-toolbar{
+  grid-template-columns:minmax(0,1fr) max-content;
+ }
+ .d2-conference-page #conference-board .cfp-toolbar select{width:100%}
+ .d2-conference-page #conference-board .cfp-status{grid-column:1/-1}
+}

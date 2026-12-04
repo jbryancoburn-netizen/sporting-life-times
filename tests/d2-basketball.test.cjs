@@ -137,7 +137,7 @@ test('DII newspaper provides date navigation, winner markings and exact official
  assert.match(js,/sl-prev.*sl-next/);assert.match(js,/const source=webUrl\(g.source_url\)/);
  assert.match(js,/source\?'<a[^>]+href="\x27\+source/);
  assert.match(js,/Verified source ↗/);
- assert.match(js,/add\(g.source_url,'Game result or fixture source'\)/);
+ assert.match(js,/add\(g.source_url,'Game result or fixture'\)/);
  assert.match(js,/SLTSportsScorebug/);assert.match(js,/ledger26-expand/);
  assert.match(js,/sl-today/);assert.match(js,/experimental RETRO model/);
 });
@@ -174,10 +174,10 @@ test('DII membership and color provenance are labeled honestly',()=>{
  }
 });
 
-test('DII Gamefile is gender-isolated and preserves the existing newspaper layout',()=>{
+test('DII Gamefile is gender-isolated and uses the shared Ledger scoreboard',()=>{
  const html=fs.readFileSync('d2-game.html','utf8');
  const js=fs.readFileSync('d2-basketball.js','utf8');
- const css=fs.readFileSync('d2-basketball.css','utf8');
+ const css=fs.readFileSync('d2-gamefile.css','utf8');
  const vm=require('node:vm');
  assert.doesNotThrow(()=>new vm.Script(js));
  assert.match(html,/data-page="game"/);
@@ -187,10 +187,10 @@ test('DII Gamefile is gender-isolated and preserves the existing newspaper layou
  assert.match(js,/encodeURIComponent\(g\.id\)/);
  assert.match(js,/function renderGame\(d\)/);
  assert.match(js,/page==='game'\)renderGame\(d\)/);
- assert.match(js,/game\(g,false\)/);
- assert.match(css,/\.gamefile-grid/);
+ assert.match(js,/gamefileScore\(g,away,home,phase\)/);
+ assert.match(css,/\.d2gf-score[^\n]*\.ledger26-team/);
  assert.match(js,/SLTD2BoxScore\?\.slot\(g,away,home,gender\)/);
- assert.match(js,/This page does not represent real-time play-by-play/);
+ assert.match(js,/Updates are not real-time play-by-play/);
 });
 test('DII scoreboard and both Elo builders order Eastern tipoffs by meridiem, never text order',()=>{
  const js=fs.readFileSync('d2-basketball.js','utf8');

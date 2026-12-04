@@ -1,5 +1,7 @@
 """Normalize exact date, school and score-checked official Sidearm DII boxes."""
-from datetime import date
+from datetime import date, datetime, time
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 import re
 import unicodedata
 
@@ -87,8 +89,16 @@ def parse_school_boxscore(html,game,source,gender):
         stamp=re.search(r"\bon (\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\s+-",title)
         if not stamp:return None
         month,day,year=map(int,stamp.groups())
-        if date(year if year>=100 else 2000+year,month,day).isoformat()!=game["date"]:
-            return None
+        stated=date(year if year>=100 else 2000+year,month,day)
+        if stated.isoformat()!=game["date"]:
+            # Only an exact, reviewed Hawaiʻi fixture with a documented host
+            # clock may cross into the next Eastern ledger date.
+            if (source.get("source_timezone")!="Pacific/Honolulu" or source.get("local_date")!=stated.isoformat()
+                    or source.get("ledger_date")!=game["date"] or urlsplit(source.get("time_source","")).scheme!="https"):
+                return None
+            tip=datetime.combine(stated,time.fromisoformat(source["local_tipoff"]),ZoneInfo("Pacific/Honolulu"))
+            if tip.astimezone(ZoneInfo("America/New_York")).date().isoformat()!=game["date"]:
+                return None
         wanted={side:normal(source[side+"_name"]) for side in ("away","home")}
         if not all(wanted.values()) or wanted["away"]==wanted["home"]:return None
         result={k:game[k] for k in ("id","date","away","home","away_score","home_score")}
