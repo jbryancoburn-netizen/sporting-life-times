@@ -67,8 +67,11 @@ const slate=require('../ncaam-slate.js');
  assert.equal(selectMarqueeGames(reported,day,{stakes:index('women',[{...title,home_id:'6'},{...title,stakes:'semifinal'},{...title,source_url:''}])}).size,0);
  const strong=[game('104','7','8'),game('105','9','10'),game('106','11','12'),game('107','13','14')];
  const selected=selectMarqueeGames([...reported,...strong],day,options);
- assert.equal(selected.size,3);
- assert.ok([...selected].every(id=>Number(id)>=104));
+ assert.deepEqual([...selected].sort(),['104','105','106','107']);
+ const timed=strong.map((g,i)=>({...g,timed:true,date:`${day}T${23-i}:00:00Z`}));
+ assert.deepEqual(slate.upcomingMarqueeGames([...reported,...timed],selected).map(g=>g.id),
+  ['107','106','105','104']);
+ assert.deepEqual(slate.upcomingMarqueeGames(timed.map(g=>({...g,phase:'live'})),selected),[]);
  assert.deepEqual([...selectMarqueeGames(strong.map(g=>({...g,phase:'final'})),day,options)],[...selected]);
  assert.equal(selectMarqueeGames([{...strong[0],status:'Postponed'},{...strong[1],kind:'exhibition'}],day,options).size,0);
 }

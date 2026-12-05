@@ -704,7 +704,11 @@ function selectMarqueeGames(slate,day,{ranked=new Map(),elo=new Map(),homeEdge=0
   candidates.set(String(g.id),{id:String(g.id),score,combined:away+home,hasStakes});
  }
  return new Set([...candidates.values()].sort((a,b)=>Number(b.hasStakes)-Number(a.hasStakes)||
-  b.score-a.score||a.combined-b.combined||a.id.localeCompare(b.id)).slice(0,3).map(g=>g.id));
+  b.score-a.score||a.combined-b.combined||a.id.localeCompare(b.id)).map(g=>g.id));
+}
+function upcomingMarqueeGames(games,marquee){
+ const upcoming=new Map(games.filter(g=>g.phase==='upcoming').map(g=>[String(g.id),g]));
+ return marqueeTipoffOrder([...marquee].filter(id=>upcoming.has(id)).map(id=>upcoming.get(id)));
 }
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
@@ -1464,9 +1468,9 @@ function ledgerSections(games,marquee){
   ['Live Games',[]],['Marquee Matchups',[]],['Rivalry Showcase',[]],
   ['Remaining Schedule',[]],['Completed Games',[]]
  ]);
- const upcoming=new Map(games.filter(g=>g.phase==='upcoming').map(g=>[String(g.id),g]));
- const headliners=new Set([...marquee].filter(id=>upcoming.has(id)).slice(0,3));
- sections.set('Marquee Matchups',marqueeTipoffOrder([...headliners].map(id=>upcoming.get(id))));
+ const featured=upcomingMarqueeGames(games,marquee);
+ const headliners=new Set(featured.map(g=>String(g.id)));
+ sections.set('Marquee Matchups',featured);
  for(const g of games){
   if(headliners.has(String(g.id)))continue;
   const section=g.phase==='live'?'Live Games':g.phase==='final'?'Completed Games':
@@ -1772,5 +1776,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,start};
+return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
 });
