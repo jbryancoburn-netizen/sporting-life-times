@@ -147,7 +147,20 @@ test('DII membership and color provenance are labeled honestly',()=>{
  const men=JSON.parse(fs.readFileSync('data/d2-men-2026-27.json','utf8'));
  const women=JSON.parse(fs.readFileSync('data/d2-women-2026-27.json','utf8'));
  assert.ok([4,5,6,7].includes(men.teams.filter(t=>t.not_eligible_for_dii_elo).length));
- assert.ok([0,1].includes(women.teams.filter(t=>t.not_eligible_for_dii_elo).length));
+ assert.ok([0,1].includes(women.teams.filter(t=>t.not_eligible_for_dii_elo&&t.id!=='lackawanna-college').length));
+ // This named guest becomes visible without becoming a DII member.
+ // The prior published snapshot can predate its initial schedule import.
+ for(const d of [men,women]){
+  const guest=d.teams.find(t=>t.id==='lackawanna-college');
+  if(!guest)continue;
+  assert.equal(guest.not_eligible_for_dii_elo,true);
+  assert.equal(guest.d2_confirmed,false);
+  for(const game of d.games.filter(g=>g.away===guest.id||g.home===guest.id)){
+   assert.equal(game.elo_eligible,false,game.id);
+   assert.equal(game.conference_game,false,game.id);
+   assert.equal(game.nonmember_opponent,true,game.id);
+  }
+ }
  const m=new Map(men.teams.map(t=>[t.id,t]));
  for(const [id,n] of Object.entries(official.men)){
   // A newly sourced Azusa transition note is applied by the refresh *after*
