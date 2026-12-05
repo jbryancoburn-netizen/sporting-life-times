@@ -1926,6 +1926,15 @@ def update(gender, bootstrap=False, live=False):
     tournament_date_aliases=reconcile_verified_tournament_date_aliases(
         gender,games,tournament.get("ncaa_cross_date_aliases",[]))
     enforce_dii_elo_member_gate(games, teams)
+    # NCAA metadata fills the venue field only; it is not evidence for a
+    # venue/neutral-site classification in the RETRO model.
+    from d2_game_venues import enrich as enrich_ncaa_game_venues
+    venue_seed_file=DATA/"d2-game-venue-evidence-2026-27.json"
+    venue_seed=json.loads(venue_seed_file.read_text()) if venue_seed_file.exists() else {}
+    venue_coverage=enrich_ncaa_game_venues(
+        gender, list(games.values()), teams, today,
+        venue_seed.get(gender, {}) if venue_seed.get("season")==SEASON else {},
+        daily=not rapid)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
@@ -2025,6 +2034,7 @@ def update(gender, bootstrap=False, live=False):
         "official_midwest_tipoff_broadcasts":midwest_broadcasts,
         "official_gsc_schedule_reconciliation":gsc_quality,
         "official_gsc_venue_evidence":gsc_venue_quality,
+        "official_ncaa_game_venues":venue_coverage,
         "official_cacc_schedule_reconciliation":cacc_quality,
         "official_psac_schedule_reconciliation":psac_quality,
         "official_psac_temporary_home_venues":psac_venue_quality,
