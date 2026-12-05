@@ -14,7 +14,7 @@
     "source_certified": false,
     "excluded_finals": 40,
     "quarantined_source_rows": 0,
-    "source_checked_through": "2026-12-04",
+    "source_checked_through": "2026-12-05",
     "warning": "Selection forecast is provisional until source quarantines and excluded games have been reconciled"
   },
   "selection_policy": {
@@ -59,7 +59,7 @@
       "conference_name": "Big Ten",
       "team_id": "indiana",
       "team": "Indiana",
-      "elo": 1685.51,
+      "elo": 1660.814,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://bigten.org/news/2026/11/15/indiana-claims-2026-big-ten-mens-soccer-tournament-title.aspx",
@@ -565,7 +565,7 @@
       "conference_name": "Pac-12",
       "team_id": "oregon-st",
       "team": "Oregon St.",
-      "elo": 1652.194,
+      "elo": 1676.891,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://pac-12.com/news/2026/11/15/mens-soccer-zapiens-80th-minute-winner-seals-oregon-states-pac-12-championship-triumph.aspx",
@@ -586,10 +586,10 @@
   ],
   "at_large_proxy": [
     {
-      "team_id": "georgetown",
-      "team": "Georgetown",
-      "conference": "men-d1:big-east",
-      "elo": 1729.506,
+      "team_id": "smu",
+      "team": "SMU",
+      "conference": "men-d1:acc",
+      "elo": 1733.225,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 2,
       "ncaa_seed": null,
@@ -597,10 +597,10 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "smu",
-      "team": "SMU",
-      "conference": "men-d1:acc",
-      "elo": 1723.518,
+      "team_id": "georgetown",
+      "team": "Georgetown",
+      "conference": "men-d1:big-east",
+      "elo": 1729.506,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 3,
       "ncaa_seed": null,
@@ -613,7 +613,7 @@
       "conference": "men-d1:big-ten",
       "elo": 1681.025,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 7,
+      "experimental_strength_order": 6,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -863,13 +863,6 @@
   ],
   "first_four_out_proxy": [
     {
-      "team_id": "south-carolina",
-      "team": "South Carolina",
-      "conference": "men-d1:sun-belt",
-      "elo": 1583.433,
-      "bid_type": "outside_field_proxy"
-    },
-    {
       "team_id": "princeton",
       "team": "Princeton",
       "conference": "men-d1:ivy",
@@ -889,6 +882,13 @@
       "conference": "men-d1:big-ten",
       "elo": 1573.948,
       "bid_type": "outside_field_proxy"
+    },
+    {
+      "team_id": "south-carolina",
+      "team": "South Carolina",
+      "conference": "men-d1:sun-belt",
+      "elo": 1573.725,
+      "bid_type": "outside_field_proxy"
     }
   ],
   "field": [
@@ -904,10 +904,10 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "georgetown",
-      "team": "Georgetown",
-      "conference": "men-d1:big-east",
-      "elo": 1729.506,
+      "team_id": "smu",
+      "team": "SMU",
+      "conference": "men-d1:acc",
+      "elo": 1733.225,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 2,
       "ncaa_seed": null,
@@ -915,10 +915,10 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "smu",
-      "team": "SMU",
-      "conference": "men-d1:acc",
-      "elo": 1723.518,
+      "team_id": "georgetown",
+      "team": "Georgetown",
+      "conference": "men-d1:big-east",
+      "elo": 1729.506,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 3,
       "ncaa_seed": null,
@@ -948,23 +948,12 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "indiana",
-      "team": "Indiana",
-      "conference": "men-d1:big-ten",
-      "elo": 1685.51,
-      "bid_type": "official_aq",
-      "experimental_strength_order": 6,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
       "team_id": "washington",
       "team": "Washington",
       "conference": "men-d1:big-ten",
       "elo": 1681.025,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 7,
+      "experimental_strength_order": 6,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -974,6 +963,17 @@
       "team": "Bryant",
       "conference": "men-d1:america-east",
       "elo": 1678.024,
+      "bid_type": "official_aq",
+      "experimental_strength_order": 7,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "oregon-st",
+      "team": "Oregon St.",
+      "conference": "men-d1:pac-12",
+      "elo": 1676.891,
       "bid_type": "official_aq",
       "experimental_strength_order": 8,
       "ncaa_seed": null,
@@ -1003,10 +1003,10 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "oregon-st",
-      "team": "Oregon St.",
-      "conference": "men-d1:pac-12",
-      "elo": 1652.194,
+      "team_id": "indiana",
+      "team": "Indiana",
+      "conference": "men-d1:big-ten",
+      "elo": 1660.814,
       "bid_type": "official_aq",
       "experimental_strength_order": 11,
       "ncaa_seed": null,
@@ -1425,7 +1425,7 @@
     "rating_cutoff": "2026-12-04",
     "official_automatic_bids": 23,
     "projected_automatic_bids": 0,
-    "source_checked_through": "2026-12-04",
+    "source_checked_through": "2026-12-05",
     "selection_inputs_verified": false
   }
 }
