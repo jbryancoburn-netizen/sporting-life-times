@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-12-04T23:20:14.391343+00:00",
+  "checked_at_utc": "2026-12-05T00:59:20.688869+00:00",
   "source": "NCAA scoreboard via ncaa-api compatibility endpoint",
   "games": [
     {
@@ -13,8 +13,21 @@
       "away_name": "St. Olaf",
       "home_id": "amherst",
       "away_id": "st-olaf",
-      "period": "FINAL (2OT)",
+      "period": "FINAL",
       "source_url": "https://www.ncaa.com/game/6662476"
+    },
+    {
+      "match_id": "men-6662477",
+      "cohort": "men-d3",
+      "status": "live",
+      "home_score": 0,
+      "away_score": 0,
+      "home_name": "Cortland",
+      "away_name": "Carnegie Mellon",
+      "home_id": "suny-cortland",
+      "away_id": "carnegie-mellon",
+      "period": "2ND HALF",
+      "source_url": "https://www.ncaa.com/game/6662477"
     },
     {
       "match_id": "men-6662554",
@@ -41,6 +54,32 @@
       "away_id": "fort-hays-st",
       "period": "FINAL",
       "source_url": "https://www.ncaa.com/game/6662555"
+    },
+    {
+      "match_id": "men-6663850",
+      "cohort": "men-d1",
+      "status": "live",
+      "home_score": 0,
+      "away_score": 0,
+      "home_name": "Indiana",
+      "away_name": "Oregon St.",
+      "home_id": "indiana",
+      "away_id": "oregon-st",
+      "period": "HALF",
+      "source_url": "https://www.ncaa.com/game/6663850"
+    },
+    {
+      "match_id": "men-6663851",
+      "cohort": "men-d1",
+      "status": "live",
+      "home_score": 1,
+      "away_score": 1,
+      "home_name": "SMU",
+      "away_name": "South Carolina",
+      "home_id": "smu",
+      "away_id": "south-carolina",
+      "period": "1ST HALF",
+      "source_url": "https://www.ncaa.com/game/6663851"
     },
     {
       "match_id": "women-6662710",
