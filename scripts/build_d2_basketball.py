@@ -846,13 +846,12 @@ def apply_psac_guest(teams):
 def resolve_psac_guest(contest, aa, hh, away, home, teams):
     if not str(contest.get("source_provider","")).startswith("NCAA "):
         return aa,hh
-    # Scope the alias to this designated guest playing a canonical PSAC DII
-    # school; do not loosen NCAA identity matching for any other opponent.
+    # Include the named guest against a confirmed DII school, including
+    # nonconference opponents such as Queens (NY). Do not turn unresolved
+    # NCAA or ESPN names into new DII school identities.
     def is_partner(ident):
         t=teams.get(ident,{})
-        return (t.get("d2_confirmed") is True and not t.get("not_eligible_for_dii_elo")
-                and normalize_school_name(t.get("conference","")) in
-                    ("psac","pennsylvaniasathleticconference","pennsylvaniastateathleticconference"))
+        return t.get("d2_confirmed") is True and not t.get("not_eligible_for_dii_elo")
     def is_guest(t):
         return normalize_school_name(t.get("name")) in ("lackawanna","lackawannacollege")
     if not aa and is_partner(hh) and is_guest(away):aa=LACKAWANNA_ID

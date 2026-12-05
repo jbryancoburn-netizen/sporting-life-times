@@ -21,12 +21,14 @@ class ScoreDeliveryTests(unittest.TestCase):
     def test_lackawanna_is_visible_but_not_rated_in_either_edition(self):
         for conference in ("PSAC","Pennsylvania State Athletic Conference"):
             teams = {"clarion":{"id":"clarion","d2_confirmed":True,"conference":conference},
-                     "other":{"id":"other","d2_confirmed":True,"conference":"GLIAC"}}
+                     "other":{"id":"other","d2_confirmed":True,"conference":"ECC"},
+                     "unverified":{"id":"unverified","d2_confirmed":False}}
             apply_psac_guest(teams)
             raw = {"id":"6659439","date":"2026-12-04","source_provider":"NCAA open scoreboard mirror",
                    "status":"final","away_score":47,"home_score":77,"conference_game":True}
             guest={"name":"Lackawanna College"}
-            self.assertEqual(resolve_psac_guest(raw,None,"other",guest,{},teams),(None,"other"))
+            self.assertEqual(resolve_psac_guest(raw,None,"other",guest,{},teams),("lackawanna-college","other"))
+            self.assertEqual(resolve_psac_guest(raw,None,"unverified",guest,{},teams),(None,"unverified"))
             self.assertEqual(resolve_psac_guest({**raw,"source_provider":"ESPN"},None,"clarion",guest,{},teams),
                              (None,"clarion"))
             aa,hh=resolve_psac_guest(raw,None,"clarion",guest,{},teams)
