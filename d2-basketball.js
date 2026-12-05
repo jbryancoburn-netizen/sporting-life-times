@@ -284,6 +284,14 @@ function renderLedger(d,today){
  $('sl-today').onclick=()=>{picker.value=today;showDate();};
  showDate();
 }
+function conferenceButton(t,cls){
+ const conf=window.SLTD2ConferenceDesk?.conferenceInfo?.(t.conference)||{name:t.conference,short:t.conference};
+ return t.conference?'<a class="'+cls+(conf.art?' '+cls+'--mark':'')+
+  (conf.dark?' '+cls+'--dark':'')+'" href="'+esc(leagueHref(t.conference))+'" aria-label="'+
+  esc(conf.name)+' standings" title="'+esc(conf.name)+'">'+
+  (conf.art?'<img src="'+esc(conf.art)+'" alt="" data-logo-watermark loading="lazy" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()">':'')+
+  '<b'+(conf.art?' hidden':'')+'>'+esc(conf.name==='Independent'?'Independent':conf.short)+'</b></a>':'';
+}
 function directoryPill(t){
  const rank=state.ranks.get(t.id), tier=window.SLTSportsScorebug?.retroRankTier?.(rank);
  const total=(t.w||0)+(t.l||0);
@@ -292,12 +300,7 @@ function directoryPill(t){
   (memberBadge(t)||'<span>No verified DII rating yet</span>');
  const art=rawD2Watermark(t);
  const crest=logo(t);
- const conf=window.SLTD2ConferenceDesk?.conferenceInfo?.(t.conference)||{name:t.conference,short:t.conference};
- const confLink=t.conference?'<a class="d2-directory-conference'+(conf.art?' d2-directory-conference--mark':'')+
-  (conf.dark?' d2-directory-conference--dark':'')+'" href="'+esc(leagueHref(t.conference))+'" aria-label="'+
-  esc(conf.name)+' standings" title="'+esc(conf.name)+'">'+
-  (conf.art?'<img src="'+esc(conf.art)+'" alt="" data-logo-watermark loading="lazy" decoding="async" onerror="this.nextElementSibling.hidden=false;this.remove()">':'')+
-  '<b'+(conf.art?' hidden':'')+'>'+esc(conf.name==='Independent'?'Independent':conf.short)+'</b></a>':'';
+ const confLink=conferenceButton(t,'d2-directory-conference');
  return '<li class="d2-directory-pill" style="--school-primary:'+color(t.primary)+'">'+
   (art?'<img class="d2-directory-watermark" data-logo-watermark src="'+esc(art)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.remove()">':'')+
   '<a class="d2-directory-school" href="'+esc(link(t))+'">'+crest+
@@ -387,7 +390,7 @@ function retroPill(t,rank,value=t.elo,metric="RETRO"){
  const tierAttr=tier?' data-retro-tier="'+tier+'"':'';
  const art=rawD2Watermark(t);
  const watermark=art?'<img class="rank-pill-watermark" src="'+esc(art)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.hidden=true">':'';
- const conference=t.conference?'<a class="d2-retro-conference" href="'+esc(leagueHref(t.conference))+'" aria-label="'+esc(t.conference)+' standings">'+esc(t.conference)+'</a>':'';
+ const conference=conferenceButton(t,'d2-retro-conference');
  const tr=document.createElement('tr');
  tr.className='rank-scoreline';
  tr.style.setProperty('--rank-school-color',color(t.primary));

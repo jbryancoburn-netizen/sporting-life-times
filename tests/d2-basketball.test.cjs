@@ -468,3 +468,16 @@ test('DII directory contains foreground art inside the glass face without clippi
  for(const file of ['d2-mens-basketball.html','d2-womens-basketball.html'])
   assert.match(fs.readFileSync(file,'utf8'),/d2-team-directory\.css\?v=crest-face-20261204/);
 });
+
+test('DII RETRO cards use the verified conference badge and responsive game tracks',()=>{
+ const js=fs.readFileSync('d2-basketball.js','utf8');
+ const css=fs.readFileSync('d2-retro-ranking-card.css','utf8');
+ assert.match(js,/const conference=conferenceButton\(t,'d2-retro-conference'\)/);
+ assert.match(js,/SLTD2ConferenceDesk\?\.conferenceInfo\?\.\(t\.conference\)/);
+ assert.match(css,/grid-template-areas:"games conference"/);
+ assert.match(css,/grid-template-columns:4\.15rem minmax\(0,1fr\) auto/);
+ assert.match(css,/\.mbb-mark__img\{\s*clip-path:circle\(50% at 50% 50%\)/);
+ for(const page of ['d2-mens-basketball.html','d2-womens-basketball.html']){
+  assert.match(fs.readFileSync(page,'utf8'),/d2-retro-ranking-card\.css\?v=clear-game-slips/);
+ }
+});

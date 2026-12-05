@@ -1,0 +1,63 @@
+/* DII RETRO only: keep the school art large, and give game metadata its own tracks. */
+.rank-team-colors #rank-content.d2-retro-rankings .rank-scoreline .rank-school > a{
+ min-width:0;overflow-wrap:anywhere;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .rank-scoreline .d2-crest > .mbb-mark__img{
+ clip-path:circle(50% at 50% 50%)!important;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .rank-pill-watermark{
+ inset-inline-end:22%;opacity:.105;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .rank-table .rank-scoreline > td.rank-explanation{
+ box-sizing:border-box;
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-areas:"games conference";
+ column-gap:8px;row-gap:0;
+ padding:3px 0 1px;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .rank-scoreline .cbb-ranking-game{
+ grid-template-columns:4.15rem minmax(0,1fr) auto;
+ align-items:baseline;gap:2px 7px;
+ padding:3px 0;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .cbb-ranking-game__label{
+ letter-spacing:.02em;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .cbb-ranking-game__opponent{
+ overflow-wrap:anywhere;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .cbb-ranking-game__detail{
+ grid-column:3;justify-content:flex-end;text-align:end;
+ gap:2px 5px;
+}
+.rank-team-colors #rank-content.d2-retro-rankings .cbb-ranking-game__detail :is(time,.cbb-ranking-game__tip){
+ white-space:nowrap;
+}
+.d2-retro-rankings .d2-retro-conference{
+ display:grid;place-items:center;justify-self:end;align-self:center;box-sizing:border-box;
+ inline-size:54px;min-block-size:40px;
+ padding:3px 4px;border:1px solid #b9cadd;border-radius:10px;
+ background:#f2f6fa;color:#16283a;text-align:center;text-decoration:none;
+ font:750 9px/1.12 Inter,system-ui,sans-serif;
+}
+.d2-retro-rankings .d2-retro-conference--dark{
+ background:#273c54;color:#fff;border-color:#61758a;
+}
+.d2-retro-rankings .d2-retro-conference img{
+ display:block;inline-size:100%;block-size:30px;object-fit:contain;
+}
+.d2-retro-rankings .d2-retro-conference b[hidden]{display:none}
+.d2-retro-rankings .d2-retro-conference:is(:hover,:focus-visible){
+ outline:2px solid #1265ab;outline-offset:-2px;
+}
+@media(max-width:365px){
+ .rank-team-colors #rank-content.d2-retro-rankings .rank-scoreline .cbb-ranking-game{
+  grid-template-columns:3.75rem minmax(0,1fr);
+  column-gap:6px;padding:2px 0;
+ }
+ .rank-team-colors #rank-content.d2-retro-rankings .cbb-ranking-game__detail{
+  grid-column:2;justify-content:flex-start;text-align:start;
+ }
+ .d2-retro-rankings .d2-retro-conference{inline-size:47px}
+ .d2-retro-rankings .d2-retro-conference img{block-size:25px}
+}
