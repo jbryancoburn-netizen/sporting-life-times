@@ -186,9 +186,22 @@ html.cbb-edition-ready body {
   }
 }
 
-@media (max-width: 370px) {
+/* Keep all visible navigation links inside the mobile viewport,
+   including editions with an extra Peegs link. */
+@media (max-width: 760px) {
+  html.cbb-edition-ready {
+    overscroll-behavior-x: none;
+  }
+
   .cbb-site-nav {
     flex-wrap: wrap;
+  }
+
+  .cbb-site-nav a {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .cbb-site-nav a:last-child {
