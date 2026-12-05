@@ -241,6 +241,70 @@
         "log_loss": 1.3734857910951361
       }
     },
+    "401879211": {
+      "away": "Ipswich",
+      "away_score": 1,
+      "baseline": {
+        "brier": 0.39069668364903576,
+        "log_loss": 0.7140080368012226
+      },
+      "fixture_id": "401879211",
+      "home": "Leeds United",
+      "home_score": 2,
+      "outcome": "home",
+      "research": {
+        "brier": 0.4226907413229182,
+        "log_loss": 0.75632347978075
+      }
+    },
+    "401879213": {
+      "away": "Liverpool",
+      "away_score": 0,
+      "baseline": {
+        "brier": 0.5049640491455085,
+        "log_loss": 0.8637910467301166
+      },
+      "fixture_id": "401879213",
+      "home": "Chelsea",
+      "home_score": 3,
+      "outcome": "home",
+      "research": {
+        "brier": 0.47467781813555776,
+        "log_loss": 0.8249731713388208
+      }
+    },
+    "401879215": {
+      "away": "Crystal Palace",
+      "away_score": 3,
+      "baseline": {
+        "brier": 0.8860743623840612,
+        "log_loss": 1.3862943611198906
+      },
+      "fixture_id": "401879215",
+      "home": "Aston Villa",
+      "home_score": 3,
+      "outcome": "draw",
+      "research": {
+        "brier": 0.8681604552477257,
+        "log_loss": 1.3874366430522211
+      }
+    },
+    "401879216": {
+      "away": "Hull",
+      "away_score": 2,
+      "baseline": {
+        "brier": 0.8435372439659883,
+        "log_loss": 1.3366876627783646
+      },
+      "fixture_id": "401879216",
+      "home": "Bournemouth",
+      "home_score": 0,
+      "outcome": "away",
+      "research": {
+        "brier": 0.801304728429168,
+        "log_loss": 1.2734485335781256
+      }
+    },
     "401879217": {
       "away": "Manchester United",
       "away_score": 1,
@@ -2167,19 +2231,19 @@
   "schema_version": 1,
   "status": "research_only_not_for_live_promotion",
   "summary": {
-    "graded_count": 50,
+    "graded_count": 54,
     "locked_count": 80,
-    "new_grades": 1,
+    "new_grades": 4,
     "new_locks": 0,
     "note": "Paired pregame outcomes only; a small sample cannot validate superiority.",
     "scores": {
       "baseline": {
-        "brier": 0.617484,
-        "log_loss": 1.030618
+        "brier": 0.62036,
+        "log_loss": 1.03392
       },
       "research": {
-        "brier": 0.62364,
-        "log_loss": 1.039251
+        "brier": 0.624978,
+        "log_loss": 1.040829
       }
     }
   }

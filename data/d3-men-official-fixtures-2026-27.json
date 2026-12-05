@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-12-04T10:17:58.137934+00:00",
+  "generated_utc": "2026-12-05T17:15:48.610979+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
@@ -957,10 +957,10 @@
       "owner_org_id": 58,
       "source_url": "https://athletics.baruch.cuny.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 28,
-      "verified_member_opponents": 17,
+      "verified_member_opponents": 16,
       "excluded_rows": {
         "conditional_or_ambiguous_opponent": 3,
-        "identity_not_d3_matched_but_posted": 8
+        "identity_not_d3_matched_but_posted": 9
       },
       "status": "parsed",
       "calendar_origin": "independently_verified_athletics_host",
@@ -2328,7 +2328,7 @@
       "verified_member_opponents": 18,
       "excluded_rows": {},
       "approved_at": "2024-10-08",
-      "university_source_failure": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "university_source_failure": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not ",
       "university_source_status": "failed"
     },
     {
@@ -2552,11 +2552,11 @@
     {
       "owner_org_id": 378,
       "source_url": "https://www.marinersports.org/sports/mens-basketball/schedule?grid=true",
-      "readable_rows": 28,
+      "readable_rows": 29,
       "verified_member_opponents": 22,
       "excluded_rows": {
         "conditional_or_ambiguous_opponent": 3,
-        "identity_not_d3_matched_but_posted": 3
+        "identity_not_d3_matched_but_posted": 4
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -5347,8 +5347,7 @@
       "readable_rows": 26,
       "verified_member_opponents": 19,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 6,
-        "preseason_or_exhibition": 1
+        "identity_not_d3_matched_but_posted": 7
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -8158,8 +8157,8 @@
     }
   ],
   "fixture_count": 4422,
-  "reciprocal_fixtures": 2630,
-  "unresolved_opponent_fixture_count": 1670,
+  "reciprocal_fixtures": 2629,
+  "unresolved_opponent_fixture_count": 1673,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-men-2026-11-06-18-other-7e7a67cf3608",
@@ -14567,6 +14566,21 @@
       "venue_location": "Rock Island, Ill."
     },
     {
+      "id": "d3-men-2026-11-28-1044-other-61dd11476558",
+      "date": "2026-11-28",
+      "source_owner_org_id": 1044,
+      "external_opponent_label": "Abilene Christian University",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "7PM",
+      "venue_location": "Abilene, TX"
+    },
+    {
       "id": "d3-men-2026-11-28-1094-other-385eb9e52311",
       "date": "2026-11-28",
       "source_owner_org_id": 1094,
@@ -15403,7 +15417,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.mecathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "tipoff_as_posted": "7:00pm",
+      "tipoff_as_posted": "7:15pm",
       "venue_location": "York College Gymnasium (Jamaica, NY)"
     },
     {
@@ -16877,6 +16891,21 @@
       "venue_location": "Louisville, KY"
     },
     {
+      "id": "d3-men-2026-12-11-58-other-79f821ce4e33",
+      "date": "2026-12-11",
+      "source_owner_org_id": 58,
+      "external_opponent_label": "#5 Trinity College (Conn.)",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.baruch.cuny.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "6:00 PM",
+      "venue_location": "Hartford, Connecticut"
+    },
+    {
       "id": "d3-men-2026-12-11-85-other-2162dad7b016",
       "date": "2026-12-11",
       "source_owner_org_id": 85,
@@ -17968,7 +17997,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://athletics.apu.edu/sports/mens-basketball/schedule?grid=true",
-      "tipoff_as_posted": "7:00 PM",
+      "tipoff_as_posted": "3:30 PM",
       "venue_location": "Azusa, Calif. / Felix Event Center"
     },
     {
@@ -18015,6 +18044,21 @@
       "source_url": "https://www.lynchburgsports.com/sports/mens-basketball/schedule?grid=true",
       "tipoff_as_posted": "6 p.m.",
       "venue_location": "Lynchburg, Va. / Turner Gymnasium"
+    },
+    {
+      "id": "d3-men-2026-12-15-378-other-66573ea516f3",
+      "date": "2026-12-15",
+      "source_owner_org_id": 378,
+      "external_opponent_label": "Central Maine Community College",
+      "placement": "home",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.marinersports.org/sports/mens-basketball/schedule?grid=true",
+      "tipoff_as_posted": "6 p.m.",
+      "venue_location": "Castine, Maine / Margaret Chase Smith Gymnasium"
     },
     {
       "id": "d3-men-2026-12-15-773-other-02021e5c42c8",
@@ -18343,7 +18387,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.gomajors.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "8 PM",
+      "tipoff_as_posted": "5 PM",
       "venue_location": "Sewanee, Tenn."
     },
     {
@@ -19618,8 +19662,8 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.mecathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "tipoff_as_posted": "6:00pm",
-      "venue_location": "Brooklyn, NY"
+      "tipoff_as_posted": "12:00pm",
+      "venue_location": "The Hill Center (Brooklyn, NY)"
     },
     {
       "id": "d3-men-2026-12-30-420-other-2ff5a65d7121",
@@ -19877,10 +19921,10 @@
       "venue_location": "River Falls, WI / Don Page Arena"
     },
     {
-      "id": "d3-men-2026-12-30-805-other-676d3e71274e",
+      "id": "d3-men-2026-12-30-805-other-d023fa94c0c6",
       "date": "2026-12-30",
       "source_owner_org_id": 805,
-      "external_opponent_label": "TBD (St. Nobert/Hamline)",
+      "external_opponent_label": "TBD (St. Norbert/Hamline)",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -28213,7 +28257,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://gowarriorathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "1 p.m.",
+      "tipoff_as_posted": "2 p.m.",
       "venue_location": "Willimantic, Conn. / Geissler Gymnasium"
     },
     {
@@ -44845,7 +44889,7 @@
       "venue": "Jerry Welsh Gymnasium",
       "venue_location": "Potsdam, N.Y.",
       "network_as_posted": "",
-      "radio_as_posted": "",
+      "radio_as_posted": "Mix 96.1 FM",
       "tournament": "Sponsored by Mach Architecture",
       "neutral_home_designation_unconfirmed": false
     },
@@ -60233,7 +60277,7 @@
       "venue": "Jerry Welsh Gymnasium",
       "venue_location": "Potsdam, N.Y.",
       "network_as_posted": "",
-      "radio_as_posted": "",
+      "radio_as_posted": "Mix 96.1 FM",
       "tournament": "Sponsored by North Country Savings Bank",
       "neutral_home_designation_unconfirmed": false
     },
@@ -60986,7 +61030,7 @@
       "venue_location": "Orange, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 46-78",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63322,7 +63366,7 @@
       "venue_location": "Alumni Gymnasium",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 77-62",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63598,7 +63642,7 @@
       "venue_location": "Tacoma, Wash.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 104-82",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63698,7 +63742,7 @@
       "venue_location": "Walla Walla, WA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 57-68",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63722,7 +63766,7 @@
       "venue_location": "Sherman, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 64-73",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63748,7 +63792,7 @@
       "venue_location": "Irving, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 75-91",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63824,7 +63868,7 @@
       "venue_location": "Spokane, Wash.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 76-71",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -67977,7 +68021,7 @@
       "venue": "Jerry Welsh Gymnasium",
       "venue_location": "Potsdam, N.Y.",
       "network_as_posted": "",
-      "radio_as_posted": "",
+      "radio_as_posted": "Mix 96.1 FM",
       "tournament": "Sponsored by SLIC Fiber",
       "neutral_home_designation_unconfirmed": false
     },
@@ -69920,15 +69964,13 @@
       "status": "scheduled",
       "source_url": "https://bantamsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.baruch.cuny.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://bantamsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        58,
         713
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "6:00 p.m.",
       "venue": "Ray Oosting Gymnasium/Stan Ogrodnik Court",
       "venue_location": "Hartford, Conn.",
@@ -72127,7 +72169,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3 PM",
+      "tipoff_as_posted": "2 PM",
       "venue": "Levick Arena",
       "venue_location": "Waverly, Iowa",
       "network_as_posted": "",
@@ -73105,7 +73147,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "",
+      "tipoff_as_posted": "1:00 PM",
       "venue": "",
       "venue_location": "Lynchburg, VA",
       "network_as_posted": "",
@@ -75313,7 +75355,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "1:00 p.m.",
+      "tipoff_as_posted": "12:30 PM",
       "venue": "",
       "venue_location": "Dubuque, IA",
       "network_as_posted": "",
@@ -75990,7 +76032,7 @@
       "venue_location": "Nashville, TN",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "Music City Classic",
       "neutral_home_designation_unconfirmed": true
     },
     {

@@ -1,5 +1,6 @@
 import unittest
-from scripts.build_d2_basketball import (apply_psac_guest, enforce_dii_elo_member_gate,
+from datetime import date
+from scripts.build_d2_basketball import (apply_psac_guest, apply_psac_guest_finals, enforce_dii_elo_member_gate,
     merge_ncaa_contest, normalise_legacy, resolve_psac_guest)
 
 
@@ -41,6 +42,30 @@ class ScoreDeliveryTests(unittest.TestCase):
             self.assertTrue(record["nonmember_opponent"])
             self.assertFalse(record["elo_eligible"])
             self.assertFalse(record["conference_game"])
+
+
+    def test_verified_guest_final_recovers_outside_rapid_window_without_overwrite(self):
+        guest="lackawanna-college"
+        teams={"queens":{"id":"queens","d2_confirmed":True,"conference":"ECC"}}
+        apply_psac_guest(teams)
+        source="https://lackawannafalcons.com/sports/womens-basketball/stats/2026-2027/queens-college/boxscore/3366"
+        row={"date":"2026-12-02","away":"queens","home":guest,"away_score":60,
+             "home_score":36,"venue":"Student Union Gymnasium","venue_source_url":source}
+        seed={"women":{"6648154":{"url":source,"guest_final":row}}}
+        games={}
+        self.assertEqual(apply_psac_guest_finals("men",games,teams,date(2026,12,5),seed),0)
+        self.assertEqual(apply_psac_guest_finals("women",games,teams,date(2026,12,1),seed),0)
+        self.assertEqual(apply_psac_guest_finals("women",games,teams,date(2026,12,5),seed),1)
+        enforce_dii_elo_member_gate(games,teams)
+        game=games["6648154"]
+        self.assertEqual(game["venue_source_url"],source)
+        self.assertTrue(game["nonmember_opponent"])
+        self.assertFalse(game["elo_eligible"])
+        self.assertEqual(apply_psac_guest_finals("women",games,teams,date(2026,12,6),seed),0)
+        game["away_score"]=61
+        game["venue"]="Alternative school-confirmed venue"
+        self.assertEqual(apply_psac_guest_finals("women",games,teams,date(2026,12,6),seed),0)
+        self.assertEqual((game["away_score"],game["venue"]),(61,"Alternative school-confirmed venue"))
 
 
 if __name__ == "__main__":
