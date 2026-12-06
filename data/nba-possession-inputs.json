@@ -1,9 +1,34 @@
 {
   "source_type": "attributed_nba_boxscores",
   "source_url": "Attribution retained per game",
-  "updated_at": "2026-12-06T17:29:49.567466+00:00",
+  "updated_at": "2026-12-06T23:34:13.333046+00:00",
   "coverage": "captured completed games, not necessarily full NBA season",
   "games": [
+    {
+      "id": "espn-nba-401937096",
+      "date": "2026-12-06T20:30Z",
+      "minutes": 48,
+      "final": true,
+      "regular_season": true,
+      "source": "ESPN completed-game team box score",
+      "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937096",
+      "home": {
+        "code": "HOU",
+        "points": 121,
+        "fga": 86,
+        "oreb": 12,
+        "tov": 13,
+        "fta": 27
+      },
+      "away": {
+        "code": "PHX",
+        "points": 110,
+        "fga": 85,
+        "oreb": 10,
+        "tov": 14,
+        "fta": 24
+      }
+    },
     {
       "id": "espn-nba-401909453",
       "date": "2026-12-06T03:00Z",
