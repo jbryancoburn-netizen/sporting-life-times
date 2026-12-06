@@ -29,7 +29,7 @@ const recordTail=(probabilities,wins)=>{let dp=[1];for(const p of probabilities)
 const scheduleMetrics=new Map();
 for(const [id,fixtures] of opponents){const record=records.get(id)||{wins:0,losses:0,ties:0};const sos=fixtures.reduce((sum,g)=>sum+g.elo,0)/fixtures.length;const referenceWins=fixtures.map(g=>winProbability(initial,g.elo,g.homeEdge));const expectedWins=referenceWins.reduce((a,b)=>a+b,0);const tail=recordTail(referenceWins,record.wins);scheduleMetrics.set(id,{sos,sor:-Math.log10(Math.max(tail,1e-12)),sorTailProbability:tail,referenceExpectedWins:expectedWins,...record});}
 // Re-evaluate the complete schedule graph, not only the two teams in the latest final.
-// Every team's opponent rating is revised in simultaneous bounded passes. This
+// Every team's opponent rating is revised in simultaneous regularized passes. This
 // adjusted power rating is distinct from the immutable chronological Elo ledger.
 const current=new Map([...ratings].map(([id,t])=>[id,t.elo]));
 // Independent retrospective network fit: every completed result is revalued
@@ -56,7 +56,7 @@ for(let pass=0;pass<160;pass++){
   const n=gamesPlayed.get(id)||0;
   // Bayesian shrinkage toward 1500 limits distortions for thin schedules.
   const change=18*((gradient.get(id)||0)-0.006*(old-initial))/(3+n);
-  const next=Math.max(1100,Math.min(1900,old+change));
+  const next=Math.max(1100,old+change);
   maxChange=Math.max(maxChange,Math.abs(next-old));
   retrospective.set(id,next);
  }
