@@ -12,9 +12,9 @@
   "elo_reconciliation": {
     "audit_status": "provisional",
     "source_certified": false,
-    "excluded_finals": 40,
+    "excluded_finals": 41,
     "quarantined_source_rows": 0,
-    "source_checked_through": "2026-12-05",
+    "source_checked_through": "2026-12-06",
     "warning": "Selection forecast is provisional until source quarantines and excluded games have been reconciled"
   },
   "selection_policy": {
@@ -197,7 +197,7 @@
       "conference_name": "Ivy",
       "team_id": "cornell",
       "team": "Cornell",
-      "elo": 1747.785,
+      "elo": 1762.127,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://cornellbigred.com/news/2026/11/15/mens-soccer-millers-two-goals-lead-cornell-mens-soccer-to-ivy-league-tournament-title-with-2-0-win-over-penn.aspx",
@@ -622,7 +622,7 @@
       "team_id": "marshall",
       "team": "Marshall",
       "conference": "men-d1:sun-belt",
-      "elo": 1651.123,
+      "elo": 1652.832,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 12,
       "ncaa_seed": null,
@@ -666,7 +666,7 @@
       "team_id": "umkc",
       "team": "Kansas City",
       "conference": "men-d1:summit",
-      "elo": 1629.202,
+      "elo": 1627.493,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 17,
       "ncaa_seed": null,
@@ -685,23 +685,12 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "ucla",
-      "team": "UCLA",
-      "conference": "men-d1:big-ten",
-      "elo": 1621.179,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 19,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": false,
-      "seeded_24_candidate": true
-    },
-    {
       "team_id": "california-baptist",
       "team": "California Baptist",
       "conference": "men-d1:pac-12",
       "elo": 1621.169,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 20,
+      "experimental_strength_order": 19,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -712,7 +701,7 @@
       "conference": "men-d1:wcc",
       "elo": 1615.351,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 21,
+      "experimental_strength_order": 20,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -723,7 +712,7 @@
       "conference": "men-d1:american",
       "elo": 1610.513,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 23,
+      "experimental_strength_order": 22,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -734,10 +723,21 @@
       "conference": "men-d1:american",
       "elo": 1608.185,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 24,
+      "experimental_strength_order": 23,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
+    },
+    {
+      "team_id": "ucla",
+      "team": "UCLA",
+      "conference": "men-d1:big-ten",
+      "elo": 1606.837,
+      "bid_type": "at_large_proxy",
+      "experimental_strength_order": 25,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": false,
+      "seeded_24_candidate": false
     },
     {
       "team_id": "stony-brook",
@@ -896,7 +896,7 @@
       "team_id": "cornell",
       "team": "Cornell",
       "conference": "men-d1:ivy",
-      "elo": 1747.785,
+      "elo": 1762.127,
       "bid_type": "official_aq",
       "experimental_strength_order": 1,
       "ncaa_seed": null,
@@ -1017,7 +1017,7 @@
       "team_id": "marshall",
       "team": "Marshall",
       "conference": "men-d1:sun-belt",
-      "elo": 1651.123,
+      "elo": 1652.832,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 12,
       "ncaa_seed": null,
@@ -1072,7 +1072,7 @@
       "team_id": "umkc",
       "team": "Kansas City",
       "conference": "men-d1:summit",
-      "elo": 1629.202,
+      "elo": 1627.493,
       "bid_type": "at_large_proxy",
       "experimental_strength_order": 17,
       "ncaa_seed": null,
@@ -1091,23 +1091,12 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "ucla",
-      "team": "UCLA",
-      "conference": "men-d1:big-ten",
-      "elo": 1621.179,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 19,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": false,
-      "seeded_24_candidate": true
-    },
-    {
       "team_id": "california-baptist",
       "team": "California Baptist",
       "conference": "men-d1:pac-12",
       "elo": 1621.169,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 20,
+      "experimental_strength_order": 19,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1118,7 +1107,7 @@
       "conference": "men-d1:wcc",
       "elo": 1615.351,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 21,
+      "experimental_strength_order": 20,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1129,7 +1118,7 @@
       "conference": "men-d1:atlantic-10",
       "elo": 1611.466,
       "bid_type": "official_aq",
-      "experimental_strength_order": 22,
+      "experimental_strength_order": 21,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1140,7 +1129,7 @@
       "conference": "men-d1:american",
       "elo": 1610.513,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 23,
+      "experimental_strength_order": 22,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1151,7 +1140,7 @@
       "conference": "men-d1:american",
       "elo": 1608.185,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 24,
+      "experimental_strength_order": 23,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
       "seeded_24_candidate": true
@@ -1162,6 +1151,17 @@
       "conference": "men-d1:nec",
       "elo": 1607.146,
       "bid_type": "official_aq",
+      "experimental_strength_order": 24,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": false,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "ucla",
+      "team": "UCLA",
+      "conference": "men-d1:big-ten",
+      "elo": 1606.837,
+      "bid_type": "at_large_proxy",
       "experimental_strength_order": 25,
       "ncaa_seed": null,
       "first_round_bye_candidate": false,
@@ -1425,7 +1425,7 @@
     "rating_cutoff": "2026-12-05",
     "official_automatic_bids": 23,
     "projected_automatic_bids": 0,
-    "source_checked_through": "2026-12-05",
+    "source_checked_through": "2026-12-06",
     "selection_inputs_verified": false
   }
 }
