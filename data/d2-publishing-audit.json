@@ -6,23 +6,23 @@
   "men": {
     "gender": "men",
     "teams": 301,
-    "games": 3912,
+    "games": 3914,
     "verified_elo_finals": 1063,
     "dated_game_days": 106,
     "no_venue": 3382,
-    "no_network": 3782,
+    "no_network": 3784,
     "no_tipoff": 632,
     "no_source_url": 0,
-    "schools_without_a_published_game": 6,
+    "schools_without_a_published_game": 5,
     "eligible_schools_without_a_published_game": 0,
-    "excluded_elo_schools_without_a_published_game": 6,
+    "excluded_elo_schools_without_a_published_game": 5,
     "school_schedule_recovery": {
       "disclaimer": "These are published ledger entries, not full-school schedule certifications. NCAA scoreboard and university schedules may be incomplete.",
-      "programs_with_published_games": 295,
-      "without_games": 6,
-      "with_1_to_6_games": 1,
+      "programs_with_published_games": 296,
+      "without_games": 5,
+      "with_1_to_6_games": 2,
       "eligible_without_games": 0,
-      "excluded_without_games": 6,
+      "excluded_without_games": 5,
       "eligible_with_1_to_6_games": 0,
       "eligible_zero_game_schools": [],
       "zero_game_schools": [
@@ -30,17 +30,6 @@
           "id": "azusa-pacific",
           "name": "Azusa Pacific",
           "conference": "PacWest",
-          "membership_pending": true,
-          "published_fixtures": 0,
-          "finals": 0,
-          "with_tipoff": 0,
-          "with_venue": 0,
-          "with_network": 0
-        },
-        {
-          "id": "lackawanna-college",
-          "name": "Lackawanna College",
-          "conference": "PSAC",
           "membership_pending": true,
           "published_fixtures": 0,
           "finals": 0,
@@ -103,6 +92,17 @@
           "finals": 0,
           "with_tipoff": 1,
           "with_venue": 0,
+          "with_network": 0
+        },
+        {
+          "id": "lackawanna-college",
+          "name": "Lackawanna College",
+          "conference": "PSAC",
+          "membership_pending": true,
+          "published_fixtures": 2,
+          "finals": 2,
+          "with_tipoff": 2,
+          "with_venue": 1,
           "with_network": 0
         }
       ],
@@ -271,11 +271,11 @@
         },
         "PSAC": {
           "programs": 18,
-          "without_games": 1,
-          "with_1_to_6_games": 0,
-          "fixture_appearances": 435,
+          "without_games": 0,
+          "with_1_to_6_games": 1,
+          "fixture_appearances": 439,
           "eligible_without_games": 0,
-          "excluded_without_games": 1,
+          "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
         },
         "PacWest": {
@@ -3391,7 +3391,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 25,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -3407,7 +3407,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 25,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -3422,16 +3422,16 @@
               "opponent_id": "lake-erie"
             },
             {
+              "date": "2026-12-04",
+              "opponent_id": "lackawanna-college"
+            },
+            {
               "date": "2026-12-05",
               "opponent_id": "east-stroudsburg"
             },
             {
               "date": "2026-12-12",
               "opponent_id": "roberts-wesleyan"
-            },
-            {
-              "date": "2026-12-15",
-              "opponent_id": "shepherd"
             }
           ],
           "attestation_errors": [],
@@ -7305,7 +7305,7 @@
           "eligible": false,
           "status": "MEMBERSHIP_EXCLUDED",
           "certified": false,
-          "published_games": 0,
+          "published_games": 2,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -7321,8 +7321,17 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 0,
-          "outside_snapshot_examples": [],
+          "published_games_not_in_source_snapshot": 2,
+          "outside_snapshot_examples": [
+            {
+              "date": "2026-12-04",
+              "opponent_id": "clarion"
+            },
+            {
+              "date": "2026-12-05",
+              "opponent_id": "lock-haven"
+            }
+          ],
           "attestation_errors": [],
           "next_action": "Review 2026-27 membership; do not assign DII Elo."
         },
@@ -7996,7 +8005,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 25,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -8012,7 +8021,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 25,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -8035,8 +8044,8 @@
               "opponent_id": "mansfield"
             },
             {
-              "date": "2026-12-15",
-              "opponent_id": "millersville"
+              "date": "2026-12-05",
+              "opponent_id": "lackawanna-college"
             }
           ],
           "attestation_errors": [],
@@ -16347,7 +16356,7 @@
       "LSC 2026-27 reciprocal official university schedules": 123,
       "MEC 2026-27 reciprocal official university calendars": 107,
       "MIAA 2026-27 two-university official schedules": 113,
-      "NCAA scoreboard": 1248,
+      "NCAA scoreboard": 1250,
       "NE10 2026-27 official reciprocal school calendars": 67,
       "NSIC 2026-27 reciprocal official school calendars": 132,
       "Official university 2026-27 school schedule": 346,
@@ -16632,22 +16641,22 @@
   },
   "women": {
     "gender": "women",
-    "teams": 298,
-    "games": 3964,
+    "teams": 299,
+    "games": 3967,
     "verified_elo_finals": 1099,
     "dated_game_days": 104,
-    "no_venue": 3728,
-    "no_network": 3796,
-    "no_tipoff": 226,
+    "no_venue": 3729,
+    "no_network": 3799,
+    "no_tipoff": 227,
     "no_source_url": 0,
     "schools_without_a_published_game": 1,
     "eligible_schools_without_a_published_game": 0,
     "excluded_elo_schools_without_a_published_game": 1,
     "school_schedule_recovery": {
       "disclaimer": "These are published ledger entries, not full-school schedule certifications. NCAA scoreboard and university schedules may be incomplete.",
-      "programs_with_published_games": 297,
+      "programs_with_published_games": 298,
       "without_games": 1,
-      "with_1_to_6_games": 0,
+      "with_1_to_6_games": 1,
       "eligible_without_games": 0,
       "excluded_without_games": 1,
       "eligible_with_1_to_6_games": 0,
@@ -16665,7 +16674,19 @@
           "with_network": 0
         }
       ],
-      "thin_schedule_priority": [],
+      "thin_schedule_priority": [
+        {
+          "id": "lackawanna-college",
+          "name": "Lackawanna College",
+          "conference": "PSAC",
+          "membership_pending": true,
+          "published_fixtures": 3,
+          "finals": 3,
+          "with_tipoff": 2,
+          "with_venue": 2,
+          "with_network": 0
+        }
+      ],
       "conference_gaps": {
         "California Collegiate Athletic Association": {
           "programs": 14,
@@ -16707,7 +16728,7 @@
           "programs": 9,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 238,
+          "fixture_appearances": 239,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -16820,6 +16841,15 @@
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
         },
+        "PSAC": {
+          "programs": 1,
+          "without_games": 0,
+          "with_1_to_6_games": 1,
+          "fixture_appearances": 3,
+          "eligible_without_games": 0,
+          "excluded_without_games": 0,
+          "eligible_with_1_to_6_games": 0
+        },
         "Pacific West Conference": {
           "programs": 10,
           "without_games": 0,
@@ -16842,7 +16872,7 @@
           "programs": 17,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 452,
+          "fixture_appearances": 454,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -16891,7 +16921,7 @@
       "eligible_schools": 297,
       "certified_schools": 0,
       "uncertified_schools": 297,
-      "excluded_membership_schools": 1,
+      "excluded_membership_schools": 2,
       "eligible_with_saved_official_snapshots": 16,
       "eligible_without_saved_official_snapshots": 281,
       "eligible_with_auto_captured_unreviewed_dates": 1,
@@ -16899,12 +16929,12 @@
       "unresolved_official_source_games": 0,
       "role_conflicts": 0,
       "tipoff_disagreements": 7,
-      "outside_source_snapshot_games": 209,
+      "outside_source_snapshot_games": 210,
       "unclassified_other_division_source_rows": 38,
       "unresolved_tournament_placeholders": 1,
       "stage_counts": {
         "COMPLETE_SEASON_ATTESTATION_REQUIRED": 3,
-        "MEMBERSHIP_EXCLUDED": 1,
+        "MEMBERSHIP_EXCLUDED": 2,
         "OFFICIAL_FULL_CALENDAR_REQUIRED": 281,
         "PARTIAL_SOURCE_CAPTURE": 8,
         "POSTSEASON_TBD_REVIEW_REQUIRED": 1,
@@ -22910,6 +22940,47 @@
           "next_action": "Find and independently verify the school's full official 2026-27 calendar, including non-DII games."
         },
         {
+          "id": "lackawanna-college",
+          "name": "Lackawanna College",
+          "conference": "PSAC",
+          "eligible": false,
+          "status": "MEMBERSHIP_EXCLUDED",
+          "certified": false,
+          "published_games": 3,
+          "official_source_urls": [],
+          "official_snapshot_count": 0,
+          "live_source_rows_persisted": false,
+          "explicitly_partial_source": false,
+          "official_source_rows": 0,
+          "eligible_source_games": 0,
+          "matched_source_games": 0,
+          "unidentified_or_other_division_rows": 0,
+          "other_division_source_examples": [],
+          "unresolved_tournament_placeholders": 0,
+          "tournament_placeholder_examples": [],
+          "missing_source_games_count": 0,
+          "missing_source_games": [],
+          "role_conflicts": 0,
+          "tipoff_disagreements": 0,
+          "published_games_not_in_source_snapshot": 3,
+          "outside_snapshot_examples": [
+            {
+              "date": "2026-12-02",
+              "opponent_id": "queens-college-new-york"
+            },
+            {
+              "date": "2026-12-04",
+              "opponent_id": "pennsylvania-western-university-clarion"
+            },
+            {
+              "date": "2026-12-05",
+              "opponent_id": "lock-haven-university-of-pennsylvania"
+            }
+          ],
+          "attestation_errors": [],
+          "next_action": "Review 2026-27 membership; do not assign DII Elo."
+        },
+        {
           "id": "lake-erie-college",
           "name": "Lake Erie College",
           "conference": "Great Midwest Athletic Conference",
@@ -23614,7 +23685,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 27,
+          "published_games": 28,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -23630,7 +23701,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 27,
+          "published_games_not_in_source_snapshot": 28,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-10",
@@ -26003,7 +26074,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 26,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -26019,7 +26090,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 26,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-10",
@@ -26038,12 +26109,12 @@
               "opponent_id": "ohio-dominican-university"
             },
             {
-              "date": "2026-12-05",
-              "opponent_id": "east-stroudsburg-university-of-pennsylvania"
+              "date": "2026-12-04",
+              "opponent_id": "lackawanna-college"
             },
             {
-              "date": "2026-12-12",
-              "opponent_id": "roberts-wesleyan-university"
+              "date": "2026-12-05",
+              "opponent_id": "east-stroudsburg-university-of-pennsylvania"
             }
           ],
           "attestation_errors": [],
@@ -26374,7 +26445,7 @@
           "eligible": true,
           "status": "SOURCE_LEDGER_RECONCILIATION",
           "certified": false,
-          "published_games": 28,
+          "published_games": 29,
           "official_source_urls": [
             "https://queensknights.com/sports/womens-basketball/schedule/2026-27?grid=true"
           ],
@@ -26403,7 +26474,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 2,
+          "published_games_not_in_source_snapshot": 3,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-21",
@@ -26412,6 +26483,10 @@
             {
               "date": "2026-11-22",
               "opponent_id": "franklin-pierce-university"
+            },
+            {
+              "date": "2026-12-02",
+              "opponent_id": "lackawanna-college"
             }
           ],
           "attestation_errors": [],
@@ -32766,7 +32841,7 @@
       "GMAC 2026-27 reciprocal official school calendars": 3,
       "Gulf South Conference member schedules (reciprocal)": 41,
       "MIAA 2026-27 two-university official schedules": 46,
-      "NCAA scoreboard": 3281,
+      "NCAA scoreboard": 3283,
       "NE10 2026-27 official reciprocal school calendars": 21,
       "NSIC 2026-27 reciprocal official school calendars": 79,
       "Official university 2026-27 school schedule": 134,
@@ -32778,6 +32853,7 @@
       "SAC two-university official 2026-27 school calendars": 18,
       "SIAC 2026-27 reciprocal official athletic schedules": 5,
       "Two official university athletics schedules (GSC date typo)": 1,
+      "official NCAA and school athletics": 1,
       "official tournament organizer": 20,
       "official university athletics schedule or recap": 5
     },
