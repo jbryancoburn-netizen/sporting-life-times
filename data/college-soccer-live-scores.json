@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-12-05T23:30:32.540629+00:00",
+  "checked_at_utc": "2026-12-06T02:40:55.961748+00:00",
   "source": "NCAA scoreboard via ncaa-api compatibility endpoint",
   "games": [
     {
@@ -43,16 +43,29 @@
       "source_url": "https://www.ncaa.com/game/6662556"
     },
     {
-      "match_id": "men-6663849",
+      "match_id": "men-6663848",
       "cohort": "men-d1",
       "status": "live",
       "home_score": 0,
-      "away_score": 1,
+      "away_score": 0,
+      "home_name": "UCLA",
+      "away_name": "Cornell",
+      "home_id": "ucla",
+      "away_id": "cornell",
+      "period": "2ND HALF",
+      "source_url": "https://www.ncaa.com/game/6663848"
+    },
+    {
+      "match_id": "men-6663849",
+      "cohort": "men-d1",
+      "status": "final",
+      "home_score": 2,
+      "away_score": 2,
       "home_name": "Kansas City",
       "away_name": "Marshall",
       "home_id": "umkc",
       "away_id": "marshall",
-      "period": "1ST HALF",
+      "period": "FINAL/PK",
       "source_url": "https://www.ncaa.com/game/6663849"
     },
     {
@@ -84,14 +97,14 @@
     {
       "match_id": "women-6662712",
       "cohort": "women-d2",
-      "status": "live",
-      "home_score": 2,
+      "status": "final",
+      "home_score": 5,
       "away_score": 0,
       "home_name": "DBU",
       "away_name": "Mo.-St. Louis",
       "home_id": "dallas-baptist",
       "away_id": "mo-st-louis",
-      "period": "2ND HALF",
+      "period": "FINAL",
       "source_url": "https://www.ncaa.com/game/6662712"
     },
     {
@@ -121,17 +134,43 @@
       "source_url": "https://www.ncaa.com/game/6663921"
     },
     {
+      "match_id": "women-6663922",
+      "cohort": "women-d1",
+      "status": "final",
+      "home_score": 4,
+      "away_score": 1,
+      "home_name": "Wake Forest",
+      "away_name": "Purdue",
+      "home_id": "wake-forest",
+      "away_id": "purdue",
+      "period": "FINAL",
+      "source_url": "https://www.ncaa.com/game/6663922"
+    },
+    {
       "match_id": "women-6663923",
       "cohort": "women-d1",
-      "status": "live",
-      "home_score": 2,
+      "status": "final",
+      "home_score": 3,
       "away_score": 0,
       "home_name": "Vanderbilt",
       "away_name": "Baylor",
       "home_id": "vanderbilt",
       "away_id": "baylor",
-      "period": "2ND HALF",
+      "period": "FINAL",
       "source_url": "https://www.ncaa.com/game/6663923"
+    },
+    {
+      "match_id": "women-6663924",
+      "cohort": "women-d1",
+      "status": "final",
+      "home_score": 3,
+      "away_score": 1,
+      "home_name": "Notre Dame",
+      "away_name": "Kansas",
+      "home_id": "notre-dame",
+      "away_id": "kansas",
+      "period": "FINAL",
+      "source_url": "https://www.ncaa.com/game/6663924"
     },
     {
       "match_id": "women-6679666",
@@ -145,6 +184,19 @@
       "away_id": "northwestern-st-paul",
       "period": "FINAL",
       "source_url": "https://www.ncaa.com/game/6679666"
+    },
+    {
+      "match_id": "women-6679686",
+      "cohort": "women-d3",
+      "status": "final",
+      "home_score": 0,
+      "away_score": 1,
+      "home_name": "Roberts Wesleyan",
+      "away_name": "Azusa Pacific",
+      "home_id": "roberts-wesleyan",
+      "away_id": "azusa-pacific",
+      "period": "FINAL",
+      "source_url": "https://www.ncaa.com/game/6679686"
     }
   ]
 }
