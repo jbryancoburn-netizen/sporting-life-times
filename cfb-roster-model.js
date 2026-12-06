@@ -1,7 +1,6 @@
 /* USRS CFB roster-first preseason engine. No school-brand or historical Elo carryover. 
    Inputs must be verified and timestamped before kickoff; missing data is not zero talent. */
 (function(global){'use strict';
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const num=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
 function playerValue(p){
   if(!p||!p.id||!p.position)return null;
@@ -31,7 +30,7 @@ function preseason(team){
 function calibrate(teams,parameters){
   // Calibration is valid only after out-of-sample historical fitting.
   if(!parameters?.backtested||!Number.isFinite(parameters.mean)||!Number.isFinite(parameters.sd)||parameters.sd<=0||!Number.isFinite(parameters.pointsPerSd))return teams.map(t=>({...t,preseason:preseason(t)}));
-  return teams.map(t=>{const p=preseason(t);return {...t,preseason:p.status==='needs-league-calibration'?{...p,status:'calibrated',rating:clamp(1500+(p.rosterScore-parameters.mean)/parameters.sd*parameters.pointsPerSd,1100,1900)}:p}});
+  return teams.map(t=>{const p=preseason(t);return {...t,preseason:p.status==='needs-league-calibration'?{...p,status:'calibrated',rating:Math.max(1100,1500+(p.rosterScore-parameters.mean)/parameters.sd*parameters.pointsPerSd)}:p}});
 }
 global.CFB_ROSTER_MODEL=Object.freeze({version:'0.1',playerValue,preseason,calibrate});
 })(window);
