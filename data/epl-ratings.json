@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-06",
-  "completed_matches": 137,
+  "completed_matches": 140,
   "elo_history": {
     "Arsenal": [
       {
@@ -98,6 +98,13 @@
         "fixture_id": "401878750",
         "match": 13,
         "opponent": "Brentford"
+      },
+      {
+        "date": "2026-12-06",
+        "elo": 1568.78522,
+        "fixture_id": "401879209",
+        "match": 14,
+        "opponent": "Tottenham"
       }
     ],
     "Aston Villa": [
@@ -931,6 +938,13 @@
         "fixture_id": "401878751",
         "match": 13,
         "opponent": "Aston Villa"
+      },
+      {
+        "date": "2026-12-06",
+        "elo": 1497.61174,
+        "fixture_id": "401879212",
+        "match": 14,
+        "opponent": "Fulham"
       }
     ],
     "Fulham": [
@@ -1029,6 +1043,13 @@
         "fixture_id": "401878749",
         "match": 13,
         "opponent": "Tottenham"
+      },
+      {
+        "date": "2026-12-06",
+        "elo": 1481.27755,
+        "fixture_id": "401879212",
+        "match": 14,
+        "opponent": "Everton"
       }
     ],
     "Hull": [
@@ -1757,6 +1778,13 @@
         "fixture_id": "401879217",
         "match": 13,
         "opponent": "Manchester United"
+      },
+      {
+        "date": "2026-12-06",
+        "elo": 1496.15292,
+        "fixture_id": "401878748",
+        "match": 14,
+        "opponent": "Sunderland"
       }
     ],
     "Nott'm Forest": [
@@ -1960,6 +1988,13 @@
         "fixture_id": "401879219",
         "match": 13,
         "opponent": "Liverpool"
+      },
+      {
+        "date": "2026-12-06",
+        "elo": 1464.82955,
+        "fixture_id": "401878748",
+        "match": 14,
+        "opponent": "Newcastle United"
       }
     ],
     "Tottenham": [
@@ -2058,13 +2093,20 @@
         "fixture_id": "401878749",
         "match": 13,
         "opponent": "Fulham"
+      },
+      {
+        "date": "2026-12-06",
+        "elo": 1508.81469,
+        "fixture_id": "401879209",
+        "match": 14,
+        "opponent": "Arsenal"
       }
     ]
   },
   "last_five_form": {
     "Arsenal": [
       "W",
-      "W",
+      "D",
       "D",
       "D",
       "D"
@@ -2120,16 +2162,16 @@
     ],
     "Everton": [
       "W",
-      "W",
       "L",
       "D",
-      "L"
+      "L",
+      "D"
     ],
     "Fulham": [
       "D",
       "D",
-      "D",
       "L",
+      "D",
       "D"
     ],
     "Hull": [
@@ -2175,11 +2217,11 @@
       "W"
     ],
     "Newcastle United": [
-      "L",
       "D",
       "D",
       "W",
-      "W"
+      "W",
+      "L"
     ],
     "Nott'm Forest": [
       "W",
@@ -2189,22 +2231,22 @@
       "D"
     ],
     "Sunderland": [
-      "L",
       "W",
       "D",
       "L",
-      "L"
+      "L",
+      "W"
     ],
     "Tottenham": [
-      "W",
       "L",
       "W",
       "W",
+      "D",
       "D"
     ]
   },
   "last_match_elo_delta": {
-    "Arsenal": 0.3695,
+    "Arsenal": -0.15179,
     "Aston Villa": -3.73039,
     "Bournemouth": -12.20522,
     "Brentford": -1.2398,
@@ -2212,18 +2254,18 @@
     "Chelsea": 9.86401,
     "Coventry": -9.18228,
     "Crystal Palace": 3.73039,
-    "Everton": -8.60895,
-    "Fulham": 2.52248,
+    "Everton": -2.14278,
+    "Fulham": 2.14278,
     "Hull": 12.20522,
     "Ipswich": -6.96166,
     "Leeds United": 6.96166,
     "Liverpool": -9.86401,
     "Manchester City": 1.2398,
     "Manchester United": 9.18228,
-    "Newcastle United": 7.14338,
+    "Newcastle United": -13.13165,
     "Nott'm Forest": -0.20008,
-    "Sunderland": -6.34123,
-    "Tottenham": -2.52248
+    "Sunderland": 13.13165,
+    "Tottenham": 0.15179
   },
   "model_status": "provisional_unvalidated",
   "note": "Independent 1500-initialized Elo, K=20, 55-point home advantage, heuristic draw prior; not independently calibrated.",
@@ -2232,11 +2274,11 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 137,
-    "source_sha256": "b12d006dd5b8f9c79fb7dcc14b8fb18eb783e8802b089a6388cf6626399fab83"
+    "source_fixtures": 140,
+    "source_sha256": "1547675f084441a6782b83a007c4ad0269e110a8633b1178755aad3c6b48bf91"
   },
   "ratings": {
-    "Arsenal": 1568.93701,
+    "Arsenal": 1568.78522,
     "Aston Villa": 1506.88754,
     "Bournemouth": 1517.04064,
     "Brentford": 1524.80179,
@@ -2244,18 +2286,18 @@
     "Chelsea": 1502.26449,
     "Coventry": 1465.25233,
     "Crystal Palace": 1433.17153,
-    "Everton": 1499.75452,
-    "Fulham": 1479.13477,
+    "Everton": 1497.61174,
+    "Fulham": 1481.27755,
     "Hull": 1518.55438,
     "Ipswich": 1456.2285,
     "Leeds United": 1524.15561,
     "Liverpool": 1532.81156,
     "Manchester City": 1538.98368,
     "Manchester United": 1457.09092,
-    "Newcastle United": 1509.28456,
+    "Newcastle United": 1496.15292,
     "Nott'm Forest": 1478.41884,
-    "Sunderland": 1451.69791,
-    "Tottenham": 1508.66291
+    "Sunderland": 1464.82955,
+    "Tottenham": 1508.81469
   },
   "season_results": [
     {
@@ -3353,18 +3395,42 @@
       "home": "Brentford",
       "home_score": 1,
       "kickoff_utc": "2026-12-05T20:00:00+00:00"
+    },
+    {
+      "away": "Sunderland",
+      "away_score": 1,
+      "fixture_id": "401878748",
+      "home": "Newcastle United",
+      "home_score": 0,
+      "kickoff_utc": "2026-12-06T14:00:00+00:00"
+    },
+    {
+      "away": "Fulham",
+      "away_score": 2,
+      "fixture_id": "401879212",
+      "home": "Everton",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-06T14:00:00+00:00"
+    },
+    {
+      "away": "Arsenal",
+      "away_score": 1,
+      "fixture_id": "401879209",
+      "home": "Tottenham",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-06T16:30:00+00:00"
     }
   ],
   "standings": [
     {
       "club": "Arsenal",
-      "drawn": 3,
-      "ga": 10,
+      "drawn": 4,
+      "ga": 11,
       "gd": 10,
-      "gf": 20,
+      "gf": 21,
       "lost": 1,
-      "played": 13,
-      "points": 30,
+      "played": 14,
+      "points": 31,
       "won": 9
     },
     {
@@ -3457,24 +3523,13 @@
     },
     {
       "club": "Tottenham",
-      "drawn": 4,
-      "ga": 12,
+      "drawn": 5,
+      "ga": 13,
       "gd": 3,
-      "gf": 15,
+      "gf": 16,
       "lost": 4,
-      "played": 13,
-      "points": 19,
-      "won": 5
-    },
-    {
-      "club": "Newcastle United",
-      "drawn": 4,
-      "ga": 19,
-      "gd": -1,
-      "gf": 18,
-      "lost": 4,
-      "played": 13,
-      "points": 19,
+      "played": 14,
+      "points": 20,
       "won": 5
     },
     {
@@ -3489,14 +3544,25 @@
       "won": 4
     },
     {
+      "club": "Newcastle United",
+      "drawn": 4,
+      "ga": 20,
+      "gd": -2,
+      "gf": 18,
+      "lost": 5,
+      "played": 14,
+      "points": 19,
+      "won": 5
+    },
+    {
       "club": "Everton",
-      "drawn": 5,
-      "ga": 17,
+      "drawn": 6,
+      "ga": 19,
       "gd": -3,
-      "gf": 14,
+      "gf": 16,
       "lost": 4,
-      "played": 13,
-      "points": 17,
+      "played": 14,
+      "points": 18,
       "won": 4
     },
     {
@@ -3523,13 +3589,13 @@
     },
     {
       "club": "Fulham",
-      "drawn": 6,
-      "ga": 16,
+      "drawn": 7,
+      "ga": 18,
       "gd": -3,
-      "gf": 13,
+      "gf": 15,
       "lost": 5,
-      "played": 13,
-      "points": 12,
+      "played": 14,
+      "points": 13,
       "won": 2
     },
     {
@@ -3544,6 +3610,17 @@
       "won": 3
     },
     {
+      "club": "Sunderland",
+      "drawn": 3,
+      "ga": 21,
+      "gd": -11,
+      "gf": 10,
+      "lost": 8,
+      "played": 14,
+      "points": 12,
+      "won": 3
+    },
+    {
       "club": "Manchester United",
       "drawn": 5,
       "ga": 30,
@@ -3552,17 +3629,6 @@
       "lost": 7,
       "played": 14,
       "points": 11,
-      "won": 2
-    },
-    {
-      "club": "Sunderland",
-      "drawn": 3,
-      "ga": 21,
-      "gd": -12,
-      "gf": 9,
-      "lost": 8,
-      "played": 13,
-      "points": 9,
       "won": 2
     },
     {
