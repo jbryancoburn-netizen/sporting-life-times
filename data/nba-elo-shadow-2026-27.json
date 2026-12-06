@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 328,
+  "games_played": 329,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -54,20 +54,20 @@
       "difference_from_live": -34.791
     },
     {
-      "team": "POR",
-      "elo": 1595.678,
-      "games": 22,
-      "forecast_prior": 1520.0812500000002,
-      "live_elo": 1604.393,
-      "difference_from_live": -8.715
+      "team": "MEM",
+      "elo": 1593.104,
+      "games": 24,
+      "forecast_prior": 1322.1195,
+      "live_elo": 1518.816,
+      "difference_from_live": 74.288
     },
     {
-      "team": "MEM",
-      "elo": 1576.511,
+      "team": "POR",
+      "elo": 1579.085,
       "games": 23,
-      "forecast_prior": 1322.1195,
-      "live_elo": 1498.084,
-      "difference_from_live": 78.427
+      "forecast_prior": 1520.0812500000002,
+      "live_elo": 1583.661,
+      "difference_from_live": -4.576
     },
     {
       "team": "MIA",
@@ -5830,6 +5830,23 @@
       "home_elo_change": -15.32904355717292,
       "home_after": 1561.4215926986187,
       "away_after": 1604.3591599394697
+    },
+    {
+      "id": "espn-nba-401909453",
+      "date": "2026-12-06T03:00:00.000Z",
+      "home": "POR",
+      "away": "MEM",
+      "home_score": 88,
+      "away_score": 102,
+      "home_before": 1595.6784000214104,
+      "away_before": 1576.5106099118102,
+      "home_win_probability": 0.5843355774913721,
+      "forecast_home_win_probability": 0.6390908322331171,
+      "forecast_prior_weight_home": 0.234375,
+      "forecast_prior_weight_away": 0.22727272727272727,
+      "home_elo_change": -16.593484303404217,
+      "home_after": 1579.0849157180062,
+      "away_after": 1593.1040942152144
     }
   ]
 }
