@@ -39,9 +39,27 @@ test('championship finals are scoreboard results, never the regular-season leade
  assert.deepEqual(C.paths,[[1,8,9],[4,5,12],[2,7,10],[3,6,11]]);
 });
 
-test('baseline is the penultimate committee poll, and confirmed team-level opt-outs are recorded',()=>{
- assert.equal(C.committeePoll(snapshot).day,'2026-12-01');
- assert.equal(C.committeePoll(snapshot).final,false);
+test('selection-day committee poll is final, and verified opt-outs remain recorded',()=>{
+ assert.equal(C.committeePoll(snapshot).day,'2026-12-06');
+ const now=Date.now; Date.now=()=>Date.parse('2026-12-06T22:00:00Z');
+ try { assert.equal(C.committeePoll(snapshot).final,true); } finally { Date.now=now; }
  assert.equal(C.committeePoll({...snapshot,rankings:[{...snapshot.rankings[0],type:'ap'}]}),null);
  assert.deepEqual(C.selectionData(snapshot).optOuts,['194','130']);
+});
+
+test('official 2026 field, first-round pairings and quarterfinal paths match Selection Day',()=>{
+ const {rows}=C.committeePoll(snapshot);
+ const fieldCandidates=rows.map(r=>R(r.team.id,r.conference,r.current)).concat(R('68','Pac-12'));
+ const titleResults=C.titleGames(new Map(snapshot.championshipFinals.map(e=>[e.id,e])));
+ const picks=new Map([...titleResults].map(([c,r])=>[c,{...r,id:r.winner}]));
+ const assignments=C.selectionData(snapshot);
+ const official=C.selectField(fieldCandidates,picks,{final:true,officialOrder:assignments.seedOrder});
+ const names=official.field.map(t=>rows.find(r=>r.team.id===t.id)?.team.location||'Boise State');
+ assert.deepEqual(names,['Georgia','Utah','Notre Dame','Wake Forest','Texas','Tennessee','Miami','BYU','Indiana','Texas Tech','Iowa','Boise State']);
+ assert.deepEqual(C.paths.map(([bye,host,away])=>[names[away-1],names[host-1],names[bye-1],assignments.quarters[bye-1]]),[
+  ['Indiana','BYU','Georgia','Peach Bowl'],['Boise State','Texas','Wake Forest','Rose Bowl'],
+  ['Texas Tech','Miami','Utah','Fiesta Bowl'],['Iowa','Tennessee','Notre Dame','Cotton Bowl'],
+ ]);
+ assert.equal(assignments.semi,'Orange Bowl');
+ assert.equal(assignments.first[8][0],'LaVell Edwards Stadium');
 });
