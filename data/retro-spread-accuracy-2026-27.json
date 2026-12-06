@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-06T08:30:15+00:00",
+  "updated_at_utc": "2026-12-06T18:48:24+00:00",
   "archived_predictions": 1020,
-  "pending_finals": 133,
+  "pending_finals": 132,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -25,11 +25,11 @@
     "espn:401929280"
   ],
   "summary": {
-    "games": 870,
-    "correct_winners": 609,
-    "winner_accuracy": 0.7,
-    "margin_mae": 12.1575,
-    "brier": 0.19749
+    "games": 871,
+    "correct_winners": 610,
+    "winner_accuracy": 0.70034,
+    "margin_mae": 12.1544,
+    "brier": 0.197265
   },
   "by_date": {
     "2026-11-06": {
@@ -192,6 +192,13 @@
       "winner_accuracy": 0.67857,
       "margin_mae": 10.6696,
       "brier": 0.217379
+    },
+    "2026-12-06": {
+      "games": 1,
+      "correct_winners": 1,
+      "winner_accuracy": 1.0,
+      "margin_mae": 9.5,
+      "brier": 0.001889
     }
   },
   "coverage_by_date": {
@@ -404,6 +411,12 @@
       "scored": 112,
       "missing": 1,
       "coverage": 0.99115
+    },
+    "2026-12-06": {
+      "verified_finals": 1,
+      "scored": 1,
+      "missing": 0,
+      "coverage": 1.0
     }
   },
   "games": [
@@ -12584,6 +12597,20 @@
       "predicted_home_win_probability": 0.695074,
       "winner_correct": true,
       "brier": 0.09297987,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-03T15:39:43.742450+00:00"
+    },
+    {
+      "date": "2026-12-06",
+      "id": "espn:401906776",
+      "home_id": "ncaa:609734",
+      "away_id": "ncaa:609564",
+      "predicted_home_margin": 30.5,
+      "actual_home_margin": 40,
+      "absolute_margin_error": 9.5,
+      "predicted_home_win_probability": 0.956534,
+      "winner_correct": true,
+      "brier": 0.00188929,
       "forecast_model": "retro-central-elo-uncapped-v2",
       "captured_at_utc": "2026-12-03T15:39:43.742450+00:00"
     }
