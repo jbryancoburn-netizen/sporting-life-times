@@ -4,23 +4,23 @@
   "model": "retro-wider-margin-120-140-v1",
   "status": "SHADOW_ONLY",
   "summary": {
-    "games": 673,
+    "games": 674,
     "baseline": {
-      "spread_mae": 11.3982,
-      "home_score_mae": 9.0267,
-      "away_score_mae": 9.3581,
-      "team_score_mae": 9.1924,
-      "total_mae": 13.9421
+      "spread_mae": 11.3939,
+      "home_score_mae": 9.0163,
+      "away_score_mae": 9.3605,
+      "team_score_mae": 9.1884,
+      "total_mae": 13.9407
     },
     "wider_margin": {
-      "spread_mae": 12.1924,
-      "home_score_mae": 9.2273,
-      "away_score_mae": 9.6909,
-      "team_score_mae": 9.4591,
-      "total_mae": 13.9316
+      "spread_mae": 12.1773,
+      "home_score_mae": 9.2255,
+      "away_score_mae": 9.6855,
+      "team_score_mae": 9.4555,
+      "total_mae": 13.9318
     }
   },
-  "pending": 36,
+  "pending": 35,
   "excluded": 34,
   "by_date": {
     "2026-11-17": {
@@ -293,6 +293,23 @@
         "away_score_mae": 9.3304,
         "team_score_mae": 9.2589,
         "total_mae": 13.5357
+      }
+    },
+    "2026-12-06": {
+      "games": 1,
+      "baseline": {
+        "spread_mae": 8.5,
+        "home_score_mae": 2,
+        "away_score_mae": 11,
+        "team_score_mae": 6.5,
+        "total_mae": 13
+      },
+      "wider_margin": {
+        "spread_mae": 2,
+        "home_score_mae": 8,
+        "away_score_mae": 6,
+        "team_score_mae": 7,
+        "total_mae": 14
       }
     }
   },
@@ -28548,6 +28565,27 @@
       },
       "actual_home": 75,
       "actual_away": 65
+    },
+    {
+      "id": "espn:401906776",
+      "date": "2026-12-06",
+      "home_id": "ncaa:609734",
+      "away_id": "ncaa:609564",
+      "captured_at_utc": "2026-12-06T10:46:25.976Z",
+      "tipoff_at_utc": "2026-12-06T17:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": 31.5,
+        "home": 89,
+        "away": 58
+      },
+      "wider_margin": {
+        "margin": 42,
+        "home": 95,
+        "away": 53
+      },
+      "actual_home": 87,
+      "actual_away": 47
     }
   ]
 }
