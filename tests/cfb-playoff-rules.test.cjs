@@ -39,9 +39,9 @@ test('championship finals are scoreboard results, never the regular-season leade
  assert.deepEqual(C.paths,[[1,8,9],[4,5,12],[2,7,10],[3,6,11]]);
 });
 
-test('baseline is the penultimate committee poll, and Ohio State is a verified team-level opt-out',()=>{
+test('baseline is the penultimate committee poll, and confirmed team-level opt-outs are recorded',()=>{
  assert.equal(C.committeePoll(snapshot).day,'2026-12-01');
  assert.equal(C.committeePoll(snapshot).final,false);
  assert.equal(C.committeePoll({...snapshot,rankings:[{...snapshot.rankings[0],type:'ap'}]}),null);
- assert.deepEqual(C.selectionData(snapshot).optOuts,['194']);
+ assert.deepEqual(C.selectionData(snapshot).optOuts,['194','130']);
 });
