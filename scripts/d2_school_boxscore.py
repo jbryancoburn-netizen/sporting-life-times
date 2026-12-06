@@ -84,7 +84,8 @@ def parse_school_boxscore(html,game,source,gender):
         soup=BeautifulSoup(html,"html.parser")
         title=soup.title.get_text(" ",strip=True) if soup.title else ""
         sport={"men":"Men's Basketball","women":"Women's Basketball"}[gender]
-        if not title.casefold().startswith(sport.casefold()+" ") or "box score" not in title.casefold():
+        alternate={"men":"Basketball (Men's)", "women":"Basketball (Women's)"}[gender]
+        if not title.casefold().startswith((sport.casefold()+" ", alternate.casefold()+" ")) or "box score" not in title.casefold():
             return None
         stamp=re.search(r"\bon (\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\s+-",title)
         if not stamp:return None

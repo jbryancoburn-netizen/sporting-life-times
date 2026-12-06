@@ -267,7 +267,12 @@ def collect(payload, crosswalk, old, today, *, fetch=get_box, budget=100, durati
     results=Counter()
     attempts=0
     deadline=time.monotonic()+duration
-    for g in sorted(finals,key=lambda g:(g["date"],g["id"]),reverse=True):
+    def priority(g):
+        # Use the request budget on missing team boxes before retrying a
+        # verified box that only lacks some player rows.
+        have_team_box=archive_matches(old.get(g["id"]),g,contest_id(g))
+        return (not have_team_box,g["id"] in school_sources,g["date"],g["id"])
+    for g in sorted(finals,key=priority,reverse=True):
         gid,cid=g["id"],contest_id(g)
         prior=old.get(gid)
         if archive_matches(prior,g,cid):
@@ -292,14 +297,14 @@ def collect(payload, crosswalk, old, today, *, fetch=get_box, budget=100, durati
                 if full_players(candidate) or not cid:
                     continue
             if not cid:
-                results["official_school_box_not_reconciled"]+=1
+                if gid not in boxes:results["official_school_box_not_reconciled"]+=1
                 continue
         slugs=[official_slugs.get(g[side]) for side in ("away","home")]
         if not cid:
-            results["missing_contest_id"]+=1
+            if gid not in boxes:results["missing_contest_id"]+=1
             continue
         if source_counts[cid]!=1 or any(not slug or slug_counts[slug]!=1 for slug in slugs):
-            results["unresolved_identity"]+=1
+            if gid not in boxes:results["unresolved_identity"]+=1
             continue
         signature=[cid,g["away_score"],g["home_score"],g["away"],g["home"],slugs,bool(g.get("neutral"))]
         retry=old_attempts.get(gid)
@@ -313,7 +318,7 @@ def collect(payload, crosswalk, old, today, *, fetch=get_box, budget=100, durati
             except (ValueError,TypeError,KeyError):
                 pass
         if attempts>=budget or time.monotonic()>=deadline:
-            results["not_yet_checked"]+=1
+            if gid not in boxes:results["not_yet_checked"]+=1
             continue
         attempts+=1
         not_found=False
@@ -326,17 +331,17 @@ def collect(payload, crosswalk, old, today, *, fetch=get_box, budget=100, durati
             elif exc.code==429:
                 # Stop on rate limiting / upstream trouble. A transient
                 # failure is never cached as a game with no official box.
-                results["upstream_retry"]+=1
+                if gid not in boxes:results["upstream_retry"]+=1
                 budget=attempts
                 continue
             else:
-                results["upstream_retry"]+=1
+                if gid not in boxes:results["upstream_retry"]+=1
                 continue
         except FileNotFoundError:
-            results["not_yet_checked"]+=1
+            if gid not in boxes:results["not_yet_checked"]+=1
             continue
         except (OSError,ValueError):
-            results["upstream_retry"]+=1
+            if gid not in boxes:results["upstream_retry"]+=1
             continue
         finally:
             if fetch is get_box:
@@ -417,6 +422,7 @@ def main():
     parser.add_argument("--data",type=Path,default=Path(__file__).resolve().parents[1]/"data")
     parser.add_argument("--raw-cache",type=Path,help="Replay locally acquired raw NCAA responses without network requests")
     parser.add_argument("--budget",type=int,default=100)
+    parser.add_argument("--conference-fallback",action="store_true")
     parser.add_argument("--duration",type=int,default=155)
     args=parser.parse_args()
     crosswalk=json.loads((args.data/"d2-ncaa-identity-aliases-2026-27.json").read_text())
@@ -425,7 +431,8 @@ def main():
     for gender in SPORT:
         coverage,ratings=publish_boxscores(args.data/f"d2-{gender}-{SEASON}.json",crosswalk,
             dt.datetime.now(ZoneInfo("America/New_York")),budget=args.budget,duration=args.duration,
-            fetch=cached if args.raw_cache else get_box)
+            fetch=cached if args.raw_cache else get_box,
+            conference_fallback=args.conference_fallback and args.raw_cache is None)
         print(gender,json.dumps(coverage),ratings["rated_teams"],"rated teams; national ranks:",ratings["national_ranks"])
 
 

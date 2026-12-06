@@ -274,6 +274,11 @@ def game_record(c,away,home,date,status,away_score,home_score,away_win,home_win,
         "away_score":away_score,"home_score":home_score,"status":status,"start_time":display_et_time(c.get("startTime")),
         "network":c.get("broadcasterName") or c.get("network") or "",
         "source_url":url,"venue":"","neutral":any(c.get(k) is True for k in ("neutralSite","isNeutralSite","isNeutral")),"elo_eligible":eligible}
+    if status=="live":
+        # NCAA uses currentPeriod/contestClock; do not guess a missing half or clock.
+        for field,value in (("period",c.get("currentPeriod")),("clock",c.get("contestClock"))):
+            if isinstance(value,str) and value.strip():
+                game[field]=value.strip()
     return game,away,home
 
 def seed_directory(gender):
@@ -822,6 +827,77 @@ def resolve_dii_team_id(source_team,lookup):
         if len(result)>1:return None
     return None
 
+# PSAC schedules Lackawanna during its membership application. The
+# conference explicitly excludes these games from its standings and DII credit.
+LACKAWANNA_ID="lackawanna-college"
+LACKAWANNA_POLICY="https://psacsports.org/sports/2026/7/10/GEN_0710264525.aspx"
+
+
+def apply_psac_guest(teams):
+    guest=teams.setdefault(LACKAWANNA_ID,{"id":LACKAWANNA_ID,"slug":"",
+        "name":"Lackawanna College","city":"Scranton","conference":"PSAC",
+        "source":LACKAWANNA_POLICY})
+    guest.update(d2_confirmed=False,not_eligible_for_dii_elo=True,
+        membership_status="PSAC scheduling partner; not a DII member",
+        membership_source=LACKAWANNA_POLICY,
+        membership_note="Regular-season games count toward school overall records, not PSAC standings or DII RETRO.")
+
+
+def resolve_psac_guest(contest, aa, hh, away, home, teams):
+    if not str(contest.get("source_provider","")).startswith("NCAA "):
+        return aa,hh
+    # Include the named guest against a confirmed DII school, including
+    # nonconference opponents such as Queens (NY). Do not turn unresolved
+    # NCAA or ESPN names into new DII school identities.
+    def is_partner(ident):
+        t=teams.get(ident,{})
+        return t.get("d2_confirmed") is True and not t.get("not_eligible_for_dii_elo")
+    def is_guest(t):
+        return normalize_school_name(t.get("name")) in ("lackawanna","lackawannacollege")
+    if not aa and is_partner(hh) and is_guest(away):aa=LACKAWANNA_ID
+    if not hh and is_partner(aa) and is_guest(home):hh=LACKAWANNA_ID
+    return aa,hh
+
+
+def apply_psac_guest_finals(gender, games, teams, today, evidence):
+    """Restore school-box-verified guest finals beyond the rapid lookback."""
+    count = 0
+    for ident, source in evidence.get(gender, {}).items():
+        row = source.get("guest_final")
+        if not row:
+            continue
+        day, away, home, sa, sh = (row[k] for k in ("date", "away", "home", "away_score", "home_score"))
+        pair = {away, home}
+        partner = teams.get(next(iter(pair - {LACKAWANNA_ID}), ""), {})
+        if (not re.fullmatch(r"[0-9]{7}", ident) or len(pair) != 2 or LACKAWANNA_ID not in pair
+                or partner.get("d2_confirmed") is not True or partner.get("not_eligible_for_dii_elo")
+                or not re.fullmatch(r"2026-[0-9]{2}-[0-9]{2}", day) or day > today.isoformat()
+                or not all(type(x) is int and x >= 0 for x in (sa, sh)) or sa == sh
+                or not all(source_url.startswith("https://") for source_url in
+                           (source.get("url", ""), row.get("venue_source_url", "")))):
+            continue
+        matches = [(key, game) for key, game in games.items() if game.get("date") == day
+                   and {game.get("away"), game.get("home")} == pair]
+        bound = [(key, game) for key, game in games.items() if ident in (key, game.get("ncaa_id"))]
+        if len(matches) > 1 or any(key not in {k for k, _ in matches} for key, _ in bound):
+            continue
+        old = matches[0][1] if matches else None
+        scores = {away: sa, home: sh}
+        if old and old.get("status") == "final" and any(
+                old.get(side+"_score") != scores[old[side]] for side in ("away", "home")):
+            continue
+        if not old or old.get("status") != "final":
+            merge_ncaa_contest(games, {"id": ident, "date": day, "status": "final",
+                "away_score": sa, "home_score": sh, "neutral": False,
+                "source": "official NCAA and school athletics", "source_url": source["url"]}, away, home)
+            count += 1
+        game = old if old is not None else games[ident]
+        game.setdefault("ncaa_id", ident)
+        if not game.get("venue"):
+            game.update(venue=row["venue"], venue_source_url=row["venue_source_url"])
+    return count
+
+
 def merge_ncaa_contest(games,contest,away_id,home_id):
     """Merge NCAA events without double-counting organizer-confirmed games."""
     new={**contest,"away":away_id,"home":home_id,"elo_eligible":True,
@@ -842,6 +918,11 @@ def merge_ncaa_contest(games,contest,away_id,home_id):
     old=games[match]
     if old.get("status")=="final" and new["status"]!="final":
         return "kept_verified_final"
+    if old.get("status")=="live" and new["status"] in ("scheduled","unverified"):
+        # A secondary pregame listing cannot roll back an active scoreboard.
+        # Preserve metadata below only for real scoreboard updates.
+        return "kept_live"
+
     provider_key=("espn_id" if contest.get("source_provider")=="ESPN Division II scoreboard"
                   else "ncaa_id")
     if old.get("status")=="final" and new["status"]=="final":
@@ -860,6 +941,11 @@ def merge_ncaa_contest(games,contest,away_id,home_id):
     old.update({"status":new["status"],"away_score":new["away_score"] if old["away"]==away_id else new["home_score"],
                 "home_score":new["home_score"] if old["home"]==home_id else new["away_score"],
                 "elo_eligible":True,"verified":bool(old.get("verified")) or new["verified"]})
+    if new["status"]=="live":
+        for field in ("period","clock"):
+            if new.get(field):old[field]=new[field]
+    elif new["status"]=="final":
+        for field in ("period","clock"):old.pop(field,None)
     old[provider_key]=new["id"]
     if new.get("network") and not old.get("network"):
         old["network"]=new["network"]
@@ -1545,6 +1631,9 @@ def enforce_dii_elo_member_gate(games, teams):
         if game.get("elo_eligible") is not False:
             changed += 1
         game["elo_eligible"] = False
+        if LACKAWANNA_ID in excluded:
+            game["conference_game"]=False
+            game["nonmember_opponent"]=True
         game["elo_exclusion_reason"] = (
             "At least one participant is not competing as NCAA DII in 2026-27")
         game["elo_exclusion_source"] = next(
@@ -1586,6 +1675,7 @@ def update(gender, bootstrap=False, live=False):
         if "site.api.espn.com" in team.get("color_source","") and "group=51" in team.get("color_source",""):
             for field in ("primary","secondary","color_source","color_provenance","espn_id"):
                 team.pop(field,None)
+    apply_psac_guest(teams)
     membership_quality=apply_membership_notes(gender,teams)
     verified_identities=apply_published_ncaa_identities(gender,teams)
     # Re-run the historical backfill even if the same crosswalk was
@@ -1687,7 +1777,7 @@ def update(gender, bootstrap=False, live=False):
     successful=0;errors=[];source_counts={}
     dates_with_ncaa_finals=0; added_finals=0; upgraded_finals=0
     ingestion={"added":0,"updated":0,"kept_verified_final":0,
-               "confirmed_duplicate":0,"score_conflict":0,"unmatched_identity":0}
+               "confirmed_duplicate":0,"score_conflict":0,"unmatched_identity":0,"kept_live":0}
     identity=build_dii_team_lookup(teams)
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks={pool.submit(fetch_day,gender,day):day for day in days}
@@ -1701,6 +1791,7 @@ def update(gender, bootstrap=False, live=False):
                 g,away_source,home_source=item
                 aa=resolve_dii_team_id(away_source,identity)
                 hh=resolve_dii_team_id(home_source,identity)
+                aa,hh=resolve_psac_guest(g,aa,hh,away_source,home_source,teams)
                 if not aa or not hh:
                     # Cross-division/unknown teams belong in an opponent
                     # ledger, not silently added as NCAA DII programs.
@@ -1923,6 +2014,10 @@ def update(gender, bootstrap=False, live=False):
         from d2_mec_men_official import enrich_mec_men
         if not rapid or not mec_men_quality or mec_men_quality.get("status")!="MEC 2026-27 exact two-university men's fixtures verified":
             mec_men_quality=enrich_mec_men(games,teams,today)
+    guest_source_file=DATA/"d2-boxscore-sources-2026-27.json"
+    guest_evidence=json.loads(guest_source_file.read_text()) if guest_source_file.exists() else {}
+    if guest_evidence.get("season")==SEASON:
+        apply_psac_guest_finals(gender, games, teams, today, guest_evidence)
     tournament_date_aliases=reconcile_verified_tournament_date_aliases(
         gender,games,tournament.get("ncaa_cross_date_aliases",[]))
     enforce_dii_elo_member_gate(games, teams)
@@ -2117,11 +2212,13 @@ def main():
     flags=parser.add_mutually_exclusive_group()
     flags.add_argument("--bootstrap",action="store_true",help="Full 180-day season source scan")
     flags.add_argument("--live",action="store_true",help="Lean game-day refresh, two days back and ahead")
+    parser.add_argument("--scores-only",action="store_true",help="Publish source-validated score data without historical enrichment")
     parser.add_argument("--boxscore-backfill",action="store_true",help="Larger one-time bounded season box-score scan")
     args=parser.parse_args()
     crosswalk=json.loads((DATA/"d2-ncaa-identity-aliases-2026-27.json").read_text())
     for gender in ("men","women"):
         update(gender,bootstrap=args.bootstrap,live=args.live)
+        if args.scores_only:continue
         path=DATA/f"d2-{gender}-{SEASON}.json"
         try:
             coverage,report=publish_boxscores(path,crosswalk,dt.datetime.now(ZoneInfo("America/New_York")),

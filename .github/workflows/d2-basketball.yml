@@ -9,6 +9,8 @@ on:
       - 'd2-*-basketball.html'
       - 'd2-team.html'
       - 'scripts/build_d2_basketball.py'
+      - 'scripts/commit_d2_publication.sh'
+      - 'tests/test_d2_score_delivery.py'
       - 'scripts/d2_verified_boxscores.py'
       - 'scripts/build_d2_player_pages.py'
       - 'scripts/d2_player_photos.py'
@@ -87,14 +89,18 @@ on:
       - 'data/d2-logo-artwork-palette-2026.json'
   schedule:
     - cron: '11 7 * * *' # daily wider source-health check
-    - cron: '7,37 0-6,15-23 * * *' # lean game-day refresh twice an hour
+    - cron: '7,37 0-6,15-23 * * *' # game scores plus bounded archive batches
+    - cron: '17,27,47,57 0-6,15-23 * * *' # additional scores-only polls
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: d2-basketball-data-refresh
   cancel-in-progress: false
 jobs:
   refresh:
+    env:
+      SCORE_ONLY_CRON: '17,27,47,57 0-6,15-23 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -122,18 +128,36 @@ jobs:
       - name: Bootstrap entire 2026-27 schedule or refresh recent NCAA games
         run: |
           if ! test -s data/d2-men-2026-27.json || ! python -c "import json; d=json.load(open('data/d2-men-2026-27.json')); assert d.get('quality',{}).get('full_season_scan',{}).get('completed')"; then
-            python scripts/build_d2_basketball.py --bootstrap
+            python scripts/build_d2_basketball.py --bootstrap --scores-only
           elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "11 7 * * *" ]; then
-            python scripts/build_d2_basketball.py
-          elif ! test -d data/d2-boxscores/men || ! test -d data/d2-boxscores/women; then
-            python scripts/build_d2_basketball.py --live --boxscore-backfill
+            python scripts/build_d2_basketball.py --scores-only
           else
-            python scripts/build_d2_basketball.py --live
+            python scripts/build_d2_basketball.py --live --scores-only
           fi
       - name: Validate newly collected scoreboards before publication
         run: |
           python scripts/audit_d2_publication.py --strict
           node --test tests/d2-basketball.test.cjs
+      - name: Commit verified game scores before researching the archive
+        id: scores
+        run: bash scripts/commit_d2_publication.sh scores
+      - name: Publish live scores without waiting for box scores or players
+        if: steps.scores.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-newspaper.yml --ref main
+      - name: Backfill verified boxes independently of the score commit
+        if: github.event_name != 'schedule' || github.event.schedule != env.SCORE_ONLY_CRON
+        run: |
+          if ! test -d data/d2-boxscores/men || ! test -d data/d2-boxscores/women; then
+            python scripts/d2_verified_boxscores.py --budget 1200 --duration 850 --conference-fallback
+          elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "11 7 * * *" ]; then
+            python scripts/d2_verified_boxscores.py --budget 580 --duration 650 --conference-fallback
+          else
+            python scripts/d2_verified_boxscores.py --budget 180 --duration 155
+          fi
+          python scripts/audit_d2_publication.py --strict
       - name: Refresh verified official DII roster and portrait references
         if: github.event_name == 'schedule' && github.event.schedule == '11 7 * * *'
         continue-on-error: true
@@ -144,28 +168,9 @@ jobs:
           --output data/d2-player-photo-evidence-2026-27.json
           --retain-unavailable
       - name: Build DII player profiles from the published game archive and roster evidence
+        if: github.event_name != 'schedule' || github.event.schedule != env.SCORE_ONLY_CRON
         continue-on-error: true
         run: python scripts/build_d2_player_pages.py
-      - name: Commit verified DII-only data (never overwrite DI)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/d2-men-2026-27.json data/d2-women-2026-27.json data/d2-logo-artwork-palette-2026.json data/d2-publishing-audit.json
-          if test -d data/d2-boxscores; then git add -A -- data/d2-boxscores; fi
-          if test -d data/d2-players; then git add -A -- data/d2-players; fi
-          git add data/d2-player-photo-evidence-2026-27.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh verified DII men's and women's NCAA game ledgers"
-          for n in 1 2 3 4; do
-            if git push origin HEAD:main; then exit 0; fi
-            git fetch origin main
-            if ! GIT_EDITOR=true git rebase origin/main; then
-              # Preserve this freshly verified snapshot on collisions with
-              # another scheduled publisher; never force-push over its work.
-              git checkout --theirs -- data/d2-men-2026-27.json data/d2-women-2026-27.json data/d2-logo-artwork-palette-2026.json data/d2-publishing-audit.json
-              git add data/d2-men-2026-27.json data/d2-women-2026-27.json data/d2-logo-artwork-palette-2026.json data/d2-publishing-audit.json
-              GIT_EDITOR=true git rebase --continue || { git rebase --abort || true; exit 1; }
-            fi
-            sleep $((n * 2))
-          done
-          exit 1
+      - name: Commit verified DII-only archive and player data
+        if: github.event_name != 'schedule' || github.event.schedule != env.SCORE_ONLY_CRON
+        run: bash scripts/commit_d2_publication.sh archive

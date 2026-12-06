@@ -168,7 +168,7 @@ function ledgerGame(g,conferenceCard=false){
  const clock=String(g.clock||'').trim();
  const status=live?(clock&&!publishedStatus.includes(clock)?[clock,publishedStatus].filter(Boolean).join(' · '):publishedStatus)||'LIVE':
    final&&/^FINAL(?:\s*\/\s*OT|\s*\(OT\))?$/i.test(publishedStatus)?publishedStatus:final?'FINAL':'';
- const kind=isLeague(g)?'Conference game':g.neutral?'Neutral site':'';
+ const kind=g.nonmember_opponent?'Nonmember opponent · not rated':isLeague(g)?'Conference game':g.neutral?'Neutral site':'';
  const matchup=away.name+(g.neutral?' vs. ':' at ')+home.name;
  const scorebug=sb?.render({
    phase,gender,status,tipoff:g.start_time||'',network:g.network||'',
@@ -660,7 +660,7 @@ function renderTeam(d){
    const display=needsVerification?{...g,status:'unverified',away_score:null,home_score:null,pred_home_pct:null}:g;
    return '<div class="d2td-fixture"'+(result?' data-outcome="'+result+'" aria-label="'+(result==='win'?'Team win':'Team loss')+'"':'')+'>'+
     '<div class="d2td-fixture-context"><time datetime="'+esc(g.date)+'">'+esc(dateText(g.date))+'</time><span>'+esc(side(g))+'</span>'+
-    (isLeague(g)?'<span class="d2td-league-tag">Conference game</span>':'')+
+    (g.nonmember_opponent?'<span class="d2td-league-tag">Nonmember opponent · not rated</span>':isLeague(g)?'<span class="d2td-league-tag">Conference game</span>':'')+
     (g.exhibition?'<span class="d2td-exh-tag">Exhibition</span>':'')+
     (needsVerification?'<span>Result awaiting verification</span>':!g.exhibition&&g.status==='scheduled'&&g.date<today?'<span>Final not on file</span>':'')+'</div>'+
     ledgerGame(display)+'</div>';
@@ -765,7 +765,7 @@ function renderGame(d){
  const date=/^\d{4}-\d{2}-\d{2}$/.test(g.date)?new Date(g.date+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'}):g.date;
  const publishedStatus=g.status_detail||(/^(?:final|live|scheduled)$/i.test(g.status)?'':g.status);
  const chips=[
-   [date, 'Date'],[tipoff,'Tipoff'],[venue,'Venue'],[g.network,'TV'],[g.neutral?'Neutral site':isLeague(g)?'Conference game':'','Game type'],
+   [date, 'Date'],[tipoff,'Tipoff'],[venue,'Venue'],[g.network,'TV'],[g.nonmember_opponent?'Nonmember opponent · not rated':g.neutral?'Neutral site':isLeague(g)?'Conference game':'','Game type'],
    [g.tournament,'Event'],[publishedStatus&&phase==='upcoming'?publishedStatus:'','Game status']
   ].filter(([v])=>v).map(([v,k])=>'<span title="'+esc(k)+'">'+esc(v)+'</span>').join('');
  const box=window.SLTD2BoxScore?.slot(g,away,home,gender)||'';
