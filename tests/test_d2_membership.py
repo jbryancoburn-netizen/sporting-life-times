@@ -33,7 +33,16 @@ class MembershipTests(unittest.TestCase):
             self.assertEqual(candidates["the-university-of-texas-at-tyler"]["conference"],"LSC")
             self.assertEqual(candidates["university-of-texas-at-dallas"]["membership_source"],
                              "https://web3.ncaa.org/directory/orgDetail?id=23121")
-        self.assertEqual(len(women["teams"]),298)
+        # The public schedule directory also carries nonmember opponents.
+        # Adding a verified guest must not change the DII member count.
+        women_directory={t["id"]:t for t in women["teams"]}
+        self.assertEqual(sum(t.get("d2_confirmed") is True for t in women_directory.values()),297)
+        guest=women_directory["lackawanna-college"]
+        self.assertFalse(guest["d2_confirmed"])
+        self.assertTrue(guest["not_eligible_for_dii_elo"])
+        self.assertEqual(guest["membership_source"],builder.LACKAWANNA_POLICY)
+        lookup_women=builder.build_dii_team_lookup(women_directory)
+        self.assertIsNone(builder.resolve_dii_team_id({"name":"Lackawanna College"},lookup_women))
         lookup=builder.build_dii_team_lookup(candidates)
         self.assertIsNone(builder.resolve_dii_team_id({"name":"Texas Wesleyan University"},lookup))
         self.assertEqual(builder.resolve_dii_team_id({"name":"Adams State"},lookup),"adams-state")
