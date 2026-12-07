@@ -28,6 +28,7 @@ function build(gender,net,retro){
  const byTeam=new Map();
  if(net?.season!==season||net.source_url!==source(gender)||!Array.isArray(net.rankings)||!retro?.rankings)return {byTeam,asOf:null};
  const exact=new Map(retro.rankings.map(team=>[norm(team.team),team]));
+ const schoolNames=new Map(retro.rankings.map(team=>[String(team.team_id),team.team]));
  const byName=new Map();
  for(const row of net.rankings){
   const names=[row.team,...(aliases[norm(row.team)]||[])];
@@ -39,20 +40,26 @@ function build(gender,net,retro){
   if(!team||!Number.isInteger(row.rank)||row.rank<1)continue;
   const official=Array.isArray(row.quadrants)&&row.quadrants.length===4&&row.quadrants.every(v=>/^\d+-\d+$/.test(v));
   byTeam.set(String(team.team_id),{rank:row.rank,official,records:official?row.quadrants:null,
-   counts:Array.from({length:4},()=>[0,0]),classified:0,skipped:0});
+   counts:Array.from({length:4},()=>[0,0]),games:Array.from({length:4},()=>[]),classified:0,skipped:0});
  }
  for(const event of retro.events||[]){
   if(!event.date||event.date.slice(0,10)>net.as_of)continue;
-  const home=byTeam.get(String(event.home_id)),away=byTeam.get(String(event.away_id));
+  const homeId=String(event.home_id),awayId=String(event.away_id);
+  const home=byTeam.get(homeId),away=byTeam.get(awayId);
   const homeScore=event.home_score,awayScore=event.away_score;
   if(homeScore==null||awayScore==null||!Number.isFinite(Number(homeScore))||
      !Number.isFinite(Number(awayScore))||Number(homeScore)===Number(awayScore))continue;
   const homeWin=Number(homeScore)>Number(awayScore);
-  for(const [team,opp,venue,won] of [[home,away,'home',homeWin],[away,home,'away',!homeWin]]){
-   if(!team||team.official)continue;
+  for(const [team,opp,opponentId,venue,won,points,allowed] of [
+   [home,away,awayId,'home',homeWin,homeScore,awayScore],
+   [away,home,homeId,'away',!homeWin,awayScore,homeScore]
+  ]){
+   if(!team)continue;
    const q=event.site_verified===true?quadrant(gender,opp?.rank,event.neutral===true?'neutral':venue):null;
    if(q===null){team.skipped++;continue;}
    team.counts[q-1][won?0:1]++;
+   team.games[q-1].push({name:schoolNames.get(opponentId),rank:opp.rank,venue:event.neutral?'neutral':venue,
+    date:event.date.slice(0,10),won,points,allowed});
    team.classified++;
   }
  }
@@ -83,10 +90,48 @@ function badges(gender,team){
  }
  return group;
 }
-function records(team){
+function quadrantRecord(team,index,value){
+ const label='Q'+(index+1)+' '+value;
+ const wrap=node('div','','cbb-net-record');
+ const button=node('button',label,'cbb-net-q'+(index+1));
+ button.type='button';
+ const popup=node('div','','cbb-net-record-games');
+ popup.id='net-quadrant-games-'+(index+1);
+ button.setAttribute('aria-controls',popup.id);
+ button.setAttribute('aria-expanded','false');
+ button.setAttribute('aria-label',label+' · See opponents');
+ button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true')));
+ wrap.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+   button.setAttribute('aria-expanded','false');
+   wrap.classList.add('cbb-net-record--dismissed');
+  }
+ });
+ wrap.addEventListener('pointerleave',()=>wrap.classList.remove('cbb-net-record--dismissed'));
+ button.addEventListener('click',()=>wrap.classList.remove('cbb-net-record--dismissed'));
+ for(const [heading,won] of [['Wins',true],['Losses',false]]){
+  const games=team.games[index].filter(game=>game.won===won).sort((a,b)=>b.date.localeCompare(a.date));
+  popup.append(node('strong',heading));
+  if(!games.length)popup.append(node('p','No verified '+heading.toLowerCase()+' listed.'));
+  else{
+   const list=node('ul');
+   for(const game of games){
+    const site={home:'vs.',neutral:'vs. (N)',away:'at'}[game.venue];
+    list.append(node('li',site+' '+game.name+' · NET #'+game.rank+' · '+game.points+'–'+game.allowed+' · '+game.date));
+   }
+   popup.append(list);
+  }
+ }
+ const verified=team.counts[index].join('-');
+ if(team.official&&team.records[index]!==verified)popup.append(node('p','The verified game list may be incomplete for this NCAA record.','cbb-net-note'));
+ wrap.append(button,popup);
+ return wrap;
+}
+function records(team,interactive=false){
  const group=node('div','','cbb-net-badges');
  const values=team.records||(team.classified?team.counts.map(pair=>pair.join('–')):[]);
- for(let i=0;i<4;i++)group.append(node('span','Q'+(i+1)+' '+(values[i]||'—'),'cbb-net-q'+(i+1)));
+ for(let i=0;i<4;i++)group.append(interactive?quadrantRecord(team,i,values[i]||'—'):
+  node('span','Q'+(i+1)+' '+(values[i]||'—'),'cbb-net-q'+(i+1)));
  return group;
 }
 function detail(team){
@@ -124,7 +169,7 @@ async function render(gender,retro,root=document){
   host.dataset.netRendered='true';
   const team=snapshot.byTeam.get(host.dataset.netResume);
   if(!team){if(host.dataset.netResume)host.append(node('small','NET not available','cbb-net-note'));continue;}
-  host.append(badges(gender,team),records(team),node('small',detail(team)+(' · through '+snapshot.asOf),'cbb-net-note'));
+  host.append(badges(gender,team),records(team,host.id==='team-net-resume'),node('small',detail(team)+(' · through '+snapshot.asOf),'cbb-net-note'));
  }
 }
 function monitorScheduleQuadrants(gender,snapshot){
