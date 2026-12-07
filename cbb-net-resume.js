@@ -127,6 +127,44 @@ async function render(gender,retro,root=document){
   host.append(badges(gender,team),records(team),node('small',detail(team)+(' · through '+snapshot.asOf),'cbb-net-note'));
  }
 }
+function monitorScheduleQuadrants(gender,snapshot){
+ const scheduleRows='tr[data-sched-opponent][data-game-site]';
+ function paint(){
+  for(const row of document.querySelectorAll(scheduleRows)){
+   const cell=row.querySelector('.sched-date-cell');
+   if(!cell)continue;
+   const previous=cell.querySelector('[data-game-quadrant]');
+   const {schedOpponent,gameSite,calendarState,exhibition,forecastVenue}=row.dataset;
+   const opponent=snapshot.byTeam.get(schedOpponent);
+   const q=exhibition==='true'||calendarState==='canceled'||forecastVenue==='disputed'
+    ?null:quadrant(gender,opponent?.rank,gameSite);
+   if(q===null){
+    previous?.remove();
+    continue;
+   }
+   const label='Q'+q;
+   const title=label+' game · Opponent NET #'+opponent.rank+' · '+gameSite+
+    ' · NCAA NET through '+snapshot.asOf;
+   if(previous?.title===title)continue;
+   const badge=node('span',label,'cbb-net-schedule-badge cbb-net-q'+q);
+   badge.dataset.gameQuadrant=String(q);
+   badge.title=title;
+   badge.setAttribute('aria-label',title);
+   if(previous)previous.replaceWith(badge);
+   else cell.append(badge);
+  }
+ }
+ paint();
+ let pending=false;
+ const watcher=new MutationObserver(changes=>{
+  if(pending||!changes.some(change=>change.type==='attributes'||
+    Array.from(change.addedNodes).some(el=>el.nodeType===1&&(el.matches(scheduleRows)||el.querySelector(scheduleRows)))))return;
+  pending=true;
+  requestAnimationFrame(()=>{pending=false;paint();});
+ });
+ watcher.observe(document.body,{subtree:true,childList:true,attributes:true,
+  attributeFilter:['data-sched-opponent','data-game-site','data-calendar-state','data-exhibition','data-forecast-venue']});
+}
 async function teamPage(){
  const powerRules=document.getElementById('elo-net-rules');
  if(powerRules)powerRules.append(rules('men'));
@@ -142,6 +180,12 @@ async function teamPage(){
  }
  host.dataset.netResume=id;
  await render(gender);
+ const snapshot=await load(gender);
+ if(snapshot.asOf){
+  monitorScheduleQuadrants(gender,snapshot);
+  host.append(node('p','Schedule badges use the opponent’s NET through '+snapshot.asOf+
+   ' and the game location. Past games can move between quadrants as NET changes.','cbb-net-note'));
+ }
  host.append(rules(gender));
  const link=node('a','Official NCAA NET rankings');link.href=source(gender);host.append(link);
 }
