@@ -51,7 +51,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Bowdoin College (69) | verified_university | [Exact verified URL](https://athletics.bowdoin.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Brandeis University (73) | verified_university | [Exact verified URL](https://www.brandeisjudges.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Brevard College (30094) | verified_university | [Exact verified URL](https://www.bctornados.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
-| Bridgewater College (Virginia) (75) | verified_university | [Exact verified URL](https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
+| Bridgewater College (Virginia) (75) | verified_university | [Exact verified URL](https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Brooklyn College (79) | verified_university | [Exact verified URL](https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Buena Vista University (84) | verified_university | [Exact verified URL](https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Buffalo State, State University of New York (85) | verified_university | [Exact verified URL](https://www.buffalostateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 12 |
@@ -391,7 +391,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Whittier College (781) | verified_university | [Exact verified URL](https://www.wcpoets.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Whitworth University (1454) | verified_university | [Exact verified URL](https://www.whitworthpirates.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Widener University (783) | verified_university | [Exact verified URL](https://www.widenerpride.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
-| Wilkes University (784) | verified_university | [Exact verified URL](https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 19 |
+| Wilkes University (784) | verified_university | [Exact verified URL](https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 18 |
 | Willamette University (785) | verified_conference | [Exact verified URL](https://nwcsports.com/schedule.aspx?schedule=2480) | 19 |
 | William Paterson University of New Jersey (787) | verified_university | [Exact verified URL](https://www.wpupioneers.com/sports/mens-basketball/schedule?grid=true) | 16 |
 | William Peace University (17094) | verified_university | [Exact verified URL](https://www.gopeacepacers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
@@ -476,7 +476,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Buena Vista University (84) | verified_university | [Exact verified URL](https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |
 | Buffalo State, State University of New York (85) | verified_university | [Exact verified URL](https://www.buffalostateathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 13 |
 | Cairn University (1305) | verified_university | [Exact verified URL](https://www.cairnhighlanders.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 17 |
-| California Institute of Technology (89) | verified_university | [Exact verified URL](https://www.gocaltech.com/sports/womens-basketball/schedule/2026-27?grid=true) | 17 |
+| California Institute of Technology (89) | verified_university | [Exact verified URL](https://www.gocaltech.com/sports/womens-basketball/schedule/2026-27?grid=true) | 16 |
 | California Lutheran University (105) | verified_university | [Exact verified URL](https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true) | 19 |
 | Calvin University (114) | verified_university | [Exact verified URL](https://calvinknights.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
 | Capital University (117) | verified_university | [Exact verified URL](https://athletics.capital.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
@@ -816,7 +816,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Whittier College (781) | verified_university | [Exact verified URL](https://www.wcpoets.com/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Whitworth University (1454) | verified_university | [Exact verified URL](https://www.whitworthpirates.com/sports/womens-basketball/schedule/2026-27?grid=true) | 19 |
 | Widener University (783) | verified_university | [Exact verified URL](https://www.widenerpride.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
-| Wilkes University (784) | verified_university | [Exact verified URL](https://www.gowilkesu.com/sports/womens-basketball/schedule?grid=true) | 22 |
+| Wilkes University (784) | verified_university | [Exact verified URL](https://www.gowilkesu.com/sports/womens-basketball/schedule?grid=true) | 21 |
 | Willamette University (785) | verified_conference | [Exact verified URL](https://nwcsports.com/schedule.aspx?schedule=2511) | 19 |
 | William Paterson University of New Jersey (787) | verified_university | [Exact verified URL](https://www.wpupioneers.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 17 |
 | William Peace University (17094) | verified_university | [Exact verified URL](https://www.gopeacepacers.com/sports/womens-basketball/schedule/2026-27?grid=true) | 20 |
