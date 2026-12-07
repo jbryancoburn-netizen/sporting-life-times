@@ -19,6 +19,57 @@ const read = async path => {
  } catch { return null; }
 };
 const pending = new Map();
+const detailedId = value => {
+ const id = String(value || '').replace(/^espn:/, '');
+ return /^(?:ncaa:)?\d{1,12}$/.test(id) ? id : '';
+};
+const localTime = value => typeof value === 'string' && /T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/i.test(value) && Number.isFinite(Date.parse(value));
+const unconfirmedClock = value => /(?:^|[\W_])(?:TBA|TBD)(?=$|[\W_])|\b(?:to be (?:announced|determined)|unconfirmed)\b/i.test(value || '');
+function scheduledClock(game, scoreboard=false) {
+ const date = game.date || '';
+ if (!localTime(date)) return null;
+ const competition = game.competitions?.[0];
+ const status = game.status?.type || {};
+ const text = [status.name, status.description, status.detail, status.shortDetail].filter(Boolean).join(' ');
+ if (game.official_time_tba === true || unconfirmedClock(game.official_time) || unconfirmedClock(text) ||
+     [competition?.timeValid, competition?.dateValid, game.timeValid, game.dateValid].includes(false)) return null;
+ if (game.official_time_tba === false || game.official_tipoff_verified === true || competition?.timeValid === true ||
+     game.timeValid === true || /\b\d{1,2}:\d{2}\s*[AP]\.?M\.?\b/i.test(text)) return date;
+ // An unqualified provider timestamp is usable only outside the feed's date-only placeholders.
+ // School-only synthetic rows may use noon as a sentinel; require explicit confirmation.
+ if (scoreboard || !detailedId(game.id) || !date.endsWith('Z') ||
+     /T(?:00:00|04:00|05:00)(?::00(?:\.0+)?)?Z$/i.test(date)) return null;
+ return date;
+}
+function espnMatch(events, date, away, home) {
+ if (!/^\d+$/.test(away || '') || !/^\d+$/.test(home || '') || away === home) return null;
+ const matches = (events || []).filter(event => {
+  if (!/^\d+$/.test(String(event.id || '')) || !localTime(event.date) || dayOf(event.date) !== date || excluded(event)) return false;
+  const sides = event.competitions?.[0]?.competitors;
+  return sides?.length === 2 && sides.some(t => t.homeAway === 'away' && String(t.team?.id ?? t.id) === away) &&
+    sides.some(t => t.homeAway === 'home' && String(t.team?.id ?? t.id) === home);
+ });
+ return matches.length === 1 ? matches[0] : null;
+}
+const dateBoards = new Map();
+function scoreboardFor(gender, date) {
+ const key = gender + ':' + date;
+ if (!dateBoards.has(key)) {
+  const sport = gender === 'women' ? 'womens-college-basketball' : 'mens-college-basketball';
+  const params = new URLSearchParams({groups:'50',limit:'365',dates:date.replaceAll('-', '')});
+  const url = 'https://site.api.espn.com/apis/site/v2/sports/basketball/' + sport + '/scoreboard?' + params;
+  dateBoards.set(key, fetch(url,{signal:AbortSignal.timeout(4500)})
+   .then(async response => response.ok ? (await response.json()).events : null)
+   .catch(() => null));
+ }
+ return dateBoards.get(key);
+}
+const ledgerHref = (gender, date, id) => 'ncaam-slate.html?' + new URLSearchParams(id ?
+ {gender,date,game:id} : {gender,date});
+if (typeof module === 'object' && module.exports) {
+ module.exports = {scheduledClock, espnMatch, detailedId, dayOf, ledgerHref};
+ return;
+}
 function element(tag, className, text) {
  const item = document.createElement(tag);
  item.className = className;
@@ -54,7 +105,10 @@ function gameSlips(last, next) {
   ['Next game', next, 'No upcoming game listed']
  ]) {
   const slip = element(game?.href ? 'a' : 'span', 'cbb-ranking-game', '');
-  if (game?.href) slip.href = game.href;
+  if (game?.href) {
+   slip.href = game.href;
+   if (game.ledgerOnly) slip.title = 'View games on the Daily Ledger; exact Gamefile not yet available';
+  }
   slip.append(element('span', 'cbb-ranking-game__label', title));
   if (game) {
    slip.classList.add('cbb-ranking-game--' + game.kind);
@@ -82,6 +136,7 @@ function gameSlips(last, next) {
    date.dateTime = game.day;
    detail.append(date);
    if (game.tipoff) detail.append(element('span', 'cbb-ranking-game__tip', game.tipoff));
+   if (game.ledgerOnly) detail.append(element('span', 'cbb-ranking-game__tip', 'Daily Ledger'));
    slip.append(detail);
   } else {
    slip.append(element('span', 'cbb-ranking-game__empty', empty));
@@ -147,6 +202,7 @@ function attach(root, gender, retro, directory) {
     opponentId: String(game.opponent_id ?? (away ? game.home_id : game.away_id)),
     venue: game.neutral===true?'neutral':game.site,
     retroRank: ranks.get(String(game.opponent_id ?? (away ? game.home_id : game.away_id))),
+    espnAway: String(game.away_id ?? ''), espnHome: String(game.home_id ?? ''),
     score: away ? game.away_score : game.home_score, other: away ? game.home_score : game.away_score};
   });
   const espn = index.get(id);
@@ -166,7 +222,8 @@ function attach(root, gender, retro, directory) {
     opponentId: ncaaIds.get(String(opponent?.team?.id)),
     venue: game.neutralSite || competition?.neutralSite ? 'neutral' : self?.homeAway,
     location: self?.homeAway === 'away' && !game.neutralSite && !competition?.neutralSite ? 'at' : 'vs.',
-    officialTime: game.official_time,
+    espnAway: String(teams.find(t => t.homeAway === 'away')?.team?.id ?? ''),
+    espnHome: String(teams.find(t => t.homeAway === 'home')?.team?.id ?? ''),
     completed: game.status?.type?.completed === true || game.status?.type?.state === 'post',
     active: game.status?.type?.state === 'in',
     score: self?.score, other: opponent?.score};
@@ -183,14 +240,14 @@ function attach(root, gender, retro, directory) {
   finals.sort((a, b) => dayOf(b.date).localeCompare(dayOf(a.date)) || Date.parse(b.date) - Date.parse(a.date));
   const finishedDates = new Set(finals.map(game => dayOf(game.date)));
   const upcoming = calendar.filter(game => fixtures.includes(game) && !game.completed && !game.active && dayOf(game.date) >= today &&
-   !finishedDates.has(dayOf(game.date)) && (!game.date.endsWith('Z') || Date.parse(game.date) > Date.now()));
-  upcoming.sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+   !finishedDates.has(dayOf(game.date)) && (!scheduledClock(game) || Date.parse(game.date) > Date.now()));
+  const sortClock = game => scheduledClock(game) ? Date.parse(game.date) : Infinity;
+  upcoming.sort((a, b) => dayOf(a.date).localeCompare(dayOf(b.date)) ||
+   (sortClock(a) === sortClock(b) ? 0 : sortClock(a) < sortClock(b) ? -1 : 1));
   const describe = game => {
    const date = dayOf(game.date);
-   const id = String(game.retro_verified_final || game.id || '').replace(/^espn:/, '');
-   const href = /^(?:\d{1,12}|ncaa:\d+|school-\d+-\d{4}-\d{2}-\d{2}-\d+)$/.test(id) ? 'ncaam-slate.html?' + new URLSearchParams({
-    gender, date, game: id
-   }) : '';
+   const gameId = detailedId(game.retro_verified_final || game.id);
+   const href = gameId ? ledgerHref(gender,date,gameId) : '';
    return {href,
    location: game.location, opponent: game.opponent, day: dayOf(game.date),
    venue: game.venue,
@@ -214,10 +271,27 @@ function attach(root, gender, retro, directory) {
     .find(d => d >= today && !played.has(d));
    if (nextSlot && (!next || dayOf(next.date) > nextSlot)) {
     next = {date: nextSlot + 'T12:00:00Z', opponent: 'TBD · Players Era 8',
-      location: 'vs.', officialTime: '', completed: false};
+      location: 'vs.', official_time_tba: true, completed: false};
    }
   }
-  const time = next?.officialTime || (next?.date.endsWith('Z') && !/T(?:00:00|05:00)Z$/.test(next.date) ? tip.format(new Date(next.date)) : '');
+  let nextSlip = null;
+  if (next) {
+   const desc = describe(next);
+   let exactId = detailedId(next.id);
+   let clock = scheduledClock(next);
+   const exactPair = /^\d+$/.test(next.espnAway || '') && /^\d+$/.test(next.espnHome || '') && next.espnAway !== next.espnHome;
+   if (exactPair && (!exactId || !clock)) {
+    const match = espnMatch(await scoreboardFor(gender,desc.day),desc.day,next.espnAway,next.espnHome);
+    if (match) {
+     exactId = detailedId(match.id);
+     clock ||= scheduledClock(match,true);
+    }
+   }
+   nextSlip = {...desc, kind:'next', retroRank:next.retroRank,
+    tipoff:clock ? tip.format(new Date(clock)) : 'Tipoff TBD',
+    href:exactId ? ledgerHref(gender,desc.day,exactId) : exactPair ? ledgerHref(gender,desc.day,'') : '',
+    ledgerOnly:!exactId && exactPair};
+  }
   const result = game => {
    const won = Number(game.score) > Number(game.other);
    return {...describe(game), kind: won ? 'win' : 'loss',
@@ -241,7 +315,7 @@ function attach(root, gender, retro, directory) {
   }
   return [
    last && result(last),
-   next && {...describe(next), kind: 'next', retroRank: next.retroRank, tipoff: time && !/^T(?:BA|BD)$/i.test(time.trim()) ? time : ''},
+   nextSlip,
    showForm ? recent.reverse() : null
   ];
  }
