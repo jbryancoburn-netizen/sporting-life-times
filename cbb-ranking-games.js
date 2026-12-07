@@ -64,6 +64,17 @@ function gameSlips(last, next) {
     rank.title = 'Current RETRO rank';
     opponent.append(rank);
    }
+   if (game.teamQuadrant) {
+    const badge = element('span', 'cbb-net-game', 'Q' + game.teamQuadrant + ' for team');
+    badge.title = 'Quadrant for the team on this card';
+    opponent.append(badge);
+   }
+   if (game.opponentQuadrant) {
+    const side = game.venue === 'home' ? 'away team' : 'opponent';
+    const badge = element('span', 'cbb-net-game', 'Q' + game.opponentQuadrant + ' for ' + side);
+    badge.title = 'Quadrant from the opposing team’s perspective';
+    opponent.append(badge);
+   }
    slip.append(opponent);
    const detail = element('span', 'cbb-ranking-game__detail', '');
    if (game.scoreline) detail.append(element('span', 'cbb-ranking-game__score', game.scoreline));
@@ -87,6 +98,9 @@ function attach(root, gender, retro, directory) {
  const ranks = new Map([...retro.rankings].sort((a, b) => b.elo - a.elo)
   .map((team, index) => [String(team.team_id), index + 1]));
  const ranksByEspnId = new Map();
+ const ncaaIds = new Map();
+ const net = window.SLTCBBNet;
+ const netSnapshot = net?.load(gender,retro);
  const games = new Map();
  const add = (id, game) => {
   if (!games.has(id)) games.set(id, []);
@@ -95,9 +109,11 @@ function attach(root, gender, retro, directory) {
  const addFinal = game => {
   if (excluded(game) || !scoreValid(game.home_score) || !scoreValid(game.away_score)) return;
   const home = String(game.home_id), away = String(game.away_id);
-  add(home, {...game, opponent: game.away_name || names.get(away), location: 'vs.',
+  add(home, {...game, opponent: game.away_name || names.get(away), opponentId: away,
+   venue: game.site_verified===true?(game.neutral?'neutral':'home'):null, location: 'vs.',
    score: Number(game.home_score), other: Number(game.away_score), completed: true});
-  add(away, {...game, opponent: game.home_name || names.get(home), location: game.neutral ? 'vs.' : 'at',
+  add(away, {...game, opponent: game.home_name || names.get(home), opponentId: home,
+   venue: game.site_verified===true?(game.neutral?'neutral':'away'):null, location: game.neutral ? 'vs.' : 'at',
    score: Number(game.away_score), other: Number(game.home_score), completed: true});
  };
  (retro.events || []).forEach(addFinal);
@@ -115,7 +131,10 @@ function attach(root, gender, retro, directory) {
     }
     const espnIds = new Map((cross?.teams || []).map(team => [String(team.id), String(team.espn_id || '')]));
     for (const [id, espnId] of espnIds) {
-     if (espnId && ranks.has(id)) ranksByEspnId.set(espnId, ranks.get(id));
+     if (espnId && ranks.has(id)) {
+      ranksByEspnId.set(espnId, ranks.get(id));
+      ncaaIds.set(espnId,id);
+     }
     }
     return espnIds;
    });
@@ -125,6 +144,8 @@ function attach(root, gender, retro, directory) {
   if (women) return (index?.[id]?.games || []).map(game => {
    const away = String(game.away_id) === id;
    return {...game, location: game.site === 'away' ? 'at' : 'vs.',
+    opponentId: String(game.opponent_id ?? (away ? game.home_id : game.away_id)),
+    venue: game.neutral===true?'neutral':game.site,
     retroRank: ranks.get(String(game.opponent_id ?? (away ? game.home_id : game.away_id))),
     score: away ? game.away_score : game.home_score, other: away ? game.home_score : game.away_score};
   });
@@ -142,6 +163,8 @@ function attach(root, gender, retro, directory) {
    const opponent = teams.find(team => team !== self);
    return {...game, opponent: opponent?.team?.displayName || game.name,
     retroRank: ranksByEspnId.get(String(opponent?.team?.id)),
+    opponentId: ncaaIds.get(String(opponent?.team?.id)),
+    venue: game.neutralSite || competition?.neutralSite ? 'neutral' : self?.homeAway,
     location: self?.homeAway === 'away' && !game.neutralSite && !competition?.neutralSite ? 'at' : 'vs.',
     officialTime: game.official_time,
     completed: game.status?.type?.completed === true || game.status?.type?.state === 'post',
@@ -150,7 +173,7 @@ function attach(root, gender, retro, directory) {
   });
  }
  async function summarize(id, showForm) {
-  const calendar = await schoolGames(id);
+  const [calendar,snapshot] = await Promise.all([schoolGames(id),netSnapshot]);
   const today = day.format(new Date());
   const fixtures = [...(games.get(id) || []), ...calendar].filter(game =>
    game.opponent && game.date && Number.isFinite(Date.parse(game.date)) &&
@@ -170,6 +193,9 @@ function attach(root, gender, retro, directory) {
    }) : '';
    return {href,
    location: game.location, opponent: game.opponent, day: dayOf(game.date),
+   venue: game.venue,
+   teamQuadrant: net?.quadrant(gender,snapshot?.byTeam.get(game.opponentId)?.rank,game.venue),
+   opponentQuadrant: net?.quadrant(gender,snapshot?.byTeam.get(id)?.rank,net.reverse(game.venue)),
    dateLabel: label.format(new Date(date + 'T12:00:00Z'))
    };
   };
