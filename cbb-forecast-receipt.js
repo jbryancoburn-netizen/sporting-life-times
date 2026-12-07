@@ -8,6 +8,7 @@ const number=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
 const readNumber=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))?Number(v):null;
 const key=(day,id)=>String(day||'')+'|'+cleanId(id);
 const archives={men:new Map(),women:new Map()},scored=new Map(),upcomingMen=new Map();
+const menAuditArchive=new Map(),menScheduleArchive=new Map();
 let ready=false,queued=false;const canonicalNames={men:new Map(),women:new Map()};
 let menScheduleModel=null;
 function scheduleProjection(row){
@@ -34,6 +35,40 @@ function indexArchive(data,gender){
   if(!conflicts.has(k))archives[gender].set(k,p);
  }
 }
+function indexMenAudit(data){
+ if(data?.season!=='2026-27'||!Array.isArray(data.forecasts))return;
+ const seen=new Set();
+ for(const p of data.forecasts){
+  const k=key(p.date,p.id),capture=Date.parse(p.captured_at_utc),tip=Date.parse(p.tipoff_at_utc);
+  if(seen.has(k)){menAuditArchive.delete(k);continue;}
+  seen.add(k);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date)||!/^\d+$/.test(cleanId(p.id))||
+    !p.home_id||!p.away_id||p.home_id===p.away_id||
+    !Number.isFinite(capture)||!Number.isFinite(tip)||capture>=tip||!Number.isFinite(p.baseline?.margin))continue;
+  menAuditArchive.set(k,{...p,projected_home_margin:p.baseline.margin,home_win_probability:null});
+ }
+}
+const pairKey=(day,a,b)=>[day,...[String(a),String(b)].sort()].join('|');
+function buildMenScheduleArchive(){
+ for(const p of new Map([...menAuditArchive,...archives.men]).values()){
+  const k=pairKey(p.date,p.home_id,p.away_id);
+  if(menScheduleArchive.has(k))menScheduleArchive.set(k,null);
+  else menScheduleArchive.set(k,p);
+ }
+}
+function scheduleArchive(row,gender,id,day){
+ const k=key(day,id),self=row.dataset.schedTeam,opponent=row.dataset.schedOpponent;
+ if(!self||!opponent||self===opponent||row.dataset.exhibition==='true')return null;
+ if(gender==='women')return archives.women.get(k);
+ const matches=p=>p&&pairKey(day,p.home_id,p.away_id)===pairKey(day,self,opponent);
+ for(const p of [archives.men.get(k),menAuditArchive.get(k)]){
+  if(matches(p))return p;
+ }
+ // A school's official event ID can differ from the archived scoreboard ID.
+ // Use the date and both schools only when this identifies one archive entry.
+ if(!/^\d+$/.test(cleanId(id)))return menScheduleArchive.get(pairKey(day,self,opponent))||null;
+ return null;
+}
 function indexUpcomingMen(data){
  if(data?.season!=='2026-27'||!Array.isArray(data.games))return;
  const seen=new Set();
@@ -59,12 +94,13 @@ function identityMatches(row,home,away){
  if(away&&String(row.away_id)!==String(away))return false;
  return true;
 }
-function receipt(gender,id,day,phase,actual,homeId='',awayId='',homeName='Home',awayName='Away',schedule=null){
+function receipt(gender,id,day,phase,actual,homeId='',awayId='',homeName='Home',awayName='Away',schedule=null,override=null){
  if(!['upcoming','live','final'].includes(phase))return '';
  const k=key(day,id);
  const published=upcomingMen.get(k);
- const current=phase==='upcoming'&&gender==='men'?(identityMatches(published,homeId,awayId)?published:schedule):null;
- const p=current||archives[gender].get(k);
+ const frozen=override||archives[gender].get(k);
+ const current=phase==='upcoming'&&gender==='men'&&!identityMatches(frozen,homeId,awayId)?(identityMatches(published,homeId,awayId)?published:schedule):null;
+ const p=current||frozen||(gender==='men'?menAuditArchive.get(k):null);
  if((!p||!identityMatches(p,homeId,awayId))&&phase==='upcoming')return ''; // Do not invent forecasts for games without a published exact-match snapshot.
  if(!p||!identityMatches(p,homeId,awayId))
   return '<div class="cbb-forecast-receipt cbb-forecast-receipt--missing"><span class="cbb-forecast-kicker">RETRO BEFORE TIP</span><span>No archived pregame forecast</span></div>';
@@ -76,13 +112,13 @@ function receipt(gender,id,day,phase,actual,homeId='',awayId='',homeName='Home',
  const fav=predicted>0?'HOME':predicted<0?'AWAY':'EVEN';
  const sideName=side=>side==='HOME'?homeName:side==='AWAY'?awayName:'Even';
  const half=Math.round(Math.abs(predicted)*2)/2;
- const chance=Math.round(100*Math.max(probability,1-probability));
+ const chance=Number.isFinite(probability)?Math.round(100*Math.max(probability,1-probability)):null;
  const spread=fav==='EVEN'?'Even':sideName(fav)+' −'+half.toFixed(1);
  let state='locked',verdict=current?'Current projection':'Forecast locked',comparison='';
  const scores=current&&menScheduleModel&&root.SLTBasketballInsights?.forecastScorePair(predicted,
    menScheduleModel.profiles.get(String(p.away_id)),menScheduleModel.profiles.get(String(p.home_id)),menScheduleModel.mean);
  const scoreLine=scores&&scores.away!==scores.home?'<div class="cbb-forecast-metric"><span class="cbb-forecast-label">Projected score</span><strong>'+safe(awayName)+' '+scores.away+' · '+safe(homeName)+' '+scores.home+'</strong></div>':'';
- const forecast='<div class="cbb-forecast-metric"><span class="cbb-forecast-label">Pregame forecast</span><strong class="cbb-forecast-value">'+safe(spread)+'</strong><span class="cbb-forecast-detail">'+chance+'% win chance</span></div>';
+ const forecast='<div class="cbb-forecast-metric"><span class="cbb-forecast-label">Pregame forecast</span><strong class="cbb-forecast-value">'+safe(spread)+'</strong><span class="cbb-forecast-detail">'+(chance===null?'Win probability unavailable':chance+'% win chance')+'</span></div>';
  if(phase==='final'&&number(actual)!==null){
   const win=actual>0?'HOME':actual<0?'AWAY':'TIED';
   const error=Math.abs(actual-predicted);
@@ -112,7 +148,7 @@ function scoreFromBug(bug){
 }
 function updateScheduleCorner(row,gender,id,day){
   const corner=row.querySelector('.sched-corner');
-  const archive=archives[gender].get(key(day,id));
+  const archive=scheduleArchive(row,gender,id,day);
   const self=row.dataset.schedTeam,opponent=row.dataset.schedOpponent;
   const result=row.querySelector('.sched-result-score, .wbb-result-cell > strong')?.textContent.trim().match(/^[WL]\s+(\d+)\s*[–-]\s*(\d+)/);
   if(corner&&row.dataset.calendarState==='final'&&archive&&result&&self&&opponent&&
@@ -179,10 +215,16 @@ function decorate(){
    previousSummary.remove();
   }
   dest.classList.remove('sched-result-cell--forecast');
-  const phase=row.dataset.calendarState==='final'?'final':row.dataset.calendarState==='upcoming'?'upcoming':'';
+  const phase=row.dataset.exhibition==='true'?'':row.dataset.calendarState==='final'?'final':row.dataset.calendarState==='upcoming'?'upcoming':row.dataset.calendarState==='live'?'live':'';
   const projection=phase==='upcoming'?scheduleProjection(row):null;
-  const markup=receipt('men',row.dataset.cbbForecastId,row.dataset.cbbForecastDay,
-    phase,number(scored.get(key(row.dataset.cbbForecastDay,row.dataset.cbbForecastId))?.actual_home_margin)??readNumber(row.dataset.cbbFinalHomeMargin),phase==='upcoming'?row.dataset.homeId:null,phase==='upcoming'?row.dataset.awayId:null,row.dataset.cbbHomeName||'Home',row.dataset.cbbAwayName||'Away',projection);
+  const locked=scheduleArchive(row,'men',row.dataset.cbbForecastId,row.dataset.cbbForecastDay);
+  const rowMargin=readNumber(row.dataset.cbbFinalHomeMargin);
+  const archivedResult=locked?scored.get(key(locked.date,locked.id)):null;
+  const audited=locked&&identityMatches(archivedResult,locked.home_id,locked.away_id)?number(archivedResult.actual_home_margin):null;
+  const actual=audited??(rowMargin===null?null:locked&&String(locked.home_id)===row.dataset.awayId?-rowMargin:rowMargin);
+  const markup=receipt('men',row.dataset.cbbForecastId,row.dataset.cbbForecastDay,phase,actual,
+    locked?.home_id||(phase==='upcoming'?row.dataset.homeId:null),locked?.away_id||(phase==='upcoming'?row.dataset.awayId:null),
+    row.dataset.cbbHomeName||'Home',row.dataset.cbbAwayName||'Away',projection,locked);
   updateScheduleCorner(row,'men',row.dataset.cbbForecastId,row.dataset.cbbForecastDay);
   if(inGame){
    set(dest,markup);
@@ -215,13 +257,14 @@ async function loadJSON(path){
  try{const r=await fetch(path,{cache:'no-store'});return r.ok?await r.json():null;}catch{return null;}
 }
 async function init(){
- const [men,women,report,upcoming,menRatings,womenRatings,calibration]=await Promise.all([
+ const [men,women,report,upcoming,menRatings,womenRatings,calibration,menAudit]=await Promise.all([
   loadJSON('data/retro-pregame-archive-2026-27.json'),
   loadJSON('data/ncaaw-retro-pregame-archive-2026-27.json'),
   loadJSON('data/retro-spread-accuracy-2026-27.json'),
   document.querySelector('#mbb-calendar-host')?loadJSON('data/ncaam-2026-27-upcoming-forecasts.json'):null,
   loadJSON('data/ncaam-2026-27-retro-primary.json'),loadJSON('data/ncaaw-2026-27-retro-primary.json'),
-  document.querySelector('#mbb-calendar-host')?loadJSON('data/ncaam-score-calibration.json'):null]);
+  document.querySelector('#mbb-calendar-host')?loadJSON('data/ncaam-score-calibration.json'):null,
+  document.querySelector('#mbb-calendar-host')?loadJSON('data/ncaam-retro-prospective-audit-2026-27.json'):null]);
  const params=calibration?.parameters;
  if(menRatings?.model==='retro-clean-slate'&&Number.isFinite(menRatings.parameters?.home_edge)&&params?.elo_margin_slope>0){
   menScheduleModel={ratings:new Map(menRatings.rankings.map(t=>[String(t.team_id),t.elo])),edge:menRatings.parameters.home_edge,
@@ -229,6 +272,7 @@ async function init(){
  }
  for(const [gender,data] of [['men',menRatings],['women',womenRatings]])for(const t of data?.rankings||[])canonicalNames[gender].set(String(t.team_id),String(t.team||t.team_name||''));
  indexArchive(men,'men');indexArchive(women,'women');indexScored(report);indexUpcomingMen(upcoming);
+ indexMenAudit(menAudit);buildMenScheduleArchive();
  ready=true;decorate();
  for(const selector of ['#sl-games','#mbb-calendar-host','#desk','#cbb-cards']){
   const el=document.querySelector(selector);
