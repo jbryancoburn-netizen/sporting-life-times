@@ -10,7 +10,7 @@
 <style>
 #rank-content .rank-table td[data-rank-label]::before { content: none !important; }
 .rank-cell-label { display:block; font:700 10px/1.3 Arial,sans-serif; text-transform:uppercase; }
-[data-poll-lead]>.rank-cell-label { font-size:8px; }
+:is([data-poll-lead],[data-compare-lead])>.rank-cell-label { font-size:8px; }
 .poll-wl {
   display:inline-grid; grid-template-columns:auto auto; align-items:center; justify-self:start; gap:6px;
   width:max-content; max-width:100%; margin-block:4px; padding:5px 10px;
@@ -19,7 +19,7 @@
 }
 .poll-wl strong { font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 </style>
-<link rel="stylesheet" href="cbb-net-resume.css?v=20261207"><script src="cbb-net-resume.js?v=20261207"></script>
+<link rel="stylesheet" href="cbb-net-resume.css?v=20261207"><script src="cbb-net-resume.js?v=20261207"></script><script src="cbb-conference-standings.js?v=net-identity-20261207"></script>
 </head>
 <body><svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs><filter id="retro-conference-outline" x="-15%" y="-20%" width="130%" height="140%">
@@ -93,8 +93,24 @@ else if(k==='kenpom'){data=await get('data/ncaam-2026-27-kenpom-authorized.json'
 else if(k==='net'||k==='compare'){
  data=await get('data/ncaa-net-'+gender+'-2026-27.json');
  if(data?.season==='2026-27'&&data?.source_url===netSource&&data.rankings?.length){
+  const identity=window.SLTCBBNetIdentity;
+  const official=gender==='women'&&identity?.netEdition(data,gender);
+  const matchesByRank=new Map();
+  if(official){
+   const leagues=new Map();
+   for(const team of national){
+    const league=identity.leagueKey(team.conference);
+    if(!league)continue;
+    if(!leagues.has(league))leagues.set(league,[]);
+    leagues.get(league).push({id:String(team.team_id),school:team.team});
+   }
+   for(const [league,teams] of leagues){
+    for(const [id,rank] of identity.netRanks(teams,official,league))matchesByRank.set(rank,records.get(id));
+   }
+  }
   rows=data.rankings.map(t=>{
-   const match=schoolMatch(t),retroRank=nationalRank.get(String(match?.team_id))??null;
+   const match=official?matchesByRank.get(t.rank):schoolMatch(t);
+   const retroRank=nationalRank.get(String(match?.team_id))??null;
    return {...t,team_id:match?.team_id,conference:match?.conference||t.conference,elo:match?.elo,retroRank,
     gap:retroRank===null?null:t.rank-retroRank};
   });
@@ -103,7 +119,7 @@ else if(k==='net'||k==='compare'){
  }
  note=rows.length?'Official NCAA Evaluation Tool rankings for Division I.':'The latest verified NCAA NET table is unavailable here. Check the official NCAA rankings for the latest release.';
 }
-if(k==='compare'&&rows.length)note='Positive gaps mean RETRO ranks the school higher. Negative gaps mean NET ranks it higher.';
+if(k==='compare'&&rows.length)note='Sort by NET or RETRO to move that ranking to the left. Positive gaps mean RETRO ranks the school higher. Negative gaps mean NET ranks it higher.';
 if(midmajor)note='Sporting Life & Times ranks the 25 highest-rated eligible Division I teams by RETRO. The ACC, Big East, Big Ten, Big 12 and SEC are excluded. Rankings update with the RETRO ratings.';
 const intro=document.getElementById('rank-intro');
 intro.textContent=note;
@@ -155,15 +171,20 @@ const pillTier=rank=>{
 const pollFields={ap:'AP',coaches:'Coaches',retroRank:'RETRO rank'};
 const pollOrder=primary=>[primary,...Object.keys(pollFields).filter(field=>field!==primary)];
 let pollColumns=pollOrder(key==='coaches'?'coaches':'ap');
+const comparisonFields={rank:'NET',retroRank:'RETRO'};
+let compareLead='rank';
+const otherCompareRank=()=>compareLead==='rank'?'retroRank':'rank';
 const pillRank=(t,i)=>{
- const label=k==='polls'?pollFields[pollColumns[0]]:k==='compare'?'NET':titles[k];
- const rank=k==='polls'?t[pollColumns[0]]:t.rank??i+1;
+ const label=k==='polls'?pollFields[pollColumns[0]]:k==='compare'?comparisonFields[compareLead]:titles[k];
+ const rank=k==='polls'?t[pollColumns[0]]:k==='compare'?t[compareLead]:t.rank??i+1;
  if(rank==null)return '<span aria-label="'+e(label)+' unavailable">—</span>';
  if(!teamColors)return rankBadge(rank);
  return '<span class="retro-pill-rank"'+(['retro','net','compare'].includes(k)?pillTier(rank):'')+' aria-label="'+e(label.replace(/ rank$/i,''))+' rank '+e(rank)+'">#'+e(rank)+'</span>';
 };
 const pollLead=t=>'<span class="rank-cell-label" aria-hidden="true">'+
  (pollColumns[0]==='retroRank'?'RETRO':pollFields[pollColumns[0]])+'</span>'+pillRank(t);
+const compareRankLead=t=>'<span class="rank-cell-label" aria-hidden="true">'+
+ comparisonFields[compareLead]+'</span>'+pillRank(t);
 const pillWatermark=t=>{
  if(!teamColors)return '';
  const clubArt=gender==='women'?logos?.byESPN?.(String(t.team_id),'power',t.team):schoolLogo(t);
@@ -179,7 +200,7 @@ const comparison={
 }[k];
 const explainer=window.SLTRetroExplainer;
 const metrics=k==='retro'&&explainer?rows.map(team=>explainer.cardMetrics(team,data)):[];
-document.getElementById('rank-content').innerHTML=rows.length?'<div class="rank-table-wrap'+(full||teamColors?' rank-table-wrap--retro':'')+(!full&&teamColors?' rank-table-wrap--published':'')+'"><table class="rank-table"><thead><tr><th>'+(comparison?comparison.first:'Rank')+'</th><th>School</th>'+(comparison?'<th>'+comparison.third+'</th>':full?'<th>RETRO Rating</th>':k==='kenpom'?'<th>AdjEM</th><th>AdjO</th><th>AdjD</th><th>AdjT</th>' :'')+'<th class="rank-record">'+(comparison?comparison.fourth:gender==='women'?'D-I W–L':'Overall W–L')+'</th>'+(k==='retro'?'<th class="rank-explanation-heading">Why this ranking?</th>':'')+'</tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(k==='polls'?'<span data-poll-lead>'+pollLead(t)+'</span>':pillRank(t,i))+pillWatermark(t)+'</td><td><span class="rank-school">'+schoolLogo(t)+(t.team_id?'<a href="'+(gender==='women'?'ncaaw-team.html?team=':'ncaam-team.html?team=')+encodeURIComponent(t.team_id)+'">'+e(t.team)+'</a>':e(t.team))+conferenceLogo(t)+'</span>'+(k==='polls'?'<span class="poll-wl"><span aria-label="Win–loss record">W–L</span><strong>'+e(record(t))+'</strong></span>':'')+(k==='retro'?'<div data-net-resume="'+e(t.team_id)+'"></div>':'')+(full?'<div data-ranking-games="'+e(t.team_id)+'"'+(k==='retro'&&gender==='men'?' data-ranking-form':'')+'></div>':'')+'</td>'+(comparison?'<td data-rank-label="'+comparison.third+'"><span class="rank-cell-label" aria-hidden="true">'+comparison.third+'</span>'+comparison.value(t)+'</td>':full?'<td><span class="retro-pill-value"'+pillTier(t.rank)+'>'+Number(t.elo).toFixed(1)+'</span></td>':k==='kenpom'?['adj_em','adj_o','adj_d','adj_t'].map(field=>'<td>'+(Number.isFinite(Number(t[field]))?Number(t[field]).toFixed(1):'—')+'</td>').join('') :'')+'<td class="rank-record"'+(comparison?' data-rank-label="'+comparison.fourth+'"':'')+'>'+(comparison?'<span class="rank-cell-label" aria-hidden="true">'+comparison.fourth+'</span>'+comparison.right(t):e(record(t)))+'</td>'+(k==='retro'&&window.SLTRetroExplainer?explainer.render(t,data,e,gender==='men',metrics[i]):'')+'</tr>').join('')+'</tbody></table></div>':'<div class="rank-note"><strong>No verified rankings available.</strong><p>'+e(note)+'</p>'+(k==='kenpom'?'<p><a href="https://kenpom.com/index.php?y=2027" target="_blank" rel="noopener noreferrer">View 2026–27 KenPom ratings at the source ↗</a></p>':'')+'<p><a href="ncaam-rankings.html?gender='+gender+'&poll=retro">See the available RETRO rankings →</a></p></div>';
+document.getElementById('rank-content').innerHTML=rows.length?'<div class="rank-table-wrap'+(full||teamColors?' rank-table-wrap--retro':'')+(!full&&teamColors?' rank-table-wrap--published':'')+'"><table class="rank-table"><thead><tr><th>'+(comparison?comparison.first:'Rank')+'</th><th>School</th>'+(comparison?'<th>'+comparison.third+'</th>':full?'<th>RETRO Rating</th>':k==='kenpom'?'<th>AdjEM</th><th>AdjO</th><th>AdjD</th><th>AdjT</th>' :'')+'<th class="rank-record">'+(comparison?comparison.fourth:gender==='women'?'D-I W–L':'Overall W–L')+'</th>'+(k==='retro'?'<th class="rank-explanation-heading">Why this ranking?</th>':'')+'</tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+(k==='polls'?'<span data-poll-lead>'+pollLead(t)+'</span>':k==='compare'?'<span data-compare-lead>'+compareRankLead(t)+'</span>':pillRank(t,i))+pillWatermark(t)+'</td><td><span class="rank-school">'+schoolLogo(t)+(t.team_id?'<a href="'+(gender==='women'?'ncaaw-team.html?team=':'ncaam-team.html?team=')+encodeURIComponent(t.team_id)+'">'+e(t.team)+'</a>':e(t.team))+conferenceLogo(t)+'</span>'+(k==='polls'?'<span class="poll-wl"><span aria-label="Win–loss record">W–L</span><strong>'+e(record(t))+'</strong></span>':'')+(k==='retro'?'<div data-net-resume="'+e(t.team_id)+'"></div>':'')+(full?'<div data-ranking-games="'+e(t.team_id)+'"'+(k==='retro'&&gender==='men'?' data-ranking-form':'')+'></div>':'')+'</td>'+(comparison?'<td data-rank-label="'+comparison.third+'"><span class="rank-cell-label" aria-hidden="true">'+comparison.third+'</span>'+comparison.value(t)+'</td>':full?'<td><span class="retro-pill-value"'+pillTier(t.rank)+'>'+Number(t.elo).toFixed(1)+'</span></td>':k==='kenpom'?['adj_em','adj_o','adj_d','adj_t'].map(field=>'<td>'+(Number.isFinite(Number(t[field]))?Number(t[field]).toFixed(1):'—')+'</td>').join('') :'')+'<td class="rank-record"'+(comparison?' data-rank-label="'+comparison.fourth+'"':'')+'>'+(comparison?'<span class="rank-cell-label" aria-hidden="true">'+comparison.fourth+'</span>'+comparison.right(t):e(record(t)))+'</td>'+(k==='retro'&&window.SLTRetroExplainer?explainer.render(t,data,e,gender==='men',metrics[i]):'')+'</tr>').join('')+'</tbody></table></div>':'<div class="rank-note"><strong>No verified rankings available.</strong><p>'+e(note)+'</p>'+(k==='kenpom'?'<p><a href="https://kenpom.com/index.php?y=2027" target="_blank" rel="noopener noreferrer">View 2026–27 KenPom ratings at the source ↗</a></p>':'')+'<p><a href="ncaam-rankings.html?gender='+gender+'&poll=retro">See the available RETRO rankings →</a></p></div>';
 const rankContent=document.getElementById('rank-content');
 if(teamColors){
  for(const row of rankContent.querySelectorAll('.rank-table tbody tr')){
@@ -226,9 +247,24 @@ if(comparison&&rows.length){
    });
   }
  }
+ function syncComparisonColumns(field){
+  if(k!=='compare'||!Object.hasOwn(comparisonFields,field)||field===compareLead)return;
+  compareLead=field;
+  const headings=rankContent.querySelectorAll('thead th');
+  const other=otherCompareRank(),label=comparisonFields[other]+' rank';
+  headings[0].textContent=comparisonFields[field];
+  headings[2].textContent=label;
+  for(const entry of entries){
+   entry.node.querySelector('[data-compare-lead]').innerHTML=compareRankLead(entry);
+   const cell=entry.node.cells[2];
+   cell.dataset.rankLabel=label;
+   cell.innerHTML='<span class="rank-cell-label" aria-hidden="true">'+label+'</span>'+rankValue(entry[other]);
+  }
+ }
  function paint(){
   const field=order.value,term=search.value.trim().toLowerCase(),selection=filter?.value;
   syncPollColumns(field);
+  syncComparisonColumns(field);
   const visible=entries.filter(t=>{
    if(!(t.team+' '+(t.conference||'')).toLowerCase().includes(term))return false;
    if(selection==='both')return t.retroRank!=null&&t.rank<=25&&t.retroRank<=25;
