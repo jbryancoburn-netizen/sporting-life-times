@@ -47,6 +47,7 @@
       'Teams': 'college-basketball.html' + suffix + (women ? '#wbb-teams' : '#teams'),
       'Conferences': (women ? 'ncaaw' : 'ncaam') + '-conference.html' + suffix,
       'Rankings': 'ncaam-rankings.html' + suffix + '&poll=retro',
+      'NCAA NET': 'ncaam-rankings.html' + suffix + '&poll=net',
       'Brackets': 'ncaam-tournament.html' + suffix,
       'Players': 'ncaam-players.html' + suffix,
       'RETRO': 'retro-intelligence.html' + suffix,
@@ -212,7 +213,7 @@
         const routes = destinations(level, edition);
         const card = element('article');
         card.append(element('h2', (edition === 'men' ? 'Men’s' : 'Women’s') + ' Division ' + ['I', 'II', 'III'][level - 1]));
-        for (const label of ['Scores', 'Teams', 'Conferences', 'Rankings', 'News']) {
+        for (const label of ['Scores', 'Teams', 'Conferences', 'Rankings', 'NCAA NET', 'News']) {
           if (routes[label]) card.append(link(displayLabel(label), routes[label]));
         }
         editions.append(card);
