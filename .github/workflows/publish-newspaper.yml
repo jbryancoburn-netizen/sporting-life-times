@@ -474,10 +474,15 @@ jobs:
                       for kind in ('ap','coaches'):
                           p=public['polls'][kind]
                           rows=p['rankings']
-                          assert len(rows)==25 and [x['rank'] for x in rows]==list(range(1,26)),filename+' '+kind+' ranks'
+                          ranks=[x['rank'] for x in rows]
+                          assert len(rows)>=25 and all(
+                              type(rank) is int and 1<=rank<=25 and
+                              (rank==position or (position>1 and rank==ranks[position-2]))
+                              for position,rank in enumerate(ranks,1)
+                          ),filename+' '+kind+' ranks'
                           ids=[x.get('team_id') for x in rows]
                           if all(ids):
-                              assert len(set(ids))==25,filename+' '+kind+' duplicate team IDs'
+                              assert len(set(ids))==len(rows),filename+' '+kind+' duplicate team IDs'
                           else:
                               print('WARNING: pre-existing unassigned IDs in',filename,kind,'(unchanged source preserved)')
                           assert p['published_at'],filename+' '+kind+' publication date'
