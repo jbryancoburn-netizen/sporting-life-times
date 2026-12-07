@@ -684,7 +684,12 @@ function marqueeEligible(away,home,underdog,hasVerifiedStakes=false){
  return Number.isFinite(underdog)&&underdog>=.25&&underdog<=.5&&
   (other<=50||(best<=25&&other<=75));
 }
-function selectMarqueeGames(slate,day,{ranked=new Map(),elo=new Map(),homeEdge=0,stakes=new Set()}={}){
+function selectMarqueeGames(slate,day,{ranked=new Map(),elo=new Map(),homeEdge=0,stakes=new Set(),polls=new Map()}={}){
+ const pollRanked=team=>{
+  const entry=polls.get(String(team.id));
+  return ['ap','coaches'].some(kind=>Number.isInteger(entry?.[kind])&&entry[kind]>=1&&entry[kind]<=25&&
+   /^\d{4}-\d{2}-\d{2}$/.test(entry[kind+'Date']||'')&&entry[kind+'Date']<=day);
+ };
  const n=ranked.size;
  const quality=r=>Number.isFinite(r)?Math.max(0,1-(r-1)/Math.max(1,n-1)):0;
  const candidates=new Map();
@@ -699,7 +704,8 @@ function selectMarqueeGames(slate,day,{ranked=new Map(),elo=new Map(),homeEdge=0
   const p=Number.isFinite(a)&&Number.isFinite(h)?1/(1+10**((a-h-(g.neutral===true||g.site_verified!==true?0:homeEdge))/400)):null;
   const underdog=p===null?null:Math.min(p,1-p);
   const hasStakes=stakes.has(marqueeStakesKey(day,g.id,aid,hid));
-  if(!marqueeEligible(away,home,underdog,hasStakes))continue;
+  const rankedMatchup=pollRanked(g.away)&&pollRanked(g.home);
+  if(!rankedMatchup&&!marqueeEligible(away,home,underdog,hasStakes))continue;
   const score=40*(quality(away)+quality(home))/2+50*(underdog??0);
   candidates.set(String(g.id),{id:String(g.id),score,combined:away+home,hasStakes});
  }
@@ -1475,7 +1481,7 @@ let marqueeRankCache;
 let marqueeStakes=new Set();
 function marqueeGames(slate,day){
  const published=retroPublished,engine=window.MBB_RETRO;
- if(!Array.isArray(published?.events)||typeof engine?.calculate!=='function')return selectMarqueeGames(slate,day,{stakes:marqueeStakes});
+ if(!Array.isArray(published?.events)||typeof engine?.calculate!=='function')return selectMarqueeGames(slate,day,{stakes:marqueeStakes,polls:pollRankings});
  if(marqueeRankCache?.published!==published||marqueeRankCache.day!==day){
   const events=published.events.filter(event=>event.date<day);
   const homeEdge=Number(published.parameters?.home_edge),passes=Number(published.parameters?.passes);
@@ -1487,7 +1493,7 @@ function marqueeGames(slate,day){
   }
   marqueeRankCache={published,day,ranked,elo,homeEdge};
  }
- return selectMarqueeGames(slate,day,{...marqueeRankCache,stakes:marqueeStakes});
+ return selectMarqueeGames(slate,day,{...marqueeRankCache,stakes:marqueeStakes,polls:pollRankings});
 }
 function ledgerSections(games,marquee){
  const sections=new Map([
