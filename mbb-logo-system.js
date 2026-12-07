@@ -445,6 +445,14 @@ byNcaa.set(row.id,id);for(let name of [row.name,row.espn_name,found.school,found
 if(byNcaa.size!==365)throw Error('Incomplete NCAA crosswalk');
 // Official schedule lists UT Chattanooga; this is the NCAA Division I Chattanooga Mocs.
 alias('UT Chattanooga','236');
+// Reviewed names from 2026–27 school schedules.
+alias("SEMO (EXH)","2546");
+alias("Preseason - Georgia State","2247");
+alias("Preseason - Charlotte","2429");
+alias("Preseason - Clemson","228");
+alias("Southern Mississippi (EXH)","2572");
+alias("#21 USC","30");
+alias("UNR","2440");
 // Reviewed official-school labels that differ from the provider's directory names.
 alias("University of Mississippi","145");
 alias("Central Connecticut State University","2115");
