@@ -320,6 +320,7 @@
     mount();
     observer.observe(app, {childList:true, subtree:true});
   }
+  window.SLTCBBNetIdentity = {leagueKey, netEdition, netRanks};
   window.SLTConferencePills = {pill};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
