@@ -1,0 +1,38 @@
+name: Refresh NCAA NET rankings
+on:
+  schedule:
+    - cron: '35 15 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/refresh_ncaa_net.py
+      - .github/workflows/cbb-net.yml
+permissions:
+  contents: write
+concurrency:
+  group: cbb-net-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/refresh_ncaa_net.py
+      - name: Publish rankings data
+        run: |
+          git add -- 'data/ncaa-net-*-2026-27.json'
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh official NCAA NET rankings'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
