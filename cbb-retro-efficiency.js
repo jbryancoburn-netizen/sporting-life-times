@@ -24,8 +24,13 @@ const rankTier=n=>{
 };
 const school=t=>'<a class="re-school" href="'+schoolHref(t)+'">'+crest(t)+'<span><strong>'+esc(t.team)+'</strong><small>'+esc(t.conference||'Independent')+'</small></span></a>';
 const metric=(label,value,r,local,kind)=>'<div class="re-metric re-'+kind+'"><div class="re-metric-pill"'+rankTier(r)+'><small>'+label+'</small><span class="re-metric-numbers"><b class="re-rank">'+rank(r)+'</b><strong>'+fmt(value)+'</strong></span></div>'+(local!=null?'<small>Conf. '+rank(local)+'</small>':'')+'</div>';
-const details=t=>'<div class="re-secondary"><span>Overall <b>'+rank(t.overall_rank)+'</b></span><span>Net <b>'+fmt(t.adj_em)+'</b></span><span>Poss/G <b>'+fmt(t.possessions_per_game)+'</b></span><span>Player O/D <b>'+fmt(t.player_offense)+' / '+fmt(t.player_defense)+'</b></span><span>Boxes <b>'+t.games+'/'+t.verified_finals+'</b></span></div>';
-const tile=(t,mode,conf)=>'<article class="re-card" style="--re-team:'+color(t)+'"><div class="re-identity">'+watermark(t)+'<span class="re-place"'+rankTier(t[mode+'_rank'])+' aria-label="National '+mode+' rank '+esc(t[mode+'_rank']??'unavailable')+'">'+rank(t[mode+'_rank'])+'</span>'+school(t)+'</div>'+metric('OFFENSE · AdjO',t.adj_o,t.offense_rank,conf?t.conference_offense_rank:null,'off')+metric('DEFENSE · AdjD',t.adj_d,t.defense_rank,conf?t.conference_defense_rank:null,'def')+details(t)+'</article>';
+const rankGap=t=>t.offense_rank!=null&&t.defense_rank!=null?t.defense_rank-t.offense_rank:null;
+const gapLabel=t=>{
+ const gap=rankGap(t);
+ return gap===null?'—':gap===0?'Even':(gap>0?'Offense ':'Defense ')+'by '+Math.abs(gap);
+};
+const details=(t,comparison)=>'<div class="re-secondary"><span>Overall <b>'+rank(t.overall_rank)+'</b></span><span>Net <b>'+fmt(t.adj_em)+'</b></span><span>Poss/G <b>'+fmt(t.possessions_per_game)+'</b></span><span>Player O/D <b>'+fmt(t.player_offense)+' / '+fmt(t.player_defense)+'</b></span><span>Boxes <b>'+t.games+'/'+t.verified_finals+'</b></span>'+(comparison?'<span>Rank gap <b>'+gapLabel(t)+'</b></span>':'')+'</div>';
+const tile=(t,mode,conf,comparison=false)=>'<article class="re-card" style="--re-team:'+color(t)+'"><div class="re-identity">'+watermark(t)+'<span class="re-place"'+rankTier(t[mode+'_rank'])+' aria-label="National '+mode+' rank '+esc(t[mode+'_rank']??'unavailable')+'">'+rank(t[mode+'_rank'])+'</span>'+school(t)+'</div>'+metric('OFFENSE · AdjO',t.adj_o,t.offense_rank,conf?t.conference_offense_rank:null,'off')+metric('DEFENSE · AdjD',t.adj_d,t.defense_rank,conf?t.conference_defense_rank:null,'def') +details(t,comparison)+'</article>';
 const table=(rows,mode='offense',conf=false)=>'<div class="re-register">'+[...rows].sort((a,b)=>(a[mode+'_rank']??1e9)-(b[mode+'_rank']??1e9)||a.team.localeCompare(b.team)).map(t=>tile(t,mode,conf)).join('')+'</div>';
 const register=(target,rows,mode,conf,coverage)=>{
  target.innerHTML='<div class="re-toolbar"><label>Order by <select data-re-order><option value="offense">Offensive rank</option><option value="defense">Defensive rank</option></select></label><label>Find school <input type="search" placeholder="School or conference" data-re-search></label><span data-re-count></span></div><div data-re-results></div>'+coverage;
@@ -38,6 +43,59 @@ const register=(target,rows,mode,conf,coverage)=>{
  }).catch(()=>{});
 
 };
+function compareNational(target,rows,mode,coverage){
+ target.innerHTML='<div class="re-toolbar">'+
+  '<label>Compare <select data-compare-filter><option value="all">All schools</option><option value="25">Top 25 in both</option><option value="50">Top 50 in both</option><option value="offense">Offense ahead by 50+ spots</option><option value="defense">Defense ahead by 50+ spots</option></select></label>'+
+  '<label>Order by <select data-re-order><option value="offense">Offensive rank</option><option value="defense">Defensive rank</option><option value="overall">Overall RETRO rank</option><option value="net">Net efficiency</option><option value="gap">Absolute rank gap</option><option value="offenseGap">Offense ahead of defense</option><option value="defenseGap">Defense ahead of offense</option></select></label>'+
+  '<label>Direction <select data-re-direction><option value="1">Best or largest first</option><option value="-1">Reverse order</option></select></label>'+
+  '<label>Find school <input type="search" placeholder="School or conference" data-re-search></label>'+
+  '<span data-re-count role="status"></span></div><div data-re-results></div>'+coverage;
+ const filter=target.querySelector('[data-compare-filter]');
+ const order=target.querySelector('[data-re-order]');
+ const direction=target.querySelector('[data-re-direction]');
+ const search=target.querySelector('[data-re-search]');
+ const results=target.querySelector('[data-re-results]');
+ const count=target.querySelector('[data-re-count]');
+ const methods={
+  offense:t=>t.offense_rank,
+  defense:t=>t.defense_rank,
+  overall:t=>t.overall_rank,
+  net:t=>t.adj_em==null?null:-t.adj_em,
+  gap:t=>rankGap(t)===null?null:-Math.abs(rankGap(t)),
+  offenseGap:t=>rankGap(t)===null?null:-rankGap(t),
+  defenseGap:rankGap
+ };
+ order.value=mode;
+ function paint(){
+  const term=search.value.trim().toLowerCase(),selection=filter.value;
+  const shown=rows.filter(t=>{
+   if(!(t.team+' '+t.conference).toLowerCase().includes(term))return false;
+   if(selection==='all')return true;
+   const gap=rankGap(t);
+   if(gap===null)return false;
+   if(selection==='offense')return gap>=50;
+   if(selection==='defense')return gap<=-50;
+   return t.offense_rank<=Number(selection)&&t.defense_rank<=Number(selection);
+  });
+  const value=methods[order.value];
+  shown.sort((a,b)=>{
+   const left=value(a),right=value(b);
+   if(left==null||right==null)return Number(left==null)-Number(right==null)||a.team.localeCompare(b.team);
+   return Number(direction.value)*(left-right)||a.team.localeCompare(b.team);
+  });
+  results.innerHTML=shown.length?'<div class="re-register">'+shown.map(t=>tile(t,mode,false,true)).join('')+'</div>':'<p>No schools match these filters.</p>';
+  count.textContent=shown.length+(shown.length===1?' school':' schools');
+ }
+ filter.onchange=()=>{
+  if(filter.value==='offense'||filter.value==='defense'){
+   order.value=filter.value+'Gap';
+   direction.value='1';
+  }
+  paint();
+ };
+ order.onchange=direction.onchange=search.oninput=paint;
+ paint();
+}
 const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a-z0-9]/g,'').replace('atlanticcoast','acc').replace('southeastern','sec');
 function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);if(path.endsWith('-team.html')){box.dataset.cbbFormAttachment='efficiency';window.SLTCBBTeamForm?.attach(box);}return box.querySelector('[data-efficiency-body]');}
 async function run(){
@@ -66,8 +124,8 @@ async function run(){
   const render=field=>{const sorted=[...players].sort((a,b)=>b[field]-a[field]).slice(0,50);body.innerHTML='<div class="re-player-scroll"><table class="re-player-table"><thead><tr><th>Player</th><th>Off. Impact/G (rank)</th><th>Def. Impact/G (rank)</th><th>Games</th></tr></thead><tbody>'+sorted.map(p=>'<tr><td><a href="cbb-player.html?gender='+gender+'&season=2027&player='+encodeURIComponent(p.player_id)+'">'+esc(p.name)+'</a></td><td>'+fmt(p.offensive_impact)+' ('+rank(p.offense_rank)+')</td><td>'+fmt(p.defensive_impact)+' ('+rank(p.defense_rank)+')</td><td>'+p.games+'</td></tr>').join('')+'</tbody></table></div>'+coverage;};
   target.innerHTML='<label class="re-player-sort">Rank by <select><option value="offensive_impact">Offensive Impact</option><option value="defensive_impact">Defensive Impact</option></select></label><div></div>';const body=target.lastElementChild;target.querySelector('select').onchange=e=>render(e.target.value);render('offensive_impact');return;
  }
- if(national&&['offense','defense'].includes(mode)){document.getElementById('rank-intro').textContent=d.method;document.getElementById('rank-status').textContent=d.games+' verified box scores';register(target,d.teams,mode,false,coverage);return;}
- if(national||path==='ncaam-elo.html'){target.innerHTML=coverage+'<p>Open the offensive and defensive national tables above.</p>';return;}
+ if(national&&['offense','defense'].includes(mode)){document.getElementById('rank-intro').textContent=d.method;document.getElementById('rank-status').textContent=d.games+' verified box scores';compareNational(target,d.teams,mode,coverage);return;}
+ if(national||path==='ncaam-elo.html'){target.innerHTML=coverage+'<p>Use the national offense and defense tables above to compare both ranks.</p>';return;}
  register(target,d.teams,'offense',false,coverage);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
