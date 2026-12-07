@@ -3,7 +3,7 @@
 <style>body{background:#f1f5f9;color:#17263a;font-family:Georgia,serif}</style><link rel="stylesheet" href="slt-victorian-global.css?v=modern-palette-20261202"><link rel="stylesheet" href="basketball-ranking-layout.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-ranking-games.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-ranking-board.css?v=modern-palette-20261202">
 <link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
-<link rel="stylesheet" href="cbb-retro-efficiency.css?v=rank-value-pills-20261203"><script defer src="cbb-retro-efficiency.js?v=ranking-full-pill-watermark-20261203"></script><link rel="stylesheet" href="cbb-edition.css?v=mobile-nav-wrap-20261205">
+<link rel="stylesheet" href="cbb-retro-efficiency.css?v=rank-value-pills-20261203"><script defer src="cbb-retro-efficiency.js?v=rank-comparison-20261207"></script><link rel="stylesheet" href="cbb-edition.css?v=mobile-nav-wrap-20261205">
 <script defer src="cbb-edition-navigation.js?v=ncaa-net-20261207"></script>
 <link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=rank-value-pills-20261203">
 <link rel="stylesheet" href="cbb-retro-ranking-pills.css?v=ranking-full-pill-watermark-20261203">
@@ -21,8 +21,8 @@
 <nav class="nav cbb-universal-nav" aria-label="College basketball navigation"><div class="cbb-gender-bar cbb-edition-switch" role="group" aria-label="College basketball edition"><a class="cbb-gender-option" href="ncaam.html">Men</a><a class="cbb-gender-option" href="ncaam.html?gender=women">Women</a></div><a href="ncaam.html">The Hardwood Chronicle</a><a href="ncaam-slate.html">Daily Ledger</a><a href="ncaam-conference.html">Conferences</a><a href="ncaam-tournament.html">Bracket Watch</a><a href="ncaam-elo.html">RETRO Rankings</a><a href="retro-intelligence.html">RETRO Intelligence</a><a href="ncaam-players.html">Player Leaders</a><a href="sports.html">All Sports</a></nav>
 <main><p class="rank-overline">College Basketball / Rankings Desk</p><h1 class="rank-title" id="rank-heading">The National Rankings</h1><p class="rank-intro" id="rank-intro">Published ratings and national polls, with their original source and as-of date.</p>
 <nav class="rank-tabs" id="rank-tabs" aria-label="Choose rankings"><a href="?poll=retro">RETRO</a><a href="?poll=offense">Offense</a><a href="?poll=defense">Defense</a><a href="?poll=midmajor">RETRO Mid-Major Top 25</a><a href="?poll=net">NET</a><a href="?poll=ap">AP Top 25</a><a href="?poll=coaches">Coaches</a><a href="?poll=kenpom">Pomeroy</a></nav>
-<div id="rank-status" class="rank-status"></div><div id="rank-content" aria-live="polite">Loading rankings…</div></main><footer class="rank-note">Sporting Life &amp; Times · Data is not substituted across ranking systems. Each ranking keeps its own source and publication date. <a href="cbb-logo-credits.html">Historical logo credits</a>.</footer></div>
-<script src="cbb-conference-marks.js?v=conference-buttons-20261202"></script><script src="cbb-ledger-scorebug.js?v=rank-value-pills-20261203"></script><script src="basketball-desk-layout.js?v=20261119"></script><script src="cbb-ranking-games.js?v=next-retro-rank-20261207"></script><script src="retro-ranking-explainer.js?v=recent-results-lights-20261120"></script><script>
+<div id="rank-status" class="rank-status"></div><div id="retro-sort" class="re-toolbar" hidden style="display:none"></div><div id="rank-content" aria-live="polite">Loading rankings…</div></main><footer class="rank-note">Sporting Life &amp; Times · Data is not substituted across ranking systems. Each ranking keeps its own source and publication date. <a href="cbb-logo-credits.html">Historical logo credits</a>.</footer></div>
+<script src="cbb-conference-marks.js?v=conference-buttons-20261202"></script><script src="cbb-ledger-scorebug.js?v=rank-value-pills-20261203"></script><script src="basketball-desk-layout.js?v=20261119"></script><script src="cbb-ranking-games.js?v=next-retro-rank-20261207"></script><script src="retro-ranking-explainer.js?v=rank-comparison-20261207"></script><script>
 (async()=>{'use strict';const params=new URLSearchParams(location.search),gender=params.get('gender')==='women'?'women':'men';const key=params.get('poll')||'retro',titles={retro:'RETRO Power Rankings',midmajor:'RETRO Mid-Major Top 25',net:'NCAA NET Rankings',ap:'Associated Press Top 25',coaches:'Coaches Top 25',kenpom:'Pomeroy Ratings'};if(['offense','defense'].includes(key)){for(const a of document.querySelectorAll('#rank-tabs a')){const u=new URL(a.href);u.searchParams.set('gender',gender);a.href=u.search;if(u.searchParams.get('poll')===key)a.setAttribute('aria-current','page');}return;}const k=Object.hasOwn(titles,key)?key:'retro';document.title=(gender==='women'?'Women’s ':'Men’s ')+titles[k]+' | Sporting Life & Times';document.getElementById('rank-heading').textContent=(gender==='women'?'Women’s ':'Men’s ')+titles[k];document.body.classList.toggle('rank-retro-edition',k==='retro');const teamColors=['retro','midmajor','ap','coaches'].includes(k);document.body.classList.toggle('rank-team-colors',teamColors);for(const a of document.querySelectorAll('#rank-tabs a')){const u=new URL(a.href);u.searchParams.set('gender',gender);a.href=u.search;if(u.searchParams.get('poll')===k)a.setAttribute('aria-current','page');}
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
 
@@ -99,7 +99,9 @@ const pillWatermark=t=>{
  return /^(?:assets\/|https:\/\/)[^\s<>"']+$/i.test(src)?
   '<img class="rank-pill-watermark" src="'+e(src)+'" alt="" aria-hidden="true" loading="lazy" decoding="async" onload="window.SLTBasketballScorebug?.cleanWatermark(this)">':'';
 };
-document.getElementById('rank-content').innerHTML=rows.length?'<div class="rank-table-wrap'+(full||teamColors?' rank-table-wrap--retro':'')+(!full&&teamColors?' rank-table-wrap--published':'')+'"><table class="rank-table"><thead><tr><th>Rank</th><th>School</th>'+(full?'<th>RETRO Rating</th>':k==='kenpom'?'<th>AdjEM</th><th>AdjO</th><th>AdjD</th><th>AdjT</th>' :'')+'<th class="rank-record">'+(k==='net'?'NCAA W–L':gender==='women'?'D-I W–L':'Overall W–L')+'</th>'+(k==='retro'?'<th class="rank-explanation-heading">Why this ranking?</th>':'')+'</tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+pillRank(t,i)+pillWatermark(t)+'</td><td><span class="rank-school">'+schoolLogo(t)+(t.team_id?'<a href="'+(gender==='women'?'ncaaw-team.html?team=':'ncaam-team.html?team=')+encodeURIComponent(t.team_id)+'">'+e(t.team)+'</a>':e(t.team))+conferenceLogo(t)+'</span>'+(full?'<div data-ranking-games="'+e(t.team_id)+'"'+(k==='retro'&&gender==='men'?' data-ranking-form':'')+'></div>':'')+'</td>'+(full?'<td><span class="retro-pill-value"'+pillTier(t.rank)+'>'+Number(t.elo).toFixed(1)+'</span></td>':k==='kenpom'?['adj_em','adj_o','adj_d','adj_t'].map(field=>'<td>'+(Number.isFinite(Number(t[field]))?Number(t[field]).toFixed(1):'—')+'</td>').join('') :'')+'<td class="rank-record">'+e(k==='net'?t.record:record(t))+'</td>'+(k==='retro'&&window.SLTRetroExplainer?window.SLTRetroExplainer.render(t,data,e,gender==='men'):'')+'</tr>').join('')+'</tbody></table></div>':'<div class="rank-note"><strong>No verified rankings available.</strong><p>'+e(note)+'</p>'+(k==='kenpom'?'<p><a href="https://kenpom.com/index.php?y=2027" target="_blank" rel="noopener noreferrer">View 2026–27 KenPom ratings at the source ↗</a></p>':'')+'<p><a href="ncaam-rankings.html?gender='+gender+'&poll=retro">See the available RETRO rankings →</a></p></div>';
+const explainer=window.SLTRetroExplainer;
+const metrics=k==='retro'&&explainer?rows.map(team=>explainer.cardMetrics(team,data)):[];
+document.getElementById('rank-content').innerHTML=rows.length?'<div class="rank-table-wrap'+(full||teamColors?' rank-table-wrap--retro':'')+(!full&&teamColors?' rank-table-wrap--published':'')+'"><table class="rank-table"><thead><tr><th>Rank</th><th>School</th>'+(full?'<th>RETRO Rating</th>':k==='kenpom'?'<th>AdjEM</th><th>AdjO</th><th>AdjD</th><th>AdjT</th>' :'')+'<th class="rank-record">'+(k==='net'?'NCAA W–L':gender==='women'?'D-I W–L':'Overall W–L')+'</th>'+(k==='retro'?'<th class="rank-explanation-heading">Why this ranking?</th>':'')+'</tr></thead><tbody>'+rows.map((t,i)=>'<tr><td>'+pillRank(t,i)+pillWatermark(t)+'</td><td><span class="rank-school">'+schoolLogo(t)+(t.team_id?'<a href="'+(gender==='women'?'ncaaw-team.html?team=':'ncaam-team.html?team=')+encodeURIComponent(t.team_id)+'">'+e(t.team)+'</a>':e(t.team))+conferenceLogo(t)+'</span>'+(full?'<div data-ranking-games="'+e(t.team_id)+'"'+(k==='retro'&&gender==='men'?' data-ranking-form':'')+'></div>':'')+'</td>'+(full?'<td><span class="retro-pill-value"'+pillTier(t.rank)+'>'+Number(t.elo).toFixed(1)+'</span></td>':k==='kenpom'?['adj_em','adj_o','adj_d','adj_t'].map(field=>'<td>'+(Number.isFinite(Number(t[field]))?Number(t[field]).toFixed(1):'—')+'</td>').join('') :'')+'<td class="rank-record">'+e(k==='net'?t.record:record(t))+'</td>'+(k==='retro'&&window.SLTRetroExplainer?explainer.render(t,data,e,gender==='men',metrics[i]):'')+'</tr>').join('')+'</tbody></table></div>':'<div class="rank-note"><strong>No verified rankings available.</strong><p>'+e(note)+'</p>'+(k==='kenpom'?'<p><a href="https://kenpom.com/index.php?y=2027" target="_blank" rel="noopener noreferrer">View 2026–27 KenPom ratings at the source ↗</a></p>':'')+'<p><a href="ncaam-rankings.html?gender='+gender+'&poll=retro">See the available RETRO rankings →</a></p></div>';
 const rankContent=document.getElementById('rank-content');
 if(teamColors){
  for(const row of rankContent.querySelectorAll('.rank-table tbody tr')){
@@ -114,6 +116,28 @@ if(teamColors){
   const palette=logos?.colorForESPN?.(schoolId);
   if(/^#[0-9a-f]{6}$/i.test(palette?.primary))row.style.setProperty('--rank-school-color',palette.primary);
  }
+}
+if(k==='retro'&&metrics.length){
+ const toolbar=document.getElementById('retro-sort');
+ toolbar.innerHTML='<label>Sort by <select><option value="rank">RETRO rank</option><option value="avgMargin">Average point margin</option><option value="avgWinMargin">Average margin of victory</option><option value="largestWin">Largest margin of victory</option><option value="avgOpponent">Average opponent RETRO</option><option value="dailyChange">Daily RETRO change</option><option value="games">Verified games</option></select></label>'+
+  '<label>Direction <select><option value="1">Low to high</option><option value="-1">High to low</option></select></label>'+
+  '<a href="?gender='+gender+'&amp;poll=offense">Compare offense and defense</a><small>Margins and opponent ratings use verified Division I games. Average point margin includes losses.</small>';
+ const [order,direction]=toolbar.querySelectorAll('select');
+ const tbody=rankContent.querySelector('tbody');
+ const entries=Array.from(tbody.rows,(node,i)=>({node,rank:rows[i].rank,...metrics[i]}));
+ function sortRows(){
+  const key=order.value;
+  const ordered=[...entries].sort((a,b)=>{
+   const left=a[key],right=b[key];
+   if(left==null||right==null)return Number(left==null)-Number(right==null)||a.rank-b.rank;
+   return Number(direction.value)*(left-right)||a.rank-b.rank;
+  });
+  tbody.append(...ordered.map(entry=>entry.node));
+ }
+ order.onchange=()=>{direction.value=order.value==='rank'?'1':'-1';sortRows();};
+ direction.onchange=sortRows;
+ toolbar.hidden=false;
+ toolbar.style.removeProperty('display');
 }
 if(full)window.SLTRankingGames?.attach(rankContent,gender,overall);
 })();
