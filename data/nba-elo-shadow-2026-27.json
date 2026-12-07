@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 335,
+  "games_played": 336,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -118,20 +118,20 @@
       "difference_from_live": -59.178
     },
     {
+      "team": "DEN",
+      "elo": 1503.424,
+      "games": 21,
+      "forecast_prior": 1599.018,
+      "live_elo": 1547.996,
+      "difference_from_live": -44.572
+    },
+    {
       "team": "DAL",
       "elo": 1502.372,
       "games": 22,
       "forecast_prior": 1381.6267500000001,
       "live_elo": 1476.176,
       "difference_from_live": 26.196
-    },
-    {
-      "team": "DEN",
-      "elo": 1497.142,
-      "games": 20,
-      "forecast_prior": 1599.018,
-      "live_elo": 1543.633,
-      "difference_from_live": -46.491
     },
     {
       "team": "OKC",
@@ -247,11 +247,11 @@
     },
     {
       "team": "SAC",
-      "elo": 1326.817,
-      "games": 21,
+      "elo": 1320.535,
+      "games": 22,
       "forecast_prior": 1377.94875,
-      "live_elo": 1286.712,
-      "difference_from_live": 40.105
+      "live_elo": 1282.349,
+      "difference_from_live": 38.186
     }
   ],
   "events": [
@@ -5949,6 +5949,23 @@
       "home_elo_change": -6.227481316293461,
       "home_after": 1489.7215640947093,
       "away_after": 1605.2089376903407
+    },
+    {
+      "id": "espn-nba-401937102",
+      "date": "2026-12-07T02:00:00.000Z",
+      "home": "DEN",
+      "away": "SAC",
+      "home_score": 115,
+      "away_score": 102,
+      "home_before": 1497.1417743160932,
+      "away_before": 1326.8174533737324,
+      "home_win_probability": 0.7704270478170969,
+      "forecast_home_win_probability": 0.7834906867387397,
+      "forecast_prior_weight_home": 0.25,
+      "forecast_prior_weight_away": 0.24193548387096775,
+      "home_elo_change": 6.282082520313734,
+      "home_after": 1503.423856836407,
+      "away_after": 1320.5353708534187
     }
   ]
 }
