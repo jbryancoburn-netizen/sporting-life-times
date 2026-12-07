@@ -43,19 +43,22 @@ function cardMetrics(team,published){
   }).filter(Boolean);
  const ordered=games.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
  const best=games.filter(g=>g.win).sort((a,b)=>Number(b.opponent.elo)-Number(a.opponent.elo))[0]||null;
+ const wins=games.filter(g=>g.win);
  const sample=games.length;
  return {
   games:sample,form:ordered.slice(-5).map(g=>g.win?'W':'L'),
   avgOpponent:sample?games.reduce((a,g)=>a+Number(g.opponent.elo),0)/sample:null,
   avgMargin:sample?games.reduce((a,g)=>a+g.margin,0)/sample:null,
+  avgWinMargin:wins.length?wins.reduce((a,g)=>a+g.margin,0)/wins.length:null,
+  largestWin:wins.length?Math.max(...wins.map(g=>g.margin)):null,
   bestWin:best?{team:best.opponent.team,elo:Number(best.opponent.elo)}:null,
   dailyChange:finite(team.daily_change)
  };
 }
-function render(team,published,safe,showLights=false){
+function render(team,published,safe,showLights=false,metrics=cardMetrics(team,published)){
  const esc=typeof safe==='function'?safe:escape;
  const info=explain(team,published),games=info.games;
- const count=games.length,delta=finite(team.daily_change),metrics=cardMetrics(team,published);
+ const count=games.length,delta=finite(team.daily_change);
  const pulse=[count+' verified D-I '+(count===1?'game':'games'),delta===null?'':('Daily '+(delta>0?'+':'')+delta.toFixed(1))].filter(Boolean).join(' · ');
  const lines=games.map(g=>'<li><strong>'+esc(g.name)+' <small>(#'+esc(g.rank)+')</small></strong>'+
    '<span>'+(g.win?'W ':'L ')+g.scored+'–'+g.allowed+'</span>'+
@@ -72,6 +75,8 @@ function render(team,published,safe,showLights=false){
    '<span><small>RATING CHANGE</small><b>'+esc(movement)+'</b></span>'+
    '<span><small>OPP. STRENGTH</small><b>'+value(metrics.avgOpponent)+'</b></span>'+
    '<span><small>AVG. POINT MARGIN</small><b>'+(metrics.avgMargin!==null&&metrics.avgMargin>0?'+':'')+value(metrics.avgMargin)+'</b></span>'+
+   '<span><small>AVG. WIN MARGIN</small><b>'+value(metrics.avgWinMargin)+'</b></span>'+
+   '<span><small>BIGGEST WIN</small><b>'+value(metrics.largestWin)+'</b></span>'+
    (showLights
     ? '<span><small>LAST 5</small><span data-recent-results></span></span>'
     : '<span><small>RECENT RESULTS</small><b class="rank-form">'+latest+'</b></span>')+'</div>';
