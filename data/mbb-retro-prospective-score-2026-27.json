@@ -20,34 +20,34 @@
     "mean_actual_absolute_margin": 17.3832
   },
   "prospective": {
-    "games": 744,
-    "correct_winners": 516,
-    "winner_accuracy": 0.6935,
-    "decisive_winner_accuracy": 0.6945,
+    "games": 747,
+    "correct_winners": 518,
+    "winner_accuracy": 0.6934,
+    "decisive_winner_accuracy": 0.6944,
     "no_winner_picks": 1,
-    "margin_mae": 11.7526,
-    "margin_rmse": 15.0804,
-    "within_5_points": 0.2997,
-    "within_10_points": 0.5134,
+    "margin_mae": 11.7543,
+    "margin_rmse": 15.0742,
+    "within_5_points": 0.2985,
+    "within_10_points": 0.5127,
     "brier": 0.1936,
-    "signed_margin_bias": -2.8334,
-    "mean_projected_absolute_margin": 9.7886,
-    "mean_actual_absolute_margin": 15
+    "signed_margin_bias": -2.7731,
+    "mean_projected_absolute_margin": 9.769,
+    "mean_actual_absolute_margin": 14.9973
   },
   "combined": {
-    "games": 851,
-    "correct_winners": 589,
-    "winner_accuracy": 0.6921,
-    "decisive_winner_accuracy": 0.6987,
+    "games": 854,
+    "correct_winners": 591,
+    "winner_accuracy": 0.692,
+    "decisive_winner_accuracy": 0.6986,
     "no_winner_picks": 8,
-    "margin_mae": 12.093,
-    "margin_rmse": 15.72,
-    "within_5_points": 0.302,
-    "within_10_points": 0.5112,
+    "margin_mae": 12.0933,
+    "margin_rmse": 15.7126,
+    "within_5_points": 0.3009,
+    "within_10_points": 0.5105,
     "brier": 0.1936,
-    "signed_margin_bias": -3.8758,
-    "mean_projected_absolute_margin": 9.1964,
-    "mean_actual_absolute_margin": 15.2996
+    "signed_margin_bias": -3.8194,
+    "mean_projected_absolute_margin": 9.1813,
+    "mean_actual_absolute_margin": 15.2963
   },
   "by_day": [
     {
@@ -420,23 +420,23 @@
     },
     {
       "date": "2026-12-06",
-      "games": 1,
-      "correct_winners": 1,
-      "winner_accuracy": 1,
-      "decisive_winner_accuracy": 1,
+      "games": 4,
+      "correct_winners": 3,
+      "winner_accuracy": 0.75,
+      "decisive_winner_accuracy": 0.75,
       "no_winner_picks": 0,
-      "margin_mae": 21.441,
-      "margin_rmse": 21.441,
+      "margin_mae": 14.489,
+      "margin_rmse": 15.8395,
       "within_5_points": 0,
-      "within_10_points": 0,
-      "brier": 0.056,
-      "signed_margin_bias": 21.441,
-      "mean_projected_absolute_margin": 11.559,
-      "mean_actual_absolute_margin": 33
+      "within_10_points": 0.25,
+      "brier": 0.173,
+      "signed_margin_bias": 14.489,
+      "mean_projected_absolute_margin": 6.5705,
+      "mean_actual_absolute_margin": 19
     }
   ],
   "exclusions": {
-    "unmatched": 7,
+    "unmatched": 18,
     "late_or_invalid_tipoff": 0,
     "placeholder_tipoff": 0,
     "team_conflict": 17,
@@ -11497,6 +11497,19 @@
       "venue_verification": "verified_home"
     },
     {
+      "game_id": "espn:401906855",
+      "date": "2026-12-06",
+      "source": "daily_pretip_capture",
+      "actual_home_margin": -1,
+      "predicted_home_margin": 4.119,
+      "absolute_error": 5.119,
+      "signed_error": 5.119,
+      "home_win_probability": 0.602861,
+      "correct_winner": false,
+      "no_winner_pick": false,
+      "venue_verification": "unverified"
+    },
+    {
       "game_id": "espn:401909791",
       "date": "2026-12-06",
       "source": "daily_pretip_capture",
@@ -11508,6 +11521,32 @@
       "correct_winner": true,
       "no_winner_pick": false,
       "venue_verification": "unverified"
+    },
+    {
+      "game_id": "espn:401918059",
+      "date": "2026-12-06",
+      "source": "daily_pretip_capture",
+      "actual_home_margin": -17,
+      "predicted_home_margin": -4.822,
+      "absolute_error": 12.178,
+      "signed_error": 12.178,
+      "home_win_probability": 0.38022,
+      "correct_winner": true,
+      "no_winner_pick": false,
+      "venue_verification": "verified_home"
+    },
+    {
+      "game_id": "espn:401925868",
+      "date": "2026-12-06",
+      "source": "daily_pretip_capture",
+      "actual_home_margin": -25,
+      "predicted_home_margin": -5.782,
+      "absolute_error": 19.218,
+      "signed_error": 19.218,
+      "home_win_probability": 0.357596,
+      "correct_winner": true,
+      "no_winner_pick": false,
+      "venue_verification": "verified_home"
     }
   ]
 }
