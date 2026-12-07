@@ -4,7 +4,7 @@
   const fields = [
     ['place', 'Conference standings'], ['school', 'School A–Z'],
     ['conference', 'Conference win %'], ['overall', 'Overall win %'],
-    ['retro', 'Overall RETRO'], ['offense', 'RETRO Offense'], ['defense', 'RETRO Defense']
+    ['net', 'NCAA NET rank'], ['retro', 'Overall RETRO'], ['offense', 'RETRO Offense'], ['defense', 'RETRO Defense']
   ];
   const directions = {conference: -1, overall: -1, retro: -1, offense: -1, defense: 1};
   const finite = value => value != null && value !== '' && Number.isFinite(Number(value)) ? Number(value) : null;
@@ -26,8 +26,83 @@
         : compare(a[key], b[key], direction)) || a.index - b.index;
     });
   }
+  const ns = value => String(value || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g, '');
+  const confAliases = {
+    aac:'american', acc:'acc', atlanticcoast:'acc', atlanticsun:'asun',
+    coastalathleticassociation:'caa', colonialathleticassociation:'caa', conferenceusa:'cusa',
+    mideasternathletic:'meac', midamerican:'mac', missourivalley:'mvc',
+    mountainwest:'mwc', northeast:'nec', ohiovalley:'ovc', southeastern:'sec',
+    southern:'socon', southwesternathletic:'swac', unitedathletic:'uac', westcoast:'wcc',
+    horizonleague:'horizon', patriotleague:'patriot'
+  };
+  function leagueKey(name) {
+    const k = ns(name).replace(/conference$/, '').replace(/^the/, '');
+    return confAliases[k] || k;
+  }
+  const names = value => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/\bsaint\b/g, 'st').replace(/\bstate\b/g, 'st')
+    .replace(/\bmount\b/g, 'mt').replace(/\buniv(?:ersity)?\.?\s+of\b/g, '')
+    .replace(/[.']/g, '').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const teamSource = gender => 'https://www.ncaa.com/rankings/basketball-' + gender + '/d1/ncaa-' + gender + 's-basketball-net-rankings';
+  // NCAA abbreviations are matched only inside the same edition and conference.
+  const schoolAliases = {
+    'lsu new orleans':['New Orleans'], 'southern california':['USC'],
+    'penn':['Pennsylvania'], 'south fla':['South Florida'], 'fla atlantic':['Florida Atlantic'],
+    'lmu':['Loyola Marymount'], 'southern ill':['Southern Illinois'], 'uni':['Northern Iowa'],
+    'eastern ky':['Eastern Kentucky'], 'central ark':['Central Arkansas'], 'north ala':['North Alabama'],
+    'west ga':['West Georgia'], 'northern colo':['Northern Colorado'], 'eastern wash':['Eastern Washington'],
+    'northern ariz':['Northern Arizona'], 'eastern mich':['Eastern Michigan'], 'western mich':['Western Michigan'],
+    'central mich':['Central Michigan'], 'uncw':['UNC Wilmington'], 'col of charleston':['Charleston'],
+    'nc a t':['North Carolina A&T'], 'ga southern':['Georgia Southern'], 'ulm':['UL Monroe'],
+    'army west point':['Army'], 'boston u':['Boston University'], 'middle tenn':['Middle Tennessee'],
+    'western ky':['Western Kentucky'], 'fiu':['Florida International'], 'iu indy':['IU Indianapolis'],
+    'niu':['Northern Illinois'], 'northern ky':['Northern Kentucky'], 'csun':['Cal State Northridge'],
+    'csu bakersfield':['Cal State Bakersfield'], 'usc upstate':['South Carolina Upstate'],
+    'charleston so':['Charleston Southern'], 'etsu':['East Tennessee State'], 'western caro':['Western Carolina'],
+    'fgcu':['Florida Gulf Coast'], 'fdu':['Fairleigh Dickinson'], 'liu':['Long Island University'],
+    'central conn st':['Central Connecticut'], 'southern ind':['Southern Indiana'],
+    'western ill':['Western Illinois'], 'siue':['SIU Edwardsville'], 'southeast mo st':['Southeast Missouri State'],
+    'eastern ill':['Eastern Illinois'], 'uiw':['Incarnate Word'], 'lamar university':['Lamar'],
+    'sfa':['Stephen F. Austin'], 'a m corpus christi':['Texas A&M-Corpus Christi'],
+    'utrgv':['UT Rio Grande Valley'], 'southeastern la':['SE Louisiana'],
+    'umes':['Maryland Eastern Shore'], 'nc central':['North Carolina Central'],
+    'southern u':['Southern'], 'ark pine bluff':['Arkansas-Pine Bluff'], 'mississippi val':['Mississippi Valley State']
+  };
+  function netEdition(data, gender) {
+    if (data?.season !== '2026-27' || data.source_url !== teamSource(gender) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(data.as_of || '') || !Array.isArray(data.rankings)) return null;
+    const rows = data.rankings.filter(t => typeof t?.team === 'string' && typeof t.conference === 'string' &&
+      Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= (gender === 'women' ? 363 : 365));
+    if (!rows.length || rows.length !== data.rankings.length || new Set(rows.map(t => t.rank)).size !== rows.length) return null;
+    return {rows, asOf:data.as_of, url:data.source_url};
+  }
+  function netRanks(standings, net, conference) {
+    const league = leagueKey(conference);
+    const candidates = net.rows.filter(t => league && leagueKey(t.conference) === league);
+    const byRank = new Map();
+    for (const row of standings) {
+      const name = names(row.school);
+      if (!name) continue;
+      const choices = candidates.map(t => {
+        const key = names(t.team);
+        const alternatives = [key, ...(schoolAliases[key] || []).map(names)];
+        const specificity = Math.max(0, ...alternatives.map(n => !n ? 0
+          : name === n ? 1000 + n.length : name.startsWith(n + ' ') ? n.length : 0));
+        return {rank:t.rank, specificity};
+      }).filter(t => t.specificity > 0).sort((a,b) => b.specificity - a.specificity);
+      if (!choices.length || (choices[1] && choices[0].specificity === choices[1].specificity)) continue;
+      const rank = choices[0].rank;
+      byRank.set(rank, byRank.has(rank) ? null : row.id);
+    }
+    const found = new Map([...byRank].filter(([,id]) => id != null).map(([rank,id]) => [id,rank]));
+    return found;
+  }
+  function netAverage(values) {
+    const ranks = values.filter(Number.isInteger);
+    return {count:ranks.length, mean:ranks.length ? ranks.reduce((sum, rank) => sum + rank, 0) / ranks.length : null};
+  }
   if (typeof module === 'object' && module.exports) {
-    module.exports = {sorted, parseRecord};
+    module.exports = {sorted, parseRecord, leagueKey, netEdition, netRanks, netAverage};
     return;
   }
   const make = (tag, classes, text) => {
@@ -55,7 +130,7 @@
       gb: text(cells[4]), streak: text(cells[7]), seed: text(cells[9]), ppg: cells[10] ? text(cells[10]) : null,
       retro: numeric(text(value)), retroText: text(value),
       retroRank: text(row.querySelector('.ledger-retro-rank')).replace(/[()]/g, ''),
-      offense: null, defense: null
+      offense: null, defense: null, net: null
     };
   }
   function rating(label, value, rank, local) {
@@ -71,7 +146,7 @@
     return cell;
   }
   const fmt = n => n == null ? '—' : n.toFixed(1);
-  function pill(row, {efficiency=true}={}) {
+  function pill(row, {efficiency=true, net=false}={}) {
     const el = make('li', 'cfp-pill');
     el.dataset.team = row.id;
     const school = make('a', 'cfp-school');
@@ -105,6 +180,8 @@
     if (!overallRank && row.retroRank !== '—') overall.lastElementChild.append(make('span', 'cfp-rank', row.retroRank));
     metrics.append(overall);
     if (efficiency) metrics.append(rating('OFF', fmt(row.offense), row.offenseRank, row.localOff), rating('DEF', fmt(row.defense), row.defenseRank, row.localDef));
+    if (net) metrics.append(rating('NET', row.net == null ? '—' : '#' + row.net));
+    if (net) metrics.classList.add('cfp-metrics--net');
     const extra = make('div', 'cfp-extra');
     for (const [label, val] of [['GB', row.gb], ['Streak', row.streak], ['Seed', row.seed], ['PPG', row.ppg]]) {
       if (val == null) continue;
@@ -119,11 +196,34 @@
   function start() {
     const app = document.getElementById('app');
     const params = new URLSearchParams(location.search);
-    if (!app || !params.get('conference')) return;
+    if (!app) return;
     const gender = location.pathname.endsWith('ncaaw-conference.html') || params.get('gender') === 'women' ? 'women' : 'men';
-    let snapshot, activeKey = 'place', reversed = false;
+    const conference = params.get('conference');
+    let snapshot, ncaa, activeKey = 'place', reversed = false;
+    function getNet() {
+      return ncaa ||= fetch('data/ncaa-net-' + gender + '-2026-27.json', {cache:'no-store', signal:AbortSignal.timeout(12000)})
+        .then(async r => r.ok ? netEdition(await r.json(), gender) : null).catch(() => null);
+    }
     const observer = new MutationObserver(mount);
     function mount() {
+      if (!conference) {
+        const grid = app.querySelector('.di-conference-grid');
+        if (!grid || grid.dataset.netAverages) return;
+        grid.dataset.netAverages = 'true';
+        getNet().then(data => {
+          if (!data || !grid.isConnected) return;
+          for (const card of grid.querySelectorAll('a.conf-card[href]')) {
+            const league = leagueKey(new URL(card.href).searchParams.get('conference'));
+            const ranks = data.rows.filter(row => league && leagueKey(row.conference) === league).map(row => row.rank);
+            const average = netAverage(ranks);
+            const members = card.querySelector('.eyebrow')?.textContent.trim().match(/^(\d+) (?:member )?programs$/)?.[1];
+            if (average.count) card.append(make('small', 'cfp-directory-net', 'Avg. NET ' + average.mean.toFixed(1) +
+              ' · ' + average.count + (members ? '/' + members : '') + ' ranked'));
+            else card.append(make('small', 'cfp-directory-net', 'NET unavailable'));
+          }
+        });
+        return;
+      }
       const original = app.querySelector('.conference-ledger-scroll');
       if (!original || original.dataset.pillRegister) return;
       const rows = [...original.querySelectorAll('tbody tr')].map(read);
@@ -140,22 +240,26 @@
       for (const [key, title] of fields) {
         const option = make('option', '', title);
         option.value = key;
-        option.disabled = key === 'offense' || key === 'defense';
+        option.disabled = key === 'net' || key === 'offense' || key === 'defense';
         select.append(option);
       }
       label.append(make('span', 'cfp-sort-label', 'Sort by'), select);
-      toolbar.append(label, order, status);
+      const netStatus = make('span', 'cfp-net-status', 'Loading NCAA NET…');
+      netStatus.setAttribute('role', 'status');
+      toolbar.append(label, order, status, netStatus);
       const list = make('ol', 'cfp-list');
       list.setAttribute('role', 'list');
-      list.setAttribute('aria-label', 'Conference standings and RETRO ratings');
+      list.setAttribute('aria-label', 'Conference standings, RETRO ratings and NCAA NET');
       ui.append(toolbar, list);
       const nodes = new Map();
+      let showNet = false;
       function paint(rebuild = false) {
-        if (rebuild) rows.forEach(row => nodes.set(row, pill(row)));
+        if (rebuild) rows.forEach(row => nodes.set(row, pill(row, {net:showNet})));
         list.replaceChildren(...sorted(rows, activeKey, reversed).map(row => nodes.get(row)));
         const lowerFirst = ((directions[activeKey] || 1) * (reversed ? -1 : 1)) === 1;
         order.textContent = activeKey === 'school' ? (lowerFirst ? 'A → Z' : 'Z → A')
           : activeKey === 'place' ? (lowerFirst ? 'Leader first ↑' : 'Leader last ↓')
+          : activeKey === 'net' ? (lowerFirst ? 'Best rank first ↑' : 'Lowest-ranked first ↓')
           : (lowerFirst ? 'Low first ↑' : 'High first ↓');
         order.setAttribute('aria-label', 'Reverse sort order. Current order: ' + order.textContent);
         select.value = activeKey;
@@ -165,6 +269,22 @@
       paint(true);
       original.before(ui);
       original.hidden = true; // Keep the original data and forecast anchor; no duplicate visible table.
+      getNet().then(data => {
+        if (!ui.isConnected) return;
+        const ranks = data ? netRanks(rows, data, conference) : new Map();
+        for (const row of rows) row.net = ranks.get(row.id) ?? null;
+        const average = netAverage(rows.map(row => row.net));
+        showNet = average.count > 0;
+        const netOption = select.querySelector('option[value="net"]');
+        netOption.disabled = !showNet;
+        if (activeKey === 'net' && !showNet) {activeKey = 'place'; reversed = false;}
+        if (!showNet) {netStatus.textContent = 'NCAA NET unavailable'; paint(true); return;}
+        const anchor = make('a', 'cfp-net-source', 'Avg. NCAA NET ' + average.mean.toFixed(1));
+        anchor.href = data.url;
+        netStatus.replaceChildren(anchor, ' · ' + average.count + '/' + rows.length + ' ranked · through ' + data.asOf);
+        netStatus.title = 'Mean national NCAA NET rank of matched conference members; lower is better.';
+        paint(true);
+      });
       snapshot ||= fetch('data/cbb-retro-efficiency-' + gender + '.json', {cache:'no-store', signal:AbortSignal.timeout(12000)})
         .then(async r => {
           if (!r.ok) throw Error('Efficiency unavailable');

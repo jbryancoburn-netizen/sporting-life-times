@@ -57,3 +57,10 @@
  .cfp-school .mbb-mark { flex-basis:33px; width:33px; height:33px; min-width:33px; }
  .cfp-place { flex-basis:20px; min-height:20px; }
 }
+
+.cfp-metrics--net { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.cfp-net-status { color:#253b58; font-size:.73rem; }
+.cfp-net-source,.cfp-directory-net { font-weight:800; }
+.cfp-directory-net { display:block; margin-block-start:.25rem; }
+@media(max-width:850px) { .cfp-net-status { flex-basis:100%; } }
+.cfp-metrics--net .cfp-numbers { flex-wrap:wrap; }
