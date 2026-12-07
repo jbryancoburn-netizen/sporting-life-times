@@ -8,3 +8,16 @@
 .cbb-net-rules{margin:8px 0;font-size:14px}.cbb-net-rules summary{cursor:pointer;font-weight:700}
 .cbb-net-rules td,.cbb-net-rules th{padding:3px 10px;text-align:left}.cbb-net-rules table{margin-bottom:6px}
 .cbb-net-game{margin-inline-start:4px;font-size:10px;white-space:nowrap}
+.cbb-net-schedule-badge{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:4px 4px 0 0;padding:2px 7px;border:1px solid #9babbb;border-radius:999px;background:#eef3f8;color:#17263a;font:800 11px/1.4 system-ui,sans-serif;white-space:nowrap}
+.cbb-net-schedule-badge.cbb-net-q1{background:#c7ead7}.cbb-net-schedule-badge.cbb-net-q2{background:#dbeafe}
+.cbb-net-schedule-badge.cbb-net-q3{background:#f9e9bc}.cbb-net-schedule-badge.cbb-net-q4{background:#f5d8d5}
+
+.cbb-net-badges .cbb-net-record{position:relative;display:inline-block;padding:0;background:none}
+.cbb-net-record button{border:1px solid #a3b4c5;border-radius:999px;padding:3px 7px;color:#17263a;font:inherit;cursor:pointer}
+.cbb-net-record button:focus-visible{outline:2px solid #2463ad;outline-offset:2px}
+.cbb-net-record-games{display:none;position:absolute;z-index:8;inset-inline-start:0;top:100%;width:min(23rem,70vw);max-height:18rem;overflow:auto;border:1px solid #95aabd;border-radius:10px;background:#fff;color:#17263a;padding:8px 10px;box-shadow:0 5px 16px #17263a35;font-weight:500}
+.cbb-net-record:nth-child(n+3) .cbb-net-record-games{inset-inline-start:auto;inset-inline-end:0}
+.cbb-net-record-games strong{display:block;padding:2px 0;background:none}
+.cbb-net-record-games :is(ul,p){margin:2px 0 8px}
+.cbb-net-record-games ul{padding-inline-start:17px}
+.cbb-net-record:not(.cbb-net-record--dismissed):hover .cbb-net-record-games,.cbb-net-record button[aria-expanded="true"]+.cbb-net-record-games{display:block}
