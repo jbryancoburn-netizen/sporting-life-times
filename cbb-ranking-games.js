@@ -58,7 +58,13 @@ function gameSlips(last, next) {
   slip.append(element('span', 'cbb-ranking-game__label', title));
   if (game) {
    slip.classList.add('cbb-ranking-game--' + game.kind);
-   slip.append(element('span', 'cbb-ranking-game__opponent', game.location + ' ' + game.opponent));
+   const opponent = element('span', 'cbb-ranking-game__opponent', game.location + ' ' + game.opponent);
+   if (game.retroRank) {
+    const rank = element('span', 'cbb-ranking-game__opponent-rank', ' #' + game.retroRank);
+    rank.title = 'Current RETRO rank';
+    opponent.append(rank);
+   }
+   slip.append(opponent);
    const detail = element('span', 'cbb-ranking-game__detail', '');
    if (game.scoreline) detail.append(element('span', 'cbb-ranking-game__score', game.scoreline));
    const date = element('time', '', game.dateLabel);
@@ -78,6 +84,9 @@ function attach(root, gender, retro, directory) {
  const nodes = [...root.querySelectorAll('[data-ranking-games]')];
  if (!nodes.length) return;
  const names = new Map(retro.rankings.map(team => [String(team.team_id), team.team]));
+ const ranks = new Map([...retro.rankings].sort((a, b) => b.elo - a.elo)
+  .map((team, index) => [String(team.team_id), index + 1]));
+ const ranksByEspnId = new Map();
  const games = new Map();
  const add = (id, game) => {
   if (!games.has(id)) games.set(id, []);
@@ -104,7 +113,11 @@ function attach(root, gender, retro, directory) {
       location: !game.neutral && game.division_i_espn_id === game.away_espn_id ? 'at' : 'vs.',
       score: Number(game.team_score), other: Number(game.opponent_score), completed: true});
     }
-    return new Map((cross?.teams || []).map(team => [String(team.id), String(team.espn_id || '')]));
+    const espnIds = new Map((cross?.teams || []).map(team => [String(team.id), String(team.espn_id || '')]));
+    for (const [id, espnId] of espnIds) {
+     if (espnId && ranks.has(id)) ranksByEspnId.set(espnId, ranks.get(id));
+    }
+    return espnIds;
    });
  const jobs = new Map();
  async function schoolGames(id) {
@@ -112,6 +125,7 @@ function attach(root, gender, retro, directory) {
   if (women) return (index?.[id]?.games || []).map(game => {
    const away = String(game.away_id) === id;
    return {...game, location: game.site === 'away' ? 'at' : 'vs.',
+    retroRank: ranks.get(String(game.opponent_id ?? (away ? game.home_id : game.away_id))),
     score: away ? game.away_score : game.home_score, other: away ? game.home_score : game.away_score};
   });
   const espn = index.get(id);
@@ -127,6 +141,7 @@ function attach(root, gender, retro, directory) {
    const self = teams.find(team => String(team.team?.id) === espn);
    const opponent = teams.find(team => team !== self);
    return {...game, opponent: opponent?.team?.displayName || game.name,
+    retroRank: ranksByEspnId.get(String(opponent?.team?.id)),
     location: self?.homeAway === 'away' && !game.neutralSite && !competition?.neutralSite ? 'at' : 'vs.',
     officialTime: game.official_time,
     completed: game.status?.type?.completed === true || game.status?.type?.state === 'post',
@@ -200,7 +215,7 @@ function attach(root, gender, retro, directory) {
   }
   return [
    last && result(last),
-   next && {...describe(next), kind: 'next', tipoff: time && !/^T(?:BA|BD)$/i.test(time.trim()) ? time : ''},
+   next && {...describe(next), kind: 'next', retroRank: next.retroRank, tipoff: time && !/^T(?:BA|BD)$/i.test(time.trim()) ? time : ''},
    showForm ? recent.reverse() : null
   ];
  }
