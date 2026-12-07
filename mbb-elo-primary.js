@@ -33,8 +33,11 @@ function renderTable(){
  const q=filter.trim().toLowerCase();
  const teams=ranked().filter(t=>(!q||[t.team,t.conference].join(' ').toLowerCase().includes(q))&&(!conference||t.conference===conference));
  $('cbb-count').textContent=teams.length+' of 365 programs';
- $('cbb-elo-body').innerHTML=teams.map(t=>'<tr'+powerStyle(t)+'><td class="cbb-elo-rank">'+powerBadge(t)+'</td><td><a class="cbb-elo-school" href="'+link(t)+'">'+powerWatermark(t)+logo(t)+'<span class="cbb-elo-school-title"><span>'+esc(t.team)+'</span><small class="cbb-elo-mobile-delta">Daily Δ '+delta(t)+'</small></span></a><div data-ranking-games="'+esc(t.team_id)+'"></div></td><td>'+esc(t.conference||'—')+'</td><td class="num cbb-elo-record"><span class="cbb-mobile-stat-label">W–L </span>'+record(t)+'</td><td class="num cbb-elo-rating"><span class="cbb-mobile-stat-label">RETRO </span><b class="retro-pill-value"'+powerTier(t)+'>'+format(t.elo)+'</b></td><td class="num">'+delta(t)+'</td><td class="num">'+(t.games_played??0)+'</td></tr>').join('');
- if(retro)window.SLTRankingGames?.attach($('cbb-elo-body'),'men',retro,cross);
+ $('cbb-elo-body').innerHTML=teams.map(t=>'<tr'+powerStyle(t)+'><td class="cbb-elo-rank">'+powerBadge(t)+'</td><td><a class="cbb-elo-school" href="'+link(t)+'">'+powerWatermark(t)+logo(t)+'<span class="cbb-elo-school-title"><span>'+esc(t.team)+'</span><small class="cbb-elo-mobile-delta">Daily Δ '+delta(t)+'</small></span></a><div data-net-resume="'+esc(t.team_id)+'"></div><div data-ranking-games="'+esc(t.team_id)+'"></div></td><td>'+esc(t.conference||'—')+'</td><td class="num cbb-elo-record"><span class="cbb-mobile-stat-label">W–L </span>'+record(t)+'</td><td class="num cbb-elo-rating"><span class="cbb-mobile-stat-label">RETRO </span><b class="retro-pill-value"'+powerTier(t)+'>'+format(t.elo)+'</b></td><td class="num">'+delta(t)+'</td><td class="num">'+(t.games_played??0)+'</td></tr>').join('');
+ if(retro){
+  void window.SLTCBBNet?.render('men',retro,$('cbb-elo-body'));
+  window.SLTRankingGames?.attach($('cbb-elo-body'),'men',retro,cross);
+ }
  if(!teams.length)$('cbb-elo-body').innerHTML='<tr><td colspan="7">No programs match those filters.</td></tr>';
 }
 function renderMatchup(){

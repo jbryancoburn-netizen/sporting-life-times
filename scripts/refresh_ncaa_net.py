@@ -57,6 +57,14 @@ def snapshot(html, url):
         if len(row) >= 8 and row[0].isdigit() and row[1] and row[3]
         and re.fullmatch(r"\d+-\d+", row[2])
     ]
+    by_rank = {row["rank"]: row for row in rankings}
+    for cells in page.rows:
+        if len(cells) < 13 or not cells[0].isdigit():
+            continue
+        ranks = cells[9:13]
+        entry = by_rank.get(int(cells[0]))
+        if entry and cells[1] == entry["team"] and all(re.fullmatch(r"\d+-\d+", value) for value in ranks):
+            entry["quadrants"] = ranks
     if not 350 <= len(rankings) <= 375 or [
         row["rank"] for row in rankings
     ] != list(range(1, len(rankings) + 1)):
