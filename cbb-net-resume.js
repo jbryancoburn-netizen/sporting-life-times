@@ -1,0 +1,151 @@
+(() => {
+'use strict';
+const season='2026-27';
+const limits={
+ men:{home:[30,75,160],neutral:[50,100,200],away:[75,135,240]},
+ women:{home:[25,55,90],neutral:[35,65,105],away:[45,80,130]}
+};
+const venues=['home','neutral','away'];
+const memo=new Map();
+const norm=name=>String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const schoolWords=name=>String(name||'').toLowerCase()
+ .replace(/\bsaint\b/g,'st').replace(/\bstate\b/g,'st')
+ .replace(/\s*\((?:ny|ca|fl|oh|pa|il|md)\)$/,'').replace(/[^a-z0-9 ]/g,'').trim();
+const aliases={uconn:['Connecticut'],connecticut:['UConn'],usc:['Southern California','Southern Cal'],
+ southerncal:['USC','Southern California'],southerncalifornia:['USC','Southern Cal'],
+ uic:['Illinois Chicago'],illinoischicago:['UIC'],olemiss:['Mississippi'],
+ umass:['Massachusetts'],penn:['Pennsylvania'],lsuneworleans:['New Orleans']};
+const source=gender=>'https://www.ncaa.com/rankings/basketball-'+gender+'/d1/ncaa-'+gender+'s-basketball-net-rankings';
+const reverse=venue=>({home:'away',away:'home',neutral:'neutral'})[venue];
+const read=async path=>{try{const response=await fetch(path,{cache:'no-store'});return response.ok?await response.json():null;}catch{return null;}};
+function quadrant(gender,rank,venue){
+ const cutoff=limits[gender]?.[venue];
+ if(!cutoff||!Number.isInteger(rank)||rank<1)return null;
+ const bucket=cutoff.findIndex(max=>rank<=max);
+ return bucket===-1?4:bucket+1;
+}
+function build(gender,net,retro){
+ const byTeam=new Map();
+ if(net?.season!==season||net.source_url!==source(gender)||!Array.isArray(net.rankings)||!retro?.rankings)return {byTeam,asOf:null};
+ const exact=new Map(retro.rankings.map(team=>[norm(team.team),team]));
+ const byName=new Map();
+ for(const row of net.rankings){
+  const names=[row.team,...(aliases[norm(row.team)]||[])];
+  const choices=retro.rankings.filter(t=>names.some(name=>{
+   const word=schoolWords(name), team=schoolWords(t.team);
+   return word&&(team===word||(gender==='women'&&team.startsWith(word+' ')));
+  }));
+  const team=names.map(name=>exact.get(norm(name))).find(Boolean)||(choices.length===1?choices[0]:null);
+  if(!team||!Number.isInteger(row.rank)||row.rank<1)continue;
+  const official=Array.isArray(row.quadrants)&&row.quadrants.length===4&&row.quadrants.every(v=>/^\d+-\d+$/.test(v));
+  byTeam.set(String(team.team_id),{rank:row.rank,official,records:official?row.quadrants:null,
+   counts:Array.from({length:4},()=>[0,0]),classified:0,skipped:0});
+ }
+ for(const event of retro.events||[]){
+  if(!event.date||event.date.slice(0,10)>net.as_of)continue;
+  const home=byTeam.get(String(event.home_id)),away=byTeam.get(String(event.away_id));
+  const homeScore=event.home_score,awayScore=event.away_score;
+  if(homeScore==null||awayScore==null||!Number.isFinite(Number(homeScore))||
+     !Number.isFinite(Number(awayScore))||Number(homeScore)===Number(awayScore))continue;
+  const homeWin=Number(homeScore)>Number(awayScore);
+  for(const [team,opp,venue,won] of [[home,away,'home',homeWin],[away,home,'away',!homeWin]]){
+   if(!team||team.official)continue;
+   const q=event.site_verified===true?quadrant(gender,opp?.rank,event.neutral===true?'neutral':venue):null;
+   if(q===null){team.skipped++;continue;}
+   team.counts[q-1][won?0:1]++;
+   team.classified++;
+  }
+ }
+ return {byTeam,asOf:net.as_of};
+}
+function load(gender,retro){
+ if(!memo.has(gender)){
+  const prefix=gender==='women'?'ncaaw':'ncaam';
+  memo.set(gender,Promise.all([read('data/ncaa-net-'+gender+'-'+season+'.json'),
+   retro||read('data/'+prefix+'-'+season+'-retro-primary.json')]).then(([net,ratings])=>build(gender,net,ratings)));
+ }
+ return memo.get(gender);
+}
+function node(tag,text,className){
+ const el=document.createElement(tag);
+ if(text)el.textContent=text;
+ if(className)el.className=className;
+ return el;
+}
+function badges(gender,team){
+ const group=node('div','','cbb-net-badges');
+ group.append(node('strong','NET #'+team.rank),node('small','When opponents play this team:'));
+ for(const venue of venues){
+  const q=quadrant(gender,team.rank,venue);
+  const badge=node('span',venue+' Q'+q,'cbb-net-q'+q);
+  badge.title='Quadrant for an opponent playing '+venue+' against this school';
+  group.append(badge);
+ }
+ return group;
+}
+function records(team){
+ const group=node('div','','cbb-net-badges');
+ const values=team.records||(team.classified?team.counts.map(pair=>pair.join('–')):[]);
+ for(let i=0;i<4;i++)group.append(node('span','Q'+(i+1)+' '+(values[i]||'—'),'cbb-net-q'+(i+1)));
+ return group;
+}
+function detail(team){
+ if(team.official)return 'NCAA quadrant records';
+ if(team.classified)return 'Site calculation · '+team.classified+' verified games'+(team.skipped?' · '+team.skipped+' unclassified':'');
+ return 'Quadrant records unavailable';
+}
+function rules(gender){
+ const details=node('details','','cbb-net-rules');
+ details.append(node('summary','NET rules and quadrant cutoffs'));
+ details.append(node('p','The NCAA Evaluation Tool uses game results and adjusted efficiency. A game’s quadrant uses the opponent’s current NET rank and whether your team played at home, at a neutral site, or away. Quadrants can change as ranks move. Non-Division I games have no NET quadrant.'));
+ const table=node('table');
+ const head=table.createTHead().insertRow();
+ for(const label of ['Quadrant','Home','Neutral','Away'])head.append(node('th',label));
+ const body=table.createTBody();
+ for(let i=0;i<4;i++){
+  const row=body.insertRow();
+  row.append(node('th','Q'+(i+1)));
+  for(const venue of venues){
+   const cut=limits[gender][venue],start=i===0?1:cut[i-1]+1;
+   row.insertCell().textContent=i===3?start+'+':start+'–'+cut[i];
+  }
+ }
+ details.append(table);
+ const link=node('a','NCAA NET methodology');link.href='https://www.ncaa.org/news/march-basketball/media-center-how-do-net-rankings-work-in-ncaa-tournament-selection/';
+ details.append(link);
+ return details;
+}
+async function render(gender,retro,root=document){
+ const hosts=[...root.querySelectorAll('[data-net-resume]:not([data-net-rendered])')];
+ if(!hosts.length)return;
+ const snapshot=await load(gender,retro);
+ for(const host of hosts){
+  if(host.dataset.netRendered)continue;
+  host.dataset.netRendered='true';
+  const team=snapshot.byTeam.get(host.dataset.netResume);
+  if(!team){if(host.dataset.netResume)host.append(node('small','NET not available','cbb-net-note'));continue;}
+  host.append(badges(gender,team),records(team),node('small',detail(team)+(' · through '+snapshot.asOf),'cbb-net-note'));
+ }
+}
+async function teamPage(){
+ const powerRules=document.getElementById('elo-net-rules');
+ if(powerRules)powerRules.append(rules('men'));
+ const host=document.getElementById('team-net-resume');
+ if(!host)return;
+ const gender=host.dataset.gender;
+ const params=new URLSearchParams(location.search);
+ let id=params.get('team')||params.get('id');
+ if(!id){host.hidden=true;return;}
+ if(gender==='men'&&/^\d+$/.test(id)){
+  const cross=await read('data/ncaam-2026-27-espn-team-crosswalk.json');
+  id=cross?.teams?.find(t=>String(t.espn_id)===id)?.id||id;
+ }
+ host.dataset.netResume=id;
+ await render(gender);
+ host.append(rules(gender));
+ const link=node('a','Official NCAA NET rankings');link.href=source(gender);host.append(link);
+}
+window.SLTCBBNet={quadrant,reverse,build,load,render,rules};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',teamPage);
+else teamPage();
+})();
