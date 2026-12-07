@@ -979,7 +979,7 @@ const arenaStage=g=>{
   '<div class="sl-arena-caption"><div><small>'+esc(intro)+'</small>'+
   '<strong>'+esc(name)+'</strong><span>'+esc(source)+'</span></div>'+link+courtFile+'</div></div>';
 };
-const emblem=t=>{
+const emblem=(t,g)=>{
   // Exact ESPN identity 2145: UCCS Mountain Lions (Division II), not CU Boulder.
   // Authentic UCCS athletic mark, verified against the UCCS Athletics media artwork.
   if(String(t?.id)==='2145'){
@@ -989,7 +989,8 @@ const emblem=t=>{
       '</span>';
   }
   if(window.MBBLogos?.byESPN){
-    const mark=window.MBBLogos.byESPN(t.id,'featured',t.name);
+    const fixture=!women&&g?{day:g.day,opponentId:String(t===g.home?g.away.id:g.home.id)}:null;
+    const mark=window.MBBLogos.byESPN(t.id,'featured',t.name,fixture);
     // Never replace a missing or unverified crest with a remote feed logo.
     // Keep the exact-team, audit-visible initials until authentic artwork exists.
     return mark;
@@ -1217,7 +1218,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  // A post-tipoff forecast must come from the immutable pregame archive.
  const matchedHistoricalForecast=g.phase==='upcoming'?null:archivedPregame(g);
  const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
-   conferenceMark:conferenceMark(t),crest:emblem(t),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
+   conferenceMark:conferenceMark(t),crest:emblem(t,g),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
     retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,teamId:String(q.team_id||t.canonical||''),ratingDay:retroRatingDay,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
    teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,efficiency:g.kind==='exhibition'?null:teamEfficiency(t),
    scouting:(()=>{

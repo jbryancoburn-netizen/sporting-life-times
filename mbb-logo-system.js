@@ -417,7 +417,7 @@ function registerOutside(id,entry){
  }
 }
 function alias(n,id){let key=norm(n);if(!key||ambiguous.has(key))return;if(byName.has(key)&&byName.get(key)!==id){ambiguous.add(key);byName.delete(key)}else byName.set(key,id)}
-let scheduleOpponentMarks={};
+let scheduleOpponentMarks={},scheduleFixtureMarks={};
 const ready=(async()=>{
 try{
 const [reg,cross,colors,opponents,localCrests,scheduleRepairs]=await Promise.all([
@@ -431,6 +431,7 @@ const [reg,cross,colors,opponents,localCrests,scheduleRepairs]=await Promise.all
     .then(response=>response.ok?response.json():null).catch(()=>null)
 ]);
 scheduleOpponentMarks=scheduleRepairs?.d1Opponents||{};
+scheduleFixtureMarks=scheduleRepairs?.d1FixtureOpponents||{};
 if(Object.keys(reg.teams||{}).length!==365||cross.teams?.length!==365)throw Error('Incomplete 365-team logo registry');
 registry=reg.teams;palette=colors.mbb||{};outside=opponents?.teams||{};outsideLocal=localCrests?.teams||{};
 if(Object.keys(palette).length!==365)throw Error('Incomplete 365-program MBB color palette');
@@ -556,8 +557,11 @@ const heritage=known?(id==='2116'?UCF_CITRONAUT:retroURLForESPN(id)):'';
 // per logo in a consumer page. All 365 men's and 363 women's IDs are covered.
 const baked=known?'assets/cbb-embossed-crests/'+id+'.png?v=20261116-usf1':'';
 const art=heritage?'flat':known?school.artwork_type:outsideEntry?'flat':'unverified';
+const fixture=options.fixture;
+const fixtureEntry=fixture?scheduleFixtureMarks[fixture.day+'|'+fixture.opponentId]:null;
+const fixtureMark=fixtureEntry?.names?.some(label=>norm(label)===norm(name))?fixtureEntry.mark:null;
 const scheduleRepair=!known&&!ncaa
- ?scheduleOpponentMarks[norm(name)]||scheduleOpponentMarks[fixtureNameKey(name)]
+ ?fixtureMark||scheduleOpponentMarks[norm(name)]||scheduleOpponentMarks[fixtureNameKey(name)]
  :null;
 const repairURL=safeURL(scheduleRepair?.url);
 const primary=(id==='2116'?UCF_CITRONAUT:'')||baked||heritage||(known?(school.logo_url_verified?safeURL(school.official_logo_url||school.logo_url):''):
@@ -628,7 +632,7 @@ function upgradeBareLogos(root=document){
   img.replaceWith(temp.firstElementChild);
  }
 }
-w.MBBLogos={ready,render,canonicalForESPN:id=>registry[String(id)]?.canonical_id||'',byNCAA:(id,size,name)=>render({ncaaId:id,name,size}),byESPN:(id,size,name)=>render({espnId:id&& (registry[String(id)]||outside[String(id)])?String(id):'',name:name||registry[String(id)]?.school||outside[String(id)]?.corrected_name||outside[String(id)]?.school,size}),byName:(name,size)=>render({name,size}),fail,stripLegacyRings,upgradeLegacyCalendar,upgradeBareLogos,logoURL:id=>{const eid=byNcaa.get(id)||String(id);return eid==='2116'?UCF_CITRONAUT:registry[eid]?'assets/cbb-embossed-crests/'+eid+'.png?v=20261116-usf1':retroURLForESPN(eid)||''},retroURLForESPN,heritageArchiveTeamIds:()=>Object.keys(ARCHIVE_HERITAGE),heritageTeamIds:()=>Object.keys(BIG_TEN_HERITAGE),heritageACCTeamIds:()=>Object.keys(ACC_HERITAGE),heritageSECTeamIds:()=>Object.keys(SEC_HERITAGE),heritageBigEastTeamIds:()=>Object.keys(BIG_EAST_HERITAGE),heritageMountainWestTeamIds:()=>Object.keys(MOUNTAIN_WEST_HERITAGE),heritageA10TeamIds:()=>Object.keys(A10_HERITAGE),colorForESPN:id=>palette[String(id)]?{...palette[String(id)]}:outside[String(id)]?{primary:outside[String(id)].primary,secondary:outside[String(id)].secondary}:null,schoolNameForESPN:id=>String(registry[String(id)]?.school||outside[String(id)]?.corrected_name||outside[String(id)]?.school||'').replace(/\bSt\.$/,'State')};
+w.MBBLogos={ready,render,canonicalForESPN:id=>registry[String(id)]?.canonical_id||'',byNCAA:(id,size,name)=>render({ncaaId:id,name,size}),byESPN:(id,size,name,fixture)=>render({fixture,espnId:id&& (registry[String(id)]||outside[String(id)])?String(id):'',name:name||registry[String(id)]?.school||outside[String(id)]?.corrected_name||outside[String(id)]?.school,size}),byName:(name,size)=>render({name,size}),fail,stripLegacyRings,upgradeLegacyCalendar,upgradeBareLogos,logoURL:id=>{const eid=byNcaa.get(id)||String(id);return eid==='2116'?UCF_CITRONAUT:registry[eid]?'assets/cbb-embossed-crests/'+eid+'.png?v=20261116-usf1':retroURLForESPN(eid)||''},retroURLForESPN,heritageArchiveTeamIds:()=>Object.keys(ARCHIVE_HERITAGE),heritageTeamIds:()=>Object.keys(BIG_TEN_HERITAGE),heritageACCTeamIds:()=>Object.keys(ACC_HERITAGE),heritageSECTeamIds:()=>Object.keys(SEC_HERITAGE),heritageBigEastTeamIds:()=>Object.keys(BIG_EAST_HERITAGE),heritageMountainWestTeamIds:()=>Object.keys(MOUNTAIN_WEST_HERITAGE),heritageA10TeamIds:()=>Object.keys(A10_HERITAGE),colorForESPN:id=>palette[String(id)]?{...palette[String(id)]}:outside[String(id)]?{primary:outside[String(id)].primary,secondary:outside[String(id)].secondary}:null,schoolNameForESPN:id=>String(registry[String(id)]?.school||outside[String(id)]?.corrected_name||outside[String(id)]?.school||'').replace(/\bSt\.$/,'State')};
 ready.then(ok=>{
  if(!ok)return;
  const run=()=>{stripLegacyRings(document);upgradeLegacyCalendar();upgradeBareLogos(document)};
