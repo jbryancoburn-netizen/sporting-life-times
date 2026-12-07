@@ -126,7 +126,13 @@ function buildConference(app,teams,games,conference){
  const eligible=o.rows.filter(t=>!(conference==='Horizon'&&/detroit mercy/i.test(t.team)));
  const fieldSize=american?10:big12?16:format?.size||null;
  const seeds=eligible.slice(0,fieldSize||eligible.length);
- const slot=n=>typeof n==='number'?(seeds[n-1]?'<span class="bten-seed">'+n+'</span>'+name(seeds[n-1]):'<span class="conference-format-placeholder">Seed '+n+' pending</span>'):'<span class="conference-format-placeholder">'+esc(n)+'</span>';
+ const slot=n=>{
+  const team=typeof n==='number'?seeds[n-1]:null;
+  const content=team?'<span class="bten-seed">'+n+'</span>'+
+   (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team):
+   '<span class="conference-format-placeholder">'+esc(typeof n==='number'?'Seed '+n+' pending':n)+'</span>';
+  return '<div class="conference-format-entry'+(team?'':' is-pending')+'">'+content+'</div>';
+ };
  let stages=[];
  if(american)stages=[
   {name:'Opening round',games:[[7,10],[8,9]]},
@@ -188,9 +194,9 @@ function buildConference(app,teams,games,conference){
   {name:'Championship',games:[['Semifinal winner','Semifinal winner']]}
  ];
  else if(format?.kind==='bigsky')stages=[{name:'Opening round (confirmed)',games:[[10,11]]},{name:'Next round (confirmed)',games:[[9,'Winner 10/11']]}];
- const renderGame=pair=>'<div class="conference-format-game">'+pair.map(t=>'<div class="conference-format-entry">'+slot(t)+'</div>').join('')+'</div>';
+ const renderGame=pair=>'<div class="conference-format-game">'+pair.map(slot).join('')+'</div>';
  const confirmed=stages.length?stages.map(stage=>'<div class="conference-format-round"><h3>'+esc(stage.name)+'</h3>'+stage.games.map(renderGame).join('')+'</div>').join(''):'';
- const seededList='<div class="conference-format-round"><h3>'+esc(stages.length?'Projected qualifying field':'Projected seed order')+'</h3>'+seeds.map((t,i)=>'<div class="conference-format-entry">'+slot(i+1)+'</div>').join('')+'</div>';
+ const seededList='<div class="conference-format-round"><h3>'+esc(stages.length?'Projected qualifying field':'Projected seed order')+'</h3>'+seeds.map((_,i)=>slot(i+1)).join('')+'</div>';
  const roundHTML=(confirmed||'')+(!stages.length||['bigsky','mvc10','caa13'].includes(format?.kind)?seededList:'');
  const note=american?'American: confirmed top-10 stepladder with two highest seeds entering the semifinals.':
   big12?'Big 12: all 16 schools enter, with top four joining at the quarterfinals.':
