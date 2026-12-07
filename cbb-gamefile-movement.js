@@ -55,7 +55,7 @@
    if(!before||!current)return null;
    day={all,finals,before,current,games:new Map()};cache.set(g.day,day);
   }
-  const token=g.retroDailyOnly?'daily-only':[id(g.id),g.phase,g.day,home,away,g.neutral,g.site_verified,g.projectedHomeMargin].join('|');
+  const token=g.retroDailyOnly?'daily-only':[id(g.id),g.phase,g.day,home,away,g.neutral,g.site_verified,g.projectedHomeMargin,g.movementForecast,g.movementForecastVenue].join('|');
   if(day.games.has(token))return day.games.get(token);
   const {all,finals,before,current}=day;
   const matches=eligible?finals.filter(x=>[x.home_id,x.away_id].map(id).sort().join('|')===[home,away].sort().join('|')):[];
@@ -86,12 +86,14 @@
   }else if(eligible&&g.phase!=='final'){
    const projected=Number.isFinite(g.projectedHomeMargin);
    const margin=Math.min(199,Math.max(1,projected?Math.round(Math.abs(g.projectedHomeMargin)):10));
-   const match={id:'hypothetical:'+id(g.id),date:g.day,home_id:home,away_id:away,neutral:g.neutral===true||g.site_verified!==true};
+   const neutral=g.movementForecastVenue?g.movementForecastVenue!=='verified-home':g.neutral===true||g.site_verified!==true;
+   const match={id:'hypothetical:'+id(g.id),date:g.day,home_id:home,away_id:away,neutral};
    const low=Math.max(1,70-Math.floor(margin/2)),high=low+margin;
    scenarios=[[away,high,low],[home,low,high]].map(([winner,as,hs])=>({
     label:(names.get(winner)||'Team')+' wins by '+margin,after:snapshot(roster,[...all,{...match,away_score:as,home_score:hs}].sort(compare),engine,options,places)
    })).filter(s=>s.after);
-   context=(projected?'Uses the published RETRO margin rounded to a whole point.':'No projected margin available; both outcomes use a 10-point illustration.')+
+   context=(projected?(g.movementForecast==='frozen-pregame'?'Uses the same frozen pregame RETRO margin as the Daily Ledger, rounded to a whole point.':
+    'Uses the published RETRO margin rounded to a whole point.'):'No projected margin available; both outcomes use a 10-point illustration.')+
     ' Both scenarios hold every other result fixed. They are not win probabilities.';
   }else context=g.retroDailyOnly?'Latest published rating day, which can differ from the date of this game.':eligible?'This final hasn’t entered the RETRO replay yet.':'This matchup is not eligible for a Division I RETRO rating change.';
   const pathText=p=>p?.length>1?p.map(k=>names.get(k)||k).join(' → '):'';

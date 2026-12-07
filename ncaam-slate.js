@@ -716,6 +716,34 @@ function upcomingMarqueeGames(games,marquee){
  const upcoming=new Map(games.filter(g=>g.phase==='upcoming').map(g=>[String(g.id),g]));
  return marqueeTipoffOrder([...marquee].filter(id=>upcoming.has(id)).map(id=>upcoming.get(id)));
 }
+const frozenMenKey=(day,id,away,home)=>[day,cleanId(id),away,home].join('|');
+function indexMenFrozenForecasts(archive){
+ if(archive?.season!=='2026-27'||!Array.isArray(archive.predictions))return null;
+ const index=new Map();
+ for(const row of archive.predictions){
+  const {date,id,away_id,home_id,home_win_probability:probability,projected_home_margin:margin}=row;
+  const captured=Date.parse(row.captured_at_utc),tip=Date.parse(row.tipoff_at_utc);
+  if(!validId(cleanId(id))||!away_id||!home_id||away_id===home_id||
+    !Number.isFinite(captured)||!Number.isFinite(tip)||captured>=tip||isoDate(tip)!==date||
+    !Number.isFinite(probability)||probability<0||probability>1||!Number.isFinite(margin))continue;
+  const key=frozenMenKey(date,id,away_id,home_id);
+  const venue=String(row.venue_verification||'').replace(/_/g,'-');
+  if(!index.has(key))index.set(key,{margin,probability,captured,frozen:true,
+   venue:['verified-home','verified-neutral','neutral','unverified'].includes(venue)?venue:null});
+ }
+ return index;
+}
+function menFrozenPregame(g,index){
+ const forecast=index.get(frozenMenKey(g.day,g.id,g.away?.canonical,g.home?.canonical));
+ const currentTip=String(g.date||'').includes('T')?Date.parse(g.date):NaN;
+ return forecast&&(!Number.isFinite(currentTip)||forecast.captured<currentTip)?forecast:null;
+}
+// Both the summary and Movement tab consume the same immutable pregame pick.
+function applyMenFrozenPregame(g,frozen){
+ if(!frozen||g.kind!=='regular'||!['upcoming','live'].includes(g.phase))return g;
+ return {...g,probability:frozen.probability,projectedHomeMargin:frozen.margin,
+  movementForecast:'frozen-pregame',movementForecastVenue:frozen.venue};
+}
 function start(){
 const root=document.getElementById('slate-root');if(!root)return;
 const url=new URL(location.href),women=url.searchParams.get('gender')==='women';
@@ -762,26 +790,6 @@ function allDivisionRecentForm(games,events,ratings){
 }
 const preservedRetroForecasts=new Map();
 let menFrozenForecasts=new Map();
-const frozenMenKey=(day,id,away,home)=>[day,cleanId(id),away,home].join('|');
-function indexMenFrozenForecasts(archive){
- if(archive?.season!=='2026-27'||!Array.isArray(archive.predictions))return null;
- const index=new Map();
- for(const row of archive.predictions){
-  const {date,id,away_id,home_id,home_win_probability:probability,projected_home_margin:margin}=row;
-  const captured=Date.parse(row.captured_at_utc),tip=Date.parse(row.tipoff_at_utc);
-  if(!validId(cleanId(id))||!away_id||!home_id||away_id===home_id||
-    !Number.isFinite(captured)||!Number.isFinite(tip)||captured>=tip||isoDate(tip)!==date||
-    !Number.isFinite(probability)||probability<0||probability>1||!Number.isFinite(margin))continue;
-  const key=frozenMenKey(date,id,away_id,home_id);
-  if(!index.has(key))index.set(key,{margin,probability,captured,frozen:true});
- }
- return index;
-}
-function menFrozenPregame(g){
- const forecast=menFrozenForecasts.get(frozenMenKey(g.day,g.id,g.away?.canonical,g.home?.canonical));
- const currentTip=String(g.date||'').includes('T')?Date.parse(g.date):NaN;
- return forecast&&(!Number.isFinite(currentTip)||forecast.captured<currentTip)?forecast:null;
-}
 let womenPregameArchive=new Map();
 let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0,retroRatingDay='';
 let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=initialLimit,loading=false,sourceError='';
@@ -1190,7 +1198,7 @@ function savedPregame(g){
 }
 function archivedPregame(g){
  if(women)return womenArchivedPregame(womenPregameArchive,g);
- const frozen=menFrozenPregame(g);
+ const frozen=menFrozenPregame(g,menFrozenForecasts);
  if(frozen)return frozen;
  const forecast=preservedRetroForecasts.get(String(g.day)+'|'+cleanId(g.id));
  return forecast&&forecast.homeId===String(g.home.canonical)&&forecast.awayId===String(g.away.canonical)?forecast:null;
@@ -1239,8 +1247,8 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
        })};
    })()});
  const forecast=(()=>{
-    const frozen=!women&&g.kind==='regular'&&g.phase==='upcoming'?menFrozenPregame(g):null;
-    if(frozen)g={...g,probability:frozen.probability,projectedHomeMargin:frozen.margin};
+    const frozen=!women&&g.kind==='regular'&&g.phase==='upcoming'?menFrozenPregame(g,menFrozenForecasts):null;
+    if(frozen)g=applyMenFrozenPregame(g,frozen);
     if(g.phase!=='upcoming'||typeof g.probability!=='number'||!Number.isFinite(g.probability)||g.probability<0||g.probability>1)return null;
     const homeFav=g.probability>=0.5,side=homeFav?g.home:g.away;
     const projection=insight?.projectedScore(g,scoreCalibration,ratings);
@@ -1343,7 +1351,7 @@ function card(original,featured,opened=false,broadcastOpened=false){
    '</div></details></article>';
 }
 function gamefileRetroMovement(g,request){
- const subject=request?{...g,day:request.day,phase:'final',kind:'regular',status:'',away:{},home:{},retroDailyOnly:true}:g;
+ const subject=request?{...g,day:request.day,phase:'final',kind:'regular',status:'',away:{},home:{},retroDailyOnly:true}:women?g:applyMenFrozenPregame(g,menFrozenPregame(g,menFrozenForecasts));
  return window.SLTRetroMovement?.analyse(subject,retroPublished,retroCurrentEvents,retroProvisionalIds,window.MBB_RETRO,women);
 }
 function gamefileRetroMatchup(g){
@@ -1810,5 +1818,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
+return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
 });
