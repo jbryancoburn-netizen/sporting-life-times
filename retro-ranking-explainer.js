@@ -49,7 +49,6 @@ function cardMetrics(team,published){
   games:sample,form:ordered.slice(-5).map(g=>g.win?'W':'L'),
   avgOpponent:sample?games.reduce((a,g)=>a+Number(g.opponent.elo),0)/sample:null,
   avgMargin:sample?games.reduce((a,g)=>a+g.margin,0)/sample:null,
-  avgWinMargin:wins.length?wins.reduce((a,g)=>a+g.margin,0)/wins.length:null,
   largestWin:wins.length?Math.max(...wins.map(g=>g.margin)):null,
   bestWin:best?{team:best.opponent.team,elo:Number(best.opponent.elo)}:null,
   dailyChange:finite(team.daily_change)
@@ -75,7 +74,6 @@ function render(team,published,safe,showLights=false,metrics=cardMetrics(team,pu
    '<span><small>RATING CHANGE</small><b>'+esc(movement)+'</b></span>'+
    '<span><small>OPP. STRENGTH</small><b>'+value(metrics.avgOpponent)+'</b></span>'+
    '<span><small>AVG. POINT MARGIN</small><b>'+(metrics.avgMargin!==null&&metrics.avgMargin>0?'+':'')+value(metrics.avgMargin)+'</b></span>'+
-   '<span><small>AVG. WIN MARGIN</small><b>'+value(metrics.avgWinMargin)+'</b></span>'+
    '<span><small>BIGGEST WIN</small><b>'+value(metrics.largestWin)+'</b></span>'+
    (showLights
     ? '<span><small>LAST 5</small><span data-recent-results></span></span>'
