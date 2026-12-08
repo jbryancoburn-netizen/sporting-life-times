@@ -117,6 +117,23 @@
  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const norm = value => String(value || '').toLowerCase().replace(/\bst\.?$/,'state').replace(/[^a-z0-9]/g,'');
  const load = path => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
+ let verifiedRequest;
+ function verifiedRadio() {
+  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=20261208').then(data=>{
+   const index=new Map();
+   if(data?.season!=='2026-27'||!Array.isArray(data.entries))return index;
+   for(const e of data.entries){
+    if(e?.division!=='I'||!['men','women'].includes(e.gender)||!/^\d+$/.test(e.team_id)||
+      !['AM/FM','Digital audio'].includes(e.medium)||typeof e.label!=='string'||typeof e.scope!=='string'||
+      !/^https:\/\/[^\s"'<>]+$/i.test(e.source_url||''))continue;
+    const key=e.gender+'|'+e.team_id;
+    if(!index.has(key))index.set(key,[]);
+    index.get(key).push(e);
+   }
+   return index;
+  });
+  return verifiedRequest;
+ }
  function calendar(gender) {
   if (!requests.has(gender)) {
    requests.set(gender, load('data/cbb-radio-calendar-'+gender+'.json').then(data =>
@@ -129,7 +146,7 @@
   return '<a class="'+className+'" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
  }
  async function mountGame(node, game, gender) {
-  const teams = await calendar(gender);
+  const [teams, verified] = await Promise.all([calendar(gender),verifiedRadio()]);
   if (!node.isConnected) return;
   node.setAttribute('role','group');
   node.setAttribute('aria-label','Team radio');
@@ -143,6 +160,10 @@
    const listings=note?[note,...scheduled.filter(([label])=>norm(label)!==norm(note[0]))]:scheduled;
    const info=listings.map(([label,url]) => anchor(label,url||team.source,'ledger26-network'));
    if (affiliate) info.push(anchor(affiliate[0]+' (season affiliate)',affiliate[1],'ledger26-network'));
+   const extras=(verified.get(gender+'|'+id)||[]).filter(e=>
+     ![affiliate?.[0],...listings.map(([label])=>label)].some(label=>norm(label)===norm(e.label)));
+   const station=extras.find(e=>e.medium==='AM/FM')||(!info.length?extras[0]:null);
+   if (station) info.push(anchor(station.label+' (team '+(station.medium==='Digital audio'?'audio':'radio')+'; check this game)',station.source_url,'ledger26-network'));
    return '<small class="sl-radio-side"><strong>'+esc(self.name)+'</strong> '+(info.length?info.join(' · '):'Radio unconfirmed')+'</small>';
   }).join('')+'</span>';
   node.hidden=false;
@@ -156,7 +177,9 @@
    const walk=await load('data/ncaam-2026-27-espn-team-crosswalk.json');
    id=String(walk?.teams?.find(team=>team.id===key)?.espn_id||'');
   }
-  const team=(await calendar(gender))[id], affiliate=affiliates[gender]?.[id];
+  const [calendarTeams,verified] = await Promise.all([calendar(gender),verifiedRadio()]);
+  const team=calendarTeams[id], affiliate=affiliates[gender]?.[id];
+  const sourced=verified.get(gender+'|'+id)||[];
   const named=new Set(Object.values(team?.games||{}).flatMap(day=>Object.values(day).flatMap(entries=>
    entries.map(([label])=>label).filter(label=>label!=='Official game audio'))));
   const details=[];
@@ -164,7 +187,11 @@
   if (named.size) details.push('Listed on the season schedule: '+esc([...named].join(' · ')));
   if (team?.source) details.push(anchor('Official schedule and game audio',team.source));
   node.innerHTML='<strong>Basketball radio</strong> · '+(details.length?details.join(' · '):
-   'An official radio listing is still unconfirmed.');
+   sourced.length?'See verified listings below.':'An official radio listing is still unconfirmed.');
+  if(sourced.length){
+   node.insertAdjacentHTML('beforeend','<details class="sl-team-radio-sources"><summary>Verified station and audio listings</summary><ul>'+
+    sourced.map(e=>'<li>'+anchor(e.label,e.source_url)+' · '+esc(e.medium)+' · '+esc(e.scope)+'</li>').join('')+'</ul></details>');
+  }
   node.hidden=false;
  }
  window.SLTRadioCalendar={mountGame};
