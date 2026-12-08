@@ -28,13 +28,18 @@
 
 .slt-game-day-picker{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:8px 10px;border-top:3px double #64748b;border-bottom:1px solid #94a3b8;background:#f1f5f9;color:#17263a;font:700 12px Georgia,serif}.slt-game-day-picker input{max-width:185px;min-width:0;border:1px solid #64748b;border-radius:0;background:#ffffff;color:#17263a;padding:5px 7px;font:12px Georgia,serif;color-scheme:light}#conference-day-games{min-width:0}
 
-/* Shared Victorian conference tournament format register. */
+/* Shared conference tournament rounds and qualifying fields. */
 .conference-format-section {
   margin-top: 12px;
   padding: clamp(10px, 2vw, 20px);
   border: 1px solid #cad8e3;
   border-radius: 22px;
   background: #f4f8fb;
+}
+.conference-format-section > h2 {
+  margin: 3px 0;
+  color: #17263a;
+  font: 800 clamp(22px, 2.5vw, 34px)/1.15 system-ui, sans-serif;
 }
 .conference-format-grid {
   display: grid;
@@ -116,3 +121,11 @@
   color: #475569;
   font-variant-numeric: tabular-nums;
 }
+
+.conference-format-field { grid-column: 1 / -1; }
+.conference-format-field-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 4px;
+}
+.conference-format-field-entries > .conference-format-entry { margin: 0; }

@@ -5,9 +5,9 @@
  object-fit:contain;
  margin:0 auto .6rem;
  padding:.25rem;
- background:#fff9ed;
- border:1px solid #ac9475;
- border-radius:4px;
+ background:#ffffff;
+ border:1px solid #cad8e3;
+ border-radius:14px;
 }
 .ledger26-conference-link {
  display:inline-flex;
@@ -43,14 +43,16 @@ body[data-page="conference"] .victorian-unified-ledger .conference-ledger .ledge
 .slt-impact-register :is(td,th):nth-child(n+4) {text-align:right;font-variant-numeric:tabular-nums}
 
 body[data-page="conference"] .conference-identity:has(.conference-nameplate) {
- --conference-ink:#433125;
- --conference-paper:#f8efde;
+ --conference-ink:#17263a;
+ --conference-paper:#f4f8fb;
  background:var(--conference-paper);
- border:4px double var(--conference-ink);
+ border:1px solid #cad8e3;
+ border-radius:22px;
+ overflow:hidden;
  margin:14px 0 12px;
  padding:0;
 }
-body[data-page="conference"][data-conference="pac-12"] .conference-identity:has(.conference-nameplate) {--conference-ink:#153e62;--conference-paper:#f2eee3}
+body[data-page="conference"][data-conference="pac-12"] .conference-identity:has(.conference-nameplate) {--conference-ink:#153e62}
 body[data-page="conference"][data-conference="big-ten"] .conference-identity:has(.conference-nameplate) {--conference-ink:#184b64}
 .conference-identity .conference-identity-main:has(.conference-nameplate) {
  display:grid;
@@ -67,18 +69,20 @@ body[data-page="conference"][data-conference="big-ten"] .conference-identity:has
  width:clamp(70px,12vw,123px);
  padding:7px;
 }
-.conference-identity .conference-nameplate h1 {
+body[data-page="conference"] .conference-identity .conference-nameplate h1 {
  margin:0;
  color:var(--conference-ink);
- font:700 clamp(26px,5vw,56px)/1.04 "Century Schoolbook",Georgia,serif;
+ font:800 clamp(26px,5vw,56px)/1.04 system-ui,sans-serif;
  letter-spacing:-.035em;
 }
-.conference-nameplate p {margin:0 0 6px;color:var(--conference-ink);font:700 .74rem/1.3 Georgia,serif;text-transform:uppercase;letter-spacing:.08em}
+body[data-page="conference"] .conference-identity .conference-nameplate p {margin:0 0 6px;color:var(--conference-ink);font:700 .74rem/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em}
 .conference-identity:has(.conference-nameplate) .conference-identity-meta {
  margin:0;
  padding:8px 16px;
- background:var(--conference-ink);
- color:#f8fafc;
+ border-top:1px solid #cad8e3;
+ background:#e8eff5;
+ color:var(--conference-ink);
+ font-family:system-ui,sans-serif;
 }
 body[data-page="conference"] .slt-conference-game {
  margin:0 0 12px;
