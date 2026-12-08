@@ -3,6 +3,30 @@ const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,
 const gender=document.body.dataset.gender,own=gender==='women'?'d3-womens-basketball.html':'d3-mens-basketball.html';
 const state={data:null,teams:new Map(),form:null,fixtureData:null,fixtureFetchedAt:0,logoOverlay:null,logoFetchedAt:0,logoRequest:null},pct=t=>(t.w||0)+(t.l||0)?Math.round(1000*t.w/(t.w+t.l))/10:0;
 const teamLink=t=>own+'?team='+encodeURIComponent(t.id);
+const radioEvidenceUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';
+const radioText=v=>typeof v==='string'?v.trim():'';
+const radioMetadata=f=>radioText(f.radio_as_posted)&&radioEvidenceUrl(f.radio_source_url||f.source_url)?
+ {radio_as_posted:radioText(f.radio_as_posted),radio_source_url:radioEvidenceUrl(f.radio_source_url||f.source_url)}:{};
+function gameRadioMarkup(g){
+ const {radio_as_posted:label,radio_source_url:url}=radioMetadata(g);
+ return label&&url?'<p class="ledger26-detail-note">Audio as posted: <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></p>':'';
+}
+function teamRadioMarkup(entries,id){
+ const valid=(Array.isArray(entries)?entries:[]).filter(e=>e&&e.division==='III'&&e.gender===gender&&
+   e.team_id===id&&['AM/FM','Digital audio'].includes(e.medium)&&radioText(e.label)&&radioText(e.scope)&&radioEvidenceUrl(e.source_url));
+ const seen=new Set();
+ const links=valid.filter(e=>{const k=[e.medium,e.label,e.scope,e.source_url].join('|');if(seen.has(k))return false;seen.add(k);return true;});
+ return links.length?'<details class="d3-calendar-status"><summary>Team radio &amp; audio</summary><ul>'+links.map(e=>
+  '<li><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a> ('+esc(e.medium+' · '+e.scope)+')</li>').join('')+
+  '</ul><p>Check individual games for confirmed stations.</p></details>':'';
+}
+let radioEntries;
+function loadRadioEntries(){
+ return radioEntries??=fetch('data/cbb-radio-verified-2026-27.json?v=20261208',{cache:'no-cache'})
+  .then(response=>response.ok?response.json():null)
+  .then(data=>data?.season==='2026-27'&&Array.isArray(data.entries)?data.entries:[]).catch(()=>{radioEntries=null;return [];});
+}
+
 const source=g=>/^https:\/\//.test(g.source_url||'')?'<a href="'+esc(g.source_url)+'" target="_blank" rel="noopener noreferrer">'+(g.schedule_only?(g.source_kind==='official_conference'?'OFFICIAL CONFERENCE SCHEDULE ↗':g.source_kind==='official_conference_and_school'?'UNIVERSITY / CONFERENCE SOURCE ↗':'OFFICIAL UNIVERSITY SCHEDULE ↗'):'NCAA SCOREBOARD SOURCE ↗')+'</a>':'Source link unavailable';
 // Reuse the verified NCAA schools index, keyed by the NCAA organization ID.
 // Never derive a logo slug from a school name or substitute another team's mark.
@@ -113,7 +137,7 @@ function card(g){
    (g.neutral?' · NEUTRAL SITE':''))+'</p>'+
   '<p class="ledger26-detail-note">'+esc(eligibility)+'</p>'+
   (g.venue_location?'<p class="ledger26-detail-note">Location: '+esc(g.venue_location)+'</p>':'')+
-  '<p>'+links+'</p><p>'+source(g)+(citations?' · '+citations:'')+'</p>'+
+  gameRadioMarkup(g)+'<p>'+links+'</p><p>'+source(g)+(citations?' · '+citations:'')+'</p>'+
   (final&&g.elo_eligible?window.SLTBoxImpact?.ncaaSlot(g,a,h,gender,3)||'':'')+
   '</div></details></article>';
 }
@@ -140,6 +164,7 @@ function renderTeam(d){
  '<p>'+esc(t.conference||'Conference not verified')+' · '+esc(t.state||'State not verified')+'</p>'+
  (t.athletics_site&&/^https:\/\//.test(t.athletics_site)?'<p><a href="'+esc(t.athletics_site)+'" rel="noopener noreferrer" target="_blank">OFFICIAL ATHLETICS ↗</a></p>':'')+'</div></div>'+
  '<p class="d3-calendar-status">'+esc(calendarStatus)+(audit?.status==='parsed'?' · '+esc(audit.verified_member_opponents)+' NCAA-MATCHED OPPONENTS':'')+'</p>'+
+  teamRadioMarkup(state.radioEntries,id)+
  '<div class="team-stats"><div class="team-stat"><strong>'+esc(t.w||0)+'–'+esc(t.l||0)+'</strong><span>RATED DIII RECORD</span></div>'+
  '<div class="team-stat"><strong>'+Math.round(t.elo||1500)+'</strong><span>2026–27 ELO</span></div>'+
  '<div class="team-stat"><strong>'+games.length+'</strong><span>PUBLISHED GAME ENTRIES</span></div></div>'+
@@ -227,6 +252,7 @@ async function start(){
     .then(response=>response.ok?response.json():null).catch(()=>null)]);
   if(!r.ok)throw Error('DIII game publisher has not delivered a dataset.');
   const d=await r.json();
+  if(new URLSearchParams(location.search).has('team'))state.radioEntries=await loadRadioEntries();
   if(d.gender!==gender||d.division!=='d3'||d.season!=='2026-27'||d.starting_elo!==1500||!Array.isArray(d.games)||!Array.isArray(d.teams))
     throw Error('Wrong division, gender, or Elo dataset refused.');
   const logoCrosswalk=await loadLogoOverlay();
@@ -284,7 +310,8 @@ async function start(){
     const sources=[...new Set([...(old.official_schedule_sources||[]),...(f.official_schedule_sources||[])])];
     const better=(Number(!!f.venue)+Number(!!f.tipoff_as_posted))>
       (Number(!!old.venue)+Number(!!old.tipoff_as_posted))?f:old;
-    distinctFixtures.set(f.id,{...better,official_schedule_sources:sources});
+    const exactRadio=radioMetadata(better), alternateRadio=radioMetadata(better===f?old:f);
+    distinctFixtures.set(f.id,{...better,...(exactRadio.radio_as_posted?exactRadio:alternateRadio),official_schedule_sources:sources});
   }
   if(fixtureData)for(const f of distinctFixtures.values()){
     const away=orgIds.get(f.away_org_id),home=orgIds.get(f.home_org_id);
@@ -294,7 +321,9 @@ async function start(){
     if(prior){
       if(!prior.venue&&f.venue)prior.venue=f.venue;
       if(!prior.tipoff_as_posted&&f.tipoff_as_posted)prior.tipoff_as_posted=f.tipoff_as_posted;
-      prior.official_schedule_sources=f.official_schedule_sources;enhanced++;
+      prior.official_schedule_sources=f.official_schedule_sources;
+      if(!radioMetadata(prior).radio_as_posted)Object.assign(prior,radioMetadata(f));
+      enhanced++;
     }else{
       merged.set(k,{...f,away:away.id,home:home.id,status:'scheduled',elo_eligible:false,
         start_time:'',schedule_only:true});added++;

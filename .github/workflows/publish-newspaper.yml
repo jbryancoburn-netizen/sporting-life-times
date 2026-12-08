@@ -50,6 +50,8 @@ on:
       - 'tests/victorian-live-game-refresh.test.mjs'
       - 'tests/nba-game-calendar.test.cjs'
       - 'data/cbb-radio-sources.json'
+      - 'data/cbb-radio-verified-2026-27.json'
+      - 'tests/cbb-radio-verified.test.cjs'
       - 'data/ncaam-2026-27-retro-primary.json'
       - 'data/ncaam-2026-27-upcoming-forecasts.json'
       - 'data/ncaaw-2026-27-retro-primary.json'
@@ -155,7 +157,7 @@ jobs:
       - name: Verify mobile team game cards, midnight final, and verified RETRO values
         run: node tests/mbb-calendar-finals.test.cjs
       - name: Verify radio stays opt-in, unrecorded and broadcaster-approved
-        run: node tests/cbb-radio-companion.test.cjs
+        run: node --test tests/cbb-radio-companion.test.cjs tests/cbb-radio-verified.test.cjs
       - name: Block publication of broken NBA live-score JavaScript
         run: |
           node --check nba-live-feed.js
