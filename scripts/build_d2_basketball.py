@@ -2014,6 +2014,10 @@ def update(gender, bootstrap=False, live=False):
         from d2_mec_men_official import enrich_mec_men
         if not rapid or not mec_men_quality or mec_men_quality.get("status")!="MEC 2026-27 exact two-university men's fixtures verified":
             mec_men_quality=enrich_mec_men(games,teams,today)
+    from d2_guest_calendar import apply_guest_schedule
+    guest_calendar_path=DATA/"d2-lackawanna-calendar-2026-27.json"
+    guest_calendar=json.loads(guest_calendar_path.read_text()) if guest_calendar_path.exists() else {}
+    guest_calendar_quality=apply_guest_schedule(gender, games, teams, today, guest_calendar)
     guest_source_file=DATA/"d2-boxscore-sources-2026-27.json"
     guest_evidence=json.loads(guest_source_file.read_text()) if guest_source_file.exists() else {}
     if guest_evidence.get("season")==SEASON:
@@ -2122,6 +2126,7 @@ def update(gender, bootstrap=False, live=False):
         "official_gsc_venue_evidence":gsc_venue_quality,
         "official_cacc_schedule_reconciliation":cacc_quality,
         "official_psac_schedule_reconciliation":psac_quality,
+        "official_lackawanna_calendar":guest_calendar_quality,
         "official_psac_temporary_home_venues":psac_venue_quality,
         "official_gliac_schedule_reconciliation":gliac_quality,
         "official_gliac_university_venue_evidence":gliac_venue_quality,
