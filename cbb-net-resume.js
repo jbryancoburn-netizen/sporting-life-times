@@ -26,6 +26,7 @@ function quadrant(gender,rank,venue){
 }
 function build(gender,net,retro){
  const byTeam=new Map();
+ const seen=new Set(); let gamesThrough=net?.as_of;
  if(net?.season!==season||net.source_url!==source(gender)||!Array.isArray(net.rankings)||!retro?.rankings)return {byTeam,asOf:null};
  const exact=new Map(retro.rankings.map(team=>[norm(team.team),team]));
  const schoolNames=new Map(retro.rankings.map(team=>[String(team.team_id),team.team]));
@@ -39,16 +40,19 @@ function build(gender,net,retro){
   const team=names.map(name=>exact.get(norm(name))).find(Boolean)||(choices.length===1?choices[0]:null);
   if(!team||!Number.isInteger(row.rank)||row.rank<1)continue;
   const official=Array.isArray(row.quadrants)&&row.quadrants.length===4&&row.quadrants.every(v=>/^\d+-\d+$/.test(v));
-  byTeam.set(String(team.team_id),{rank:row.rank,official,records:official?row.quadrants:null,
+  byTeam.set(String(team.team_id),{rank:row.rank,official,records:official?[...row.quadrants]:null,
    counts:Array.from({length:4},()=>[0,0]),games:Array.from({length:4},()=>[]),classified:0,skipped:0});
  }
  for(const event of retro.events||[]){
-  if(!event.date||event.date.slice(0,10)>net.as_of)continue;
+  if(!event.date)continue;
   const homeId=String(event.home_id),awayId=String(event.away_id);
   const home=byTeam.get(homeId),away=byTeam.get(awayId);
   const homeScore=event.home_score,awayScore=event.away_score;
   if(homeScore==null||awayScore==null||!Number.isFinite(Number(homeScore))||
      !Number.isFinite(Number(awayScore))||Number(homeScore)===Number(awayScore))continue;
+  const eventKey=[event.date.slice(0,10),homeId,awayId].join('|');
+  if(seen.has(eventKey))continue;
+  seen.add(eventKey);
   const homeWin=Number(homeScore)>Number(awayScore);
   for(const [team,opp,opponentId,venue,won,points,allowed] of [
    [home,away,awayId,'home',homeWin,homeScore,awayScore],
@@ -58,12 +62,17 @@ function build(gender,net,retro){
    const q=event.site_verified===true?quadrant(gender,opp?.rank,event.neutral===true?'neutral':venue):null;
    if(q===null){team.skipped++;continue;}
    team.counts[q-1][won?0:1]++;
+   if(event.date.slice(0,10)>net.as_of && team.official){
+    const pair=team.records[q-1].split('-').map(Number); pair[won?0:1]++;
+    team.records[q-1]=pair.join('-'); team.live=true;
+   }
+   if(event.date.slice(0,10)>gamesThrough)gamesThrough=event.date.slice(0,10);
    team.games[q-1].push({name:schoolNames.get(opponentId),rank:opp.rank,venue:event.neutral?'neutral':venue,
     date:event.date.slice(0,10),won,points,allowed});
    team.classified++;
   }
  }
- return {byTeam,asOf:net.as_of};
+ return {byTeam,asOf:net.as_of,gamesThrough};
 }
 function load(gender,retro){
  if(!memo.has(gender)){
@@ -135,6 +144,7 @@ function records(team,interactive=false){
  return group;
 }
 function detail(team){
+ if(team.live)return 'Live quadrant records · NCAA baseline + verified finals';
  if(team.official)return 'NCAA quadrant records';
  if(team.classified)return 'Site calculation · '+team.classified+' verified games'+(team.skipped?' · '+team.skipped+' unclassified':'');
  return 'Quadrant records unavailable';
@@ -169,7 +179,7 @@ async function render(gender,retro,root=document){
   host.dataset.netRendered='true';
   const team=snapshot.byTeam.get(host.dataset.netResume);
   if(!team){if(host.dataset.netResume)host.append(node('small','NET not available','cbb-net-note'));continue;}
-  host.append(badges(gender,team),records(team,host.id==='team-net-resume'),node('small',detail(team)+(' · through '+snapshot.asOf),'cbb-net-note'));
+  host.append(badges(gender,team),records(team,host.id==='team-net-resume'),node('small',detail(team)+(' · NET through '+snapshot.asOf)+(team.live?' · finals through '+snapshot.gamesThrough:''),'cbb-net-note'));
  }
 }
 function monitorScheduleQuadrants(gender,snapshot){
