@@ -61,6 +61,10 @@ thead th { background: var(--ink); color: var(--card); font: 700 .72rem Arial, s
 .standing-row:nth-of-type(4n + 1) { background: #f8fafc; }
 .standing-row.is-leading td:first-child { box-shadow: inset 3px 0 var(--gold); }
 .standing-place { font-weight: 700; color: var(--muted); }
+.standings-scroll { overflow-x: auto; }
+#standings { min-width: 620px; }
+.standing-tier { display: block; margin-left: 1rem; color: var(--muted); font-size: .75rem; }
+.standing-tier-record { font-weight: 700; white-space: nowrap; }
 .standing-record { font-weight: 700; white-space: nowrap; }
 .standing-rate { width: clamp(62px, 16vw, 170px); }
 .standing-rate meter { display: block; width: 100%; height: .45rem; margin-top: .17rem; accent-color: var(--win); }
@@ -157,11 +161,13 @@ button, select { font: inherit; color: inherit; }
 <div class="tier-grid" id="tier-matchups"></div>
 <details class="method"><summary>Conference tiers and scoring</summary><div id="tier-membership"></div><p>For cross-tier games, W–L and win percentage are from the first tier’s perspective. Same-tier totals count games between different conferences in that tier.</p></details>
 </section>
-<table id="standings" hidden>
+<div id="standings-scroll" class="standings-scroll" role="region" aria-label="Conference standings by opponent tier" tabindex="0" hidden>
+<table id="standings">
 <caption>Conference standings</caption>
-<thead><tr><th scope="col">Rank</th><th scope="col">Conference</th><th scope="col">W–L</th><th scope="col">Pct.</th></tr></thead>
+<thead><tr><th scope="col">Rank</th><th scope="col">Conference</th><th scope="col">W–L</th><th scope="col">Pct.</th><th scope="col">vs. Power 5</th><th scope="col">vs. Mid-major</th><th scope="col">vs. Low-major</th></tr></thead>
 <tbody></tbody>
 </table>
+</div>
 <details class="method"><summary>Which games count?</summary><p>Verified finals between different Division I conferences count, including multi-team events and neutral-site games. Conferences are ranked by winning percentage, with shared places for exact ties.</p></details>
 </main>
 <script src="cbb-conference-marks.js?v=cbb-glass-20261120"></script>
@@ -519,16 +525,20 @@ function renderTierBreakdown(matchups, conferenceNames) {
   document.getElementById('tier-breakdown').hidden = false;
 }
 
-function conferenceTierRecords(row) {
+function tierRecords(row) {
   const records = tierNames.map(() => ({wins: 0, losses: 0}));
   for (const [conference, record] of row.opponents) {
     const total = records[tierOf(conference)];
     total.wins += record.wins;
     total.losses += record.losses;
   }
+  return records;
+}
+
+function conferenceTierRecords(row) {
   const list = create('div');
   list.className = 'conference-tier-records';
-  records.forEach(({wins, losses}, tier) => {
+  tierRecords(row).forEach(({wins, losses}, tier) => {
     const card = create('div');
     card.className = 'tier-card';
     card.append(create('strong', 'vs. ' + tierNames[tier]), create('span', wins + '–' + losses));
@@ -587,7 +597,7 @@ function render({ ranked, unranked, latest, count, matchups }, impact) {
       detail.id = 'conference-games-' + index;
       detail.hidden = true;
       const panel = detail.insertCell();
-      panel.colSpan = 4;
+      panel.colSpan = table.tHead.rows[0].cells.length;
       button.setAttribute('aria-controls', detail.id);
       let chooseOpponent;
       const show = open => {
@@ -597,7 +607,9 @@ function render({ ranked, unranked, latest, count, matchups }, impact) {
       };
       button.addEventListener('click', () => show(detail.hidden));
       panels.set(row.name, opponent => { show(true); chooseOpponent(opponent); });
-      name.append(button);
+      const tier = create('small', tierNames[tierOf(row.name)]);
+      tier.className = 'standing-tier';
+      name.append(button, tier);
     }
     const record = create('td', row.wins + '–' + row.losses);
     record.className = 'standing-record';
@@ -612,8 +624,13 @@ function render({ ranked, unranked, latest, count, matchups }, impact) {
       rate.append(meter);
     }
     line.append(record, rate);
+    for (const {wins, losses} of tierRecords(row)) {
+      const cell = create('td', wins + '–' + losses);
+      cell.className = 'standing-tier-record';
+      line.append(cell);
+    }
   });
-  table.hidden = false;
+  document.getElementById('standings-scroll').hidden = false;
   const picker = document.getElementById('pair-picker');
   const first = document.getElementById('pair-first');
   const second = document.getElementById('pair-second');
