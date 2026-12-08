@@ -24,11 +24,11 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 G
 main { max-width: 1250px; margin: auto; padding: 0 clamp(12px, 3vw, 36px) 36px; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid #8a342d; outline-offset: 3px; }
-header { text-align: center; padding: 23px 5px 20px; border-bottom: 1px solid var(--line); }
+main > header { text-align: center; padding: 23px 5px 20px; border-bottom: 1px solid var(--line); }
 .masthead { font: 800 clamp(27px, 5vw, 56px)/1 Georgia, serif; letter-spacing: -.055em; text-decoration: none; }
 .masthead i { font-weight: normal; }
 .folio { margin: 0; font: 700 .7rem/1.4 Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
-header .folio { margin-top: 8px; color: var(--muted); }
+main > header .folio { margin-top: 8px; color: var(--muted); }
 .title-band {
   margin: 18px 0 0;
   padding: clamp(14px, 3vw, 28px);
@@ -39,11 +39,11 @@ header .folio { margin-top: 8px; color: var(--muted); }
 .title-band .folio { color: #dbe4ee; }
 h1 { font: 800 clamp(29px, 5vw, 60px)/1.02 Georgia, serif; letter-spacing: -.045em; margin: .4rem 0; }
 .title-band p:last-child { margin: .45rem 0 0; }
-nav { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-nav a { padding: .48rem .65rem; border: 1px solid var(--line); background: var(--card); font-size: .92rem; text-decoration: none; }
-nav a[aria-current] { background: var(--ink); color: var(--card); border-color: var(--ink); }
-nav a:hover { text-decoration: underline; }
-nav a:last-child { margin-left: auto; }
+main > nav { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+main > nav a { padding: .48rem .65rem; border: 1px solid var(--line); background: var(--card); font-size: .92rem; text-decoration: none; }
+main > nav a[aria-current] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+main > nav a:hover { text-decoration: underline; }
+main > nav a:last-child { margin-left: auto; }
 #leader { margin: 15px 0; padding: .75rem; border: 1px solid var(--line); border-top: 4px double var(--gold); background: var(--card); }
 #leader h2, #standings caption { font-size: 1.25rem; margin: 0 0 .5rem; text-align: left; }
 .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: .55rem; }
@@ -106,8 +106,8 @@ button, select { font: inherit; color: inherit; }
 .game-result[data-result="loss"] { color: var(--loss); }
 @media (max-width: 480px) {
   nav { gap: 4px; }
-  nav a { padding-inline: .42rem; font-size: .8rem; }
-  nav a:last-child { margin-left: 0; }
+  main > nav a { padding-inline: .42rem; font-size: .8rem; }
+  main > nav a:last-child { margin-left: 0; }
   th, td { padding-inline: .37rem; }
   thead th { letter-spacing: .03em; }
 }
@@ -127,6 +127,12 @@ button, select { font: inherit; color: inherit; }
 .matchup-stats th:first-child {text-align:left}
 .matchup-stats tbody td {font-weight:bold}
 .matchup-stats .conference-label {justify-content:center;flex-wrap:wrap;gap:.2rem .35rem}
+#tier-breakdown { margin: 1rem 0; }
+#tier-breakdown h2 { font-size: 1.25rem; margin: 0 0 .55rem; }
+.tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: .55rem; }
+.tier-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem .7rem; padding: .65rem .9rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); font-variant-numeric: tabular-nums; }
+.tier-card span { color: var(--muted); font-size: .87rem; }
+.conference-tier-records { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .75rem; }
 </style>
 <link rel="stylesheet" href="cbb-logo-buttons.css?v=20261120">
 <script defer src="cbb-logo-buttons.js?v=20261120"></script>
@@ -146,6 +152,11 @@ button, select { font: inherit; color: inherit; }
 <form id="pair-picker" class="pair-picker" aria-label="Compare conferences" hidden><label>Conference <select id="pair-first"></select></label><label>Opponent <select id="pair-second"></select></label><button type="submit">Compare conferences</button></form>
 <section id="leader" aria-label="Championship leaders" hidden></section>
 <p id="status" role="status">Loading verified results…</p>
+<section id="tier-breakdown" aria-labelledby="tier-heading" hidden>
+<h2 id="tier-heading">Conference tier breakdown</h2>
+<div class="tier-grid" id="tier-matchups"></div>
+<details class="method"><summary>Conference tiers and scoring</summary><div id="tier-membership"></div><p>For cross-tier games, W–L and win percentage are from the first tier’s perspective. Same-tier totals count games between different conferences in that tier.</p></details>
+</section>
 <table id="standings" hidden>
 <caption>Conference standings</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">Conference</th><th scope="col">W–L</th><th scope="col">Pct.</th></tr></thead>
@@ -187,6 +198,19 @@ const conferenceAliases = {
   'West Coast Conference': 'WCC'
 };
 
+const tierNames = ['Power 5', 'Mid-major', 'Low-major'];
+const powerConferences = new Set(['ACC', 'Big 12', 'Big East', 'Big Ten', 'SEC']);
+const midConferences = new Set(['AAC', 'Atlantic 10', 'CAA', 'C-USA', 'Ivy League', 'MAC',
+  'MVC', 'MWC', 'Pac-12', 'SoCon', 'Sun Belt', 'WCC']);
+const tierOf = conference => powerConferences.has(conference) ? 0 : midConferences.has(conference) ? 1 : 2;
+
+function tierMatchups() {
+  return tierNames.flatMap((name, first) => tierNames.slice(first).map((opponent, index) => ({
+    first, second: first + index, label: name + ' vs. ' + opponent,
+    games: 0, wins: 0
+  })));
+}
+
 function compareRecords(a, b) {
   return b.wins * (a.wins + a.losses) - a.wins * (b.wins + b.losses);
 }
@@ -211,6 +235,7 @@ function buildStandings(roster, ledger, teamId) {
     if (!row.opponents.has(opponent)) row.opponents.set(opponent, { wins: 0, losses: 0 });
     row.opponents.get(opponent)[result]++;
   }
+  const matchups = tierMatchups();
   const seen = new Map();
   let latest = '';
   for (const game of ledger.games) {
@@ -230,6 +255,12 @@ function buildStandings(roster, ledger, teamId) {
     seen.set(game.id, signature);
     if (date > latest) latest = date;
     const homeWon = homeScore > awayScore;
+    const homeTier = tierOf(home.conference);
+    const awayTier = tierOf(away.conference);
+    const matchup = matchups.find(row => row.first === Math.min(homeTier, awayTier)
+      && row.second === Math.max(homeTier, awayTier));
+    matchup.games++;
+    if (homeTier !== awayTier && (homeWon ? homeTier : awayTier) === matchup.first) matchup.wins++;
     const shared = {
       id: String(game.id).replace(/^espn:/, ''), date,
       home: { ...home, score: homeScore }, away: { ...away, score: awayScore }
@@ -246,7 +277,7 @@ function buildStandings(roster, ledger, teamId) {
   ranked.sort((a, b) => compareRecords(a, b) || a.name.localeCompare(b.name));
   const unranked = [...conferences.values()].filter(row => !row.wins && !row.losses);
   unranked.sort((a, b) => a.name.localeCompare(b.name));
-  return { ranked, unranked, latest, count: seen.size };
+  return { ranked, unranked, latest, count: seen.size, matchups };
 }
 
 function create(tag, value) {
@@ -461,12 +492,52 @@ function renderConference(panel, row, conferenceNames, impact) {
   resultFilter.addEventListener('change', refreshGames);
   panel.append(create('h2', row.name + ' vs. other conferences'),
     create('p', 'Select an opponent to jump to the games between the two conferences.'),
-    chart, gameHeading, stats, filters, count, list);
+    conferenceTierRecords(row), chart, gameHeading, stats, filters, count, list);
   refreshGames();
   return opponent => { opponentFilter.value = opponent; resultFilter.value = ''; refreshGames(); gameHeading.focus(); };
 }
 
-function render({ ranked, unranked, latest, count }, impact) {
+function renderTierBreakdown(matchups, conferenceNames) {
+  const matchupsHost = document.getElementById('tier-matchups');
+  for (const row of matchups) {
+    const card = create('div');
+    card.className = 'tier-card';
+    const games = row.games + (row.games === 1 ? ' game' : ' games');
+    const result = row.first !== row.second && row.games
+      ? row.wins + '–' + (row.games - row.wins) + ' · ' + (row.wins / row.games * 100).toFixed(1) + '% · ' + games
+      : games;
+    card.append(create('strong', row.label), create('span', result));
+    matchupsHost.append(card);
+  }
+  const membership = document.getElementById('tier-membership');
+  tierNames.forEach((name, tier) => {
+    const names = conferenceNames.filter(conference => tierOf(conference) === tier);
+    const line = create('p');
+    line.append(create('strong', name), document.createTextNode(' · ' + names.join(', ')));
+    membership.append(line);
+  });
+  document.getElementById('tier-breakdown').hidden = false;
+}
+
+function conferenceTierRecords(row) {
+  const records = tierNames.map(() => ({wins: 0, losses: 0}));
+  for (const [conference, record] of row.opponents) {
+    const total = records[tierOf(conference)];
+    total.wins += record.wins;
+    total.losses += record.losses;
+  }
+  const list = create('div');
+  list.className = 'conference-tier-records';
+  records.forEach(({wins, losses}, tier) => {
+    const card = create('div');
+    card.className = 'tier-card';
+    card.append(create('strong', 'vs. ' + tierNames[tier]), create('span', wins + '–' + losses));
+    list.append(card);
+  });
+  return list;
+}
+
+function render({ ranked, unranked, latest, count, matchups }, impact) {
   const status = document.getElementById('status');
   if (!count) {
     status.textContent = 'No eligible verified finals yet.';
@@ -493,6 +564,7 @@ function render({ ranked, unranked, latest, count }, impact) {
   const table = document.getElementById('standings');
   const body = table.tBodies[0];
   const conferenceNames = [...ranked, ...unranked].map(row => row.name).sort((a, b) => a.localeCompare(b));
+  renderTierBreakdown(matchups, conferenceNames);
   const panels = new Map();
   let place = 0;
   [...ranked, ...unranked].forEach((row, index) => {
