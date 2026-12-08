@@ -37,3 +37,22 @@ test('averages exclude unavailable teams; NET sorting always leaves those teams 
   assert.deepEqual(sorted(rows,'net',false).map(x=>x.net), [3,21,null]);
   assert.deepEqual(sorted(rows,'net',true).map(x=>x.net), [21,3,null]);
 });
+test('women’s RETRO cards attach every official NET rank exactly once', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const browser = {
+    window:{},
+    document:{readyState:'loading', addEventListener() {}}
+  };
+  for (const script of ['cbb-conference-standings.js', 'cbb-net-resume.js']) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', script), 'utf8'), browser);
+  }
+  const net = require('../data/ncaa-net-women-2026-27.json');
+  const retro = require('../data/ncaaw-2026-27-retro-primary.json');
+  const {byTeam} = browser.window.SLTCBBNet.build('women', net, retro);
+  assert.equal(byTeam.size, 363);
+  assert.equal(new Set([...byTeam.values()].map(team => team.rank)).size, 363);
+  const southCarolina = net.rankings.find(team => team.team === 'South Carolina');
+  assert.equal(byTeam.get('2579').rank, southCarolina.rank);
+});
