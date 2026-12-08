@@ -129,7 +129,8 @@ jobs:
         run: |
           if ! test -s data/d2-men-2026-27.json || ! python -c "import json; d=json.load(open('data/d2-men-2026-27.json')); assert d.get('quality',{}).get('full_season_scan',{}).get('completed')"; then
             python scripts/build_d2_basketball.py --bootstrap --scores-only
-          elif [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "11 7 * * *" ]; then
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] ||
+               { [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "11 7 * * *" ]; }; then
             python scripts/build_d2_basketball.py --scores-only
           else
             python scripts/build_d2_basketball.py --live --scores-only
