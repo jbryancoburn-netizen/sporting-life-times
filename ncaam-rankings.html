@@ -20,6 +20,22 @@
 .poll-wl strong { font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 </style>
 <link rel="stylesheet" href="cbb-net-resume.css?v=20261207"><script src="cbb-net-resume.js?v=20261207"></script><script src="cbb-conference-standings.js?v=net-identity-20261207"></script>
+<style>
+#rank-content [data-net-resume]{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+#rank-content [data-net-resume] .cbb-net-badges{display:flex;flex-wrap:nowrap;flex-shrink:0;gap:3px;margin:3px 0;font:700 clamp(8px,2.1vw,11px)/1.3 system-ui,sans-serif}
+#rank-content [data-net-resume] .cbb-net-badges :is(span,strong){white-space:nowrap;padding:2px 3px}
+#rank-content [data-net-resume] .cbb-net-badges small,#rank-content [data-net-resume] > .cbb-net-note{display:none}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.getElementById('rank-content'),status=document.getElementById('rank-status');
+ const compact=()=>{for(const host of root.querySelectorAll('[data-net-resume]')){
+ for(const badge of host.querySelectorAll('.cbb-net-badges span')){const label=badge.textContent;const short=label.replace(/^(home|neutral|away) Q([1-4])$/,(_,v,q)=>({home:'H',neutral:'N',away:'A'}[v])+':Q'+q);if(short!==label){badge.setAttribute('aria-label',label);badge.textContent=short;}}
+ const note=host.querySelector(':scope > .cbb-net-note');if(note?.textContent.includes('NET through')&&!status.querySelector('[data-net-date]')){const el=document.createElement('span');el.dataset.netDate='';el.textContent=' · '+note.textContent.slice(note.textContent.indexOf('NET through'));status.append(el);}
+ }};
+ new MutationObserver(compact).observe(root,{childList:true,subtree:true});compact();
+});
+</script>
 </head>
 <body><svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs><filter id="retro-conference-outline" x="-15%" y="-20%" width="130%" height="140%">
