@@ -120,6 +120,8 @@ function enrichGameLocation(g,site){
  const match=Boolean(reported&&venue&&reported.toLowerCase()===venue.toLowerCase());
  return {...g,venue,venueCity:match?String(site.city||''):'',venueRegion:match?String(site.region||''):''};
 }
+// Verified school labels for ESPN opponents whose displayName repeats the school.
+const outsideSchoolLabels={'508':'Cornerstone','111242':'Wheaton (MA)'};
 function normalizeMen(feed,forecasts,crossList,outside={},archivedFinals=null){
   const cross=new Map((crossList?.teams||[]).map(t=>[String(t.espn_id),t]));
   const canon=new Map((crossList?.teams||[]).map(t=>[String(t.id),t]));
@@ -128,7 +130,7 @@ function normalizeMen(feed,forecasts,crossList,outside={},archivedFinals=null){
   // nickname, but never override a verified Division I crosswalk identity.
   const corrected=t=>String(t.id)==='2145'?'Colorado Springs Mountain Lions':
     String(t.id)==='111914'?'Wilson College Phoenix':cross.has(String(t.id))?t.name:
-    String(outside[String(t.id)]?.corrected_name||t.name);
+    String(outsideSchoolLabels[String(t.id)]||outside[String(t.id)]?.corrected_name||t.name);
   for(const g of feed?.games||[]){
     const teams=g.teams||[];if(teams.length!==2)continue;
     const day=isoDate(g.date);if(!day||!validId(g.id))continue;
@@ -475,9 +477,10 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
   const ap=score(away.score?.value??away.score?.displayValue??away.score);
   const hp=score(home.score?.value??home.score?.displayValue??home.score);
   if((phase==='upcoming'&&!includeUpcoming)||(phase!=='upcoming'&&(ap===null||hp===null||(phase==='final'&&ap===hp))))return[];
+  const label=(t,school)=>!women&&!school?outsideSchoolLabels[String(t.team.id)]:null;
   return [{id:String(event.id),day,date:event.date||match.date,phase,
-    away:{id:String(away.team.id),canonical:a?String(a.id):'',name:String(away.team.id)==='2145'?'Colorado Springs':a?.name||prior?.away?.name||named(away),full:a?.espn_name||prior?.away?.full||named(away),abbreviation:away.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(away.timeoutsRemaining)?away.timeoutsRemaining:null,score:phase==='upcoming'?null:ap},
-    home:{id:String(home.team.id),canonical:h?String(h.id):'',name:String(home.team.id)==='2145'?'Colorado Springs':h?.name||prior?.home?.name||named(home),full:h?.espn_name||prior?.home?.full||named(home),abbreviation:home.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(home.timeoutsRemaining)?home.timeoutsRemaining:null,score:phase==='upcoming'?null:hp},
+    away:{id:String(away.team.id),canonical:a?String(a.id):'',name:String(away.team.id)==='2145'?'Colorado Springs':a?.name||label(away,a)||prior?.away?.name||named(away),full:a?.espn_name||label(away,a)||prior?.away?.full||named(away),abbreviation:away.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(away.timeoutsRemaining)?away.timeoutsRemaining:null,score:phase==='upcoming'?null:ap},
+    home:{id:String(home.team.id),canonical:h?String(h.id):'',name:String(home.team.id)==='2145'?'Colorado Springs':h?.name||label(home,h)||prior?.home?.name||named(home),full:h?.espn_name||label(home,h)||prior?.home?.full||named(home),abbreviation:home.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(home.timeoutsRemaining)?home.timeoutsRemaining:null,score:phase==='upcoming'?null:hp},
     venue:match.venue?.fullName||'',broadcast:(match.broadcasts||[]).flatMap(x=>x.names||[]).join(' / '),
     status:liveStatusFromEvent(event,women),momentum:phase==='live'?momentumFromCompetition(match,away,home):null,
     possession:phase==='live'&&[away.team.id,home.team.id].includes(String(match?.possession))?
@@ -952,7 +955,7 @@ const pennant=t=>{
    '<span class="sl-pennant-rivet" aria-hidden="true"></span>'+
    titleMarks(t)+'<span class="sl-pennant-brand">'+emblem(t)+'</span>'+
    '<span class="sl-pennant-name">'+esc(t.name)+'</span>'+
-   '<strong class="sl-pennant-mascot">'+esc(nickname||t.name)+'</strong>'+
+   (nickname?'<strong class="sl-pennant-mascot">'+esc(nickname)+'</strong>':'')+
    (elo!==null?'<span class="sl-pennant-rating">USRS '+elo+'</span>':'')+close;
 };
 const arenaStage=g=>{
