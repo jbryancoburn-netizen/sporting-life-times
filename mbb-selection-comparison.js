@@ -14,10 +14,10 @@ function currentConferenceOrder(members){
  });
  return {played,rows};
 }
-function conferenceBracketSlot(seeds,n){
+function conferenceBracketSlot(seeds,n,showRecord=false){
   const team=typeof n==='number'?seeds[n-1]:null;
   const content=team?'<span class="bten-seed">'+n+'</span>'+
-   (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team):
+   (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team)+(showRecord?'<span class="conference-format-record">'+esc(record(team))+'</span>':''):
    '<span class="conference-format-placeholder">'+esc(typeof n==='number'?'Seed '+n+' pending':n)+'</span>';
   return '<div class="conference-format-entry'+(team?'':' is-pending')+'">'+content+'</div>';
 }
@@ -51,16 +51,13 @@ function americaEastBracket(members){
  const {played,qualified,outside}=americaEastField(members);
  if(qualified.length!==8)return '<p class="note">America East membership is incomplete.</p>';
  const source='https://americaeast.com/news/2026/7/29/2026-27_championship_calendar.aspx';
- const slot=(team,seed)=>'<div class="ae-tournament-slot"><span class="conference-forecast-rank">'+seed+'</span>'+
-  (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team)+
-  '<span>'+Number(team.conference_wins||0)+'–'+Number(team.conference_losses||0)+'</span></div>';
- const quarterfinals=[[1,8],[4,5],[3,6],[2,7]].map(([a,b])=>'<article class="ae-tournament-game">'+
-  slot(qualified[a-1],a)+slot(qualified[b-1],b)+'</article>').join('');
+ const quarterfinals=[[1,8],[4,5],[3,6],[2,7]].map(pair=>'<article class="conference-format-game">'+
+  pair.map(seed=>conferenceBracketSlot(qualified,seed,true)).join('')+'</article>').join('');
  return '<p class="note">'+(played?'Today’s field uses current conference winning percentage. RETRO orders tied teams until official seeds are set.':
    'League play begins January 2. Today’s preview uses current RETRO order.')+'</p>'+
   '<div class="ae-tournament-dates"><span><strong>Mar 6</strong> Quarterfinals</span>'+
   '<span><strong>Mar 9</strong> Semifinals</span><span><strong>Mar 13</strong> Championship</span></div>'+
-  '<div class="ae-tournament-grid">'+quarterfinals+'</div>'+
+  '<div class="conference-format-grid"><div class="conference-format-round"><h3>Quarterfinals</h3>'+quarterfinals+'</div></div>'+
   '<p class="note">Eight teams qualify. The higher seed hosts each round. Later-round opponents depend on the results.</p>'+
   (outside.length?'<p class="note">Below today’s cut: '+outside.map(name).join(', ')+'</p>':'')+
   '<p class="note"><a href="'+source+'">America East championship calendar</a></p>';
@@ -71,10 +68,10 @@ function buildConference(app,teams,games,conference){
   let section=app.querySelector('#conference-tournament-watch');
   if(!section){
    section=document.createElement('section');section.id='conference-tournament-watch';
-   section.className='panel ae-tournament';
    const target=app.querySelector('.grid.two')||app;
    target.after(section);
   }
+  section.className='panel bten-bracket-section conference-format-section';
   section.innerHTML='<div class="eyebrow">America East · Field today</div><h2>Road to the automatic bid</h2>'+
    americaEastBracket(members);
   return;
