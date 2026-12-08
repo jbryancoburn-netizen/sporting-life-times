@@ -28,19 +28,39 @@ function build(gender,net,retro){
  const byTeam=new Map();
  const seen=new Set(); let gamesThrough=net?.as_of;
  if(net?.season!==season||net.source_url!==source(gender)||!Array.isArray(net.rankings)||!retro?.rankings)return {byTeam,asOf:null};
- const exact=new Map(retro.rankings.map(team=>[norm(team.team),team]));
  const schoolNames=new Map(retro.rankings.map(team=>[String(team.team_id),team.team]));
- const byName=new Map();
+ const teamsByRank=new Map();
+ if(gender==='women'){
+  const identity=window.SLTCBBNetIdentity;
+  const edition=identity?.netEdition(net,gender);
+  if(!edition)return {byTeam,asOf:null};
+  const leagues=new Map();
+  for(const team of retro.rankings){
+   const league=identity.leagueKey(team.conference);
+   if(!league)continue;
+   if(!leagues.has(league))leagues.set(league,[]);
+   leagues.get(league).push({id:String(team.team_id),school:team.team});
+  }
+  for(const [league,teams] of leagues){
+   for(const [id,rank] of identity.netRanks(teams,edition,league))teamsByRank.set(rank,id);
+  }
+ }else{
+  const exact=new Map(retro.rankings.map(team=>[norm(team.team),team]));
+  for(const row of net.rankings){
+   const names=[row.team,...(aliases[norm(row.team)]||[])];
+   const choices=retro.rankings.filter(t=>names.some(name=>{
+    const word=schoolWords(name);
+    return word&&schoolWords(t.team)===word;
+   }));
+   const team=names.map(name=>exact.get(norm(name))).find(Boolean)||(choices.length===1?choices[0]:null);
+   if(team)teamsByRank.set(row.rank,String(team.team_id));
+  }
+ }
  for(const row of net.rankings){
-  const names=[row.team,...(aliases[norm(row.team)]||[])];
-  const choices=retro.rankings.filter(t=>names.some(name=>{
-   const word=schoolWords(name), team=schoolWords(t.team);
-   return word&&(team===word||(gender==='women'&&team.startsWith(word+' ')));
-  }));
-  const team=names.map(name=>exact.get(norm(name))).find(Boolean)||(choices.length===1?choices[0]:null);
-  if(!team||!Number.isInteger(row.rank)||row.rank<1)continue;
+  const id=teamsByRank.get(row.rank);
+  if(!id||!Number.isInteger(row.rank)||row.rank<1)continue;
   const official=Array.isArray(row.quadrants)&&row.quadrants.length===4&&row.quadrants.every(v=>/^\d+-\d+$/.test(v));
-  byTeam.set(String(team.team_id),{rank:row.rank,official,records:official?[...row.quadrants]:null,
+  byTeam.set(id,{rank:row.rank,official,records:official?[...row.quadrants]:null,
    counts:Array.from({length:4},()=>[0,0]),games:Array.from({length:4},()=>[]),classified:0,skipped:0});
  }
  for(const event of retro.events||[]){
