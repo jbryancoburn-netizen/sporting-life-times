@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-07T04:32:42.876Z",
+  "updated_at": "2026-12-08T04:57:31.307Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -6604,6 +6604,56 @@
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "4edb8079dda1fd5543bb5d5dc935b3a2a33f4ec20acd70561627981745c47695"
       }
+    },
+    {
+      "id": "espn-nba-401937079",
+      "date": "2026-12-09T00:00Z",
+      "away": "BOS",
+      "home": "ATL",
+      "phase": "early",
+      "captured_at": "2026-12-08T04:57:31.307Z",
+      "away_score": 110,
+      "home_score": 108,
+      "total": 217.671,
+      "margin": -2.612,
+      "pace": 100.83,
+      "home_win_prob": 0.486952,
+      "league_total_baseline": 224.312,
+      "source_games": 340,
+      "away_games": 23,
+      "home_games": 22,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "3bba64a99bb3aaa30a6bee55f88ee319717ef678db595492c28dd8fddf3a6d3b",
+        "boxscores_sha256": "b00b0886fd9d5c75675dccc96770e672f0538b52d286383f6d6c685031a8b853",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "592be8b6a4230a7e9fe8e1cbcabfdfcad0d7778911c66161dab80d0aa246f162"
+      }
+    },
+    {
+      "id": "espn-nba-401937080",
+      "date": "2026-12-09T02:30Z",
+      "away": "SAS",
+      "home": "MEM",
+      "phase": "early",
+      "captured_at": "2026-12-08T04:57:31.307Z",
+      "away_score": 113,
+      "home_score": 111,
+      "total": 224.284,
+      "margin": -2.557,
+      "pace": 100.929,
+      "home_win_prob": 0.499237,
+      "league_total_baseline": 224.312,
+      "source_games": 340,
+      "away_games": 24,
+      "home_games": 24,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "3bba64a99bb3aaa30a6bee55f88ee319717ef678db595492c28dd8fddf3a6d3b",
+        "boxscores_sha256": "b00b0886fd9d5c75675dccc96770e672f0538b52d286383f6d6c685031a8b853",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "592be8b6a4230a7e9fe8e1cbcabfdfcad0d7778911c66161dab80d0aa246f162"
+      }
     }
   ],
   "results": {
@@ -8206,17 +8256,49 @@
       "home_score": 115,
       "verified_at": "2026-12-07T04:32:42.876Z",
       "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401937103": {
+      "away": "MIA",
+      "home": "IND",
+      "away_score": 110,
+      "home_score": 138,
+      "verified_at": "2026-12-08T04:57:31.307Z",
+      "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401937104": {
+      "away": "CHA",
+      "home": "TOR",
+      "away_score": 111,
+      "home_score": 117,
+      "verified_at": "2026-12-08T04:57:31.307Z",
+      "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401937105": {
+      "away": "BKN",
+      "home": "CHI",
+      "away_score": 118,
+      "home_score": 91,
+      "verified_at": "2026-12-08T04:57:31.307Z",
+      "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401937106": {
+      "away": "GSW",
+      "home": "NOP",
+      "away_score": 120,
+      "home_score": 119,
+      "verified_at": "2026-12-08T04:57:31.307Z",
+      "source": "USRS 1500-reset earned Elo verified final"
     }
   },
   "metrics": {
     "early": {
-      "sample": 198,
-      "team_score_mae": 9.333,
-      "margin_mae": 10.291,
-      "total_mae": 15.133,
-      "league_total_baseline_mae": 15.391,
-      "elo_brier": 0.225,
-      "elo_winner_accuracy": 0.636
+      "sample": 202,
+      "team_score_mae": 9.354,
+      "margin_mae": 10.405,
+      "total_mae": 15.138,
+      "league_total_baseline_mae": 15.371,
+      "elo_brier": 0.226,
+      "elo_winner_accuracy": 0.634
     },
     "near_tipoff": {
       "sample": 62,
@@ -8229,15 +8311,15 @@
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 264,
+        "forecasts": 266,
         "early": {
-          "sample": 198,
-          "team_score_mae": 9.333,
-          "margin_mae": 10.291,
-          "total_mae": 15.133,
-          "league_total_baseline_mae": 15.391,
-          "elo_brier": 0.225,
-          "elo_winner_accuracy": 0.636
+          "sample": 202,
+          "team_score_mae": 9.354,
+          "margin_mae": 10.405,
+          "total_mae": 15.138,
+          "league_total_baseline_mae": 15.371,
+          "elo_brier": 0.226,
+          "elo_winner_accuracy": 0.634
         },
         "near_tipoff": {
           "sample": 62,
