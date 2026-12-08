@@ -14,14 +14,17 @@ function currentConferenceOrder(members){
  });
  return {played,rows};
 }
-function bigTenBracket(members,seedRows){
- const seeded=seedRows.map((t,i)=>({team:t,seed:i+1}));
+function conferenceBracketSlot(seeds,n){
+  const team=typeof n==='number'?seeds[n-1]:null;
+  const content=team?'<span class="bten-seed">'+n+'</span>'+
+   (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team):
+   '<span class="conference-format-placeholder">'+esc(typeof n==='number'?'Seed '+n+' pending':n)+'</span>';
+  return '<div class="conference-format-entry'+(team?'':' is-pending')+'">'+content+'</div>';
+}
+function bigTenBracket(seedRows){
  const stages=[[],[],[],[],[],[]];
- const games=new Map();
  const match=(round,id,one,two)=>{
-  const slot=value=>typeof value==='number'?seeded[value-1]:null;
-  const game={id,a:slot(one),b:slot(two),one,two};
-  stages[round].push(game);games.set(id,game);
+  stages[round].push({id,one,two});
  };
  // Actual Big Ten 18-team bracket entry points; no winners are forecast.
  match(0,'G1',16,17);match(0,'G2',15,18);
@@ -34,10 +37,11 @@ function bigTenBracket(members,seedRows){
  match(4,'G15','G11','G12');match(4,'G16','G13','G14');
  match(5,'G17','G15','G16');
  const labels=['Mar 9 · First','Mar 10 · Second','Mar 11 · Third','Mar 12 · Quarters','Mar 13 · Semis','Mar 14 · Final'];
- const teamLine=(p,source)=>'<div class="bten-bracket-team">'+(p?'<span class="bten-seed">'+p.seed+'</span>'+name(p.team):'<span class="bten-slot">'+esc('Winner '+source.replace(/^G/,'G'))+'</span>')+'</div>';
- return '<div class="bten-bracket-scroll"><div class="bten-bracket-grid">'+stages.map((round,index)=>
-  '<div class="bten-round"><h3>'+labels[index]+'</h3><div class="bten-round-track">'+round.map((m,i)=>
-    '<div class="bten-game bten-position-'+(index+1)+'-'+(i+1)+'"><div class="bten-game-id">GAME '+m.id.slice(1)+'</div>'+teamLine(m.a,m.one)+teamLine(m.b,m.two)+'</div>').join('')+'</div></div>').join('')+'</div></div>';
+ const teamLine=value=>conferenceBracketSlot(seedRows,typeof value==='number'?value:'Winner '+value);
+ return '<div class="conference-format-grid">'+stages.map((round,index)=>
+  '<div class="conference-format-round"><h3>'+labels[index]+'</h3>'+round.map(game=>
+   '<div class="conference-format-game"><div class="conference-format-game-id">Game '+game.id.slice(1)+'</div>'+
+   teamLine(game.one)+teamLine(game.two)+'</div>').join('')+'</div>').join('')+'</div>';
 }
 function americaEastField(members){
  const {played,rows}=currentConferenceOrder(members);
@@ -77,11 +81,11 @@ function buildConference(app,teams,games,conference){
  }
  const o=currentConferenceOrder(members);
  if(conference==='Big Ten'){
-  const section=document.createElement('section');section.className='panel bten-bracket-section';section.id='conference-tournament-watch';
+  const section=document.createElement('section');section.className='panel bten-bracket-section conference-format-section';section.id='conference-tournament-watch';
   section.innerHTML='<div class="eyebrow">2027 Big Ten Men’s Basketball Tournament</div><h2>Road to the automatic bid</h2>'+
    '<p class="note">Official tournament structure: 18 teams · March 9–14, 2027 · Gainbridge Fieldhouse, Indianapolis. These are <strong>projected seed positions</strong>, not official seeds or actual game results. Future tip times and networks are not yet announced.</p>'+
    '<div class="bten-bracket-key">Seeds 1–4 enter quarterfinals · 5–8 enter third round · 9–14 enter second round · 15–18 begin in the first round</div>'+
-   bigTenBracket(members,o.rows);
+   bigTenBracket(o.rows);
   const target=app.querySelector('.grid.two')||app;target.parentNode.insertBefore(section,target.nextSibling);
   return;
  }
@@ -126,13 +130,7 @@ function buildConference(app,teams,games,conference){
  const eligible=o.rows.filter(t=>!(conference==='Horizon'&&/detroit mercy/i.test(t.team)));
  const fieldSize=american?10:big12?16:format?.size||null;
  const seeds=eligible.slice(0,fieldSize||eligible.length);
- const slot=n=>{
-  const team=typeof n==='number'?seeds[n-1]:null;
-  const content=team?'<span class="bten-seed">'+n+'</span>'+
-   (window.MBBLogos?.byNCAA(team.team_id,'small',team.team)||'')+name(team):
-   '<span class="conference-format-placeholder">'+esc(typeof n==='number'?'Seed '+n+' pending':n)+'</span>';
-  return '<div class="conference-format-entry'+(team?'':' is-pending')+'">'+content+'</div>';
- };
+ const slot=n=>conferenceBracketSlot(seeds,n);
  let stages=[];
  if(american)stages=[
   {name:'Opening round',games:[[7,10],[8,9]]},
