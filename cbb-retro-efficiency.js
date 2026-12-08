@@ -1,6 +1,10 @@
 /* Shared RETRO efficiency register, team/conference and matchup panels. */
 (()=>{
 'use strict';
+const bothRanks=(team,cutoff=25)=>[team.offense_rank,team.defense_rank]
+ .every(rank=>Number.isInteger(rank)&&rank>=1&&rank<=cutoff);
+if(typeof module==='object'&&module.exports){module.exports={bothRanks};return;}
+const nationalModes=['offense','defense','both25'];
 const q=new URLSearchParams(location.search),path=location.pathname.split('/').pop(),gender=path.startsWith('ncaaw')||q.get('gender')==='women'?'women':'men';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=x=>x==null?'—':Number(x).toFixed(1),rank=x=>x==null?'—':'#'+x;
@@ -43,9 +47,9 @@ const register=(target,rows,mode,conf,coverage)=>{
  }).catch(()=>{});
 
 };
-function compareNational(target,rows,mode,coverage){
+function compareNational(target,rows,mode,coverage,onlyBoth=false){
  target.innerHTML='<div class="re-toolbar">'+
-  '<label>Compare <select data-compare-filter><option value="all">All schools</option><option value="25">Top 25 in both</option><option value="50">Top 50 in both</option><option value="offense">Offense ahead by 50+ spots</option><option value="defense">Defense ahead by 50+ spots</option></select></label>'+
+  (onlyBoth?'':'<label>Compare <select data-compare-filter><option value="all">All schools</option><option value="25">Top 25 in both</option><option value="50">Top 50 in both</option><option value="offense">Offense ahead by 50+ spots</option><option value="defense">Defense ahead by 50+ spots</option></select></label>')+
   '<label>Order by <select data-re-order><option value="offense">Offensive rank</option><option value="defense">Defensive rank</option><option value="overall">Overall RETRO rank</option><option value="net">Net efficiency</option><option value="gap">Absolute rank gap</option><option value="offenseGap">Offense ahead of defense</option><option value="defenseGap">Defense ahead of offense</option></select></label>'+
   '<label>Direction <select data-re-direction><option value="1">Best or largest first</option><option value="-1">Reverse order</option></select></label>'+
   '<label>Find school <input type="search" placeholder="School or conference" data-re-search></label>'+
@@ -67,7 +71,7 @@ function compareNational(target,rows,mode,coverage){
  };
  order.value=mode;
  function paint(){
-  const term=search.value.trim().toLowerCase(),selection=filter.value;
+  const term=search.value.trim().toLowerCase(),selection=onlyBoth?'25':filter.value;
   const shown=rows.filter(t=>{
    if(!(t.team+' '+t.conference).toLowerCase().includes(term))return false;
    if(selection==='all')return true;
@@ -75,7 +79,7 @@ function compareNational(target,rows,mode,coverage){
    if(gap===null)return false;
    if(selection==='offense')return gap>=50;
    if(selection==='defense')return gap<=-50;
-   return t.offense_rank<=Number(selection)&&t.defense_rank<=Number(selection);
+   return bothRanks(t,Number(selection));
   });
   const value=methods[order.value];
   shown.sort((a,b)=>{
@@ -83,10 +87,10 @@ function compareNational(target,rows,mode,coverage){
    if(left==null||right==null)return Number(left==null)-Number(right==null)||a.team.localeCompare(b.team);
    return Number(direction.value)*(left-right)||a.team.localeCompare(b.team);
   });
-  results.innerHTML=shown.length?'<div class="re-register">'+shown.map(t=>tile(t,mode,false,true)).join('')+'</div>':'<p>No schools match these filters.</p>';
+  results.innerHTML=shown.length?'<div class="re-register">'+shown.map(t=>tile(t,mode,false,true)).join('')+'</div>':onlyBoth&&!term?'<p>No schools are currently ranked in the national top 25 in both offense and defense.</p>':'<p>No schools match these filters.</p>';
   count.textContent=shown.length+(shown.length===1?' school':' schools');
  }
- filter.onchange=()=>{
+ if(filter)filter.onchange=()=>{
   if(filter.value==='offense'||filter.value==='defense'){
    order.value=filter.value+'Gap';
    direction.value='1';
@@ -99,14 +103,22 @@ function compareNational(target,rows,mode,coverage){
 const norm=s=>String(s||'').toLowerCase().replace(/conference/g,'').replace(/[^a-z0-9]/g,'').replace('atlanticcoast','acc').replace('southeastern','sec');
 function host(anchor,title){let box=document.createElement('section');box.id='retro-efficiency-panel';box.className='re-panel';box.innerHTML='<div class="re-mast"><small>SPORTING LIFE &amp; TIMES · THE HARDWOOD CHRONICLE</small><h2>'+title+'</h2></div>'+nav+'<div data-efficiency-body>Loading verified box scores…</div>';anchor.prepend(box);if(path.endsWith('-team.html')){box.dataset.cbbFormAttachment='efficiency';window.SLTCBBTeamForm?.attach(box);}return box.querySelector('[data-efficiency-body]');}
 async function run(){
- const national=path==='ncaam-rankings.html',mode=q.get('poll');
+ const national=path==='ncaam-rankings.html',mode=q.get('poll'),onlyBoth=mode==='both25';
  const root=document.querySelector('[data-retro-efficiency-root]')||document.querySelector('main');if(!root)return;
  let target=null;
- if(national&&['offense','defense'].includes(mode)){target=document.getElementById('rank-content');document.getElementById('rank-heading').textContent='RETRO '+(mode==='offense'?'Offense':'Defense');}
+ if(national&&nationalModes.includes(mode)){
+  target=document.getElementById('rank-content');
+  const title=onlyBoth?'RETRO Top 25 in Offense & Defense':'RETRO '+(mode==='offense'?'Offense':'Defense');
+  document.getElementById('rank-heading').textContent=title;
+  if(onlyBoth){
+   document.title=(gender==='women'?'Women’s ':'Men’s ')+title+' | Sporting Life & Times';
+   document.getElementById('rank-intro').textContent='Teams ranked in the national top 25 in both RETRO offense and defense. The original ranks are shown, including ties at No. 25.';
+  }
+ }
  else if(path==='ncaam-slate.html'){} 
  else if(path==='cbb-player.html'&&q.get('season')&&q.get('season')!=='2027')return;
  else {let wrap=root; if(root.id==='app'||root.id==='desk'){wrap=document.createElement('div');if(path.endsWith('-team.html'))root.after(wrap);else root.before(wrap);}target=host(wrap,'RETRO Offensive & Defensive Ratings');}
- let d;try{const r=await fetch('data/cbb-retro-efficiency-'+gender+'.json',{cache:'no-store'});if(!r.ok)throw Error();d=await r.json();if(d.season!=='2026-27'||d.gender!==gender)throw Error();}catch{if(target)target.textContent='Verified efficiency data unavailable.';return;}
+ let d;try{const r=await fetch('data/cbb-retro-efficiency-'+gender+'.json',{cache:'no-store'});if(!r.ok)throw Error();d=await r.json();if(d.season!=='2026-27'||d.gender!==gender||!Array.isArray(d.teams))throw Error();}catch{if(target)target.textContent='Verified efficiency data unavailable.';return;}
  espnIds=new Map(Object.entries(d.espn_to_team||{}).map(([k,v])=>[String(v),k]));
  if(window.MBBLogos?.ready){try{await Promise.race([window.MBBLogos.ready,new Promise(r=>setTimeout(r,1200))]);}catch{}}
  const lookup=new Map(d.teams.map(t=>[String(t.team_id),t]));
@@ -124,7 +136,12 @@ async function run(){
   const render=field=>{const sorted=[...players].sort((a,b)=>b[field]-a[field]).slice(0,50);body.innerHTML='<div class="re-player-scroll"><table class="re-player-table"><thead><tr><th>Player</th><th>Off. Impact/G (rank)</th><th>Def. Impact/G (rank)</th><th>Games</th></tr></thead><tbody>'+sorted.map(p=>'<tr><td><a href="cbb-player.html?gender='+gender+'&season=2027&player='+encodeURIComponent(p.player_id)+'">'+esc(p.name)+'</a></td><td>'+fmt(p.offensive_impact)+' ('+rank(p.offense_rank)+')</td><td>'+fmt(p.defensive_impact)+' ('+rank(p.defense_rank)+')</td><td>'+p.games+'</td></tr>').join('')+'</tbody></table></div>'+coverage;};
   target.innerHTML='<label class="re-player-sort">Rank by <select><option value="offensive_impact">Offensive Impact</option><option value="defensive_impact">Defensive Impact</option></select></label><div></div>';const body=target.lastElementChild;target.querySelector('select').onchange=e=>render(e.target.value);render('offensive_impact');return;
  }
- if(national&&['offense','defense'].includes(mode)){document.getElementById('rank-intro').textContent=d.method;document.getElementById('rank-status').textContent=d.games+' verified box scores';compareNational(target,d.teams,mode,coverage);return;}
+ if(national&&nationalModes.includes(mode)){
+  if(!onlyBoth)document.getElementById('rank-intro').textContent=d.method;
+  document.getElementById('rank-status').textContent=d.games+' verified box scores'+(onlyBoth&&d.as_of?' · As of '+d.as_of:'');
+  compareNational(target,d.teams,onlyBoth?'offense':mode,coverage,onlyBoth);
+  return;
+ }
  if(national||path==='ncaam-elo.html'){target.innerHTML=coverage+'<p>Use the national offense and defense tables above to compare both ranks.</p>';return;}
  register(target,d.teams,'offense',false,coverage);
 }
