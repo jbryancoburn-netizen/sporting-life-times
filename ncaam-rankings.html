@@ -21,10 +21,20 @@
 </style>
 <link rel="stylesheet" href="cbb-net-resume.css?v=20261207"><script src="cbb-net-resume.js?v=20261207"></script><script src="cbb-conference-standings.js?v=net-identity-20261207"></script>
 <style>
-#rank-content [data-net-resume]{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
-#rank-content [data-net-resume] .cbb-net-badges{display:flex;flex-wrap:nowrap;flex-shrink:0;gap:3px;margin:3px 0;font:700 clamp(8px,2.1vw,11px)/1.3 system-ui,sans-serif}
-#rank-content [data-net-resume] .cbb-net-badges :is(span,strong){white-space:nowrap;padding:2px 3px}
+/* Use the whole card width for NET, not the school-name column beside W–L. */
+#rank-content .rank-scoreline [data-net-resume]{grid-area:net;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;min-width:0}
+#rank-content [data-net-resume] .cbb-net-badges{display:flex;flex-wrap:wrap;gap:2px;margin:0;font:700 clamp(9px,2.5vw,11px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#rank-content [data-net-resume] .cbb-net-badges :is(span,strong){white-space:nowrap;padding:2px clamp(1px,.5vw,4px)}
 #rank-content [data-net-resume] .cbb-net-badges small,#rank-content [data-net-resume] > .cbb-net-note{display:none}
+.rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td.rank-explanation:has(>[data-net-resume]){
+ grid-template-areas:"net net" "stats stats" "games why";
+}
+@media(min-width:900px){
+ .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td.rank-explanation:has(>[data-net-resume]){grid-template-areas:"net net net" "stats games why"}
+}
+@media(max-width:650px){
+ .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td.rank-explanation:has(>[data-net-resume]){grid-template-areas:"net" "stats" "games" "why"}
+}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -223,6 +233,8 @@ if(teamColors){
   row.classList.add('rank-scoreline');
   const explanation=row.querySelector('.rank-explanation');
   const games=row.querySelector('[data-ranking-games]');
+  const netResume=row.querySelector('[data-net-resume]');
+  if(k==='retro'&&explanation&&netResume)explanation.prepend(netResume);
   if(k==='retro'&&explanation&&games){
    games.classList.add('rank-scoreline-games');
    explanation.insertBefore(games,explanation.querySelector('.rank-why'));
