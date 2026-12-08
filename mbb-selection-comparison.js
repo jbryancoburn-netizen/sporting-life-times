@@ -62,33 +62,28 @@ function americaEastBracket(members){
   (outside.length?'<p class="note">Below today’s cut: '+outside.map(name).join(', ')+'</p>':'')+
   '<p class="note"><a href="'+source+'">America East championship calendar</a></p>';
 }
-function buildConference(app,teams,games,conference){
+function buildConference(app,teams,conference){
  const members=teams.filter(t=>t.conference===conference);if(!members.length)return;
+ let section=app.querySelector('#conference-tournament-watch');
+ if(!section){
+  section=document.createElement('section');
+  section.id='conference-tournament-watch';
+  (app.querySelector('.grid.two')||app).after(section);
+ }
+ section.className='panel conference-format-section';
  if(conference==='America East'){
-  let section=app.querySelector('#conference-tournament-watch');
-  if(!section){
-   section=document.createElement('section');section.id='conference-tournament-watch';
-   const target=app.querySelector('.grid.two')||app;
-   target.after(section);
-  }
-  section.className='panel bten-bracket-section conference-format-section';
   section.innerHTML='<div class="eyebrow">America East · Field today</div><h2>Road to the automatic bid</h2>'+
    americaEastBracket(members);
   return;
  }
  const o=currentConferenceOrder(members);
  if(conference==='Big Ten'){
-  const section=document.createElement('section');section.className='panel bten-bracket-section conference-format-section';section.id='conference-tournament-watch';
   section.innerHTML='<div class="eyebrow">2027 Big Ten Men’s Basketball Tournament</div><h2>Road to the automatic bid</h2>'+
    '<p class="note">Official tournament structure: 18 teams · March 9–14, 2027 · Gainbridge Fieldhouse, Indianapolis. These are <strong>projected seed positions</strong>, not official seeds or actual game results. Future tip times and networks are not yet announced.</p>'+
    '<div class="bten-bracket-key">Seeds 1–4 enter quarterfinals · 5–8 enter third round · 9–14 enter second round · 15–18 begin in the first round</div>'+
    bigTenBracket(o.rows);
-  const target=app.querySelector('.grid.two')||app;target.parentNode.insertBefore(section,target.nextSibling);
   return;
  }
- const section=document.createElement('section');
- section.className='panel bten-bracket-section conference-format-section';
- section.id='conference-tournament-watch';
  const formats={
   'America East':{size:null,kind:'field',note:'2027 championship qualification and matchup structure awaiting conference confirmation.'},
   'Big South':{size:null,kind:'field',note:'2027 championship eligibility and game placement pending official bracket.'},
@@ -109,7 +104,7 @@ function buildConference(app,teams,games,conference){
   'Big East':{size:11,kind:'field',source:'https://www.bigeast.com/news/2026/9/13/big-east-announces-2026-27-mens-basketball-schedule.aspx',note:'All 11 conference teams; March 10–13 at Madison Square Garden. Matchup placement pending bracket confirmation.'},
   'Summit League':{size:8,kind:'traditional8',note:'Eight-team traditional field; split quarterfinal doubleheaders. Verify final 2027 field eligibility.'},
   'Conference USA':{size:10,kind:'field',note:'Ten-team field with split quarterfinal doubleheaders; bracket slot mapping awaits official release.'},
-  'Big West':{size:8,kind:'field',note:'Eight-qualifier stepladder; only the top eight of the larger league qualify.'},
+  'Big West':{size:8,kind:'bigwest8',source:'https://bigwest.org/sports/2026/7/20/2027-big-west-basketball-championships.aspx',note:'The top eight qualify for March 10–13 in Henderson. Seeds 3–4 enter in the quarterfinals, and seeds 1–2 enter in the semifinals.'},
   'West Coast':{size:10,kind:'field',note:'Ten-team stepladder tournament; precise 2027 matchups pending official bracket.'},
   'Pac-12':{size:9,kind:'field',note:'Nine-team stepladder championship format; final matchups pending official bracket.'},
   'Horizon':{size:11,kind:'field',note:'Eleven eligible men’s teams; Detroit Mercy is ineligible. Reseeding must be respected.'},
@@ -142,6 +137,12 @@ function buildConference(app,teams,games,conference){
   {name:'Quarterfinals',games:[[1,'Second-round winner'],[4,'Second-round winner'],[2,'Second-round winner'],[3,'Second-round winner']]},
   {name:'Semifinals',games:[['Quarterfinal winner','Quarterfinal winner'],['Quarterfinal winner','Quarterfinal winner']]},
   {name:'Championship',games:[['Semifinal winner','Semifinal winner']]}
+ ];
+ else if(format?.kind==='bigwest8')stages=[
+  {name:'Mar 10 · Opening round',games:[[5,8],[6,7]]},
+  {name:'Mar 11 · Quarterfinals',games:[[4,'Winner 5/8'],[3,'Winner 6/7']]},
+  {name:'Mar 12 · Semifinals',games:[[1,'Winner 4/5/8'],[2,'Winner 3/6/7']]},
+  {name:'Mar 13 · Championship',games:[['Semifinal winner','Semifinal winner']]}
  ];
  else if(format?.kind==='mac8')stages=[
   {name:'Opening round',games:[[5,8],[6,7]]},
@@ -191,7 +192,8 @@ function buildConference(app,teams,games,conference){
  else if(format?.kind==='bigsky')stages=[{name:'Opening round (confirmed)',games:[[10,11]]},{name:'Next round (confirmed)',games:[[9,'Winner 10/11']]}];
  const renderGame=pair=>'<div class="conference-format-game">'+pair.map(slot).join('')+'</div>';
  const confirmed=stages.length?stages.map(stage=>'<div class="conference-format-round"><h3>'+esc(stage.name)+'</h3>'+stage.games.map(renderGame).join('')+'</div>').join(''):'';
- const seededList='<div class="conference-format-round"><h3>'+esc(stages.length?'Projected qualifying field':'Projected seed order')+'</h3>'+seeds.map((_,i)=>slot(i+1)).join('')+'</div>';
+ const seededList='<div class="conference-format-round conference-format-field"><h3>'+esc(fieldSize?'Projected qualifying field':'Projected seed order')+'</h3>'+
+  '<div class="conference-format-field-entries">'+seeds.map((_,i)=>slot(i+1)).join('')+'</div></div>';
  const roundHTML=(confirmed||'')+(!stages.length||['bigsky','mvc10','caa13'].includes(format?.kind)?seededList:'');
  const note=american?'American: confirmed top-10 stepladder with two highest seeds entering the semifinals.':
   big12?'Big 12: all 16 schools enter, with top four joining at the quarterfinals.':
@@ -203,7 +205,6 @@ function buildConference(app,teams,games,conference){
   '<div class="conference-format-grid">'+roundHTML+'</div>'+
   '<p class="note">Teams are placed using provisional current-season seed order; these are not official seeds. Winner positions remain undecided.'+
   (fieldSize?' Projected field: '+seeds.length+' of '+members.length+' programs.':' Exact qualification rules still require certification.')+'</p>';
- const target=app.querySelector('.grid.two')||app;target.parentNode.insertBefore(section,target.nextSibling);
 }
 function committee(teams,games,polls){
  const base=MBBEngine.resume(teams,games);
@@ -277,7 +278,7 @@ function buildTournament(app,teams,games,polls){
  let teams=retro.rankings;
  let games=MBBEngine.verifiedGames(retro,ledger);
  const render=()=>{const app=document.getElementById('app');if(!app||app.querySelector('#conference-tournament-watch,#committee-vs-elo'))return false;
- if(document.body.dataset.page==='conference'){const c=new URLSearchParams(location.search).get('conference');if(!c||!app.querySelector('.grid.two'))return false;buildConference(app,teams,games,c);}
+ if(document.body.dataset.page==='conference'){const c=new URLSearchParams(location.search).get('conference');if(!c||!app.querySelector('.grid.two'))return false;buildConference(app,teams,c);}
  else{if(!app.querySelector('#field'))return false;buildTournament(app,teams,games,polls);}
  return true;};
  window.addEventListener('mbb:ratings-updated',async()=>{
@@ -291,8 +292,7 @@ function buildTournament(app,teams,games,polls){
   const conference=new URLSearchParams(location.search).get('conference');
   const existing=app?.querySelector('#conference-tournament-watch');
   if(document.body.dataset.page==='conference'&&conference&&existing){
-   if(conference!=='America East')existing.remove();
-   buildConference(app,teams,games,conference);
+   buildConference(app,teams,conference);
   }else render();
  });
  if(render())return;const observer=new MutationObserver(()=>{if(render())observer.disconnect()});observer.observe(document.getElementById('app'),{childList:true,subtree:false});setTimeout(()=>observer.disconnect(),20000);
