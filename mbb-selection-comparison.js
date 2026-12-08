@@ -62,6 +62,106 @@ function americaEastBracket(members){
   (outside.length?'<p class="note">Below today’s cut: '+outside.map(name).join(', ')+'</p>':'')+
   '<p class="note"><a href="'+source+'">America East championship calendar</a></p>';
 }
+const championship=['Championship',[['Winner of semifinal 1','Winner of semifinal 2']]];
+const quarterfinalWinners=['Semifinals',[
+ ['Winner of quarterfinal 1','Winner of quarterfinal 2'],
+ ['Winner of quarterfinal 3','Winner of quarterfinal 4']
+]];
+const eightTeamLadder=[
+ ['Opening round',[[5,8],[6,7]]],
+ ['Quarterfinals',[[4,'Winner 5/8'],[3,'Winner 6/7']]],
+ ['Semifinals',[[1,'Winner of quarterfinal 1'],[2,'Winner of quarterfinal 2']]],
+ championship
+];
+const tenTeamLadder=[
+ ['Opening round',[[8,9],[7,10]]],
+ ['Second round',[[5,'Winner 8/9'],[6,'Winner 7/10']]],
+ ['Quarterfinals',[[4,'Winner of second-round game 1'],[3,'Winner of second-round game 2']]],
+ ['Semifinals',[[1,'Winner of quarterfinal 1'],[2,'Winner of quarterfinal 2']]],
+ championship
+];
+const tenTeamBracket=[
+ ['Opening round',[[8,9],[7,10]]],
+ ['Quarterfinals',[[1,'Winner 8/9'],[4,5],[2,'Winner 7/10'],[3,6]]],
+ quarterfinalWinners,championship
+];
+const researchedRounds={
+  bigsky:[
+   ['Play-in',[[10,11]]],
+   ['Opening round',[[9,'Winner 10/11'],[7,8]]],
+   ['Quarterfinals',[[1,'Winner of opening game 1'],[4,5],[2,'Winner 7/8'],[3,6]]],
+   quarterfinalWinners,championship
+  ],
+  bigeast:[
+   ['Opening round',[[8,9],[7,10],[6,11]]],
+   ['Quarterfinals',[[1,'Winner 8/9'],[4,5],[2,'Winner 7/10'],[3,'Winner 6/11']]],
+   quarterfinalWinners,championship
+  ],
+  a10:[
+   ['Opening round',[[12,13],[11,14]]],
+   ['Second round',[[8,9],[5,'Winner 12/13'],[7,10],[6,'Winner 11/14']]],
+   ['Quarterfinals',[[1,'Winner of second-round game 1'],[4,'Winner of second-round game 2'],[2,'Winner of second-round game 3'],[3,'Winner of second-round game 4']]],
+   quarterfinalWinners,championship
+  ],
+  cusa:tenTeamBracket,
+  metro:tenTeamBracket,
+  patriot:tenTeamBracket,
+  swac:tenTeamLadder,
+  ovc:eightTeamLadder,
+  southland:eightTeamLadder,
+  uac:eightTeamLadder,
+  sunbelt:[
+   ['Mar 2 · First round',[[12,13],[11,14]]],
+   ['Mar 3 · Second round',[[9,'Winner 12/13'],[10,'Winner 11/14']]],
+   ['Mar 4 · Third round',[[8,'Winner of second-round game 1'],[7,'Winner of second-round game 2']]],
+   ['Mar 5 · Fourth round',[[5,'Winner of third-round game 1'],[6,'Winner of third-round game 2']]],
+   ['Mar 6 · Quarterfinals',[[4,'Winner of fourth-round game 1'],[3,'Winner of fourth-round game 2']]],
+   ['Mar 7 · Semifinals',[[1,'Winner of quarterfinal 1'],[2,'Winner of quarterfinal 2']]],
+   championship
+  ],
+  horizon:[
+   ['Play-in',[[10,11]]],
+   ['First round',[[1,'Play-in winner'],[2,9],[3,8],[4,7],[5,6]]],
+   ['Second round · reseeded',[['Fourth-highest remaining seed','Fifth-highest remaining seed']]],
+   ['Semifinals · reseeded',[
+    ['Highest remaining first-round winner','Second-round winner'],
+    ['Second-highest remaining first-round winner','Third-highest remaining first-round winner']
+   ]],championship
+  ],
+  mvc10:[
+   ['Opening round · four games',[]],
+   ['Second round · two games',[]],
+   ['Semifinals',[[1,'Second-round survivor'],[2,'Second-round survivor']]],
+   championship
+  ],
+  caa13:[
+   ['Opening round',[[12,13]]],
+   ['Second round · seeds 5–11 enter',[]],
+   ['Quarterfinals · seeds 1–4 enter',[]],
+   quarterfinalWinners,championship
+  ],
+  pac12:[
+   ['Play-in',[[8,9]]],
+   ['First round · two games',[]],
+   ['Quarterfinals · four games',[]],
+   quarterfinalWinners,championship
+  ],
+  wcc:[
+   ['First round · two games',[]],
+   ['Quarterfinals · four games',[]],
+   quarterfinalWinners,championship
+  ],
+  bigsouth:[
+   ['Opening round',[]],
+   ['Quarterfinals',[]],
+   quarterfinalWinners,championship
+  ],
+  socon:[
+   ['Opening round',[[10,11],[8,9],[6,7]]],
+   ['Quarterfinals',[[1,'Winner 10/11'],[4,5],[2,'Winner 8/9'],[3,'Winner 6/7']]],
+   quarterfinalWinners,championship
+  ]
+};
 function buildConference(app,teams,conference){
  const members=teams.filter(t=>t.conference===conference);if(!members.length)return;
  let section=app.querySelector('#conference-tournament-watch');
@@ -85,36 +185,35 @@ function buildConference(app,teams,conference){
   return;
  }
  const formats={
-  'America East':{size:null,kind:'field',note:'2027 championship qualification and matchup structure awaiting conference confirmation.'},
-  'Big South':{size:null,kind:'field',note:'2027 championship eligibility and game placement pending official bracket.'},
-  'Metro':{size:null,kind:'field',note:'2027 Metro championship bracket and byes pending confirmation.'},
-  'NEC':{size:null,kind:'field',note:'NEC tournament field depends on verified postseason eligibility; no unconfirmed teams excluded.'},
-  'Patriot':{size:null,kind:'field',note:'2027 tournament game positions awaiting official bracket.'},
-  'SWAC':{size:null,kind:'field',note:'2027 championship qualification and matchups await official bracket.'},
-  'Southland':{size:null,kind:'field',source:'https://www.southland.org/news/2026/8/12/southland-announces-2026-27-mens-and-womens-basketball-conference-schedules.aspx',note:'Southland championship March 7–11, 2027, Lake Charles; matchups and qualification require verification.'},
+  'Big South':{size:null,kind:'bigsouth',source:'https://csusports.com/news/2026/9/23/csu-mens-basketball-announces-2026-27-big-south-conference-slate',note:'The confirmed schedule runs March 3 and 5–7 in Johnson City. The 2027 seed-to-game rules still need confirmation.'},
+  'Metro':{size:10,kind:'metro',source:'https://themetro.org/news/2026/8/20/metro-conference-announces-2026-27-mens-basketball-conference-schedule.aspx',note:"The top ten qualify. The provisional matchup paths use the official 2026 bracket, pending a 2027 bracket release."},
+  'NEC':{size:8,kind:'nec',source:'https://necsports.com/news/2026/2/19/MBB_Tournament_Preview_26.aspx',note:"Provisional matchup paths use the 2026 eight-team format. Higher seeds host and semifinal matchups are reseeded. The 2027 field and NCAA eligibility rules still need confirmation."},
+  'Patriot':{size:10,kind:'patriot',source:'https://patriotleague.org/news/2026/2/28/patriot-league-mens-basketball-2026-penfed-credit-union-mens-basketball-championship-bracket-determined-2-28-26.aspx',note:"Provisional matchup paths use the official 2026 bracket. Higher seeds host. The 2027 pairings still need confirmation."},
+  'SWAC':{size:10,kind:'swac',source:'https://swac.org/news/2026/6/11/mens-basketball-swac-announces-new-basketball-tournaments-format-beginning-in-2027.aspx',note:"The top ten qualify under the new bracket. Seeds 1–2 enter in the semifinals, 3–4 in the quarterfinals, and 5–6 in round two."},
+  'Southland':{size:8,kind:'southland',source:'https://en.wikipedia.org/wiki/2027_Southland_Conference_men%27s_basketball_tournament',note:'Provisional eight-team ladder based on the reported format. Seeds 3–4 enter in the quarterfinals and 1–2 in the semifinals. Official seed paths still need confirmation.'},
   'MVC':{size:10,kind:'mvc10',source:'https://mvc-sports.com/news/2026/8/19/general-missouri-valley-conference-announces-2026-27-championship-schedule.aspx',note:'New 2027 ten-qualifier tournament: 11th-place school excluded; seeds 1–2 enter in semifinals. Remaining pairings not certified.'},
   'CAA':{size:13,kind:'caa13',source:'https://caasports.com/news/2026/7/15/caa-announces-2026-27-mens-basketball-conference-schedule.aspx',note:'Thirteen teams qualify; 12 and 13 open March 5, seeds 5–11 join March 6, seeds 1–4 enter March 7. Precise later matchups provisional.'},
-  'Atlantic 10':{size:14,kind:'field',source:'https://atlantic10.com/news/2026/6/16/atlantic-10-releases-2026-27-mens-basketball-schedule-pairings.aspx',note:'All 14 schools, March 10–14 in Brooklyn. Pairings await official bracket.'},
+  'Atlantic 10':{size:14,kind:'a10',source:'https://s3.amazonaws.com/atlantic10.com/documents/2026/9/24/27MBB_Bracket.pdf',note:"All 14 schools enter March 10–14 in Brooklyn. Seeds 1–4 enter in the quarterfinals."},
   'MEAC':{size:8,kind:'traditional8',source:'https://meacsports.com/sports/2025/7/2/2526championships.aspx',note:'Eight-member championship, March 10–13, 2027; eligibility still subject to conference rules.'},
   'ACC':{size:15,kind:'acc15',source:'https://goduke.com/news/2026/5/28/mens-basketball-acc-announces-conference-matchups-for-2026-27-mens-basketball-season',note:'Top 15 of 18 teams qualify for the March 9–13 tournament in Greensboro; bottom three are excluded.'},
   'SEC':{size:16,kind:'sec16',source:'https://www.secsports.com/championships/mens-basketball-championship',note:'All 16 teams; March 10–14 at Bridgestone Arena, Nashville.'},
   'Ivy League':{size:4,kind:'ivy4',source:'https://ivyleague.com/news/2026/4/6/general-ivy-madness-to-return-to-the-palestra-in-2027-as-part-of-centennial-celebration.aspx',note:'Top four qualify for Ivy Madness at The Palestra in Philadelphia.'},
   'Mountain West':{size:10,kind:'mountain',source:'https://themw.com/news/2026/7/23/mountain-west-announces-2027-credit-union-1-mens-womens-basketball-championships-brackets.aspx',note:'Official July 23, 2026 bracket. Seeds 7–10 open; top six receive first-round byes.'},
-  'Big Sky':{size:11,kind:'bigsky',source:'https://bigskyconf.com/news/2026/8/18/big-sky-releases-2026-27-mens-basketball-conference-schedule.aspx',note:'Official expansion to 11 teams; 10 plays 11, winner faces 9. Later entry slots await full bracket verification.'},
-  'Big East':{size:11,kind:'field',source:'https://www.bigeast.com/news/2026/9/13/big-east-announces-2026-27-mens-basketball-schedule.aspx',note:'All 11 conference teams; March 10–13 at Madison Square Garden. Matchup placement pending bracket confirmation.'},
+  'Big Sky':{size:11,kind:'bigsky',source:'https://s3.amazonaws.com/sidearm.sites/bigskyconf.com/documents/2026/7/17/STARCH_2027_BRACKET.pdf',note:"All 11 qualify. The winner of 10–11 faces seed 9 for a quarterfinal berth."},
+  'Big East':{size:11,kind:'bigeast',source:'https://s3.amazonaws.com/sidearm.sites/bigeast.com/documents/2026/10/30/2026_27_BIG_EAST_MBB_Media_Guide_SIDEARM.pdf#page=21',note:"All 11 schools enter March 10–13 at Madison Square Garden. Seeds 1–5 enter in the quarterfinals."},
   'Summit League':{size:8,kind:'traditional8',note:'Eight-team traditional field; split quarterfinal doubleheaders. Verify final 2027 field eligibility.'},
-  'Conference USA':{size:10,kind:'field',note:'Ten-team field with split quarterfinal doubleheaders; bracket slot mapping awaits official release.'},
+  'Conference USA':{size:10,kind:'cusa',source:'https://conferenceusa.com/documents/2026/10/8/bkbch27m_bracket.pdf',note:"Ten qualify. Seeds 1–6 enter in the quarterfinals."},
   'Big West':{size:8,kind:'bigwest8',source:'https://bigwest.org/sports/2026/7/20/2027-big-west-basketball-championships.aspx',note:'The top eight qualify for March 10–13 in Henderson. Seeds 3–4 enter in the quarterfinals, and seeds 1–2 enter in the semifinals.'},
-  'West Coast':{size:10,kind:'field',note:'Ten-team stepladder tournament; precise 2027 matchups pending official bracket.'},
-  'Pac-12':{size:9,kind:'field',note:'Nine-team stepladder championship format; final matchups pending official bracket.'},
-  'Horizon':{size:11,kind:'field',note:'Eleven eligible men’s teams; Detroit Mercy is ineligible. Reseeding must be respected.'},
-  'Sun Belt':{size:14,kind:'field',note:'Fourteen-team stepladder tournament; advancing teams never projected.'},
-  'Southern':{size:11,kind:'field',note:'Eleven-team traditional field; bracket pairings pending official release.'},
-  'Ohio Valley':{size:8,kind:'field',note:'Eight qualifiers in a stepladder tournament.'},
+  'West Coast':{size:10,kind:'wcc',source:'https://wccsports.com/news/2026/10/5/wcc-finalizes-2026-27-mens-basketball-conference-schedule.aspx',note:"The WCC confirmed ten teams and four rounds. Exact seed paths are pending verification."},
+  'Pac-12':{size:9,kind:'pac12',source:'https://pac-12.com/news/2026/11/9/this-week-in-pac-12-mens-basketball-nov-9-2026.aspx',note:"All nine qualify. Seeds 8–9 open. Exact seed paths after the play-in are pending verification."},
+  'Horizon':{size:11,kind:'horizon',source:'https://horizonleague.org/news/2026/9/16/mens-basketball-horizon-league-unveils-2027-hlmbb-and-hlwbb-brackets.aspx',note:"The five campus-round winners are reseeded. The best three remaining seeds advance directly to the semifinals. Detroit Mercy is ineligible."},
+  'Sun Belt':{size:14,kind:'sunbelt',source:'https://sunbeltsports.org/sports/2026/7/24/mbb-champ-2027.aspx',note:"All 14 teams qualify. Seeds 1–2 enter in the semifinals of the seven-round ladder."},
+  'Southern':{size:11,kind:'socon',source:'https://soconsports.com/documents/2026/10/5/26_27_MBK_Bracket_20_.pdf',note:"All 11 qualify March 5–8 in Asheville under the published bracket."},
+  'Ohio Valley':{size:8,kind:'ovc',source:'https://admin.ovcsports.com/news/2026/11/23/ovc-mens-basketball-report-november-23.aspx',note:"The top eight qualify. Seeds 1–2 enter in the semifinals and 3–4 enter in the quarterfinals."},
   'Mid-American':{size:8,kind:'mac8',source:'https://getsomemaction.com/news/2026/8/13/mac-announces-revised-format-for-2027-mens-womens-basketball-tournaments.aspx',note:'Official 2027 eight-team bracket; 1–2 double bye to semifinals, 3–4 bye to quarterfinals, 5–8 start first round.'},
   'ASUN':{size:8,kind:'asun8',source:'https://asunsports.org/news/2026/10/20/general-atlantic-sun-conference-announces-adjusted-eight-team-mens-and-womens-basketball-tournament-brackets.aspx',note:'Official eight-team bracket. Seeds 5–8 enter first, 3–4 enter second, 1–2 enter semifinals.'},
   'Atlantic Sun':{size:8,kind:'field',note:'Eight-team stepladder field; reclassifying-team eligibility must be confirmed.'},
-  'United Athletic':{size:8,kind:'field',note:'Eight-team field; final 2027 bracket structure unconfirmed.'}
+  'United Athletic':{size:8,kind:'uac',source:'https://uacsports.com/documents/2026/12/3/2027_UAC_MBB_Bracket.pdf',note:"Eight of nine qualify. Seeds 3–4 enter in the quarterfinals and 1–2 in the semifinals."}
  };
  const alias={'AAC':'American','MWC':'Mountain West','C-USA':'Conference USA','MAC':'Mid-American','OVC':'Ohio Valley','SoCon':'Southern','WCC':'West Coast','UAC':'United Athletic'};
  const format=formats[alias[conference]||conference]||null;
@@ -124,13 +223,8 @@ function buildConference(app,teams,conference){
  const seeds=eligible.slice(0,fieldSize||eligible.length);
  const slot=n=>conferenceBracketSlot(seeds,n);
  let stages=[];
- if(american)stages=[
-  {name:'Opening round',games:[[7,10],[8,9]]},
-  {name:'Second round',games:[[5,'Winner 8/9'],[6,'Winner 7/10']]},
-  {name:'Quarterfinals',games:[[4,'Second-round winner'],[3,'Second-round winner']]},
-  {name:'Semifinals',games:[[1,'Quarterfinal winner'],[2,'Quarterfinal winner']]},
-  {name:'Championship',games:[['Semifinal winner','Semifinal winner']]}
- ];
+ const publishedRounds=american?tenTeamLadder:researchedRounds[format?.kind];
+ if(publishedRounds)stages=publishedRounds.map(([name,games])=>({name,games}));
  else if(big12)stages=[
   {name:'Opening round',games:[[9,16],[12,13],[10,15],[11,14]]},
   {name:'Second round',games:[[8,'Winner 9/16'],[5,'Winner 12/13'],[7,'Winner 10/15'],[6,'Winner 11/14']]},
@@ -150,10 +244,6 @@ function buildConference(app,teams,conference){
   {name:'Semifinals',games:[[1,'Quarterfinal winner'],[2,'Quarterfinal winner']]},
   {name:'Championship',games:[['Semifinal winner','Semifinal winner']]}
  ];
- else if(format?.kind==='mvc10')stages=[
-  {name:'Semifinal bye positions (confirmed)',games:[[1,'Quarterfinal winner'],[2,'Quarterfinal winner']]}
- ];
- else if(format?.kind==='caa13')stages=[{name:'Confirmed first-round matchup',games:[[12,13]]}];
  else if(format?.kind==='ivy4')stages=[
   {name:'Semifinals',games:[[1,4],[2,3]]},
   {name:'Championship',games:[['Semifinal winner','Semifinal winner']]}
@@ -189,12 +279,16 @@ function buildConference(app,teams,conference){
   {name:'Semifinals',games:[['Quarterfinal winner','Quarterfinal winner'],['Quarterfinal winner','Quarterfinal winner']]},
   {name:'Championship',games:[['Semifinal winner','Semifinal winner']]}
  ];
- else if(format?.kind==='bigsky')stages=[{name:'Opening round (confirmed)',games:[[10,11]]},{name:'Next round (confirmed)',games:[[9,'Winner 10/11']]}];
+ else if(format?.kind==='nec')stages=[
+  {name:'Quarterfinals',games:[[1,8],[4,5],[2,7],[3,6]]},
+  {name:'Semifinals · reseeded',games:[['Highest remaining seed','Lowest remaining seed'],['Second-highest remaining seed','Third-highest remaining seed']]},
+  {name:championship[0],games:championship[1]}
+ ];
  const renderGame=pair=>'<div class="conference-format-game">'+pair.map(slot).join('')+'</div>';
- const confirmed=stages.length?stages.map(stage=>'<div class="conference-format-round"><h3>'+esc(stage.name)+'</h3>'+stage.games.map(renderGame).join('')+'</div>').join(''):'';
+ const bracketHTML=stages.map(stage=>'<div class="conference-format-round"><h3>'+esc(stage.name)+'</h3>'+(stage.games.length?stage.games.map(renderGame).join(''):renderGame(['Matchup paths pending']))+'</div>').join('');
  const seededList='<div class="conference-format-round conference-format-field"><h3>'+esc(fieldSize?'Projected qualifying field':'Projected seed order')+'</h3>'+
   '<div class="conference-format-field-entries">'+seeds.map((_,i)=>slot(i+1)).join('')+'</div></div>';
- const roundHTML=(confirmed||'')+(!stages.length||['bigsky','mvc10','caa13'].includes(format?.kind)?seededList:'');
+ const roundHTML=bracketHTML+(!stages.length||stages.some(stage=>!stage.games.length)?seededList:'');
  const note=american?'American: confirmed top-10 stepladder with two highest seeds entering the semifinals.':
   big12?'Big 12: all 16 schools enter, with top four joining at the quarterfinals.':
   format?format.note:'The exact 2027 tournament field, exclusions and matchup structure are not verified for this league; only projected standings are shown.';
