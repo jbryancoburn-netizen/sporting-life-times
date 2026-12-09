@@ -78,18 +78,21 @@ async function fetchDay(gender,date){
     extensions:JSON.stringify({persistedQuery:{version:1,sha256Hash:HASH}}),
     variables:JSON.stringify(params)}).toString();
   const mirror='https://ncaa-api.henrygd.me/scoreboard/basketball-'+gender+'/d3/'+date.replace(/-/g,'/')+'/all-conf';
-  const errors=[];
+  const errors=[];let emptyRead=false;
   for(const [label,url] of [['NCAA GraphQL',graphql],['NCAA scoreboard mirror',mirror]]){
     try{
       const raw=await jsonAt(url);
       const contents=label==='NCAA GraphQL'?raw?.data?.contests:raw.games;
       if(!Array.isArray(contents))throw Error('Missing games array');
       const parsed=contents.map(x=>gameRecord(label==='NCAA GraphQL'?x:(x.game||x),date,gender,label)).filter(Boolean);
+      if(contents.length&&!parsed.length)throw Error('Nonempty response yielded no valid games');
+      if(!parsed.length){emptyRead=true;errors.push(label+': empty scoreboard');continue;}
       return {date,source:label,items:parsed};
     }catch(err){errors.push(label+': '+String(err.message||err).slice(0,95));}
   }
-  return {date,error:errors.join(' | '),items:[]};
+  return {date,error:errors.join(' | '),emptyRead,items:[]};
 }
+
 function rating(teams,games){
   for(const t of teams.values()){t.elo=1500;t.w=0;t.l=0;t.games_rated=0;}
   const finals=games.filter(g=>g.status==='final'&&g.elo_eligible&&
@@ -248,7 +251,7 @@ async function run(gender,deep=false){
   fs.mkdirSync(DATA,{recursive:true});
   const file=path.join(DATA,'d3-'+gender+'-2026-27.json');
   const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{teams:[],games:[]};
-  const today=iso(new Date()),start=deep||!previous.coverage?.scanned_days?START:addDays(today,-7);
+  const today=iso(new Date()),start=deep||!previous.coverage?.eligible_finals?START:addDays(today,-7);
   const end=addDays(today,deep?21:8),dates=[];
   for(let d=start;d<=end&&d<=END;d=addDays(d,1))dates.push(d);
   const results=[];
@@ -261,6 +264,10 @@ async function run(gender,deep=false){
   if(!successful)throw Error('All NCAA DIII '+gender+' scoreboards failed: retaining previous publication');
   const directory=await officialDirectory(gender);
   const next=rebuild(gender,previous,results,directory.teams);
+  if(today>='2026-11-15'&&today<='2027-04-15'&&!next.coverage.eligible_finals)
+    throw Error('DIII '+gender+' has no eligible finals during active season; refuse empty publication');
+  if(next.coverage.eligible_finals<(previous.coverage?.eligible_finals||0))
+    throw Error('DIII '+gender+' rated-final count regressed; retain prior publication');
   const logoCoverage=applyOfficialLogoCrosswalk(next.teams);
   next.coverage.verified_logo_slugs=logoCoverage.matched;
   next.coverage.unmatched_logo_slugs=logoCoverage.unmatched;
