@@ -32,7 +32,10 @@ def matches(game, row, gender):
     except ValueError:
         return False
     sport = "mens-basketball" if gender == "men" else "womens-basketball"
-    if not ("/sports/" + sport + "/schedule" in url.path or url.path.endswith("/schedule.aspx")):
+    campus_event = (row.get("source_school") == "southeastern-oklahoma-state-university"
+                    and url.hostname == "www.se.edu" and url.path.startswith("/event/"))
+    if not ("/sports/" + sport + "/schedule" in url.path or url.path.endswith("/schedule.aspx")
+            or campus_event):
         return False
     role, school = row.get("source_role"), row.get("source_school")
     if role == "neutral":

@@ -2059,6 +2059,9 @@ def update(gender, bootstrap=False, live=False):
     fixed_neutral=apply_confirmed_neutral_sites(gender,list(games.values()),neutral_evidence)
     school_venue_coverage=apply_school_venues(gender,list(games.values()),school_venue_source)
     school_venue_coverage["neutral_site_corrections"]=fixed_neutral
+    official_event_venue_source=load_school_venues(DATA/"d2-official-event-venues-2026-27.json")
+    school_venue_coverage["event_specific"]=apply_school_venues(
+        gender,list(games.values()),official_event_venue_source)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
