@@ -481,3 +481,8 @@ body[data-page="tournament"] #app .seed-sr-only {
 @media(max-width: 410px) {
   body[data-page="tournament"] #app .opening-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Keep the audit local to its scroll area on phone widths. */
+.bracket-geo-scroll { max-width: 100%; overflow-x: auto; }
+.bracket-geo-scroll th[scope="row"] { text-align: left; }
+.bracket-geo-scroll small { color: #536378; }
