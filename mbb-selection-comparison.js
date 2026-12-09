@@ -21,27 +21,54 @@ function conferenceBracketSlot(seeds,n,showRecord=false){
    '<span class="conference-format-placeholder">'+esc(typeof n==='number'?'Seed '+n+' pending':n)+'</span>';
   return '<div class="conference-format-entry'+(team?'':' is-pending')+'">'+content+'</div>';
 }
+function resolveBigTen(stages,seeds,picks){
+ const games={};
+ for(const round of stages)for(const g of round){
+ const slot=v=>typeof v==='number'?seeds[v-1]:games[v]?.winner;
+ const a=slot(g.one),b=slot(g.two);
+ if(!a||!b)throw Error('Incomplete bracket');
+ const key=JSON.stringify([a.team_id,b.team_id]);
+ const p=1/(1+10**(-(a.elo-b.elo)/400));
+ const favorite=p>=.5?a:b;
+ const pick=picks[g.id];
+ if(pick&&(pick.key!==key||![a.team_id,b.team_id].includes(pick.id)))delete picks[g.id];
+ const winner=picks[g.id]?[a,b].find(t=>t.team_id===picks[g.id].id):favorite;
+ games[g.id]={a,b,key,p,favorite,winner};
+ }return games;
+}
+const bigTenState={order:null,picks:{},expanded:false};
 function bigTenBracket(seedRows){
- const stages=[[],[],[],[],[],[]];
- const match=(round,id,one,two)=>{
-  stages[round].push({id,one,two});
- };
- // Actual Big Ten 18-team bracket entry points; no winners are forecast.
- match(0,'G1',16,17);match(0,'G2',15,18);
- match(1,'G3','G1',9);match(1,'G4',12,13);
- match(1,'G5','G2',10);match(1,'G6',11,14);
- match(2,'G7','G3',8);match(2,'G8','G4',5);
- match(2,'G9','G5',7);match(2,'G10','G6',6);
- match(3,'G11','G7',1);match(3,'G12','G8',4);
- match(3,'G13','G9',2);match(3,'G14','G10',3);
- match(4,'G15','G11','G12');match(4,'G16','G13','G14');
- match(5,'G17','G15','G16');
+ if(seedRows.length!==18)return '<p class="note">Big Ten membership is incomplete; scenario unavailable.</p>';
+ const stages=[[{"id":"G1","one":16,"two":17},{"id":"G2","one":15,"two":18}],[{"id":"G3","one":"G1","two":9},{"id":"G4","one":12,"two":13},{"id":"G5","one":"G2","two":10},{"id":"G6","one":11,"two":14}],[{"id":"G7","one":"G3","two":8},{"id":"G8","one":"G4","two":5},{"id":"G9","one":"G5","two":7},{"id":"G10","one":"G6","two":6}],[{"id":"G11","one":"G7","two":1},{"id":"G12","one":"G8","two":4},{"id":"G13","one":"G9","two":2},{"id":"G14","one":"G10","two":3}],[{"id":"G15","one":"G11","two":"G12"},{"id":"G16","one":"G13","two":"G14"}],[{"id":"G17","one":"G15","two":"G16"}]];
  const labels=['Mar 9 · First','Mar 10 · Second','Mar 11 · Third','Mar 12 · Quarters','Mar 13 · Semis','Mar 14 · Final'];
- const teamLine=value=>conferenceBracketSlot(seedRows,typeof value==='number'?value:'Winner '+value);
- return '<div class="conference-format-grid">'+stages.map((round,index)=>
-  '<div class="conference-format-round"><h3>'+labels[index]+'</h3>'+round.map(game=>
-   '<div class="conference-format-game"><div class="conference-format-game-id">Game '+game.id.slice(1)+'</div>'+
-   teamLine(game.one)+teamLine(game.two)+'</div>').join('')+'</div>').join('')+'</div>';
+ const byId=new Map(seedRows.map(t=>[String(t.team_id),t]));
+ const seeds=bigTenState.order?.length===18&&bigTenState.order.every(id=>byId.has(id))?bigTenState.order.map(id=>byId.get(id)):seedRows;
+ const games=resolveBigTen(stages,seeds,bigTenState.picks);
+ const slot=(g,t)=>'<div class="bten-scenario-team">'+conferenceBracketSlot(seeds,seeds.indexOf(t)+1)+'<button type="button" class="bten-scenario-pick" data-bten-game="'+g+'" data-bten-team="'+esc(t.team_id)+'" aria-label="Advance '+esc(t.team)+'" aria-pressed="'+(games[g].winner===t)+'">'+(games[g].winner===t?'✓':'Pick')+'</button></div>';
+ return '<div class="bten-scenario"><p class="note">Scenario only · neutral-court RETRO win chance uses current verified ratings. No hypothetical winner is an actual result. Official seeds and results are not inferred from picks.</p>'+
+ '<div class="bten-scenario-toolbar"><strong>Projected automatic bid: '+esc(games.G17.winner.team)+'</strong><button type="button" data-bten-reset>Reset scenario</button></div>'+
+ '<details data-bten-seeds '+(bigTenState.expanded?'open':'')+'><summary>Edit hypothetical seeds</summary><div class="bten-scenario-seeds">'+seeds.map((t,i)=>'<label>Seed '+(i+1)+' <select data-bten-seed="'+i+'">'+seeds.map(u=>'<option value="'+esc(u.team_id)+'" '+(u===t?'selected':'')+'>'+esc(u.team)+'</option>').join('')+'</select></label>').join('')+'</div></details>'+
+ '<div class="conference-format-grid">'+stages.map((round,index)=>'<div class="conference-format-round"><h3>'+labels[index]+'</h3>'+round.map(({id})=>{const g=games[id];return '<div class="conference-format-game"><div class="conference-format-game-id">Game '+id.slice(1)+' · '+(bigTenState.picks[id]?'Your pick':'Projected')+'</div>'+slot(id,g.a)+slot(id,g.b)+'<div class="bten-scenario-forecast">RETRO · '+esc(g.favorite.team)+' '+(Math.max(g.p,1-g.p)*100).toFixed(1)+'%</div><details><summary>Matchup details</summary><p>'+esc(g.a.team)+' '+g.a.elo.toFixed(1)+' · '+esc(g.b.team)+' '+g.b.elo.toFixed(1)+'</p><p>Neutral-court rating-based win probability · no actual score.</p></details></div>'}).join('')+'</div>').join('')+'</div></div>';
+}
+function bindBigTenScenario(section,rows){
+ const root=section.querySelector('.bten-scenario');if(!root)return;
+ const redraw=()=>{const replacement=document.createElement('div');replacement.innerHTML=bigTenBracket(rows);root.replaceWith(replacement.firstElementChild);bindBigTenScenario(section,rows)};
+ root.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-bten-reset')){bigTenState.order=null;bigTenState.picks={};redraw();return}
+ if(!b.dataset.btenGame)return;
+ const card=b.closest('.conference-format-game');const buttons=[...card.querySelectorAll('[data-bten-team]')];
+ const byId=new Map(rows.map(t=>[String(t.team_id),t]));
+ const a=byId.get(buttons[0].dataset.btenTeam),c=byId.get(buttons[1].dataset.btenTeam),chosen=byId.get(b.dataset.btenTeam);
+ bigTenState.picks[b.dataset.btenGame]={key:JSON.stringify([a.team_id,c.team_id]),id:chosen.team_id};redraw();
+ });
+ root.addEventListener('change',e=>{if(e.target.dataset.btenSeed===undefined)return;
+ const order=[...root.querySelectorAll('[data-bten-seed]')].map(s=>s.dataset.btenSeed===e.target.dataset.btenSeed?null:s.value);
+ const a=Number(e.target.dataset.btenSeed),b=order.indexOf(e.target.value);
+ const missing=rows.map(t=>String(t.team_id)).find(id=>!order.includes(id));
+ order[a]=e.target.value;order[b]=missing;bigTenState.order=order;bigTenState.picks={};bigTenState.expanded=true;redraw();
+ });
+ root.querySelector('[data-bten-seeds]').addEventListener('toggle',e=>{bigTenState.expanded=e.target.open});
 }
 function americaEastField(members){
  const {played,rows}=currentConferenceOrder(members);
@@ -182,6 +209,7 @@ function buildConference(app,teams,conference){
    '<p class="note">Official tournament structure: 18 teams · March 9–14, 2027 · Gainbridge Fieldhouse, Indianapolis. These are <strong>projected seed positions</strong>, not official seeds or actual game results. Future tip times and networks are not yet announced.</p>'+
    '<div class="bten-bracket-key">Seeds 1–4 enter quarterfinals · 5–8 enter third round · 9–14 enter second round · 15–18 begin in the first round</div>'+
    bigTenBracket(o.rows);
+  bindBigTenScenario(section,o.rows);
   return;
  }
  const formats={
