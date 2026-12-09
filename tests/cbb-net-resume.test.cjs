@@ -66,9 +66,13 @@ test('deduplicates finals and skips live, unranked and unverified opponents',()=
   const net = snapshot('women');
   const retro = ledger('ncaaw');
   const game = retro.events.find(event=>event.id==='401918811');
+  // This final tipped at 01:00 UTC Dec. 9 but belongs to the Dec. 8 Eastern slate.
+  // Both representations must deduplicate, even when the feed supplies another ID.
+  assert.equal(game.date,'2026-12-08');
+  const utcTip='2026-12-09T01:00:00Z';
   const {byTeam} = build('women',net,{...retro,events:[
-    game,{...game,id:'espn:'+game.id,date:'2026-12-10T00:00Z'},
-    {...game,id:'duplicate',date:'2026-12-10T00:00Z',home_id:game.away_id,away_id:game.home_id},
+    game,{...game,id:'espn:'+game.id,date:utcTip},
+    {...game,id:'duplicate',date:utcTip,home_id:game.away_id,away_id:game.home_id},
     {...game,id:'live',date:'2026-12-11',status:'in'},
     {...game,id:'no-site',date:'2026-12-12',site_verified:false},
     {...game,id:'outside',date:'2026-12-13',away_id:'999999'}
@@ -76,7 +80,7 @@ test('deduplicates finals and skips live, unranked and unverified opponents',()=
   const team = byTeam.get(game.home_id);
   assert.equal(team.classified,1);
   assert.equal(team.skipped,2);
-  assert.equal(team.through,'2026-12-09');
+  assert.equal(team.through,'2026-12-08');
 });
 
 test('matches every NCAA quadrant boundary for both editions and all sites',()=>{
