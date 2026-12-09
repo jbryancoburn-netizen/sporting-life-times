@@ -43,7 +43,7 @@ class D2ParksideLakeErieCalendars(unittest.TestCase):
         self.assertEqual(next(r["role"] for r in lake["fixtures"]
                               if r["date"] == "2026-11-14"), "neutral")
 
-    def test_neutral_does_not_inherit_the_schools_home_arena_source(self):
+    def test_no_fixture_inherits_a_schools_usual_home_arena(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "grid.json"
             p.write_text(json.dumps({
@@ -70,9 +70,8 @@ class D2ParksideLakeErieCalendars(unittest.TestCase):
             home = next(g for g in games.values() if not g["neutral"])
             self.assertEqual(neutral["venue"], "")
             self.assertNotIn("venue_source_url", neutral)
-            self.assertEqual(home["venue"], "Alpha Fieldhouse")
-            self.assertEqual(home["venue_source_url"],
-                             "https://alpha.edu/basketball/2026-27")
+            self.assertEqual(home["venue"], "")
+            self.assertNotIn("venue_source_url", home)
 
 
 if __name__ == "__main__":

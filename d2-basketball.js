@@ -619,6 +619,13 @@ function renderTeam(d){
  const rank=state.ranks.get(t.id);
  const schoolRecord=Number.isInteger(t.w)&&Number.isInteger(t.l)&&t.w+t.l?t.w+'–'+t.l:'—';
  const overallRecord=Number.isInteger(t.overall_w)&&Number.isInteger(t.overall_l)&&t.overall_w+t.overall_l?t.overall_w+'–'+t.overall_l:'—';
+ const courtPlace=v=>[
+  v.venue, v.city&&v.state?[v.city,v.state].join(', '):v.city||v.state
+ ].filter(Boolean).join(', ');
+ const homeSites=t.season_home_venues?.length?
+  'Home courts: '+t.season_home_venues.map(courtPlace).join(' / '):
+  t.season_home_venue?.venue?'Home: '+courtPlace(t.season_home_venue):'';
+
  const leagueRecord=rated.filter(isLeague);
  const leagueWins=leagueRecord.filter(g=>{const [own,opp]=scoring(g);return own>opp;}).length;
  const average=items=>items.length?items.reduce((sum,value)=>sum+value,0)/items.length:null;
@@ -654,7 +661,7 @@ function renderTeam(d){
  el.innerHTML='<header class="d2td-hero" style="--d2td-team:'+color(t.primary)+';--d2td-accent:'+color(t.secondary)+'">'+
    (art?'<img class="d2td-watermark" src="'+art+'" alt="" aria-hidden="true" onerror="this.hidden=true">':'')+
    '<div class="d2td-hero-identity">'+logo(t)+'<div><p class="d2td-kicker">Division II · '+esc(edition)+' Team Desk</p><h1>'+name(t)+'</h1>'+
-   '<p class="d2td-hero-meta">'+[conf,t.team_location?.city&&t.team_location?.state?esc(t.team_location.city+', '+t.team_location.state):t.city?esc(t.city):'',t.season_home_venues?.length?esc('Home courts: '+t.season_home_venues.map(v=>v.venue).join(' / ')):t.season_home_venue?.venue?esc('Home: '+t.season_home_venue.venue):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
+   '<p class="d2td-hero-meta">'+[conf,t.team_location?.city&&t.team_location?.state?esc(t.team_location.city+', '+t.team_location.state):t.city?esc(t.city):'',esc(homeSites),'2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
    '<dl class="d2td-hero-stats'+(t.efficiency?' d2td-hero-stats--rated':'')+'">'+facts('DII record',schoolRecord)+facts('Overall (verified)',overallRecord)+
      facts('Conference',leagueRecord.length?leagueWins+'–'+(leagueRecord.length-leagueWins):'—')+
      facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+
@@ -788,6 +795,7 @@ function renderGame(d){
   Array.isArray(g.game_id_aliases)?(u==='https://www.ncaa.com/game/'+g.ncaa_id?'NCAA scoreboard':'Official tournament source'):'University or conference schedule');
  add(g.tipoff_source_url,'Tipoff verification');add(g.venue_source_url,'Venue verification');
  add(g.neutral_site_evidence,'Neutral-site verification');
+ for(const u of (Array.isArray(g.neutral_source_urls)?g.neutral_source_urls:[]))add(u,'Neutral-site verification');
  for(const u of (g.score_correction?.evidence||[]))add(u,'Official score correction');
  add(g.broadcast_source_url,'Broadcast verification');add(g.stream_url,'Watch stream');
  const fmt=v=>Number.isFinite(v)?v.toFixed(1):'—';
