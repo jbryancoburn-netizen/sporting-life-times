@@ -1676,6 +1676,10 @@ def update(gender, bootstrap=False, live=False):
             for field in ("primary","secondary","color_source","color_provenance","espn_id"):
                 team.pop(field,None)
     apply_psac_guest(teams)
+    from d2_puerto_rico_recovery import apply_games as apply_pr_games, load_teams as load_pr_teams
+    pr_path=DATA/"d2-puerto-rico-evidence-2026-27.json"
+    pr_evidence=json.loads(pr_path.read_text()) if pr_path.exists() else {}
+    pr_teams=load_pr_teams(teams,pr_evidence,gender)
     membership_quality=apply_membership_notes(gender,teams)
     verified_identities=apply_published_ncaa_identities(gender,teams)
     # Re-run the historical backfill even if the same crosswalk was
@@ -2034,6 +2038,8 @@ def update(gender, bootstrap=False, live=False):
     recovered_gaps["verified_upcoming"] = apply_confirmed_schedule_fixtures(games, teams, evidence[gender], today)
     recovered_gaps["explicit_league_flags"] = apply_verified_league_labels(games, teams, evidence[gender])
     recovered_flags = recover_conference_flags(games, teams)
+    recovered_gaps["verified_puerto_rico_mens_teams"]=pr_teams
+    recovered_gaps["verified_puerto_rico_games_added"]=apply_pr_games(teams,games,pr_evidence,gender,today)
     print(gender, "verified schedule recovery", recovered_gaps, recovered_flags)
     # Exact contest metadata enriches venue text, not model home/neutral status.
     from d2_game_venues import enrich as enrich_ncaa_game_venues
@@ -2107,8 +2113,16 @@ def update(gender, bootstrap=False, live=False):
         finals+=1
     for key,t in teams.items():
         t["elo"]=round(rating[key],1);t["w"]=wins[key];t["l"]=losses[key]
+    from d2_team_venues import apply_team_venues
+    team_venue_path=DATA/"d2-team-venue-evidence-2026-27.json"
+    team_venue_json=json.loads(team_venue_path.read_text()) if team_venue_path.exists() else {}
+    team_venue_counts=apply_team_venues(teams,team_venue_json,gender)
     from d2_verified_records import publish_overall_records
-    publish_overall_records(teams, games.values())
+    from d2_cross_division_games import collect as collect_outside_games
+    outside_evidence_path=DATA/"d2-cross-division-2026-27.json"
+    outside_evidence=json.loads(outside_evidence_path.read_text()) if outside_evidence_path.exists() else {}
+    outside_teams,outside_games=collect_outside_games(teams,games,outside_evidence,gender,today)
+    publish_overall_records(teams, games.values(), outside_games)
     ordered=sorted(teams.values(),key=lambda v:v["name"].lower())
     allgames=sorted(games.values(),key=lambda v:(v["date"],v["id"]))
     quality={"status":("DIRECTORY ONLY — NCAA game feed is empty; schedules, records and Elo changes pending" if not allgames
@@ -2145,6 +2159,7 @@ def update(gender, bootstrap=False, live=False):
         "official_gsc_schedule_reconciliation":gsc_quality,
         "official_gsc_venue_evidence":gsc_venue_quality,
         "official_ncaa_game_venues":venue_coverage,
+        "official_team_locations_and_arenas":team_venue_counts,
         "official_cacc_schedule_reconciliation":cacc_quality,
         "official_psac_schedule_reconciliation":psac_quality,
         "official_lackawanna_calendar":guest_calendar_quality,
@@ -2216,7 +2231,8 @@ def update(gender, bootstrap=False, live=False):
             "status":model_status,"calibrated":bool(calibration),
             "historical_sample_games":calibration.get("sample_games",0) if calibration else 0,
             "historical_source_season":"2025-26" if calibration else None},
-        "quality":quality,"teams":ordered,"games":allgames}
+        "quality":quality,"teams":ordered,"games":allgames,
+        "outside_dii":{"teams":list(outside_teams.values()),"games":outside_games}}
     if mens_forecasts is not None:
         payload["model"]["mens_game_forecasts"]=mens_forecasts
     if excluded_charleston or prior.get("quality",{}).get("cross_division_identity_quarantine"):
@@ -2228,7 +2244,8 @@ def update(gender, bootstrap=False, live=False):
     # of timestamp-only Git commits, needless redeploys, and write conflicts
     # with other league newspapers that share this public repository.
     # The regular daily run still publishes its fresh source-health audit.
-    if live and prior and not recovery and not ledger_changed(prior,ordered,allgames):
+    if (live and prior and not recovery and not ledger_changed(prior,ordered,allgames)
+            and prior.get("outside_dii")==payload["outside_dii"]):
         print(gender,"live refresh checked",successful,"days without material data changes")
         return
     tmp=output.with_suffix(".json.tmp");tmp.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+"\n");tmp.replace(output)

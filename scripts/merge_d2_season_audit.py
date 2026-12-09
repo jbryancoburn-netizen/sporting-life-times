@@ -52,7 +52,7 @@ def union_game(base,incoming,conflicts):
         x["neutral"]=True
     return x
 
-def rebuild_ratings(teams,games,model):
+def rebuild_ratings(teams,games,model,outside=()):
     elo={t["id"]:1500.0 for t in teams}
     wins={t["id"]:0 for t in teams}
     losses={t["id"]:0 for t in teams}
@@ -91,7 +91,7 @@ def rebuild_ratings(teams,games,model):
         played+=1
     for t in teams:
         ident=t["id"];t["elo"]=round(elo[ident],1);t["w"]=wins[ident];t["l"]=losses[ident]
-    publish_overall_records({t["id"]:t for t in teams}, games)
+    publish_overall_records({t["id"]:t for t in teams}, games, outside)
     return played
 
 def merge_one(gender,source_dir):
@@ -126,7 +126,8 @@ def merge_one(gender,source_dir):
     if len(result)<len(audited["games"]):
         raise RuntimeError(f"{gender}: merged ledger lost scanned games: {len(result)} < {len(audited['games'])}")
     ts=list(teams.values())
-    actual=rebuild_ratings(ts,result,published.get("model",audited["model"]))
+    actual=rebuild_ratings(ts,result,published.get("model",audited["model"]),
+                           (published.get("outside_dii") or {}).get("games",[]))
     now=dt.datetime.now(dt.timezone.utc).isoformat()
     newquality={**published["quality"]}
     newquality.update({

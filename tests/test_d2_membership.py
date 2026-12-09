@@ -25,10 +25,15 @@ class MembershipTests(unittest.TestCase):
         if men["quality"]["membership_review"]["excluded_from_dii_elo"]>=5:
             self.assertTrue(candidates["azusa-pacific"]["not_eligible_for_dii_elo"])
             self.assertFalse(candidates["azusa-pacific"]["d2_confirmed"])
-        self.assertIn(len(men["teams"]),(299,301))
+        self.assertIn(len(men["teams"]),(299,301,304))
+        if len(men["teams"]) == 304:
+            for campus in ("pr-rio-piedras","pr-bayamon","pr-mayaguez"):
+                self.assertTrue(candidates[campus]["d2_confirmed"])
+                self.assertEqual(candidates[campus]["conference"],"Independent")
+                self.assertEqual(candidates[campus]["slug"],campus)
         # During migration both snapshots can be valid. The next release
         # restores the two NCAA-verified teams without moving women's Elo.
-        if len(men["teams"])==301:
+        if len(men["teams"])>=301:
             self.assertEqual(candidates["university-of-texas-at-dallas"]["conference"],"LSC")
             self.assertEqual(candidates["the-university-of-texas-at-tyler"]["conference"],"LSC")
             self.assertEqual(candidates["university-of-texas-at-dallas"]["membership_source"],
