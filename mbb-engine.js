@@ -458,6 +458,30 @@ function resume(teams,games,net={}){
  });
 }
 const postseasonBans={"New Haven":"https://necsports.com/news/2026/7/24/MBB_WBB_Schedule_Reveal_2627.aspx","Mercyhurst":"https://necsports.com/news/2026/7/24/MBB_WBB_Schedule_Reveal_2627.aspx","West Georgia":"https://uwgathletics.com/story.aspx?file_date=8%2F6%2F2025&filename=athletics-uwg-to-fully-join-ncaa-division-i-by-fall-2027-under-accelerated-plan","West Ga.":"https://uwgathletics.com/news/2026/6/24/general-university-cc1-1-of-west-georgia-advances-to-year-three-of-ncaa-division-i-reclassification-process.aspx","Alabama A&M":"https://aamusports.com/news/2026/5/5/general-alabama-am-university-receives-ncaa-apr-penalties.aspx","Detroit Mercy":"https://detroittitans.com/news/2026/5/4/a-statement-on-mens-basketball-apr-report.aspx"};
+// Before freezing true seeds, reserve overall 65–76 for the 12 lowest AQs.
+// The 2027 NCAA men's and women's rules prescribe six adjacent matchups. The
+// first two pairs feed the 15 line; the remaining four feed the 16 line.
+// As the regular-season rematch rule is an avoid-if-possible consideration,
+// scrub only within one of those lines, and only for an entirely clean pairing.
+function scrubAQSeedLine(teams,conflict){
+ const clean=order=>order.every((t,i)=>i%2===1||!conflict(t,order[i+1]));
+ if(clean(teams))return teams;
+ const before=new Map(teams.map((t,i)=>[t.team_id,i]));
+ let best=teams,bestSwaps=Infinity,bestMoved=Infinity;
+ for(const order of permutations(teams)){
+  if(!clean(order))continue;
+  let swaps=0,moved=0;
+  for(let i=0;i<order.length;i++){
+   const old=before.get(order[i].team_id);
+   if(i!==old)moved++;
+   for(let j=0;j<i;j++)if(before.get(order[j].team_id)>old)swaps++;
+  }
+  if(swaps<bestSwaps||(swaps===bestSwaps&&moved<bestMoved)){
+   best=order;bestSwaps=swaps;bestMoved=moved;
+  }
+ }
+ return best;
+}
 function field(teams,games=[],{women=false,overallRegionPreference=null,overallFirstWeekendPreference=null,venueUsage={}}={}){
  const womenReclassifying = new Set(["2441","2385","2698"]);
  const banSource=t=>women?(womenReclassifying.has(String(t.team_id))?
@@ -472,23 +496,45 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
  const atLargePool=ranked.filter(t=>!autoIds.has(t.team_id)&&(!women||(t.wins+t.losses>0&&t.wins>=t.losses)));
  const at=atLargePool.slice(0,44);
  if(at.length!==44)throw Error('The field needs 44 eligible projected at-large teams.');
- const selected=[...auto,...at].sort((a,b)=>b.selectionScore-a.selectionScore).map((t,i)=>({...t,trueSeed:i+1,bid:autoIds.has(t.team_id)?'Projected AQ':'At-large'}));
- const selectedMap=new Map(selected.map(t=>[t.team_id,t]));
- const opening=[];const openingIds=new Set();
  const meetings=new Map(),pairKey=(a,b)=>[String(a),String(b)].sort().join('|');
  for(const g of games)if(verifiedFinal(g)){const [a,b]=id(g),key=pairKey(a,b);meetings.set(key,(meetings.get(key)||0)+1)}
  const count=(a,b)=>meetings.get(pairKey(a.team_id,b.team_id))||0;
- const violations=[];
- function pairOpening(list,bid){
+ const openingConflict=(a,b)=>a.conference===b.conference||count(a,b)>0;
+ const rawSeedList=[...auto,...at].sort((a,b)=>b.selectionScore-a.selectionScore);
+ const rawSeed=new Map(rawSeedList.map((t,i)=>[t.team_id,i+1]));
+ const openingAQIds=new Set(auto.slice(-12).map(t=>t.team_id));
+ const lowestAQ=rawSeedList.filter(t=>openingAQIds.has(t.team_id));
+ const seedOrderedAQ=[
+  ...scrubAQSeedLine(lowestAQ.slice(0,4),openingConflict),
+  ...scrubAQSeedLine(lowestAQ.slice(4),openingConflict)
+ ];
+ const aqBaselineSeed=new Map(lowestAQ.map((t,i)=>[t.team_id,i+65]));
+ const ordered=[...rawSeedList.filter(t=>!openingAQIds.has(t.team_id)),...seedOrderedAQ];
+ const selected=ordered.map((t,i)=>({...t,trueSeed:i+1,bid:autoIds.has(t.team_id)?'Projected AQ':'At-large'}));
+ const selectedMap=new Map(selected.map(t=>[t.team_id,t]));
+ const aqSeedAdjustments=selected.flatMap(t=>{
+  const from=rawSeed.get(t.team_id),cutoffSeed=aqBaselineSeed.get(t.team_id)??t.trueSeed;
+  if(from===t.trueSeed&&cutoffSeed===t.trueSeed)return [];
+  return [{team:t.team,teamId:t.team_id,from,to:t.trueSeed,
+   reason:t.trueSeed===cutoffSeed?'Opening Round AQ cutoff':'Avoid known Opening Round rematch within the same bracket seed line'}];
+ });
+ const opening=[];const openingIds=new Set(),violations=[];
+ function appendOpening(a,b,bid){
+  openingIds.add(a.team_id);openingIds.add(b.team_id);opening.push({teams:[a,b],trueSeed:a.trueSeed,bid,opening:true});
+  if(openingConflict(a,b))violations.push('Opening Round rematch: '+a.team+' / '+b.team);
+ }
+ const aqTeams=selected.slice(64);
+ for(let i=0;i<aqTeams.length;i+=2)appendOpening(aqTeams[i],aqTeams[i+1],'AQ');
+ function pairAtLargeOpening(list){
   const pool=list.map(t=>selectedMap.get(t.team_id)).sort((a,b)=>a.trueSeed-b.trueSeed);
   function solve(remaining){if(!remaining.length)return {cost:0,pairs:[]};const a=remaining[0];let best=null;
    for(let i=1;i<remaining.length;i++){const b=remaining[i],rest=solve(remaining.filter((_,j)=>j!==0&&j!==i));
     const cost=rest.cost+(a.conference===b.conference?100000:0)+(count(a,b)?1000:0)+i-1;
     if(!best||cost<best.cost)best={cost,pairs:[[a,b],...rest.pairs]};}return best;
   }
-  for(const [a,b] of solve(pool).pairs){openingIds.add(a.team_id);openingIds.add(b.team_id);opening.push({teams:[a,b],trueSeed:a.trueSeed,bid,opening:true});if(a.conference===b.conference||count(a,b))violations.push('Opening Round rematch: '+a.team+' / '+b.team);}
+  for(const [a,b] of solve(pool).pairs)appendOpening(a,b,'At-large');
  }
- pairOpening(auto.slice(-12),'AQ');pairOpening(at.slice(-12),'At-large');
+ pairAtLargeOpening(at.slice(-12));
  // The six AQ pairs feed two 15 and four 16 slots; at-large pairs stay on their compressed seed lines.
  const aq=opening.filter(o=>o.bid==='AQ').sort((a,b)=>a.trueSeed-b.trueSeed);
  const rest=[...selected.filter(t=>!openingIds.has(t.team_id)).map(t=>({teams:[t],trueSeed:t.trueSeed,bid:t.bid})),...opening.filter(o=>o.bid!=='AQ')].sort((a,b)=>a.trueSeed-b.trueSeed);
@@ -709,6 +755,8 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
  const expectedAQ=auto.slice(-12).map(t=>t.team_id),expectedAL=at.slice(-12).map(t=>t.team_id);
  const sameSet=(a,b)=>a.length===b.length&&new Set(a).size===a.length&&a.every(v=>b.includes(v));
  const check=(label,pass)=>({label,pass:!!pass});
+ const expectedAQPairKeys=Array.from({length:6},(_,i)=>[65+i*2,66+i*2].join('/'));
+ const actualAQPairKeys=actualOpening.filter(s=>s.bid==='AQ').map(s=>s.teams.map(t=>t.trueSeed).sort((a,b)=>a-b).join('/'));
  const audit=[
   check('Known postseason-ineligible teams excluded',placed.every(t=>!banned(t))),
   check('76 unique teams in 64 bracket slots',placed.length===76&&flat.length===64&&sameSet(placed.map(t=>t.team_id),selected.map(t=>t.team_id))),
@@ -717,7 +765,7 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
   check('12 Opening Round games, two teams per game, no bid-type crossover',actualOpening.length===12&&actualOpening.every(s=>s.teams.length===2&&s.teams.every(t=>t.bid===(s.bid==='AQ'?'Projected AQ':'At-large')))&&flat.filter(s=>!s.opening).every(s=>s.teams.length===1)),
   check('Exactly the 12 lowest AQs and 12 lowest at-large teams in Opening Round',sameSet(actualOpening.filter(s=>s.bid==='AQ').flatMap(s=>s.teams.map(t=>t.team_id)),expectedAQ)&&sameSet(actualOpening.filter(s=>s.bid==='At-large').flatMap(s=>s.teams.map(t=>t.team_id)),expectedAL)),
   check('Two AQ games on seed 15; four AQ games on seed 16',actualOpening.filter(s=>s.bid==='AQ'&&s.seed===15).length===2&&actualOpening.filter(s=>s.bid==='AQ'&&s.seed===16).length===4),
-  check('AQ pairings follow true seeds 65–76 in adjacent pairs',actualOpening.filter(s=>s.bid==='AQ').every(s=>{const a=s.teams.map(t=>t.trueSeed).sort((a,b)=>a-b);return a[0]>=65&&a[0]%2===1&&a[1]===a[0]+1})),
+  check('AQ pairings follow true seeds 65–76 in adjacent pairs',sameSet(actualAQPairKeys,expectedAQPairKeys)),
   check('All placements within one line of initial bracket slot',regions.every((r,j)=>Object.values(bracket[r]).every(s=>Math.abs(s.seed-original.get(grid[j][s.seed-1]))<=1))),
   ...(!women?[check('Opening Round site/date capacity and next-round turnaround',opening.every(o=>o.site&&o.openingDate===(o.site.fri?'March 17':'March 16'))&&['Dayton','Wichita'].every(city=>['March 16','March 17'].every(d=>opening.filter(o=>o.openingSite===city&&o.openingDate===d).length===3)))]:[]),
   ...(!women?[
@@ -739,7 +787,7 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
   check('No detected conference separation or known rematch conflicts',violations.length===0)
  ];
  for(const a of audit)if(!a.pass)violations.push('Audit: '+a.label);
- return {selected,auto,at,bubble:(women?atLargePool:ranked).filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites,geographicReview,firstWeekendReview};
+ return {selected,auto,at,bubble:(women?atLargePool:ranked).filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites,geographicReview,firstWeekendReview,aqSeedAdjustments};
 }
 const api={resume,field,verifiedGames,regions,pairs,sites,regionSites,campusMiles,assignTopRegions};if(typeof module!=='undefined')module.exports=api;root.MBBEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
