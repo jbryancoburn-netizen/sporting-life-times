@@ -487,6 +487,7 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
     home:{id:String(home.team.id),canonical:h?String(h.id):'',name:String(home.team.id)==='2145'?'Colorado Springs':h?.name||label(home,h)||prior?.home?.name||named(home),full:h?.espn_name||label(home,h)||prior?.home?.full||named(home),schoolName:home.team?.location||'',feedLogo:home.team?.logo||prior?.home?.feedLogo||'',abbreviation:home.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(home.timeoutsRemaining)?home.timeoutsRemaining:null,score:phase==='upcoming'?null:hp},
     venue:match.venue?.fullName||'',broadcast:(match.broadcasts||[]).flatMap(x=>x.names||[]).join(' / '),
     status:liveStatusFromEvent(event,women),momentum:phase==='live'?momentumFromCompetition(match,away,home):null,
+    playByPlayAvailable:typeof match.playByPlayAvailable==='boolean'?match.playByPlayAvailable:null,
     possession:phase==='live'&&[away.team.id,home.team.id].includes(String(match?.possession))?
       (String(match.possession)===String(away.team.id)?'away':'home'):null,
     completed,neutral,site_verified:siteVerified,conference_game:typeof match.conferenceCompetition==='boolean'?match.conferenceCompetition:null,timed:true,kind:'regular',
@@ -858,7 +859,8 @@ let liveBoard=[],liveCheckedAt=0,liveCheckError='',liveRequest=false;
 const sourcedVenueByGame=new Map(),venueCheckedAt=new Map();
 // Date-specific source-backed future fixtures, independent of the rolling feed.
 const futureFixturesByDate=new Map();
-const verifiedLiveScores=new Map();
+const verifiedLiveScores=new Map(), retroPlayStates=new Map();
+let retroPlayPoll=false;
 let cross={teams:[]},palette={},arenaRegistry={},womenTeams=new Map(),sourceFeed=null,seasonStats=new Map(),recentForm=new Map(),liveChanges=new Map(),scoreCalibration=null,verifiedOverall=new Map();
 const insight=window.SLTBasketballInsights;
 // Large source-backed identity and arena references remain stable during a
@@ -1362,6 +1364,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  }catch{/* The archived forecast is still available where published. */}
  return window.SLTBasketballScorebug?.render({
   gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
+  retroLivePlay:g.retroLivePlay,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
   pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, captureDetails,captureLiveTopline,
   date:g.day,tipoff:formatClock(g),venue:g.venue||'',network:g.broadcast||'',suppressPress:true,
@@ -1391,14 +1394,18 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
 };
 // The independently refreshed slate can lag a verified game summary.
 // Keep only newer, event-matched live scores when both teams have not decreased.
-const currentScore=g=>{
- if(g.phase!=='live')return g;
- const s=verifiedLiveScores.get(g.day+'|'+g.id);
+const currentScore=(original,now=Date.now())=>{
+ if(original.phase!=='live')return original;
+ const key=original.day+'|'+original.id;
+ const g=window.SLTRetroLive?.withPlayState?.(original,retroPlayStates.get(key),women,now)||original;
+ const s=verifiedLiveScores.get(key);
  if(!s||!Number.isSafeInteger(s.away)||!Number.isSafeInteger(s.home)||
     s.away<0||s.home<0||s.away>500||s.home>500||
     (g.away.score!==null&&s.away<g.away.score)||
-    (g.home.score!==null&&s.home<g.home.score))return g;
- return {...g,away:{...g.away,score:s.away},home:{...g.home,score:s.home}};
+    (g.home.score!==null&&s.home<g.home.score)||
+    (g.away.score===s.away&&g.home.score===s.home))return g;
+ return {...g,away:{...g.away,score:s.away},home:{...g.home,score:s.home},
+  retroLivePlay:null,possession:null};
 };
 function card(original,featured,opened=false,broadcastOpened=false){
  const g=currentScore(original);
@@ -1899,9 +1906,56 @@ if(net){
  void net.load(gender).then(updateNet);
  net.watch(gender,updateNet);
 }
+// Poll only visible live scorebugs, not every game across a busy slate. The
+// expandable Gamefile uses the same identity-checked, single-flight feed.
+// Updates use the existing anchored Ledger render so open Gamefiles and the
+// reader's scroll/focus are preserved. Late/out-of-order packets do nothing.
+async function refreshVisibleRetroPlays(){
+ const model=window.SLTRetroLive, feed=window.SLTInlineGamefile;
+ if(hubEmbed||document.hidden||retroPlayPoll||!model?.playState||!feed?.getSummary)return;
+ const cards=[...document.querySelectorAll('#sl-games > [data-game-phase="live"]')];
+ const day=selected,height=window.innerHeight;
+ const games=new Map(renderedSections.flatMap(([,list])=>list).filter(g=>g.phase==='live').map(g=>[gameKey(g.id,g.day),g]));
+ if(!cards.length)return;
+ let dirty=false;
+ for(const [key,state] of retroPlayStates){
+  if(state.day!==day||!games.has(gameKey(state.gameId,state.day)))retroPlayStates.delete(key);
+  else {
+   const g=games.get(gameKey(state.gameId,state.day));
+   const element=cards.find(c=>c.querySelector('[data-ledger-broadcast]')?.dataset.ledgerBroadcast===gameKey(g.id,g.day));
+   if(element?.querySelector('[data-retro-live-play]')&&!currentScore(g).retroLivePlay)dirty=true;
+  }
+ }
+ const tracked=cards.flatMap(card=>{
+  const summary=card.querySelector('.sl-broadcast-summary--live');
+  if(!summary||card.dataset.gameInterrupted==='true')return [];
+  const r=summary.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=height)return [];
+  const g=games.get(card.querySelector('[data-ledger-broadcast]')?.dataset.ledgerBroadcast);
+  return g?.kind==='regular'&&g.playByPlayAvailable!==false&&!/halftime|half\s*time|intermission/i.test(g.status||'')?[g]:[];
+ }).slice(0,3);
+ if(!tracked.length){if(dirty)render();return;}
+ retroPlayPoll=true;
+ try{
+  await Promise.all(tracked.map(async g=>{
+   const raw=await feed.getSummary(g,women,true);
+   if(selected!==day||document.hidden)return;
+   const snapshot=model.playState(raw,g,women),key=g.day+'|'+g.id;
+   const old=retroPlayStates.get(key),next=model.acceptPlay(old,snapshot);
+   if(next&&next!==old){
+    retroPlayStates.set(key,next);
+    dirty=true;
+   }
+  }));
+ }finally{
+  retroPlayPoll=false;
+  if(dirty&&selected===day&&!document.hidden)render();
+ }
+}
 refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);
 setInterval(()=>{if(!document.hidden&&shouldRefreshScoreboard(selected))void refreshLive()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshVenues(selected);if(shouldRefreshScoreboard(selected))void refreshLive()}});
+setInterval(()=>{void refreshVisibleRetroPlays()},8000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshVenues(selected);if(shouldRefreshScoreboard(selected))void refreshLive();void refreshVisibleRetroPlays()}});
 // Detailed live feeds update while expanded, without refreshing or navigating the page.
 setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  document.querySelectorAll('.sl-game-expansion[open]').forEach(d=>{
