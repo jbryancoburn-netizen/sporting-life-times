@@ -132,6 +132,9 @@ jobs:
             git restore -- data/mbb-retro-live-finals.json data/ncaam-2026-27-retro-primary.json data/mbb-non-di-verified-finals-2026-27.json data/mbb-overall-records-2026-27.json data/mbb-schedules-2026-27/
             echo "::warning::Men's result source unavailable; preserving last repository-certified data."
           fi
+      - name: Refresh published tournament venue-use evidence
+        continue-on-error: true
+        run: python3 scripts/build_mbb_bracket_venue_usage.py
       - name: Catch up women's completed games and school calendars for this reader edition
         shell: bash
         run: |

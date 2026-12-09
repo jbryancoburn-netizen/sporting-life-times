@@ -328,7 +328,7 @@ function buildConference(app,teams,conference){
   '<p class="note">Teams are placed using provisional current-season seed order; these are not official seeds. Winner positions remain undecided.'+
   (fieldSize?' Projected field: '+seeds.length+' of '+members.length+' programs.':' Exact qualification rules still require certification.')+'</p>';
 }
-function committee(teams,games,polls){
+function committee(teams,games,polls,venueUsage){
  const base=MBBEngine.resume(teams,games);
  const map=new Map(base.map(t=>[t.team_id,t]));
  const pollPts=new Map();
@@ -342,7 +342,7 @@ function committee(teams,games,polls){
  // Do not imply committee certification or official NET.
  const adjustment=(anyGames?Math.max(-190,Math.min(190,90*(r.wab||0)+3*(r.road||0))):0)+(hasPolls?pts*2.7:0);
  return {...t,elo:t.elo+adjustment};});
- const result=MBBEngine.field(adjusted,[]);
+ const result=MBBEngine.field(adjusted,[],{venueUsage});
  return {result,anyGames,hasPolls};
 }
 function teamList(list,limit){
@@ -351,9 +351,9 @@ function teamList(list,limit){
   '<span class="selection-seed">'+esc(t.trueSeed||'—')+'</span>'+name(t)+
   '<small>'+esc(t.bid==='Projected AQ'?'Projected AQ':t.bid||'At-large')+'</small></div>').join('')+'</div>';
 }
-function buildTournament(app,teams,games,polls){
- const proxy=committee(teams,games,polls),f=proxy.result;
- const elo=MBBEngine.field(teams,games);
+function buildTournament(app,teams,games,polls,venueUsage){
+ const proxy=committee(teams,games,polls,venueUsage),f=proxy.result;
+ const elo=MBBEngine.field(teams,games,{venueUsage});
  const eloIds=new Set(elo.selected.map(t=>t.team_id)),commIds=new Set(f.selected.map(t=>t.team_id));
  const shared=f.selected.filter(t=>eloIds.has(t.team_id));
  const onlyProxy=f.selected.filter(t=>!eloIds.has(t.team_id));
@@ -392,8 +392,9 @@ function buildTournament(app,teams,games,polls){
 }
 
 (async()=>{
- const sources=await Promise.all(['data/ncaam-2026-27-retro-primary.json','data/ncaam-2026-27-game-ledger.json','data/ncaam-2026-27-national-polls.json'].map(fetchJSON));
- const [retro,ledger,polls]=sources;
+ const sources=await Promise.all(['data/ncaam-2026-27-retro-primary.json','data/ncaam-2026-27-game-ledger.json','data/ncaam-2026-27-national-polls.json','data/mbb-bracket-venue-usage.json'].map(fetchJSON));
+ const [retro,ledger,polls,venueUseDoc]=sources;
+ const venueUsage=venueUseDoc?.season==='2026-27'?venueUseDoc:{};
  const valid=retro?.season==='2026-27'&&retro.model==='retro-clean-slate'&&retro.starting_elo===1500&&retro.rankings?.length===365&&
   new Set(retro.rankings.map(t=>t.team_id)).size===365&&retro.rankings.every(t=>t.base_elo===1500&&Number.isFinite(t.elo));
  // The comparison must use the same team-only RETRO ratings as the main RETRO desk.
@@ -402,7 +403,7 @@ function buildTournament(app,teams,games,polls){
  let games=MBBEngine.verifiedGames(retro,ledger);
  const render=()=>{const app=document.getElementById('app');if(!app||app.querySelector('#conference-tournament-watch,#committee-vs-elo'))return false;
  if(document.body.dataset.page==='conference'){const c=new URLSearchParams(location.search).get('conference');if(!c||!app.querySelector('.grid.two'))return false;buildConference(app,teams,c);}
- else{if(!app.querySelector('#field'))return false;buildTournament(app,teams,games,polls);}
+ else{if(!app.querySelector('#field'))return false;buildTournament(app,teams,games,polls,venueUsage);}
  return true;};
  window.addEventListener('mbb:ratings-updated',async()=>{
   const [fresh,latestLedger]=await Promise.all(['data/ncaam-2026-27-retro-primary.json','data/ncaam-2026-27-game-ledger.json'].map(fetchJSON));
