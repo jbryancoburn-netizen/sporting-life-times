@@ -125,7 +125,11 @@
     if(url)left.append(a(c.case,url,'record-title'));
     else left.append(el('strong',c.case));
     left.append(el('p',[date(links?.canonicalDecisionDatesByCaseId?.[c.caseId]??c.decided),links?.canonicalCitationsByCaseId?.[c.caseId]??c.citation,c.docket&&'No. '+c.docket,labels[String(c.issueArea)]].filter(Boolean).join(' · '),'meta-text'));
-    if(!url)left.append(el('p','Full official opinion link not yet verified.','meta-text'));
+    if(!url){
+      const dismissal=official(links?.dismissalOrdersByCaseId?.[c.caseId]);
+      if(dismissal)left.append(a('Rule 46 dismissal record. No opinion issued.',dismissal,'meta-text'));
+      else left.append(el('p','Full official opinion link not yet verified.','meta-text'));
+    }
     const right=el('div','','role-col');
     right.append(el('span',positionLabel(c.position),'badge'+(c.position==='dissent'?' split':'')));
     if(authorMap[c.authorship])right.append(el('p',authorMap[c.authorship],'role-text'));
