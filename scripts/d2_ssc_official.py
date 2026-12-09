@@ -200,13 +200,15 @@ def enrich(conf,gender,games,teams,today=None,fetcher=fetch):
             old=current[0]
             if old.get("away")!=a or old.get("home")!=h or old.get("neutral"):
                 conflicts+=1;continue
-            before=(list(old.get("official_schedule_sources") or []),old.get("start_time"))
+            before=(list(old.get("official_schedule_sources") or []),old.get("start_time"),old.get("conference_game"))
+            if old.get("conference_game") is None:
+                old["conference_game"]=True
             old["official_schedule_sources"]=sorted(set(before[0]).union(urls))
             if tipoff and not old.get("start_time"):
                 old["start_time"]=tipoff
                 old["tipoff_source_url"]=urls[0]
                 official_tipoffs+=1
-            if before!=(old["official_schedule_sources"],old.get("start_time")):
+            if before!=(old["official_schedule_sources"],old.get("start_time"),old.get("conference_game")):
                 enriched+=1
             continue
         if dt.date.fromisoformat(date)<today:
