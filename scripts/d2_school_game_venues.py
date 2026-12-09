@@ -34,8 +34,13 @@ def matches(game, row, gender):
     sport = "mens-basketball" if gender == "men" else "womens-basketball"
     campus_event = (row.get("source_school") == "southeastern-oklahoma-state-university"
                     and url.hostname == "www.se.edu" and url.path.startswith("/event/"))
+    conference_partner = (
+        row.get("source_school") == "christian-brothers-university" and url.hostname == "www.flohoops.com"
+        and url.path == "/conferences/12793137-gulf-south-conference/schedule"
+        and row.get("school_schedule_url") ==
+            "https://cbubucs.com/sports/womens-basketball/schedule/2026-27?grid=true")
     if not ("/sports/" + sport + "/schedule" in url.path or url.path.endswith("/schedule.aspx")
-            or campus_event):
+            or campus_event or conference_partner):
         return False
     role, school = row.get("source_role"), row.get("source_school")
     if role == "neutral":
