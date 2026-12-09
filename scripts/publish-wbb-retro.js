@@ -4,6 +4,19 @@
 const fs=require('node:fs');
 require('../mbb-retro.js');
 const load=f=>JSON.parse(fs.readFileSync('data/'+f,'utf8'));
+const easternDate=new Intl.DateTimeFormat('sv-SE',{
+  timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'
+});
+function slateDay(value){
+  const raw=String(value||'');
+  const tip=new Date(raw);
+  if(!Number.isFinite(+tip))return '';
+  // Source-only calendar dates are not midnight UTC. Timestamped slate entries
+  // belong to their Eastern tipoff day, including games reported after midnight UTC.
+  if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return tip.toISOString().slice(0,10)===raw?raw:'';
+  if(!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw))return '';
+  return easternDate.format(tip);
+}
 const registry=load('ncaaw-2026-27-teams.json');
 const ledger=load('ncaaw-2026-27-verified-games.json');
 if(registry.season!=='2026-27'||registry.teams.length!==363)throw Error('Women-only roster incomplete');
@@ -12,7 +25,7 @@ const teamMap=new Map(teams.map(t=>[String(t.team_id),t]));
 if(teamMap.size!==teams.length)throw Error('Duplicate women team IDs');
 const events=[],unique=new Map();
 for(const g of ledger.games||[]){
-  const id=String(g.id||''),h=String(g.home_id||''),a=String(g.away_id||''),date=String(g.date||'').slice(0,10);
+  const id=String(g.id||''),h=String(g.home_id||''),a=String(g.away_id||''),date=slateDay(g.date);
   const hs=Number(g.home_score),as=Number(g.away_score);
   if(!id||!teamMap.has(h)||!teamMap.has(a)||h===a||date<'2026-11-01'||date>'2027-04-30'||
       !Number.isInteger(hs)||!Number.isInteger(as)||hs<=0||as<=0||hs===as)throw Error('Unverified WBB final '+id);
