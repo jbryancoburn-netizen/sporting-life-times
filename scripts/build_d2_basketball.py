@@ -2044,7 +2044,7 @@ def update(gender, bootstrap=False, live=False):
     recovered_gaps["verified_puerto_rico_games_added"]=apply_pr_games(teams,games,pr_evidence,gender,today)
     print(gender, "verified schedule recovery", recovered_gaps, recovered_flags)
     # Exact contest metadata enriches venue text, not model home/neutral status.
-    from d2_game_venues import enrich as enrich_ncaa_game_venues
+    from d2_game_venues import enrich as enrich_ncaa_game_venues, place as named_game_venue
     venue_seed_file=DATA/"d2-game-venue-evidence-2026-27.json"
     venue_seed=json.loads(venue_seed_file.read_text()) if venue_seed_file.exists() else {}
     venue_coverage=enrich_ncaa_game_venues(
@@ -2062,7 +2062,8 @@ def update(gender, bootstrap=False, live=False):
     official_event_venue_source=load_school_venues(DATA/"d2-official-event-venues-2026-27.json")
     school_venue_coverage["event_specific"]=apply_school_venues(
         gender,list(games.values()),official_event_venue_source)
-    from d2_verified_venue_recovery import apply_verified_venue_batch, load_verified_venue_batch
+    from d2_verified_venue_recovery import (apply_reviewed_site_roles, apply_verified_venue_batch,
+                                            load_verified_venue_batch)
     for label in ("final-box", "broadcast", "school", "reviewed-more"):
         path=DATA/f"d2-{label}-venue-backfill-2026-27.json"
         if path.exists():
@@ -2072,6 +2073,9 @@ def update(gender, bootstrap=False, live=False):
     event_venues=DATA/"d2-tournament-venue-proofs-2026-27.json"
     school_venue_coverage["tournaments"]=patch_tournament_sites(
         gender,games,json.loads(event_venues.read_text()) if event_venues.exists() else {})
+    more_venue_evidence=load_verified_venue_batch(DATA/"d2-reviewed-more-venue-backfill-2026-27.json")
+    school_venue_coverage["verified_role_corrections"]=apply_reviewed_site_roles(
+        gender,list(games.values()),more_venue_evidence)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
@@ -2227,9 +2231,8 @@ def update(gender, bootstrap=False, live=False):
         for ident in (g["away"],g["home"]):
             if ident in schedule_counts:schedule_counts[ident]+=1
     missing_schools=sorted((teams[k]["name"] for k,n in schedule_counts.items() if n==0))
-    arena_present=sum(bool(g.get("venue")) and not any(
-        phrase in str(g.get("venue")).lower()
-        for phrase in ("pending","tba","unknown","to be announced")) for g in allgames)
+    # Match whole placeholder words, not the "tba" inside "Basketball".
+    arena_present=sum(bool(named_game_venue(g.get("venue"))) for g in allgames)
     network_present=sum(bool(g.get("network")) and str(g.get("network")).strip().lower()
         not in ("tba","unknown","none") for g in allgames)
     quality["field_coverage"]={

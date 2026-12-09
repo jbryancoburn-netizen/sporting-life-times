@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.d2_verified_schedule_recovery import reconcile_verified_gaps
-from scripts.d2_verified_venue_recovery import apply_verified_venue_batch
+from scripts.d2_verified_venue_recovery import apply_reviewed_site_roles, apply_verified_venue_batch
 
 
 class VenueEvidenceTest(unittest.TestCase):
@@ -69,6 +69,30 @@ class VenueEvidenceTest(unittest.TestCase):
         self.assertEqual(self.apply(dict(self.game, neutral=True)), {"rejected": 1})
         self.row["date_as_posted"] = "2026-11-04"
         self.assertEqual(self.apply(dict(self.game)), {"rejected": 1})
+
+    def test_reviewed_recap_requires_allowed_provider_and_exact_bound_result(self):
+        self.game.update(source_url="https://www.ncaa.com/game/6655544")
+        self.row.update(kind="official_final_recap", published_neutral=False,
+                        fixture_result_url=self.game["source_url"],
+                        source_url="https://wscwildcats.com/news/2026/11/3/reviewed-game.aspx")
+        self.assertEqual(self.apply(dict(self.game)), {"official_final_recap": 1})
+        self.assertEqual(self.apply(dict(self.game, home_score=1)), {"rejected": 1})
+        self.assertEqual(self.apply(dict(self.game, source_url="https://example.com/game/6655544")), {"rejected": 1})
+        self.row["source_url"]="https://example.com/news/fake.aspx"
+        self.assertEqual(self.apply(dict(self.game)), {"rejected": 1})
+
+    def test_reviewed_neutral_needs_independent_exact_game_and_never_fills_a_guessed_arena(self):
+        game=dict(self.game)
+        proof={**self.game, "neutral_evidence_status":"double-explicit",
+               "independent_sources":["https://school.edu/schedule","https://opponent.edu/schedule"]}
+        reg={"season":"2026-27","reviewed_roles":{"men":{game["id"]:proof}}}
+        self.assertEqual(apply_reviewed_site_roles("men",[dict(game, home_score=101)],reg),0)
+        self.assertEqual(apply_reviewed_site_roles("men",[dict(game, conference_game=True)],reg),0)
+        self.assertEqual(apply_reviewed_site_roles("men",[game,dict(game, id="alias")],reg),0)
+        self.assertEqual(apply_reviewed_site_roles("men",[game],reg),1)
+        self.assertTrue(game["neutral"])
+        self.assertNotIn("venue",game)
+        self.assertEqual(game["away_score"],self.game["away_score"])
 
     def test_wrong_opponent_requires_exact_final_with_independent_evidence(self):
         review={**self.game,"actual_home":"missouri-state-d1",
