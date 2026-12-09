@@ -5,20 +5,20 @@
   "status": "PASS — school schedules remain uncertified",
   "men": {
     "gender": "men",
-    "teams": 301,
-    "games": 3931,
-    "verified_elo_finals": 1079,
+    "teams": 304,
+    "games": 3948,
+    "verified_elo_finals": 1088,
     "overdue_eligible_fixtures": [],
     "same_conference_matchups_without_classification": {
-      "CCAA": 61,
-      "CIAA": 133,
+      "CCAA": 58,
+      "CIAA": 111,
       "Carolinas": 5,
-      "ECC": 22,
-      "GLIAC": 18,
+      "ECC": 21,
+      "GLIAC": 17,
       "GLVC": 2,
       "GNAC": 77,
       "LSC": 12,
-      "MEC": 24,
+      "MEC": 21,
       "MIAA": 37,
       "NE-10": 7,
       "NSIC": 8,
@@ -29,21 +29,21 @@
       "SAC": 117
     },
     "dated_game_days": 106,
-    "no_venue": 3205,
-    "no_network": 3801,
-    "no_tipoff": 595,
+    "no_venue": 3015,
+    "no_network": 3818,
+    "no_tipoff": 601,
     "no_source_url": 0,
     "schools_without_a_published_game": 5,
     "eligible_schools_without_a_published_game": 0,
     "excluded_elo_schools_without_a_published_game": 5,
     "school_schedule_recovery": {
       "disclaimer": "These are published ledger entries, not full-school schedule certifications. NCAA scoreboard and university schedules may be incomplete.",
-      "programs_with_published_games": 296,
+      "programs_with_published_games": 299,
       "without_games": 5,
-      "with_1_to_6_games": 1,
+      "with_1_to_6_games": 2,
       "eligible_without_games": 0,
       "excluded_without_games": 5,
-      "eligible_with_1_to_6_games": 0,
+      "eligible_with_1_to_6_games": 1,
       "eligible_zero_game_schools": [],
       "zero_game_schools": [
         {
@@ -113,6 +113,17 @@
           "with_tipoff": 1,
           "with_venue": 0,
           "with_network": 0
+        },
+        {
+          "id": "pr-mayaguez",
+          "name": "University of Puerto Rico, Mayagüez",
+          "conference": "Independent",
+          "membership_pending": false,
+          "published_fixtures": 1,
+          "finals": 0,
+          "with_tipoff": 1,
+          "with_venue": 1,
+          "with_network": 0
         }
       ],
       "conference_gaps": {
@@ -165,7 +176,7 @@
           "programs": 12,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 297,
+          "fixture_appearances": 301,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -183,7 +194,7 @@
           "programs": 11,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 291,
+          "fixture_appearances": 293,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -214,6 +225,15 @@
           "eligible_without_games": 0,
           "excluded_without_games": 2,
           "eligible_with_1_to_6_games": 0
+        },
+        "Independent": {
+          "programs": 3,
+          "without_games": 0,
+          "with_1_to_6_games": 1,
+          "fixture_appearances": 17,
+          "eligible_without_games": 0,
+          "excluded_without_games": 0,
+          "eligible_with_1_to_6_games": 1
         },
         "Independent [ b ]": {
           "programs": 1,
@@ -327,7 +347,7 @@
           "programs": 11,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 282,
+          "fixture_appearances": 293,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -337,12 +357,12 @@
     "full_school_schedule_certification": {
       "milestone": "Every eligible 2026-27 NCAA Division II school independently full-season certified",
       "completion_rule": "Only a complete reviewed official fixture snapshot, an independent corroborating university/conference source, documented non-DII exclusions and zero ledger discrepancies can certify a school. Game count NEVER certifies.",
-      "eligible_schools": 294,
+      "eligible_schools": 297,
       "certified_schools": 0,
-      "uncertified_schools": 294,
+      "uncertified_schools": 297,
       "excluded_membership_schools": 7,
       "eligible_with_saved_official_snapshots": 30,
-      "eligible_without_saved_official_snapshots": 264,
+      "eligible_without_saved_official_snapshots": 267,
       "eligible_with_auto_captured_unreviewed_dates": 16,
       "auto_capture_certification_policy": "Live grid date captures are partial source evidence only; never school-season certifications or independent checks.",
       "unresolved_official_source_games": 1,
@@ -354,7 +374,7 @@
       "stage_counts": {
         "COMPLETE_SEASON_ATTESTATION_REQUIRED": 4,
         "MEMBERSHIP_EXCLUDED": 7,
-        "OFFICIAL_FULL_CALENDAR_REQUIRED": 264,
+        "OFFICIAL_FULL_CALENDAR_REQUIRED": 267,
         "PARTIAL_SOURCE_CAPTURE": 16,
         "SOURCE_LEDGER_RECONCILIATION": 10
       },
@@ -1067,7 +1087,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 25,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -1083,7 +1103,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 25,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -1360,7 +1380,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 22,
+          "published_games": 25,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -1376,7 +1396,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 22,
+          "published_games_not_in_source_snapshot": 25,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -1391,16 +1411,16 @@
               "opponent_id": "saint-leo"
             },
             {
+              "date": "2026-11-25",
+              "opponent_id": "pr-rio-piedras"
+            },
+            {
               "date": "2026-12-02",
               "opponent_id": "lynn"
             },
             {
               "date": "2026-12-05",
               "opponent_id": "embry-riddle"
-            },
-            {
-              "date": "2026-12-12",
-              "opponent_id": "palm-beach-atlantic"
             }
           ],
           "attestation_errors": [],
@@ -4706,7 +4726,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 26,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -4722,7 +4742,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 26,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -4741,12 +4761,12 @@
               "opponent_id": "embry-riddle"
             },
             {
-              "date": "2026-11-28",
-              "opponent_id": "bemidji-state"
+              "date": "2026-11-27",
+              "opponent_id": "pr-bayamon"
             },
             {
-              "date": "2026-12-02",
-              "opponent_id": "florida-tech"
+              "date": "2026-11-28",
+              "opponent_id": "bemidji-state"
             }
           ],
           "attestation_errors": [],
@@ -4911,7 +4931,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 25,
+          "published_games": 28,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -4927,7 +4947,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 25,
+          "published_games_not_in_source_snapshot": 28,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -4950,8 +4970,8 @@
               "opponent_id": "eckerd"
             },
             {
-              "date": "2026-11-28",
-              "opponent_id": "valdosta-state"
+              "date": "2026-11-23",
+              "opponent_id": "pr-rio-piedras"
             }
           ],
           "attestation_errors": [],
@@ -8168,7 +8188,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 25,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -8184,7 +8204,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 25,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -8203,12 +8223,12 @@
               "opponent_id": "florida-tech"
             },
             {
-              "date": "2026-11-28",
-              "opponent_id": "mississippi-christian"
+              "date": "2026-11-27",
+              "opponent_id": "pr-rio-piedras"
             },
             {
-              "date": "2026-12-02",
-              "opponent_id": "barry"
+              "date": "2026-11-28",
+              "opponent_id": "mississippi-christian"
             }
           ],
           "attestation_errors": [],
@@ -10856,7 +10876,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 24,
+          "published_games": 25,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -10872,7 +10892,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 24,
+          "published_games_not_in_source_snapshot": 25,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -10895,8 +10915,8 @@
               "opponent_id": "mississippi-christian"
             },
             {
-              "date": "2026-12-02",
-              "opponent_id": "embry-riddle"
+              "date": "2026-11-28",
+              "opponent_id": "pr-rio-piedras"
             }
           ],
           "attestation_errors": [],
@@ -11651,7 +11671,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 25,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -11667,7 +11687,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 25,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -11682,16 +11702,16 @@
               "opponent_id": "fort-valley-state"
             },
             {
+              "date": "2026-11-23",
+              "opponent_id": "pr-bayamon"
+            },
+            {
               "date": "2026-12-02",
               "opponent_id": "tampa"
             },
             {
               "date": "2026-12-05",
               "opponent_id": "eckerd"
-            },
-            {
-              "date": "2026-12-12",
-              "opponent_id": "saint-leo"
             }
           ],
           "attestation_errors": [],
@@ -13661,7 +13681,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 29,
+          "published_games": 30,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -13677,7 +13697,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 29,
+          "published_games_not_in_source_snapshot": 30,
           "outside_snapshot_examples": [
             {
               "date": "2026-10-30",
@@ -14564,6 +14584,145 @@
           "next_action": "Find and independently verify the school's full official 2026-27 calendar, including non-DII games."
         },
         {
+          "id": "pr-bayamon",
+          "name": "University of Puerto Rico, Bayamón",
+          "conference": "Independent",
+          "eligible": true,
+          "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
+          "certified": false,
+          "published_games": 8,
+          "official_source_urls": [],
+          "official_snapshot_count": 0,
+          "live_source_rows_persisted": false,
+          "explicitly_partial_source": false,
+          "official_source_rows": 0,
+          "eligible_source_games": 0,
+          "matched_source_games": 0,
+          "unidentified_or_other_division_rows": 0,
+          "other_division_source_examples": [],
+          "unresolved_tournament_placeholders": 0,
+          "tournament_placeholder_examples": [],
+          "missing_source_games_count": 0,
+          "missing_source_games": [],
+          "role_conflicts": 0,
+          "tipoff_disagreements": 0,
+          "published_games_not_in_source_snapshot": 8,
+          "outside_snapshot_examples": [
+            {
+              "date": "2026-11-14",
+              "opponent_id": "walsh"
+            },
+            {
+              "date": "2026-11-23",
+              "opponent_id": "rollins"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent_id": "eckerd"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent_id": "tampa"
+            },
+            {
+              "date": "2026-12-16",
+              "opponent_id": "embry-riddle"
+            },
+            {
+              "date": "2026-12-17",
+              "opponent_id": "wayne-state-mi"
+            }
+          ],
+          "attestation_errors": [],
+          "next_action": "Find and independently verify the school's full official 2026-27 calendar, including non-DII games."
+        },
+        {
+          "id": "pr-mayaguez",
+          "name": "University of Puerto Rico, Mayagüez",
+          "conference": "Independent",
+          "eligible": true,
+          "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
+          "certified": false,
+          "published_games": 1,
+          "official_source_urls": [],
+          "official_snapshot_count": 0,
+          "live_source_rows_persisted": false,
+          "explicitly_partial_source": false,
+          "official_source_rows": 0,
+          "eligible_source_games": 0,
+          "matched_source_games": 0,
+          "unidentified_or_other_division_rows": 0,
+          "other_division_source_examples": [],
+          "unresolved_tournament_placeholders": 0,
+          "tournament_placeholder_examples": [],
+          "missing_source_games_count": 0,
+          "missing_source_games": [],
+          "role_conflicts": 0,
+          "tipoff_disagreements": 0,
+          "published_games_not_in_source_snapshot": 1,
+          "outside_snapshot_examples": [
+            {
+              "date": "2026-12-16",
+              "opponent_id": "wayne-state-mi"
+            }
+          ],
+          "attestation_errors": [],
+          "next_action": "Find and independently verify the school's full official 2026-27 calendar, including non-DII games."
+        },
+        {
+          "id": "pr-rio-piedras",
+          "name": "University of Puerto Rico, Río Piedras",
+          "conference": "Independent",
+          "eligible": true,
+          "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
+          "certified": false,
+          "published_games": 8,
+          "official_source_urls": [],
+          "official_snapshot_count": 0,
+          "live_source_rows_persisted": false,
+          "explicitly_partial_source": false,
+          "official_source_rows": 0,
+          "eligible_source_games": 0,
+          "matched_source_games": 0,
+          "unidentified_or_other_division_rows": 0,
+          "other_division_source_examples": [],
+          "unresolved_tournament_placeholders": 0,
+          "tournament_placeholder_examples": [],
+          "missing_source_games_count": 0,
+          "missing_source_games": [],
+          "role_conflicts": 0,
+          "tipoff_disagreements": 0,
+          "published_games_not_in_source_snapshot": 8,
+          "outside_snapshot_examples": [
+            {
+              "date": "2026-11-13",
+              "opponent_id": "walsh"
+            },
+            {
+              "date": "2026-11-23",
+              "opponent_id": "embry-riddle"
+            },
+            {
+              "date": "2026-11-25",
+              "opponent_id": "barry"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent_id": "lynn"
+            },
+            {
+              "date": "2026-11-28",
+              "opponent_id": "palm-beach-atlantic"
+            },
+            {
+              "date": "2026-12-15",
+              "opponent_id": "embry-riddle"
+            }
+          ],
+          "attestation_errors": [],
+          "next_action": "Find and independently verify the school's full official 2026-27 calendar, including non-DII games."
+        },
+        {
           "id": "university-of-texas-at-dallas",
           "name": "University of Texas at Dallas",
           "conference": "LSC",
@@ -15093,7 +15252,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 21,
+          "published_games": 23,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -15109,11 +15268,19 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 21,
+          "published_games_not_in_source_snapshot": 23,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
               "opponent_id": "wayne-state-mi"
+            },
+            {
+              "date": "2026-11-13",
+              "opponent_id": "pr-rio-piedras"
+            },
+            {
+              "date": "2026-11-14",
+              "opponent_id": "pr-bayamon"
             },
             {
               "date": "2026-12-03",
@@ -15126,14 +15293,6 @@
             {
               "date": "2026-12-12",
               "opponent_id": "lake-erie"
-            },
-            {
-              "date": "2026-12-31",
-              "opponent_id": "cedarville"
-            },
-            {
-              "date": "2027-01-02",
-              "opponent_id": "ashland"
             }
           ],
           "attestation_errors": [],
@@ -15199,7 +15358,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 24,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -15215,7 +15374,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 24,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -16400,6 +16559,8 @@
       "NCAA scoreboard": 1252,
       "NE10 2026-27 official reciprocal school calendars": 67,
       "NSIC 2026-27 reciprocal official school calendars": 132,
+      "Official NCAA and school athletics": 15,
+      "Official reciprocal university and conference schedule": 2,
       "Official university 2026-27 school schedule": 344,
       "PBC 2026-27 reciprocal official university calendars": 109,
       "PSAC 2026-27 reciprocal official school schedules": 170,
@@ -16686,33 +16847,33 @@
   "women": {
     "gender": "women",
     "teams": 299,
-    "games": 3978,
-    "verified_elo_finals": 1117,
+    "games": 3977,
+    "verified_elo_finals": 1116,
     "overdue_eligible_fixtures": [],
     "same_conference_matchups_without_classification": {
       "California Collegiate Athletic Association": 140,
       "Central Atlantic Collegiate Conference": 1,
-      "Central Intercollegiate Athletic Association": 131,
+      "Central Intercollegiate Athletic Association": 108,
       "Conference Carolinas": 101,
-      "East Coast Conference": 61,
+      "East Coast Conference": 60,
       "Great American Conference": 3,
       "Great Midwest Athletic Conference": 5,
       "Great Northwest Athletic Conference": 79,
       "Lone Star Conference": 153,
-      "Mid-America Intercollegiate Athletics Association": 104,
-      "Mountain East Conference": 132,
+      "Mid-America Intercollegiate Athletics Association": 98,
+      "Mountain East Conference": 120,
       "Northeast 10 Conference": 5,
       "Northern Sun Intercollegiate Conference": 4,
       "Pacific West Conference": 1,
-      "Peach Belt Conference": 81,
+      "Peach Belt Conference": 78,
       "Pennsylvania State Athletic Conference": 1,
       "Rocky Mountain Athletic Conference": 3,
       "South Atlantic Conference": 119,
       "Southern Intercol. Ath. Conf.": 6
     },
     "dated_game_days": 103,
-    "no_venue": 3546,
-    "no_network": 3810,
+    "no_venue": 3343,
+    "no_network": 3809,
     "no_tipoff": 217,
     "no_source_url": 0,
     "schools_without_a_published_game": 1,
@@ -16827,7 +16988,7 @@
           "programs": 10,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 261,
+          "fixture_appearances": 260,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -16854,7 +17015,7 @@
           "programs": 18,
           "without_games": 1,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 467,
+          "fixture_appearances": 466,
           "eligible_without_games": 0,
           "excluded_without_games": 1,
           "eligible_with_1_to_6_games": 0
@@ -16983,7 +17144,7 @@
       "unresolved_official_source_games": 2,
       "role_conflicts": 0,
       "tipoff_disagreements": 7,
-      "outside_source_snapshot_games": 211,
+      "outside_source_snapshot_games": 210,
       "unclassified_other_division_source_rows": 38,
       "unresolved_tournament_placeholders": 1,
       "stage_counts": {
@@ -19107,7 +19268,7 @@
           "eligible": true,
           "status": "SOURCE_LEDGER_RECONCILIATION",
           "certified": false,
-          "published_games": 29,
+          "published_games": 28,
           "official_source_urls": [
             "https://wildcatsports.com/sports/womens-basketball/schedule/2026-27"
           ],
@@ -19151,12 +19312,8 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 2,
-          "published_games_not_in_source_snapshot": 5,
+          "published_games_not_in_source_snapshot": 4,
           "outside_snapshot_examples": [
-            {
-              "date": "2026-10-30",
-              "opponent_id": "the-university-of-texas-at-tyler"
-            },
             {
               "date": "2026-11-01",
               "opponent_id": "the-university-of-texas-at-tyler"
@@ -28946,7 +29103,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 30,
+          "published_games": 29,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -28962,12 +29119,8 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 30,
+          "published_games_not_in_source_snapshot": 29,
           "outside_snapshot_examples": [
-            {
-              "date": "2026-10-30",
-              "opponent_id": "central-washington-university"
-            },
             {
               "date": "2026-10-30",
               "opponent_id": "montana-state-university-billings"
@@ -28987,6 +29140,10 @@
             {
               "date": "2026-11-14",
               "opponent_id": "colorado-state-university-pueblo"
+            },
+            {
+              "date": "2026-11-27",
+              "opponent_id": "fort-lewis-college"
             }
           ],
           "attestation_errors": [],
@@ -32926,7 +33083,7 @@
       "GMAC 2026-27 reciprocal official school calendars": 3,
       "Gulf South Conference member schedules (reciprocal)": 41,
       "MIAA 2026-27 two-university official schedules": 46,
-      "NCAA scoreboard": 3279,
+      "NCAA scoreboard": 3278,
       "NE10 2026-27 official reciprocal school calendars": 21,
       "NSIC 2026-27 reciprocal official school calendars": 79,
       "Official university 2026-27 school schedule": 130,
