@@ -45,15 +45,36 @@ def extract(html, gender, owner, url, by_org, exact, today):
                 source_url=url,owner_org_id=owner))
     return out
 
-def reconcile(rows):
+def reconcile(rows, fixture_evidence=()):
+    verified_sites=defaultdict(set)
+    for f in fixture_evidence:
+        if f.get('source_verification') not in ('reciprocal','single_official_conference') or f.get('neutral_home_designation_unconfirmed') or f.get('neutral') not in (True,False): continue
+        a,h=f.get('away_org_id'),f.get('home_org_id')
+        if not isinstance(a,int) or not isinstance(h,int) or a==h: continue
+        if f['neutral']: a,h=sorted((a,h))
+        verified_sites[(f['date'],*sorted((a,h)))].add((a,h,f['neutral']))
     groups=defaultdict(list)
     for r in rows: groups[(r["date"],*sorted((r["away_org_id"],r["home_org_id"])))].append(r)
     finals,conflicts=[],[]
     for key, items in sorted(groups.items()):
         signatures={(r["away_org_id"],r["home_org_id"],r["away_score"],r["home_score"],r["neutral"]) for r in items}
+        resolution=None
         if len(signatures)!=1:
-            conflicts.append(dict(key=key,evidence=items));continue
-        r=dict(items[0]);r["sources"]=sorted({x["source_url"] for x in items})
+            # Resolve site-only disagreements using previously independently
+            # verified fixture evidence, provided all scores agree by school.
+            scores={tuple(sorted(((r['away_org_id'],r['away_score']),(r['home_org_id'],r['home_score'])))) for r in items}
+            sites=verified_sites.get(key,set())
+            if len(scores)==1 and len(sites)==1 and len({r['owner_org_id'] for r in items})>=2:
+                a,h,neutral=next(iter(sites))
+                score=dict(next(iter(scores)))
+                r=dict(items[0],away_org_id=a,home_org_id=h,neutral=neutral,away_score=score[a],home_score=score[h],venue="",venue_location="")
+                resolution="site resolved by independently verified official fixture; reciprocal school scores agree"
+            else:
+                conflicts.append(dict(key=key,evidence=items,reason="score disagreement" if len(scores)>1 else "site evidence insufficient or contradictory"));continue
+        else:
+            r=dict(items[0])
+        if resolution: r["resolution"]=resolution
+        r["sources"]=sorted({x["source_url"] for x in items})
         r["independent_school_count"]=len({x["owner_org_id"] for x in items})
         finals.append(r)
     return finals,conflicts
@@ -88,7 +109,10 @@ def main():
         history=previous.get('superseded_observations',[])+[r for r in old if observation_key(r) in refreshed and r not in rows]
         all_rows=[r for r in old if observation_key(r) not in refreshed]+rows
         unique={json.dumps(r,sort_keys=True):r for r in all_rows}
-        finals,conflicts=reconcile(unique.values())
+        fixture_path=DATA/f'd3-{gender}-official-fixtures-2026-27.json'
+        fixture_data=json.loads(fixture_path.read_text()) if fixture_path.exists() else {}
+        fixture_evidence=fixture_data.get('fixtures',[]) if fixture_data.get('gender')==gender and fixture_data.get('season')=='2026-27' else []
+        finals,conflicts=reconcile(unique.values(),fixture_evidence)
         result=dict(division="d3",gender=gender,season="2026-27",as_of=today,
             observations=list(unique.values()),superseded_observations=list({json.dumps(r,sort_keys=True):r for r in history}.values()),finals=finals,conflicts=conflicts,
             program_audit=[dict(org_id=o,new_results=len(g),error=e) for o,g,e in checks],
