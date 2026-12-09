@@ -4,11 +4,11 @@
  function estimate({status,away,home,prior,possession,women}){
   if(!Number.isFinite(away)||!Number.isFinite(home)||away<0||home<0)return null;
   const text=String(status||'');
-  const clock=text.match(/\b(\d{1,2}):(\d{2})(?:\.\d+)?\b/);
+  const clock=text.match(/\b(\d{1,2}):(\d{2})(\.\d+)?\b/);
   const regulation=women?4:2, length=2400/regulation;
   const period=Number(text.match(/\b([1-4])(?:st|nd|rd|th)\b/i)?.[1]);
   const overtime=/\b(?:\d*OT|OVERTIME)\b/i.test(text);
-  const clockSeconds=clock?Number(clock[1])*60+Number(clock[2]):null;
+  const clockSeconds=clock?Number(clock[1])*60+Number(clock[2])+Number(clock[3]||0):null;
   const halftime=/\bHALFTIME\b/i.test(text);
   if(!halftime&&(clockSeconds===null||Number(clock[2])>=60||
      (overtime?clockSeconds>300:!period||period>regulation||clockSeconds>length)))return null;
@@ -25,6 +25,32 @@
   const home=Math.max(1,Math.min(999,Math.round(p*1000)));
   return {home:(home/10).toFixed(1),away:((1000-home)/10).toFixed(1)};
  };
+ const modelId='slt-retro-score-clock-possession-v1';
+ const sideFor=value=>value==='away'||value==='home'?value:null;
+ // Quantize each counterfactual through the scorebug display rule. Deltas
+ // therefore telescope in displayed tenths, not just at full precision.
+ function displayedTenths(snapshot,prior,women,focus,possession){
+  const p=estimate({...snapshot,prior,women,possession});
+  const formatted=percentages(p);
+  return formatted?Math.round(Number(formatted[focus])*10):null;
+ }
+ function attribution(before,after,{prior,women,focus='home'}={}){
+  if(!before||!after||!sideFor(focus))return null;
+  const beforePossession=sideFor(before.possession),afterPossession=sideFor(after.possession);
+  const priorNeutral=displayedTenths(before,prior,women,focus,null);
+  const currentClock=displayedTenths({...before,status:after.status},prior,women,focus,null);
+  const currentNeutral=displayedTenths(after,prior,women,focus,null);
+  const priorActual=displayedTenths(before,prior,women,focus,beforePossession);
+  const currentActual=displayedTenths(after,prior,women,focus,afterPossession);
+  if([priorNeutral,currentClock,currentNeutral,priorActual,currentActual].some(p=>p===null))return null;
+  return {prior:priorActual/10,after:currentActual/10,score:(currentNeutral-currentClock)/10,
+   clockChange:(currentClock-priorNeutral)/10,
+   possession:beforePossession||afterPossession?((currentActual-currentNeutral)-(priorActual-priorNeutral))/10:null,
+   total:(currentActual-priorActual)/10,
+   possessionKnown:Boolean(afterPossession),
+   possessionReason:afterPossession?(after.possessionReason||'Confirmed possession'):
+    beforePossession?'Previous verified possession adjustment expired; current possession is unknown.':null};
+ }
  const clockSeconds=value=>{
   const m=String(value||'').match(/^(\d{1,2}):(\d{2})(\.\d+)?$/);
   return m&&+m[2]<60?+m[1]*60 + +m[2] + +(m[3]||0):null;
@@ -49,6 +75,32 @@
  };
  const nonlive=/halftime|half\s*time|intermission|suspend|delay|cancel|postpon|\bfinal\b/i;
  const eventLifetime=45000;
+ const timeoutLifetime=75000;
+ const timeoutTypes=new Map([['578','regulartimeout'],['579','shorttimeout'],['580','officialtvtimeout']]);
+ const typeKey=play=>String(play?.type?.text??'').replace(/[^a-z]/gi,'').toLowerCase();
+ function verifiedTimeout(plays,clock,awayScore,homeScore,awayId,homeId,now){
+  if(!Number.isFinite(clock)||clock<=0)return null;
+  for(let i=plays.length-1;i>=0;i--){
+   const play=plays[i];
+   if(clockSeconds(play.clock?.displayValue)!==clock||score(play.awayScore)!==awayScore||
+      score(play.homeScore)!==homeScore||play.scoringPlay===true)return null;
+   const kind=typeKey(play),type=String(play.type?.id||''),label=String(play.text||'').trim();
+   if(timeoutTypes.get(type)===kind){
+    const wall=Date.parse(play.wallclock||'');
+    const charged=String(play.team?.id||'');
+    if((Number.isFinite(wall)&&(wall>now+10000||now-wall>timeoutLifetime))||
+       !/^(?:.+ )?timeout[.!]?$/i.test(label)||
+       (type!=='580'&&charged!==awayId&&charged!==homeId))return null;
+    if(!plays[i-1]||score(plays[i-1].awayScore)!==awayScore||score(plays[i-1].homeScore)!==homeScore)return null;
+    return {playId:String(play.id),wall:Number.isFinite(wall)?wall:null,kind:type==='580'?'media':'team'};
+   }
+   // A verified lineup change at the same stopped clock is still the same
+   // timeout. Buckets, fouls, misses, turnovers and advancing time end it.
+   if(kind!=='substitution'||!/^.+ subbing (?:in|out) for .+$/i.test(label))return null;
+  }
+  return null;
+ }
+
  // A summary is only a candidate for the identical live game. Its header and
  // ending play must agree on scores; a stale or revised feed has no possession claim.
  function playState(raw,g,women,now=Date.now()){
@@ -97,20 +149,34 @@
   const label=period>regulation?(period-regulation)+'OT':['','1st','2nd','3rd','4th'][period];
   return {gameId:id,day:g.day,awayId:aId,homeId:hId,away:a,home:h,status:status.displayClock+' - '+label,
    progress,sequence:Number(last.sequenceNumber),wall,playId:String(last.id),
+   observedAt:now,recentPredecessors:current.slice(-13,-1).map(play=>String(play.id)),
+   timeout:verifiedTimeout(current,clock,a,h,aId,hId,now),
    action:fresh?(turnover?'turnover':basket?'basket':null):null,
    possession:fresh&&turnover?(team===aId?'home':'away'):null,
    text:fresh&&(turnover||basket)?String(last.text||last.shortDescription||'').trim().slice(0,180):''};
  }
  // Monotonic within a single event and edition. Repeated source packets cannot
  // retrigger an action and the board is never rewound to an earlier score/clock.
- function acceptPlay(old,next){
+ function acceptPlay(old,next,now=Date.now()){
   if(!next)return old||null;
-  if(!old)return next;
-  if(old.gameId!==next.gameId||old.day!==next.day||old.awayId!==next.awayId||old.homeId!==next.homeId||
-     next.away<old.away||next.home<old.home||next.progress<old.progress)return old;
-  if(next.progress===old.progress&&next.away===old.away&&next.home===old.home){
-   if(next.playId===old.playId||!Number.isFinite(next.wall)||
-      Number.isFinite(old.wall)&&next.wall<=old.wall)return old;
+  if(old&&(old.gameId!==next.gameId||old.day!==next.day||old.awayId!==next.awayId||old.homeId!==next.homeId||
+     next.away<old.away||next.home<old.home||next.progress<old.progress))return old;
+  const follows=Array.isArray(next.recentPredecessors)&&next.recentPredecessors.includes(old?.playId);
+  const sameState=old&&next.progress===old.progress&&next.away===old.away&&next.home===old.home;
+  if(sameState&&(next.playId===old.playId||
+     !follows&&(!Number.isFinite(next.wall)||Number.isFinite(old.wall)&&next.wall<=old.wall)))return old;
+  // A timestamp is often absent on timeout rows. On a fresh, ordered feed,
+  // observing a new explicit timeout after an earlier snapshot bounds its age.
+  // Opening an already stopped feed without such evidence doesn't start a timer.
+  if(Array.isArray(next.recentPredecessors)){
+   const freshPrior=old&&Number.isFinite(old.observedAt)&&now>=old.observedAt&&now-old.observedAt<=20000;
+   const provedAfter=old&&next.playId!==old.playId&&(follows||next.progress>old.progress);
+   let timeout=next.timeout;
+   if(timeout&&!Number.isFinite(timeout.wall)){
+    if(old?.timeout?.playId===timeout.playId&&Number.isFinite(old.timeout.wall))timeout={...timeout,wall:old.timeout.wall};
+    else if(freshPrior&&provedAfter&&old.timeout?.playId!==timeout.playId)timeout={...timeout,wall:old.observedAt};
+   }
+   return timeout===next.timeout?next:{...next,timeout};
   }
   return next;
  }
@@ -122,8 +188,9 @@
   if((ba!==null&&ba>s.away)||(bh!==null&&bh>s.home)||(progress!==null&&progress>s.progress))return g;
   const current=Boolean(s.action&&now-s.wall<=eventLifetime&&s.wall<=now+10000);
   const same=ba===s.away&&bh===s.home&&progress===s.progress;
-  if(same&&!current)return g;
-  return {...g,status:s.status,away:{...g.away,score:s.away},home:{...g.home,score:s.home},
+  const liveTimeout=Boolean(s.timeout&&Number.isFinite(s.timeout.wall)&&now-s.timeout.wall<=timeoutLifetime&&s.timeout.wall<=now+10000);
+  if(same&&!current&&!liveTimeout)return g;
+  return {...g,status:s.status,away:{...g.away,score:s.away},home:{...g.home,score:s.home},liveTimeout,
    possession:current&&s.possession?s.possession:same?g.possession:null,
    retroLivePlay:current?{kind:s.action,text:s.text}:null};
  }
@@ -149,6 +216,6 @@
   const major=new Set([...changes].sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,5));
   return changes.filter((p,i)=>i===0||i===changes.length-1||major.has(p));
  }
- root.SLTRetroLive={estimate,timeline,percentages,playState,acceptPlay,withPlayState};
+ root.SLTRetroLive={estimate,timeline,percentages,playState,acceptPlay,withPlayState,attribution,modelId};
  if(typeof module!=='undefined'&&module.exports)module.exports=root.SLTRetroLive;
 })(typeof window==='undefined'?globalThis:window);

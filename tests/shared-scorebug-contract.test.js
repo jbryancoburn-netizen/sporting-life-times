@@ -30,19 +30,33 @@ test('desktop intelligence preserves row order and hides missing data',()=>{
  assert.ok(html.indexOf('Away &amp; Town')<html.indexOf('Home'));
  assert.doesNotMatch(html,/ledger26-timeouts|ledger26-possession|ledger26-points--upset|ledger26-team-run/);
 });
-test('verified live symbols are conditional and never appear in final or pregame',()=>{
+test('verified live indicators clear at final; only a verified upset retains its outcome rail',()=>{
  const road={...away,name:'Road',abbreviation:'RD',poll:{ap:20},score:61,timeoutsRemaining:2};
  const host={...home,poll:{ap:4},score:58,timeoutsRemaining:1};
- const data={away:road,home:host,possession:'away',momentum:{kind:'run',text:'RD 10–0 RUN'}};
- const live=render({...data,phase:'live'});
- assert.match(live,/ledger26-points--upset/);
+ const data={away:road,home:host,leanLedger:true,possession:'away',momentum:{kind:'run',text:'RD 10–0 RUN'}};
+ const symbols=/ledger26-possession|ledger26-team-run|ledger26-timeouts/;
+ const noPrior=render({...data,phase:'live'});
+ assert.match(noPrior,/data-ledger-upset-tier="none"/); // AP ranks are not a saved probability.
+ assert.doesNotMatch(noPrior,/ledger26-points--upset/);
+ const verified={...data,historicalForecast:{probability:.87}};
+ const live=render({...verified,phase:'live'});
+ assert.match(live,/data-ledger-upset-tier="huge"/);
+ assert.match(live,/ledger26-points--upset[^>]*>61<\/b>/);
+ assert.doesNotMatch(live,/ledger26-points--upset[^>]*>58<\/b>/);
  assert.match(live,/ledger26-possession/);
  assert.match(live,/ledger26-timeouts/);
  assert.equal((live.match(/ledger26-team-run"/g)||[]).length,1);
- const final=render({...data,phase:'final'});
- assert.doesNotMatch(final,/ledger26-possession|ledger26-team-run|ledger26-points--upset|ledger26-timeouts/);
- const upcoming=render({...data,phase:'upcoming',suppressPress:true});
- assert.doesNotMatch(upcoming,/ledger26-possession|ledger26-team-run|ledger26-points--upset|ledger26-timeouts/);
+ const final=render({...verified,phase:'final'});
+ assert.doesNotMatch(final,symbols);
+ assert.match(final,/data-ledger-upset-tier="huge"/);
+ assert.match(final,/RETRO upset: pregame underdog won/);
+ const favoriteFinal=render({...verified,phase:'final',away:{...road,score:57}});
+ assert.match(favoriteFinal,/data-ledger-upset-tier="none"/);
+ assert.doesNotMatch(favoriteFinal,/ledger26-points--upset/);
+ const upcoming=render({...verified,phase:'upcoming',suppressPress:true});
+ assert.doesNotMatch(upcoming,symbols);
+ assert.doesNotMatch(upcoming,/ledger26-points--upset/);
+ assert.match(upcoming,/data-ledger-upset-tier="none"/);
 });
 
 test('mobile rules keep compact live symbols and omit extra labels',()=>{
@@ -122,10 +136,39 @@ test('projected final appears on the closed pregame scorebug with a matching thi
 test('pregame source displays forecast in card, not expanded gamefile',()=>{
  const source=fs.readFileSync(require('node:path').join(__dirname,'..','ncaam-slate.js'),'utf8');
  assert.doesNotMatch(source,/ledger26-projected-detail|projectedDetail/);
- assert(source.includes("g.forecastStatus==='PROVISIONAL'?null"));
- assert(source.includes('insight?.forecastScorePair('));
- assert(source.includes('projectedAwayScore:aligned?.away??null'));
- assert(source.includes('margin:aligned?Math.abs(aligned.displayHomeMargin)'));
+ const vm=require('node:vm');
+ const start=source.indexOf(' const forecast=(()=>{');
+ const end=source.indexOf(' const forecastKey=pregameKey(g);',start);
+ assert.ok(start>=0&&end>start,'Locate the exact forecast passed to the ledger renderer');
+ const program=new vm.Script(source.slice(start,end)+'\nforecast;');
+ const evaluate=(game,{frozen=null,women=false}={})=>{
+  let calls=0;
+  const g={kind:'regular',phase:'upcoming',probability:.72,
+   away:{name:'Away',canonical:'a'},home:{name:'Home',canonical:'h'},...game};
+  const value=program.runInNewContext({g,women,menFrozenForecasts:{},menFrozenPregame:()=>frozen,
+   applyMenFrozenPregame:(item,receipt)=>({...item,projectedHomeMargin:receipt.margin}),
+   insight:{projectedScore:()=>null,forecastScorePair:()=>{calls++;return {away:72,home:78,displayHomeMargin:6};}},
+   scoreCalibration:null,ratings:null,seasonStats:new Map()});
+  return {forecast:value,calls};
+ };
+ const estimated=evaluate({projectedHomeMargin:5.5},{women:true});
+ assert.equal(estimated.calls,1);
+ assert.equal(estimated.forecast.margin,6);
+ assert.equal(estimated.forecast.projectedHomeScore-estimated.forecast.projectedAwayScore,estimated.forecast.margin);
+ const aligned=evaluate({projectedHomeMargin:6},{frozen:{margin:6}});
+ assert.equal(aligned.forecast.margin,6);
+ assert.equal(aligned.forecast.projectedAwayScore,72);
+ assert.equal(aligned.forecast.projectedHomeScore,78);
+ const conflicting=evaluate({projectedHomeMargin:6},{frozen:{margin:5.5}});
+ assert.equal(conflicting.forecast.margin,5.5);
+ assert.equal(conflicting.forecast.projectedAwayScore,null);
+ assert.equal(conflicting.forecast.projectedHomeScore,null);
+ const provisional=evaluate({projectedHomeMargin:5.5,forecastStatus:'PROVISIONAL'});
+ assert.equal(provisional.calls,0);
+ assert.equal(provisional.forecast.projectedAwayScore,null);
+ assert.equal(provisional.forecast.projectedHomeScore,null);
+ assert.equal(evaluate({phase:'live'}).forecast,null);
+ assert.equal(evaluate({phase:'final'}).forecast,null);
  const styles=fs.readFileSync(require('node:path').join(__dirname,'..','cbb-ledger-scorecard.css'),'utf8');
  assert.match(styles,/ledger26-pregame-inline\+\.ledger26-pregame-inline/);
 });

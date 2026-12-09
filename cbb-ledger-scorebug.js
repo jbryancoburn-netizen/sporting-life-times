@@ -365,7 +365,12 @@
    return '<span class="sl-live-entrant" title="'+esc((team?.name||name)+' '+p+'%')+'"><span class="sl-live-entrant-name">'+esc(name)+
     '</span> <b>'+p+'%</b></span>';
   };
-  const headline='<span class="sl-live-clock" title="'+esc(status)+'">'+esc(status)+'</span>';
+  // A matching, fresh provider timeout is verified upstream. A stalled clock
+  // or a generic game-status label alone cannot put TIMEOUT on the scorebug.
+  const timeout=g.phase==='live'&&g.liveTimeout===true&&clock&&period&&
+   !/\b(?:half\s*time|intermission|final|suspended|delayed|canceled|cancelled|postponed|review|disputed)\b/i.test(raw+' '+status)?
+   '<span class="sl-live-timeout" data-retro-timeout title="Timeout reported by the live feed">TIMEOUT</span>':'';
+  const headline='<span class="sl-live-clock" title="'+esc(status)+'">'+esc(status)+'</span>'+timeout;
   if(g.omitUnavailableLiveOdds&&percentage===null)return headline;
   const action=g.retroLivePlay;
   const source=action?.text?'Latest reported play: '+action.text:'Based on the latest reported score and clock';

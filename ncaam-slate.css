@@ -532,6 +532,12 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
  display:block;max-width:44%;min-width:0;overflow:hidden;text-overflow:ellipsis;
  color:#841d2e;background:#fff1f1;border-radius:999px;padding:3px 6px;
 }
+.sl-live-timeout{
+ display:inline-flex;flex:none;align-items:center;border-radius:999px;padding:2px 5px;
+ background:#fff0d8;color:#713b0c;font-size:.86em;font-weight:850;line-height:1.16;
+}
+.sl-broadcast-summary--live:has([data-retro-timeout]) .sl-live-clock{flex:none;max-width:none}
+.sl-broadcast-summary--live:has([data-retro-timeout]) .sl-live-entrant b{flex:none}
 .sl-live-odds,.sl-live-entrant{display:flex;align-items:baseline;gap:3px;min-width:0}
 .sl-live-odds{margin-left:auto;color:#173c34}
 .sl-live-odds>strong{flex:none;color:#49615a}
@@ -541,5 +547,6 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
 @media(max-width:380px){
  .sl-broadcast-summary.sl-broadcast-summary--live{font-size:10px;gap:4px;padding-inline:6px}
  .sl-live-clock{padding-inline:4px}
+ .sl-live-timeout{padding-inline:3px}
  .sl-live-odds,.sl-live-entrant{gap:2px}
 }
