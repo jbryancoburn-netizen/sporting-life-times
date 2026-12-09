@@ -16,12 +16,18 @@ def extract(html, gender, owner, url, by_org, exact, today):
     out = []
     doc = BeautifulSoup(html, "html.parser")
     for table in doc.select("table"):
-        headers = [compact(x.get_text(" ", strip=True)).lower() for x in table.select("thead th")]
-        if not headers or not all(x in headers for x in ("date", "opponent", "result")):
-            continue
-        for tr in table.select("tbody tr"):
+        # Some Sidearm grids use Results, W/L, or a header row outside thead.
+        headers=[]
+        for header_row in table.select("tr"):
+            th=header_row.find_all("th",recursive=False)
+            labels=[compact(x.get_text(" ",strip=True)).lower() for x in th]
+            labels=["result" if x in ("results","score","w/l","result(s)") else "at" if x in ("site","home/away","h/a") else x for x in labels]
+            if all(x in labels for x in ("date","opponent","result")):
+                headers=labels;break
+        if not headers: continue
+        for tr in table.select("tr"):
             cells = [compact(x.get_text(" ", strip=True)) for x in tr.find_all(["td","th"], recursive=False)]
-            if len(cells) != len(headers): continue
+            if len(cells) < len(headers): continue
             row = dict(zip(headers,cells))
             date = calendar_date(row["date"])
             opponent = resolve(row["opponent"],by_org,exact)
@@ -32,7 +38,7 @@ def extract(html, gender, owner, url, by_org, exact, today):
             fixture = accepted.get((date,away,home))
             if not fixture: continue
             # Only explicit W/L followed by the reporting team's score first.
-            match = re.fullmatch(r"([WL])\s*,?\s*(\d{1,3})\s*[-–]\s*(\d{1,3})(?:\s*\((?:\d*OT)\))?",row["result"],re.I)
+            match = re.fullmatch(r"([WL])\s*,?\s*(\d{1,3})\s*[-–—]\s*(\d{1,3})(?:\s*(?:\((?:\d*\s*OT)\)|\d*\s*OT))?(?:\s+Final)?",row["result"],re.I)
             if not match: continue
             outcome, a,b = match.group(1).upper(),int(match.group(2)),int(match.group(3))
             if a==b or (outcome=="W")!=(a>b): continue

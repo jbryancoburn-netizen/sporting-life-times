@@ -69,17 +69,20 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/d3-men-2026-27.json data/d3-women-2026-27.json data/d3-verified-logo-slugs-2026-27.json data/d3-*-first-party-final-evidence-2026-27.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh DIII men's and women's verified NCAA result ledgers"
-          for n in 1 2 3 4; do
+          # Generated snapshots cannot be safely text-merged. On a race,
+          # rebuild from the latest main instead of overwriting newer results.
+          for n in 1 2 3; do
+            git add data/d3-men-2026-27.json data/d3-women-2026-27.json data/d3-verified-logo-slugs-2026-27.json data/d3-*-first-party-final-evidence-2026-27.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh DIII men's and women's verified NCAA result ledgers"
             if git push origin HEAD:main; then exit 0; fi
+            if [ "$n" = 3 ]; then exit 1; fi
             git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "Concurrent DIII data update; preserving existing publication and failing safely."
-              exit 1
-            fi
-            sleep $((n * 2))
+            git reset --hard origin/main
+            node --check scripts/build_d3_basketball.mjs
+            node scripts/build_d3_basketball.mjs --test
+            python3 scripts/recover_d3_first_party_finals.py
+            node scripts/build_d3_basketball.mjs --deep
+            python3 scripts/recover_d3_logo_slugs.py
           done
           exit 1
