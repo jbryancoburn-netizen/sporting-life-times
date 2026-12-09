@@ -139,6 +139,21 @@ def reconcile_verified_gaps(games, evidence):
             continue
         del games[row["id"]]
         counts["unsupported_schedule_rows_quarantined"] += 1
+    for row in evidence.get("false_membership_finals", []):
+        from urllib.parse import urlsplit
+        game=games.get(row["id"])
+        sources=row.get("evidence", [])
+        hosts={urlsplit(u).hostname for u in sources
+               if isinstance(u,str) and u.startswith("https://") and urlsplit(u).hostname}
+        # A separate official team proved the NCAA source mislabeled the opponent.
+        # Only remove this exact verified final; no unsupported outside result is created.
+        if (not game or game.get("status") != "final" or game.get("verified") is not True
+                or str(game.get("ncaa_id") or "") != row["id"] or len(hosts)<2
+                or not row.get("actual_home") or row["actual_home"] == game["home"]
+                or any(game.get(k) != row[k] for k in ("date", "away", "home", "home_score", "away_score"))):
+            continue
+        del games[row["id"]]
+        counts["false_membership_finals_removed"] += 1
     for row in evidence.get("phantom_finals", []):
         wrong, correct = games.get(row["id"]), games.get(row["canonical_id"])
         result_fields=("away","home","away_score","home_score")
