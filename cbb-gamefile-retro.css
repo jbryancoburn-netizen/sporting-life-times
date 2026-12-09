@@ -59,3 +59,13 @@
 .slt-retro-movement-table :is(small,td span){display:block;color:var(--ret-muted)}
 .slt-retro-movement-table tr[hidden]{display:none!important}
 @media(max-width:500px){.slt-retro-move-summary{grid-template-columns:1fr}}
+
+.slt-retro-margin-scale summary{cursor:pointer;font-weight:750;padding-block:3px}
+.slt-retro-margin-scale [data-retro-margin-results]{margin-top:5px;font-size:.875rem}
+.slt-retro-scale-grid{min-width:0;overflow:auto;margin-top:8px}
+.slt-retro-scale-grid table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.slt-retro-scale-grid caption{text-align:left;font-weight:750;padding:3px 0}
+.slt-retro-scale-grid :is(th,td){padding:6px 5px;border-bottom:1px solid #e2e8f0;text-align:left;overflow-wrap:break-word}
+.slt-retro-scale-grid thead th:first-child{width:23%}
+.slt-retro-scale-grid small{display:block;color:var(--ret-muted);font-weight:600}
+.slt-retro-scale-grid [data-retro-pregame-band]{background:#edf4fa}

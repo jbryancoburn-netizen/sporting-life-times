@@ -26,16 +26,16 @@ function indexLedgerAffiliations(payload,gender){
 }
 function ledgerRatingContext(team,hasDI,registered,division){
  if(hasDI)return null;
- if(team?.canonical)return {label:'DI RETRO unavailable',explanation:'No Division I RETRO rating available for this team.'};
+ if(team?.canonical)return {kind:'d1',label:'DI RETRO unavailable',explanation:'No Division I RETRO rating available for this team.'};
  const kind=registered?.kind||division?.division;
  const label=affiliationLabels[kind];
- if(!label)return {label:'Affiliation unverified',explanation:'This opponent is not in the Division I RETRO pool. Its association is not verified.'};
+ if(!label)return {kind:'unknown',label:'Affiliation unverified',explanation:'This opponent is not in the Division I RETRO pool. Its association is not verified.'};
  const short=registered?.conference_short||(division?.conference?.length<21?division.conference:'');
  const league=registered?.conference||division?.conference||'';
  const reason=kind==='d2'?(division?.divisionRetro?'A separate Division II RETRO rating, not a DI rating.':'No published Division II RETRO rating.') :
   kind==='d3'?'Division III RETRO ratings are not shown on the Division I ledger.' :
   'No published RETRO rating for this association.';
- return {label:[label,short].filter(Boolean).join(' · '),explanation:[registered?.name||team?.name,label,league,reason].filter(Boolean).join(' · ')};
+ return {kind,label:[label,short].filter(Boolean).join(' · '),explanation:[registered?.name||team?.name,label,league,reason].filter(Boolean).join(' · ')};
 }
 
 // Only a source-frozen forecast can seed the women's live number. Never
@@ -1471,7 +1471,9 @@ function card(original,featured,opened=false,broadcastOpened=false){
    '</div></details></article>';
 }
 function gamefileRetroMovement(g,request){
- const subject=request?{...g,day:request.day,phase:'final',kind:'regular',status:'',away:{},home:{},retroDailyOnly:true}:women?g:applyMenFrozenPregame(g,menFrozenPregame(g,menFrozenForecasts));
+ const frozen=women?womenArchivedPregame(womenPregameArchive,g):menFrozenPregame(g,menFrozenForecasts);
+ const subject=request?{...g,day:request.day,phase:'final',kind:'regular',status:'',away:{},home:{},retroDailyOnly:true}:
+  {...(women?g:applyMenFrozenPregame(g,frozen)),marginScaleReference:frozen?.margin};
  return window.SLTRetroMovement?.analyse(subject,retroPublished,retroCurrentEvents,retroProvisionalIds,window.MBB_RETRO,women);
 }
 function gamefileRetroMatchup(g){

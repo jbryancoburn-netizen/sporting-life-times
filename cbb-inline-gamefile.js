@@ -507,6 +507,7 @@
      definitions.map(([slug,label])=>'<button type="button" role="tab" data-inline-tab="'+slug+
        '" id="'+key+'-tab-'+slug+'" aria-controls="'+key+'-panel-'+slug+'">'+label+'</button>').join('')+'</nav>';
  }
+ const openMarginScales=new Set();
  function switchTab(node,tab){
    const choice=node.querySelector('[data-inline-tab="'+tab+'"]')?tab:(node.querySelector('[data-inline-tab="retro"]')?'retro':'summary');
    node.querySelectorAll('[data-inline-tab]').forEach(b=>{
@@ -520,7 +521,15 @@
      if(host&&host.dataset.ready!==token){
        // Lazy: full exact season replay is only needed when the reader asks for it.
        host.dataset.ready=token;
-       host.innerHTML=global.SLTRetroMovement?.render(node._gfile?.options?.getMovement?.(request),request)||missing('RETRO movement is unavailable.');
+       const report=node._gfile?.options?.getMovement?.(request);
+       host.innerHTML=global.SLTRetroMovement?.render(report,request)||missing('RETRO movement is unavailable.');
+       if(!request){
+         const key=node.dataset.gfileKey;
+         global.SLTRetroMovement?.bindScale?.(host,report,openMarginScales.has(key),open=>{
+           if(open)openMarginScales.add(key);else openMarginScales.delete(key);
+           if(openMarginScales.size>40)openMarginScales.delete(openMarginScales.values().next().value);
+         });
+       }
        const saved=!request&&movementSearches.get(node.dataset.gfileKey),input=host.querySelector('[data-retro-team-search]');
        if(saved&&input){input.value=saved;filterMovementTeams(input);}
      }
