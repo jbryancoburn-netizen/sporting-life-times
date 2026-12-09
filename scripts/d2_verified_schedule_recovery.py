@@ -186,6 +186,50 @@ def reconcile_verified_gaps(games, evidence):
             continue
         del games[ident]
         counts["officially_deleted_finals_quarantined"] += 1
+    # Exactly two reviewed NCAA schedule rows with reversed hosting. Keep the
+    # original contest key and never apply a schedule-only correction to finals.
+    reviewed = {
+        "6665912": (
+            "2027-01-07", "cal-state-stanislaus", "cal-state-san-bernardino",
+            "Ed & Bertha Fitzpatrick Arena", "Turlock, CA",
+            "https://warriorathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://csusbathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://goccaa.org/schedule.aspx?schedule=5209",
+        ),
+        "6658966": (
+            "2027-01-06", "west-virginia-state-university", "davis-elkins-college",
+            "Walker Convocation Center", "Institute, WV",
+            "https://wvsuyellowjackets.com/sports/womens-basketball/schedule",
+            "https://senatornation.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://mountaineast.org/schedule.aspx?schedule=3725",
+        ),
+    }
+    for ident in evidence.get("reviewed_official_home_swap_ids", []):
+        proof = reviewed.get(ident)
+        game = games.get(ident)
+        if not proof or not game:
+            continue
+        day, wrong_away, wrong_home, arena, city, host, visitor, league = proof
+        if (game.get("id") != ident or game.get("ncaa_id") != ident
+                or game.get("source_url") != f"https://www.ncaa.com/game/{ident}"
+                or game.get("status") != "scheduled" or game.get("neutral")
+                or game.get("away_score") is not None or game.get("home_score") is not None
+                or (game.get("date"), game.get("away"), game.get("home"))
+                    != (day, wrong_away, wrong_home)
+                or game.get("venue")
+                or sum(g.get("date") == day and
+                       {g.get("away"), g.get("home")} == {wrong_away, wrong_home}
+                       for g in games.values()) != 1):
+            continue
+        game.update(away=wrong_home, home=wrong_away, conference_game=True,
+                    conference_game_sources=[host, visitor, league],
+                    venue=f"{arena} · {city}", venue_city=city,
+                    venue_source_url=host, venue_corroboration_url=visitor,
+                    venue_method="Named court and host confirmed by official schedules",
+                    venue_source_role="home",
+                    site_designation="Host verified by both official team or conference schedules",
+                    site_designation_source_urls=[host, visitor, league])
+        counts["reviewed_official_home_swaps_applied"] += 1
     for row in evidence.get("reviewed_home_swaps", []):
         from urllib.parse import urlsplit
         ident = row.get("id")
