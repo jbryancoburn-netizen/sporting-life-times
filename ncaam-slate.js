@@ -935,12 +935,16 @@ function loadDivisionTeams(){
  return Promise.all(['d2','d3'].map(async division=>{
   const data=await fetchJSON('data/'+division+'-'+gender+'-2026-27.json').catch(()=>null);
   if(data?.gender!==gender||data.season!=='2026-27'||data.division!==(division==='d2'?'II':'d3')||!Array.isArray(data.teams))return;
+  const ranked=division==='d2'?data.teams.filter(t=>!t.not_eligible_for_dii_elo&&
+   Number.isFinite(t.elo)&&(t.w||0)+(t.l||0)>0).sort((a,b)=>b.elo-a.elo||b.w-a.w||a.name.localeCompare(b.name)):[];
+  const ranks=new Map(ranked.map((team,index)=>[team.id,index+1]));
   for(const team of data.teams){
    if(!/^[a-z0-9-]+$/.test(team.id)||!team.name)continue;
    const href=division==='d2'?'d2-team.html?gender='+gender+'&team='+team.id:
      'd3-'+(women?'womens':'mens')+'-basketball.html?team='+team.id;
    const key=schoolKey(team.name);
-   const school={href,slug:team.slug,logo:team.schedule_logo,division,conference:team.conference};
+   const school={href,slug:team.slug,logo:team.schedule_logo,division,conference:team.conference,
+     divisionRetro:ranks.has(team.id)?{rank:ranks.get(team.id),elo:team.elo}:null};
    divisionTeams.set(key,divisionTeams.has(key)?null:school);
   }
  }));
@@ -1297,6 +1301,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
      const quad=classified?net?.quadrant(women?'women':'men',rank,g.neutral?'neutral':t===g.away?'home':'away'):null;
      return quad?{quad,rank,asOf:netSnapshot.asOf}:null;
    })(),
+   divisionRetro:lowerDivisionTeam(t)?.divisionRetro,
    conferenceMark:conferenceMark(t),crest:emblem(t,g),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
     retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,teamId:String(q.team_id||t.canonical||''),ratingDay:retroRatingDay,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
    teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,efficiency:g.kind==='exhibition'?null:teamEfficiency(t),
