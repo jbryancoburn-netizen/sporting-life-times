@@ -186,6 +186,39 @@ def reconcile_verified_gaps(games, evidence):
             continue
         del games[ident]
         counts["officially_deleted_finals_quarantined"] += 1
+    for row in evidence.get("reviewed_home_swaps", []):
+        from urllib.parse import urlsplit
+        ident = row.get("id")
+        game = games.get(ident)
+        schedule = [u for u in row.get("conference_schedule_urls", []) if isinstance(u,str)]
+        notice = row.get("school_notice_url") or ""
+        expected = ("date", "away", "home", "away_score", "home_score", "status")
+        if (not game or not re.fullmatch(r"[0-9]+",ident or "") or game.get("conference_game") is not True
+                or game.get("neutral") or game.get("source_url") != f"https://www.ncaa.com/game/{ident}"
+                or not notice.startswith("https://pbasailfish.com/news/2026/11/16/")
+                or len(set(schedule))!=2 or not all((m:=CALENDAR.fullmatch(u)) and
+                    m.group(1)=="sunshinestateconference.com" for u in schedule)
+                or any(row.get(k)!=game.get(k) for k in expected)
+                or (game["status"]=="final" and game.get("verified") is not True)
+                or (game["status"]=="scheduled" and any(game.get(k) is not None for k in ("away_score","home_score")))
+                or game["status"] not in ("final","scheduled")):
+            continue
+        tip = row.get("new_tipoff")
+        if tip and not re.fullmatch(r"[1-9][0-9]?:[0-5][0-9] [AP]M ET",tip):
+            continue
+        game.update(away=game["home"], home=game["away"], away_score=game.get("home_score"),
+                    home_score=game.get("away_score"), venue_city=row["venue_city"],
+                    site_designation="Host changed; verified by the school and both official conference calendars",
+                    site_designation_source_urls=[notice,*schedule])
+        if row.get("venue"):
+            game.update(venue=row["venue"],venue_method="Exact site named in official school relocation notice",
+                        venue_source_url=notice,venue_source_role="home")
+        elif str(game.get("venue") or "").endswith(" · West Palm Beach, FL"):
+            # Do not present the old host’s arena after switching to Tampa.
+            game.update(venue="",venue_source_url=None,venue_method=None)
+        if tip:
+            game.update(start_time=tip,tipoff_source_url=schedule[0])
+        counts["reviewed_home_swaps_applied"] += 1
     return dict(counts)
 
 
