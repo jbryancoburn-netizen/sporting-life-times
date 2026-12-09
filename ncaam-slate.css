@@ -551,10 +551,11 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
  .sl-live-odds,.sl-live-entrant{gap:2px}
 }
 
-/* Outside opponents have an affiliation, not a fake Division I RETRO slot. */
+/* Give the affiliation its own flexible line instead of sharing the ratings grid. */
 #sl-games .ledger26-affiliation{
- display:inline-flex;align-items:center;max-inline-size:100%;min-inline-size:0;
+ display:block;inline-size:fit-content;max-inline-size:100%;
+ margin-block:3px 2px;padding:2px 7px;
  color:#173344;background:#f6f9fa;border:1px solid #b9ccd8;border-radius:999px;
- padding:.16rem .38rem;font-size:.68rem;font-weight:750;line-height:1.12;
- white-space:normal;overflow-wrap:anywhere;text-transform:none;
+ font-size:.72rem;font-weight:750;line-height:1.2;
+ white-space:normal;overflow-wrap:normal;word-break:normal;text-transform:none;
 }

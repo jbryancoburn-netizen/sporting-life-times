@@ -202,6 +202,12 @@
   return '<button type="button" class="'+classes+' ledger26-explain-retro" data-ledger-retro-change="'+esc(id)+
    '" data-retro-rating-day="'+esc(day)+'" aria-label="Explain '+esc(t.name||'team')+' daily RETRO change '+esc(signed)+' Elo and rank on '+esc(day)+'">'+markup+'</button>';
  }
+ // Keep the NCAA rating slots as before; only hide empty ratings for known
+ // outside opponents or those awaiting affiliation verification. Older cached
+ // ledger scripts supply the badge label without the structured kind.
+ const outsideNCAARatings=affiliation=>affiliation?.kind?
+  /^(?:naia|(?:uscaa|nccaa)(?:-di)?|njcaa|outside|unknown)$/.test(affiliation.kind):
+  /^(?:NAIA|(?:USCAA|NCCAA)(?: DI)?|NJCAA|Non-NCAA|Affiliation unverified)(?: · |$)/.test(affiliation?.label||'');
  // Final-game RETRO desk: daily network rating changes are not per-game Elo swings.
  function finalRetroDesk(g){
   const teams=[g.away,g.home];
@@ -210,7 +216,7 @@
   if(!available.length&&!g.showRetroDesk)return '';
   const line=t=>{
    const p=t?.retroSnapshot;
-   if(!p||!Number.isFinite(Number(p.elo)))return g.showRetroDesk?'<span class="ledger26-final-team"><span class="ledger26-final-school">'+esc(t?.name||'School')+'</span> · RETRO —</span>':'';
+   if(!p||!Number.isFinite(Number(p.elo)))return g.showRetroDesk&&!outsideNCAARatings(t?.affiliation)?'<span class="ledger26-final-team"><span class="ledger26-final-school">'+esc(t?.name||'School')+'</span> · RETRO —</span>':'';
    const delta=Number.isFinite(p.dailyChange)?roundedDayDelta(p.dailyChange):null;
    const movement=typeof delta==='number'&&Number.isFinite(delta)?
     '<span class="ledger26-final-delta '+(delta>0?'ledger26-final-up':delta<0?'ledger26-final-down':'')+'">'+
@@ -222,9 +228,11 @@
     (rank?'<small class="ledger26-final-standing"'+(g.showThreeRetroRanks?retroTierAttribute(p.rank):'')+'>'+esc(rank)+'</small>':'')+
     (movement?retroChangeControl(g,t,movement,'ledger26-final-change'):g.showRetroDesk?'<small class="ledger26-final-change" title="Daily change unavailable">—</small>':'')+'</span>';
   };
+  const lines=teams.map(line).filter(Boolean).join('');
+  if(!lines)return '';
   return '<div class="ledger26-final-desk ledger26-final-desk--inline" aria-label="Current RETRO ratings and daily movement">'+
     '<span class="ledger26-final-kicker">RETRO NOW · DAILY CHANGE</span>'+
-    '<div class="ledger26-final-pair">'+teams.map(line).filter(Boolean).join('')+'</div></div>';
+    '<div class="ledger26-final-pair">'+lines+'</div></div>';
  }
 
  // Watermark-only transparent page extraction. The original crest and source
@@ -797,6 +805,7 @@
    const powerRank=Number.isInteger(power?.rank)&&power.rank>0?(power.tied?'T-':'#')+power.rank:'—';
    const powerValue=typeof power?.elo==='number'&&Number.isFinite(power.elo)?power.elo.toFixed(1):'—';
    const affiliation=x.affiliation;
+   const omitUnavailable=g.omitUnavailableRatings||outsideNCAARatings(affiliation);
    const affiliationBadge=affiliation?.label?'<span class="ledger26-affiliation" title="'+esc(affiliation.explanation||affiliation.label)+'">'+esc(affiliation.label)+'</span>':'';
    const context=g.showThreeRetroRanks?'':[x.record||'0–0',affiliation?.label||retro+daily].join(' · ');
    const eff=x.efficiency;
@@ -806,19 +815,19 @@
      const title='RETRO '+(kind==='off'?'offensive':'defensive')+' efficiency · '+(ranked?'National rank #'+rank:'Not ranked')+(measured?' · '+value.toFixed(1)+' points per 100 possessions':'')+(eff?.asOf?' · Current through '+eff.asOf:'');
      return '<span class="ledger26-eff-stat ledger26-eff-'+kind+'"'+(g.showThreeRetroRanks?retroTierAttribute(rank):'')+' title="'+esc(title)+'" aria-label="'+esc(title)+'"><span class="ledger26-eff-label">'+label+'</span><b>'+(ranked?'#'+rank:'—')+'</b><span class="ledger26-eff-value">'+(measured?value.toFixed(1):'—')+'</span></span>';
    };
-   const overallBadge=g.showThreeRetroRanks&&(!g.omitUnavailableRatings||power)?'<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(power?.rank)+' title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
-   const canShow=(rank,value)=>!g.omitUnavailableRatings||Number.isInteger(rank)&&rank>0||Number.isFinite(value);
+   const overallBadge=g.showThreeRetroRanks&&(!omitUnavailable||power)?'<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(power?.rank)+' title="Current overall RETRO national ranking and Elo rating" aria-label="Overall RETRO '+esc(powerRank)+' rating '+esc(powerValue)+'"><span class="ledger26-eff-label">RETRO</span><b>'+esc(powerRank)+'</b><span class="ledger26-eff-value">'+esc(powerValue)+'</span></span>':'';
+   const canShow=(rank,value)=>!omitUnavailable||Number.isInteger(rank)&&rank>0||Number.isFinite(value);
    const off=canShow(eff?.offenseRank,eff?.adjO)?efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off'):'';
    const def=canShow(eff?.defenseRank,eff?.adjD)?efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def'):'';
    const d2=x.divisionRetro;
    const divisionRating=Number.isFinite(d2?.elo)&&Number.isInteger(d2?.rank)&&d2.rank>0;
-   const metrics=affiliationBadge+(divisionRating?
+   const metrics=divisionRating?
     '<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(d2.rank)+
     ' aria-label="Division II RETRO rank '+d2.rank+' rating '+d2.elo.toFixed(1)+'">'+
     '<span class="ledger26-eff-label">DII RETRO</span><b>#'+d2.rank+'</b>'+
-    '<span class="ledger26-eff-value">'+d2.elo.toFixed(1)+'</span></span>':overallBadge+off+def);
+    '<span class="ledger26-eff-value">'+d2.elo.toFixed(1)+'</span></span>':overallBadge+off+def;
    const efficiency=(eff||g.showThreeRetroRanks||divisionRating)&&metrics?'<span class="ledger26-efficiency" role="group" aria-label="'+
-     (divisionRating?'Published Division II RETRO rating':g.omitUnavailableRatings?'Published RETRO ratings':'Current RETRO overall, offensive and defensive national rankings')+'">'+metrics+'</span>':'';
+     (divisionRating?'Published Division II RETRO rating':omitUnavailable?'Published RETRO ratings':'Current RETRO overall, offensive and defensive national rankings')+'">'+metrics+'</span>':'';
    const finalDelta=g.showThreeRetroRanks&&phase==='final'&&(g.leanLedger||!g.showRetroDesk&&g.compactFinal)&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,(g.leanLedger?'Day ':'Daily RETRO ')+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1)+(g.leanLedger?' <span aria-hidden="true">›</span>':''),'ledger26-rating-delta'):'';
 
 
@@ -893,7 +902,7 @@
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
-    '</small>'+efficiency+finalDelta+scout+timeouts+possession+momentum+
+    '</small>'+(g.showThreeRetroRanks?affiliationBadge:'')+efficiency+finalDelta+scout+timeouts+possession+momentum+
     (teamLeads?'<span class="ledger26-team-leads" data-lead-side="'+side+'">'+liveLeadBadges(stats[side])+'</span>':'')+'</span>'+
     '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="'+esc(upsetTitle(phase,upsetResult))+'"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };
