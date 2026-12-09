@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
-const browser = {window:{},document:{readyState:'loading',addEventListener(){}}};
+const browser = {window:{},AbortSignal,document:{readyState:'loading',addEventListener(){}}};
 for(const file of ['cbb-conference-standings.js','cbb-net-resume.js']){
   vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),browser);
 }
@@ -56,6 +56,9 @@ test('a NET refresh moves a completed neutral game and leaves the NCAA totals in
   const refreshed = updated.byTeam.get(game.home_id);
   assert.notEqual(team.records.join(),refreshed.records.join());
   assert.equal(refreshed.records[quadrant('men',swapRank,'neutral')-1],'1-0');
+  assert.equal(refreshed.records[quadrant('men',initialRank,'neutral')-1],'0-0');
+  const visitor = updated.byTeam.get(game.away_id);
+  assert.equal(visitor.records[quadrant('men',refreshed.rank,'neutral')-1],'0-1');
   assert.deepEqual(refreshed.officialRecords,team.officialRecords);
 });
 
@@ -119,4 +122,34 @@ test('renders each quadrant and its record in a single no-wrap badge',async()=>{
   assert.match(css,/\.cbb-net-record button\{white-space:nowrap\}/);
   const ranking=fs.readFileSync(path.join(root,'ncaam-rankings.html'),'utf8');
   assert.match(ranking,/\.cbb-net-badges\.cbb-net-records\{flex-wrap:nowrap\}/);
+});
+
+test('refreshes an open page from both feeds and retains the prior snapshot on fetch failure',async()=>{
+  const net = snapshot('men');
+  const retro = ledger('ncaam');
+  const game = retro.events.find(event=>event.id==='espn:401906764');
+  const initial = build('men',net,{...retro,events:[game]});
+  const oldRank = initial.byTeam.get(game.away_id).rank;
+  const newRank = oldRank<=50 ? 51 : 50;
+  const edition = {...net,as_of:'2026-12-10',rankings:net.rankings.map(row=>({...row,
+    rank:row.rank===oldRank?newRank:row.rank===newRank?oldRank:row.rank}))};
+  let tick;
+  let available = true;
+  browser.setInterval = callback => {tick = callback;};
+  browser.fetch = async (url,options) => {
+    assert.equal(options.cache,'no-store');
+    if(url.includes('retro-primary')&&!available)return {ok:false};
+    return {ok:true,json:async()=>url.includes('retro-primary')?{...retro,events:[game]}:edition};
+  };
+  const updates = [];
+  const api = browser.window.SLTCBBNet;
+  api.watch('men',value=>updates.push(value));
+  await tick();
+  assert.equal(updates.length,1);
+  assert.equal(updates[0].byTeam.get(game.home_id).records[quadrant('men',newRank,'neutral')-1],'1-0');
+  assert.equal(updates[0].byTeam.get(game.home_id).records[quadrant('men',oldRank,'neutral')-1],'0-0');
+  available = false;
+  await tick();
+  assert.equal(updates.length,1);
+  assert.equal(await api.load('men'),updates[0]);
 });

@@ -19,7 +19,7 @@
 }
 .poll-wl strong { font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 </style>
-<link rel="stylesheet" href="cbb-net-resume.css?v=verified-finals-20261209"><script src="cbb-conference-standings.js?v=net-identity-20261207"></script><script src="cbb-net-resume.js?v=verified-finals-20261209"></script>
+<link rel="stylesheet" href="cbb-net-resume.css?v=live-quadrants-20261209"><script src="cbb-conference-standings.js?v=net-identity-20261207"></script><script src="cbb-net-resume.js?v=live-quadrants-20261209"></script>
 <style>
 /* Use the whole card width for NET, not the school-name column beside W–L. */
 #rank-content .rank-scoreline [data-net-resume]{grid-area:net;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;min-width:0}
@@ -42,7 +42,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  const root=document.getElementById('rank-content'),status=document.getElementById('rank-status');
  const compact=()=>{for(const host of root.querySelectorAll('[data-net-resume]')){
  for(const badge of host.querySelectorAll('.cbb-net-badges span')){const label=badge.textContent;const short=label.replace(/^(home|neutral|away) Q([1-4])$/,(_,v,q)=>({home:'H',neutral:'N',away:'A'}[v])+':Q'+q);if(short!==label){badge.setAttribute('aria-label',label);badge.textContent=short;}}
- const note=host.querySelector(':scope > .cbb-net-note');if(note?.textContent.includes('NET through')&&!status.querySelector('[data-net-date]')){const el=document.createElement('span');el.dataset.netDate='';el.textContent=' · '+note.textContent.slice(note.textContent.indexOf('NET through'));status.append(el);}
+ const note=host.querySelector(':scope > .cbb-net-note');
+ const date=note?.textContent.match(/NET through \d{4}-\d{2}-\d{2}/)?.[0];
+ if(date){
+  let stamp=status.querySelector('[data-net-date]');
+  if(!stamp){stamp=document.createElement('span');stamp.dataset.netDate='';status.append(stamp);}
+  if(stamp.textContent!==' · '+date)stamp.textContent=' · '+date;
+ }
  }};
  new MutationObserver(compact).observe(root,{childList:true,subtree:true});compact();
 });
@@ -62,7 +68,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <main><p class="rank-overline">College Basketball / Rankings Desk</p><h1 class="rank-title" id="rank-heading">The National Rankings</h1><p class="rank-intro" id="rank-intro">Published ratings and national polls, with their original source and as-of date.</p>
 <nav class="rank-tabs" id="rank-tabs" aria-label="Choose rankings"><a href="?poll=retro">RETRO</a><a href="?poll=offense">Offense</a><a href="?poll=defense">Defense</a><a href="?poll=midmajor">RETRO Mid-Major Top 25</a><a href="?poll=net">NET</a><a href="?poll=compare">RETRO vs. NET</a><a href="?poll=polls">AP &amp; Coaches</a><a href="?poll=kenpom">Pomeroy</a></nav>
 <div id="rank-status" class="rank-status"></div><div id="retro-sort" class="re-toolbar" hidden style="display:none"></div><div id="rank-content" aria-live="polite">Loading rankings…</div></main><footer class="rank-note">Sporting Life &amp; Times · Data is not substituted across ranking systems. Each ranking keeps its own source and publication date. <a href="cbb-logo-credits.html">Historical logo credits</a>.</footer></div>
-<script src="cbb-conference-marks.js?v=conference-buttons-20261202"></script><script src="cbb-ledger-scorebug.js?v=rank-value-pills-20261203"></script><script src="basketball-desk-layout.js?v=20261119"></script><script src="cbb-ranking-games.js?v=confirmed-tipoff-gamefile-20261207"></script><script src="retro-ranking-explainer.js?v=rank-comparison-20261207"></script><script>
+<script src="cbb-conference-marks.js?v=conference-buttons-20261202"></script><script src="cbb-ledger-scorebug.js?v=rank-value-pills-20261203"></script><script src="basketball-desk-layout.js?v=20261119"></script><script src="cbb-ranking-games.js?v=live-quadrants-20261209"></script><script src="retro-ranking-explainer.js?v=rank-comparison-20261207"></script><script>
 (async()=>{'use strict';const params=new URLSearchParams(location.search),gender=params.get('gender')==='women'?'women':'men';const key=params.get('poll')||'retro',titles={retro:'RETRO Power Rankings',midmajor:'RETRO Mid-Major Top 25',net:'NCAA NET Rankings',polls:'AP & Coaches Top 25',compare:'RETRO vs. NET',kenpom:'Pomeroy Ratings'};if(['offense','defense'].includes(key)){for(const a of document.querySelectorAll('#rank-tabs a')){const u=new URL(a.href);u.searchParams.set('gender',gender);a.href=u.search;if(u.searchParams.get('poll')===key)a.setAttribute('aria-current','page');}return;}const k=['ap','coaches'].includes(key)?'polls':Object.hasOwn(titles,key)?key:'retro';document.title=(gender==='women'?'Women’s ':'Men’s ')+titles[k]+' | Sporting Life & Times';document.getElementById('rank-heading').textContent=(gender==='women'?'Women’s ':'Men’s ')+titles[k];document.body.classList.toggle('rank-retro-edition',k==='retro');const teamColors=['retro','midmajor','net','compare','polls'].includes(k);document.body.classList.toggle('rank-team-colors',teamColors);for(const a of document.querySelectorAll('#rank-tabs a')){const u=new URL(a.href);u.searchParams.set('gender',gender);a.href=u.search;if(u.searchParams.get('poll')===k)a.setAttribute('aria-current','page');}
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
 
@@ -345,9 +351,10 @@ if(k==='retro'&&metrics.length){
 if(k==='retro'&&window.SLTCBBNet){
  const rulesHost=document.createElement('section');
  rulesHost.className='cbb-net-panel';
- rulesHost.append('Quadrant records are calculated locally from classified Division I finals using the latest published NCAA NET ranks.',window.SLTCBBNet.rules(gender));
+ rulesHost.append('Quadrant records are calculated locally from classified Division I finals using the latest published NCAA NET ranks. Records refresh as new verified finals and NET ranks are published.',window.SLTCBBNet.rules(gender));
  rankContent.before(rulesHost);
  void window.SLTCBBNet.render(gender,overall);
+ window.SLTCBBNet.watch(gender,snapshot=>window.SLTCBBNet.render(gender,overall,rankContent,snapshot));
 }
 if(full)window.SLTRankingGames?.attach(rankContent,gender,overall);
 })();
