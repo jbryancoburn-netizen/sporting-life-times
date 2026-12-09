@@ -98,7 +98,22 @@ function formLights(recent) {
  }
  return lights;
 }
-function gameSlips(last, next) {
+function paintQuadrants(group, game, snapshot) {
+ const {gender, teamId, school, opponentId, opponent, venue} = game;
+ const net = window.SLTCBBNet;
+ if (!snapshot || !net) return;
+ const entries = [
+  [school, net.quadrant(gender, snapshot.byTeam.get(opponentId)?.rank, venue)],
+  [opponent, net.quadrant(gender, snapshot.byTeam.get(teamId)?.rank, net.reverse(venue))]
+ ];
+ const labels = entries.filter(([name, q]) => name && q);
+ const signature = JSON.stringify(labels);
+ if (group.dataset.quadrants === signature) return;
+ group.dataset.quadrants = signature;
+ group.replaceChildren(...labels.map(([name, q]) =>
+  element('span', 'cbb-net-game cbb-net-q' + q, 'Q' + q + ' for ' + name)));
+}
+function gameSlips(last, next, snapshot, quadrantGroups) {
  const slips = element('span', 'cbb-ranking-games', '');
  for (const [title, game, empty] of [
   ['Last game', last, 'No final available'],
@@ -118,16 +133,11 @@ function gameSlips(last, next) {
     rank.title = 'Current RETRO rank';
     opponent.append(rank);
    }
-   if (game.teamQuadrant) {
-    const badge = element('span', 'cbb-net-game', 'Q' + game.teamQuadrant + ' for team');
-    badge.title = 'Quadrant for the team on this card';
-    opponent.append(badge);
-   }
-   if (game.opponentQuadrant) {
-    const side = game.venue === 'home' ? 'away team' : 'opponent';
-    const badge = element('span', 'cbb-net-game', 'Q' + game.opponentQuadrant + ' for ' + side);
-    badge.title = 'Quadrant from the opposing team’s perspective';
-    opponent.append(badge);
+   if (quadrantGroups) {
+    const group = element('span', 'cbb-ranking-game__quadrants', '');
+    paintQuadrants(group, game, snapshot);
+    quadrantGroups.set(group, game);
+    opponent.append(group);
    }
    slip.append(opponent);
    const detail = element('span', 'cbb-ranking-game__detail', '');
@@ -156,6 +166,12 @@ function attach(root, gender, retro, directory) {
  const ncaaIds = new Map();
  const net = window.SLTCBBNet;
  const netSnapshot = net?.load(gender,retro);
+ const quadrantGroups = new Map();
+ let currentSnapshot;
+ if (net) net.watch?.(gender, snapshot => {
+  currentSnapshot = snapshot;
+  for (const [group, game] of quadrantGroups) paintQuadrants(group, game, snapshot);
+ });
  const games = new Map();
  const add = (id, game) => {
   if (!games.has(id)) games.set(id, []);
@@ -165,10 +181,10 @@ function attach(root, gender, retro, directory) {
   if (excluded(game) || !scoreValid(game.home_score) || !scoreValid(game.away_score)) return;
   const home = String(game.home_id), away = String(game.away_id);
   add(home, {...game, opponent: game.away_name || names.get(away), opponentId: away,
-   venue: game.site_verified===true?(game.neutral?'neutral':'home'):null, location: 'vs.',
+   venue: game.site_verified===true&&typeof game.neutral==='boolean'?(game.neutral?'neutral':'home'):null, location: 'vs.',
    score: Number(game.home_score), other: Number(game.away_score), completed: true});
   add(away, {...game, opponent: game.home_name || names.get(home), opponentId: home,
-   venue: game.site_verified===true?(game.neutral?'neutral':'away'):null, location: game.neutral ? 'vs.' : 'at',
+   venue: game.site_verified===true&&typeof game.neutral==='boolean'?(game.neutral?'neutral':'away'):null, location: game.neutral ? 'vs.' : 'at',
    score: Number(game.away_score), other: Number(game.home_score), completed: true});
  };
  (retro.events || []).forEach(addFinal);
@@ -230,7 +246,7 @@ function attach(root, gender, retro, directory) {
   });
  }
  async function summarize(id, showForm) {
-  const [calendar,snapshot] = await Promise.all([schoolGames(id),netSnapshot]);
+  const calendar = await schoolGames(id);
   const today = day.format(new Date());
   const fixtures = [...(games.get(id) || []), ...calendar].filter(game =>
    game.opponent && game.date && Number.isFinite(Date.parse(game.date)) &&
@@ -250,9 +266,7 @@ function attach(root, gender, retro, directory) {
    const href = gameId ? ledgerHref(gender,date,gameId) : '';
    return {href,
    location: game.location, opponent: game.opponent, day: dayOf(game.date),
-   venue: game.venue,
-   teamQuadrant: net?.quadrant(gender,snapshot?.byTeam.get(game.opponentId)?.rank,game.venue),
-   opponentQuadrant: net?.quadrant(gender,snapshot?.byTeam.get(id)?.rank,net.reverse(game.venue)),
+   venue: game.venue, gender, teamId: id, school: names.get(id), opponentId: game.opponentId,
    dateLabel: label.format(new Date(date + 'T12:00:00Z'))
    };
   };
@@ -322,9 +336,9 @@ function attach(root, gender, retro, directory) {
  const fill = async node => {
   const id = node.dataset.rankingGames;
   if (!jobs.has(id)) jobs.set(id, summarize(id, node.hasAttribute('data-ranking-form')));
-  const [last, next, recent] = await jobs.get(id);
+  const [[last, next, recent], snapshot] = await Promise.all([jobs.get(id), netSnapshot]);
   if (!node.isConnected) return;
-  node.replaceChildren(gameSlips(last, next));
+  node.replaceChildren(gameSlips(last, next, currentSnapshot || snapshot, net ? quadrantGroups : null));
   const form = recent && node.closest('tr')?.querySelector('[data-recent-results]');
   if (form) form.replaceChildren(formLights(recent));
  };

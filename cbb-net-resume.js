@@ -28,7 +28,7 @@ const aliases={uconn:['Connecticut'],connecticut:['UConn'],usc:['Southern Califo
  umass:['Massachusetts'],penn:['Pennsylvania'],lsuneworleans:['New Orleans']};
 const source=gender=>'https://www.ncaa.com/rankings/basketball-'+gender+'/d1/ncaa-'+gender+'s-basketball-net-rankings';
 const reverse=venue=>({home:'away',away:'home',neutral:'neutral'})[venue];
-const read=async path=>{try{const response=await fetch(path,{cache:'no-store'});return response.ok?await response.json():null;}catch{return null;}};
+const read=async path=>{try{const response=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(15000)});return response.ok?await response.json():null;}catch{return null;}};
 function quadrant(gender,rank,venue){
  const cutoff=limits[gender]?.[venue];
  if(!cutoff||!Number.isInteger(rank)||rank<1)return null;
@@ -111,13 +111,38 @@ function build(gender,net,retro){
  }
  return {byTeam,asOf:net.as_of};
 }
+function readSnapshot(gender,retro){
+ const prefix=gender==='women'?'ncaaw':'ncaam';
+ return Promise.all([read('data/ncaa-net-'+gender+'-'+season+'.json'),
+  retro||read('data/'+prefix+'-'+season+'-retro-primary.json')]).then(([net,ratings])=>build(gender,net,ratings));
+}
 function load(gender,retro){
- if(!memo.has(gender)){
-  const prefix=gender==='women'?'ncaaw':'ncaam';
-  memo.set(gender,Promise.all([read('data/ncaa-net-'+gender+'-'+season+'.json'),
-   retro||read('data/'+prefix+'-'+season+'-retro-primary.json')]).then(([net,ratings])=>build(gender,net,ratings)));
- }
+ if(!memo.has(gender))memo.set(gender,readSnapshot(gender,retro));
  return memo.get(gender);
+}
+const refreshes=new Map();
+async function refresh(gender){
+ if(!refreshes.has(gender)){
+  const pending=readSnapshot(gender).then(snapshot=>{
+   if(!snapshot.asOf||![...snapshot.byTeam.values()].some(team=>team.records))return null;
+   return load(gender).then(current=>{
+    if(current.asOf&&snapshot.asOf<current.asOf)return null;
+    memo.set(gender,Promise.resolve(snapshot));
+    return snapshot;
+   });
+  }).finally(()=>refreshes.delete(gender));
+  refreshes.set(gender,pending);
+ }
+ return refreshes.get(gender);
+}
+function watch(gender,update){
+ const check=async()=>{
+  if(document.hidden)return;
+  const snapshot=await refresh(gender);
+  if(snapshot)update(snapshot);
+ };
+ setInterval(check,120000);
+ document.addEventListener('visibilitychange',check);
 }
 function node(tag,text,className){
  const el=document.createElement(tag);
@@ -194,7 +219,7 @@ function rules(gender){
  const body=table.createTBody();
  for(let i=0;i<4;i++){
   const row=body.insertRow();
-  row.append(node('th','Q'+(i+1)));
+  row.append(node('th','Q'+(i+1),'cbb-net-q'+(i+1)));
   for(const venue of venues){
    const cut=limits[gender][venue],start=i===0?1:cut[i-1]+1;
    row.insertCell().textContent=i===3?start+'+':start+'–'+cut[i];
@@ -205,14 +230,17 @@ function rules(gender){
  details.append(link);
  return details;
 }
-async function render(gender,retro,root=document){
- const hosts=[...root.querySelectorAll('[data-net-resume]:not([data-net-rendered])')];
+async function render(gender,retro,root=document,updated){
+ const hosts=[...root.querySelectorAll(updated?'[data-net-resume]':'[data-net-resume]:not([data-net-rendered])')];
  if(!hosts.length)return;
- const snapshot=await load(gender,retro);
+ const snapshot=updated||await load(gender,retro);
  for(const host of hosts){
-  if(host.dataset.netRendered)continue;
-  host.dataset.netRendered='true';
+  if(!updated&&host.dataset.netRendered)continue;
   const team=snapshot.byTeam.get(host.dataset.netResume);
+  const state=JSON.stringify([snapshot.asOf,team?.rank,team?.records,team?.classified,team?.skipped,team?.through]);
+  if(host.dataset.netRendered===state)continue;
+  if(updated)host.replaceChildren();
+  host.dataset.netRendered=state;
   if(!team){if(host.dataset.netResume)host.append(node('small','NET not available','cbb-net-note'));continue;}
   const isTeamPage=host.id==='team-net-resume';
   const current=records(team,isTeamPage);
@@ -289,7 +317,7 @@ async function teamPage(){
  host.append(rules(gender));
  const link=node('a','Official NCAA NET rankings');link.href=source(gender);host.append(link);
 }
-window.SLTCBBNet={quadrant,reverse,build,load,render,rules};
+window.SLTCBBNet={quadrant,reverse,build,load,watch,render,rules};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',teamPage);
 else teamPage();
 })();
