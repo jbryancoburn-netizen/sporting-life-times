@@ -241,11 +241,18 @@ function rebuild(gender,previous,results,additionalTeams=[]){
       if(org.has(a)&&org.has(h))quarantine.add(date+'|'+[org.get(a).id,org.get(h).id].sort().join('|'));
     }
     for(const f of evidence.finals||[]){
-      if(f.independent_school_count<2||!org.has(f.away_org_id)||!org.has(f.home_org_id)||!validScore(f.away_score)||!validScore(f.home_score)||f.away_score===f.home_score||typeof f.neutral!=='boolean')continue;
+      const reviewed=f.resolution==='reviewed official box score or conference result'&&['official_box_score','official_conference_result'].includes(f.source_type)&&f.review_note&&f.verified_at;
+      if((!reviewed&&f.independent_school_count<2)||!org.has(f.away_org_id)||!org.has(f.home_org_id)||!validScore(f.away_score)||!validScore(f.home_score)||f.away_score===f.home_score||typeof f.neutral!=='boolean')continue;
       const a=org.get(f.away_org_id),h=org.get(f.home_org_id);
       const g={id:gender+'-official-'+f.date+'-'+a.ncaa_org_id+'-'+h.ncaa_org_id,date:f.date,away:a.id,home:h.id,status:'final',away_score:f.away_score,home_score:f.home_score,neutral:f.neutral,venue:f.venue,venue_location:f.venue_location,source_url:f.source_url,official_result_sources:f.sources,elo_eligible:true};
       const matches=list.filter(x=>key(x)===key(g));
       const conflicting=matches.some(x=>x.status==='final'&&(x.away!==g.away||x.home!==g.home||x.away_score!==g.away_score||x.home_score!==g.home_score||x.neutral!==g.neutral));
+      if(reviewed){
+        const old=matches.find(x=>x.status==='final');
+        const corrected={...old,...g,id:old?.id||g.id,result_disputed:false,result_resolution:f.resolution,result_review_note:f.review_note,result_verified_at:f.verified_at,superseded_results:matches.filter(x=>x.status==='final').map(x=>({away:x.away,home:x.home,away_score:x.away_score,home_score:x.home_score,neutral:x.neutral,source_url:x.source_url}))};
+        for(let i=list.length-1;i>=0;i--)if(key(list[i])===key(g))list.splice(i,1);
+        list.push(corrected);quarantine.delete(key(g));continue;
+      }
       if(conflicting){quarantine.add(key(g));continue;}
       if(!matches.some(x=>x.status==='final'))list.push(g);
     }
