@@ -3,7 +3,8 @@ import re
 from datetime import date
 from urllib.parse import urlsplit
 
-DIVISIONS = {"DI","DIII","NAIA","USCAA","NCCAA","NJCAA"}
+# Canadian CCAA is not the NCAA DII California Collegiate Athletic Association.
+DIVISIONS = {"DI","DIII","NAIA","USCAA","NCCAA","NJCAA","CCAA (Canada)"}
 SEASON = "2026-27"
 OPPONENT_ID = re.compile(r"outside-[a-z0-9]+(?:-[a-z0-9]+)*")
 CLOCK = re.compile(r"(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET")

@@ -123,6 +123,29 @@ def exact(game, row, gender):
                             and dated_schedule(secure_url(row.get("school_schedule_url")),gender))
         if not (dated_schedule(url, gender) or college_calendar):
             return None
+    elif kind == "official_nmu_doubleheader_ticket":
+        school = "northern-michigan" if gender == "men" else "northern-michigan-university"
+        permitted_pairs = {
+            "2027-01-07": ("michigan-tech", "michigan-technological-university"),
+            "2027-01-16": ("saginaw-valley-state", "saginaw-valley-state-university"),
+            "2027-01-28": ("ferris-state", "ferris-state-university"),
+            "2027-02-11": ("grand-valley-state", "grand-valley-state-university"),
+            "2027-02-13": ("purdue-northwest", "purdue-university-northwest"),
+            "2027-02-25": ("parkside-wisconsin-parkside", "university-of-wisconsin-parkside"),
+            "2027-02-27": ("roosevelt", "roosevelt-university"),
+        }
+        edition_pair = permitted_pairs.get(game["date"])
+        if (not edition_pair or game["away"] != edition_pair[0 if gender == "men" else 1]
+                or not url or url.hostname != "nmu.universitytickets.com"
+                or url.path != "/w/packages/PackageDetail.aspx" or url.query != "PackageNewID=204" or url.fragment
+                or row.get("source_school") != school or row.get("source_role") != "home"
+                or row.get("date_as_posted") != game["date"]
+                or row.get("school_schedule_url") !=
+                f"https://nmuwildcats.com/sports/{gender}s-basketball/schedule/2026-27?grid=true"
+                or row.get("facility_verification_url") !=
+                "https://nmuwildcats.com/sports/2021/8/16/information-vandament-arena.aspx"
+                or arena != "Vandament Arena" or city != "Marquette, MI"):
+            return None
     elif kind == "official_seosu_doubleheader":
         if (not url or url.hostname != "www.se.edu" or
                 url.path not in {"/event/basketball-vs-harding-dh/",
@@ -241,6 +264,7 @@ def exact(game, row, gender):
             "official_winona_campus_event": "Named court on official Winona State varsity event calendar",
             "official_tampa_athletics_calendar": "Named court on dated University of Tampa Athletics event calendar",
             "official_seosu_doubleheader": "Named venue on exact official Southeastern Oklahoma doubleheader",
+            "official_nmu_doubleheader_ticket": "Named arena on exact Northern Michigan varsity doubleheader ticket schedule",
             "official_fayetteville_ticket_schedule": "Named court on dated Fayetteville State ticket schedule",
             "reviewed_school_ticket_event": "Named court on game-specific official school ticket listing"}[kind]
 
