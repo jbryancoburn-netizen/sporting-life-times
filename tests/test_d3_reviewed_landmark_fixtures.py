@@ -41,6 +41,27 @@ class TwoOfficialLandmarkTeams(unittest.TestCase):
             self.assertEqual(len(fixtures), 0)
             self.assertEqual(len(conflicts), 1)
 
+    def test_exact_counterpart_clock_formats_resolve_but_do_not_guess_timing(self):
+        # The raw formatting is from the respective current school grids;
+        # the reviewed iCal evidence writes the same time with explicit ET.
+        for proof, school_format in zip(self.review,
+                                       ("4:00 PM", "4 p.m.", "4:00 p.m.", "4:00 PM", "7 p.m.")):
+            current_source = next(url for url in proof["prior_published_source_conflict"]["source_urls"]
+                                  if url != REVIEWED_LANDMARK_PDF)
+            live = {**proof["opponent_schedule_observation"], "tipoff_as_posted": school_format,
+                    "source_url": current_source}
+            old = {**live, "source_url": REVIEWED_LANDMARK_PDF, "source_kind": "official_conference",
+                   "home_org_id": live["away_org_id"], "away_org_id": live["home_org_id"],
+                   "tipoff_as_posted": ""}
+            self.assertEqual(combine("men", [[old, live]], [proof])[0][0]["source_verification"],
+                             "reciprocal")
+            for disputed in ("6:00 PM", "6 p.m. ET", "4:00 PM CT", "04:00 PM EDT", "4:99 PM", "TBA"):
+                self.assertEqual(combine("men", [[old, {**live, "tipoff_as_posted": disputed}]],
+                                         [proof])[0], [])
+            self.assertEqual(combine("men", [[old, {**live, "source_url":
+                "https://not-the-reviewed-school.example/sports/mens-basketball/schedule/2026-27"}]],
+                [proof])[0], [])
+
     def test_same_calendar_time_and_date_keep_source_provenance(self):
         proof = copy.deepcopy(self.review[0])
         live = proof["opponent_schedule_observation"]

@@ -2096,6 +2096,50 @@ def canonical_key(item):
 REVIEWED_LANDMARK_PDF = "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
 
 
+# The capture uses ET; these particular official counterpart calendars omit
+# their zone and print local Eastern wall clocks. Never generalize this to
+# unreviewed teams, source domains, sports, date keys or other venue audits.
+REVIEWED_LANDMARK_EASTERN_SCHOOL_HOSTS = {
+    190: "drewrangers.com",
+    211: "etownbluejays.com",
+    325: "juniatasports.net",
+    633: "athletics.scranton.edu",
+    784: "gowilkesu.com",
+    1467: "athletics.goucher.edu",
+}
+
+
+def reviewed_landmark_eastern_clock(row):
+    clock = compact(row.get("tipoff_as_posted"))
+    match = re.fullmatch(
+        r"(1[0-2]|0?[1-9])(?::([0-5][0-9]))?\s*([ap])\.?m\.?(?:\s+(et|est|edt))?",
+        clock, re.I)
+    if match is None:
+        return None
+    hour, minute, half, zone = match.groups()
+    hour = int(hour) % 12 + (12 if half.lower() == "p" else 0)
+    minute = int(minute or 0)
+    if not zone:
+        site = urlsplit(row.get("source_url", ""))
+        if (row.get("source_kind") != "official_school" or site.scheme != "https" or
+                (site.hostname or "").removeprefix("www.") !=
+                REVIEWED_LANDMARK_EASTERN_SCHOOL_HOSTS.get(row.get("source_owner_org_id")) or
+                not re.fullmatch(
+                    r"/sports/(?:mens-basketball/schedule(?:/2026-(?:20)?27)?|mbkb/2026-27/schedule)/?",
+                    site.path)):
+            return None
+    elif zone.lower() in ("est", "edt"):
+        try:
+            local = dt.datetime.combine(
+                dt.date.fromisoformat(row["date"]), dt.time(hour, minute),
+                ZoneInfo("America/New_York"))
+        except (KeyError, TypeError, ValueError):
+            return None
+        if local.tzname().lower() != zone.lower():
+            return None
+    return hour, minute
+
+
 def reviewed_landmark_evidence(gender, entries, snapshot):
     """Resolve only still-observed stale-PDF conflicts using exact archived school evidence.
 
@@ -2117,9 +2161,9 @@ def reviewed_landmark_evidence(gender, entries, snapshot):
         return entries
     orientation = lambda row: (row["away_org_id"], row["home_org_id"], bool(row["neutral"]))
     desired = orientation(captured[0])
-    tipoff = captured[0].get("tipoff_as_posted")
-    if (orientation(captured[1]) != desired or captured[1].get("tipoff_as_posted") != tipoff or
-            not tipoff or desired[2] or
+    tipoff = reviewed_landmark_eastern_clock(captured[0])
+    if (orientation(captured[1]) != desired or reviewed_landmark_eastern_clock(captured[1]) != tipoff or
+            tipoff is None or desired[2] or
             {row.get("source_owner_org_id") for row in captured} != set(key[1]) or
             len({urlsplit(row.get("source_url", "")).hostname for row in captured}) != 2 or
             any(row.get("source_kind") != "official_school" or
@@ -2135,7 +2179,8 @@ def reviewed_landmark_evidence(gender, entries, snapshot):
                     {urlsplit(school["source_url"]).hostname.removeprefix("www.")
                      for school in captured} for row in current) or
             any(orientation(row) != desired or
-                row.get("tipoff_as_posted") not in (None, "", tipoff) for row in current)):
+                (row.get("tipoff_as_posted") not in (None, "") and
+                 reviewed_landmark_eastern_clock(row) != tipoff) for row in current)):
         return entries
     return [*captured, *current]
 
