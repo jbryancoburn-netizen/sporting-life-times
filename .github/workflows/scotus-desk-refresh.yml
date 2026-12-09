@@ -1,0 +1,42 @@
+name: Refresh Supreme Court Desk
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 15,18,22 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: supreme-court-desk-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    # The archive stays readable after this term; a later term needs its own verified index.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify current official term source and stage documents
+        run: |
+          if [[ "$(date -u +%F)" > 2027-10-03 ]]; then
+            echo 'October Term 2026 is archived.'
+            exit 0
+          fi
+          command -v pdftotext >/dev/null || { sudo apt-get update && sudo apt-get install -y poppler-utils; }
+          tmp="$(mktemp -d)"
+          cp data/scotus-reviewed-applications.json "$tmp/scotus-reviewed-applications.json"
+          python3 scripts/refresh_scotus.py --term 2026 --output-dir "$tmp"
+          python3 scripts/stage_scotus_term.py --fetched "$tmp" --out data
+      - name: Commit only a changed Supreme Court term snapshot
+        run: |
+          git add data/scotus-term-2026.json data/scotus-term-packs data/scotus-cases/26-426.json data/scotus-cases/26A406.json data/scotus-cases/24A1153.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh verified Supreme Court term records'
+          if ! git push origin HEAD:main; then
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

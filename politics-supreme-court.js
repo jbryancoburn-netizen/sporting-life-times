@@ -84,7 +84,21 @@
   async function json(path) {
     const response = await fetch(path, { cache: 'no-cache' });
     if (!response.ok) throw new Error('Data currently unavailable');
-    return response.json();
+    const data=await response.json();
+    if(data?.format!=='gzip-base64')return data;
+    if(typeof DecompressionStream!=='function')throw Error('Unsupported dataset compression');
+    const bytes=Uint8Array.from(atob(data.payload),c=>c.charCodeAt(0));
+    return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  }
+  async function loadCaseDetail(c){
+    if(!ID.test(c.id||''))return {filings:[]};
+    if(/^data\/scotus-term-packs\/2026-[0-7]\.json$/.test(c.detail_pack??'')){
+      const bundle=await json(c.detail_pack);
+      if(bundle.term!==2026||bundle.cases?.[c.id]?.id!==c.id)throw Error('Mismatched docket pack');
+      return bundle.cases[c.id];
+    }
+    if(c.detail_path)return json('data/scotus-cases/'+c.id+'.json');
+    return {id:c.id,filings:c.filings??[]};
   }
   function casePath(id) { return deskURL + '?case=' + encodeURIComponent(id); }
   function showList(data, cases, guides) {
@@ -369,6 +383,7 @@
       c.kind === 'emergency' ? 'Emergency applications do not normally have a scheduled argument.' :
       c.argument_date ? 'Recorded audio and transcripts appear here when the Court has posted them.' : 'The official docket lists scheduling changes and other case actions.');
     hearing.id='case-hearing';
+    if(c.shared_argument_with)hearing.append(el('p','Audio and transcript are shared with the consolidated lead case, No. '+c.shared_argument_with+'.','caption'));
     const documentList = el('ul');
     for (const [key,title] of Object.entries(documentNames)) {
       const links = Array.isArray(c.links?.[key]) ? c.links[key] : [c.links?.[key]];
@@ -412,7 +427,7 @@
         if (official) part.append(makeLink('Official emergency docket ↗',official,'button'));
         emergencies.append(part);
         const row = data.cases.find(x => x.id === related.id);
-        if (row?.detail_path) json('data/scotus-cases/' + related.id + '.json').then(record => {
+        if (row?.detail_path) loadCaseDetail(row).then(record => {
           if (record.id !== related.id || !Array.isArray(record.filings)) return;
           const subsection = el('div');
           appendFilings(subsection,{...row,docket_url:''},record.filings);
@@ -446,10 +461,10 @@
     ]) if (layout.querySelector('#'+key)) jump.append(makeLink(label,'#'+key));
     head.append(jump);
     caseView.append(makeLink('← Back to cases this term',deskURL,'back'),head,layout);
-    const detail = c.detail_path ? 'data/scotus-cases/' + c.id + '.json' : null;
+
     await Promise.all([
       precedentLoad,
-      (detail ? json(detail).then(x => x.id === c.id && Array.isArray(x.filings) ? x.filings : []).catch(() => []) : Promise.resolve(c.filings ?? []))
+      loadCaseDetail(c).then(x => x.id === c.id && Array.isArray(x.filings) ? x.filings : []).catch(() => [])
         .then(rows => { skeleton.remove(); appendFilings(filings,c,rows); }),
       json(readingURL).catch(() => null).then(source => {
         loading.remove();
