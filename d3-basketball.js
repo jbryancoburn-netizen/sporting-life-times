@@ -422,6 +422,11 @@ async function start(){
     const k=f.date+'|'+[away.id,home.id].sort().join('|');
     const prior=merged.get(k);
     if(prior){
+      if(f.reviewed_site_game_id===prior.id&&f.reviewed_site_sources?.length>=2){
+        prior.venue=f.venue;
+        prior.venue_location=f.venue_location;
+        if(!prior.result_disputed&&typeof f.neutral==='boolean')prior.neutral=f.neutral;
+      }
       if(!prior.venue&&f.venue)prior.venue=f.venue;
       if(typeof f.conference_game==='boolean'&&typeof prior.conference_game!=='boolean')prior.conference_game=f.conference_game;
       if(!prior.tipoff_as_posted&&f.tipoff_as_posted)prior.tipoff_as_posted=f.tipoff_as_posted;
@@ -482,7 +487,7 @@ async function start(){
   d.coverage.reciprocal_fixtures=fixtureData?.reciprocal_fixtures??0;
   d.coverage.source_conflicts=fixtureData?.conflicts?.length??0;
   d.coverage.disputed_matchups_displayed=disputed;
-  const version=d.as_of+'|'+(fixtureData?.generated_utc||'')+'|'+verifiedLogoCount;
+  const version=d.as_of+'|'+(fixtureData?.generated_utc||'')+'|'+(fixtureData?.reviewed_sites_version||'')+'|'+verifiedLogoCount;
   if(state.version===version)return;
   state.version=version;
   state.certified=false; // Release requires independent season certification; never infer from a nonempty feed.
