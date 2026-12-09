@@ -3,18 +3,18 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-09T20:52:45.058228+00:00",
+  "generated_utc": "2026-12-09T21:08:59.538952+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 384,
-  "official_conference_calendar_fallbacks": 31,
+  "verified_source_calendars": 383,
+  "official_conference_calendar_fallbacks": 32,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 31,
+  "school_calendars_missing": 32,
   "school_calendars_unresolved": 0,
   "source_status_counts": {
-    "parsed": 384,
-    "parsed_conference": 31
+    "parsed": 383,
+    "parsed_conference": 32
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -121,7 +121,7 @@
     "313": "https://athletics.ithaca.edu/sports/womens-basketball/schedule/2026-27?grid=true",
     "320": "https://www.jcusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "321": "https://www.johnjayathletics.com/sports/womens-basketball/schedule?grid=true",
-    "322": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+    "322": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
     "324": "https://vtsubadgers.com/sports/wbkb/2026-27/schedule?print=ical",
     "326": "https://hornets.kzoo.edu/sports/womens-basketball/schedule/2026-27?grid=true",
     "329": "https://www.keanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -230,7 +230,7 @@
     "679": "https://www.stevensducks.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "681": "https://www.stocktonathletics.com/sports/womens-basketball/schedule?grid=true",
     "685": "https://suriverhawks.com/sports/womens-basketball/schedule/2026-27?grid=true",
-    "686": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+    "686": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
     "707": "https://www.thielathletics.com/sports/womens-basketball/schedule?grid=true",
     "712": "https://www.tcnjathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "713": "https://bantamsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -332,7 +332,7 @@
     "8567": "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true",
     "8597": "https://www.mlcknights.com/sports/wbball/schedule?grid=true",
     "8600": "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true",
-    "8688": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+    "8688": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
     "8746": "https://www.southwesternpirates.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "8911": "https://www.wlcsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "8968": "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -403,6 +403,7 @@
     "30264": "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true"
   },
   "last_verified_conference_source": {
+    "53": "https://midwestconference.org/schedule.aspx?schedule=3989",
     "64": "https://sliac.org/schedule.aspx?schedule=2029",
     "118": "https://miacathletics.com/schedule.aspx?schedule=3675",
     "119": "https://uaasports.info/schedule.aspx?schedule=1154",
@@ -672,17 +673,15 @@
     },
     {
       "owner_org_id": 53,
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "status": "parsed_conference",
+      "calendar_origin": "official_conference_team_calendar",
       "readable_rows": 25,
       "verified_member_opponents": 22,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 3
+        "missing_or_ambiguous_ncaa_opponent": 3
       },
-      "status": "parsed",
-      "calendar_origin": "independently_verified_athletics_host",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-      "discovery_method": "previously_verified_source"
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 58,
@@ -2422,7 +2421,7 @@
     },
     {
       "owner_org_id": 322,
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "readable_rows": 25,
       "verified_member_opponents": 24,
       "excluded_rows": {
@@ -2430,9 +2429,9 @@
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "candidate_urls_tried": 5,
+      "verified_direct_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
+      "discovery_method": "official_school_url_or_vendor_variant"
     },
     {
       "status": "parsed",
@@ -4601,7 +4600,7 @@
     },
     {
       "owner_org_id": 686,
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "readable_rows": 25,
       "verified_member_opponents": 22,
       "excluded_rows": {
@@ -4609,9 +4608,9 @@
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
-      "discovery_method": "previously_verified_source"
+      "candidate_urls_tried": 5,
+      "verified_direct_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
+      "discovery_method": "official_school_url_or_vendor_variant"
     },
     {
       "owner_org_id": 707,
@@ -6814,7 +6813,7 @@
     },
     {
       "owner_org_id": 8688,
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "readable_rows": 25,
       "verified_member_opponents": 23,
       "excluded_rows": {
@@ -6823,9 +6822,9 @@
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "candidate_urls_tried": 3,
+      "verified_direct_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
+      "discovery_method": "official_school_url_or_vendor_variant"
     },
     {
       "owner_org_id": 8746,
@@ -14295,7 +14294,7 @@
       "opponent_d3_identity_unverified": true,
       "schedule_only": true,
       "source_kind": "official_school",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "tipoff_as_posted": "6:30 pm",
       "venue_location": "Angela Athletic & Wellness Complex"
     },
@@ -19560,7 +19559,7 @@
       "opponent_d3_identity_unverified": true,
       "schedule_only": true,
       "source_kind": "official_school",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "tipoff_as_posted": "4:00 PM",
       "venue_location": "Swarthmore, PA / Tarble Pavilion"
     },
@@ -21255,7 +21254,7 @@
       "opponent_d3_identity_unverified": true,
       "schedule_only": true,
       "source_kind": "official_school",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "tipoff_as_posted": "1:00 PM",
       "venue_location": "Swarthmore, PA / Tarble Pavilion"
     },
@@ -23130,7 +23129,7 @@
       "opponent_d3_identity_unverified": true,
       "schedule_only": true,
       "source_kind": "official_school",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "tipoff_as_posted": "8:00 PM",
       "venue_location": "Chestertown, MD"
     },
@@ -32393,14 +32392,14 @@
       "status": "scheduled",
       "source_url": "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         30172
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "Keating Sports Center",
@@ -35061,9 +35060,9 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
         "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
@@ -35641,9 +35640,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.neumannathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
@@ -37495,9 +37494,9 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
         "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
@@ -37928,13 +37927,13 @@
       "source_url": "https://athletics.aurora.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://athletics.aurora.edu/sports/womens-basketball/schedule?grid=true",
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+        "https://midwestconference.org/schedule.aspx?schedule=3989"
       ],
       "verified_by_org_ids": [
         42,
         53
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 pm",
       "venue": "Thornton Gymnasium",
@@ -39733,9 +39732,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -40569,7 +40568,7 @@
       "status": "scheduled",
       "source_url": "https://www.lbcchargers.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
         "https://www.lbcchargers.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
@@ -41447,20 +41446,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://www.rockfordregents.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.rockfordregents.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         582
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "1 PM",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -42677,9 +42676,9 @@
       "home_org_id": 1467,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322
@@ -43549,9 +43548,9 @@
       "home_org_id": 686,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
@@ -45091,7 +45090,7 @@
       "status": "scheduled",
       "source_url": "https://vwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://vwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -47069,9 +47068,9 @@
       "home_org_id": 160,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -48025,9 +48024,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -49599,9 +49598,9 @@
       "home_org_id": 745,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322
@@ -50433,19 +50432,19 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         577
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
+      "tipoff_as_posted": "1:00 PM",
+      "venue": "",
       "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -51736,7 +51735,7 @@
       "source_url": "https://generalssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://generalssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322,
@@ -52311,7 +52310,7 @@
       "status": "scheduled",
       "source_url": "https://www.ccnyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.ccnyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -52941,9 +52940,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -54423,14 +54422,14 @@
       "status": "scheduled",
       "source_url": "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         264
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5 p.m.",
       "venue": "Darby Gymnasium",
@@ -55481,7 +55480,7 @@
       "status": "scheduled",
       "source_url": "https://www.umweagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
         "https://www.umweagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -56405,10 +56404,10 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         686,
@@ -58801,23 +58800,23 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         348
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "5:30 PM",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 60-45",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -60059,9 +60058,9 @@
       "home_org_id": 114,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -60515,7 +60514,7 @@
       "status": "scheduled",
       "source_url": "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -60565,10 +60564,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://www.gettysburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         258,
@@ -63529,14 +63528,14 @@
       "status": "scheduled",
       "source_url": "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         344
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
       "venue": "Sports & Recreation Center",
@@ -64809,9 +64808,9 @@
       "home_org_id": 286,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -64888,7 +64887,7 @@
       "source_url": "https://mcdanielathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://mcdanielathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322,
@@ -65393,9 +65392,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -67505,10 +67504,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://www.gallaudetbison.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         245,
@@ -67681,10 +67680,10 @@
       "home_org_id": 30189,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://gounitedeast.com/schedule.aspx?schedule=3832",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         686,
@@ -70085,9 +70084,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -70317,14 +70316,14 @@
       "status": "scheduled",
       "source_url": "https://www.illinoiscollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.illinoiscollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         297
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Sherman Gymnasium",
@@ -73396,13 +73395,13 @@
       "source_url": "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+        "https://midwestconference.org/schedule.aspx?schedule=3989"
       ],
       "verified_by_org_ids": [
         53,
         496
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "2:00 PM",
       "venue": "Carlson Gymnasium",
@@ -75153,19 +75152,19 @@
       "home_org_id": 64,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://sliac.org/schedule.aspx?schedule=2029",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://sliac.org/schedule.aspx?schedule=2029"
       ],
       "verified_by_org_ids": [
         53,
         64
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_conference",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:30 p.m.",
-      "venue": "Dawes Gymnasium",
+      "tipoff_as_posted": "1:00 P.M.",
+      "venue": "",
       "venue_location": "Carlinville, IL",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -76237,9 +76236,9 @@
       "home_org_id": 195,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -78527,9 +78526,9 @@
       "home_org_id": 8688,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -79188,7 +79187,7 @@
       "source_url": "https://knightathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://knightathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322,
@@ -79959,14 +79958,14 @@
       "status": "scheduled",
       "source_url": "https://websterathletics.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://websterathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         759
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Grant Gymnasium",
@@ -80768,7 +80767,7 @@
       "source_url": "https://guilfordquakers.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://guilfordquakers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322,
@@ -81611,9 +81610,9 @@
       "home_org_id": 8688,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -83727,7 +83726,7 @@
       "status": "scheduled",
       "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -84407,9 +84406,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -85035,9 +85034,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.umweagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -86451,20 +86450,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         344
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "5:30 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -87003,9 +87002,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.dickinsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -87641,7 +87640,7 @@
       "status": "scheduled",
       "source_url": "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
         "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -88069,9 +88068,9 @@
       "home_org_id": 525,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -90303,9 +90302,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -91133,10 +91132,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         139,
@@ -94865,14 +94864,14 @@
       "status": "scheduled",
       "source_url": "https://prairiefire.knox.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://prairiefire.knox.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         337
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 P.M.",
       "venue": "Memorial Gymnasium",
@@ -95550,7 +95549,7 @@
       "source_url": "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         21,
@@ -96713,7 +96712,7 @@
       "status": "scheduled",
       "source_url": "https://www.haverfordathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.haverfordathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -100133,20 +100132,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.illinoiscollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         297
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "1:00 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -101196,7 +101195,7 @@
       "source_url": "https://www.gettysburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://www.gettysburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         258,
@@ -101549,9 +101548,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -105087,9 +105086,9 @@
       "home_org_id": 4,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -105371,14 +105370,14 @@
       "status": "scheduled",
       "source_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989"
       ],
       "verified_by_org_ids": [
         53,
         372
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 p.m.",
       "venue": "Birkestrand Family Court",
@@ -106483,10 +106482,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://mcdanielathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322,
@@ -108915,9 +108914,9 @@
       "home_org_id": 15,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -109273,20 +109272,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         166
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "1:00 PM",
+      "venue": "Flood Arena",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -110274,7 +110273,7 @@
       "source_url": "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         239,
@@ -112001,7 +112000,7 @@
       "status": "scheduled",
       "source_url": "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -113475,20 +113474,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         264
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "5:00 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -114407,10 +114406,10 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         82,
@@ -114936,7 +114935,7 @@
       "source_url": "https://www.dickinsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://www.dickinsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         185,
@@ -118833,9 +118832,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -120071,9 +120070,9 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
         "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -121239,10 +121238,10 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://mcdanielathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         686,
@@ -123643,14 +123642,14 @@
       "status": "scheduled",
       "source_url": "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         348
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM",
       "venue": "Alexander Gymnasium",
@@ -124605,10 +124604,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         322,
@@ -124631,9 +124630,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -127657,20 +127656,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://prairiefire.knox.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         337
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "1:00 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -128769,7 +128768,7 @@
       "status": "scheduled",
       "source_url": "https://www.gettysburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.gettysburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -128948,7 +128947,7 @@
       "source_url": "https://www.haverfordathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://www.haverfordathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         276,
@@ -131257,9 +131256,9 @@
       "home_org_id": 28746,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -131781,20 +131780,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989"
       ],
       "verified_by_org_ids": [
         53,
         372
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "5:30 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -133403,10 +133402,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         239,
@@ -134547,9 +134546,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -135175,9 +135174,9 @@
       "home_org_id": 30037,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -136460,7 +136459,7 @@
       "source_url": "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         21,
@@ -136633,14 +136632,14 @@
       "status": "scheduled",
       "source_url": "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         166
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Small Athletic and Wellness Center",
@@ -136782,7 +136781,7 @@
       "source_url": "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         82,
@@ -137383,10 +137382,10 @@
       "home_org_id": 322,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
         "https://www.dickinsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         185,
@@ -141906,7 +141905,7 @@
       "source_url": "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.hopkinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         82,
@@ -142809,9 +142808,9 @@
       "home_org_id": 326,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688
@@ -143239,7 +143238,7 @@
       "status": "scheduled",
       "source_url": "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -145203,14 +145202,14 @@
       "status": "scheduled",
       "source_url": "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3989",
         "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         577
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Doc Weiske '50 Memorial Gymnasium",
@@ -146313,9 +146312,9 @@
       "home_org_id": 686,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
         "https://www.haverfordathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
@@ -147267,9 +147266,9 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         8688

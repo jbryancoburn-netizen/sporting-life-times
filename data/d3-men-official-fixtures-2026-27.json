@@ -3,18 +3,19 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-12-09T20:51:41.955080+00:00",
+  "generated_utc": "2026-12-09T21:07:15.123396+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
-  "verified_source_calendars": 376,
-  "official_conference_calendar_fallbacks": 30,
+  "verified_source_calendars": 368,
+  "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 406,
-  "school_calendars_missing": 30,
-  "school_calendars_unresolved": 0,
+  "school_calendars_missing": 38,
+  "school_calendars_unresolved": 7,
   "source_status_counts": {
-    "parsed": 376,
-    "parsed_conference": 30
+    "parsed": 368,
+    "parsed_conference": 31,
+    "failed": 7
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
@@ -395,6 +396,7 @@
     "30264": "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true"
   },
   "last_verified_conference_source": {
+    "53": "https://midwestconference.org/schedule.aspx?schedule=3999",
     "64": "https://sliac.org/schedule.aspx?schedule=2030",
     "118": "https://miacathletics.com/schedule.aspx?schedule=3661",
     "119": "https://uaasports.info/schedule.aspx?schedule=1162",
@@ -429,12 +431,128 @@
     "30081": "https://gounitedeast.com/schedule.aspx?schedule=3822",
     "30189": "https://gounitedeast.com/schedule.aspx?schedule=3821"
   },
-  "unverified_school_review": [],
+  "unverified_school_review": [
+    {
+      "ncaa_org_id": 132,
+      "school": "Centre College",
+      "conference": "Southern Athletic Association",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 9,
+      "opponent_source_examples": [
+        "https://sewaneetigers.com/sports/mens-basketball/schedule?grid=true",
+        "https://trinitytigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.southwesternpirates.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 322,
+      "school": "Johns Hopkins University",
+      "conference": "Centennial Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 4,
+      "opponent_source_examples": [
+        "https://www.marymountsaints.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.ycpspartans.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.notredamegators.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 431,
+      "school": "Mississippi University for Women",
+      "conference": "St. Louis Intercollegiate Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 2,
+      "opponent_source_examples": [
+        "https://lyonscots.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 438,
+      "school": "Monmouth College (Illinois)",
+      "conference": "Midwest Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 0,
+      "opponent_source_examples": []
+    },
+    {
+      "ncaa_org_id": 656,
+      "school": "University of Massachusetts, Dartmouth",
+      "conference": "Little East Conference",
+      "category": "temporary_network_failure",
+      "failed_url": "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 1,
+      "next_action": "Retry prior official published schedule without deleting verified entries",
+      "opponent_published_fixtures": 3,
+      "opponent_source_examples": [
+        "https://www.potsdambears.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://wheatoncollegelyons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 686,
+      "school": "Swarthmore College",
+      "conference": "Centennial Conference",
+      "category": "unsupported_calendar_or_opponent_format",
+      "failed_url": "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Add a source-specific parser only after checking dates/opponents/home-away manually",
+      "opponent_published_fixtures": 4,
+      "opponent_source_examples": [
+        "https://www.scarletraptors.com/sports/mens-basketball/schedule?grid=true",
+        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.washingtoncollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 780,
+      "school": "Whitman College",
+      "conference": "Northwest Conference",
+      "category": "unsupported_calendar_or_opponent_format",
+      "failed_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Add a source-specific parser only after checking dates/opponents/home-away manually",
+      "opponent_published_fixtures": 2,
+      "opponent_source_examples": [
+        "https://www.goboxers.com/sports/mens-basketball/schedule?grid=true"
+      ]
+    }
+  ],
   "unverified_school_summary": {
-    "remaining_unverified_school_calendars": 0,
+    "remaining_unverified_school_calendars": 7,
     "missing_schools_with_at_least_10_opponent_sourced_games": 0,
-    "missing_schools_with_zero_opponent_sourced_games": 0,
-    "recovery_reason_counts": {}
+    "missing_schools_with_zero_opponent_sourced_games": 1,
+    "recovery_reason_counts": {
+      "season_heading_not_verified": 4,
+      "temporary_network_failure": 1,
+      "unsupported_calendar_or_opponent_format": 2
+    }
   },
   "no_athletics_host": 0,
   "source_audit": [
@@ -665,17 +783,15 @@
     },
     {
       "owner_org_id": 53,
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
+      "status": "parsed_conference",
+      "calendar_origin": "official_conference_team_calendar",
       "readable_rows": 25,
       "verified_member_opponents": 22,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 3
+        "missing_or_ambiguous_ncaa_opponent": 3
       },
-      "status": "parsed",
-      "calendar_origin": "independently_verified_athletics_host",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "discovery_method": "previously_verified_source"
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 58,
@@ -1224,18 +1340,29 @@
     },
     {
       "owner_org_id": 132,
-      "source_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true",
-      "readable_rows": 26,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 9,
-        "conditional_or_ambiguous_opponent": 1
-      },
-      "status": "parsed",
+      "source_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.centrecolonels.com/sports/mbkb/schedule",
+          "title": "Centre College Athletics - Official Athletics Website",
+          "headings": [
+            "Centre College Athletics",
+            "Main",
+            "Top Stories",
+            "Colonel Schedule"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 15,
+      "retained_verified_fixtures": 15
     },
     {
       "owner_org_id": 134,
@@ -2395,18 +2522,28 @@
     {
       "owner_org_id": 322,
       "source_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 26,
-      "verified_member_opponents": 20,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 3,
-        "conditional_or_ambiguous_opponent": 2,
-        "preseason_or_exhibition": 1
-      },
-      "status": "parsed",
+      "status": "failed",
+      "error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.hopkinssports.com/sports/mbkb/schedule",
+          "title": "Johns Hopkins University Athletics - Official Athletics Website",
+          "headings": [
+            "Johns Hopkins University Athletics",
+            "Scoreboard",
+            "Schedule",
+            "Main"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 20,
+      "retained_verified_fixtures": 20
     },
     {
       "status": "parsed",
@@ -2494,7 +2631,7 @@
         "identity_or_conditional_opponent_unresolved": 12,
         "both_teams_verified_site_unknown": 7
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 0,
       "candidate_urls_tried": 1
     },
     {
@@ -2507,7 +2644,7 @@
       "verified_member_opponents": 18,
       "excluded_rows": {},
       "approved_at": "2024-10-08",
-      "university_source_failure": "Official school iCal: Reviewed school iCal/print replay does not preserve full calendar evidence | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error ",
+      "university_source_failure": "Official school iCal: Reviewed school iCal/print replay does not preserve full calendar evidence | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No",
       "university_source_status": "failed"
     },
     {
@@ -2988,31 +3125,54 @@
     {
       "owner_org_id": 431,
       "source_url": "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 28,
-      "verified_member_opponents": 14,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 12,
-        "conditional_or_ambiguous_opponent": 2
-      },
-      "status": "parsed",
+      "status": "failed",
+      "error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.owlsathletics.com/sports/mbkb/schedule",
+          "title": "Mississippi University for Women - Official Athletics Website",
+          "headings": [
+            "The W Athletics",
+            "Main",
+            "Top stories",
+            "Events"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 14,
+      "retained_verified_fixtures": 14
     },
     {
       "owner_org_id": 438,
       "source_url": "https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 25,
-      "verified_member_opponents": 24,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 1
-      },
-      "status": "parsed",
+      "status": "failed",
+      "error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://monmouthscots.com/sports/mbkb/schedule",
+          "title": "Monmouth College Athletics - Official Athletics Website",
+          "headings": [
+            "Monmouth College Athletics",
+            "Main Navigation Menu",
+            "Top Stories",
+            "Events"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 24,
+      "retained_verified_fixtures": 24
     },
     {
       "owner_org_id": 442,
@@ -4419,17 +4579,15 @@
     {
       "owner_org_id": 656,
       "source_url": "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 30,
-      "verified_member_opponents": 22,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 6,
-        "conditional_or_ambiguous_opponent": 2
-      },
-      "status": "parsed",
-      "calendar_origin": "pinned_official_url",
+      "status": "failed",
+      "error": "The read operation timed out",
       "candidate_urls_tried": 1,
-      "verified_direct_url": "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "rejected_page_evidence": [],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "pinned_official_url",
+      "retained_previous_fixtures": 21,
+      "retained_verified_fixtures": 21
     },
     {
       "owner_org_id": 662,
@@ -4521,16 +4679,40 @@
     {
       "owner_org_id": 686,
       "source_url": "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 25,
-      "verified_member_opponents": 21,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 4
-      },
-      "status": "parsed",
+      "status": "failed",
+      "error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | Fewer than 4 readable grid rows (0); no publish | The read operation timed out | No 2026\u201327 season in the",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://swarthmoreathletics.com/sports/mbball/schedule",
+          "title": "2026-27 Men's Basketball Schedule - Swarthmore College Athletics",
+          "headings": [
+            "Swarthmore College Athletics",
+            "scoreboard",
+            "Main Navigation Menu",
+            "Search"
+          ],
+          "date_tables": 2,
+          "reason": "Fewer than 4 readable grid rows (0); no publish"
+        },
+        {
+          "url": "https://swarthmoreathletics.com/sports/mbkb/schedule",
+          "title": "Swarthmore College Athletics - Official Athletics Website",
+          "headings": [
+            "Swarthmore College Athletics",
+            "scoreboard",
+            "Main Navigation Menu",
+            "Search"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 21,
+      "retained_verified_fixtures": 21
     },
     {
       "owner_org_id": 707,
@@ -5027,18 +5209,41 @@
     },
     {
       "owner_org_id": 780,
-      "source_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "readable_rows": 27,
-      "verified_member_opponents": 19,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 4,
-        "conditional_or_ambiguous_opponent": 4
-      },
-      "status": "parsed",
+      "source_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | Fewer than 4 readable grid rows (0); no publish | The read operation timed out | No 2026\u201327 season in the",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://whitmanblues.com/sports/mbball/schedule",
+          "title": "2026-2027 Men's Basketball Schedule - Whitman College Athletics",
+          "headings": [
+            "Whitman College Athletics",
+            "Main",
+            "Schedule",
+            "Sport"
+          ],
+          "date_tables": 2,
+          "reason": "Fewer than 4 readable grid rows (0); no publish"
+        },
+        {
+          "url": "https://whitmanblues.com/sports/mbkb/schedule",
+          "title": "Whitman College Athletics - Official Athletics Website",
+          "headings": [
+            "Whitman College Athletics",
+            "Main",
+            "Schedule",
+            "Stories Slider"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "independently_verified_athletics_host",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 19,
+      "retained_verified_fixtures": 19
     },
     {
       "owner_org_id": 781,
@@ -8234,18 +8439,6 @@
       ]
     },
     {
-      "date": "2026-12-05",
-      "members": [
-        325,
-        633
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
-      ]
-    },
-    {
       "date": "2026-12-12",
       "members": [
         491,
@@ -8332,18 +8525,6 @@
     {
       "date": "2026-12-29",
       "members": [
-        132,
-        389
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true",
-        "https://www.marybaldwinathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
-    },
-    {
-      "date": "2026-12-29",
-      "members": [
         426,
         1355
       ],
@@ -8387,18 +8568,6 @@
       "source_urls": [
         "https://ascsports.org/schedule.aspx?schedule=6196",
         "https://blazers.belhaven.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
-      "date": "2027-01-01",
-      "members": [
-        656,
-        2758
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ]
     },
     {
@@ -8524,18 +8693,6 @@
     {
       "date": "2027-01-30",
       "members": [
-        211,
-        1467
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
-    },
-    {
-      "date": "2027-01-30",
-      "members": [
         443,
         685
       ],
@@ -8572,30 +8729,6 @@
     {
       "date": "2027-02-06",
       "members": [
-        190,
-        1467
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
-      "date": "2027-02-06",
-      "members": [
-        325,
-        784
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
-    },
-    {
-      "date": "2027-02-06",
-      "members": [
         987,
         2694
       ],
@@ -8603,18 +8736,6 @@
       "source_urls": [
         "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://heartlandconf.org/schedule.aspx?schedule=4398"
-      ]
-    },
-    {
-      "date": "2027-02-10",
-      "members": [
-        211,
-        325
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ]
     },
     {
@@ -8678,8 +8799,8 @@
       ]
     }
   ],
-  "fixture_count": 4496,
-  "reciprocal_fixtures": 2705,
+  "fixture_count": 4503,
+  "reciprocal_fixtures": 2710,
   "unresolved_opponent_fixture_count": 1680,
   "unresolved_opponent_fixtures": [
     {
@@ -33971,14 +34092,14 @@
       "status": "scheduled",
       "source_url": "https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999"
       ],
       "verified_by_org_ids": [
         53,
         1164
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "Woltzen Gymnasium",
@@ -36217,23 +36338,23 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://mbusabercats.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://mbusabercats.com/sports/mens-basketball/schedule?grid=true"
+        "https://mbusabercats.com/sports/mens-basketball/schedule?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999"
       ],
       "verified_by_org_ids": [
         53,
         1194
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
+      "tipoff_as_posted": "7:00 PM",
+      "venue": "",
       "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "W, 85-48",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -42131,14 +42252,14 @@
       "status": "scheduled",
       "source_url": "https://www.principiaathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.principiaathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         555
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "Hay Field House",
@@ -43837,23 +43958,23 @@
       "home_org_id": 64,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://sliac.org/schedule.aspx?schedule=2030",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://sliac.org/schedule.aspx?schedule=2030"
       ],
       "verified_by_org_ids": [
         53,
         64
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_conference",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 PM",
-      "venue": "Dawes Gymnasium",
+      "tipoff_as_posted": "",
+      "venue": "",
       "venue_location": "Carlinville, IL",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "L, 72-75",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -47301,23 +47422,23 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         582
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "7:00 PM",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "L, 77-83",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -51775,23 +51896,23 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         577
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
+      "tipoff_as_posted": "3:00 PM",
+      "venue": "",
       "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "L, 66-69",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -56297,14 +56418,14 @@
       "status": "scheduled",
       "source_url": "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         264
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "Darby Gymnasium",
@@ -60651,23 +60772,23 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         348
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:30 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "7:30 PM",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "L, 67-72",
+      "tournament": "W, 72-67",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -65159,14 +65280,14 @@
       "status": "scheduled",
       "source_url": "https://www.goforesters.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.goforesters.com/sports/mens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         344
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 p.m.",
       "venue": "Sports & Recreation Center",
@@ -66479,6 +66600,32 @@
       "tipoff_as_posted": "3:00 PM",
       "venue": "Tarble Pavilion",
       "venue_location": "Swarthmore, PA",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2026-12-05-325-633",
+      "date": "2026-12-05",
+      "away_org_id": 325,
+      "home_org_id": 633,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        325,
+        633
+      ],
+      "source_kind": "official_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM",
+      "venue": "",
+      "venue_location": "Scranton, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -71595,14 +71742,14 @@
       "status": "scheduled",
       "source_url": "https://www.illinoiscollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.illinoiscollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         297
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Sherman Gymnasium",
@@ -79743,6 +79890,30 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2026-12-29-132-389",
+      "date": "2026-12-29",
+      "away_org_id": 389,
+      "home_org_id": 132,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.marybaldwinathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "official_schedule_sources": [
+        "https://www.marybaldwinathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "verified_by_org_ids": [
+        389
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "12:00 PM",
+      "venue": "",
+      "venue_location": "Greensboro, NC",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "Guilford Tournament",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-men-2026-12-29-134-795",
       "date": "2026-12-29",
       "away_org_id": 795,
@@ -81121,20 +81292,20 @@
       "home_org_id": 218,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://sliac.org/schedule.aspx?schedule=2031",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://sliac.org/schedule.aspx?schedule=2031"
       ],
       "verified_by_org_ids": [
         53,
         218
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_conference",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:30 p.m.",
-      "venue": "Christine Bonati Bollwinkle Arena",
-      "venue_location": "Eureka, IL",
+      "tipoff_as_posted": "7:30 P.M.",
+      "venue": "",
+      "venue_location": "Monmouth, IL",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -82911,6 +83082,30 @@
       "radio_as_posted": "",
       "tournament": "NABC Tournament",
       "neutral_home_designation_unconfirmed": true
+    },
+    {
+      "id": "d3-men-2027-01-01-656-2758",
+      "date": "2027-01-01",
+      "away_org_id": 2758,
+      "home_org_id": 656,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "official_schedule_sources": [
+        "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "verified_by_org_ids": [
+        2758
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "7:30 PM",
+      "venue": "Springfield College",
+      "venue_location": "Springfield, MA",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "Springfield College New Year's Tournament",
+      "neutral_home_designation_unconfirmed": false
     },
     {
       "id": "d3-men-2027-01-01-715-808",
@@ -86981,20 +87176,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.goforesters.com/sports/mens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         344
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:30 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "7:30 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -94878,14 +95073,14 @@
       "status": "scheduled",
       "source_url": "https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         337
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:30 P.M.",
       "venue": "Memorial Gymnasium",
@@ -100003,20 +100198,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.illinoiscollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         297
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "3:00 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -105216,14 +105411,14 @@
       "status": "scheduled",
       "source_url": "https://luthernorse.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://luthernorse.com/sports/mens-basketball/schedule?grid=true"
+        "https://luthernorse.com/sports/mens-basketball/schedule?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999"
       ],
       "verified_by_org_ids": [
         53,
         372
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:30 p.m.",
       "venue": "Birkestrand Family Court",
@@ -108930,20 +109125,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://www.cornellrams.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.cornellrams.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         166
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "3:00 PM",
+      "venue": "Flood Arena",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -112954,20 +113149,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         264
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "7:00 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -118604,6 +118799,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-01-30-211-1467",
+      "date": "2027-01-30",
+      "away_org_id": 211,
+      "home_org_id": 1467,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://etownbluejays.com/sports/mens-basketball/schedule",
+      "official_schedule_sources": [
+        "https://athletics.goucher.edu/sports/mbkb/2026-27/schedule?print=1",
+        "https://athletics.goucher.edu/sports/mbkb/2026-27/schedule?print=ical",
+        "https://etownbluejays.com/sports/mens-basketball/schedule",
+        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "verified_by_org_ids": [
+        211,
+        1467
+      ],
+      "source_kind": "official_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM ET",
+      "venue": "",
+      "venue_location": "Baltimore, MD",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-men-2027-01-30-213-733",
       "date": "2027-01-30",
       "away_org_id": 733,
@@ -122764,14 +122987,14 @@
       "status": "scheduled",
       "source_url": "https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         348
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:30 PM",
       "venue": "Alexander Gymnasium",
@@ -126774,20 +126997,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         337
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "3:00 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -127350,6 +127573,33 @@
       "tipoff_as_posted": "4:00 PM",
       "venue": "Kline Center",
       "venue_location": "Carlisle, Pa.",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-02-06-190-1467",
+      "date": "2027-02-06",
+      "away_org_id": 1467,
+      "home_org_id": 190,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://drewrangers.com/schedule.aspx?path=mbball&season=2026-27",
+      "official_schedule_sources": [
+        "https://athletics.goucher.edu/sports/mbkb/2026-27/schedule?print=ical",
+        "https://drewrangers.com/schedule.aspx?path=mbball&season=2026-27",
+        "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "verified_by_org_ids": [
+        190,
+        1467
+      ],
+      "source_kind": "official_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM ET",
+      "venue": "",
+      "venue_location": "Madison, NJ",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -128058,6 +128308,33 @@
       "tipoff_as_posted": "3:00 P.M.",
       "venue": "The Griffin Complex",
       "venue_location": "Gwynedd Valley, PA",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-02-06-325-784",
+      "date": "2027-02-06",
+      "away_org_id": 325,
+      "home_org_id": 784,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://gowilkesu.com/sports/mens-basketball/schedule",
+      "official_schedule_sources": [
+        "https://gowilkesu.com/sports/mens-basketball/schedule",
+        "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        325,
+        784
+      ],
+      "source_kind": "official_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM ET",
+      "venue": "Marts Center",
+      "venue_location": "Wilkes-Barre, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -130596,20 +130873,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-        "https://luthernorse.com/sports/mens-basketball/schedule?grid=true"
+        "https://luthernorse.com/sports/mens-basketball/schedule?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999"
       ],
       "verified_by_org_ids": [
         53,
         372
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:30 p.m.",
-      "venue": "Flood Arena (Sports Center)",
-      "venue_location": "Beloit, Wis.",
+      "tipoff_as_posted": "7:30 P.M.",
+      "venue": "",
+      "venue_location": "Beloit, WI",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -131932,6 +132209,34 @@
       "tipoff_as_posted": "7:00 pm",
       "venue": "Yoder Arena",
       "venue_location": "Harrisonburg, VA",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-02-10-211-325",
+      "date": "2027-02-10",
+      "away_org_id": 211,
+      "home_org_id": 325,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://etownbluejays.com/sports/mens-basketball/schedule",
+      "official_schedule_sources": [
+        "https://etownbluejays.com/sports/mens-basketball/schedule",
+        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        211,
+        325
+      ],
+      "source_kind": "official_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "7:00 PM ET",
+      "venue": "",
+      "venue_location": "Huntingdon, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -135229,14 +135534,14 @@
       "status": "scheduled",
       "source_url": "https://www.cornellrams.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://www.cornellrams.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         166
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Small Athletic and Wellness Center",
@@ -143522,14 +143827,14 @@
       "status": "scheduled",
       "source_url": "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://midwestconference.org/schedule.aspx?schedule=3999",
         "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         577
       ],
-      "source_kind": "official_school",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Doc Weiske '50 Memorial Gymnasium",
