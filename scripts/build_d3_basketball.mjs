@@ -269,6 +269,34 @@ function rebuild(gender,previous,results,additionalTeams=[]){
     if(signatures.size>1||entries.some(g=>g.result_disputed)){selected.elo_eligible=false;selected.result_disputed=true;}
     list.push(selected);
   }
+  // Carry forward explicit school fixture evidence; never default to the host's arena.
+  const fixturePath=path.join(DATA,'d3-'+gender+'-official-fixtures-2026-27.json');
+  if(fs.existsSync(fixturePath)){
+    const fd=JSON.parse(fs.readFileSync(fixturePath,'utf8'));
+    if(fd.division!=='d3'||fd.gender!==gender||fd.season!==SEASON)throw Error('Wrong official fixture identity');
+    const k=(date,a,h)=>date+'|'+[a,h].sort((a,b)=>a-b).join('|');
+    const index=new Map();
+    for(const f of fd.fixtures||[]){
+      const key=k(f.date,f.away_org_id,f.home_org_id);
+      const rows=index.get(key)||[];rows.push(f);index.set(key,rows);
+    }
+    for(const g of list){
+      const a=teams.get(g.away)?.ncaa_org_id,h=teams.get(g.home)?.ncaa_org_id;
+      if(!a||!h)continue;
+      const matches=index.get(k(g.date,a,h))||[];
+      if(matches.length!==1)continue;
+      const f=matches[0];
+      if(f.neutral!==g.neutral||(!f.neutral&&(f.away_org_id!==a||f.home_org_id!==h))){
+        g.site_review_required=true;g.site_review_evidence={away_org_id:f.away_org_id,home_org_id:f.home_org_id,neutral:f.neutral,source_url:f.source_url};
+        continue;
+      }
+      delete g.site_review_required;delete g.site_review_evidence;
+      if(!g.venue&&f.venue)g.venue=f.venue;
+      if(!g.venue_location&&f.venue_location)g.venue_location=f.venue_location;
+      if(f.venue||f.venue_location)g.venue_source_urls=f.official_schedule_sources||[f.source_url];
+      if(typeof f.conference_game==='boolean'&&typeof g.conference_game!=='boolean')g.conference_game=f.conference_game;
+    }
+  }
   const rated=rating(teams,list);
   const errors=results.filter(x=>x.error).map(x=>({date:x.date,error:x.error}));
   const scanned=results.filter(x=>!x.error).map(x=>x.date);
