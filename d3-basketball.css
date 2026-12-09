@@ -34,3 +34,5 @@
 #d3-paper #elo-board .rank-table{width:100%}
 #d3-paper #d3-rank-search{width:100%;max-width:420px}
 #d3-paper .sl-day-controls{flex-wrap:wrap}
+
+.d3-conference-directory,.d3-form-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}.d3-conference-directory a,.d3-form-card,.d3-team-nav a{padding:10px 14px;border:1px solid #cbd5e1;border-radius:22px;background:#fff;color:#17263a;text-decoration:none}.d3-conference-directory small{display:block;color:#475569}.d3-form-card.win{background:#e3f4e9;border-color:#65a981}.d3-form-card.loss{background:#fae6e6;border-color:#cc8c8c}.d3-team-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#conference-board h2{margin-top:20px}#conference-board .conference-ledger-scroll{overflow-x:auto}#d3-next .game-card{max-width:780px}
