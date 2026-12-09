@@ -63,6 +63,12 @@ def reconcile_verified_gaps(games, evidence):
         if stale:
             games.pop(row["stale_id"])
             counts["stale_duplicates_removed"] += 1
+        tournament = row.get("tournament")
+        if tournament:
+            final.update(neutral=True, conference_game=False, tournament=tournament["name"],
+                         tournament_organizer_id=tournament["id"],
+                         tournament_organizer_source=tournament["source"],
+                         venue=tournament["venue"])
         if final.get("date") != row["official_date"]:
             final["date"] = row["official_date"]
             final["official_game_date_source_url"] = row["source"]
