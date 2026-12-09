@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T18:55:11.278Z",
+  "as_of": "2026-12-09T18:56:57.593Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2508,
     "valid_fixtures": 2507,
-    "eligible_finals": 1022,
+    "eligible_finals": 1023,
     "duplicate_scorecards_collapsed": 519,
     "competing_same_day_results": 10,
     "scoreboard_identity_review_required": 0,
@@ -39,7 +39,7 @@
       }
     ],
     "reconciled_scoreboard_aliases": 299,
-    "unreferenced_alias_rows_removed": 13,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -142,10 +142,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1466.2,
+      "elo": 1458.9,
       "w": 1,
-      "l": 4,
-      "games_rated": 5,
+      "l": 5,
+      "games_rated": 6,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6234,10 +6234,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1524.3,
-      "w": 4,
+      "elo": 1531.9,
+      "w": 5,
       "l": 2,
-      "games_rated": 6,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9694,7 +9694,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1505.6,
+      "elo": 1505.3,
       "w": 5,
       "l": 4,
       "games_rated": 9,
@@ -14273,6 +14273,29 @@
           "home_score": 80,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6667669"
+        },
+        {
+          "id": "women-6667669",
+          "away": "alma-college",
+          "home": "otterbein-university",
+          "away_score": 43,
+          "home_score": 80,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6667669",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "alma",
+              "source_slug": "alma",
+              "ncaa_org_id": 21,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "otterbein",
+              "source_slug": "otterbein",
+              "ncaa_org_id": 531,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "scoreboard_team_aliases": {
@@ -14288,7 +14311,11 @@
           "ncaa_org_id": 531,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://otterbeincardinals.com/sports/womens-basketball/stats/2026-27/alma-college/boxscore/8107",
+        "https://www.ncaa.com/game/6667669"
+      ]
     },
     {
       "id": "women-6667670",
@@ -15142,6 +15169,29 @@
           "home_score": 47,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6667688"
+        },
+        {
+          "id": "women-6667688",
+          "away": "baldwin-wallace-university",
+          "home": "hanover-college",
+          "away_score": 69,
+          "home_score": 47,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6667688",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "baldwin-wallace",
+              "source_slug": "baldwin-wallace",
+              "ncaa_org_id": 46,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "hanover",
+              "source_slug": "hanover",
+              "ncaa_org_id": 1115,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "scoreboard_team_aliases": {
@@ -15157,7 +15207,11 @@
           "ncaa_org_id": 1115,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://bwyellowjackets.com/sports/womens-basketball/stats/2026-27/hanover/boxscore/9233",
+        "https://www.ncaa.com/game/6667688"
+      ]
     },
     {
       "id": "women-6667689",
@@ -15302,6 +15356,29 @@
           "home_score": 72,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6667693"
+        },
+        {
+          "id": "women-6667693",
+          "away": "roger-williams-university",
+          "home": "babson-college",
+          "away_score": 52,
+          "home_score": 72,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6667693",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "roger-williams",
+              "source_slug": "roger-williams",
+              "ncaa_org_id": 583,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "babson",
+              "source_slug": "babson",
+              "ncaa_org_id": 45,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "scoreboard_team_aliases": {
@@ -15317,7 +15394,11 @@
           "ncaa_org_id": 45,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://babsonathletics.com/sports/womens-basketball/stats/2026-27/roger-williams/boxscore/16362",
+        "https://www.ncaa.com/game/6667693"
+      ]
     },
     {
       "id": "women-6667694",
@@ -65161,26 +65242,26 @@
       "date": "2026-12-05",
       "away": "albertus-magnus-college",
       "home": "new-england-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 53,
+      "home_score": 68,
       "start_time": "1:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6668032",
+      "source_url": "https://athletics.nec.edu/sports/womens-basketball/stats/2026-27/albertus-magnus-college/boxscore/17835",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
-        "home": {
-          "source_id": "new-england-col",
-          "source_slug": "new-england-col",
-          "ncaa_org_id": 467,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
         "away": {
           "source_id": "albertus-magnus",
           "source_slug": "albertus-magnus",
           "ncaa_org_id": 2798,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "new-england-col",
+          "source_slug": "new-england-col",
+          "ncaa_org_id": 467,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
@@ -65189,7 +65270,28 @@
       "venue_source_urls": [
         "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305"
-      ]
+      ],
+      "official_result_sources": [
+        "https://athletics.nec.edu/news/2026/12/5/womens-basketball-crearys-22-point-performance-propels-grims-past-albertus-magnus.aspx",
+        "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.nec.edu/sports/womens-basketball/stats/2026-27/albertus-magnus-college/boxscore/17835",
+        "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Official New England College box score and recap record the completed result; the GNAC schedule independently confirms actual roles and date. Update the existing scheduled NCAA game card rather than creating a duplicate.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6668032"
+      ],
+      "result_source_urls": [
+        "https://athletics.nec.edu/sports/womens-basketball/stats/2026-27/albertus-magnus-college/boxscore/17835",
+        "https://www.ncaa.com/game/6668032"
+      ],
+      "superseded_results": [],
+      "pregame_elo_home": 1524.3,
+      "pregame_elo_away": 1454.3,
+      "pred_home_pct": 68.5
     },
     {
       "id": "women-6668051",
@@ -70839,6 +70941,23 @@
           "home_score": 62,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6673180"
+        },
+        {
+          "id": "women-6673180",
+          "away": "regent-university",
+          "home": "notre-dame-of-maryland-university",
+          "away_score": 43,
+          "home_score": 62,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6673180",
+          "scoreboard_team_aliases": {
+            "home": {
+              "source_id": "notre-dame-md",
+              "source_slug": "notre-dame-md",
+              "ncaa_org_id": 8600,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -70855,7 +70974,11 @@
           "ncaa_org_id": 8600,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://notredamegators.com/sports/womens-basketball/stats/2026-27/regent/boxscore/4440",
+        "https://www.ncaa.com/game/6673180"
+      ]
     },
     {
       "id": "women-6674013",
@@ -70937,6 +71060,29 @@
           "home_score": 76,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6674504"
+        },
+        {
+          "id": "women-6674504",
+          "away": "bryn-mawr-college",
+          "home": "penn-state-berks-college",
+          "away_score": 67,
+          "home_score": 76,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6674504",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "bryn-mawr",
+              "source_slug": "bryn-mawr",
+              "ncaa_org_id": 82,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "penn-st-berks",
+              "source_slug": "penn-st-berks",
+              "ncaa_org_id": 30044,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -70959,7 +71105,11 @@
           "ncaa_org_id": 30044,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/bryn-mawr-college/boxscore/7299",
+        "https://www.ncaa.com/game/6674504"
+      ]
     },
     {
       "id": "women-6678139",
@@ -71185,6 +71335,29 @@
           "home_score": 48,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6662050"
+        },
+        {
+          "id": "women-6662050",
+          "away": "eastern-mennonite-university",
+          "home": "randolph-college",
+          "away_score": 56,
+          "home_score": 48,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6662050",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "east-mennonite",
+              "source_slug": "east-mennonite",
+              "ncaa_org_id": 203,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "randolph",
+              "source_slug": "randolph",
+              "ncaa_org_id": 566,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -71207,7 +71380,11 @@
           "ncaa_org_id": 566,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://emuroyals.com/sports/womens-basketball/stats/2026-27/randolph-college/boxscore/7243",
+        "https://www.ncaa.com/game/6662050"
+      ]
     },
     {
       "id": "women-6667076",
@@ -71403,6 +71580,29 @@
           "home_score": 51,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6669736"
+        },
+        {
+          "id": "women-6669736",
+          "away": "emerson-college",
+          "home": "western-new-england-university",
+          "away_score": 39,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6669736",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "emerson",
+              "source_slug": "emerson",
+              "ncaa_org_id": 214,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "western-new-eng",
+              "source_slug": "western-new-eng",
+              "ncaa_org_id": 775,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -71425,7 +71625,11 @@
           "ncaa_org_id": 775,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://emersonlions.com/sports/womens-basketball/stats/2026-27/western-new-england-university/boxscore/4463",
+        "https://www.ncaa.com/game/6669736"
+      ]
     },
     {
       "id": "women-6669771",
@@ -71557,6 +71761,23 @@
           "home_score": 73,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6670301"
+        },
+        {
+          "id": "women-6670301",
+          "away": "gwynedd-mercy-university",
+          "home": "penn-state-harrisburg",
+          "away_score": 63,
+          "home_score": 73,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6670301",
+          "scoreboard_team_aliases": {
+            "home": {
+              "source_id": "penn-st-harrisburg",
+              "source_slug": "penn-st-harrisburg",
+              "ncaa_org_id": 30081,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -71573,7 +71794,11 @@
           "ncaa_org_id": 30081,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://psuharrisburgsports.com/sports/womens-basketball/stats/2026-27/gwynedd-mercy/boxscore/5702",
+        "https://www.ncaa.com/game/6670301"
+      ]
     },
     {
       "id": "women-6670542",
@@ -71623,6 +71848,23 @@
           "home_score": 108,
           "neutral": false,
           "source_url": "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290"
+        },
+        {
+          "id": "women-6670542",
+          "away": "greenville-university",
+          "home": "washington-st-louis",
+          "away_score": 42,
+          "home_score": 108,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6670542",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "greenville",
+              "source_slug": "greenville",
+              "ncaa_org_id": 1111,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -71639,7 +71881,11 @@
           "ncaa_org_id": 1111,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290",
+        "https://www.ncaa.com/game/6670542"
+      ]
     },
     {
       "id": "women-6671230",
@@ -71809,9 +72055,9 @@
       "venue_source_urls": [
         "https://coastguardathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1454.3,
+      "pregame_elo_home": 1446.7,
       "pregame_elo_away": 1517.5,
-      "pred_home_pct": 50.3
+      "pred_home_pct": 49.2
     },
     {
       "id": "women-6673350",
@@ -71860,6 +72106,23 @@
           "home_score": 55,
           "neutral": false,
           "source_url": "https://gounitedeast.com/schedule.aspx?schedule=3832"
+        },
+        {
+          "id": "women-6673350",
+          "away": "swarthmore-college",
+          "home": "penn-st-brandywine",
+          "away_score": 88,
+          "home_score": 55,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6673350",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "swarthmore",
+              "source_slug": "swarthmore",
+              "ncaa_org_id": 686,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -71876,7 +72139,11 @@
           "ncaa_org_id": 686,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://gounitedeast.com/schedule.aspx?schedule=3832",
+        "https://www.ncaa.com/game/6673350"
+      ]
     },
     {
       "id": "women-6673435",
@@ -72089,6 +72356,23 @@
           "home_score": 51,
           "neutral": false,
           "source_url": "https://www.ncaa.com/game/6675927"
+        },
+        {
+          "id": "women-6675927",
+          "away": "manhattanville-university",
+          "home": "university-of-mount-saint-vincent",
+          "away_score": 56,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6675927",
+          "scoreboard_team_aliases": {
+            "home": {
+              "source_id": "mt-st-vincent",
+              "source_slug": "mt-st-vincent",
+              "ncaa_org_id": 451,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
         }
       ],
       "venue_source_urls": [
@@ -72105,7 +72389,11 @@
           "ncaa_org_id": 451,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_urls": [
+        "https://govaliants.com/sports/womens-basketball/stats/2026-27/university-of-mount-saint-vincent/boxscore/16348",
+        "https://www.ncaa.com/game/6675927"
+      ]
     },
     {
       "id": "women-6678179",
