@@ -131,8 +131,9 @@ def game(event):
     for b in c.get("geoBroadcasts",[]) or []:
         name=(b.get("media") or {}).get("shortName")
         if name:networks.append(name)
+    neutral=c.get("neutralSite")
     out={"id":str(event.get("id") or ""),"date":date,"home_id":hid,"away_id":aid,
-         "neutral":bool(c.get("neutralSite")),"site_verified":True,
+         "neutral":neutral is True,"site_verified":isinstance(neutral,bool),
          "conference_game":c.get("conferenceCompetition") if isinstance(c.get("conferenceCompetition"),bool) else None,
          "venue":(c.get("venue") or {}).get("fullName"),
          "broadcast":", ".join(dict.fromkeys(str(n) for n in networks if n)) or None,

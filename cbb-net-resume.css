@@ -21,3 +21,7 @@
 .cbb-net-record-games :is(ul,p){margin:2px 0 8px}
 .cbb-net-record-games ul{padding-inline-start:17px}
 .cbb-net-record:not(.cbb-net-record--dismissed):hover .cbb-net-record-games,.cbb-net-record button[aria-expanded="true"]+.cbb-net-record-games{display:block}
+
+.cbb-net-badges.cbb-net-records{flex-wrap:nowrap;white-space:nowrap;width:max-content}
+.cbb-net-records>span,.cbb-net-records>.cbb-net-record{flex:none}
+.cbb-net-record button{white-space:nowrap}

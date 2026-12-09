@@ -40,6 +40,19 @@ class WomenLiveIngestionTests(unittest.TestCase):
     def load(self,name):
         return json.loads((self.root/name).read_text())
 
+    def test_missing_neutral_flag_keeps_final_but_leaves_venue_unverified(self):
+        raw=event("101","2026-12-09")
+        contest=raw["competitions"][0]
+        del contest["neutralSite"]
+        final=wbb.game(raw)
+        self.assertEqual(final["status"],"final")
+        self.assertIs(final["site_verified"],False)
+        for neutral in (True,False):
+            contest["neutralSite"]=neutral
+            final=wbb.game(raw)
+            self.assertIs(final["site_verified"],True)
+            self.assertIs(final["neutral"],neutral)
+
     def test_refresh_checks_six_dates_and_keeps_prior_finals(self):
         (self.root/"ncaaw-2026-27-verified-games.json").write_text(json.dumps({
             "season":"2026-27","games":[{
