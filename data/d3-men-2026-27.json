@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T17:57:11.962Z",
+  "as_of": "2026-12-09T18:10:06.442Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -12,107 +12,27 @@
     "status": "Provisional parameters; no DIII historical calibration claimed"
   },
   "coverage": {
-    "discovered_teams": 763,
+    "discovered_teams": 766,
     "confirmed_d3_teams": 406,
-    "published_games": 2077,
-    "valid_fixtures": 2077,
+    "published_games": 2099,
+    "valid_fixtures": 2099,
     "eligible_finals": 558,
-    "scanned_days": 42,
+    "scanned_days": 14,
     "failed_days": [
       {
-        "date": "2026-10-15",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-16",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-17",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-18",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-19",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-20",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-21",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-22",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-23",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-24",
+        "date": "2026-12-04",
         "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: The operation was aborted due to timeout"
-      },
-      {
-        "date": "2026-10-25",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-26",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-27",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-28",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-29",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-30",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-31",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-11-01",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-11-25",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: The operation was aborted due to timeout"
-      },
-      {
-        "date": "2026-11-26",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
       },
       {
         "date": "2026-12-08",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: The operation was aborted due to timeout"
-      },
-      {
-        "date": "2026-12-14",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: The operation was aborted due to timeout"
+        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: HTTP 504"
       }
     ],
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
     "verified_logo_slugs": 295,
-    "unmatched_logo_slugs": 468,
+    "unmatched_logo_slugs": 471,
     "official_directory_count": 406,
     "ncaa_projected_programs": 407,
     "official_vs_projection_gap": 1,
@@ -6296,7 +6216,7 @@
     {
       "id": "nazareth-university",
       "name": "Nazareth University",
-      "slug": "nazareth",
+      "slug": "",
       "conference": "Empire 8",
       "conference_id": 863,
       "state": "NY",
@@ -8594,6 +8514,18 @@
       "l": 1,
       "games_rated": 2,
       "logo_source": "NCAA school index · exact organization ID"
+    },
+    {
+      "id": "south-dakota-st",
+      "name": "South Dakota St.",
+      "slug": "south-dakota-st",
+      "conference": "",
+      "d3_confirmed": false,
+      "identity_source": "NCAA game scoreboard",
+      "elo": 1500,
+      "w": 0,
+      "l": 0,
+      "games_rated": 0
     },
     {
       "id": "southeast-mo-st",
@@ -10942,6 +10874,18 @@
       "games_rated": 0
     },
     {
+      "id": "upper-iowa",
+      "name": "Upper Iowa",
+      "slug": "upper-iowa",
+      "conference": "",
+      "d3_confirmed": false,
+      "identity_source": "NCAA game scoreboard",
+      "elo": 1500,
+      "w": 0,
+      "l": 0,
+      "games_rated": 0
+    },
+    {
       "id": "ursinus-college",
       "name": "Ursinus College",
       "slug": "ursinus",
@@ -11801,6 +11745,18 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
+      "elo": 1500,
+      "w": 0,
+      "l": 0,
+      "games_rated": 0
+    },
+    {
+      "id": "wheeling-jesuit",
+      "name": "Wheeling",
+      "slug": "wheeling-jesuit",
+      "conference": "",
+      "d3_confirmed": false,
+      "identity_source": "NCAA game scoreboard",
       "elo": 1500,
       "w": 0,
       "l": 0,
@@ -44182,6 +44138,336 @@
       "home_score": null,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679705",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6651959",
+      "date": "2026-12-14",
+      "away": "buena-vista-university",
+      "home": "south-dakota-st",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "8:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6651959",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6655890",
+      "date": "2026-12-14",
+      "away": "mount-aloysius-college",
+      "home": "mercyhurst",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "12:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6655890",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6661411",
+      "date": "2026-12-14",
+      "away": "west-coast-baptist",
+      "home": "whittier-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "4:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6661411",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6661533",
+      "date": "2026-12-14",
+      "away": "crown-mn",
+      "home": "upper-iowa",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "8:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6661533",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6662262",
+      "date": "2026-12-14",
+      "away": "bridgewater-va",
+      "home": "marymount-va",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6662262",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6667719",
+      "date": "2026-12-14",
+      "away": "me-augusta",
+      "home": "maine-maritime",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:30 PM ET",
+      "source_url": "https://www.ncaa.com/game/6667719",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6668109",
+      "date": "2026-12-14",
+      "away": "franciscan",
+      "home": "wheeling-jesuit",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "11:30 AM ET",
+      "source_url": "https://www.ncaa.com/game/6668109",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6668431",
+      "date": "2026-12-14",
+      "away": "gallaudet-university",
+      "home": "widener-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6668431",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true
+    },
+    {
+      "id": "men-6670574",
+      "date": "2026-12-14",
+      "away": "plattsburgh-st",
+      "home": "clarkson-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "2:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6670574",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6671049",
+      "date": "2026-12-14",
+      "away": "rivier-university",
+      "home": "tufts-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6671049",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true
+    },
+    {
+      "id": "men-6671145",
+      "date": "2026-12-14",
+      "away": "cal-lutheran",
+      "home": "azusa-pacific-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "10:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6671145",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6671351",
+      "date": "2026-12-14",
+      "away": "university-of-mary-washington",
+      "home": "guilford-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6671351",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true
+    },
+    {
+      "id": "men-6671560",
+      "date": "2026-12-14",
+      "away": "paul-smith",
+      "home": "keystone-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6671560",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6671952",
+      "date": "2026-12-14",
+      "away": "vermont-tech",
+      "home": "new-england-col",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6671952",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6672697",
+      "date": "2026-12-14",
+      "away": "uc-santa-cruz",
+      "home": "caltech",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "5:30 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672697",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6672982",
+      "date": "2026-12-14",
+      "away": "york-ny",
+      "home": "new-york-u",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672982",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6673618",
+      "date": "2026-12-14",
+      "away": "bethany-wv",
+      "home": "pitt-greensburg",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "2:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6673618",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6674334",
+      "date": "2026-12-14",
+      "away": "shenandoah-university",
+      "home": "wash-lee",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6674334",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6675118",
+      "date": "2026-12-14",
+      "away": "husson-university",
+      "home": "bowdoin-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6675118",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true
+    },
+    {
+      "id": "men-6675125",
+      "date": "2026-12-14",
+      "away": "st-joseph-ct",
+      "home": "trinity-ct",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6675125",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6675191",
+      "date": "2026-12-14",
+      "away": "western-conn-st",
+      "home": "ccny",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "12:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6675191",
+      "source_provider": "NCAA scoreboard mirror",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6677868",
+      "date": "2026-12-14",
+      "away": "connecticut-col",
+      "home": "umass-boston",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6677868",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
