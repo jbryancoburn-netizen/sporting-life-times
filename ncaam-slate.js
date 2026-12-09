@@ -913,6 +913,14 @@ const mascot=t=>{const full=String(t?.full||'').trim(),school=String(t?.name||''
 };
 const divisionTeams=new Map();
 let divisionTeamRequest;
+const divisionSchoolAliases=new Map([
+ ['wheaton ma','Wheaton College (Massachusetts)'],
+ ['barry buccaneers','Barry'],
+ ['rhode island college anchormen','Rhode Island College'],
+ ['hardin simmons cowboys','Hardin-Simmons University'],
+ ['western oregon wolves','Western Oregon'],
+ ['hawai i hilo vulcans','Hawaiʻi–Hilo']
+]);
 const schoolKey=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function loadDivisionTeams(){
  const gender=women?'women':'men';
@@ -934,7 +942,7 @@ const lowerDivisionTeam=t=>{
  const label=String(t?.id)==='2145'?'University of Colorado Colorado Springs':'';
  const mark=outsideMark(t);
  const matches=new Set([t?.schoolName,t?.name,t?.full,label,mark?.school,mark?.corrected_name,...(mark?.aliases||[])]
-  .map(schoolKey).map(key=>divisionTeams.get(key)).filter(Boolean));
+  .map(schoolKey).map(key=>divisionTeams.get(schoolKey(divisionSchoolAliases.get(key)||key))).filter(Boolean));
  return matches.size===1?[...matches][0]:null;
 };
 const teamPage=t=>lowerDivisionTeam(t)?.href||(women?
@@ -1023,14 +1031,15 @@ const emblem=(t,g)=>{
   if(String(t?.id)==='2145'){
     const logo='https://images.seeklogo.com/logo-png/41/1/uccs-mountain-lions-logo-png_seeklogo-410018.png';
     return '<span class="sl-emblem" style="--ring1:#CFB87C;--ring2:#565A5C" data-fallback="UCCS">'+
-      '<img loading="lazy" decoding="async" src="'+logo+'" alt="UCCS Mountain Lions athletic crest" onerror="this.replaceWith(document.createTextNode(\'UCCS\'))">'+
+      '<img loading="eager" decoding="async" src="'+logo+'" alt="UCCS Mountain Lions athletic crest" onerror="this.replaceWith(document.createTextNode(\'UCCS\'))">'+
       '</span>';
   }
   if(window.MBBLogos?.byESPN){
     const fixture=!women&&g?{day:g.day,opponentId:String(t===g.home?g.away.id:g.home.id)}:null;
     const mark=window.MBBLogos.byESPN(t.id,'featured',t.full||t.name,fixture);
     // Preserve the shared artwork and let unmatched outside opponents try verified alternate sources.
-    if(t.canonical||!mark.includes('mbb-mark--missing'))return mark;
+    if(t.canonical)return mark;
+    if(!mark.includes('mbb-mark--missing'))return mark.replace('loading="lazy"','loading="eager"');
   }
   const obj=womenTeams.get(String(t.id))||ratings.get(String(t.id))||{};
   // The external mark comes from the verified opponent-ID registry, never a
@@ -1049,7 +1058,7 @@ const emblem=(t,g)=>{
   // Try the vetted second host before returning to text if an image is blocked.
   const onError="if(this.dataset.logoAlternate){let next=this.dataset.logoAlternate;this.dataset.logoAlternate='';this.src=next}else this.replaceWith(document.createTextNode(this.parentElement.dataset.fallback))";
   return '<span class="sl-emblem" style="--ring1:'+esc(primary)+';--ring2:'+esc(accent)+'" data-fallback="'+esc(initials)+'">'+
-    (safe?'<img loading="lazy" decoding="async" src="'+esc(safe)+'" data-logo-alternate="'+esc(alternate)+'" alt="" onerror="'+esc(onError)+'">':
+    (safe?'<img loading="'+(t.canonical?'lazy':'eager')+'" decoding="async" src="'+esc(safe)+'" data-logo-alternate="'+esc(alternate)+'" alt="" onerror="'+esc(onError)+'">':
     '<span>'+esc(initials)+'</span>')+'</span>';
 };
 const rating=t=>{const r=rankOf(t,ratings,women);return r&&Number.isFinite(+r.elo)?Math.round(+r.elo):null};
