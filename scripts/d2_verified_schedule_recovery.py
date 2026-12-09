@@ -270,6 +270,38 @@ def reconcile_verified_gaps(games, evidence):
         if tip:
             game.update(start_time=tip,tipoff_source_url=schedule[0])
         counts["reviewed_home_swaps_applied"] += 1
+    # Correct only the two reviewed NCAA tips, not dates, sides, or results.
+    official_tipoffs = {
+        "6662134": (
+            "2026-12-12", "converse", "lincoln-mo", "12:00 PM ET", "1:00 PM ET",
+            "https://glvcsports.com/schedule.aspx?schedule=6691",
+            "https://lubluetigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://govalkyries.com/schedule.aspx?path=mbball&season=2026-2027",
+        ),
+        "6656556": (
+            "2027-01-06", "university-of-south-carolina-aiken", "columbus-state-university",
+            "12:00 AM ET", "5:30 PM ET",
+            "https://csucougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://pacersports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        ),
+    }
+    for ident in evidence.get("reviewed_tipoff_correction_ids", []):
+        proof = official_tipoffs.get(ident)
+        game = games.get(ident)
+        if not proof or not game:
+            continue
+        day, away, home, old_tip, new_tip, *sources = proof
+        if (game.get("id") != ident or game.get("ncaa_id") != ident
+                or game.get("source_url") != f"https://www.ncaa.com/game/{ident}"
+                or game.get("status") != "scheduled"
+                or game.get("away_score") is not None or game.get("home_score") is not None
+                or (game.get("date"), game.get("away"), game.get("home"), game.get("start_time"))
+                    != (day, away, home, old_tip)
+                or sum(g.get("date") == day and {g.get("away"), g.get("home")} == {away, home}
+                       for g in games.values()) != 1):
+            continue
+        game.update(start_time=new_tip, tipoff_source_url=sources[0], tipoff_source_urls=sources)
+        counts["reviewed_tipoff_corrections_applied"] += 1
     return dict(counts)
 
 
