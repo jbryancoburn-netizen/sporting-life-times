@@ -203,7 +203,7 @@ function reinstateReviewedFinal(list,matches,review,game,gender){
   return corrected;
 }
 
-function rebuild(gender,previous,results,additionalTeams=[]){
+function rebuild(gender,previous,results,additionalTeams=[],loadCrosswalk=applyOfficialLogoCrosswalk){
   const teams=new Map((previous.teams||[]).filter(x=>x.d3_confirmed||!/ESPN Division III basketball group 52/.test(x.identity_source||'')).map(x=>[x.id,{...x}]));
   // Only the NCAA's year-specific sponsorship roster may establish a team as
   // an officially verified current DIII program.
@@ -214,7 +214,7 @@ function rebuild(gender,previous,results,additionalTeams=[]){
   // Resolve scoreboard SEO identifiers against the independently verified NCAA
   // school-index organization-ID crosswalk, never via fuzzy abbreviations.
   const officialSlugs=new Map();
-  applyOfficialLogoCrosswalk([...teams.values()]);
+  loadCrosswalk([...teams.values()]);
   for(const t of teams.values()){
     if(!t.d3_confirmed||t.membership_year!==2027||!Number.isInteger(t.ncaa_org_id)||
        t.logo_source!=='NCAA school index · exact organization ID'||!t.slug)continue;
@@ -556,6 +556,27 @@ function selftest(){
   assert.equal(corrected.away_score,68);
   assert.deepEqual(corrected.result_source_game_ids,[raw.id,revised.id]);
   assert.equal(corrected.superseded_results.find(x=>x.id===raw.id).away_score,67);
+  const verified={...officialTeam,id:'bridgewater-state-university',name:'Bridgewater State University',ncaa_org_id:111,slug:'bridgewater-st',logo_source:'NCAA school index · exact organization ID'};
+  const counterpart={...officialAway,ncaa_org_id:222};
+  const historical={...game,id:'historical-alias',away:'bridgewater-st',home:counterpart.id};
+  const previousAlias={id:'bridgewater-st',name:'Bridgewater St.',slug:'bridgewater-st',d3_confirmed:false};
+  const noop=()=>{};
+  const restored=rebuild('men',{teams:[verified,counterpart,previousAlias],games:[historical]},[],[],noop);
+  assert.equal(restored.games[0].away,verified.id);
+  assert.equal(restored.games[0].original_scoreboard_participants.away,previousAlias.id);
+  assert.equal(restored.teams.length,2);
+  assert.equal(restored.coverage.eligible_finals,1);
+  assert.equal(restored.coverage.reconciled_scoreboard_aliases,1);
+  assert.equal(restored.teams.find(t=>t.id===verified.id).games_rated,1);
+  const duplicate=rebuild('men',{teams:[verified,counterpart,previousAlias],games:[historical,{...historical,id:'other',away:verified.id,away_score:99}]},[],[],noop);
+  assert.equal(duplicate.games.length,1);
+  assert.equal(duplicate.games[0].result_disputed,true);
+  assert.equal(duplicate.coverage.eligible_finals,0);
+  assert.equal(duplicate.games[0].duplicate_result_evidence.length,2);
+  const wrong={...previousAlias,ncaa_org_id:999};
+  const collision=rebuild('men',{teams:[verified,counterpart,wrong],games:[historical]},[],[],noop);
+  assert.equal(collision.games[0].away,previousAlias.id);
+  assert.equal(collision.coverage.eligible_finals,0);
   console.log('DIII isolated Elo and final-score test passed');
 }
 if(process.argv.includes('--test'))selftest();
