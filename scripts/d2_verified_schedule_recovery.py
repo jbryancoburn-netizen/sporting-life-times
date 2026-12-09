@@ -186,9 +186,16 @@ def reconcile_verified_gaps(games, evidence):
             continue
         del games[ident]
         counts["officially_deleted_finals_quarantined"] += 1
-    # Exactly two reviewed NCAA schedule rows with reversed hosting. Keep the
+    # Reviewed NCAA schedule rows with reversed hosting. Keep the
     # original contest key and never apply a schedule-only correction to finals.
     reviewed = {
+        "6665352": (
+            "2027-01-07", "st-edward-s", "eastern-new-mexico",
+            "Recreation and Athletics Center", "Austin, TX",
+            "https://gohilltoppers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://goeasternathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://lonestarconference.org/schedule.aspx?schedule=4712",
+        ),
         "6665912": (
             "2027-01-07", "cal-state-stanislaus", "cal-state-san-bernardino",
             "Ed & Bertha Fitzpatrick Arena", "Turlock, CA",
