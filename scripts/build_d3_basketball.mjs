@@ -78,18 +78,21 @@ async function fetchDay(gender,date){
     extensions:JSON.stringify({persistedQuery:{version:1,sha256Hash:HASH}}),
     variables:JSON.stringify(params)}).toString();
   const mirror='https://ncaa-api.henrygd.me/scoreboard/basketball-'+gender+'/d3/'+date.replace(/-/g,'/')+'/all-conf';
-  const errors=[];
+  const errors=[];let emptyRead=false;
   for(const [label,url] of [['NCAA GraphQL',graphql],['NCAA scoreboard mirror',mirror]]){
     try{
       const raw=await jsonAt(url);
       const contents=label==='NCAA GraphQL'?raw?.data?.contests:raw.games;
       if(!Array.isArray(contents))throw Error('Missing games array');
       const parsed=contents.map(x=>gameRecord(label==='NCAA GraphQL'?x:(x.game||x),date,gender,label)).filter(Boolean);
+      if(contents.length&&!parsed.length)throw Error('Nonempty response yielded no valid games');
+      if(!parsed.length){emptyRead=true;errors.push(label+': empty scoreboard');continue;}
       return {date,source:label,items:parsed};
     }catch(err){errors.push(label+': '+String(err.message||err).slice(0,95));}
   }
-  return {date,error:errors.join(' | '),items:[]};
+  return {date,error:errors.join(' | '),emptyRead,items:[]};
 }
+
 function rating(teams,games){
   for(const t of teams.values()){t.elo=1500;t.w=0;t.l=0;t.games_rated=0;}
   const finals=games.filter(g=>g.status==='final'&&g.elo_eligible&&
@@ -205,6 +208,25 @@ function rebuild(gender,previous,results,additionalTeams=[]){
   // another team in a DIII scoreboard never promotes a cross-division match.
   const list=[...games.values()];
   for(const g of list)g.elo_eligible=!!(teams.get(g.away)?.d3_confirmed&&teams.get(g.home)?.d3_confirmed);
+  // Explicit conference-only approved Landmark schedule is first-party evidence.
+  // Never infer league status merely from matching membership.
+  if(gender==='men'){
+    const file=path.join(DATA,'d3-landmark-mens-approved-conference-2026-27.json');
+    if(fs.existsSync(file)){
+      const evidence=JSON.parse(fs.readFileSync(file,'utf8'));
+      if(evidence.division==='d3'&&evidence.gender===gender&&evidence.season===SEASON&&evidence.scope==='conference_regular_season_only_not_complete_institutional_schedule'){
+        const keys=new Set();
+        for(const [owner,fixtures] of Object.entries(evidence.programs||{}))for(const f of fixtures)
+          keys.add(f.date+'|'+[Number(owner),f.opponent_org_id].sort((a,b)=>a-b).join('|'));
+        for(const g of list){
+          const a=teams.get(g.away),h=teams.get(g.home);
+          if(a?.ncaa_org_id&&h?.ncaa_org_id&&a.conference&&a.conference===h.conference&&keys.has(g.date+'|'+[a.ncaa_org_id,h.ncaa_org_id].sort((a,b)=>a-b).join('|'))&&g.conference_game!==false){
+            g.conference_game=true;g.conference_source_url=evidence.source_url;
+          }
+        }
+      }
+    }
+  }
   const rated=rating(teams,list);
   const errors=results.filter(x=>x.error).map(x=>({date:x.date,error:x.error}));
   const scanned=results.filter(x=>!x.error).map(x=>x.date);
@@ -248,7 +270,7 @@ async function run(gender,deep=false){
   fs.mkdirSync(DATA,{recursive:true});
   const file=path.join(DATA,'d3-'+gender+'-2026-27.json');
   const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{teams:[],games:[]};
-  const today=iso(new Date()),start=deep||!previous.coverage?.scanned_days?START:addDays(today,-7);
+  const today=iso(new Date()),start=deep||!previous.coverage?.eligible_finals?START:addDays(today,-7);
   const end=addDays(today,deep?21:8),dates=[];
   for(let d=start;d<=end&&d<=END;d=addDays(d,1))dates.push(d);
   const results=[];
@@ -261,6 +283,10 @@ async function run(gender,deep=false){
   if(!successful)throw Error('All NCAA DIII '+gender+' scoreboards failed: retaining previous publication');
   const directory=await officialDirectory(gender);
   const next=rebuild(gender,previous,results,directory.teams);
+  if(today>='2026-11-15'&&today<='2027-04-15'&&!next.coverage.eligible_finals)
+    throw Error('DIII '+gender+' has no eligible finals during active season; refuse empty publication');
+  if(next.coverage.eligible_finals<(previous.coverage?.eligible_finals||0))
+    throw Error('DIII '+gender+' rated-final count regressed; retain prior publication');
   const logoCoverage=applyOfficialLogoCrosswalk(next.teams);
   next.coverage.verified_logo_slugs=logoCoverage.matched;
   next.coverage.unmatched_logo_slugs=logoCoverage.unmatched;
