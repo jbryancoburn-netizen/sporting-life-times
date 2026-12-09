@@ -204,6 +204,17 @@ function renderTeam(d){
  '</section>');
 const reg=window.SLTBasketballStats;if(reg){const summary=reg.fromGames(games,id,{requireFinal:true,requireEligible:true});host.querySelector('.team-stats')?.insertAdjacentHTML('afterend',reg.register(summary,{note:'Only published, Elo-eligible Division III finals enter this statistical register. Partial school calendars are not represented as complete.'}));}
 }
+function resolveGamePermalink(games,requested){
+ if(!requested||!new RegExp('^'+gender+'-(?:[1-9][0-9]*|official-202[67]-[0-9]{2}-[0-9]{2}-[1-9][0-9]*-[1-9][0-9]*)$').test(requested))return null;
+ const direct=games.find(g=>g.id===requested);
+ if(direct)return direct;
+ const aliases=games.filter(g=>g.status==='final'&&g.elo_eligible&&!g.result_disputed&&!g.site_review_required&&
+  g.legacy_scoreboard_identity_review?.reviewed_duplicate_public_id===requested&&
+  Array.isArray(g.result_source_game_ids)&&g.result_source_game_ids.includes(requested)&&
+  Array.isArray(g.superseded_results)&&g.superseded_results.some(old=>old.id===requested&&old.date===g.date&&old.away===g.away&&old.home===g.home&&
+    old.away_score===g.away_score&&old.home_score===g.home_score&&old.neutral===g.neutral));
+ return aliases.length===1?aliases[0]:null;
+}
 function renderHome(d){
  const teams=d.teams.slice().sort((a,b)=>a.name.localeCompare(b.name)),games=d.games.slice();
  const finals=games.filter(g=>g.status==='final'&&g.elo_eligible);
@@ -227,7 +238,15 @@ function renderHome(d){
  drawRankings(); $("d3-rank-search")?.addEventListener("input",drawRankings);
  const dates=[...new Set(games.map(g=>g.date))].sort(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value])),today=parts.year+'-'+parts.month+'-'+parts.day;
  const input=$('game-date');
- const requestedDate=new URLSearchParams(location.search).get('date');
+ const url=new URL(location.href);
+ const requested=url.searchParams.get('game')||url.hash.slice(1);
+ const linked=resolveGamePermalink(games,requested);
+ if(linked){
+  url.searchParams.set('view','ledger');url.searchParams.set('date',linked.date);url.searchParams.set('game',linked.id);
+  if(url.hash.slice(1)===requested)url.hash='';
+  if(url.href!==location.href)history.replaceState(history.state,'',url);
+ }
+ const requestedDate=url.searchParams.get('date');
  input.value=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate||'') ? requestedDate : today;
  const filters=$('d3-filters'),search=$('d3-game-search'),count=$('d3-game-count');
  let filter='all';
@@ -258,11 +277,26 @@ function renderHome(d){
    draw();
   });
  }
+ function clearGamePermalink(){
+  const page=new URL(location.href);
+  if(!page.searchParams.has('game'))return;
+  page.searchParams.delete('game');page.searchParams.set('date',input.value);
+  history.replaceState(history.state,'',page);
+ }
  search?.addEventListener('input',draw);
- input.addEventListener('change',draw);$('d3-today')?.addEventListener('click',()=>{input.value=today;draw();});draw();
+ input.addEventListener('change',()=>{clearGamePermalink();draw();});
+ $('d3-today')?.addEventListener('click',()=>{input.value=today;clearGamePermalink();draw();});draw();
+ if(linked&&state.openedGamePermalink!==linked.id){
+  const entry=[...$('game-grid').querySelectorAll('[data-d3-game-id]')].find(node=>node.dataset.d3GameId===linked.id);
+  if(entry){
+   state.openedGamePermalink=linked.id;
+   const details=entry.querySelector('details');if(details)details.open=true;
+   entry.scrollIntoView({block:'start'});
+  }
+ }
  for(const [id,n] of [['prev-date',-1],['next-date',1]])$(id).addEventListener('click',()=>{
   const target=n<0?dates.findLast(date=>date<input.value):dates.find(date=>date>input.value);
-  if(target){input.value=target;draw();}
+  if(target){input.value=target;clearGamePermalink();draw();}
  });
  const dir=q=>{$('team-directory').innerHTML=teams.filter(t=>(t.name+' '+t.conference).toLowerCase().includes(q)).map(t=>row(t,null)).join('')||'<p class="note">No matching programs found in the published source window.</p>';};
  $('team-search').addEventListener('input',e=>dir(e.target.value.trim().toLowerCase()));dir('');

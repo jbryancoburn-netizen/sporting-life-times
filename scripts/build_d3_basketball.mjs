@@ -264,6 +264,11 @@ function reviewedLegacyContestIndex(gender,teams,logoCrosswalk,register,binding)
          !schoolSlug(entry[side+'_scoreboard_key']))||![entry.away_org_id,entry.home_org_id].includes(entry.school_source_org_id)||
        officialSourceHosts([entry.school_source_url]).size!==1)
       throw Error('Malformed reviewed NCAA legacy contest '+id);
+    const retired=entry.reviewed_duplicate_public_id;
+    if(retired!=null&&(retired!==gender+'-official-'+entry.date+'-'+entry.away_org_id+'-'+entry.home_org_id||
+       !Array.isArray(entry.reviewed_duplicate_school_sources)||entry.reviewed_duplicate_school_sources.length!==2||
+       officialSourceHosts(entry.reviewed_duplicate_school_sources).size!==2))
+      throw Error('Malformed reviewed DIII public game alias '+id);
     contests.set(id,entry);
   }
   return function match(game,rawBySide){
@@ -296,7 +301,8 @@ function reviewedLegacyContestIndex(gender,teams,logoCrosswalk,register,binding)
     if(!usedAlias)return null;
     return {...out,evidence:{register:LEGACY_ALIAS_REGISTER,reviewed_at:register.reviewed_at,
       school_index_url:NCAA_SCHOOL_INDEX,school_result_url:proof.school_source_url,
-      school_result_org_id:proof.school_source_org_id}};
+      school_result_org_id:proof.school_source_org_id,
+      ...(proof.reviewed_duplicate_public_id?{reviewed_duplicate_public_id:proof.reviewed_duplicate_public_id}:{} )}};
   };
 }
 
