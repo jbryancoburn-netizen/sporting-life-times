@@ -26,7 +26,7 @@
       encodeURIComponent(team.team_id) + '">' + MBBLogos.byESPN(team.team_id,'small',team.team) +
       '<span>' + esc(team.team) + '</span></a>';
     const label = region => 'Region ' + (field.regions.indexOf(region) + 1);
-    const {regional,slotHTML} = window.SLTBracketWatch.render({...field,regionSites:{}}, link, label);
+    const {regional,slotHTML,seedList} = window.SLTBracketWatch.render({...field,regionSites:{}}, link, label);
     const teamRows = teams => teams.map(t => '<div class="line">' + link(t) +
       '<span>' + esc(t.conference) + '</span></div>').join('');
     const opening = field.opening.map(game => '<article class="match"><small>' + esc(game.bid) +
@@ -39,11 +39,11 @@
       '<div><dt>Projected AQs</dt><dd>'+field.auto.length+'</dd></div><div><dt>At-large bids</dt><dd>'+field.at.length+'</dd></div>'+ 
       '<div><dt>Opening-round games</dt><dd>'+field.opening.length+'</dd></div></dl></header>'+
       '<nav class="tournament-index" aria-label="Bracket sections"><a href="#field">Regional bracket</a>'+
-      '<a href="#opening">Opening Round</a><a href="#bubble">Bubble</a><a href="#method">Methodology</a></nav>'+
+      '<a href="#opening">Opening Round</a><a href="#s-curve">S-Curve 1–76</a><a href="#bubble">Bubble</a><a href="#method">Methodology</a></nav>'+
       '<section class="panel" id="field"><div class="panel-head"><div><div class="eyebrow">Projected first and second rounds</div><h2>Regional bracket</h2></div></div>'+
       regional+'</section>'+
       '<section class="panel" id="opening"><h2>Opening Round</h2><div class="opening-grid">'+opening+'</div></section>'+
-      '<section class="panel" id="bubble"><h2>The Bubble</h2><div class="bubble">'+
+      seedList+'<section class="panel" id="bubble"><h2>The Bubble</h2><div class="bubble">'+
       '<div><h3>Last four in</h3>'+teamRows(field.at.slice(-4))+'</div>'+
       '<div><h3>First four out</h3>'+teamRows(field.bubble.slice(0,4))+'</div></div></section>'+
       '<section class="panel" id="method"><h2>Projection methodology</h2>'+
