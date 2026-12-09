@@ -12,8 +12,10 @@ from pathlib import Path
 
 try:
     from scripts.d2_elo_chronology import game_sort_key
+    from scripts.d2_verified_records import publish_overall_records
 except ModuleNotFoundError:  # direct python scripts/<name>.py invocation
     from d2_elo_chronology import game_sort_key
+    from d2_verified_records import publish_overall_records
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
@@ -89,6 +91,7 @@ def rebuild_ratings(teams,games,model):
         played+=1
     for t in teams:
         ident=t["id"];t["elo"]=round(elo[ident],1);t["w"]=wins[ident];t["l"]=losses[ident]
+    publish_overall_records({t["id"]:t for t in teams}, games)
     return played
 
 def merge_one(gender,source_dir):

@@ -136,7 +136,7 @@
    (hasEfficiency?[...fields,['offense','RETRO Offense'],['defense','RETRO Defense']]:fields).map(([key,label])=>'<option value="'+key+'">'+label+'</option>').join('')+'</select></label><button type="button" class="cfp-direction" id="d2-conf-direction"></button>'+
    '<span class="cfp-status">'+data.rows.length+' schools · '+(data.verifiedFinals?data.verifiedFinals+' verified league finals':'No verified league finals; ordered by RETRO')+'</span></div>'+
    '<ol class="cfp-list" id="d2-conference-pill-list" aria-label="Division II conference standings"></ol>'+
-   '<p class="cfp-note">Records reflect verified games in this dataset. # in the RETRO chip is the national DII rank. Order is not an official tiebreaker.'+
+   '<p class="cfp-note">Overall reflects verified results in the Ledger and can lag the school’s official record. RETRO uses eligible DII games only. # in the RETRO chip is the national DII rank. Order is not an official tiebreaker.'+
    (transitions?' '+transitions+' transition or future program'+(transitions===1?' is':'s are')+' listed for reference, but excluded from DII RETRO.':'')+'</p></div>';
   let sort='place', reversed=false;
   const list=$('d2-conference-pill-list'),sorter=$('d2-conf-sort'),direction=$('d2-conf-direction');

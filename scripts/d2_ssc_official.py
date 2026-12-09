@@ -21,7 +21,8 @@ ALIASES = {
  "SSC": {
   "barry": ("Barry", "Barry University"),
   "eckerd": ("Eckerd", "Eckerd College"),
-  "embry": ("Embry-Riddle", "Embry Riddle", "Embry-Riddle Aeronautical University"),
+  "embry": ("Embry-Riddle", "Embry Riddle", "Embry-Riddle Aeronautical University",
+            "Embry-Riddle Aeronautical University (Florida)"),
   "flsouthern": ("Florida Southern", "Florida Southern College"),
   "fltech": ("Florida Tech", "Florida Institute of Technology"),
   "lynn": ("Lynn", "Lynn University"),

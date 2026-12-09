@@ -507,6 +507,15 @@ def audit_one(gender: str, data_dir: Path) -> tuple[dict, list[str]]:
             expected_losses[away] += 1
         finals += 1
 
+    try:
+        from scripts.d2_verified_records import record_results
+    except ModuleNotFoundError:
+        from d2_verified_records import record_results
+    if any("overall_w" in t or "overall_l" in t for t in teams):
+        overall_w, overall_l = record_results(by_team, games)
+        for ident, team in by_team.items():
+            if (team.get("overall_w"), team.get("overall_l")) != (overall_w[ident], overall_l[ident]):
+                errors.append(f"{ident}: published overall W-L does not reconcile with verified results")
     for ident, team in by_team.items():
         if team.get("w", 0) != expected_wins[ident] or team.get("l", 0) != expected_losses[ident]:
             errors.append(f"{ident}: published W-L does not reconcile with finals")

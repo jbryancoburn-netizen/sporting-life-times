@@ -2014,6 +2014,10 @@ def update(gender, bootstrap=False, live=False):
         from d2_mec_men_official import enrich_mec_men
         if not rapid or not mec_men_quality or mec_men_quality.get("status")!="MEC 2026-27 exact two-university men's fixtures verified":
             mec_men_quality=enrich_mec_men(games,teams,today)
+    from d2_guest_calendar import apply_guest_schedule
+    guest_calendar_path=DATA/"d2-lackawanna-calendar-2026-27.json"
+    guest_calendar=json.loads(guest_calendar_path.read_text()) if guest_calendar_path.exists() else {}
+    guest_calendar_quality=apply_guest_schedule(gender, games, teams, today, guest_calendar)
     guest_source_file=DATA/"d2-boxscore-sources-2026-27.json"
     guest_evidence=json.loads(guest_source_file.read_text()) if guest_source_file.exists() else {}
     if guest_evidence.get("season")==SEASON:
@@ -2021,9 +2025,14 @@ def update(gender, bootstrap=False, live=False):
     tournament_date_aliases=reconcile_verified_tournament_date_aliases(
         gender,games,tournament.get("ncaa_cross_date_aliases",[]))
     enforce_dii_elo_member_gate(games, teams)
-    from d2_verified_schedule_recovery import recover_conference_flags, reconcile_verified_gaps
+    from d2_verified_schedule_recovery import (
+        apply_confirmed_schedule_fixtures, apply_verified_league_labels,
+        recover_conference_flags, reconcile_verified_gaps,
+    )
     evidence = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
     recovered_gaps = reconcile_verified_gaps(games, evidence[gender])
+    recovered_gaps["verified_upcoming"] = apply_confirmed_schedule_fixtures(games, teams, evidence[gender], today)
+    recovered_gaps["explicit_league_flags"] = apply_verified_league_labels(games, teams, evidence[gender])
     recovered_flags = recover_conference_flags(games, teams)
     print(gender, "verified schedule recovery", recovered_gaps, recovered_flags)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
@@ -2090,6 +2099,8 @@ def update(gender, bootstrap=False, live=False):
         finals+=1
     for key,t in teams.items():
         t["elo"]=round(rating[key],1);t["w"]=wins[key];t["l"]=losses[key]
+    from d2_verified_records import publish_overall_records
+    publish_overall_records(teams, games.values())
     ordered=sorted(teams.values(),key=lambda v:v["name"].lower())
     allgames=sorted(games.values(),key=lambda v:(v["date"],v["id"]))
     quality={"status":("DIRECTORY ONLY — NCAA game feed is empty; schedules, records and Elo changes pending" if not allgames
@@ -2127,6 +2138,7 @@ def update(gender, bootstrap=False, live=False):
         "official_gsc_venue_evidence":gsc_venue_quality,
         "official_cacc_schedule_reconciliation":cacc_quality,
         "official_psac_schedule_reconciliation":psac_quality,
+        "official_lackawanna_calendar":guest_calendar_quality,
         "official_psac_temporary_home_venues":psac_venue_quality,
         "official_gliac_schedule_reconciliation":gliac_quality,
         "official_gliac_university_venue_evidence":gliac_venue_quality,
