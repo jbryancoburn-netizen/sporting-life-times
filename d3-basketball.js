@@ -119,7 +119,7 @@ function card(g){
    (a.name||'Away')+' at '+(h.name||'Home')+' scoreboard',
   away:line(a,g.away_score),home:line(h,g.home_score)
  })||'<p class="note">Scorebug unavailable.</p>';
- const p=mode==='upcoming'&&g.date>=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'})?window.SLTD3Desk.probability(a,h,g,state.data.model.home_elo_edge):null;
+ const p=mode==='upcoming'&&g.date>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())?window.SLTD3Desk.probability(a,h,g,state.data.model.home_elo_edge):null;
  const forecast=p===null?'':'<p class="ledger26-detail-note"><strong>Current DIII RETRO projection:</strong> '+esc(p>=.5?h.name:a.name)+' '+(100*Math.max(p,1-p)).toFixed(1)+'% · not a frozen pregame forecast</p>';
  const unresolvedNote=unresolved?
   '<p class="ledger26-detail-note"><strong>HOME / AWAY AND SITE DISPUTED.</strong> Teams listed alphabetically, not as verified away/home; no score or Elo is inferred.</p>':'';
@@ -344,6 +344,7 @@ async function start(){
     const prior=merged.get(k);
     if(prior){
       if(!prior.venue&&f.venue)prior.venue=f.venue;
+      if(typeof f.conference_game==='boolean'&&typeof prior.conference_game!=='boolean')prior.conference_game=f.conference_game;
       if(!prior.tipoff_as_posted&&f.tipoff_as_posted)prior.tipoff_as_posted=f.tipoff_as_posted;
       prior.official_schedule_sources=f.official_schedule_sources;
       if(!radioMetadata(prior).radio_as_posted)Object.assign(prior,radioMetadata(f));
