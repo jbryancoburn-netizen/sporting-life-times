@@ -1,3 +1,4 @@
+import copy
 import json
 import unittest
 from datetime import date
@@ -79,6 +80,7 @@ class OutsideDivisionTests(unittest.TestCase):
     def test_verified_simon_fraser_washington_loss_counts_only_in_sfu_overall(self):
         path = Path(__file__).resolve().parents[1] / "data" / "d2-cross-division-2026-27.json"
         evidence = json.loads(path.read_text())
+        evidence["men"]["games"] = [g for g in evidence["men"]["games"] if g["id"] == "6679190"]
         team_id = "simon-fraser-university"
         teams = {team_id: {"d2_confirmed": True, "w": 2, "l": 4, "elo": 1473.8}}
         opponents, results = collect(teams, {}, evidence, "men", self.today)
@@ -96,3 +98,41 @@ class OutsideDivisionTests(unittest.TestCase):
         self.assertEqual(teams[team_id], {
             "d2_confirmed": True, "w": 2, "l": 4, "elo": 1473.8, "overall_w": 0, "overall_l": 1,
         })
+
+    def test_simon_fraser_verified_wins_complete_overall_not_retro(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "d2-cross-division-2026-27.json"
+        evidence = json.loads(path.read_text())
+        team_id = "simon-fraser-university"
+        teams = {team_id: {"d2_confirmed": True, "w": 2, "l": 4, "elo": 1473.8},
+                 "azusa-pacific": {"d2_confirmed": False, "not_eligible_for_dii_elo": True}}
+        opponents, results = collect(teams, {}, evidence, "men", self.today)
+        self.assertEqual({k: v["division"] for k, v in opponents.items()}, {
+            "outside-washington": "DI", "outside-azusa-pacific": "DIII",
+            "outside-langara-college": "CCAA (Canada)",
+        })
+        by_id = {g["id"]: g for g in results}
+        langara, azusa = by_id["6663503"], by_id["6675044"]
+        self.assertEqual((langara["away"], langara["away_score"], langara["home"], langara["home_score"]),
+                         ("outside-langara-college", 66, team_id, 109))
+        self.assertEqual((azusa["away"], azusa["away_score"], azusa["home"], azusa["home_score"]),
+                         (team_id, 74, "outside-azusa-pacific", 66))
+        self.assertFalse(langara["neutral"])
+        self.assertTrue(azusa["neutral"])
+        for game in (langara, azusa):
+            self.assertTrue(game["verified"])
+            self.assertTrue(game["counts_overall"])
+            self.assertFalse(game["elo_eligible"])
+            self.assertFalse(game["conference_game"])
+            self.assertNotIn("start_time", game)
+        self.assertEqual(collect(teams, {"upstream-alias": {"ncaa_id": "6675044"}}, evidence,
+                                 "men", self.today)[1], [g for g in results if g["id"] != "6675044"])
+        self.assertEqual(collect(teams, {}, evidence, "women", self.today), ({}, []))
+        wins, losses = record_results(teams, [], results)
+        self.assertEqual(wins, {team_id: 2})
+        self.assertEqual(losses, {team_id: 1})
+        publish_overall_records(teams, [], results)
+        self.assertEqual((teams[team_id]["w"], teams[team_id]["l"], teams[team_id]["elo"]), (2, 4, 1473.8))
+        ambiguous = copy.deepcopy(evidence)
+        langara_team = next(o for o in ambiguous["men"]["opponents"] if o["id"] == "outside-langara-college")
+        langara_team["division"] = "CCAA"
+        self.assertNotIn("outside-langara-college", collect(teams, {}, ambiguous, "men", self.today)[0])

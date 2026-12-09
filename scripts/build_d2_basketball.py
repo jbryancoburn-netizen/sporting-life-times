@@ -2067,6 +2067,7 @@ def update(gender, bootstrap=False, live=False):
     separately_verified_venue_files={
         "near-term-campus":"d2-near-term-campus-venues-2026-27.json",
         "merced-ticket":"d2-merced-ticket-venues-2026-27.json",
+        "nmu-ticket":"d2-nmu-ticket-venues-2026-27.json",
     }
     for label in ("final-box", "broadcast", "school", "reviewed-more", "official-upcoming", *separately_verified_venue_files):
         path=DATA/separately_verified_venue_files.get(label,f"d2-{label}-venue-backfill-2026-27.json")
