@@ -14,6 +14,7 @@ import urllib.request
 from urllib.parse import urlsplit, urljoin, urldefrag
 from collections import defaultdict, Counter
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
@@ -1545,6 +1546,216 @@ def recover_carlow_university_events(gender, owner, by_org, exact):
     }
 
 
+
+# The NCAA-listed school calendar links below were verified directly in their
+# official 2026-27 feeds. Keep the bound organization, calendar display name,
+# same-origin path and sport separate; never promote an arbitrary ICS URL.
+PRESTO_2026_EDITION_SOURCES = {
+    76: ("www.bsubears.com", "Bridgewater St.", "Bridgewater St."),
+    125: ("www.gocentenary.com", "Centenary (La.)", "Centenary (La.)"),
+    227: ("www.fitchburgfalcons.com", "Fitchburg St.", "Fitchburg St."),
+    238: ("www.fsurams.com", "Framingham St.", "Framingham St."),
+    324: ("vtsubadgers.com", "Vermont State Johnson", "Vermont State Johnson"),
+    486: ("athletics.mcla.edu", "MCLA", "MCLA"),
+    538: ("psblions.com", "Penn State Behrend", "Penn State Behrend"),
+    621: ("www.salemstatevikings.com", "Salem St.", "Salem St."),
+    777: ("www.westfieldstateowls.com", "Westfield St.", "Westfield St."),
+    809: ("www.wsulancers.com", "Worcester St.", "Worcester St."),
+    939: ("athletics.anderson.edu", "Anderson (Ind.)", ""),
+    953: ("www.acroos.com", "Austin College", "Austin College"),
+    1163: ("larochesports.com", "La Roche", "La Roche"),
+    1315: ("athletics.pittbradford.org", "Pitt.-Bradford", "Pitt.-Bradford"),
+    11036: ("www.sagegators.com", "", "Russell Sage College"),
+    24317: ("lesleyathletics.com", "Lesley University", "Lesley University"),
+    25719: ("www.psaltoonalions.com", "Penn St.-Altoona", "Penn State-Altoona"),
+    30225: ("delhibroncos.com", "SUNY Delhi", "SUNY Delhi"),
+}
+
+
+def presto_calendar_binding(gender, org):
+    source = PRESTO_2026_EDITION_SOURCES.get(org)
+    if source is None or gender not in ("men", "women"):
+        return None
+    host, men_name, women_name = source
+    name, sport = (men_name, "mbkb") if gender == "men" else (women_name, "wbkb")
+    if not name:
+        return None
+    return (f"https://{host}/sports/{sport}/2026-27/schedule?print=ical", name)
+
+
+def presto_ical_text(value):
+    return compact(re.sub(r"\\([nN\\,;])", lambda m: " " if m[1] in "nN" else m[1], value))
+
+
+def presto_ical_datetime(value, box_url, feed):
+    # A UTC date is not the local game date. Use the school boxscore's own
+    # event-date path when it agrees with a US local date, or the unique date
+    # asserted across the continental US time zones. Otherwise hold the row.
+    if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", value):
+        return None, ""
+    try:
+        instant = dt.datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None, ""
+    east = instant.astimezone(ZoneInfo("America/New_York"))
+    west = instant.astimezone(ZoneInfo("America/Los_Angeles"))
+    possible = {east.date(), west.date()}
+    feed_host = urlsplit(feed).hostname
+    box = urlsplit(urljoin(feed, box_url))
+    dated = re.search(r"/2026-27/boxscores/([0-9]{8})(?:[_/.]|$)", box.path)
+    local = None
+    if (box.scheme == "https" and box.hostname == feed_host and dated):
+        try:
+            posted = dt.datetime.strptime(dated[1], "%Y%m%d").date()
+        except ValueError:
+            return None, ""
+        if posted in possible:
+            local = posted
+        else:
+            return None, ""
+    elif len(possible) == 1:
+        local = east.date()
+    if local is None or not SEASON_START <= local <= SEASON_END:
+        return None, ""
+    return local.isoformat(), east.strftime("%I:%M %p").lstrip("0") + " ET"
+
+
+def parse_presto_ical_calendar(raw, gender, owner, url, by_org, exact):
+    binding = presto_calendar_binding(gender, owner)
+    if owner not in by_org or not binding or url != binding[0]:
+        raise ValueError("Unverified official school or season-specific iCal URL")
+    if len(raw) > 750_000:
+        raise ValueError("Unexpectedly large team iCal feed")
+    lines = re.sub(r"\r?\n[ \t]", "", raw).strip().splitlines()
+    if (not lines or lines[0] != "BEGIN:VCALENDAR" or lines[-1] != "END:VCALENDAR" or
+            not any(re.fullmatch(r"PRODID:.*prestosports\.com.*", l, re.I) for l in lines) or
+            [presto_ical_text(l.split(":", 1)[1]) for l in lines
+             if l.startswith("X-WR-CALNAME:")] != [binding[1]]):
+        raise ValueError("Not the verified team's public PrestoSports VCALENDAR")
+    sport = "Men's Basketball" if gender == "men" else "Women's Basketball"
+    title_prefix = "(" + sport + ") "
+    omitted = Counter()
+    qualified, unknown_site, events = [], [], {}
+    recognized, inspected = 0, 0
+    current = None
+    for line in lines:
+        if line == "BEGIN:VEVENT":
+            if current is not None:
+                raise ValueError("Nested iCal events")
+            current = {}
+        elif line == "END:VEVENT":
+            if current is None:
+                raise ValueError("Malformed iCal event")
+            uid = current.get("UID", "")
+            if re.fullmatch(r"[a-z0-9]+@prestosports\.com", uid, re.I):
+                if uid in events and events[uid] != current:
+                    raise ValueError("Contradictory copies of one official iCal event")
+                events[uid] = current
+            current = None
+        elif current is not None and ":" in line:
+            name, value = line.split(":", 1)
+            if name in {"UID", "DTSTART", "SUMMARY", "CATEGORIES", "DESCRIPTION", "STATUS",
+                        "URL", "LOCATION"}:
+                if name in current and current[name] != value:
+                    raise ValueError("Duplicate conflicting field on official iCal event")
+                current[name] = value
+    if current is not None:
+        raise ValueError("Incomplete iCal event")
+    # Exact official iCal display names can supplement the university index,
+    # but a collision or contradictory organization claim is still unresolved.
+    names = defaultdict(set)
+    if 762 in by_org:  # Verified Wentworth Institute of Technology school name.
+        names[key("Wentworth")].add(762)
+    for other in by_org:
+        other_binding = presto_calendar_binding(gender, other)
+        if other_binding:
+            names[key(other_binding[1])].add(other)
+
+    def resolve_label(label):
+        ofc, ids = resolve(label, by_org, exact), names.get(key(label), set())
+        if ofc is not None:
+            ids = set(ids) | {ofc}
+        return next(iter(ids)) if len(ids) == 1 else None
+
+    for uid, fields in events.items():
+        subject = presto_ical_text(fields.get("SUMMARY", ""))
+        desc = presto_ical_text(fields.get("DESCRIPTION", ""))
+        category = presto_ical_text(fields.get("CATEGORIES", ""))
+        if category != sport or not subject.startswith(title_prefix):
+            omitted["opposite_sport_or_unlabeled"] += 1
+            continue
+        # Some team feeds also list tournament games that team merely hosts.
+        # Require its real organization in exactly one printed opponent label.
+        labels = re.sub(r" \([0-9]+[-–][0-9]+\)$", "", subject[len(title_prefix):])
+        pieces = re.split(r"\s+(at|vs\.?)\s+", labels, flags=re.I)
+        if len(pieces) != 3:
+            omitted["invalid_team_pair"] += 1
+            continue
+        left, separator, right = pieces
+        if (fields.get("STATUS") == "CANCELLED" or re.search(
+                r"\b(exhibition|exh\.?|scrimmage|joint practice|cancelled|canceled|postponed)\b",
+                desc, re.I)):
+            omitted["preseason_or_cancelled"] += 1
+            continue
+        left_id, right_id = (resolve_label(left), resolve_label(right))
+        if (left_id == owner) == (right_id == owner):
+            omitted["not_own_team_game"] += 1
+            continue
+        day, tip = presto_ical_datetime(fields.get("DTSTART", ""), fields.get("URL", ""), url)
+        if not day:
+            omitted["unverified_local_date"] += 1
+            continue
+        inspected += 1
+        if ((left_id is None or right_id is None) or left_id == right_id or
+                BAD_OPPONENT.search(left) or BAD_OPPONENT.search(right)):
+            omitted["identity_or_conditional_opponent_unresolved"] += 1
+            continue
+        recognized += 1
+        explicit_neutral = bool(re.search(r"\bneutral (site|court)\b", desc, re.I))
+        # 'vs.' is shared by home games and neutral-site events. It does not
+        # verify home/away. Presto also prints some final scores owner-first
+        # even if the owner is displayed second: never import points here.
+        if separator.lower() != "at" and not explicit_neutral:
+            unknown_site.append({"date": day, "member_org_ids": sorted((left_id, right_id)),
+                                 "source_url": url, "source_event_uid": uid})
+            omitted["both_teams_verified_site_unknown"] += 1
+            continue
+        site = presto_ical_text(fields.get("LOCATION", ""))
+        # The actual venue name is not always present. Pass through the
+        # source location text, not a school default or inferred arena.
+        qualified.append({"date": day, "away_org_id": left_id, "home_org_id": right_id,
+                          "neutral": explicit_neutral, "source_owner_org_id": owner,
+                          "source_url": url, "source_kind": "official_school",
+                          "tipoff_as_posted": tip, "venue": "", "venue_location": site,
+                          "network_as_posted": "", "radio_as_posted": "", "tournament": "",
+                          "source_event_uid": uid})
+    if inspected < 4 or recognized < 3 or not qualified:
+        raise ValueError("Fewer than four owned, dated rows or no verified DIII fixture in feed")
+    return qualified, {
+        "status": "parsed", "owner_org_id": owner, "source_url": url,
+        "verified_direct_url": url, "calendar_origin": "official_school_prestosports_ical",
+        "discovery_method": "verified_official_school_ical_fallback",
+        "readable_rows": inspected, "verified_member_opponents": len(qualified),
+        "calendar_matched_member_pairs": recognized, "site_unverified_rows": unknown_site,
+        "excluded_rows": dict(omitted),
+    }
+
+
+def read_presto_ical_calendar(gender, owner, by_org, exact):
+    source = presto_calendar_binding(gender, owner)
+    if source is None:
+        raise ValueError("No verified official iCal source")
+    url, _ = source
+    request = urllib.request.Request(url, headers={**HEADERS, "Accept": "text/calendar"})
+    class NoCalendarRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    opener = urllib.request.build_opener(NoCalendarRedirect())
+    with opener.open(request, timeout=11) as response:
+        raw = response.read(750_001)
+    return parse_presto_ical_calendar(raw.decode("utf-8-sig"), gender, owner, url, by_org, exact)
+
+
 def inspect_source(gender, source, by_org, exact, preferred_url=None, deep_discovery=False):
     """Reject incorrect seasons/sexes and unknown calendars, even on HTTP 200."""
     org, url, pinned = source
@@ -1569,6 +1780,25 @@ def inspect_source(gender, source, by_org, exact, preferred_url=None, deep_disco
                     "live_failure": str(ex)[:110],
                     "archive_failure": str(archive_ex)[:110]
                 }), flush=True)
+    # A pinned iCal feed is an alternate school-owned calendar format only
+    # for programs whose prior HTML verification failed (or already uses ICS).
+    # Refresh it before repeating dozens of known-wrong generic HTML paths.
+    i_cal = presto_calendar_binding(gender, org)
+    i_cal_error = None
+    if i_cal and (deep_discovery or preferred_url == i_cal[0]):
+        try:
+            rows, report = read_presto_ical_calendar(gender, org, by_org, exact)
+            report["candidate_urls_tried"] = 1
+            return rows, report
+        except (OSError, ValueError, UnicodeError) as ex:
+            i_cal_error = "Official school iCal: " + str(ex)[:105]
+            if getattr(ex, "code", None) in (403, 429):
+                return None, {"owner_org_id": org, "source_url": i_cal[0],
+                              "status": "failed", "error": i_cal_error,
+                              "candidate_urls_tried": 1,
+                              "calendar_origin": "official_school_prestosports_ical"}
+            if preferred_url == i_cal[0]:
+                preferred_url = None  # Never send an iCal feed to an HTML parser.
     if not url:
         return None, {"owner_org_id": org, "source_url": "",
                       "status": "no_official_athletics_site",
@@ -1607,7 +1837,7 @@ def inspect_source(gender, source, by_org, exact, preferred_url=None, deep_disco
                 f"{base}/sports/{sport}/schedule/2026-27",
                 f"{base}/sports/{short}/schedule/2026",
             ])
-    errors = []
+    errors = [i_cal_error] if i_cal_error else []
     # HTML that is reachable but rejected should be diagnosable from the
     # compact public source register without archiving entire websites.
     rejected_page_evidence = []
@@ -2144,7 +2374,84 @@ def process(gender, workers=30, dry_run=False):
                       "unverified_school_summary": review_coverage}, sort_keys=True), flush=True)
     return output
 
+def self_test_presto_ical_calendar():
+    program_rows = [
+        ("Bridgewater State University", 76),
+        ("Wentworth Institute of Technology", 762),
+        ("Regis College (Massachusetts)", 569),
+        ("Fitchburg State University", 227),
+    ]
+    teams, exact = official_index([
+        {"name": n, "ncaa_org_id": org, "membership_year": 2027,
+         "d3_confirmed": True} for n, org in program_rows])
+    feed, _ = presto_calendar_binding("men", 76)
+    assert presto_calendar_binding("men", 324)[0].startswith("https://vtsubadgers.com/")
+    assert presto_calendar_binding("women", 939) is None
+    assert presto_calendar_binding("men", 11036) is None
+
+    def activity(n, date, summary, info="", uri="", sport="Men's Basketball", status="CONFIRMED"):
+        return "\r\n".join([
+            "BEGIN:VEVENT", "UID:abc" + str(n) + "@prestosports.com", "DTSTART:" + date,
+            f"SUMMARY:({sport}) {summary}", "CATEGORIES:" + sport, "STATUS:" + status,
+            f"DESCRIPTION:{sport}: {info}", f"URL:{uri}", "END:VEVENT",
+        ])
+    regular = [
+        activity(1, "20261107T003000Z", "Bridgewater St. at Wentworth (92-83)", "Final, 92-83"),
+        activity(2, "20261113T233000Z", "Regis (Mass.) vs. Bridgewater St. (103-86)",
+                 "Final, 103-86"),
+        activity(3, "20261119T233000Z", "Fitchburg St. vs. Bridgewater St.",
+                 "Tournament, explicitly neutral site"),
+        activity(4, "20270103T230000Z", "Bridgewater St. at Regis (Mass.)"),
+        activity(5, "20270104T230000Z", "Wentworth at Regis (Mass.)",
+                 "Other teams' match at hosted event"),
+        activity(6, "20270105T230000Z", "Bridgewater St. at Fitchburg St.", "Exhibition"),
+        activity(7, "20270106T230000Z", "Bridgewater St. at Fitchburg St.", status="CANCELLED"),
+        activity(8, "20270107T061500Z", "Bridgewater St. at Fitchburg St.",
+                 uri="/sports/mbkb/2026-27/boxscores/20270106_true.xml"),
+        activity(9, "20270107T061500Z", "Bridgewater St. at Fitchburg St."),
+        activity(10, "20270109T190000Z", "Bridgewater St. at Fitchburg St.",
+                 sport="Women's Basketball"),
+    ]
+
+    def body(events):
+        return "\r\n".join(["BEGIN:VCALENDAR", "PRODID:-//www.prestosports.com//PrestoSports//EN",
+                            "X-WR-CALNAME:Bridgewater St.", *events, "END:VCALENDAR", ""])
+
+    published, report = parse_presto_ical_calendar(body(regular), "men", 76, feed, teams, exact)
+    assert [row["date"] for row in published] == [
+        "2026-11-06", "2026-11-19", "2027-01-03", "2027-01-06"]
+    assert all("away_score" not in row and "home_score" not in row for row in published)
+    assert published[0]["away_org_id"] == 76 and published[0]["home_org_id"] == 762
+    assert published[1]["neutral"] is True
+    assert published[0]["tipoff_as_posted"] == "7:30 PM ET"
+    assert published[0]["venue"] == ""
+    assert report["site_unverified_rows"] == [{
+        "date": "2026-11-13", "member_org_ids": [76, 569],
+        "source_url": feed, "source_event_uid": "abc2@prestosports.com"
+    }]
+    assert report["excluded_rows"]["opposite_sport_or_unlabeled"] == 1
+    assert report["excluded_rows"]["preseason_or_cancelled"] == 2
+    assert report["excluded_rows"]["not_own_team_game"] == 1
+    assert report["excluded_rows"]["unverified_local_date"] == 1
+    for raw, gender, url in (
+        (body(regular), "men", feed.replace("www.bsubears.com", "example.com")),
+        (body(regular), "men", feed.replace("2026-27", "2025-26")),
+        (body(regular), "women", presto_calendar_binding("women", 76)[0]),
+        (body(regular).replace("X-WR-CALNAME:Bridgewater St.", "X-WR-CALNAME:Another School"),
+         "men", feed),
+        (body(regular + [activity(1, "20261207T003000Z", "Bridgewater St. at Wentworth")]),
+         "men", feed),
+    ):
+        try:
+            parse_presto_ical_calendar(raw, gender, 76, url, teams, exact)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Unverified or internally inconsistent Presto iCal accepted")
+
+
 def self_test():
+    self_test_presto_ical_calendar()
     teams = [
         {"ncaa_org_id": 286, "name": "Hope College", "membership_year": 2027, "d3_confirmed": True},
         {"ncaa_org_id": 30037, "name": "Trine University", "membership_year": 2027, "d3_confirmed": True},
