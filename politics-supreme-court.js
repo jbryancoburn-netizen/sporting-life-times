@@ -496,7 +496,11 @@
       const requested = new URLSearchParams(location.search).get('case')?.toUpperCase();
       if (!requested) { showList(data,cases,guides); return; }
       const item = ID.test(requested) ? cases.find(c => c.id === requested) : null;
-      if (item) { await showCase(item,data,guides?.cases?.[item.id]); return; }
+      if (item) {
+        await showCase(item,data,guides?.cases?.[item.id]);
+        if (/^#case-[a-z-]+$/.test(location.hash)) byId(location.hash.slice(1))?.scrollIntoView({block:'start'});
+        return;
+      }
       showList(data,cases,guides);
       const note = el('p','That docket is not in this term index. You can still search the Court’s full docket below.','notice');
       byId('term-view').prepend(note);
