@@ -21,7 +21,7 @@ function board(teams,games,name,edge,today){
   h.pw+=p;h.pl+=1-p;a.pw+=1-p;a.pl+=p;projected++;
  }
  const pct=(w,l)=>w+l?w/(w+l):-1;
- const actual=[...rows.values()].sort((a,b)=>pct(b.cw,b.cl)-pct(a.cw,a.cl)||pct(b.w,b.l)-pct(a.w,a.l)||(b.elo||0)-(a.elo||0)||a.name.localeCompare(b.name));
+ const actual=[...rows.values()].sort((a,b)=>pct(b.cw,b.cl)-pct(a.cw,a.cl)||pct(b.w,b.l)-pct(a.w,a.l)||a.name.localeCompare(b.name));
  const projection=actual.slice().sort((a,b)=>pct(b.cw+b.pw,b.cl+b.pl)-pct(a.cw+a.pw,a.cl+a.pl)||(b.elo||0)-(a.elo||0)||a.name.localeCompare(b.name));
  return {actual,projection,finals,unclassified,projected,unresolved};
 }
