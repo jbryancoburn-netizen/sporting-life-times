@@ -125,7 +125,7 @@ function field(teams,games=[],{women=false}={}){
    let cost=state.cost;
    const grid=state.grid.map((row,r)=>{cost+=addCost(perm[r],line,r,state.grid);return [...row,perm[r]]});
    if(line===4){const sums=grid.map(row=>row.reduce((n,s)=>n+s.trueSeed,0));cost+=Math.max(0,Math.max(...sums)-Math.min(...sums)-6)*1000;}
-   const preferred=line%2?perm:perm.slice().reverse();cost+=preferred.reduce((n,s,i)=>n+Math.abs(group.indexOf(s)-i),0)*.01;
+   const preferred=line%2?perm:perm.slice().reverse();cost+=preferred.reduce((n,s,i)=>n+Math.abs(group.indexOf(s)-i),0)*(line===2?1:.01); if(line===2&&perm[0]===group[0])cost+=100;
    next.push({grid,cost});
   }
   next.sort((a,b)=>a.cost-b.cost);beam=next.slice(0,128);
