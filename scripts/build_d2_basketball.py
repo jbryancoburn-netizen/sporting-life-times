@@ -2063,7 +2063,7 @@ def update(gender, bootstrap=False, live=False):
     school_venue_coverage["event_specific"]=apply_school_venues(
         gender,list(games.values()),official_event_venue_source)
     from d2_verified_venue_recovery import apply_verified_venue_batch, load_verified_venue_batch
-    for label in ("final-box", "broadcast", "school"):
+    for label in ("final-box", "broadcast", "school", "reviewed-more"):
         path=DATA/f"d2-{label}-venue-backfill-2026-27.json"
         if path.exists():
             school_venue_coverage[label]=apply_verified_venue_batch(
