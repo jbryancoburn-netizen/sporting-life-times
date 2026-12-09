@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T20:34:56.430Z",
+  "as_of": "2026-12-09T20:36:56.879Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2479,
     "valid_fixtures": 2479,
-    "eligible_finals": 1381,
+    "eligible_finals": 1382,
     "duplicate_scorecards_collapsed": 548,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
@@ -4199,7 +4199,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1450.5,
+      "elo": 1450.9,
       "w": 2,
       "l": 6,
       "games_rated": 8,
@@ -5527,7 +5527,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1552.1,
+      "elo": 1551.8,
       "w": 6,
       "l": 1,
       "games_rated": 7,
@@ -7088,10 +7088,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1464.9,
+      "elo": 1452.8,
       "w": 0,
-      "l": 3,
-      "games_rated": 3
+      "l": 4,
+      "games_rated": 4
     },
     {
       "id": "plymouth-st",
@@ -7656,7 +7656,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1487,
+      "elo": 1487.1,
       "w": 3,
       "l": 4,
       "games_rated": 7,
@@ -8159,7 +8159,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1439.2,
+      "elo": 1439.1,
       "w": 1,
       "l": 7,
       "games_rated": 8,
@@ -8465,7 +8465,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1554.9,
+      "elo": 1554.5,
       "w": 7,
       "l": 2,
       "games_rated": 9,
@@ -8647,7 +8647,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1494.7,
+      "elo": 1494.3,
       "w": 2,
       "l": 3,
       "games_rated": 5
@@ -9806,7 +9806,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1519.2,
+      "elo": 1519.5,
       "w": 6,
       "l": 4,
       "games_rated": 10,
@@ -10183,10 +10183,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1521.1,
-      "w": 3,
+      "elo": 1533.7,
+      "w": 4,
       "l": 1,
-      "games_rated": 4
+      "games_rated": 5
     },
     {
       "id": "university-of-scranton",
@@ -32321,8 +32321,8 @@
     {
       "id": "women-6669360",
       "date": "2026-11-14",
-      "away": "st-joseph-ct",
-      "home": "plattsburgh-st",
+      "away": "university-of-saint-joseph-connecticut",
+      "home": "plattsburgh-state-university-of-new-york",
       "status": "final",
       "away_score": 64,
       "home_score": 59,
@@ -32331,7 +32331,36 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://gocardinalsports.com/sports/womens-basketball/stats/2026-27/university-of-saint-joseph/boxscore/19115",
+        "school_result_org_id": 547
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "st-joseph-ct",
+          "source_slug": "st-joseph-ct",
+          "ncaa_org_id": 8687,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "plattsburgh-st",
+          "source_slug": "plattsburgh-st",
+          "ncaa_org_id": 547,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Memorial Hall",
+      "venue_location": "Plattsburgh, N.Y.",
+      "venue_source_urls": [
+        "https://www.gocardinalsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1523.7,
+      "pred_home_pct": 55.9
     },
     {
       "id": "women-6669385",
@@ -38932,8 +38961,8 @@
         "https://www.johnjayathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "pregame_elo_home": 1489.7,
-      "pregame_elo_away": 1523.7,
-      "pred_home_pct": 54.5
+      "pregame_elo_away": 1537.1,
+      "pred_home_pct": 52.5
     },
     {
       "id": "women-6667950",
@@ -40567,9 +40596,9 @@
       "venue_source_urls": [
         "https://www.gocardinalsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1500,
+      "pregame_elo_home": 1486.6,
       "pregame_elo_away": 1528,
-      "pred_home_pct": 55.3
+      "pred_home_pct": 53.4
     },
     {
       "id": "women-6674775",
@@ -46532,8 +46561,8 @@
       "neutral": false,
       "elo_eligible": true,
       "pregame_elo_home": 1517.4,
-      "pregame_elo_away": 1541.2,
-      "pred_home_pct": 55.9,
+      "pregame_elo_away": 1540.8,
+      "pred_home_pct": 56,
       "venue_location": "Alumni Gymnasium",
       "venue_source_urls": [
         "https://www.clarksonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -50218,9 +50247,9 @@
       "venue_source_urls": [
         "https://www.johnjayathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
-      "pregame_elo_home": 1476.6,
+      "pregame_elo_home": 1477.1,
       "pregame_elo_away": 1472.3,
-      "pred_home_pct": 59.8
+      "pred_home_pct": 59.9
     },
     {
       "id": "women-6670199",
@@ -52129,9 +52158,9 @@
       "venue_source_urls": [
         "https://www.potsdambears.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1554.7,
+      "pregame_elo_home": 1554.2,
       "pregame_elo_away": 1500,
-      "pred_home_pct": 66.6
+      "pred_home_pct": 66.5
     },
     {
       "id": "women-6674814",
@@ -54193,9 +54222,9 @@
       "venue_source_urls": [
         "https://www.johnjayathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
-      "pregame_elo_home": 1486.2,
+      "pregame_elo_home": 1486.7,
       "pregame_elo_away": 1502.7,
-      "pred_home_pct": 56.9
+      "pred_home_pct": 57
     },
     {
       "id": "women-6673260",
@@ -55780,9 +55809,9 @@
       "venue_source_urls": [
         "https://hartfordhawks.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1536.7,
+      "pregame_elo_home": 1549.7,
       "pregame_elo_away": 1493.8,
-      "pred_home_pct": 65.1
+      "pred_home_pct": 66.7
     },
     {
       "id": "women-6669549",
@@ -56756,7 +56785,7 @@
       "network": "",
       "neutral": false,
       "elo_eligible": true,
-      "pregame_elo_home": 1462.6,
+      "pregame_elo_home": 1462.7,
       "pregame_elo_away": 1479.9,
       "pred_home_pct": 56.8,
       "venue": "Pratt ARC",
@@ -59285,7 +59314,7 @@
         "https://www.potsdambears.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1492,
-      "pregame_elo_away": 1504,
+      "pregame_elo_away": 1503.9,
       "pred_home_pct": 57.6
     },
     {
@@ -61686,7 +61715,7 @@
       "network": "",
       "neutral": false,
       "elo_eligible": true,
-      "pregame_elo_home": 1509.4,
+      "pregame_elo_home": 1509.8,
       "pregame_elo_away": 1501.2,
       "pred_home_pct": 60.4,
       "venue": "Chase Arena",
@@ -61957,8 +61986,8 @@
         "https://www.gocardinalsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1544.8,
-      "pregame_elo_away": 1486.7,
-      "pred_home_pct": 67
+      "pregame_elo_away": 1473.8,
+      "pred_home_pct": 68.6
     },
     {
       "id": "women-6679438",
@@ -62608,7 +62637,7 @@
         }
       },
       "pregame_elo_home": 1521.4,
-      "pregame_elo_away": 1472.6,
+      "pregame_elo_away": 1473,
       "pred_home_pct": 65.8
     },
     {
@@ -64019,7 +64048,7 @@
       "neutral": false,
       "elo_eligible": true,
       "pregame_elo_home": 1496.8,
-      "pregame_elo_away": 1518.9,
+      "pregame_elo_away": 1519.3,
       "pred_home_pct": 56.1,
       "venue": "Campus Rec Center Gymnasium",
       "venue_location": "Bristol, R.I.",
@@ -64462,7 +64491,7 @@
         "https://www.potsdambears.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1491.7,
-      "pregame_elo_away": 1478.2,
+      "pregame_elo_away": 1478.1,
       "pred_home_pct": 61.1
     },
     {
@@ -68316,7 +68345,7 @@
       "venue_source_urls": [
         "https://www.nphawks.com/sports/womens-basketball/schedule?grid=true"
       ],
-      "pregame_elo_home": 1516.3,
+      "pregame_elo_home": 1516.4,
       "pregame_elo_away": 1478.4,
       "pred_home_pct": 64.4
     },
@@ -70003,8 +70032,8 @@
       "neutral": false,
       "elo_eligible": true,
       "pregame_elo_home": 1497,
-      "pregame_elo_away": 1552.7,
-      "pred_home_pct": 51.3,
+      "pregame_elo_away": 1552.3,
+      "pred_home_pct": 51.4,
       "venue": "Bobbi Brown and Steven Plofker Gym",
       "venue_location": "Boston, Mass.",
       "venue_source_urls": [
@@ -71245,9 +71274,9 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "pregame_elo_home": 1478.8,
+      "pregame_elo_home": 1466.2,
       "pregame_elo_away": 1489.5,
-      "pred_home_pct": 57.8
+      "pred_home_pct": 56
     },
     {
       "id": "women-6671991",
@@ -71341,7 +71370,7 @@
       "venue_source_urls": [
         "https://www.unionathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1562.7,
+      "pregame_elo_home": 1562.2,
       "pregame_elo_away": 1509.3,
       "pred_home_pct": 66.4
     },
@@ -73624,9 +73653,9 @@
       "venue_source_urls": [
         "https://www.johnjayathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
-      "pregame_elo_home": 1464.4,
+      "pregame_elo_home": 1464.8,
       "pregame_elo_away": 1473.9,
-      "pred_home_pct": 57.9
+      "pred_home_pct": 58
     },
     {
       "id": "women-6667358",
@@ -77202,8 +77231,8 @@
         }
       },
       "pregame_elo_home": 1540,
-      "pregame_elo_away": 1503.3,
-      "pred_home_pct": 64.2
+      "pregame_elo_away": 1502.9,
+      "pred_home_pct": 64.3
     },
     {
       "id": "women-6672209",
@@ -77559,7 +77588,7 @@
         "https://www.rpiathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.saintsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1546.7,
+      "pregame_elo_home": 1546.3,
       "pregame_elo_away": 1496.4,
       "pred_home_pct": 66
     },
@@ -78963,7 +78992,7 @@
       "network": "",
       "neutral": false,
       "elo_eligible": true,
-      "pregame_elo_home": 1508.4,
+      "pregame_elo_home": 1508.8,
       "pregame_elo_away": 1537.5,
       "pred_home_pct": 55.2,
       "venue": "Chase Arena",
@@ -82672,8 +82701,8 @@
       "neutral": false,
       "elo_eligible": true,
       "pregame_elo_home": 1450.3,
-      "pregame_elo_away": 1541,
-      "pred_home_pct": 46.3,
+      "pregame_elo_away": 1540.6,
+      "pred_home_pct": 46.4,
       "venue": "Williamson Sports Center",
       "venue_location": "Saratoga Springs, NY",
       "venue_source_urls": [
