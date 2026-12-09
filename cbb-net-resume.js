@@ -161,16 +161,16 @@ function badges(gender,team){
  }
  return group;
 }
-function quadrantRecord(team,index,value){
+function quadrantRecord(team,index,value,schoolId){
  const label='Q'+(index+1)+' '+value;
  const wrap=node('div','','cbb-net-record');
  const button=node('button',label,'cbb-net-q'+(index+1));
  button.type='button';
  const popup=node('div','','cbb-net-record-games');
- popup.id='net-quadrant-games-'+(index+1);
+ popup.id='net-quadrant-games-'+schoolId+'-'+(index+1);
  button.setAttribute('aria-controls',popup.id);
  button.setAttribute('aria-expanded','false');
- button.setAttribute('aria-label',label+' · See opponents');
+ button.setAttribute('aria-label',label+' · See games');
  button.addEventListener('click',()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true')));
  wrap.addEventListener('keydown',event=>{
   if(event.key==='Escape'){
@@ -196,11 +196,11 @@ function quadrantRecord(team,index,value){
  wrap.append(button,popup);
  return wrap;
 }
-function records(team,interactive=false){
+function records(team,schoolId){
  const group=node('div','','cbb-net-badges');
  group.classList.add('cbb-net-records');
  const values=team.records||[];
- for(let i=0;i<4;i++)group.append(interactive?quadrantRecord(team,i,values[i]||'—'):
+ for(let i=0;i<4;i++)group.append(schoolId?quadrantRecord(team,i,values[i]||'—',schoolId):
   node('span','Q'+(i+1)+' '+(values[i]||'—'),'cbb-net-q'+(i+1)));
  return group;
 }
@@ -237,15 +237,14 @@ async function render(gender,retro,root=document,updated){
  for(const host of hosts){
   if(!updated&&host.dataset.netRendered)continue;
   const team=snapshot.byTeam.get(host.dataset.netResume);
-  const state=JSON.stringify([snapshot.asOf,team?.rank,team?.records,team?.classified,team?.skipped,team?.through]);
+  const state=JSON.stringify([snapshot.asOf,team?.rank,team?.records,team?.classified,team?.skipped,team?.through,team?.games]);
   if(host.dataset.netRendered===state)continue;
   if(updated)host.replaceChildren();
   host.dataset.netRendered=state;
   if(!team){if(host.dataset.netResume)host.append(node('small','NET not available','cbb-net-note'));continue;}
   const isTeamPage=host.id==='team-net-resume';
-  const current=records(team,isTeamPage);
+  const current=records(team,host.dataset.netResume);
   current.setAttribute('aria-label','Locally calculated quadrant records');
-  current.title=detail(team)+' · NET through '+snapshot.asOf+(team.through?' · finals through '+team.through:'');
   host.append(badges(gender,team),current,node('small',detail(team)+(' · NET through '+snapshot.asOf)+(team.through?' · finals through '+team.through:''),'cbb-net-note'));
   if(isTeamPage&&team.officialRecords){
    const official=node('details','','cbb-net-rules');
