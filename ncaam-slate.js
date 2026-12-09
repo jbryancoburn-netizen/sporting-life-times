@@ -936,7 +936,7 @@ function loadDivisionTeams(){
    const href=division==='d2'?'d2-team.html?gender='+gender+'&team='+team.id:
      'd3-'+(women?'womens':'mens')+'-basketball.html?team='+team.id;
    const key=schoolKey(team.name);
-   const school={href,slug:team.slug,logo:team.schedule_logo};
+   const school={href,slug:team.slug,logo:team.schedule_logo,division,conference:team.conference};
    divisionTeams.set(key,divisionTeams.has(key)?null:school);
   }
  }));
@@ -1233,7 +1233,19 @@ const rivalryCard=r=>{
  '<a href="'+esc(rivalryArchiveUrl(r))+'" style="font-size:11px;font-weight:800;letter-spacing:.09em;color:inherit;text-decoration:underline;text-underline-offset:3px">★ HISTORIC RIVALRY · '+label+' ↗</a>'+record+'</div>';
 };
 
+const divisionThreeConferenceMarks=new Map([
+ ["New England Women's and Men's Athletic Conference",{name:'New England Women’s and Men’s Athletic Conference',label:'NEWMAC',url:'https://dbukjj6eu5tsf.cloudfront.net/newmacsports.com/images/responsive_2022/logo-main.svg',href:'https://newmacsports.com/'}],
+ ['Little East Conference',{name:'Little East Conference',label:'LEC',url:'https://dbukjj6eu5tsf.cloudfront.net/littleeast.com/images/responsive_2024/school-logo.svg',href:'https://littleeast.com/'}],
+ ['American Southwest Conference',{name:'American Southwest Conference',label:'ASC',url:'https://dbukjj6eu5tsf.cloudfront.net/asc.sidearmsports.com/responsive_2019/images/svgs/main_logo.svg',href:'https://ascsports.org/'}]
+]);
 function conferenceMark(team){
+ const school=lowerDivisionTeam(team);
+ if(school?.division==='d3')return divisionThreeConferenceMarks.get(school.conference)||null;
+ if(school?.division==='d2'&&school.conference){
+  const mark=window.SLTD2ConferenceDesk?.conferenceInfo(school.conference);
+  if(mark?.art)return {name:mark.name,label:mark.short,url:mark.art,
+    href:'d2-'+(women?'womens':'mens')+'-basketball.html?'+new URLSearchParams({view:'conferences',conference:school.conference})};
+ }
  const conference=rankOf(team,ratings,women)?.conference;
  const mark=window.SLTConferenceMarks?.lookup(conference);
  if(!mark)return null;
@@ -1841,7 +1853,7 @@ document.getElementById('sl-games').addEventListener('error',event=>{
  const link=img.closest('a.ledger26-conference-link');
  if(!link)return;
  const marks=window.SLTConferenceMarks;
- const label=marks?.buttonLabel?.(marks.keyForLogo(img.src));
+ const label=img.dataset.conferenceLabel||marks?.buttonLabel?.(marks.keyForLogo(img.src));
  if(label)link.dataset.conferenceFallback=label;
 },true);
 document.getElementById('sl-games').addEventListener('click',e=>{
