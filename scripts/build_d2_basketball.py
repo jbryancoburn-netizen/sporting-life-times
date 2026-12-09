@@ -2068,6 +2068,10 @@ def update(gender, bootstrap=False, live=False):
         if path.exists():
             school_venue_coverage[label]=apply_verified_venue_batch(
                 gender,list(games.values()),load_verified_venue_batch(path))
+    from d2_tournament_venue_proofs import patch_tournament_sites
+    event_venues=DATA/"d2-tournament-venue-proofs-2026-27.json"
+    school_venue_coverage["tournaments"]=patch_tournament_sites(
+        gender,games,json.loads(event_venues.read_text()) if event_venues.exists() else {})
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
