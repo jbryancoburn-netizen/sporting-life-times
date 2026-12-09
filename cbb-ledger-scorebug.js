@@ -841,6 +841,10 @@
    const visibleName=x.compactName&&x.compactName!==x.name?
     '<span class="ledger26-team-full">'+label+'</span><span class="ledger26-team-short" aria-hidden="true">'+esc(x.compactName)+'</span>':label;
    const linkedName=href?'<a class="ledger26-team-link" href="'+esc(href)+'" aria-label="Open '+label+' team page">'+visibleName+'</a>':visibleName;
+   const net=x.netQuadrant;
+   const netBadge=[1,2,3,4].includes(net?.quad)?'<span class="cbb-net-game cbb-net-q'+net.quad+
+    '" title="Q'+net.quad+' for '+esc(other?.name||'opponent')+' against '+esc(x.name)+' · NET #'+esc(net.rank)+
+    ' · NCAA NET through '+esc(net.asOf)+'">Q'+net.quad+'</span>':'';
    const nameRecord=g.showThreeRetroRanks&&x.record&&x.record!=='Record unavailable'?'<span class="ledger26-name-record" title="Overall record'+(x.conferenceRecord?' and conference record':'')+'" aria-label="Overall '+esc(x.record)+(x.conferenceRecord?', conference '+esc(x.conferenceRecord):'')+'">('+esc(x.record)+(x.conferenceRecord?' <span class="ledger26-record-divider">/</span> '+esc(x.conferenceRecord):'')+')</span>':'';
    const crest=x.crest||'';
    const crestMarkup=href&&crest?
@@ -863,7 +867,7 @@
    const darkFill=ink==='#fffaf0'||ink==='#ffffff';
    return '<div class="ledger26-team ledger26-team--'+outcome+(darkFill?' ledger26-team--dark-fill':' ledger26-team--light-fill')+'" style="--ledger26-school:'+primary+';--ledger26-readable-ink:'+ink+secondary+'">'+watermark+
     crestMarkup+
-    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+spreadChip+(phase==='upcoming'?'':conference)+'</strong>'+
+    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+netBadge+spreadChip+(phase==='upcoming'?'':conference)+'</strong>'+
     '<small class="ledger26-record">'+esc(context)+
     (phase==='upcoming'&&side==='home'&&g.rivalry&&g.rivalry.name?
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
