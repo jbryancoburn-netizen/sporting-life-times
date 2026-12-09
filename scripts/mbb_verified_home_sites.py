@@ -82,6 +82,18 @@ def archived_venues(archive):
     return {key: row for key, row in evidence.items() if key not in ambiguous}
 
 
+def retain_archived_site(fixture, prior, key):
+    fixture.update(
+        venue_verification=("verified_neutral" if prior["venue_verification"] == "neutral"
+                            else "verified_home"),
+        venue_source_url=prior["venue_source_url"],
+        venue_arena=prior["venue_arena"],
+        venue_verified_at=prior["captured_at_utc"],
+        venue_evidence_method=ARCHIVED_PROVENANCE,
+        venue_evidence_key=key,
+    )
+
+
 def apply_verified_home_sites(fixtures, crosswalk, official_sites, registry, archive=(), overrides=None):
     """Enrich forecast fixtures in-place with source-backed home-court status.
 
@@ -148,18 +160,10 @@ def apply_verified_home_sites(fixtures, crosswalk, official_sites, registry, arc
             counts["conflicting_site"] += 1
             continue
         site = sites.get(key)
+        prior = prior_sites.get(fixture_identity(fixture))
         if not isinstance(site, dict) or site.get("verification") != "exact_official_game_site":
-            prior = prior_sites.get(fixture_identity(fixture))
             if prior:
-                fixture.update(
-                    venue_verification=("verified_neutral" if prior["venue_verification"] == "neutral"
-                                        else "verified_home"),
-                    venue_source_url=prior["venue_source_url"],
-                    venue_arena=prior["venue_arena"],
-                    venue_verified_at=prior["captured_at_utc"],
-                    venue_evidence_method=ARCHIVED_PROVENANCE,
-                    venue_evidence_key=key,
-                )
+                retain_archived_site(fixture, prior, key)
                 counts["archived_site_reused"] += 1
             else:
                 fixture["venue_verification"] = "unverified"
@@ -182,6 +186,14 @@ def apply_verified_home_sites(fixtures, crosswalk, official_sites, registry, arc
             continue
         reference = arenas.get(home, {})
         arena_name = normalized_arena(site.get("arena"))
+        # A verified exact fixture can corroborate archived home evidence
+        # even when the general home-arena registry has no entry.
+        if (not reference.get("home_arena") and prior
+                and prior["venue_verification"] == "verified_home"
+                and arena_name == normalized_arena(prior["venue_arena"])):
+            retain_archived_site(fixture, prior, key)
+            counts["archived_site_reused"] += 1
+            continue
         home_name = normalized_arena(without_location_prefix(
             reference.get("home_arena"), site.get("city"), site.get("state"),
         ))
