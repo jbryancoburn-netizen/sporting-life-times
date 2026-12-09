@@ -48,6 +48,9 @@ def official_game_box(url, gender):
         "wbb", "wbball", "wbasket", "basketball-women"}
     if url.hostname == "www.ncaa.com":
         return bool(re.fullmatch(r"/game/[0-9]+", url.path))
+    if url.hostname == "wildcats.athletics.wilmu.edu" and gender == "women":
+        if re.fullmatch(r"/sports/wbkb/2026-27/boxscores/[0-9]{8}_[a-z0-9]+\.xml", url.path):
+            return True
     if (re.search(r"/sports/" + sport + r"/stats/2026-(?:20)?27/", url.path) and
             re.search(r"/boxscore/[^/]+$", url.path)):
         return True
@@ -120,6 +123,16 @@ def exact(game, row, gender):
                             and dated_schedule(secure_url(row.get("school_schedule_url")),gender))
         if not (dated_schedule(url, gender) or college_calendar):
             return None
+    elif kind == "official_seosu_doubleheader":
+        if (not url or url.hostname != "www.se.edu" or
+                url.path not in {"/event/basketball-vs-harding-dh/",
+                                 "/event/basketball-vs-arkansas-tech-dh/",
+                                 "/event/basketball-vs-ouachita-baptist-dh/"} or
+                row.get("source_school") != ("southeastern-oklahoma-state" if gender == "men" else
+                                              "southeastern-oklahoma-state-university") or
+                row.get("source_role") != "home" or row.get("date_as_posted") != game["date"] or
+                arena != "Bloomer Sullivan Arena" or city != "Durant, OK"):
+            return None
     elif kind == "official_utd_calendar_event":
         if (not url or url.hostname != "calendar.utdallas.edu" or
                 not re.fullmatch(r"/event/comet-womensmens-basketball-[0-9]+",url.path) or
@@ -128,6 +141,18 @@ def exact(game, row, gender):
                 row.get("date_as_posted") != game["date"] or
                 row.get("facility_verification_url") != "https://utdcomets.com/sports/2025/7/14/utd-activity-center.aspx" or
                 arena != "UTD Activity Center (Main Gym)" or city != "Richardson, TX"):
+            return None
+    elif kind == "official_fayetteville_ticket_schedule":
+        schedule = secure_url(row.get("official_school_schedule_url"))
+        season_announcement = secure_url(row.get("official_same_season_arena_announcement"))
+        if (not url or url.hostname != "fsubroncos.com" or
+                url.path != "/sports/2025/11/17/basketball-ticket-information.aspx" or
+                not schedule or schedule.hostname != url.hostname or not dated_schedule(schedule,gender) or
+                not season_announcement or season_announcement.hostname != url.hostname or
+                not season_announcement.path.startswith("/news/2026/10/5/" + ("mens" if gender=="men" else "womens") + "-basketball-") or
+                row.get("source_school") != ("fayetteville-state" if gender=="men" else "fayetteville-state-university") or
+                row.get("source_role") != "home" or row.get("date_as_posted") != game["date"] or
+                arena != "Felton J. Capel Arena" or city != "Fayetteville, NC"):
             return None
     elif kind == "reviewed_school_ticket_event":
         alt = secure_url(row.get("sports_schedule_corroboration"))
@@ -171,6 +196,8 @@ def exact(game, row, gender):
             "official_ticket_event": "Named venue on dated school ticket listing",
             "official_dated_schedule": "Named venue on exact official school fixture",
             "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar",
+            "official_seosu_doubleheader": "Named venue on exact official Southeastern Oklahoma doubleheader",
+            "official_fayetteville_ticket_schedule": "Named court on dated Fayetteville State ticket schedule",
             "reviewed_school_ticket_event": "Named court on game-specific official school ticket listing"}[kind]
 
 

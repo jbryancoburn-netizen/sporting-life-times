@@ -165,6 +165,27 @@ def reconcile_verified_gaps(games, evidence):
             continue
         del games[row["id"]]
         counts["phantom_finals_removed"] += 1
+    for row in evidence.get("officially_deleted_finals", []):
+        from urllib.parse import urlsplit
+        ident = row.get("id")
+        game = games.get(ident)
+        school_sources = row.get("school_schedule_urls", [])
+        source_hosts = {u.hostname for raw in school_sources if isinstance(raw, str)
+                        and (u := urlsplit(raw)).scheme == "https" and u.hostname
+                        and "/sports/mens-basketball/schedule/2026-27" in u.path}
+        # The scoreboard itself deleted the ID, and both actual teams independently
+        # omit this contest. Keep the evidence in the review registry, not in Elo.
+        if (not game or not re.fullmatch(r"[0-9]+", ident or "") or
+                game.get("status") != "final" or game.get("verified") is not True or
+                str(game.get("ncaa_id")) != ident or
+                game.get("source_url") != f"https://www.ncaa.com/game/{ident}" or
+                row.get("deleted_contest_source_url") != f"https://ncaa-api.henrygd.me/game/{ident}" or
+                row.get("official_game_state") != "D" or row.get("official_status_code") != "deleted" or
+                len(source_hosts) < 2 or
+                any(row.get(k) != game.get(k) for k in ("date","away","home","away_score","home_score"))):
+            continue
+        del games[ident]
+        counts["officially_deleted_finals_quarantined"] += 1
     return dict(counts)
 
 
