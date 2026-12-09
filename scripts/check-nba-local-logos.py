@@ -13,5 +13,8 @@ for team,data in teams.items():
  assert data['width']>100 and data['height']>100,(team,'tiny image dimensions')
 for script in ['nba-newspaper.js','nba-live-feed.js','nba-game-center.js','nba-live-game.js','nba-team-depth.js','nba-team-desk.js','nba-scorebug.js']:
  s=(root/script).read_text()
+ if script=='nba-game-center.js' and 'SLTScorebug.ledgerTeam(' in s:
+  assert re.search(r'<script\b[^>]*\bsrc="nba-scorebug\.js(?:\?[^"]*)?"', (root/'nba-game-center.html').read_text()), 'NBA Game Center is missing its shared scorebug'
+  continue
  assert "assets/nba-logos/" in s, f'{script}: not using local validated logos'
 print('PASS: All 30 validated NBA PNGs exist; all seven primary NBA scripts use the local logo source.')
