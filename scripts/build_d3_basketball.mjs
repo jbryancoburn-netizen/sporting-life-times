@@ -286,6 +286,17 @@ function rebuild(gender,previous,results,additionalTeams=[]){
       const matches=index.get(k(g.date,a,h))||[];
       if(matches.length!==1)continue;
       const f=matches[0];
+      // A neutral designation on two independent official calendars is stronger
+      // evidence than the mirror's default false. Keep scoreboard score ordering.
+      const reciprocal=f.source_verification==='reciprocal'&&
+        (f.verified_by_org_ids||[]).includes(a)&&(f.verified_by_org_ids||[]).includes(h)&&
+        new Set(f.official_schedule_sources||[]).size>=2;
+      if(f.neutral===true&&g.neutral!==true&&reciprocal&&g.source_provider==='NCAA scoreboard mirror'&&!g.result_resolution){
+        g.original_scoreboard_neutral=g.neutral;
+        g.neutral=true;
+        g.site_resolution='Neutral site explicitly corroborated by both official program calendars';
+        g.site_source_urls=f.official_schedule_sources;
+      }
       if(f.neutral!==g.neutral||(!f.neutral&&(f.away_org_id!==a||f.home_org_id!==h))){
         g.site_review_required=true;g.site_review_evidence={away_org_id:f.away_org_id,home_org_id:f.home_org_id,neutral:f.neutral,source_url:f.source_url};
         continue;
