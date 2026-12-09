@@ -360,7 +360,7 @@ function clearHistoricalNeutralScorecardDispute(game,fixture,teams,gender,recipr
 }
 
 function matchesReviewedContestAlias(candidate,review,game,org,teams,gender){
-  if(candidate.date!==game.date||!new RegExp('^'+gender+'-[1-9][0-9]*$').test(candidate.id))return false;
+  if(!new RegExp('^'+gender+'-[1-9][0-9]*$').test(candidate.id))return false;
   const officialNCAA=/^NCAA (?:GraphQL|scoreboard mirror)$/.test(candidate.source_provider||'')||
     candidate.source_url==='https://www.ncaa.com/game/'+candidate.id.split('-')[1];
   if(!officialNCAA)return false;
@@ -374,7 +374,17 @@ function matchesReviewedContestAlias(candidate,review,game,org,teams,gender){
       const identified=teams.get(raw)?.ncaa_org_id;
       return identified==null||identified===official.ncaa_org_id;
     }
-    return sameSide(candidate.away,alias.away_id,away)&&sameSide(candidate.home,alias.home_id,home);
+    if(!sameSide(candidate.away,alias.away_id,away)||!sameSide(candidate.home,alias.home_id,home))return false;
+    if(candidate.date===game.date)return true;
+    // A human-reviewed rollover correction must identify the precise original
+    // NCAA card and its date, and carry the same score for each exact school.
+    if(typeof alias.source_date!=='string'||candidate.date!==alias.source_date||candidate.status!=='final'||
+       !/^\d{4}-\d{2}-\d{2}$/.test(alias.source_date)||
+       Math.abs(day(game.date).getTime()-day(alias.source_date).getTime())!==86400000)return false;
+    const originalScores=[[away.id,Number(candidate.away_score)],[home.id,Number(candidate.home_score)]]
+      .sort((x,y)=>x[0].localeCompare(y[0]));
+    return validScore(candidate.away_score)&&validScore(candidate.home_score)&&
+      JSON.stringify(originalScores)===scoresBySchool(game);
   });
 }
 
@@ -389,7 +399,7 @@ function reinstateReviewedFinal(list,matches,review,game,gender){
   for(const x of matches)if(x.status==='final'&&
     !(x.id===id&&x.away===game.away&&x.home===game.home&&x.away_score===game.away_score&&
       x.home_score===game.home_score&&x.neutral===game.neutral&&x.source_url===game.source_url)){
-    history.push({id:x.id,away:x.away,home:x.home,away_score:x.away_score,home_score:x.home_score,
+    history.push({id:x.id,date:x.date,away:x.away,home:x.home,away_score:x.away_score,home_score:x.home_score,
       neutral:x.neutral,source_url:x.source_url,scoreboard_team_aliases:x.scoreboard_team_aliases});
   }
   const corrected={...old,...game,id,result_disputed:false,result_resolution:review.resolution,
@@ -408,6 +418,12 @@ function reinstateReviewedFinal(list,matches,review,game,gender){
   if(Object.keys(remapped).length)corrected.scoreboard_team_aliases=remapped;
   else delete corrected.scoreboard_team_aliases;
   delete corrected.result_dispute_kind;
+  if(old&&old.date!==game.date){
+    corrected.result_original_date=old.date;
+    corrected.result_original_start_time=old.start_time;
+    // A wrong-date timestamp must not imply a midnight local tipoff.
+    corrected.start_time='';
+  }
   const matchedIds=new Set(matches.map(x=>x.id));
   for(let i=list.length-1;i>=0;i--)if(matchedIds.has(list[i].id))list.splice(i,1);
   list.push(corrected);
@@ -524,6 +540,21 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       if((!reviewed&&f.independent_school_count<2)||!org.has(f.away_org_id)||!org.has(f.home_org_id)||!validScore(f.away_score)||!validScore(f.home_score)||f.away_score===f.home_score||typeof f.neutral!=='boolean')continue;
       const a=org.get(f.away_org_id),h=org.get(f.home_org_id);
       const g={id:gender+'-official-'+f.date+'-'+a.ncaa_org_id+'-'+h.ncaa_org_id,date:f.date,away:a.id,home:h.id,status:'final',away_score:f.away_score,home_score:f.home_score,neutral:f.neutral,venue:f.venue,venue_location:f.venue_location,source_url:f.source_url,official_result_sources:f.sources,elo_eligible:true};
+      const dateCorrection=reviewed&&Array.isArray(f.contest_aliases)&&
+        f.contest_aliases.some(alias=>typeof alias?.source_date==='string'&&alias.source_date!==g.date);
+      if(dateCorrection){
+        const claimed=f.contest_aliases.filter(alias=>typeof alias?.source_date==='string'&&alias.source_date!==g.date);
+        const exact=list.filter(x=>claimed.some(alias=>alias.game_id===x.id)&&
+          matchesReviewedContestAlias(x,{...f,contest_aliases:claimed},g,org,teams,gender));
+        // Never insert a new game or match a different same-day scorecard when
+        // the review is a date correction for one named NCAA contest.
+        if(exact.length===1){
+          const originalKey=key(exact[0]);
+          reinstateReviewedFinal(list,exact,f,g,gender);
+          quarantine.delete(originalKey);quarantine.delete(key(g));
+        }
+        continue;
+      }
       const matches=list.filter(x=>key(x)===key(g)||(reviewed&&matchesReviewedContestAlias(x,f,g,org,teams,gender)));
       if(reviewed){
         reinstateReviewedFinal(list,matches,f,g,gender);quarantine.delete(key(g));continue;
@@ -802,6 +833,20 @@ function selftest(){
   const completed=reinstateReviewedFinal([scheduled],[scheduled],{...review,away_org_id:569,home_org_id:215},revised,'men');
   assert.equal(completed.id,scheduled.id);
   assert.deepEqual(completed.result_source_urls,[scheduled.source_url,revised.source_url].sort());
+  const rolloverReview={...review,away_org_id:569,home_org_id:215,
+    contest_aliases:[{...review.contest_aliases[0],source_date:raw.date}]};
+  const shifted={...revised,date:'2026-12-09',away_score:raw.away_score,home_score:raw.home_score};
+  assert.equal(matchesReviewedContestAlias(raw,rolloverReview,shifted,org,schools,'men'),true);
+  assert.equal(matchesReviewedContestAlias(raw,review,shifted,org,schools,'men'),false);
+  assert.equal(matchesReviewedContestAlias(raw,rolloverReview,{...shifted,date:'2026-12-10'},org,schools,'men'),false);
+  assert.equal(matchesReviewedContestAlias({...raw,away_score:65},rolloverReview,shifted,org,schools,'men'),false);
+  assert.equal(matchesReviewedContestAlias({...raw,status:'live'},rolloverReview,shifted,org,schools,'men'),false);
+  const correctedDate=reinstateReviewedFinal([raw],[raw],rolloverReview,shifted,'men');
+  assert.equal(correctedDate.id,raw.id);
+  assert.equal(correctedDate.date,shifted.date);
+  assert.equal(correctedDate.result_original_date,raw.date);
+  assert.equal(correctedDate.start_time,'');
+  assert.equal(correctedDate.superseded_results[0].date,raw.date);
   const rosterTeam=(id,name,ncaa_org_id)=>({id,name,ncaa_org_id,d3_confirmed:true,
     membership_year:2027,membership_source:officialRosterUrl('women')});
   const wash=rosterTeam('washington-university-in-st-louis','Washington University in St. Louis',755);
