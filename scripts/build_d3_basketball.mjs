@@ -269,10 +269,20 @@ function mergeNCAAScoreboardRead(old,updated,gender){
      (officialReview||isNCAAScoreboardContest(old,gender))){
     const oldNeutral=old.scoreboard_neutral_reported;
     const incomingNeutral=updated.scoreboard_neutral_reported;
-    const samePair=[old.away,old.home].sort().join('|')===[updated.away,updated.home].sort().join('|');
-    const scoreConflict=samePair&&scoresBySchool(old)!==scoresBySchool(updated);
+    // Both reads can carry the identical literal NCAA team key while only one
+    // was already bound to the roster (for instance a DI vs DIII contest).
+    // Compare this slot proof, never the score, to establish school identity.
+    const rawKey=(row,side)=>row.scoreboard_team_aliases?.[side]?.source_id||row[side];
+    const same=(oldSide,newSide)=>old[oldSide]===updated[newSide]||
+      rawKey(old,oldSide)===updated[newSide]||old[oldSide]===rawKey(updated,newSide)||
+      rawKey(old,oldSide)===rawKey(updated,newSide);
+    const direct=same('away','away')&&same('home','home');
+    const reversed=same('away','home')&&same('home','away');
+    const samePair=direct||reversed;
+    const scoreConflict=samePair&&(Number(old.away_score)!==Number(direct?updated.away_score:updated.home_score)||
+      Number(old.home_score)!==Number(direct?updated.home_score:updated.away_score));
     const siteConflict=(typeof oldNeutral==='boolean'&&typeof incomingNeutral==='boolean'&&oldNeutral!==incomingNeutral)||
-      (samePair&&old.away!==updated.away&&old.neutral!==true&&updated.neutral!==true);
+      (!direct&&reversed&&old.neutral!==true&&updated.neutral!==true);
     const mismatch=!samePair?'different schools':old.date!==updated.date?'different dates':
       scoreConflict?'different team-bound scores':siteConflict?'different site roles':'';
     if(mismatch){
@@ -534,12 +544,17 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       }
       const updated={...game,away:merged[0].id,home:merged[1].id};
       if(old?.status==='final'&&updated.status!=='final')continue;
-      const aliases={...old?.scoreboard_team_aliases};
-      for(let i=0;i<pair.length;i++)if(resolved[i].strict&&pair[i].id!==merged[i].id){
-        aliases[i===0?'away':'home']={source_id:pair[i].id,source_slug:pair[i].slug,
-          ncaa_org_id:merged[i].ncaa_org_id,source_url:NCAA_SCHOOL_INDEX};
+      const aliases={};
+      for(let i=0;i<pair.length;i++){
+        const side=i===0?'away':'home';
+        if(resolved[i].strict&&pair[i].id!==merged[i].id){
+          aliases[side]={source_id:pair[i].id,source_slug:pair[i].slug,
+            ncaa_org_id:merged[i].ncaa_org_id,source_url:NCAA_SCHOOL_INDEX};
+        }else if(old?.[side]===updated[side]&&old.scoreboard_team_aliases?.[side]){
+          aliases[side]=old.scoreboard_team_aliases[side];
+        }
       }
-      if(Object.keys(aliases).length)updated.scoreboard_team_aliases=aliases;
+      updated.scoreboard_team_aliases=Object.keys(aliases).length?aliases:undefined;
       games.set(game.id,mergeNCAAScoreboardRead(old,updated,gender));
     }
   }
@@ -1027,6 +1042,12 @@ function selftest(){
   assert.equal(gameRecord({...primaryRaw,hasStartTime:false},'2026-12-08','men','NCAA GraphQL').game.start_time,'');
   const explicitNeutral={...prim,neutral:true,scoreboard_neutral_reported:true,source_provider:'NCAA scoreboard mirror'};
   assert.equal(mergeNCAAScoreboardRead(explicitNeutral,prim,'men').neutral,true);
+  const sameSchoolCanonical={...prim,away:'union-college-new-york',
+    scoreboard_team_aliases:{away:{source_id:prim.away,ncaa_org_id:727}}};
+  assert.equal(mergeNCAAScoreboardRead(prim,sameSchoolCanonical,'men').result_disputed,undefined);
+  assert.equal(mergeNCAAScoreboardRead(prim,sameSchoolCanonical,'men').away,sameSchoolCanonical.away);
+  assert.equal(mergeNCAAScoreboardRead(prim,{...sameSchoolCanonical,away_score:74},'men').scoreboard_disagreements[0].reason,
+    'different team-bound scores');
   const conflicting={...prim,away_score:77,source_provider:'NCAA scoreboard mirror'};
   const both=mergeNCAAScoreboardRead(conflicting,prim,'men');
   assert.equal(both.away_score,77);
