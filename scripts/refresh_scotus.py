@@ -267,25 +267,28 @@ def calendar_sessions(doc, source, term):
     return sorted(output, key=lambda r:r['start'])
 
 
-def opinions(doc, source):
-    output = {}
+def opinion_rows(doc, source):
+    """Yield the Court's docket and PDF pairs without losing duplicate docket rows."""
     for row in doc.nodes('tr'):
         cols = cells(row)
-        # The slip table starts with an ordinal; opinions relating to orders
-        # start with the date. Some revisions add anchors in the case cell.
+        # Slips start with an ordinal; writings related to orders start with a date.
         for off in (0, 1):
             if len(cols) < off + 3:
                 continue
             d = datefmt(cols[off].text())
-            docket = cols[off + 1].text().upper()
+            docket = re.sub(r'[‐‑‒–—−]', '-', cols[off + 1].text()).upper()
             if not d or not ID.fullmatch(docket):
                 continue
-            anchor = next(cols[off + 2].nodes('a'), None)
-            href = official(anchor.attrs.get('href'), source) if anchor else None
-            if href and re.search(r'/opinions/\d\dpdf/.*\.pdf$', href, re.I):
-                output[docket] = {'url': href, 'date': d, 'title': anchor.text()}
+            for anchor in cols[off + 2].nodes('a'):
+                href = official(anchor.attrs.get('href'), source)
+                if href and re.search(r'/opinions/\d\dpdf/.*\.pdf$', href, re.I):
+                    yield docket, {'url': href, 'date': d, 'title': anchor.text()}
+                    break
             break
-    return output
+
+
+def opinions(doc, source):
+    return dict(opinion_rows(doc, source))
 
 
 def order_urls(doc, source):

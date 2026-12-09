@@ -40,3 +40,11 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Flag new or changed official opinions for dossier review
+        if: always()
+        continue-on-error: true
+        run: |
+          if [[ "$(date -u +%F)" > 2027-10-03 ]]; then
+            exit 0
+          fi
+          python3 scripts/check_scotus_justice_opinions.py --snapshot data/scotus-justice-current-term-2026.json
