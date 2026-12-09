@@ -437,6 +437,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2563
  color:#344e69;background:#f8fafc;border-radius:8px;padding:1px 5px;
  font:750 9px/1.25 Inter,system-ui,sans-serif;
 }
+.sl-ledger-page .ledger26-card-foot{
+ display:flex;align-items:flex-start;justify-content:space-between;gap:4px;
+}
+.sl-ledger-page .ledger26-season-series{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;min-width:0;
+ margin:1px 0 3px 8px;padding:1px 3px;
+ color:#344e69;font:600 10px/1.3 Inter,system-ui,sans-serif;
+ text-decoration:none;
+}
+.sl-ledger-page .ledger26-season-series:hover,.sl-ledger-page .ledger26-season-series:focus-visible{
+ color:#174981;text-decoration:underline;
+}
+.sl-ledger-page .ledger26-season-series strong{font-weight:800;white-space:nowrap}
+.sl-ledger-page .ledger26-series-score{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.sl-ledger-page .ledger26-series-date{font-size:.9em;white-space:nowrap}
+.sl-ledger-page .ledger26-card-foot .ledger26-lean-open{flex-shrink:0;white-space:nowrap}
 .sl-ledger-page .ledger26-summary:hover .ledger26-lean-open,
 .sl-ledger-page .ledger26-summary:focus-visible .ledger26-lean-open{color:#174981;text-decoration:underline}
 .sl-ledger-page .ledger26-favorite-spread{
