@@ -77,8 +77,13 @@ def reconcile_verified_gaps(games, evidence):
         replacement = row.get("replacement")
         if replacement:
             successor = games.get(replacement)
+            replacement_pair = (row.get("replacement_away", row["away"]),
+                                row.get("replacement_home", row["home"]))
             if (not successor or successor.get("date") != row["replacement_date"]
-                    or (successor.get("away"), successor.get("home")) != (row["away"], row["home"])):
+                    or (successor.get("away"), successor.get("home")) != replacement_pair):
+                continue
+            if replacement_pair != (row["away"], row["home"]) and (
+                    successor.get("status") != "final" or successor.get("verified") is not True):
                 continue
             games.pop(row["id"])
             counts["superseded_fixtures_removed"] += 1
