@@ -19,7 +19,7 @@ test('sanctioned 2026 Hawaii games are present, neutral and counted exactly once
  const source=JSON.parse(fs.readFileSync('data/d2-verified-tournaments-2026-27.json','utf8'));
  for(const gender of ['men','women']){
   const data=JSON.parse(fs.readFileSync('data/d2-'+gender+'-2026-27.json','utf8'));
-  const played=data.games.filter(g=>g.id.startsWith('hih-2026-'));
+  const played=data.games.filter(g=>g.id.startsWith('hih-2026-')||g.tournament_organizer_id?.startsWith('hih-2026-'));
   assert.equal(source[gender].length,12);
   assert.equal(played.length,12);
   // Official October tournament finishes continue to arrive live. Avoid
@@ -29,7 +29,8 @@ test('sanctioned 2026 Hawaii games are present, neutral and counted exactly once
     'verified tournament finals should advance monotonically without fabricated extras');
   assert.ok(officialFinals.every(g=>g.verified&&Number.isInteger(g.away_score)&&Number.isInteger(g.home_score)),
     'every completed tournament game must retain official scores and verification');
-  assert.ok(played.every(g=>g.neutral&&g.source_url===source.source_url));
+  assert.ok(played.every(g=>g.neutral&&(g.tournament_organizer_source||g.source_url)===source.source_url));
+  assert.equal(new Set(played.map(g=>g.tournament_organizer_id||g.id)).size,12);
   assert.ok(played.every(g=>data.teams.some(t=>t.id===g.away)&&data.teams.some(t=>t.id===g.home)));
   assert.equal(new Set(played.map(g=>g.id)).size,12);
   const hawaiiPrograms=new Set(played.filter(g=>g.status==='final').flatMap(g=>[g.away,g.home]));
