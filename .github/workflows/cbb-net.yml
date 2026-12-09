@@ -1,7 +1,8 @@
 name: Refresh NCAA NET rankings
 on:
   schedule:
-    - cron: '35 15 * * *'
+    # Check hourly from the morning into the evening Eastern time.
+    - cron: '35 15-23,0-2 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -19,7 +20,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - run: python3 scripts/refresh_ncaa_net.py
+      - name: Check NCAA for a newer release
+        run: python3 scripts/refresh_ncaa_net.py
+        env:
+          NET_SCHEDULED: ${{ github.event_name == 'schedule' && '1' || '0' }}
       - name: Publish rankings data
         run: |
           git add -- 'data/ncaa-net-*-2026-27.json'
