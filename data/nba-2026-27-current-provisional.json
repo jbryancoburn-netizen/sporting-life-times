@@ -2,13 +2,13 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 341,
+  "games_played": 342,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
     {
       "team": "SAS",
-      "elo": 1683.046
+      "elo": 1693.168
     },
     {
       "team": "HOU",
@@ -64,7 +64,7 @@
     },
     {
       "team": "MEM",
-      "elo": 1518.816
+      "elo": 1508.694
     },
     {
       "team": "CLE",
@@ -3196,12 +3196,21 @@
       "away_score": 111,
       "date": "2026-12-09T00:00:00.000Z",
       "home_elo_change": -15.26004
+    },
+    {
+      "id": "espn-nba-401937080",
+      "home": "MEM",
+      "away": "SAS",
+      "home_score": 91,
+      "away_score": 109,
+      "date": "2026-12-09T02:30:00.000Z",
+      "home_elo_change": -10.122445
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-08",
     "daily_change": {
-      "SAS": 0,
+      "SAS": 10.122445,
       "HOU": 0,
       "LAL": 0,
       "MIN": 0,
@@ -3215,7 +3224,7 @@
       "DEN": 0,
       "ORL": 0,
       "OKC": 0,
-      "MEM": 0,
+      "MEM": -10.122445,
       "CLE": 0,
       "DAL": 0,
       "GSW": 0,
@@ -3234,7 +3243,7 @@
     },
     "last_week_eastern_date": "2026-12-01",
     "last_week_elo": {
-      "SAS": 1669.194,
+      "SAS": 1669.193,
       "HOU": 1647.908,
       "LAL": 1627.333,
       "MIN": 1630.149,
@@ -3248,7 +3257,7 @@
       "DEN": 1554.249,
       "ORL": 1512.813,
       "OKC": 1563.082,
-      "MEM": 1506.553,
+      "MEM": 1506.554,
       "CLE": 1481.977,
       "DAL": 1499.475,
       "GSW": 1463.957,
