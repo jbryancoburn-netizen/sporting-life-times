@@ -133,6 +133,47 @@ def exact(game, row, gender):
                 row.get("source_role") != "home" or row.get("date_as_posted") != game["date"] or
                 arena != "Bloomer Sullivan Arena" or city != "Durant, OK"):
             return None
+    elif kind == "official_winona_campus_event":
+        edition_school = "winona-state" if gender == "men" else "winona-state-university"
+        edition_sport = "mens" if gender == "men" else "womens"
+        if (not url or url.hostname != "www.winona.edu" or url.query or url.fragment or
+                not re.fullmatch(r"/about/event/wsu-" + edition_sport + r"-basketball-vs-[a-z-]+-2026/", url.path) or
+                row.get("source_school") != edition_school or row.get("source_role") != "home" or
+                row.get("date_as_posted") != game["date"] or
+                arena != "McCown Gymnasium" or city != "Winona, MN"):
+            return None
+    elif kind == "official_tampa_athletics_calendar":
+        edition_school = "tampa" if gender == "men" else "university-of-tampa"
+        if (not url or url.hostname != "www.trumba.com" or url.query or url.fragment or
+                url.path != "/events-calendar/fl/tampa/ut-events/tampa-events/ut-events-athletics" or
+                row.get("source_school") != edition_school or row.get("source_role") != "home" or
+                row.get("date_as_posted") != game["date"] or
+                arena != "Bob Martinez Athletics Center" or city != "Tampa, FL"):
+            return None
+    elif kind == "official_merced_doubleheader":
+        schedule = secure_url(row.get("school_schedule_url"))
+        edition_school = "uc-merced" if gender == "men" else "university-of-california-merced"
+        event_paths = {
+            "2026-12-20": ("fresno-pacific-kv1c3m", "fresno-pacific", "fresno-pacific-university"),
+            "2027-01-02": ("cal-state-domingue-podjvu", "cal-state-dominguez-hills",
+                           "california-state-university-dominguez-hills"),
+            "2027-02-20": ("cal-state-monterey-351v57", "cal-state-monterey-bay",
+                           "california-state-university-monterey-bay"),
+            "2027-02-25": ("cal-state-san-marc-d77ggx", "cal-state-san-marcos",
+                           "california-state-university-san-marcos"),
+        }
+        event = event_paths.get(game["date"])
+        if (not event or not url or url.hostname != "tickets.ucmercedbobcats.com" or url.query or url.fragment
+                or url.path != "/event/mens-and-womens-basketball-vs-" + event[0]
+                or game["away"] != event[1 if gender == "men" else 2]
+                or not schedule or schedule.hostname != "ucmercedbobcats.com"
+                or schedule.path != f"/sports/{gender}s-basketball/schedule/2026-27"
+                or row.get("source_school") != edition_school or row.get("source_role") != "home"
+                or row.get("date_as_posted") != game["date"]
+                or row.get("facility_verification_url") !=
+                "https://ucmercedbobcats.com/facilities/greg-and-cathie-hostetler-court/2"
+                or arena != "Joseph Edward Gallo Recreation Center" or city != "Merced, CA"):
+            return None
     elif kind == "official_utd_calendar_event":
         if (not url or url.hostname != "calendar.utdallas.edu" or
                 not re.fullmatch(r"/event/comet-womensmens-basketball-[0-9]+",url.path) or
@@ -196,6 +237,9 @@ def exact(game, row, gender):
             "official_ticket_event": "Named venue on dated school ticket listing",
             "official_dated_schedule": "Named venue on exact official school fixture",
             "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar",
+            "official_merced_doubleheader": "Named venue on dated UC Merced Athletics doubleheader ticket",
+            "official_winona_campus_event": "Named court on official Winona State varsity event calendar",
+            "official_tampa_athletics_calendar": "Named court on dated University of Tampa Athletics event calendar",
             "official_seosu_doubleheader": "Named venue on exact official Southeastern Oklahoma doubleheader",
             "official_fayetteville_ticket_schedule": "Named court on dated Fayetteville State ticket schedule",
             "reviewed_school_ticket_event": "Named court on game-specific official school ticket listing"}[kind]
