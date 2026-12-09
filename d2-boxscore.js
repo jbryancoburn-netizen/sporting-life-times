@@ -55,7 +55,7 @@
  }
  function render(g,match){
   const stat=(team,metric)=>esc(typeof metric==='function'?metric(team):optional(team[metric]));
-  const url=source(g.official_url);
+  const url=source(g.official_url), support=source(g.boxscore_support_url);
   const away=playerRows(g.away_players),home=playerRows(g.home_players);
   const impact=root.SLTCBBImpact?.boxMarkup([impactGroup(away,match.awayName,g.away_score),impactGroup(home,match.homeName,g.home_score)])||'';
   return '<h3>Verified Box Score</h3>'+
@@ -63,6 +63,8 @@
    '<th scope="col">'+esc(match.awayName)+'</th><th scope="col">'+esc(match.homeName)+'</th></tr></thead><tbody>'+
    teamFields.map(([label,get])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+stat(g.away_stats,get)+'</td><td>'+stat(g.home_stats,get)+'</td></tr>').join('')+
    '</tbody></table></div><div class="d2-boxscore-players">'+playerTable(away,match.awayName,match.gender,match.away)+playerTable(home,match.homeName,match.gender,match.home)+'</div>'+
+   (typeof g.boxscore_note==='string'&&g.boxscore_note?'<p class="d2-boxscore-note">'+esc(g.boxscore_note)+
+     (support?' <a href="'+esc(support)+'" target="_blank" rel="noopener noreferrer">Supporting scorebook ↗</a>':'')+'</p>':'')+
    '<p class="d2-boxscore-note">FG, 3PT and FT show made–attempted. A dash means the source did not supply the stat.'+
    (url?' <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Box-score source ↗</a>':'')+'</p>'+impact;
  }

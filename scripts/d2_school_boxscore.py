@@ -78,6 +78,57 @@ def read_side(table,score):
     return totals,players if not incomplete and sum(p["points"] for p in players)==score else []
 
 
+def reviewed_shooting(soup, game, source):
+    """Require exact game identity and a reconciled scoring log for a reviewed totals correction."""
+    review=source["reviewed_shooting"]
+    fields=("id","date","away","home","away_score","home_score")
+    if (any(game[k]!=review[k] for k in fields) or review["side"] not in ("away","home")
+            or urlsplit(review["corroborating_scorebook"]).scheme!="https"
+            or not urlsplit(review["corroborating_scorebook"]).hostname):
+        raise ValueError("Wrong fixture or missing corroborating scorebook")
+    sides=("away","home")
+    totals={k:dict(points=0,fgm=0,fga=0,tpm=0,tpa=0,ftm=0,fta=0) for k in sides}
+    tables=soup.select("#play-by-play table.play-by-play")
+    if len(tables)<2:
+        raise ValueError("Missing play-by-play periods")
+    for table in tables:
+        scores_before=tuple(totals[k]["points"] for k in sides)
+        for row in table.select("tbody > tr"):
+            cells=row.find_all(["th","td"],recursive=False)
+            if len(cells)!=9:
+                raise ValueError("Unexpected play-by-play row")
+            _,away,away_score,_,home_score,home,_,_,_=[c.get_text(" ",strip=True) for c in cells]
+            for side,play in zip(sides,(away,home)):
+                shot=re.match(r"^(GOOD|MISS) (FT|3PTR|JUMPER|LAYUP|DUNK|TIPIN) by ",play)
+                if not shot:
+                    if play.startswith(("GOOD ","MISS ")):
+                        raise ValueError("Unknown play-by-play shooting event")
+                    continue
+                good,kind=shot[1]=="GOOD",shot[2]
+                if kind=="FT":
+                    totals[side]["fta"]+=1
+                    totals[side]["ftm"]+=good
+                else:
+                    totals[side]["fga"]+=1
+                    totals[side]["fgm"]+=good
+                    totals[side]["tpa"]+=kind=="3PTR"
+                    totals[side]["tpm"]+=good and kind=="3PTR"
+                totals[side]["points"]+=good*(1 if kind=="FT" else 3 if kind=="3PTR" else 2)
+                if good:
+                    ticks=[re.match(r"^(\d+)(?:\s|$)",v) for v in (away_score,home_score)]
+                    if not all(ticks) or tuple(int(m[1]) for m in ticks)!=tuple(totals[k]["points"] for k in sides):
+                        raise ValueError("Score progression disagrees with play-by-play")
+        if scores_before==tuple(totals[k]["points"] for k in sides):
+            raise ValueError("Empty play-by-play period")
+    if any(totals[k]["points"]!=game[k+"_score"] for k in sides):
+        raise ValueError("Missing scoring plays")
+    side=review["side"]
+    checked={field:totals[side][field] for field in ("fgm","fga","points")}
+    if checked!=review["corrected"]:
+        raise ValueError("Play-by-play disagrees with reviewed scorebook")
+    return totals
+
+
 def parse_school_boxscore(html,game,source,gender):
     from bs4 import BeautifulSoup
     try:
@@ -104,6 +155,8 @@ def parse_school_boxscore(html,game,source,gender):
         if not all(wanted.values()) or wanted["away"]==wanted["home"]:return None
         result={k:game[k] for k in ("id","date","away","home","away_score","home_score")}
         result.update(official_url=source["url"],source_type="school")
+        review=source.get("reviewed_shooting")
+        plays=reviewed_shooting(soup,game,source) if review is not None else None
         seen=set()
         # Sidearm can expose additional per-quarter or half player tables.
         # Their captions use the same team names but are not final totals.
@@ -115,7 +168,27 @@ def parse_school_boxscore(html,game,source,gender):
             if not label:continue
             side=next((k for k,v in wanted.items() if v==normal(label[1])),None)
             if not side or side in seen or int(label[2])!=game[side+"_score"]:return None
-            result[side+"_stats"],result[side+"_players"]=read_side(table,game[side+"_score"])
+            score=game[side+"_score"]
+            if plays is not None and side==review["side"]:
+                # Preserve unchanged stats but check the exact original discrepancy.
+                # The scoring log and scorebook establish shooting at team level only.
+                previous=review["original"]
+                stats,_=read_side(table,previous["points"])
+                if any(stats[k]!=n for k,n in previous.items()) or any(
+                        stats[k]!=plays[side][k] for k in ("tpm","tpa","ftm","fta")):
+                    return None
+                stats.update(review["corrected"])
+                result[side+"_stats"],result[side+"_players"]=stats,[]
+                result.update(
+                    boxscore_support_url=review["corroborating_scorebook"],
+                    boxscore_note="The official scoring log and period totals agree on the team figures. "
+                                  "The player box omits one basket, and the scorer could not be confirmed.",
+                )
+            else:
+                stats,players=read_side(table,score)
+                if plays is not None and any(stats[k]!=n for k,n in plays[side].items()):
+                    return None
+                result[side+"_stats"],result[side+"_players"]=stats,players
             seen.add(side)
         return result if seen=={"away","home"} else None
     except (KeyError,TypeError,ValueError,AttributeError):
