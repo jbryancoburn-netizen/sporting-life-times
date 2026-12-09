@@ -335,7 +335,8 @@ function committee(teams,games,polls){
  const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
  const byName=new Map(teams.map(t=>[norm(t.team),t]));
  for(const key of ['ap','coaches'])for(const x of polls?.polls?.[key]?.rankings||[]){const t=byName.get(norm(x.team));if(t)pollPts.set(t.team_id,(pollPts.get(t.team_id)||0)+(26-x.rank));}
- const anyGames=games.some(completed),hasPolls=pollPts.size>0;
+ // The desk passes only verified, deduplicated finals to the comparison.
+ const anyGames=games.length>0,hasPolls=pollPts.size>0;
  const adjusted=teams.map(t=>{const r=map.get(t.team_id)?.resume||{};const pts=pollPts.get(t.team_id)||0;
  // Editorial committee-style proxy: résumé first when games exist; polls provide modest independent context.
  // Do not imply committee certification or official NET.

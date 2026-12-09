@@ -6,8 +6,20 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 
 function seedBoard(f,name,label){
  const regions=[...f.regions].sort((a,b)=>f.bracket[a][1].teams[0].trueSeed-f.bracket[b][1].teams[0].trueSeed);
- const cell=(slot)=>'<td style="padding:.4rem;vertical-align:middle"><div style="border:1px solid var(--line,#8886);border-radius:1.2rem;padding:.5rem;min-width:9rem">'+slot.teams.map(t=>'<div style="display:flex;flex-direction:column;align-items:center;gap:.25rem"><small>Overall #'+esc(t.trueSeed)+'</small>'+name(t)+'</div>').join('<div style="text-align:center;font-size:.7rem">OR · Opening Round</div>')+'</div></td>';
- return '<section id="seed-lines" style="margin-bottom:1.5rem"><h3>Seed Lines · Regional S-Curve</h3><p class="muted">Actual projected bracket placements. Columns follow the overall No. 1 seeds in rank order. Conference, rematch and geographic constraints may alter ideal snake placement.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:separate;border-spacing:.15rem;text-align:center"><thead><tr><th scope="col">Seed</th>'+regions.map(r=>'<th scope="col">'+esc(label(r))+'</th>').join('')+'</tr></thead><tbody>'+Array.from({length:16},(_,i)=>'<tr><th scope="row">#'+(i+1)+'</th>'+regions.map(r=>cell(f.bracket[r][i+1])).join('')+'</tr>').join('')+'</tbody></table></div></section>';
+ const cell=slot=>'<td><div class="seed-board-slot'+(slot.teams.length>1?' seed-board-slot--opening':'')+'">'+
+  slot.teams.map(t=>'<div class="seed-board-team">'+name(t)+'<small>Overall #'+esc(t.trueSeed)+'</small></div>')
+   .join('<span class="seed-board-divider">Opening Round</span>')+'</div></td>';
+ return '<section class="seed-board" id="seed-lines" aria-labelledby="seed-board-title">'+
+  '<div class="seed-board-heading"><div><p class="seed-section-kicker">Four regions · 16 lines</p>'+
+  '<h3 id="seed-board-title">Seed Lines · Regional S-Curve</h3>'+
+  '<p class="muted">The four columns follow the No. 1 seeds in true-seed order. Actual placements reflect conference, rematch and geographic constraints.</p></div>'+
+  '<span class="seed-board-legend"><span aria-hidden="true"></span> Opening Round slot</span></div>'+
+  '<p class="seed-board-scroll-hint" id="seed-board-scroll-hint">Scroll the grid to see all four regions.</p>'+
+  '<div class="seed-board-scroll" role="region" aria-labelledby="seed-board-title" aria-describedby="seed-board-scroll-hint" tabindex="0">'+
+  '<table class="seed-board-table"><thead><tr><th scope="col" class="seed-board-line">Seed</th>'+
+  regions.map(r=>'<th scope="col"><span>'+esc(label(r))+'</span><small>No. 1 seed · overall #'+esc(f.bracket[r][1].teams[0].trueSeed)+'</small></th>').join('')+
+  '</tr></thead><tbody>'+Array.from({length:16},(_,i)=>'<tr><th scope="row" class="seed-board-line"><span>#'+(i+1)+'</span></th>'+
+  regions.map(r=>cell(f.bracket[r][i+1])).join('')+'</tr>').join('')+'</tbody></table></div></section>';
 }
 
 function seedList(f,name,label){
@@ -19,13 +31,22 @@ function seedList(f,name,label){
   placements.set(id,{region,seed:slot.seed,opening:slot.opening});
  }
  const valid=selected.length===76&&placements.size===76&&!duplicate&&new Set(selected.map(t=>String(t.team_id))).size===76&&selected.every((t,i)=>t.trueSeed===i+1&&placements.has(String(t.team_id)));
- const section='<section class="panel" id="s-curve"><h2>Tournament Seed List · S-Curve</h2><p class="muted">Projected overall seed order, not RETRO rank. Regional placement reflects bracket adjustments; opening-round teams are listed individually.</p>';
+ const section='<section class="panel s-curve-panel" id="s-curve" aria-labelledby="s-curve-title"><header class="seed-section-heading">'+
+  '<p class="seed-section-kicker">Projected field · 76 teams</p><h2 id="s-curve-title">Tournament Seed List · S-Curve</h2>'+
+  '<p class="muted">Projected overall seed order, not RETRO rank. Regional placement reflects bracket adjustments; opening-round teams are listed individually.</p></header>';
  if(!valid)return section+'<p role="status">Seed list unavailable: projected field failed identity or placement validation.</p></section>';
- return section+seedBoard(f,name,label)+'<h3>Overall Seed List · 1–76</h3><div style="display:grid;gap:.35rem">'+selected.map(t=>{
+ return section+seedBoard(f,name,label)+'<section aria-labelledby="seed-order-title" class="seed-order">'+
+  '<h3 id="seed-order-title">Overall Seed List · 1–76</h3><div class="seed-order-columns" aria-hidden="true">'+
+  '<span>Overall</span><span>Team</span><span>RETRO</span><span>Bracket</span><span>Bid</span></div>'+
+  '<ol class="seed-order-list" role="list">'+selected.map(t=>{
   const p=placements.get(String(t.team_id));
   const record=(t.overall_wins??t.wins)!=null&&(t.overall_losses??t.losses)!=null?(t.overall_wins??t.wins)+'–'+(t.overall_losses??t.losses):'—';
-  return '<article style="display:flex;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;border:1px solid currentColor;border-radius:1.25rem;padding:.45rem .75rem"><strong style="min-width:2.2rem;font-variant-numeric:tabular-nums">#'+esc(t.trueSeed)+'</strong><div style="flex:1 1 13rem;min-width:0">'+name(t)+'<small style="display:block">'+esc(t.conference)+' · '+esc(record)+'</small></div><span>RETRO '+esc(Number.isFinite(t.elo)?Math.round(t.elo):'—')+' · Rank '+esc(t.rank??'—')+'</span><span><strong>#'+esc(p.seed)+'</strong> · '+esc(label(p.region))+'</span><small>'+esc(t.bid)+(p.opening?' · Opening Round':'')+'</small></article>';
- }).join('')+'</div></section>';
+  return '<li class="seed-order-row"><strong class="seed-order-rank"><span class="seed-sr-only">Overall seed </span>#'+esc(t.trueSeed)+'</strong>'+
+   '<div class="seed-order-team">'+name(t)+'<small>'+esc(t.conference)+' · '+esc(record)+'</small></div>'+
+   '<div class="seed-order-retro"><strong><span class="seed-sr-only">RETRO rating </span>'+esc(Number.isFinite(t.elo)?Math.round(t.elo):'—')+'</strong><small>Rank '+esc(t.rank??'—')+'</small></div>'+
+   '<div class="seed-order-placement"><strong>Seed '+esc(p.seed)+'</strong><small>'+esc(label(p.region))+'</small></div>'+
+   '<div class="seed-order-bid"><span>'+esc(t.bid)+'</span>'+(p.opening?'<small>Opening Round</small>':'')+'</div></li>';
+ }).join('')+'</ol></section></section>';
 }
 
 function render(f,name,label=region=>region+' region'){
@@ -39,7 +60,8 @@ function bracketRegion(f,region,index){
  };
  const pods=Array.from({length:pairs.length/2},(_,i)=>{
   const game=2*i+1;
-  return '<div class="bracket-pod"><div class="bracket-pod-feed">'+match(pairs[2*i],game)+match(pairs[2*i+1],game+1)+'</div><div class="round-slot"><strong>Second round</strong><span>Winner of game '+game+' vs. winner of game '+(game+1)+'</span></div></div>';
+  return '<div class="bracket-pod"><div class="bracket-pod-feed">'+match(pairs[2*i],game)+match(pairs[2*i+1],game+1)+
+   '</div><div class="round-slot"><strong>Second round</strong><span>Winner of game '+game+' vs. winner of game '+(game+1)+'</span></div></div>';
  }).join('');
  return '<section class="region" id="region-'+esc(key)+'" role="tabpanel" aria-labelledby="region-tab-'+esc(key)+'" data-bracket-panel="'+esc(region)+'" '+(index===0?'':'hidden')+'><div class="region-head"><h2>'+esc(label(region))+'</h2><small>'+esc(f.regionSites?.[region] || 'Site pending')+' · Regional site</small></div><div class="bracket-pods">'+pods+'</div></section>';
 }
