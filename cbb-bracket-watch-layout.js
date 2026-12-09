@@ -31,11 +31,15 @@ function seedList(f,name,label){
   placements.set(id,{region,seed:slot.seed,opening:slot.opening});
  }
  const valid=selected.length===76&&placements.size===76&&!duplicate&&new Set(selected.map(t=>String(t.team_id))).size===76&&selected.every((t,i)=>t.trueSeed===i+1&&placements.has(String(t.team_id)));
+ const adjustments=Array.isArray(f.aqSeedAdjustments)?f.aqSeedAdjustments:[];
+ const aqNote=adjustments.length?'<details class="seed-aq-note"><summary>Opening Round true-seed adjustments</summary>'+
+  '<p class="muted">The six automatic-qualifier games pair adjacent overall seeds from 65–76. These adjustments are part of the projected bracket, not changes to the RETRO ratings.</p>'+
+  '<ul>'+adjustments.map(row=>'<li>'+esc(row.team)+' · #'+esc(row.from)+' → #'+esc(row.to)+' · '+esc(row.reason)+'</li>').join('')+'</ul></details>':'';
  const section='<section class="panel s-curve-panel" id="s-curve" aria-labelledby="s-curve-title"><header class="seed-section-heading">'+
   '<p class="seed-section-kicker">Projected field · 76 teams</p><h2 id="s-curve-title">Tournament Seed List · S-Curve</h2>'+
   '<p class="muted">Projected overall seed order, not RETRO rank. Regional placement reflects bracket adjustments; opening-round teams are listed individually.</p></header>';
  if(!valid)return section+'<p role="status">Seed list unavailable: projected field failed identity or placement validation.</p></section>';
- return section+seedBoard(f,name,label)+'<section aria-labelledby="seed-order-title" class="seed-order">'+
+ return section+aqNote+seedBoard(f,name,label)+'<section aria-labelledby="seed-order-title" class="seed-order">'+
   '<h3 id="seed-order-title">Overall Seed List · 1–76</h3><div class="seed-order-columns" aria-hidden="true">'+
   '<span>Overall</span><span>Team</span><span>RETRO</span><span>Bracket</span><span>Bid</span></div>'+
   '<ol class="seed-order-list" role="list">'+selected.map(t=>{
