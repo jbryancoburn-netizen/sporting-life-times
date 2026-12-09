@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T18:53:18.230Z",
+  "as_of": "2026-12-09T18:55:01.156Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -12,7 +12,7 @@
     "status": "Provisional parameters; no DIII historical calibration claimed"
   },
   "coverage": {
-    "discovered_teams": 790,
+    "discovered_teams": 786,
     "confirmed_d3_teams": 406,
     "published_games": 2536,
     "valid_fixtures": 2536,
@@ -20,16 +20,18 @@
     "duplicate_scorecards_collapsed": 519,
     "competing_same_day_results": 3,
     "scoreboard_identity_review_required": 0,
-    "neutral_site_scorecard_disputes_resolved": 0,
-    "historical_neutral_scorecard_disputes_resolved": 48,
+    "neutral_site_scorecard_disputes_resolved": 1,
+    "historical_neutral_scorecard_disputes_resolved": 0,
     "scanned_days": 16,
     "failed_days": [],
     "historical_scoreboard_replays": [],
+    "reconciled_scoreboard_aliases": 290,
+    "unreferenced_alias_rows_removed": 4,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
     "verified_logo_slugs": 296,
-    "unmatched_logo_slugs": 494,
+    "unmatched_logo_slugs": 490,
     "official_directory_count": 406,
     "ncaa_projected_programs": 407,
     "official_vs_projection_gap": 1,
@@ -1416,18 +1418,6 @@
       "l": 5,
       "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
-    },
-    {
-      "id": "caltech",
-      "name": "Caltech",
-      "slug": "caltech",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
     },
     {
       "id": "calvin-university",
@@ -10122,18 +10112,6 @@
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
-      "id": "u-new-england",
-      "name": "U New England",
-      "slug": "u-new-england",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "u-s-coast-guard-academy",
       "name": "U.S. Coast Guard Academy",
       "slug": "coast-guard",
@@ -11479,18 +11457,6 @@
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
-      "id": "wash-jeff",
-      "name": "Wash. & Jeff.",
-      "slug": "wash-jeff",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "wash-lee",
       "name": "Wash. & Lee",
       "slug": "wash-lee",
@@ -12305,18 +12271,6 @@
       "id": "wis-lutheran",
       "name": "Wis. Lutheran",
       "slug": "wis-lutheran",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
-      "id": "wis-eau-claire",
-      "name": "Wis.-Eau Claire",
-      "slug": "wis-eau-claire",
       "conference": "",
       "d3_confirmed": false,
       "identity_source": "NCAA game scoreboard",
@@ -68497,13 +68451,8 @@
         "https://www.greensborocollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true",
-          "https://www.greensborocollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true",
           "https://www.greensborocollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
         ]

@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T18:53:29.990Z",
+  "as_of": "2026-12-09T18:55:11.278Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -12,7 +12,7 @@
     "status": "Provisional parameters; no DIII historical calibration claimed"
   },
   "coverage": {
-    "discovered_teams": 743,
+    "discovered_teams": 730,
     "confirmed_d3_teams": 415,
     "published_games": 2508,
     "valid_fixtures": 2507,
@@ -20,8 +20,8 @@
     "duplicate_scorecards_collapsed": 519,
     "competing_same_day_results": 10,
     "scoreboard_identity_review_required": 0,
-    "neutral_site_scorecard_disputes_resolved": 0,
-    "historical_neutral_scorecard_disputes_resolved": 50,
+    "neutral_site_scorecard_disputes_resolved": 10,
+    "historical_neutral_scorecard_disputes_resolved": 0,
     "scanned_days": 19,
     "failed_days": [],
     "historical_scoreboard_replays": [
@@ -38,11 +38,13 @@
         "finals": 57
       }
     ],
+    "reconciled_scoreboard_aliases": 299,
+    "unreferenced_alias_rows_removed": 13,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
     "verified_logo_slugs": 305,
-    "unmatched_logo_slugs": 438,
+    "unmatched_logo_slugs": 425,
     "official_directory_count": 415,
     "ncaa_projected_programs": 416,
     "official_vs_projection_gap": 1,
@@ -2004,18 +2006,6 @@
       "games_rated": 0
     },
     {
-      "id": "coast-guard",
-      "name": "Coast Guard",
-      "slug": "coast-guard",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "coe-college",
       "name": "Coe College",
       "slug": "coe",
@@ -2244,18 +2234,6 @@
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
-      "id": "concordia-mhead",
-      "name": "Concordia-M'head",
-      "slug": "concordia-mhead",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "connecticut-col",
       "name": "Connecticut Col.",
       "slug": "connecticut-col",
@@ -2401,18 +2379,6 @@
       "l": 1,
       "games_rated": 5,
       "logo_source": "NCAA school index · exact organization ID"
-    },
-    {
-      "id": "case",
-      "name": "CWRU",
-      "slug": "case",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
     },
     {
       "id": "dallas-christian",
@@ -5134,18 +5100,6 @@
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
-      "id": "maine-maritime",
-      "name": "Maine Maritime",
-      "slug": "maine-maritime",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "maine-maritime-academy",
       "name": "Maine Maritime Academy",
       "slug": "maine-maritime",
@@ -7559,18 +7513,6 @@
       "games_rated": 0
     },
     {
-      "id": "rensselaer",
-      "name": "Rensselaer",
-      "slug": "rensselaer",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "rensselaer-polytechnic-institute",
       "name": "Rensselaer Polytechnic Institute",
       "slug": "rensselaer",
@@ -8465,18 +8407,6 @@
       "games_rated": 0
     },
     {
-      "id": "southern-va",
-      "name": "Southern Va.",
-      "slug": "southern-va",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "southern-virginia-university",
       "name": "Southern Virginia University",
       "slug": "southern-va",
@@ -8635,18 +8565,6 @@
       "id": "st-josephs-li",
       "name": "St. Joseph's (L.I.)",
       "slug": "st-josephs-li",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
-      "id": "st-josephs-me",
-      "name": "St. Joseph's (ME)",
-      "slug": "st-josephs-me",
       "conference": "",
       "d3_confirmed": false,
       "identity_source": "NCAA game scoreboard",
@@ -9763,18 +9681,6 @@
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
-      "id": "u-new-england",
-      "name": "U New England",
-      "slug": "u-new-england",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "u-s-coast-guard-academy",
       "name": "U.S. Coast Guard Academy",
       "slug": "coast-guard",
@@ -10803,18 +10709,6 @@
       "games_rated": 5
     },
     {
-      "id": "wis-river-falls",
-      "name": "UW-River Falls",
-      "slug": "wis-river-falls",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "vassar-college",
       "name": "Vassar College",
       "slug": "vassar",
@@ -11050,18 +10944,6 @@
       "l": 0,
       "games_rated": 5,
       "logo_source": "NCAA school index · exact organization ID"
-    },
-    {
-      "id": "wash-jeff",
-      "name": "Wash. & Jeff.",
-      "slug": "wash-jeff",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
     },
     {
       "id": "wash-lee",
@@ -11384,18 +11266,6 @@
       "id": "western-ill",
       "name": "Western Ill.",
       "slug": "western-ill",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
-      "id": "western-new-eng",
-      "name": "Western New Eng.",
-      "slug": "western-new-eng",
       "conference": "",
       "d3_confirmed": false,
       "identity_source": "NCAA game scoreboard",
@@ -11883,18 +11753,6 @@
       "games_rated": 0
     },
     {
-      "id": "wis-platteville",
-      "name": "Wis.-Platteville",
-      "slug": "wis-platteville",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "wis-stevens-point",
       "name": "Wis.-Stevens Point",
       "slug": "wis-stevens-point",
@@ -12013,18 +11871,6 @@
       "l": 2,
       "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
-    },
-    {
-      "id": "worcester-st",
-      "name": "Worcester St.",
-      "slug": "worcester-st",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
     },
     {
       "id": "worcester-state-university",
@@ -12676,13 +12522,8 @@
         "https://calvinknights.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://athletics.mountunion.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://calvinknights.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://athletics.mountunion.edu/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://calvinknights.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ]
@@ -12971,13 +12812,8 @@
         "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://battlingbishops.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://battlingbishops.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ]
@@ -13182,13 +13018,8 @@
         "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://www.etownbluejays.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-          "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://www.etownbluejays.com/sports/womens-basketball/schedule/2026-2027?grid=true",
           "https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ]
@@ -13471,13 +13302,8 @@
         "https://www.huntercollegeathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.huntercollegeathletics.com/sports/womens-basketball/schedule?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.huntercollegeathletics.com/sports/womens-basketball/schedule?grid=true"
         ]
@@ -13615,13 +13441,8 @@
         "https://www.hussoneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://www.gallaudetbison.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.hussoneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://www.gallaudetbison.com/sports/womens-basketball/schedule?grid=true",
           "https://www.hussoneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ]
@@ -33640,13 +33461,8 @@
         "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true",
           "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
         ]
@@ -33785,13 +33601,8 @@
         "https://www.gofalconsports.com/sports/womens-basketball/schedule?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.gofalconsports.com/sports/womens-basketball/schedule?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.gofalconsports.com/sports/womens-basketball/schedule?grid=true"
         ]
@@ -33870,13 +33681,8 @@
         "https://www.thomasathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.thomasathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.thomasathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
         ]
@@ -63609,13 +63415,8 @@
         "https://www.salveathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://www.marinersports.org/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.salveathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://www.marinersports.org/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.salveathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ]
@@ -65121,13 +64922,8 @@
         "https://www.wellesleyblue.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "result_dispute_cleared_by": {
-        "reason": "Historical mirror site hold resolved: identical team-bound scores and neutral site independently corroborated by both current DIII programs",
+        "reason": "Same team-bound scores; neutral site confirmed by two independent official programs",
         "source_urls": [
-          "https://www.keeneowls.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-          "https://www.wellesleyblue.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "previous_kind": "independent",
-        "official_result_sources": [
           "https://www.keeneowls.com/sports/womens-basketball/schedule/2026-2027?grid=true",
           "https://www.wellesleyblue.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ]
