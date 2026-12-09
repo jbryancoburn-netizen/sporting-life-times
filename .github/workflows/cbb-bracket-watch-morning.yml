@@ -1,0 +1,31 @@
+name: Morning Division I Bracket Watch verification
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+      timezone: 'America/New_York'
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: cbb-bracket-watch-morning
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify both public brackets include yesterday's completed Eastern slate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m unittest discover -s tests -p 'test_cbb_morning_bracket.py' -v
+          if python3 scripts/verify-cbb-morning-bracket.py; then exit 0; fi
+          # Reuse the usual gender-isolated verified collectors and Pages safety
+          # gates. Do not run an independent writer or relabel stale snapshots.
+          gh workflow run publish-newspaper.yml --ref main &&
+            python3 scripts/verify-cbb-morning-bracket.py --attempts 19 --wait 55
