@@ -28,6 +28,10 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Runs queued behind another publisher must start from the newest
+          # version of their own branch, not a stale generated JSON snapshot.
+          ref: ${{ github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
