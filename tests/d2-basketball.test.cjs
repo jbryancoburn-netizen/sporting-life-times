@@ -125,7 +125,19 @@ test('official December holiday tournament fixtures are included in DII women on
  const holiday=w.games.filter(g=>g.id.startsWith('d2holiday-2026-'));
  assert.equal(src.games.length,8);assert.equal(holiday.length,8);
  assert.equal(m.games.filter(g=>g.id.startsWith('d2holiday-2026-')).length,0);
- assert.ok(holiday.every(g=>g.verified&&g.elo_eligible&&g.neutral));
+ assert.ok(holiday.every(g=>g.verified&&g.elo_eligible));
+ const organizerConfirmed=holiday.filter(g=>g.venue_method==='Official tournament fixture and venue');
+ if(organizerConfirmed.length){
+  assert.equal(organizerConfirmed.length,8);
+  const hosted=organizerConfirmed.filter(g=>!g.neutral);
+  assert.equal(hosted.length,2);
+  assert.ok(hosted.every(g=>g.home==='hawaii-pacific-university'&&g.site_designation==='Host school home; both teams confirm'));
+  assert.ok(organizerConfirmed.every(g=>g.venue==='The Shark Tank · Honolulu, HI'));
+ }else{
+  // Preflight also runs against the previous publication before the organizer
+  // evidence has been replayed by the current compiler.
+  assert.ok(holiday.every(g=>g.neutral));
+ }
  assert.ok(holiday.every(g=>g.status==='scheduled'&&g.away_score===null&&g.home_score===null));
  assert.ok(holiday.every(g=>g.date==='2026-12-18'||g.date==='2026-12-19'));
  assert.ok(holiday.every(g=>g.source_url.startsWith('https://collegetournamentshawaii.com/game/')));
