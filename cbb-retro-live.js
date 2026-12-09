@@ -19,6 +19,108 @@
   const logOdds=Math.log(p/(1-p))*Math.sqrt(fraction)+margin/Math.max(.9,7*Math.sqrt(fraction));
   return Math.min(.99,Math.max(.01,1/(1+Math.exp(-logOdds))));
  }
+ // Use the exact same one-decimal value on desktop, mobile and compact scorebugs.
+ const percentages=p=>{
+  if(!Number.isFinite(p)||p<0||p>1)return null;
+  const home=Math.max(1,Math.min(999,Math.round(p*1000)));
+  return {home:(home/10).toFixed(1),away:((1000-home)/10).toFixed(1)};
+ };
+ const clockSeconds=value=>{
+  const m=String(value||'').match(/^(\d{1,2}):(\d{2})(\.\d+)?$/);
+  return m&&+m[2]<60?+m[1]*60 + +m[2] + +(m[3]||0):null;
+ };
+ const clockProgress=(period,clock,women)=>{
+  const regulation=women?4:2,minutes=women?600:1200;
+  const length=period>regulation?300:minutes;
+  return Number.isInteger(period)&&period>=1&&clock!==null&&clock<=length?
+   (period>regulation?2400+(period-regulation-1)*300:(period-1)*minutes)+length-clock:null;
+ };
+ const boardProgress=(status,women)=>{
+  const text=String(status||'');
+  const clock=clockSeconds(text.match(/\b\d{1,2}:\d{2}(?:\.\d+)?\b/)?.[0]);
+  const overtime=text.match(/\b(?:(\d*)OT|OVERTIME)\b/i);
+  const period=overtime?(women?4:2)+Number(overtime[1]||1):Number(text.match(/\b([1-4])(?:st|nd|rd|th)\b/i)?.[1]);
+  return clockProgress(period,clock,women);
+ };
+ const score=raw=>{
+  const value=raw?.value??raw?.displayValue??raw;
+  return (typeof value==='number'||typeof value==='string'&&/^\d{1,3}$/.test(value))&&
+   Number.isSafeInteger(Number(value))&&Number(value)>=0&&Number(value)<=500?Number(value):null;
+ };
+ const nonlive=/halftime|half\s*time|intermission|suspend|delay|cancel|postpon|\bfinal\b/i;
+ const eventLifetime=45000;
+ // A summary is only a candidate for the identical live game. Its header and
+ // ending play must agree on scores; a stale or revised feed has no possession claim.
+ function playState(raw,g,women,now=Date.now()){
+  const header=raw?.header,match=header?.competitions?.[0],status=match?.status;
+  const id=String(g.id||'');
+  if(g.phase!=='live'||nonlive.test(g.status)||!/^\d{1,12}$/.test(id)||
+     String(header?.id||'')!==id||String(match?.id||'')!==id||
+     status?.type?.state!=='in'||status.type.completed===true||
+     nonlive.test([status.type.name,status.type.shortDetail,status.type.detail].join(' '))||
+     /^STATUS_(?:HALFTIME|END_PERIOD)$/i.test(status.type.name||''))return null;
+  const sides=match.competitors;
+  if(!Array.isArray(sides)||sides.length!==2)return null;
+  const away=sides.find(x=>x.homeAway==='away'),home=sides.find(x=>x.homeAway==='home');
+  const aId=String(g.away?.id||''),hId=String(g.home?.id||'');
+  if(!aId||!hId||aId===hId||String(away?.team?.id||'')!==aId||String(home?.team?.id||'')!==hId)return null;
+  const a=score(away.score),h=score(home.score),period=Number(status.period),clock=clockSeconds(status.displayClock);
+  const progress=clockProgress(period,clock,women);
+  if(a===null||h===null||progress===null||!Array.isArray(raw.plays))return null;
+  const sourceDate=Date.parse(match.date||'');
+  const fixtureDate=Date.parse(g.date||'');
+  if(Number.isFinite(sourceDate)&&Number.isFinite(fixtureDate)&&Math.abs(sourceDate-fixtureDate)>12*3600000)return null;
+  const current=raw.plays.filter(p=>Number(p.period?.number)===period&&
+    /^\d{1,30}$/.test(String(p.id||''))&&Number.isSafeInteger(Number(p.sequenceNumber))&&
+    String(p.sequenceNumber||'')!==''&&clockSeconds(p.clock?.displayValue)!==null);
+  const ordered=current.sort((a,b)=>Number(b.sequenceNumber)-Number(a.sequenceNumber));
+  const last=ordered[0],previous=ordered.find(p=>String(p.id)!==String(last?.id));
+  const lastClock=clockSeconds(last?.clock?.displayValue);
+  if(!last||score(last.awayScore)!==a||score(last.homeScore)!==h||
+     lastClock<clock||ordered.some(p=>Number(p.sequenceNumber)===Number(last.sequenceNumber)&&
+      (String(p.id)!==String(last.id)||p.text!==last.text||score(p.awayScore)!==a||score(p.homeScore)!==h)))return null;
+  const wall=Date.parse(last.wallclock||'');
+  const team=String(last.team?.id||''),known=team===aId||team===hId;
+  const unchanged=previous&&score(previous.awayScore)===a&&score(previous.homeScore)===h;
+  const fromAway=score(previous?.awayScore),fromHome=score(previous?.homeScore),value=Number(last.scoreValue);
+  const basket=known&&last.scoringPlay===true&&[1,2,3].includes(value)&&
+   (previous?(team===aId&&fromAway!==null&&a-fromAway===value&&h===fromHome||
+              team===hId&&fromHome!==null&&h-fromHome===value&&a===fromAway):false);
+  const turnover=known&&unchanged&&last.scoringPlay!==true&&
+    /\bturnover\b/i.test([last.type?.text,last.shortDescription].join(' '));
+  // An old action can describe the latest verified score but not today's possession.
+  const fresh=lastClock-clock<=5&&Number.isFinite(wall)&&wall<=now+10000&&now-wall<=eventLifetime;
+  const regulation=women?4:2;
+  const label=period>regulation?(period-regulation)+'OT':['','1st','2nd','3rd','4th'][period];
+  return {gameId:id,day:g.day,awayId:aId,homeId:hId,away:a,home:h,status:status.displayClock+' - '+label,
+   progress,sequence:Number(last.sequenceNumber),wall,playId:String(last.id),
+   action:fresh?(turnover?'turnover':basket?'basket':null):null,
+   possession:fresh&&turnover?(team===aId?'home':'away'):null,
+   text:fresh&&(turnover||basket)?String(last.text||last.shortDescription||'').trim().slice(0,180):''};
+ }
+ // Monotonic within a single event and edition. Repeated source packets cannot
+ // retrigger an action and the board is never rewound to an earlier score/clock.
+ function acceptPlay(old,next){
+  if(!next)return old||null;
+  if(!old)return next;
+  if(old.gameId!==next.gameId||old.day!==next.day||old.awayId!==next.awayId||old.homeId!==next.homeId||
+     next.away<old.away||next.home<old.home||next.progress<old.progress||next.sequence<old.sequence)return old;
+  if(next.playId===old.playId&&next.progress===old.progress&&next.away===old.away&&next.home===old.home)return old;
+  return next;
+ }
+ function withPlayState(g,s,women,now=Date.now()){
+  if(g.phase!=='live'||nonlive.test(g.status)||!s||String(g.id)!==s.gameId||g.day!==s.day||
+     String(g.away?.id)!==s.awayId||String(g.home?.id)!==s.homeId)return g;
+  const ba=score(g.away.score),bh=score(g.home.score);
+  const progress=boardProgress(g.status,women);
+  if((ba!==null&&ba>s.away)||(bh!==null&&bh>s.home)||(progress!==null&&progress>s.progress))return g;
+  const current=Boolean(s.action&&now-s.wall<=eventLifetime&&s.wall<=now+10000);
+  const same=ba===s.away&&bh===s.home&&progress===s.progress;
+  if(same&&!current)return g;
+  return {...g,status:s.status,away:{...g.away,score:s.away},home:{...g.home,score:s.home},
+   possession:current&&s.possession?s.possession:same?g.possession:null,
+   retroLivePlay:current?{kind:s.action,text:s.text}:null};
+ }
  function timeline(plays,g,women){
   const regulation=women?4:2;
   let previous=Number.isFinite(g.retroLivePrior)?g.retroLivePrior:.5;
@@ -41,5 +143,6 @@
   const major=new Set([...changes].sort((a,b)=>Math.abs(b.change)-Math.abs(a.change)).slice(0,5));
   return changes.filter((p,i)=>i===0||i===changes.length-1||major.has(p));
  }
- root.SLTRetroLive={estimate,timeline};
+ root.SLTRetroLive={estimate,timeline,percentages,playState,acceptPlay,withPlayState};
+ if(typeof module!=='undefined'&&module.exports)module.exports=root.SLTRetroLive;
 })(typeof window==='undefined'?globalThis:window);

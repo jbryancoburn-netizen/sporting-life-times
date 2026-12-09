@@ -352,7 +352,7 @@
    if(slot&&slot.innerHTML!==content)slot.innerHTML=content;
   }
  }
- function ledgerLiveTopline(g,label,homePercent){
+ function ledgerLiveTopline(g,label,percentage){
   const raw=String(label||'LIVE');
   const clock=raw.match(/\b\d{1,2}:\d{2}(?:\.\d+)?\b/)?.[0];
   const period=raw.match(/\b(?:1st|2nd|3rd|4th|\d+OT|OT|OVERTIME)\b/i)?.[0]||'';
@@ -366,10 +366,12 @@
     '</span> <b>'+p+'%</b></span>';
   };
   const headline='<span class="sl-live-clock" title="'+esc(status)+'">'+esc(status)+'</span>';
-  if(g.omitUnavailableLiveOdds&&homePercent===null)return headline;
-  return headline+'<span class="sl-live-odds"><strong>RETRO Live</strong>'+
-   (homePercent===null?'<span aria-label="Live odds not yet available" title="Waiting for a verified score and clock">—</span>':
-    entrant(g.away,100-homePercent)+'<span aria-hidden="true">·</span>'+entrant(g.home,homePercent))+'</span>';
+  if(g.omitUnavailableLiveOdds&&percentage===null)return headline;
+  const action=g.retroLivePlay;
+  const source=action?.text?'Latest reported play: '+action.text:'Based on the latest reported score and clock';
+  return headline+'<span class="sl-live-odds" title="'+esc(source)+'"'+(action?.kind?' data-retro-live-play="'+esc(action.kind)+'"':'')+'><strong>RETRO Live</strong>'+
+   (percentage===null?'<span aria-label="Live odds not yet available" title="Waiting for a verified score and clock">—</span>':
+    entrant(g.away,percentage.away)+'<span aria-hidden="true">·</span>'+entrant(g.home,percentage.home))+'</span>';
  }
  function liveStatusParts(el){
   if(el.dataset.phase!=='live')return {clock:'',period:'',halftime:false};
@@ -931,14 +933,18 @@
   // Do not show fabricated small-swing rating changes. Official RETRO is a
   // season-wide refit; live rating deltas require a full model replay.
   const movement='';
-  const homePercent=Number.isFinite(liveOdds)?Math.round(liveOdds*100):null;
+  const livePercent=Number.isFinite(liveOdds)?root.SLTRetroLive?.percentages?.(liveOdds)??(()=>{
+   // Preserve older non-Ledger readers while their cached model JS turns over.
+   const home=Math.max(1,Math.min(999,Math.round(liveOdds*1000)));
+   return {home:(home/10).toFixed(1),away:((1000-home)/10).toFixed(1)};
+  })():null;
   const liveInTopline=phase==='live'&&g.leanLedger&&typeof g.captureLiveTopline==='function';
-  if(liveInTopline)g.captureLiveTopline(ledgerLiveTopline(g,label,homePercent));
+  if(liveInTopline)g.captureLiveTopline(ledgerLiveTopline(g,label,livePercent));
   const liveRetro=phase==='live'&&g.retroLiveEnabled&&!liveInTopline?
    '<div class="ledger26-retro-live" aria-label="Live win probability"><strong>RETRO LIVE</strong><span>'+
-   (homePercent===null?'Waiting for live score and clock':
-    esc(g.away?.abbreviation||g.away?.name)+' '+(100-homePercent)+'% · '+
-    esc(g.home?.abbreviation||g.home?.name)+' '+homePercent+'%')+'</span>'+movement+'</div>':'';
+   (livePercent===null?'Waiting for live score and clock':
+    esc(g.away?.abbreviation||g.away?.name)+' '+livePercent.away+'% · '+
+    esc(g.home?.abbreviation||g.home?.name)+' '+livePercent.home+'%')+'</span>'+movement+'</div>':'';
   // The Daily Ledger moves the old footer into its Gamefile; shared readers
   // retain the full scorebug and its original presentation.
   const footer=(phase==='upcoming'?pregamePanel(g):'')+receipt;
