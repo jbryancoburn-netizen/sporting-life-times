@@ -6,7 +6,7 @@
   "men": {
     "gender": "men",
     "teams": 304,
-    "games": 3941,
+    "games": 3939,
     "verified_elo_finals": 1084,
     "overdue_eligible_fixtures": [],
     "same_conference_matchups_without_classification": {
@@ -19,17 +19,17 @@
       "LSC": 11,
       "MEC": 21,
       "MIAA": 37,
-      "NE-10": 7,
+      "NE-10": 6,
       "NSIC": 7,
       "PBC": 1,
       "PSAC": 1,
-      "PacWest": 9,
+      "PacWest": 8,
       "RMAC": 9,
       "SAC": 117
     },
     "dated_game_days": 103,
-    "no_venue": 217,
-    "no_network": 3811,
+    "no_venue": 206,
+    "no_network": 3809,
     "no_tipoff": 601,
     "no_source_url": 0,
     "schools_without_a_published_game": 5,
@@ -274,7 +274,7 @@
           "programs": 10,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 278,
+          "fixture_appearances": 276,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -310,7 +310,7 @@
           "programs": 11,
           "without_games": 1,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 270,
+          "fixture_appearances": 268,
           "eligible_without_games": 0,
           "excluded_without_games": 1,
           "eligible_with_1_to_6_games": 0
@@ -364,18 +364,18 @@
       "eligible_without_saved_official_snapshots": 267,
       "eligible_with_auto_captured_unreviewed_dates": 16,
       "auto_capture_certification_policy": "Live grid date captures are partial source evidence only; never school-season certifications or independent checks.",
-      "unresolved_official_source_games": 1,
+      "unresolved_official_source_games": 0,
       "role_conflicts": 4,
       "tipoff_disagreements": 34,
-      "outside_source_snapshot_games": 65,
+      "outside_source_snapshot_games": 64,
       "unclassified_other_division_source_rows": 121,
       "unresolved_tournament_placeholders": 0,
       "stage_counts": {
-        "COMPLETE_SEASON_ATTESTATION_REQUIRED": 4,
+        "COMPLETE_SEASON_ATTESTATION_REQUIRED": 5,
         "MEMBERSHIP_EXCLUDED": 7,
         "OFFICIAL_FULL_CALENDAR_REQUIRED": 267,
         "PARTIAL_SOURCE_CAPTURE": 16,
-        "SOURCE_LEDGER_RECONCILIATION": 10
+        "SOURCE_LEDGER_RECONCILIATION": 9
       },
       "schools": [
         {
@@ -1697,7 +1697,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 27,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -1713,7 +1713,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 27,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -5863,7 +5863,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 28,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -5879,7 +5879,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 28,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -6489,7 +6489,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 32,
+          "published_games": 31,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -6505,7 +6505,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 32,
+          "published_games_not_in_source_snapshot": 31,
           "outside_snapshot_examples": [
             {
               "date": "2026-10-30",
@@ -10822,7 +10822,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 29,
+          "published_games": 28,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -10838,7 +10838,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 29,
+          "published_games_not_in_source_snapshot": 28,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-10",
@@ -12032,7 +12032,7 @@
           "name": "Salem",
           "conference": "Independent [ b ]",
           "eligible": true,
-          "status": "SOURCE_LEDGER_RECONCILIATION",
+          "status": "COMPLETE_SEASON_ATTESTATION_REQUIRED",
           "certified": false,
           "published_games": 20,
           "official_source_urls": [
@@ -12043,7 +12043,7 @@
           "explicitly_partial_source": false,
           "official_source_rows": 27,
           "eligible_source_games": 20,
-          "matched_source_games": 19,
+          "matched_source_games": 20,
           "unidentified_or_other_division_rows": 7,
           "other_division_source_examples": [
             {
@@ -12084,27 +12084,14 @@
           ],
           "unresolved_tournament_placeholders": 0,
           "tournament_placeholder_examples": [],
-          "missing_source_games_count": 1,
-          "missing_source_games": [
-            {
-              "date": "2026-11-14",
-              "opponent": "Bloomsburg University",
-              "resolved_id": "bloomsburg",
-              "source_url": "https://salemtigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-              "reason": "missing from ledger"
-            }
-          ],
+          "missing_source_games_count": 0,
+          "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 1,
-          "outside_snapshot_examples": [
-            {
-              "date": "2026-11-15",
-              "opponent_id": "bloomsburg"
-            }
-          ],
+          "published_games_not_in_source_snapshot": 0,
+          "outside_snapshot_examples": [],
           "attestation_errors": [],
-          "next_action": "Reconcile exact date/opponent/role/time conflicts without inventing games."
+          "next_action": "Verify the stored calendar includes every regular-season game and postseason TBD, classify non-DII opponents, and record independent crosscheck."
         },
         {
           "id": "san-francisco-state",
@@ -16555,7 +16542,7 @@
       "LSC 2026-27 reciprocal official university schedules": 122,
       "MEC 2026-27 reciprocal official university calendars": 107,
       "MIAA 2026-27 two-university official schedules": 113,
-      "NCAA scoreboard": 1246,
+      "NCAA scoreboard": 1244,
       "NE10 2026-27 official reciprocal school calendars": 67,
       "NSIC 2026-27 reciprocal official school calendars": 132,
       "Official NCAA and school athletics": 15,
@@ -16846,22 +16833,21 @@
   "women": {
     "gender": "women",
     "teams": 299,
-    "games": 3976,
+    "games": 3972,
     "verified_elo_finals": 1116,
     "overdue_eligible_fixtures": [],
     "same_conference_matchups_without_classification": {
       "California Collegiate Athletic Association": 140,
-      "Central Atlantic Collegiate Conference": 1,
       "Central Intercollegiate Athletic Association": 108,
       "Conference Carolinas": 101,
       "East Coast Conference": 60,
       "Great American Conference": 3,
       "Great Midwest Athletic Conference": 5,
       "Great Northwest Athletic Conference": 79,
-      "Lone Star Conference": 153,
+      "Lone Star Conference": 152,
       "Mid-America Intercollegiate Athletics Association": 98,
       "Mountain East Conference": 120,
-      "Northeast 10 Conference": 5,
+      "Northeast 10 Conference": 4,
       "Northern Sun Intercollegiate Conference": 4,
       "Pacific West Conference": 1,
       "Peach Belt Conference": 78,
@@ -16871,8 +16857,8 @@
       "Southern Intercol. Ath. Conf.": 6
     },
     "dated_game_days": 103,
-    "no_venue": 246,
-    "no_network": 3808,
+    "no_venue": 219,
+    "no_network": 3804,
     "no_tipoff": 216,
     "no_source_url": 0,
     "schools_without_a_published_game": 1,
@@ -16915,7 +16901,7 @@
           "programs": 11,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 294,
+          "fixture_appearances": 292,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -16924,7 +16910,7 @@
           "programs": 12,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 315,
+          "fixture_appearances": 314,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -17014,7 +17000,7 @@
           "programs": 18,
           "without_games": 1,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 466,
+          "fixture_appearances": 464,
           "eligible_without_games": 0,
           "excluded_without_games": 1,
           "eligible_with_1_to_6_games": 0
@@ -17041,7 +17027,7 @@
           "programs": 10,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 264,
+          "fixture_appearances": 262,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -17077,7 +17063,7 @@
           "programs": 11,
           "without_games": 0,
           "with_1_to_6_games": 0,
-          "fixture_appearances": 300,
+          "fixture_appearances": 299,
           "eligible_without_games": 0,
           "excluded_without_games": 0,
           "eligible_with_1_to_6_games": 0
@@ -17140,10 +17126,10 @@
       "eligible_without_saved_official_snapshots": 281,
       "eligible_with_auto_captured_unreviewed_dates": 1,
       "auto_capture_certification_policy": "Live grid date captures are partial source evidence only; never school-season certifications or independent checks.",
-      "unresolved_official_source_games": 2,
+      "unresolved_official_source_games": 0,
       "role_conflicts": 0,
       "tipoff_disagreements": 7,
-      "outside_source_snapshot_games": 209,
+      "outside_source_snapshot_games": 207,
       "unclassified_other_division_source_rows": 38,
       "unresolved_tournament_placeholders": 1,
       "stage_counts": {
@@ -20082,7 +20068,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 30,
+          "published_games": 29,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -20098,7 +20084,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 30,
+          "published_games_not_in_source_snapshot": 29,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -21460,7 +21446,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 27,
+          "published_games": 26,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -21476,7 +21462,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 27,
+          "published_games_not_in_source_snapshot": 26,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -21990,7 +21976,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 23,
+          "published_games": 22,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -22006,7 +21992,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 23,
+          "published_games_not_in_source_snapshot": 22,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-14",
@@ -26137,7 +26123,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 28,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -26153,7 +26139,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 28,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-09",
@@ -26676,7 +26662,7 @@
           "explicitly_partial_source": false,
           "official_source_rows": 28,
           "eligible_source_games": 26,
-          "matched_source_games": 24,
+          "matched_source_games": 26,
           "unidentified_or_other_division_rows": 2,
           "other_division_source_examples": [
             {
@@ -26692,35 +26678,12 @@
           ],
           "unresolved_tournament_placeholders": 0,
           "tournament_placeholder_examples": [],
-          "missing_source_games_count": 2,
-          "missing_source_games": [
-            {
-              "date": "2026-11-21",
-              "opponent": "Franklin Pierce University",
-              "resolved_id": "franklin-pierce-university",
-              "source_url": "https://queensknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
-              "reason": "missing from ledger"
-            },
-            {
-              "date": "2026-11-22",
-              "opponent": "Saint Anselm College",
-              "resolved_id": "saint-anselm-college",
-              "source_url": "https://queensknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
-              "reason": "missing from ledger"
-            }
-          ],
+          "missing_source_games_count": 0,
+          "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 3,
+          "published_games_not_in_source_snapshot": 1,
           "outside_snapshot_examples": [
-            {
-              "date": "2026-11-21",
-              "opponent_id": "saint-anselm-college"
-            },
-            {
-              "date": "2026-11-22",
-              "opponent_id": "franklin-pierce-university"
-            },
             {
               "date": "2026-12-02",
               "opponent_id": "lackawanna-college"
@@ -29102,7 +29065,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 29,
+          "published_games": 28,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -29118,7 +29081,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 29,
+          "published_games_not_in_source_snapshot": 28,
           "outside_snapshot_examples": [
             {
               "date": "2026-10-30",
@@ -29155,7 +29118,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 28,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -29171,7 +29134,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 28,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -29954,7 +29917,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 26,
+          "published_games": 25,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -29970,7 +29933,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 26,
+          "published_games_not_in_source_snapshot": 25,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -32967,7 +32930,7 @@
           "eligible": true,
           "status": "OFFICIAL_FULL_CALENDAR_REQUIRED",
           "certified": false,
-          "published_games": 28,
+          "published_games": 27,
           "official_source_urls": [],
           "official_snapshot_count": 0,
           "live_source_rows_persisted": false,
@@ -32983,7 +32946,7 @@
           "missing_source_games": [],
           "role_conflicts": 0,
           "tipoff_disagreements": 0,
-          "published_games_not_in_source_snapshot": 28,
+          "published_games_not_in_source_snapshot": 27,
           "outside_snapshot_examples": [
             {
               "date": "2026-11-13",
@@ -33082,7 +33045,7 @@
       "GMAC 2026-27 reciprocal official school calendars": 2,
       "Gulf South Conference member schedules (reciprocal)": 41,
       "MIAA 2026-27 two-university official schedules": 46,
-      "NCAA scoreboard": 3278,
+      "NCAA scoreboard": 3274,
       "NE10 2026-27 official reciprocal school calendars": 21,
       "NSIC 2026-27 reciprocal official school calendars": 79,
       "Official university 2026-27 school schedule": 130,
