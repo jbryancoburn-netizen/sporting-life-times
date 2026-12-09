@@ -123,6 +123,16 @@ def exact(game, row, gender):
                             and dated_schedule(secure_url(row.get("school_schedule_url")),gender))
         if not (dated_schedule(url, gender) or college_calendar):
             return None
+    elif kind == "official_dominican_doubleheader":
+        expected = (("jefferson-thomas-jefferson", "dominican-ny") if gender=="men"
+                    else ("thomas-jefferson-university", "dominican-university-new-york"))
+        if (not url or url.hostname != "www.duny.edu" or url.query or url.fragment
+                or url.path != "/events/mulligan-heller-alumni-games/"
+                or row.get("date_as_posted") != "2027-01-30" or game.get("date") != "2027-01-30"
+                or (game["away"],game["home"]) != expected or row.get("source_role") != "home"
+                or row.get("source_school") != expected[1]
+                or arena != "Hennessy Center" or city != "Orangeburg, NY"):
+            return None
     elif kind == "official_nmu_doubleheader_ticket":
         school = "northern-michigan" if gender == "men" else "northern-michigan-university"
         permitted_pairs = {
@@ -261,6 +271,7 @@ def exact(game, row, gender):
             "official_dated_schedule": "Named venue on exact official school fixture",
             "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar",
             "official_merced_doubleheader": "Named venue on dated UC Merced Athletics doubleheader ticket",
+            "official_dominican_doubleheader": "Named court on exact Dominican University varsity doubleheader",
             "official_winona_campus_event": "Named court on official Winona State varsity event calendar",
             "official_tampa_athletics_calendar": "Named court on dated University of Tampa Athletics event calendar",
             "official_seosu_doubleheader": "Named venue on exact official Southeastern Oklahoma doubleheader",
