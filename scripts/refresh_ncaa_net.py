@@ -1,11 +1,14 @@
 """Refresh the official Division I NET tables for the 2026–27 season."""
 import json
+import os
 import re
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+from zoneinfo import ZoneInfo
 
 SEASON = "2026-27"
 
@@ -73,7 +76,13 @@ def snapshot(html, url):
             "source_url": url, "rankings": rankings}
 
 
-def refresh(gender):
+def refresh(gender, expected_date=None):
+    destination = Path(f"data/ncaa-net-{gender}-{SEASON}.json")
+    previous = json.loads(destination.read_text(encoding="utf-8")) if destination.exists() else None
+    if expected_date and previous and previous["as_of"] >= expected_date:
+        print(f"{gender}: already current through {previous['as_of']}")
+        return
+
     url = (
         f"https://www.ncaa.com/rankings/basketball-{gender}/d1/"
         f"ncaa-{gender}s-basketball-net-rankings"
@@ -81,20 +90,26 @@ def refresh(gender):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urlopen(request, timeout=25) as response:
         data = snapshot(response.read().decode("utf-8"), url)
-    destination = Path(f"data/ncaa-net-{gender}-{SEASON}.json")
-    if destination.exists():
-        previous = json.loads(destination.read_text(encoding="utf-8"))
-        if data["as_of"] < previous["as_of"]:
-            raise ValueError(f"NCAA page predates the saved {gender} snapshot")
+    if previous and data["as_of"] < previous["as_of"]:
+        raise ValueError(f"NCAA page predates the saved {gender} snapshot")
+    if expected_date and data["as_of"] < expected_date:
+        print(f"{gender}: NCAA is through {data['as_of']}; awaiting {expected_date}. "
+              "The next scheduled run will check again.")
+    else:
+        print(f"{gender}: verified NCAA release through {data['as_of']}")
     destination.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
                            encoding="utf-8")
 
 
 if __name__ == "__main__":
+    expected_date = None
+    if os.environ.get("NET_SCHEDULED") == "1":
+        eastern_today = datetime.now(ZoneInfo("America/New_York")).date()
+        expected_date = (eastern_today - timedelta(days=1)).isoformat()
     updated = False
     for edition in ("men", "women"):
         try:
-            refresh(edition)
+            refresh(edition, expected_date)
             updated = True
         except (OSError, ValueError) as error:
             print(f"{edition}: {error}", file=sys.stderr)
