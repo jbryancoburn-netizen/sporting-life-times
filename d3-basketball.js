@@ -103,9 +103,11 @@ const emblem=t=>{
 };
 const team=id=>state.teams.get(id)||{id,name:id};
 const verificationLabel='DIII RETRO — UNDER DATA VERIFICATION';
+const completedReviewLabel='Completed · score under review';
+const isCompletedScoreReview=g=>g.status==='completed_score_review'&&Boolean(g.completed_score_review);
 const row=(t,i)=>'<div class="board-row"><span>'+esc(i==null?'':i+1)+'</span>'+emblem(t)+'<a class="school-link" href="'+teamLink(t)+'">'+esc(t.name)+'</a><span>'+esc(t.w||0)+'–'+esc(t.l||0)+'</span><span>'+pct(t)+'%</span><span class="elo">'+(state.certified?Math.round(t.elo||1500):'—')+'</span></div>';
 function card(g){
- const unresolved=Boolean(g.home_away_unresolved);
+ const unresolved=Boolean(g.home_away_unresolved),reviewing=isCompletedScoreReview(g);
  const a=g.away_external_label?outsideOpponent(g.away_external_label):team(g.away);
  const h=g.home_external_label?outsideOpponent(g.home_external_label):team(g.home);
  const final=!unresolved&&g.status==='final',live=!unresolved&&g.status==='live';
@@ -115,24 +117,30 @@ function card(g){
   record:(t.w||0)+'–'+(t.l||0),
   retro:state.certified&&t.d3_confirmed&&t.games_rated&&Number.isFinite(t.elo)?'DIII RETRO '+Math.round(t.elo):'RETRO —',retroSnapshot:state.ranks?.has(t.id)?{elo:t.elo,rank:state.ranks.get(t.id)}:null});
  const scorebug=window.SLTSportsScorebug?.render({
-  phase:mode,gender,leanLedger:true,solidTeamColors:true,showThreeRetroRanks:true,omitUnavailableRatings:true,pulseManagedExternally:true,tipoff:g.start_time||g.tipoff_as_posted,network:g.network,venue:g.venue_location||g.venue,status:live?'LIVE · SOURCE SNAPSHOT':'',
+  phase:mode,gender,leanLedger:true,solidTeamColors:true,showThreeRetroRanks:true,omitUnavailableRatings:true,pulseManagedExternally:true,tipoff:g.start_time||g.tipoff_as_posted,network:g.network,venue:g.venue_location||g.venue,status:reviewing?completedReviewLabel:live?'LIVE · SOURCE SNAPSHOT':'',
   ariaLabel:unresolved?'Teams listed alphabetically; home and away unverified':
    (a.name||'Away')+' at '+(h.name||'Home')+' scoreboard',
   away:line(a,g.away_score),home:line(h,g.home_score)
  })||'<p class="note">Scorebug unavailable.</p>';
- const p=state.certified&&mode==='upcoming'&&g.date>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())?window.SLTD3Desk.probability(a,h,g,state.data.model.home_elo_edge):null;
+ const p=!reviewing&&state.certified&&mode==='upcoming'&&g.date>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())?window.SLTD3Desk.probability(a,h,g,state.data.model.home_elo_edge):null;
  const forecast=p===null?'':'<p class="ledger26-detail-note"><strong>Current DIII RETRO projection:</strong> '+esc(p>=.5?h.name:a.name)+' '+(100*Math.max(p,1-p)).toFixed(1)+'% · not a frozen pregame forecast</p>';
  const unresolvedNote=unresolved?
   '<p class="ledger26-detail-note"><strong>HOME / AWAY AND SITE DISPUTED.</strong> Teams listed alphabetically, not as verified away/home; no score or Elo is inferred.</p>':'';
- const eligibility=g.schedule_only?'No final result reported':
+ const eligibility=reviewing?'The schools report different final scores. No score or RETRO result is shown until it is verified.':
+  g.schedule_only?'No final result reported':
   g.elo_eligible?'NCAA-verified DIII result':'Opponent eligibility unverified; excluded from Elo';
  const citations=(g.conflict_sources||[]).filter(v=>/^https:\/\//.test(v)).map((v,i)=>
   '<a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">OFFICIAL SOURCE '+(i+1)+' ↗</a>').join(' · ');
+ const completionSources=reviewing?(g.completed_score_review.claims||[]).filter(c=>radioEvidenceUrl(c.source_url)).map(c=>{
+  const label=c.type==='official_ncaa_in_progress'?'NCAA play-by-play':c.source_org_id===a.ncaa_org_id?a.name+' recap':h.name+' recap';
+  return '<a href="'+esc(c.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+ }).join(' · '):'';
  const links=(g.away_external_label?'':'<a href="'+teamLink(a)+'">'+esc(a.name)+'</a>')+
   (g.home_external_label?'':' · <a href="'+teamLink(h)+'">'+esc(h.name)+'</a>');
- return '<article class="game-card ledger26-card'+(unresolved?' d3-site-dispute':'')+'">'+
+ return '<article class="game-card ledger26-card'+(unresolved?' d3-site-dispute':'')+'" data-d3-game-id="'+esc(g.id)+'">'+
   '<div class="ledger26-meta"><span>'+esc(g.venue||(unresolved?'SITE UNVERIFIED':'Arena not verified'))+
-  '</span><span>'+esc(g.network||'Broadcast unconfirmed')+'</span></div>'+
+  '</span>'+(reviewing?'<strong role="status">'+esc(completedReviewLabel)+'</strong>':'')+
+  '<span>'+esc(g.network||'Broadcast unconfirmed')+'</span></div>'+
   '<details class="ledger26-expand"><summary class="ledger26-summary">'+scorebug+
   forecast+'<span class="ledger26-instruction">OPEN GAME DETAILS +</span></summary>'+
   '<div class="ledger26-expanded">'+unresolvedNote+
@@ -141,6 +149,7 @@ function card(g){
   '<p class="ledger26-detail-note">'+esc(eligibility)+'</p>'+
   (g.venue_location?'<p class="ledger26-detail-note">Location: '+esc(g.venue_location)+'</p>':'')+
   gameRadioMarkup(g)+'<p>'+links+'</p><p>'+source(g)+(citations?' · '+citations:'')+'</p>'+
+  (completionSources?'<p class="ledger26-detail-note">'+completionSources+'</p>':'')+
   (final&&g.elo_eligible?window.SLTBoxImpact?.ncaaSlot(g,a,h,gender,3)||'':'')+
   '</div></details></article>';
 }
@@ -152,13 +161,14 @@ function renderTeam(d){
  const schedule=layout?games.map(g=>{
   const home=g.home===id,external=home?g.away_external_label:g.home_external_label;
   const opponent=external?outsideOpponent(external):team(home?g.away:g.home);
-  const unresolved=Boolean(g.home_away_unresolved),phase=unresolved?'reported':g.status==='final'||g.status==='live'?g.status:'upcoming';
+  const unresolved=Boolean(g.home_away_unresolved),reviewing=isCompletedScoreReview(g);
+  const phase=unresolved||reviewing?'reported':g.status==='final'||g.status==='live'?g.status:'upcoming';
   const ownScore=home?g.home_score:g.away_score,against=home?g.away_score:g.home_score;
   const outcome=phase==='final'&&Number.isFinite(ownScore)&&Number.isFinite(against)&&ownScore!==against?(ownScore>against?'W':'L'):'';
   return {date:g.date,phase,site:unresolved?'unknown':g.neutral?'neutral':home?'home':'away',opponent:external||opponent.name,
    teamHref:external?'':teamLink(opponent),badge:!external||opponent.schedule_logo?emblem(opponent):'',color:opponent.primary,
    venue:g.venue_location||g.venue,tipoff:g.start_time||g.tipoff_as_posted,network:g.network,outcome,detail:card(g),
-   result:outcome?outcome+' '+ownScore+'–'+against:phase==='reported'?'Site unverified':phase==='final'?'Final':phase==='live'?'Live':null};
+   result:reviewing?completedReviewLabel:outcome?outcome+' '+ownScore+'–'+against:phase==='reported'?'Site unverified':phase==='final'?'Final':phase==='live'?'Live':null};
  }):[];
  const finals=games.filter(window.SLTD3Desk.validScore);
  const recent=finals.slice(-5).reverse();
@@ -213,13 +223,13 @@ function renderHome(d){
  const filters=$('d3-filters'),search=$('d3-game-search'),count=$('d3-game-count');
  let filter='all';
  const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
- const status=g=>g.home_away_unresolved?'upcoming':['live','final'].includes(g.status)?g.status:'upcoming';
+ const status=g=>isCompletedScoreReview(g)?'review':g.home_away_unresolved?'upcoming':['live','final'].includes(g.status)?g.status:'upcoming';
  function draw(){
   const query=search?.value.trim().toLowerCase()||'';
   const selected=games.filter(g=>g.date===input.value&&(filter==='all'||status(g)===filter)&&
    (!query||[g.away_external_label||team(g.away).name,g.home_external_label||team(g.home).name].some(name=>String(name||'').toLowerCase().includes(query))));
   if(filters){
-   selected.sort((a,b)=>['live','upcoming','final'].indexOf(status(a))-['live','upcoming','final'].indexOf(status(b)));
+   selected.sort((a,b)=>['live','upcoming','final','review'].indexOf(status(a))-['live','upcoming','final','review'].indexOf(status(b)));
    count.textContent=selected.length+' '+(selected.length===1?'game':'games');
   }
   $('game-grid').innerHTML=selected.length?selected.map(card).join(''):'<p class="sl-empty">No published games match the selected date and filters.</p>';
@@ -359,8 +369,12 @@ async function start(){
   // Official school schedules also contain legitimate opponents outside
   // the NCAA DIII membership crosswalk. Show them without a fake team ID,
   // score, predicted winner, or Elo eligibility.
+  const reviewedDuplicateFixtures=new Map(d.games.filter(isCompletedScoreReview).map(g=>
+    [g.completed_score_review.duplicate_school_calendar_fixture?.id,g.completed_score_review.duplicate_school_calendar_fixture]));
   let unresolvedOpponentGames=0;
   for(const f of fixtureData?.unresolved_opponent_fixtures||[]){
+    const proof=reviewedDuplicateFixtures.get(f.id);
+    if(proof&&['date','source_owner_org_id','placement','external_opponent_label','source_url'].every(k=>proof[k]===f[k]))continue;
     const school=orgIds.get(f.source_owner_org_id),other=String(f.external_opponent_label||'').trim();
     if(!school||!other||!/^202[67]-\d{2}-\d{2}$/.test(f.date)||
       !['away','home','neutral'].includes(f.placement)||!/^https:\/\//.test(f.source_url||''))continue;

@@ -315,6 +315,7 @@ function applyReviewedLegacyBinding(game,proof){
 
 function bindPersistedScoreboardGame(game,teams,binding,gender,reviewedLegacy=()=>null){
   if(!isNCAAScoreboardContest(game,gender)||game.result_resolution==='reviewed official box score or conference result')return {...game};
+  if(game.status==='completed_score_review'&&game.completed_score_review)return {...game};
   const sides=['away','home'],proof={},resolved={},rawBySide={};
   const bound={...game};
   for(const side of sides){
@@ -404,6 +405,84 @@ function mergeNCAAScoreboardRead(old,updated,gender){
   return {...old,...updated};
 }
 
+function applyReviewedCompletedScoreHold(gender,list,teams,hold){
+  if(!hold||gender!=='women')return false;
+  const gameId='women-6669399',scoreboardUrl='https://www.ncaa.com/game/6669399';
+  if(hold.schema_version!==1||hold.division!=='d3'||hold.season!==SEASON||hold.gender!==gender||
+     hold.game_id!==gameId||hold.date!=='2026-12-08'||hold.away_org_id!==27892||hold.home_org_id!==30072||
+     hold.away_scoreboard_key!=='farmingdale-st'||hold.home_scoreboard_key!=='st-josephs-brkln'||hold.neutral!==false||
+     !hold.venue||!hold.venue_location||officialSourceHosts([hold.venue_source_url]).size!==1||
+     !Array.isArray(hold.claims)||hold.claims.length!==3)throw Error('Wrong reviewed DIII completed score hold');
+  const duplicate=hold.duplicate_school_calendar_fixture;
+  if(duplicate?.id!=='d3-women-2026-12-08-27892-other-a8af1a12d4c6'||duplicate.date!==hold.date||
+     duplicate.source_owner_org_id!==hold.away_org_id||duplicate.placement!=='away'||!duplicate.external_opponent_label||
+     officialSourceHosts([duplicate.source_url]).size!==1)throw Error('Wrong reviewed DIII school calendar duplicate');
+  const school=hold.claims.filter(c=>c.type==='official_school_reported_final');
+  const partial=hold.claims.find(c=>c.type==='official_ncaa_in_progress');
+  if(school.length!==2||new Set(school.map(c=>c.source_org_id)).size!==2||
+     school.some(c=>![hold.away_org_id,hold.home_org_id].includes(c.source_org_id)||
+       !validScore(c.away_score)||!validScore(c.home_score))||
+     officialSourceHosts(school.map(c=>c.source_url)).size!==2||
+     (school[0].away_score===school[1].away_score&&school[0].home_score===school[1].home_score)||
+     partial?.source_url!==scoreboardUrl+'/play-by-play'||!partial.last_clock)throw Error('DIII completed score hold lacks conflicting school finals');
+  const canonical=id=>[...teams.values()].filter(t=>t.ncaa_org_id===id&&t.d3_confirmed===true&&
+    t.membership_year===2027&&t.membership_source===officialRosterUrl(gender));
+  const away=canonical(hold.away_org_id),home=canonical(hold.home_org_id);
+  if(away.length!==1||home.length!==1)return false;
+  const bySide={away:away[0],home:home[0]};
+  const matchesSide=(g,side)=>{
+    const expected=bySide[side],key=hold[side+'_scoreboard_key'],raw=teams.get(g[side]);
+    return g[side]===expected.id||(g[side]===key&&raw?.slug===key&&
+      (raw.ncaa_org_id==null||raw.ncaa_org_id===expected.ncaa_org_id));
+  };
+  const game=list.find(g=>g.id===gameId&&g.date===hold.date&&g.neutral===hold.neutral&&
+    (g.source_url===scoreboardUrl||(g.result_source_urls||[]).includes(scoreboardUrl))&&
+    matchesSide(g,'away')&&matchesSide(g,'home'));
+  if(!game)return false;
+  const aliases={...game.scoreboard_team_aliases};
+  for(const side of ['away','home']){
+    const expected=bySide[side],key=hold[side+'_scoreboard_key'];
+    if(game[side]!==expected.id)aliases[side]={source_id:key,source_slug:key,ncaa_org_id:expected.ncaa_org_id,
+      source_url:NCAA_SCHOOL_INDEX};
+  }
+  // The exact NCAA card establishes the real fixture. Suppress any second copy
+  // of that same date/ordered matchup before it can display an unverified score.
+  // Do not change any other venue, date, role or existing site dispute.
+  const related=list.filter(g=>g!==game&&g.date===hold.date&&g.neutral===false&&
+    matchesSide(g,'away')&&matchesSide(g,'home'));
+  const urls=[...new Set([scoreboardUrl,game.source_url,...(game.result_source_urls||[]),
+    ...related.flatMap(g=>[g.source_url,...(g.result_source_urls||[])])].filter(Boolean))];
+  const sourceIds=[...new Set([gameId,...(game.result_source_game_ids||[]),
+    ...related.flatMap(g=>[g.id,...(g.result_source_game_ids||[])])])].sort();
+  const snapshots=[...(game.superseded_results||[]),...related.flatMap(g=>g.superseded_results||[])];
+  for(const row of [game,...related]){
+    if(row.status==='completed_score_review'||(!validScore(row.away_score)&&!validScore(row.home_score)))continue;
+    snapshots.push({id:row.id,date:row.date,away:row.away,home:row.home,status:row.status,
+      away_score:row.away_score,home_score:row.home_score,source_url:row.source_url,source_provider:row.source_provider,
+      neutral:row.neutral,identity_review_evidence:row.identity_review_evidence,site_review_evidence:row.site_review_evidence});
+  }
+  const siteConflict=[game,...related].find(g=>g.site_review_required);
+  const identityConflict=[game,...related].find(g=>g.identity_review_required);
+  if(identityConflict){
+    game.identity_review_required=true;game.identity_review_evidence=identityConflict.identity_review_evidence;
+  }
+  if(siteConflict){
+    game.site_review_required=true;game.site_review_evidence=siteConflict.site_review_evidence;
+  }
+  Object.assign(game,{away:away[0].id,home:home[0].id,source_url:scoreboardUrl,status:'completed_score_review',
+    away_score:null,home_score:null,elo_eligible:false,result_disputed:true,result_dispute_kind:'score',
+    venue:game.venue||hold.venue,venue_location:game.venue_location||hold.venue_location,scoreboard_team_aliases:aliases,
+    venue_source_urls:[...new Set([...(game.venue_source_urls||[]),hold.venue_source_url])],
+    result_source_urls:urls,result_source_game_ids:sourceIds,
+    completed_score_review:{reviewed_at:hold.reviewed_at,reason:hold.reason,awaiting:hold.awaiting,claims:hold.claims,
+      duplicate_school_calendar_fixture:duplicate}});
+  if(snapshots.length)game.superseded_results=[...new Map(snapshots.map(x=>[JSON.stringify(x),x])).values()];
+  for(const key of ['pregame_elo_home','pregame_elo_away','pred_home_pct'])delete game[key];
+  const remove=new Set(related);
+  for(let i=list.length-1;i>=0;i--)if(remove.has(list[i]))list.splice(i,1);
+  return true;
+}
+
 function mergeDuplicateD3Scorecards(list,gender){
   const groups=new Map(),games=[];
   let duplicates=0,conflicts=0;
@@ -414,11 +493,14 @@ function mergeDuplicateD3Scorecards(list,gender){
   for(const entries of groups.values()){
     const finals=entries.filter(g=>g.status==='final');
     const signatures=new Set(finals.map(finalSignature));
-    const preferred=finals.find(g=>g.result_resolution==='reviewed official box score or conference result')||
+    const preferred=entries.find(g=>g.status==='completed_score_review'&&g.completed_score_review)||
+      finals.find(g=>g.result_resolution==='reviewed official box score or conference result')||
       finals.find(g=>isNCAAScoreboardContest(g,gender))||finals[0]||
       entries.find(g=>isNCAAScoreboardContest(g,gender))||entries[0];
     const selected={...preferred};
-    if(signatures.size>1||entries.some(g=>g.result_disputed||g.identity_review_required)){
+    if(selected.status==='completed_score_review'&&selected.completed_score_review){
+      selected.elo_eligible=false;selected.result_disputed=true;selected.result_dispute_kind='score';
+    }else if(signatures.size>1||entries.some(g=>g.result_disputed||g.identity_review_required)){
       selected.elo_eligible=false;selected.result_disputed=true;
       const independentlyDisputed=entries.some(g=>g.identity_review_required||
         (g.result_disputed&&g.result_dispute_kind!=='site-only'));
@@ -738,6 +820,10 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       g.elo_eligible=false;g.result_disputed=true;g.result_dispute_kind='independent';
     }
   }
+  const completionHoldPath=path.join(DATA,'d3-reviewed-completed-score-hold-2026-27.json');
+  const completionHold=gender==='women'&&fs.existsSync(completionHoldPath)?
+    JSON.parse(fs.readFileSync(completionHoldPath,'utf8')):null;
+  applyReviewedCompletedScoreHold(gender,list,teams,completionHold);
   // Collapse same-day pair duplicates; conflicting finals are excluded.
   const collapsed=mergeDuplicateD3Scorecards(list,gender);
   list.length=0;
@@ -982,7 +1068,47 @@ function selftestReviewedLegacyAliases(){
   assert.equal(noRegister.elo_eligible,false);
 }
 
+function selftestReviewedCompletedScoreHold(){
+  const file=path.join(DATA,'d3-reviewed-completed-score-hold-2026-27.json');
+  if(!fs.existsSync(file))return; // General test callers may have no season inputs.
+  const hold=JSON.parse(fs.readFileSync(file,'utf8')),source='https://www.ncaa.com/game/6669399';
+  const team=(id,org)=>({id,ncaa_org_id:org,d3_confirmed:true,membership_year:2027,membership_source:officialRosterUrl('women')});
+  const away=team('farmingdale-state-college',27892),home=team('st-joseph-s-university-ny-brooklyn',30072);
+  const raw={id:'st-josephs-brkln',slug:'st-josephs-brkln'};
+  const teams=new Map([away,home,raw].map(t=>[t.id,t]));
+  const prior={id:hold.game_id,date:hold.date,away:away.id,home:raw.id,source_url:source,status:'live',
+    away_score:80,home_score:64,neutral:false,pred_home_pct:30,elo_eligible:true};
+  const alternate={...prior,id:'alternate-exact-card',home:home.id,status:'final',away_score:81,
+    site_review_required:true,site_review_evidence:{neutral:true}};
+  const unrelated={...prior,id:'women-6667484',date:'2026-11-21'};
+  const live=[{...prior},alternate,unrelated];
+  assert(applyReviewedCompletedScoreHold('women',live,teams,hold));
+  assert.equal(live.length,2);
+  const exact=live[0];
+  assert.equal(exact.id,prior.id);
+  assert.equal(exact.source_url,source);
+  assert.equal(exact.status,'completed_score_review');
+  assert.equal(exact.venue,'The Hill Center');
+  assert.equal(exact.home,home.id);
+  assert.deepEqual([exact.away_score,exact.home_score],[null,null]);
+  assert.equal(exact.pred_home_pct,undefined);
+  assert.equal(exact.elo_eligible,false);
+  assert.equal(exact.completed_score_review.claims.length,3);
+  assert.equal(exact.site_review_required,true);
+  assert.equal(unrelated.status,'live');
+  assert(!applyReviewedCompletedScoreHold('women',[{...prior,date:'2026-12-09'}],teams,hold));
+  assert(!applyReviewedCompletedScoreHold('women',[{...prior,source_url:'https://www.ncaa.com/game/6667484'}],teams,hold));
+  assert(!applyReviewedCompletedScoreHold('women',[{...prior,away:home.id,home:away.id}],teams,hold));
+  assert(!applyReviewedCompletedScoreHold('men',[prior],teams,hold));
+  const alreadyFinal=[{...prior,status:'final',away_score:81}];
+  assert(applyReviewedCompletedScoreHold('women',alreadyFinal,teams,hold));
+  assert.equal(alreadyFinal[0].away_score,null);
+  const withoutReport={...hold,claims:hold.claims.slice(0,2)};
+  assert.throws(()=>applyReviewedCompletedScoreHold('women',[prior],teams,withoutReport));
+}
+
 function selftest(){
+  selftestReviewedCompletedScoreHold();
   selftestReviewedLegacyAliases();
   const t=(id)=>({id,name:id,d3_confirmed:true});
   const game={id:'a',date:'2026-11-10',away:'a',home:'b',status:'final',away_score:75,home_score:70,elo_eligible:true};

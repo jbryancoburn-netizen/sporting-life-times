@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "division": "d3",
+  "season": "2026-27",
+  "gender": "women",
+  "game_id": "women-6669399",
+  "date": "2026-12-08",
+  "away_org_id": 27892,
+  "away_scoreboard_key": "farmingdale-st",
+  "home_org_id": 30072,
+  "home_scoreboard_key": "st-josephs-brkln",
+  "neutral": false,
+  "venue": "The Hill Center",
+  "venue_location": "Brooklyn, NY",
+  "venue_source_url": "https://sjbkathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+  "reviewed_at": "2026-12-09",
+  "reason": "Both participating schools say the game ended but publish different final scores. The NCAA running box and play-by-play stop at 1:32 remaining in the fourth quarter. Neither school score can be confirmed as the final.",
+  "awaiting": "Definitive official scorer's final box score or conference final",
+  "claims": [
+    {
+      "type": "official_school_reported_final",
+      "source_org_id": 27892,
+      "away_score": 80,
+      "home_score": 64,
+      "source_url": "https://www.farmingdalesports.com/news/2026/12/8/womens-basketball-downs-st-josephs-brooklyn-in-skyline-play.aspx"
+    },
+    {
+      "type": "official_school_reported_final",
+      "source_org_id": 30072,
+      "away_score": 81,
+      "home_score": 64,
+      "source_url": "https://sjbkathletics.com/news/2026/12/9/womens-basketball-womens-basketball-bounced-late-lose-to-farmingdale-state.aspx"
+    },
+    {
+      "type": "official_ncaa_in_progress",
+      "away_score": 80,
+      "home_score": 64,
+      "last_clock": "1:32 remaining in the fourth quarter",
+      "source_url": "https://www.ncaa.com/game/6669399/play-by-play"
+    }
+  ],
+  "duplicate_school_calendar_fixture": {
+    "id": "d3-women-2026-12-08-27892-other-a8af1a12d4c6",
+    "date": "2026-12-08",
+    "source_owner_org_id": 27892,
+    "placement": "away",
+    "external_opponent_label": "St. Joseph's-Brooklyn * *",
+    "source_url": "https://www.farmingdalesports.com/sports/womens-basketball/schedule?grid=true"
+  }
+}
