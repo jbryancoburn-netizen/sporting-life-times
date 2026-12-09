@@ -839,7 +839,7 @@ function renderGame(d){
  gamefileTabs(el);
 }
 async function init(){try{const [res,logoRepairs,radioRegistry]=await Promise.all([fetch('data/d2-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
-    .then(response=>response.ok?response.json():null).catch(()=>null),fetch('data/cbb-radio-verified-2026-27.json?v=20261208',{cache:'no-cache'})
+    .then(response=>response.ok?response.json():null).catch(()=>null),fetch('data/cbb-radio-verified-2026-27.json?v=20261209',{cache:'no-cache'})
     .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');state.watermarks.clear();for(const school of d.teams||[]){
  const repair=logoRepairs?.d2?.[school.id];
  if((repair?.school===school.name||repair?.aliases?.includes(school.name))&&/^https:\/\//.test(repair.url||'')){
