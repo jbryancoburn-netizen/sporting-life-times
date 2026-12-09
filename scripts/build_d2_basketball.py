@@ -1204,10 +1204,12 @@ def parse_dii_live_school_grid(html, record):
                     eastern_clock = converted.strftime("%I:%M %p ET").lstrip("0")
             location = values[header["location"]].strip()
             exact_venue = ""
-            if role == "home" and "/" in location:
+            if "/" in location and not re.search(
+                    r"\b(?:cancelled|canceled|postponed)\b", " ".join(values), re.I):
                 city, arena = location.split("/", 1)
-                if re.search(r"\b(gym(?:nasium)?|arena|center|complex|pavilion|fieldhouse|court)\b",
-                             arena, re.I):
+                if city.strip() and re.search(
+                        r"\b(gym(?:nasium)?|arena|coliseum|auditorium|center|complex|pavilion|field house|fieldhouse|court)\b",
+                        arena, re.I):
                     exact_venue = arena.strip() + " · " + city.strip()
             row = {"date": calendar_date.isoformat(), "role": role,
                    "opponent": opponent, "start_time": eastern_clock}
@@ -1513,11 +1515,12 @@ def apply_official_school_grid_snapshots(gender, games, teams, today=None, regis
                 if clock and not old.get("start_time"):
                     old["start_time"] = clock
                     old["tipoff_source_url"] = source_url
-                verified_venue = row.get("venue") or (
-                    calendar.get("home_venue") if role == "home" else "")
-                if role in ("home", "neutral") and verified_venue and not old.get("venue"):
-                    old["venue"] = verified_venue
+                if row.get("venue") and not old.get("venue") and (
+                        neutral or not old.get("neutral")):
+                    old["venue"] = row["venue"]
                     old["venue_source_url"] = source_url
+                    old["venue_method"] = "Named venue on exact official school fixture"
+                    old["venue_source_role"] = role
                 if row.get("network") and not old.get("network"):
                     old["network"] = row["network"]
                     old["broadcast_source_url"] = source_url
@@ -1538,9 +1541,7 @@ def apply_official_school_grid_snapshots(gender, games, teams, today=None, regis
                 "id": ident, "date": date, "away": away, "home": home,
                 "status": "scheduled", "away_score": None, "home_score": None,
                 "start_time": clock,
-                "venue": ((row.get("venue") or
-                           (calendar.get("home_venue", "") if role == "home" else ""))
-                          if role in ("home", "neutral") else ""),
+                "venue": row.get("venue") or "",
                 "network": row.get("network", ""), "neutral": neutral,
                 "site_designation": ("Neutral site; official school grid does not certify home/away"
                                      if neutral else ""),
@@ -1552,9 +1553,10 @@ def apply_official_school_grid_snapshots(gender, games, teams, today=None, regis
                    if row.get("source_opponent") else {}),
                 **({"broadcast_source_url": source_url}
                    if row.get("network") else {}),
-                **({"venue_source_url": source_url}
-                   if role in ("home", "neutral") and
-                   (row.get("venue") or (calendar.get("home_venue") if role == "home" else "")) else {}),
+                **({"venue_source_url": source_url,
+                     "venue_method": "Named venue on exact official school fixture",
+                     "venue_source_role": role}
+                   if row.get("venue") else {}),
             }
             counts["created"] += 1
     # Audit one unmatched canonical school ID only once even when multiple
@@ -2049,6 +2051,17 @@ def update(gender, bootstrap=False, live=False):
         gender, list(games.values()), teams, today,
         venue_seed.get(gender, {}) if venue_seed.get("season")==SEASON else {},
         daily=not rapid)
+    from d2_school_game_venues import (apply_confirmed_neutral_sites, apply_school_venues,
+                                      load_school_venues)
+    school_venue_path=DATA/"d2-school-game-venue-evidence-2026-27.json"
+    school_venue_source=load_school_venues(school_venue_path)
+    neutral_evidence=load_school_venues(DATA/"d2-neutral-site-evidence-2026-27.json")
+    fixed_neutral=apply_confirmed_neutral_sites(gender,list(games.values()),neutral_evidence)
+    school_venue_coverage=apply_school_venues(gender,list(games.values()),school_venue_source)
+    school_venue_coverage["neutral_site_corrections"]=fixed_neutral
+    official_event_venue_source=load_school_venues(DATA/"d2-official-event-venues-2026-27.json")
+    school_venue_coverage["event_specific"]=apply_school_venues(
+        gender,list(games.values()),official_event_venue_source)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
@@ -2159,6 +2172,7 @@ def update(gender, bootstrap=False, live=False):
         "official_gsc_schedule_reconciliation":gsc_quality,
         "official_gsc_venue_evidence":gsc_venue_quality,
         "official_ncaa_game_venues":venue_coverage,
+        "official_school_game_venues":school_venue_coverage,
         "official_team_locations_and_arenas":team_venue_counts,
         "official_cacc_schedule_reconciliation":cacc_quality,
         "official_psac_schedule_reconciliation":psac_quality,

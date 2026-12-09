@@ -29,7 +29,7 @@ class D2OfficialSchoolGrids(unittest.TestCase):
                              len(school["fixtures"]))
             self.assertTrue(all(x["role"] in ("home","away","neutral") for x in school["fixtures"]))
 
-    def test_new_school_game_carries_home_venue_but_no_result(self):
+    def test_new_school_game_does_not_inherit_home_venue_or_result(self):
         teams = {"salem":{"id":"salem","name":"Salem","slug":""},
                  "concord":{"id":"concord","name":"Concord University","slug":""}}
         games={}
@@ -39,7 +39,8 @@ class D2OfficialSchoolGrids(unittest.TestCase):
         self.assertGreater(stats["unmatched"],0)
         first=next(x for x in games.values() if x["date"]=="2026-11-23")
         self.assertEqual(first["home"],"salem")
-        self.assertIn("T. Edward Davis",first["venue"])
+        self.assertEqual(first["venue"],"")
+        self.assertNotIn("venue_source_url",first)
         self.assertEqual(first["start_time"],"6:00 PM ET")
         self.assertIsNone(first["home_score"])
         self.assertEqual(first["status"],"scheduled")
@@ -83,7 +84,8 @@ class D2OfficialSchoolGrids(unittest.TestCase):
                   (g["away"],g["home"])]
         self.assertEqual(len(fairmont),2)
         home=next(g for g in fairmont if g["date"]=="2026-12-02")
-        self.assertIn("Wehrle Innovation Center",home["venue"])
+        self.assertEqual(home["venue"],"")
+        self.assertNotIn("venue_source_url",home)
         self.assertEqual(home["home"],"university-of-charleston-west-virginia")
         self.assertEqual(home["start_time"],"5:30 PM ET")
         self.assertEqual(home["status"],"scheduled")
