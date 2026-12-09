@@ -90,6 +90,38 @@ def exact(game, row, gender):
         return None
     url = secure_url(row.get("source_url"))
     kind = row.get("kind")
+    if kind == "official_final_clasico_broadcast_card":
+        # Reviewed event-specific cards show the exact teams, date, and venue.
+        # Their scheduled times must not overwrite the published game state.
+        cards = {
+            "6676520": ("2026-11-13", "pr-rio-piedras", "upr-rio-piedras", 117, 57, "8274",
+                        "9f241943-ea54-4a31-954d-bd06916d1d2f"),
+            "6676524": ("2026-11-14", "pr-bayamon", "upr-bayamon", 110, 63, "8275",
+                        "2ac42bc0-0626-4a08-8131-70fe10850775"),
+        }
+        ident = game.get("id")
+        card = cards.get(ident)
+        if not card:
+            return None
+        date, home, opponent, away_score, home_score, school_id, asset_id = card
+        if (gender != "men" or game.get("status") != "final" or game.get("verified") is not True or
+                (game["date"], game["away"], game["home"]) != (date, "walsh", home) or
+                (game.get("away_score"), game.get("home_score")) != (away_score, home_score) or
+                (row.get("away_score"), row.get("home_score")) != (away_score, home_score) or
+                row.get("published_neutral") is not bool(game.get("neutral")) or
+                row.get("fixture_result_url") != game.get("source_url") or
+                row.get("fixture_result_url") != "https://www.ncaa.com/game/" + ident or
+                row.get("school_result_url") !=
+                f"https://athletics.walsh.edu/sports/mens-basketball/stats/2026-27/{opponent}/boxscore/{school_id}" or
+                row.get("broadcast_listing_url") !=
+                f"https://puertoricocollegesportstours.vhx.tv/products/walsh-university-vs-{opponent}-men" or
+                not url or url.hostname != "vhx.imgix.net" or url.fragment or
+                url.path != f"/puertoricocollegesportsto/assets/{asset_id}.png" or
+                url.query != "auto=format%2Ccompress&fit=crop&h=720&w=1280" or
+                arena != "Coliseo Roger Luis Mendoza" or city != "Caguas, PR"):
+            return None
+        return "Named court on exact official Clásico broadcast card"
+
     if kind in {"official_final_box", "official_final_recap", "official_final_event", "official_final_site_schedule"}:
         if (game.get("status") != "final" or game.get("verified") is not True or
                 any(type(row.get(k)) is not int or row.get(k) != game.get(k)
