@@ -211,6 +211,34 @@ function rebuild(gender,previous,results,additionalTeams=[]){
     const old=teams.get(t.id);
     teams.set(t.id,{...old,...t,d3_confirmed:true});
   }
+  // Resolve scoreboard SEO identifiers against the independently verified NCAA
+  // school-index organization-ID crosswalk, never via fuzzy abbreviations.
+  const officialSlugs=new Map();
+  applyOfficialLogoCrosswalk([...teams.values()]);
+  for(const t of teams.values()){
+    if(!t.d3_confirmed||t.membership_year!==2027||!Number.isInteger(t.ncaa_org_id)||
+       t.logo_source!=='NCAA school index · exact organization ID'||!t.slug)continue;
+    const ids=officialSlugs.get(t.slug)||[];
+    ids.push(t.id);officialSlugs.set(t.slug,ids);
+  }
+  function slugIdentity(t){
+    const ids=officialSlugs.get(t.id)||[];
+    if(ids.length!==1||ids[0]===t.id||t.membership_source||
+       (t.slug&&t.slug!==t.id))return null;
+    const official=teams.get(ids[0]);
+    if(t.ncaa_org_id!=null&&t.ncaa_org_id!==official.ncaa_org_id)return null;
+    return official;
+  }
+  const aliases=new Map();
+  for(const t of teams.values()){
+    const official=slugIdentity(t);
+    if(official)aliases.set(t.id,official.id);
+  }
+  for(const [alias,id] of aliases){
+    const official=teams.get(id);
+    official.scoreboard_aliases=[...new Set([...(official.scoreboard_aliases||[]),alias])].sort();
+    teams.delete(alias);
+  }
   const byKey=new Map();
   for(const t of teams.values()){
     if(!t.membership_source||t.membership_year!==2027)continue;
@@ -222,14 +250,21 @@ function rebuild(gender,previous,results,additionalTeams=[]){
   function reconcile(team){
     const key=identityKey(team.name);
     const ids=byKey.get(key)||[];
-    if(ids.length!==1)return team;
-    const official=teams.get(ids[0]);
+    const bySlug=slugIdentity(team);
+    if(bySlug&&ids.length===1&&ids[0]!==bySlug.id)throw Error('Conflicting NCAA identity: '+team.id);
+    const official=bySlug||(ids.length===1?teams.get(ids[0]):null);
     if(!official)return team;
     return {...team,id:official.id,d3_confirmed:true,
       name:official.name,conference:official.conference,
       ncaa_org_id:official.ncaa_org_id,identity_source:official.identity_source};
   }
-  const games=new Map((previous.games||[]).map(g=>[g.id,{...g}]));
+  const games=new Map((previous.games||[]).map(g=>{
+    const away=aliases.get(g.away)||g.away,home=aliases.get(g.home)||g.home;
+    if(away===home)throw Error('Canonical identity creates self-match: '+g.id);
+    return [g.id,{...g,away,home,...(away!==g.away||home!==g.home?{
+      original_scoreboard_participants:g.original_scoreboard_participants||{away:g.away,home:g.home}
+    }:{})}];
+  }));
   for(const result of results){
     for(const {game,teams:pair} of result.items){
       const merged=pair.map(reconcile);
@@ -250,7 +285,7 @@ function rebuild(gender,previous,results,additionalTeams=[]){
   // Prior published contest rows keep their proven eligibility; merely seeing
   // another team in a DIII scoreboard never promotes a cross-division match.
   const list=[...games.values()];
-  for(const g of list)g.elo_eligible=!!(teams.get(g.away)?.d3_confirmed&&teams.get(g.home)?.d3_confirmed);
+  for(const g of list)g.elo_eligible=!!(!g.result_disputed&&teams.get(g.away)?.d3_confirmed&&teams.get(g.home)?.d3_confirmed);
   // Explicit conference-only approved Landmark schedule is first-party evidence.
   // Never infer league status merely from matching membership.
   if(gender==='men'){
@@ -306,6 +341,10 @@ function rebuild(gender,previous,results,additionalTeams=[]){
     const finals=entries.filter(g=>g.status==='final');
     const signatures=new Set(finals.map(g=>JSON.stringify([g.away,g.home,g.away_score,g.home_score,g.neutral])));
     const selected={...(finals[0]||entries[0])};
+    if(entries.length>1){
+      selected.result_source_game_ids=[...new Set(entries.flatMap(g=>[g.id,...(g.result_source_game_ids||[])]))].sort();
+      selected.duplicate_result_evidence=entries.map(g=>({id:g.id,away:g.away,home:g.home,away_score:g.away_score,home_score:g.home_score,neutral:g.neutral,source_url:g.source_url}));
+    }
     if(signatures.size>1||entries.some(g=>g.result_disputed)){selected.elo_eligible=false;selected.result_disputed=true;}
     list.push(selected);
   }
@@ -359,6 +398,7 @@ function rebuild(gender,previous,results,additionalTeams=[]){
       published_games:list.length,valid_fixtures:validFixtures,eligible_finals:rated,
       scanned_days:scanned.length,failed_days:errors,
       historical_scoreboard_replays:results.filter(r=>r.historical_replay).map(r=>({date:r.date,finals:r.items.filter(x=>x.game.status==='final').length})),
+      reconciled_scoreboard_aliases:aliases.size,
       full_school_calendar_audit:false,
       membership_certified:false,
       note:'Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.'},
