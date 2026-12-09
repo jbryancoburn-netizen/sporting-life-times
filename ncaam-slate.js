@@ -795,6 +795,7 @@ const preservedRetroForecasts=new Map();
 let menFrozenForecasts=new Map();
 let womenPregameArchive=new Map();
 let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0,retroRatingDay='';
+let netSnapshot=null;
 let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=initialLimit,loading=false,sourceError='';
 function buildPollRankings(polls,registry,women,verifiedTeams){
  const result=new Map();
@@ -1228,7 +1229,15 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  // A single first-party scorebug renderer serves both basketball desks.
  // A post-tipoff forecast must come from the immutable pregame archive.
  const matchedHistoricalForecast=g.phase==='upcoming'?null:archivedPregame(g);
- const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
+ const net=window.SLTCBBNet;
+ const classified=g.kind==='regular'&&g.site_verified===true&&typeof g.neutral==='boolean'&&
+   !/cancel|postpon|suspend|disput|source conflict|review/i.test(String(g.status||''));
+ const convert=(t,opponentSite)=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
+   netQuadrant:(()=>{
+     const rank=netSnapshot?.byTeam.get(String(t.canonical))?.rank;
+     const quad=classified?net?.quadrant(women?'women':'men',rank,g.neutral?'neutral':opponentSite):null;
+     return quad?{quad,rank,asOf:netSnapshot.asOf}:null;
+   })(),
    conferenceMark:conferenceMark(t),crest:emblem(t,g),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
     retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,teamId:String(q.team_id||t.canonical||''),ratingDay:retroRatingDay,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
    teamHref:teamPage(t),poll:pollRankings.get(String(t.id))||null,efficiency:g.kind==='exhibition'?null:teamEfficiency(t),
@@ -1313,7 +1322,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
       if(winner===String(g.away.canonical))aw++;else if(winner===String(g.home.canonical))ho++;
     }
     return {name:entry?.badgeName||entry?.name||'Season series',seasonH2H:h2h.length?{away:aw,home:ho}:null};
-  })(),away:convert(g.away),home:convert(g.home)
+  })(),away:convert(g.away,'home'),home:convert(g.home,'away')
  })||'<p class="sl-empty">Scorebug temporarily unavailable. Refresh the page.</p>';
 };
 // The independently refreshed slate can lag a verified game summary.
@@ -1809,6 +1818,20 @@ const originalRender=render;
 const refreshPicker=()=>{document.getElementById('sl-picker').value=selected};
 const changeObserver=new MutationObserver(refreshPicker);changeObserver.observe(document.getElementById('sl-date'),{childList:true});
 document.title=(women?'Women’s':'Men’s')+' College Basketball Games | The Sporting Life & Times';
+const net=window.SLTCBBNet;
+if(net){
+ const gender=women?'women':'men';
+ const updateNet=snapshot=>{
+  if(!snapshot?.asOf)return;
+  const previous=netSnapshot;
+  if(previous?.asOf===snapshot.asOf&&previous.byTeam.size===snapshot.byTeam.size&&
+    [...snapshot.byTeam].every(([id,team])=>previous.byTeam.get(id)?.rank===team.rank))return;
+  netSnapshot=snapshot;
+  if(loaded.length)render();
+ };
+ void net.load(gender).then(updateNet);
+ net.watch(gender,updateNet);
+}
 refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);
 setInterval(()=>{if(!document.hidden&&shouldRefreshScoreboard(selected))void refreshLive()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){void refreshVenues(selected);if(shouldRefreshScoreboard(selected))void refreshLive()}});
