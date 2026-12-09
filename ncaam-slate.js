@@ -10,6 +10,34 @@
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isoDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d):''};
 const today=()=>isoDate(Date.now());
+const affiliationLabels={
+ d2:'NCAA DII',d3:'NCAA DIII',naia:'NAIA',uscaa:'USCAA','uscaa-di':'USCAA DI',
+ 'nccaa-di':'NCCAA DI',njcaa:'NJCAA',outside:'Non-NCAA'
+};
+function indexLedgerAffiliations(payload,gender){
+ if(payload?.season!=='2026-27'||!['men','women'].includes(gender))return null;
+ const out=new Map();
+ for(const [id,r] of Object.entries(payload[gender]||{})){
+  if(!/^\d{1,12}$/.test(id)||!Object.hasOwn(affiliationLabels,r?.kind)||
+     !r.name||!/^https:\/\/[^\s"'<>]+$/i.test(r.source_url||''))continue;
+  out.set(id,r);
+ }
+ return out;
+}
+function ledgerRatingContext(team,hasDI,registered,division){
+ if(hasDI)return null;
+ if(team?.canonical)return {label:'DI RETRO unavailable',explanation:'No Division I RETRO rating available for this team.'};
+ const kind=registered?.kind||division?.division;
+ const label=affiliationLabels[kind];
+ if(!label)return {label:'Affiliation unverified',explanation:'This opponent is not in the Division I RETRO pool. Its association is not verified.'};
+ const short=registered?.conference_short||(division?.conference?.length<21?division.conference:'');
+ const league=registered?.conference||division?.conference||'';
+ const reason=kind==='d2'?(division?.divisionRetro?'A separate Division II RETRO rating, not a DI rating.':'No published Division II RETRO rating.') :
+  kind==='d3'?'Division III RETRO ratings are not shown on the Division I ledger.' :
+  'No published RETRO rating for this association.';
+ return {label:[label,short].filter(Boolean).join(' · '),explanation:[registered?.name||team?.name,label,league,reason].filter(Boolean).join(' · ')};
+}
+
 // Only a source-frozen forecast can seed the women's live number. Never
 // recompute it from later ratings or from a particular reader's browser.
 const womenArchiveKey=(day,id,away,home)=>[day,cleanId(id),away,home].join('|');
@@ -899,7 +927,7 @@ const starInk=t=>{
  }
  return mix(accent,'#ffffff',.95);
 };
-const mascot=t=>{const full=String(t?.full||'').trim(),school=String(t?.name||'').trim();
+const mascot=t=>{const official=verifiedAffiliation(t)?.nickname;if(official)return official;const full=String(t?.full||'').trim(),school=String(t?.name||'').trim();
   if(!full||!school)return '';
   const canonical=cross?.teams?.find(x=>String(x.espn_id)===String(t?.id));
   const verified=String(canonical?.espn_name||full);
@@ -921,7 +949,9 @@ const mascot=t=>{const full=String(t?.full||'').trim(),school=String(t?.name||''
   }
   return label&&label.length<=35?label:'';
 };
-const divisionTeams=new Map();
+const divisionTeams=new Map(),divisionTeamsById=new Map();
+let verifiedAffiliations=new Map();
+const verifiedAffiliation=t=>t&&!t.canonical?verifiedAffiliations.get(String(t.id)):null;
 let divisionTeamRequest;
 const divisionSchoolAliases=new Map([
  ['wheaton ma','Wheaton College (Massachusetts)'],
@@ -934,25 +964,31 @@ const divisionSchoolAliases=new Map([
 const schoolKey=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function loadDivisionTeams(){
  const gender=women?'women':'men';
- return Promise.all(['d2','d3'].map(async division=>{
+ const facts=fetchJSON('data/cbb-ledger-affiliations-2026-27.json').then(d=>{
+  verifiedAffiliations=indexLedgerAffiliations(d,gender)??verifiedAffiliations;
+ }).catch(()=>{});
+ return Promise.all([facts,...['d2','d3'].map(async division=>{
   const data=await fetchJSON('data/'+division+'-'+gender+'-2026-27.json').catch(()=>null);
   if(data?.gender!==gender||data.season!=='2026-27'||data.division!==(division==='d2'?'II':'d3')||!Array.isArray(data.teams))return;
   const ranked=division==='d2'?data.teams.filter(t=>!t.not_eligible_for_dii_elo&&
    Number.isFinite(t.elo)&&(t.w||0)+(t.l||0)>0).sort((a,b)=>b.elo-a.elo||b.w-a.w||a.name.localeCompare(b.name)):[];
   const ranks=new Map(ranked.map((team,index)=>[team.id,index+1]));
   for(const team of data.teams){
-   if(!/^[a-z0-9-]+$/.test(team.id)||!team.name)continue;
+   if(!/^[a-z0-9-]+$/.test(team.id)||!team.name||(division==='d3'?team.d3_confirmed!==true:team.d2_confirmed!==true))continue;
    const href=division==='d2'?'d2-team.html?gender='+gender+'&team='+team.id:
      'd3-'+(women?'womens':'mens')+'-basketball.html?team='+team.id;
    const key=schoolKey(team.name);
    const school={href,slug:team.slug,logo:team.schedule_logo,division,conference:team.conference,
      divisionRetro:ranks.has(team.id)?{rank:ranks.get(team.id),elo:team.elo}:null};
+   divisionTeamsById.set(division+'|'+team.id,school);
    divisionTeams.set(key,divisionTeams.has(key)?null:school);
   }
- }));
+ })]);
 }
 const lowerDivisionTeam=t=>{
  if(t?.canonical)return null;
+ const registered=verifiedAffiliation(t);
+ if(registered)return divisionTeamsById.get(registered.kind+'|'+registered.division_team_id)||null;
  const label=String(t?.id)==='2145'?'University of Colorado Colorado Springs':'';
  const mark=outsideMark(t);
  const matches=new Set([t?.schoolName,t?.name,t?.full,label,mark?.school,mark?.corrected_name,...(mark?.aliases||[])]
@@ -1297,12 +1333,13 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  const net=window.SLTCBBNet;
  const classified=g.kind==='regular'&&g.site_verified===true&&typeof g.neutral==='boolean'&&
    !/cancel|postpon|suspend|disput|source conflict|review/i.test(String(g.status||''));
- const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
+ const convert=t=>({id:String(t.id),name:verifiedAffiliation(t)?.nickname==='Bleu Devils'?t.name.replace(/Blue Devils/i,'Bleu Devils'):t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
    netQuadrant:(()=>{
      const rank=netSnapshot?.byTeam.get(String(t.canonical))?.rank;
      const quad=classified?net?.quadrant(women?'women':'men',rank,g.neutral?'neutral':t===g.away?'home':'away'):null;
      return quad?{quad,rank,asOf:netSnapshot.asOf}:null;
    })(),
+   affiliation:ledgerRatingContext(t,rating(t)!==null,verifiedAffiliation(t),lowerDivisionTeam(t)),
    divisionRetro:lowerDivisionTeam(t)?.divisionRetro,
    conferenceMark:conferenceMark(t),crest:emblem(t,g),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
     retroSnapshot:(()=>{const q=rankOf(t,ratings,women);return g.kind!=='exhibition'&&q&&Number.isFinite(Number(q.elo))?{elo:Number(q.elo),rank:Number.isInteger(q.rank)&&q.rank>0?q.rank:null,tied:(retroTies.get(q.rank)||0)>1,teamId:String(q.team_id||t.canonical||''),ratingDay:retroRatingDay,dailyChange:q.daily_change==null?null:Number(q.daily_change)}:null})(),
@@ -1610,7 +1647,7 @@ const render=(preserveView=true)=>{
  const host=document.getElementById('sl-games');
  const slate=displayGames();
  if(!divisionTeamRequest&&slate.some(game=>[game.away,game.home].some(team=>!team.canonical))){
-  divisionTeamRequest=loadDivisionTeams().then(()=>{if(divisionTeams.size)render();});
+  divisionTeamRequest=loadDivisionTeams().then(()=>{if(divisionTeams.size||verifiedAffiliations.size)render();});
  }
  const marquee=marqueeGames(slate,selected);
  const canonicalSections=ledgerSections(selectGames(slate,selected,filter,search),marquee);
@@ -1972,5 +2009,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
+return{indexLedgerAffiliations,ledgerRatingContext,keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
 });
