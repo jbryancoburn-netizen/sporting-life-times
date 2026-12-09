@@ -73,11 +73,14 @@
   const current=raw.plays.filter(p=>Number(p.period?.number)===period&&
     /^\d{1,30}$/.test(String(p.id||''))&&Number.isSafeInteger(Number(p.sequenceNumber))&&
     String(p.sequenceNumber||'')!==''&&clockSeconds(p.clock?.displayValue)!==null);
-  const ordered=current.sort((a,b)=>Number(b.sequenceNumber)-Number(a.sequenceNumber));
-  const last=ordered[0],previous=ordered.find(p=>String(p.id)!==String(last?.id));
+  // ESPN can backfill earlier plays with newly allocated sequence IDs. The
+  // feed array describes court chronology, while sequence IDs identify rows.
+  // Preserve the provider order at the same clock; reject a broken clock path.
+  if(current.some((p,i)=>i>0&&clockSeconds(p.clock?.displayValue)>clockSeconds(current[i-1].clock?.displayValue)))return null;
+  const last=current.at(-1),previous=current.slice(0,-1).reverse().find(p=>String(p.id)!==String(last?.id));
   const lastClock=clockSeconds(last?.clock?.displayValue);
   if(!last||score(last.awayScore)!==a||score(last.homeScore)!==h||
-     lastClock<clock||ordered.some(p=>Number(p.sequenceNumber)===Number(last.sequenceNumber)&&
+     lastClock<clock||current.some(p=>(Number(p.sequenceNumber)===Number(last.sequenceNumber)||String(p.id)===String(last.id))&&
       (String(p.id)!==String(last.id)||p.text!==last.text||score(p.awayScore)!==a||score(p.homeScore)!==h)))return null;
   const wall=Date.parse(last.wallclock||'');
   const team=String(last.team?.id||''),known=team===aId||team===hId;
@@ -104,8 +107,11 @@
   if(!next)return old||null;
   if(!old)return next;
   if(old.gameId!==next.gameId||old.day!==next.day||old.awayId!==next.awayId||old.homeId!==next.homeId||
-     next.away<old.away||next.home<old.home||next.progress<old.progress||next.sequence<old.sequence)return old;
-  if(next.playId===old.playId&&next.progress===old.progress&&next.away===old.away&&next.home===old.home)return old;
+     next.away<old.away||next.home<old.home||next.progress<old.progress)return old;
+  if(next.progress===old.progress&&next.away===old.away&&next.home===old.home){
+   if(next.playId===old.playId||!Number.isFinite(next.wall)||
+      Number.isFinite(old.wall)&&next.wall<=old.wall)return old;
+  }
   return next;
  }
  function withPlayState(g,s,women,now=Date.now()){

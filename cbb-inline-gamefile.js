@@ -321,6 +321,44 @@
    const graph=global.SLTCourt?.gameFlow?.(plays,courtGame(g,women),playAttributor(raw,g))||'';
    return graph||missing('A scoring graph will appear when the source provides a consistent sequence of play-by-play scores.');
  }
+ function retroGameAudit(raw,g,women){
+   const audit=global.SLTRetroLiveAudit?.audit;
+   if(!audit||g.kind!=='regular'||!g.retroLiveEnabled||!['live','final'].includes(g.phase))return '';
+   const state=audit(raw,g,women,{now:Date.now()});
+   const heading='<h4>RETRO Live · Game audit</h4>';
+   const wrap=content=>'<section class="slt-gf-retro-audit" aria-label="Verified game context" data-retro-game-audit="'+esc(state.state)+'">'+heading+content+'</section>';
+   if(!['current','ended'].includes(state.state))
+     return wrap(missing(state.reason||'Verified play-by-play context is unavailable.'));
+   const teamFor=side=>side==='away'?name(g.away):name(g.home);
+   const context=[];
+   if(state.run?.points>=2)context.push(teamFor(state.run.side)+' scored '+state.run.points+' unanswered points.');
+   if(state.possession)context.push('Last verified possession: '+teamFor(state.possession.side)+'.');
+   if(state.latest?.text)context.push(state.latest.text);
+   const asOf=[state.periodLabel,state.clock].filter(Boolean).join(' · ');
+   const gameMinute=Math.round((state.recent?.durationSeconds||0)/6)/10;
+   const fmt=n=>Number.isFinite(n)?esc(n):'—';
+   const signed=n=>Number.isFinite(n)?(n>0?'+':'')+n:'—';
+   const bonus={none:'No bonus','one-and-one':'One-and-one','two-shots':'Two-shot bonus'};
+   const rows=['away','home'].map(side=>{
+     const recent=state.recent?.[side], path=state.trajectory?.[side], fouls=state.fouls?.[side];
+     const pills=[];
+     if(recent&&gameMinute>0)pills.push(fmt(recent.points)+' pts · '+fmt(recent.turnovers)+' TO in last '+fmt(gameMinute)+' game min');
+     if(path)pills.push('Lead path: '+esc(signed(path.margin))+' now · led by '+fmt(path.bestLead)+' · trailed by '+fmt(path.worstDeficit));
+     if(fouls&&Number.isInteger(fouls.committed)){
+       const team=fmt(fouls.committed)+' team foul'+(fouls.committed===1?'':'s');
+       pills.push(team+(state.fouls.scope?' · '+esc(state.fouls.scope):'')+(bonus[fouls.bonus]?' · Shooting: '+bonus[fouls.bonus]:''));
+       if(Array.isArray(fouls.players))for(const player of fouls.players){
+         if(player.name&&Number.isInteger(player.committed)&&player.committed>=4)
+           pills.push(esc(player.name)+' · '+fmt(player.committed)+' fouls');
+       }
+     }
+     return pills.length?'<div class="slt-gf-audit-team"><strong>'+esc(teamFor(side))+'</strong>'+
+       pills.map(txt=>'<span>'+txt+'</span>').join('')+'</div>':'';
+   }).join('');
+   return wrap((asOf?'<p class="slt-gf-source">'+(state.state==='ended'?'Final':'Reported through')+' '+esc(asOf)+'</p>':'')+
+    (context.length?'<ul class="slt-gf-audit-plays">'+context.map(txt=>'<li>'+esc(txt)+'</li>').join('')+'</ul>':'')+
+    rows+'<p class="slt-gf-source">The audit describes what was reported. RETRO Live still weights score, time left and confirmed possession; runs and fouls aren’t added as separate weights.</p>');
+ }
  function retroTimeline(plays,g,women){
    if(!g.retroLiveEnabled)return '';
    const swings=global.SLTRetroLive?.timeline(plays,g,women)||[];
@@ -328,8 +366,8 @@
    return '<h4>RETRO Live · key swings</h4><p>Experimental win probability for '+esc(name(g.home))+
      (Number.isFinite(g.retroLivePrior)?'.':'. Starts at 50% when a pregame forecast is unavailable.')+
      '</p><table><thead><tr><th scope="col">Game clock</th><th scope="col">Play</th><th scope="col">Win chance</th><th scope="col">Change</th></tr></thead><tbody>'+
-     swings.map(p=>{const delta=Math.round(p.change*100);return '<tr><td>'+esc(p.period+' · '+p.clock)+'</td><td>'+
-       esc(p.text)+'</td><td>'+Math.round(p.probability*100)+'%</td><td>'+(delta>0?'+':'')+delta+' pp</td></tr>';}).join('')+
+     swings.map(p=>{const delta=Math.round(p.change*1000)/10;return '<tr><td>'+esc(p.period+' · '+p.clock)+'</td><td>'+
+       esc(p.text)+'</td><td>'+(p.probability*100).toFixed(1)+'%</td><td>'+(delta>0?'+':'')+delta.toFixed(1)+' pp</td></tr>';}).join('')+
      '</tbody></table>';
  }
  function matchupObserved(g,raw,box){
@@ -400,6 +438,7 @@
    const matchup=global.SLTRetroMatchup?.render(g.retroMatchup,matchupObserved(g,raw,teamBox),women)||'';
    const team=ncaaTeamStats(teamBox,g)||espnTeamStats(raw,g)||
      missing('Verified team totals are not available. No statistics have been estimated.');
+   const audit=retroGameAudit(raw,g,women);
    const complete=g.phase==='final'&&completePlayerBox(raw,g);
    const players=(complete?espnPlayers(raw,g,women,true):ncaaPlayers(playerBox,g,raw,women))||espnPlayers(raw,g,women)||
      missing('Player box scores have not been published for this matchup.');
@@ -433,7 +472,7 @@
      '<button type="button" class="slt-gf-refresh" data-inline-refresh>↻ Refresh details</button></div>'+
      tabs(key,hasPlays,hasFallback,!!matchup,showMovement)+(matchup?keyPanel('retro',matchup):'')+
      (showMovement?keyPanel('movement','<div data-retro-movement-body></div>'):'')+
-     keyPanel('summary','<h4>Period-by-period scoring</h4>'+periods+
+     keyPanel('summary',audit+'<h4>Period-by-period scoring</h4>'+periods+
        '<h4>Color Game Flow and scoring segments</h4>'+
        (hasPlays?flow(raw,g,women)+retroTimeline(reportedPlays,g,women):missing('Interactive scoring segments are unavailable: the source did not supply play-by-play events for this game. Period scoring above remains available when reported.')))+
      keyPanel('team','<h4>Complete available team statistics</h4>'+team)+

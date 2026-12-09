@@ -97,3 +97,13 @@ test('the live display shows fractional changes and exact complementary values',
  assert.equal(model.percentages(NaN),null);
  assert.equal(model.percentages(-1),null);
 });
+test('ESPN backfilled sequence numbers do not replace the actual last play or block a later clock',()=>{
+ const early=preceding(false,{clock:{displayValue:'16:07'},sequenceNumber:'122756999'});
+ const latest=play(false,{sequenceNumber:'122756201'});
+ const g=game(),p=model.playState(source(false,[early,latest]),g,false,NOW);
+ assert.equal(p.playId,latest.id);assert.equal(p.action,'turnover');assert.equal(p.possession,'home');
+ const after={...p,playId:'401925951122756199',sequence:122756199,progress:p.progress+1};
+ assert.equal(model.acceptPlay(p,after),after);
+ const staleSameClock={...p,playId:'older',sequence:p.sequence+50,wall:p.wall-1};
+ assert.equal(model.acceptPlay(p,staleSameClock),p);
+});
