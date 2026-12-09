@@ -479,8 +479,8 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
   if((phase==='upcoming'&&!includeUpcoming)||(phase!=='upcoming'&&(ap===null||hp===null||(phase==='final'&&ap===hp))))return[];
   const label=(t,school)=>!women&&!school?outsideSchoolLabels[String(t.team.id)]:null;
   return [{id:String(event.id),day,date:event.date||match.date,phase,
-    away:{id:String(away.team.id),canonical:a?String(a.id):'',name:String(away.team.id)==='2145'?'Colorado Springs':a?.name||label(away,a)||prior?.away?.name||named(away),full:a?.espn_name||label(away,a)||prior?.away?.full||named(away),abbreviation:away.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(away.timeoutsRemaining)?away.timeoutsRemaining:null,score:phase==='upcoming'?null:ap},
-    home:{id:String(home.team.id),canonical:h?String(h.id):'',name:String(home.team.id)==='2145'?'Colorado Springs':h?.name||label(home,h)||prior?.home?.name||named(home),full:h?.espn_name||label(home,h)||prior?.home?.full||named(home),abbreviation:home.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(home.timeoutsRemaining)?home.timeoutsRemaining:null,score:phase==='upcoming'?null:hp},
+    away:{id:String(away.team.id),canonical:a?String(a.id):'',name:String(away.team.id)==='2145'?'Colorado Springs':a?.name||label(away,a)||prior?.away?.name||named(away),full:a?.espn_name||label(away,a)||prior?.away?.full||named(away),schoolName:away.team?.location||'',feedLogo:away.team?.logo||prior?.away?.feedLogo||'',abbreviation:away.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(away.timeoutsRemaining)?away.timeoutsRemaining:null,score:phase==='upcoming'?null:ap},
+    home:{id:String(home.team.id),canonical:h?String(h.id):'',name:String(home.team.id)==='2145'?'Colorado Springs':h?.name||label(home,h)||prior?.home?.name||named(home),full:h?.espn_name||label(home,h)||prior?.home?.full||named(home),schoolName:home.team?.location||'',feedLogo:home.team?.logo||prior?.home?.feedLogo||'',abbreviation:home.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(home.timeoutsRemaining)?home.timeoutsRemaining:null,score:phase==='upcoming'?null:hp},
     venue:match.venue?.fullName||'',broadcast:(match.broadcasts||[]).flatMap(x=>x.names||[]).join(' / '),
     status:liveStatusFromEvent(event,women),momentum:phase==='live'?momentumFromCompetition(match,away,home):null,
     possession:phase==='live'&&[away.team.id,home.team.id].includes(String(match?.possession))?
@@ -911,9 +911,35 @@ const mascot=t=>{const full=String(t?.full||'').trim(),school=String(t?.name||''
   }
   return label&&label.length<=35?label:'';
 };
-const teamPage=t=>women?
+const divisionTeams=new Map();
+let divisionTeamRequest;
+const schoolKey=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function loadDivisionTeams(){
+ const gender=women?'women':'men';
+ return Promise.all(['d2','d3'].map(async division=>{
+  const data=await fetchJSON('data/'+division+'-'+gender+'-2026-27.json').catch(()=>null);
+  if(data?.gender!==gender||data.season!=='2026-27'||data.division!==(division==='d2'?'II':'d3')||!Array.isArray(data.teams))return;
+  for(const team of data.teams){
+   if(!/^[a-z0-9-]+$/.test(team.id)||!team.name)continue;
+   const href=division==='d2'?'d2-team.html?gender='+gender+'&team='+team.id:
+     'd3-'+(women?'womens':'mens')+'-basketball.html?team='+team.id;
+   const key=schoolKey(team.name);
+   const school={href,slug:team.slug,logo:team.schedule_logo};
+   divisionTeams.set(key,divisionTeams.has(key)?null:school);
+  }
+ }));
+}
+const lowerDivisionTeam=t=>{
+ if(t?.canonical)return null;
+ const label=String(t?.id)==='2145'?'University of Colorado Colorado Springs':'';
+ const mark=outsideMark(t);
+ const matches=new Set([t?.schoolName,t?.name,t?.full,label,mark?.school,mark?.corrected_name,...(mark?.aliases||[])]
+  .map(schoolKey).map(key=>divisionTeams.get(key)).filter(Boolean));
+ return matches.size===1?[...matches][0]:null;
+};
+const teamPage=t=>lowerDivisionTeam(t)?.href||(women?
   (validId(t?.canonical)?'ncaaw-team.html?team='+encodeURIComponent(t.canonical):''):
-  (String(t?.canonical||'').startsWith('ncaa:')?'ncaam-team.html?team='+encodeURIComponent(t.canonical):'');
+  (String(t?.canonical||'').startsWith('ncaa:')?'ncaam-team.html?team='+encodeURIComponent(t.canonical):''));
 const homeProfile=g=>{
   if(women||g.kind==='exhibition'||!g.home?.canonical)return null;
   const info=arenaRegistry[String(g.home.id)];
@@ -1002,15 +1028,19 @@ const emblem=(t,g)=>{
   }
   if(window.MBBLogos?.byESPN){
     const fixture=!women&&g?{day:g.day,opponentId:String(t===g.home?g.away.id:g.home.id)}:null;
-    const mark=window.MBBLogos.byESPN(t.id,'featured',t.name,fixture);
-    // Never replace a missing or unverified crest with a remote feed logo.
-    // Keep the exact-team, audit-visible initials until authentic artwork exists.
-    return mark;
+    const mark=window.MBBLogos.byESPN(t.id,'featured',t.full||t.name,fixture);
+    // Preserve the shared artwork and let unmatched outside opponents try verified alternate sources.
+    if(t.canonical||!mark.includes('mbb-mark--missing'))return mark;
   }
   const obj=womenTeams.get(String(t.id))||ratings.get(String(t.id))||{};
   // The external mark comes from the verified opponent-ID registry, never a
   // guessed ESPN /teamlogos/ URL or a fuzzy match to a Division I school.
-  const marked=outsideMark(t),logo=String(marked?.logo_url||obj.logo||'');
+  const marked=outsideMark(t),division=lowerDivisionTeam(t);
+  const slug=/^[a-z0-9-]+$/.test(division?.slug||'')?division.slug:'';
+  const ncaaLogo=slug?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+slug+'.svg':'';
+  const feedLogo=String(t.feedLogo||'');
+  const exactFeedLogo=validId(t.id)&&feedLogo==='https://a.espncdn.com/i/teamlogos/ncaa/500/'+t.id+'.png'?feedLogo:'';
+  const logo=String(marked?.logo_url||division?.logo||ncaaLogo||obj.logo||exactFeedLogo);
   const primary=brand(t),accent=secondary(t);
   const safe=/^https:\/\/[^\s"'<>]+$/i.test(logo)?logo:'';
   const altLogo=String(marked?.logo_alternate_url||'');
@@ -1232,10 +1262,10 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  const net=window.SLTCBBNet;
  const classified=g.kind==='regular'&&g.site_verified===true&&typeof g.neutral==='boolean'&&
    !/cancel|postpon|suspend|disput|source conflict|review/i.test(String(g.status||''));
- const convert=(t,opponentSite)=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
+ const convert=t=>({id:String(t.id),name:t.name,abbreviation:t.abbreviation||'',timeoutsRemaining:t.timeoutsRemaining,score:g.phase==='upcoming'?null:t.score,
    netQuadrant:(()=>{
      const rank=netSnapshot?.byTeam.get(String(t.canonical))?.rank;
-     const quad=classified?net?.quadrant(women?'women':'men',rank,g.neutral?'neutral':opponentSite):null;
+     const quad=classified?net?.quadrant(women?'women':'men',rank,g.neutral?'neutral':t===g.away?'home':'away'):null;
      return quad?{quad,rank,asOf:netSnapshot.asOf}:null;
    })(),
    conferenceMark:conferenceMark(t),crest:emblem(t,g),color:brand(t),record:record(t),conferenceRecord:ledgerConferenceRecord(t,g),retro:retroLine(t),
@@ -1322,7 +1352,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
       if(winner===String(g.away.canonical))aw++;else if(winner===String(g.home.canonical))ho++;
     }
     return {name:entry?.badgeName||entry?.name||'Season series',seasonH2H:h2h.length?{away:aw,home:ho}:null};
-  })(),away:convert(g.away,'home'),home:convert(g.home,'away')
+  })(),away:convert(g.away),home:convert(g.home)
  })||'<p class="sl-empty">Scorebug temporarily unavailable. Refresh the page.</p>';
 };
 // The independently refreshed slate can lag a verified game summary.
@@ -1536,6 +1566,9 @@ let renderedSections=[];
 const render=(preserveView=true)=>{
  const host=document.getElementById('sl-games');
  const slate=displayGames();
+ if(!divisionTeamRequest&&slate.some(game=>[game.away,game.home].some(team=>!team.canonical))){
+  divisionTeamRequest=loadDivisionTeams().then(()=>{if(divisionTeams.size)render();});
+ }
  const marquee=marqueeGames(slate,selected);
  const canonicalSections=ledgerSections(selectGames(slate,selected,filter,search),marquee);
  const sections=preserveView&&!pendingGame&&!hubEmbed&&readingLedger(host)?
