@@ -208,6 +208,25 @@ function rebuild(gender,previous,results,additionalTeams=[]){
   // another team in a DIII scoreboard never promotes a cross-division match.
   const list=[...games.values()];
   for(const g of list)g.elo_eligible=!!(teams.get(g.away)?.d3_confirmed&&teams.get(g.home)?.d3_confirmed);
+  // Explicit conference-only approved Landmark schedule is first-party evidence.
+  // Never infer league status merely from matching membership.
+  if(gender==='men'){
+    const file=path.join(DATA,'d3-landmark-mens-approved-conference-2026-27.json');
+    if(fs.existsSync(file)){
+      const evidence=JSON.parse(fs.readFileSync(file,'utf8'));
+      if(evidence.division==='d3'&&evidence.gender===gender&&evidence.season===SEASON&&evidence.scope==='conference_regular_season_only_not_complete_institutional_schedule'){
+        const keys=new Set();
+        for(const [owner,fixtures] of Object.entries(evidence.programs||{}))for(const f of fixtures)
+          keys.add(f.date+'|'+[Number(owner),f.opponent_org_id].sort((a,b)=>a-b).join('|'));
+        for(const g of list){
+          const a=teams.get(g.away),h=teams.get(g.home);
+          if(a?.ncaa_org_id&&h?.ncaa_org_id&&a.conference&&a.conference===h.conference&&keys.has(g.date+'|'+[a.ncaa_org_id,h.ncaa_org_id].sort((a,b)=>a-b).join('|'))&&g.conference_game!==false){
+            g.conference_game=true;g.conference_source_url=evidence.source_url;
+          }
+        }
+      }
+    }
+  }
   const rated=rating(teams,list);
   const errors=results.filter(x=>x.error).map(x=>({date:x.date,error:x.error}));
   const scanned=results.filter(x=>!x.error).map(x=>x.date);
