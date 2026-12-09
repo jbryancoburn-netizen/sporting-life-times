@@ -45,6 +45,9 @@ jobs:
           python3 -m pip install beautifulsoup4
           python3 -m unittest discover -s tests -p test_d3_reviewed_results.py
           python3 scripts/recover_d3_first_party_finals.py
+      - name: Recover only exact NCAA school logo identities
+        run: |
+          python3 scripts/recover_d3_logo_slugs.py
       - name: Build NCAA DIII scoreboard and verify every eligible final
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "13 8 * * *" ]; then
@@ -52,9 +55,6 @@ jobs:
           else
             node scripts/build_d3_basketball.mjs
           fi
-      - name: Recover only exact NCAA school logo identities
-        run: |
-          python3 scripts/recover_d3_logo_slugs.py
       - name: Audit DIII-only publication contracts
         run: |
           node --input-type=module <<'NODE'
