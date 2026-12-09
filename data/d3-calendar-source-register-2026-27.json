@@ -1,19 +1,19 @@
 {
   "division": "d3",
   "season": "2026-27",
-  "updated_utc": "2026-12-09T21:11:49.780937+00:00",
+  "updated_utc": "2026-12-09T23:30:46.000859+00:00",
   "summary": {
     "men": {
       "ncaa_teams": 406,
-      "verified_university": 368,
-      "verified_conference": 31,
-      "unresolved": 7,
+      "verified_university": 376,
+      "verified_conference": 30,
+      "unresolved": 0,
       "partial_first_party_event_archives": 1
     },
     "women": {
       "ncaa_teams": 415,
-      "verified_university": 383,
-      "verified_conference": 32,
+      "verified_university": 384,
+      "verified_conference": 31,
       "unresolved": 0,
       "partial_first_party_event_archives": 1
     }
@@ -623,22 +623,22 @@
       "school": "Beloit College",
       "conference": "Midwest Conference",
       "ncaa_athletics_url": "https://www.beloit.edu/bucs/",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://midwestconference.org/schedule.aspx?schedule=3999",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "previously_verified_university_url": "https://beloitcollegeathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "discovery_method": "official_conference_team_calendar",
+      "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 22,
-      "calendar_scope": "conference_or_unresolved",
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 3,
       "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
       "failure_category": "",
       "next_manual_action": "",
       "source_error": "",
       "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -1359,39 +1359,22 @@
       "school": "Centre College",
       "conference": "Southern Athletic Association",
       "ncaa_athletics_url": "https://www.centrecolonels.com",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true",
       "previously_verified_university_url": "https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true",
-      "discovery_method": "NCAA_directory_athletics_hostname",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
-      "dated_games_from_other_official_sources": 9,
-      "opponent_source_examples": [
-        "https://sewaneetigers.com/sports/mens-basketball/schedule?grid=true",
-        "https://trinitytigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.southwesternpirates.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "attempted_source_urls": 9,
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 16,
+      "calendar_scope": "verified_university_calendar",
+      "dated_games_from_other_official_sources": 8,
+      "opponent_source_examples": [],
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "season_heading_not_verified",
-      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
-      "source_error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.centrecolonels.com/sports/mbkb/schedule",
-          "title": "Centre College Athletics - Official Athletics Website",
-          "headings": [
-            "Centre College Athletics",
-            "Main",
-            "Top Stories",
-            "Colonel Schedule"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -3423,39 +3406,22 @@
       "school": "Johns Hopkins University",
       "conference": "Centennial Conference",
       "ncaa_athletics_url": "https://www.hopkinssports.com",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "previously_verified_university_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "NCAA_directory_athletics_hostname",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 20,
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 4,
-      "opponent_source_examples": [
-        "https://www.marymountsaints.com/sports/mens-basketball/schedule?grid=true",
-        "https://www.ycpspartans.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.notredamegators.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "attempted_source_urls": 9,
+      "opponent_source_examples": [],
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "season_heading_not_verified",
-      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
-      "source_error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.hopkinssports.com/sports/mbkb/schedule",
-          "title": "Johns Hopkins University Athletics - Official Athletics Website",
-          "headings": [
-            "Johns Hopkins University Athletics",
-            "Scoreboard",
-            "Schedule",
-            "Main"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -4659,37 +4625,22 @@
       "school": "Mississippi University for Women",
       "conference": "St. Louis Intercollegiate Athletic Conference",
       "ncaa_athletics_url": "https://www.owlsathletics.com",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "previously_verified_university_url": "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "NCAA_directory_athletics_hostname",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 14,
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 2,
-      "opponent_source_examples": [
-        "https://lyonscots.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "attempted_source_urls": 9,
+      "opponent_source_examples": [],
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "season_heading_not_verified",
-      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
-      "source_error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
-      "rejected_page_evidence": [
-        {
-          "url": "https://www.owlsathletics.com/sports/mbkb/schedule",
-          "title": "Mississippi University for Women - Official Athletics Website",
-          "headings": [
-            "The W Athletics",
-            "Main",
-            "Top stories",
-            "Events"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -4720,35 +4671,22 @@
       "school": "Monmouth College (Illinois)",
       "conference": "Midwest Conference",
       "ncaa_athletics_url": "https://monmouthscots.com",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "previously_verified_university_url": "https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "NCAA_directory_athletics_hostname",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 24,
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 0,
       "opponent_source_examples": [],
-      "attempted_source_urls": 9,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "season_heading_not_verified",
-      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
-      "source_error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | No 2026\u201327 season in the actual page title/",
-      "rejected_page_evidence": [
-        {
-          "url": "https://monmouthscots.com/sports/mbkb/schedule",
-          "title": "Monmouth College Athletics - Official Athletics Website",
-          "headings": [
-            "Monmouth College Athletics",
-            "Main Navigation Menu",
-            "Top Stories",
-            "Events"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -7171,51 +7109,22 @@
       "school": "Swarthmore College",
       "conference": "Centennial Conference",
       "ncaa_athletics_url": "https://swarthmoreathletics.com/",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "previously_verified_university_url": "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "NCAA_directory_athletics_hostname",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 21,
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 4,
-      "opponent_source_examples": [
-        "https://www.scarletraptors.com/sports/mens-basketball/schedule?grid=true",
-        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.washingtoncollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "attempted_source_urls": 9,
+      "opponent_source_examples": [],
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "unsupported_calendar_or_opponent_format",
-      "next_manual_action": "Add a source-specific parser only after checking dates/opponents/home-away manually",
-      "source_error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | Fewer than 4 readable grid rows (0); no publish | The read operation timed out | No 2026\u201327 season in the",
-      "rejected_page_evidence": [
-        {
-          "url": "https://swarthmoreathletics.com/sports/mbball/schedule",
-          "title": "2026-27 Men's Basketball Schedule - Swarthmore College Athletics",
-          "headings": [
-            "Swarthmore College Athletics",
-            "scoreboard",
-            "Main Navigation Menu",
-            "Search"
-          ],
-          "date_tables": 2,
-          "reason": "Fewer than 4 readable grid rows (0); no publish"
-        },
-        {
-          "url": "https://swarthmoreathletics.com/sports/mbkb/schedule",
-          "title": "Swarthmore College Athletics - Official Athletics Website",
-          "headings": [
-            "Swarthmore College Athletics",
-            "scoreboard",
-            "Main Navigation Menu",
-            "Search"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -7890,26 +7799,22 @@
       "school": "University of Massachusetts, Dartmouth",
       "conference": "Little East Conference",
       "ncaa_athletics_url": "https://www.corsairathletics.com",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "previously_verified_university_url": "https://corsairathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "pinned_official_url",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
-      "dated_games_from_other_official_sources": 3,
-      "opponent_source_examples": [
-        "https://www.potsdambears.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://wheatoncollegelyons.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ],
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 22,
+      "calendar_scope": "verified_university_calendar",
+      "dated_games_from_other_official_sources": 2,
+      "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "temporary_network_failure",
-      "next_manual_action": "Retry prior official published schedule without deleting verified entries",
-      "source_error": "The read operation timed out",
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
       "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -9044,49 +8949,22 @@
       "school": "Whitman College",
       "conference": "Northwest Conference",
       "ncaa_athletics_url": "https://www.whitman.edu/athletics",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "previously_verified_university_url": "https://whitmanblues.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "discovery_method": "independently_verified_athletics_host",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 19,
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 2,
-      "opponent_source_examples": [
-        "https://www.goboxers.com/sports/mens-basketball/schedule?grid=true"
-      ],
-      "attempted_source_urls": 9,
+      "opponent_source_examples": [],
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "unsupported_calendar_or_opponent_format",
-      "next_manual_action": "Add a source-specific parser only after checking dates/opponents/home-away manually",
-      "source_error": "The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | The read operation timed out | Fewer than 4 readable grid rows (0); no publish | The read operation timed out | No 2026\u201327 season in the",
-      "rejected_page_evidence": [
-        {
-          "url": "https://whitmanblues.com/sports/mbball/schedule",
-          "title": "2026-2027 Men's Basketball Schedule - Whitman College Athletics",
-          "headings": [
-            "Whitman College Athletics",
-            "Main",
-            "Schedule",
-            "Sport"
-          ],
-          "date_tables": 2,
-          "reason": "Fewer than 4 readable grid rows (0); no publish"
-        },
-        {
-          "url": "https://whitmanblues.com/sports/mbkb/schedule",
-          "title": "Whitman College Athletics - Official Athletics Website",
-          "headings": [
-            "Whitman College Athletics",
-            "Main",
-            "Schedule",
-            "Stories Slider"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -10129,22 +10007,22 @@
       "school": "Beloit College",
       "conference": "Midwest Conference",
       "ncaa_athletics_url": "https://www.beloit.edu/bucs/",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "previously_verified_university_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-      "discovery_method": "official_conference_team_calendar",
+      "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 22,
-      "calendar_scope": "conference_or_unresolved",
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 3,
       "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
       "failure_category": "",
       "next_manual_action": "",
       "source_error": "",
       "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "women",
@@ -12984,12 +12862,12 @@
       "status": "verified_university",
       "verified_2026_27_schedule_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
       "previously_verified_university_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
-      "discovery_method": "official_school_url_or_vendor_variant",
+      "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 24,
       "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 1,
       "opponent_source_examples": [],
-      "attempted_source_urls": 5,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
       "failure_category": "",
       "next_manual_action": "",
@@ -15790,12 +15668,12 @@
       "status": "verified_university",
       "verified_2026_27_schedule_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "previously_verified_university_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
-      "discovery_method": "official_school_url_or_vendor_variant",
+      "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 23,
       "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 0,
       "opponent_source_examples": [],
-      "attempted_source_urls": 3,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
       "failure_category": "",
       "next_manual_action": "",
@@ -16779,12 +16657,12 @@
       "status": "verified_university",
       "verified_2026_27_schedule_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
       "previously_verified_university_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
-      "discovery_method": "official_school_url_or_vendor_variant",
+      "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 22,
       "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 3,
       "opponent_source_examples": [],
-      "attempted_source_urls": 5,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
       "failure_category": "",
       "next_manual_action": "",

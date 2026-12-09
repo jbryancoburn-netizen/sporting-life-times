@@ -3,18 +3,18 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-09T21:11:49.433588+00:00",
+  "generated_utc": "2026-12-09T23:30:45.646009+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 383,
-  "official_conference_calendar_fallbacks": 32,
+  "verified_source_calendars": 384,
+  "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 32,
+  "school_calendars_missing": 31,
   "school_calendars_unresolved": 0,
   "source_status_counts": {
-    "parsed": 383,
-    "parsed_conference": 32
+    "parsed": 384,
+    "parsed_conference": 31
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -673,15 +673,17 @@
     },
     {
       "owner_org_id": 53,
-      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
-      "status": "parsed_conference",
-      "calendar_origin": "official_conference_team_calendar",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "readable_rows": 25,
       "verified_member_opponents": 22,
       "excluded_rows": {
-        "missing_or_ambiguous_ncaa_opponent": 3
+        "identity_not_d3_matched_but_posted": 3
       },
-      "failed_school_calendar_urls": 9
+      "status": "parsed",
+      "calendar_origin": "independently_verified_athletics_host",
+      "candidate_urls_tried": 1,
+      "verified_direct_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "discovery_method": "previously_verified_source"
     },
     {
       "owner_org_id": 58,
@@ -2429,9 +2431,9 @@
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 5,
+      "candidate_urls_tried": 1,
       "verified_direct_url": "https://www.hopkinssports.com/sports/wbball/schedule?grid=true",
-      "discovery_method": "official_school_url_or_vendor_variant"
+      "discovery_method": "previously_verified_source"
     },
     {
       "status": "parsed",
@@ -4608,9 +4610,9 @@
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 5,
+      "candidate_urls_tried": 1,
       "verified_direct_url": "https://swarthmoreathletics.com/sports/wbball/schedule?grid=true",
-      "discovery_method": "official_school_url_or_vendor_variant"
+      "discovery_method": "previously_verified_source"
     },
     {
       "owner_org_id": 707,
@@ -6822,9 +6824,9 @@
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 3,
+      "candidate_urls_tried": 1,
       "verified_direct_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
-      "discovery_method": "official_school_url_or_vendor_variant"
+      "discovery_method": "previously_verified_source"
     },
     {
       "owner_org_id": 8746,
@@ -32392,14 +32394,14 @@
       "status": "scheduled",
       "source_url": "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         30172
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "Keating Sports Center",
@@ -37927,13 +37929,13 @@
       "source_url": "https://athletics.aurora.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://athletics.aurora.edu/sports/womens-basketball/schedule?grid=true",
-        "https://midwestconference.org/schedule.aspx?schedule=3989"
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
         42,
         53
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 pm",
       "venue": "Thornton Gymnasium",
@@ -41446,20 +41448,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.rockfordregents.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.rockfordregents.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         582
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1 PM",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -50432,19 +50434,19 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         577
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 PM",
-      "venue": "",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue": "Flood Arena (Sports Center)",
       "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -54422,14 +54424,14 @@
       "status": "scheduled",
       "source_url": "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         264
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5 p.m.",
       "venue": "Darby Gymnasium",
@@ -58800,23 +58802,23 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         348
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 PM",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "5:30 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "W, 60-45",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -63528,14 +63530,14 @@
       "status": "scheduled",
       "source_url": "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         344
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
       "venue": "Sports & Recreation Center",
@@ -70316,14 +70318,14 @@
       "status": "scheduled",
       "source_url": "https://www.illinoiscollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.illinoiscollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         297
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Sherman Gymnasium",
@@ -73395,13 +73397,13 @@
       "source_url": "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://midwestconference.org/schedule.aspx?schedule=3989"
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         496
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "2:00 PM",
       "venue": "Carlson Gymnasium",
@@ -75152,19 +75154,19 @@
       "home_org_id": 64,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://sliac.org/schedule.aspx?schedule=2029",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://sliac.org/schedule.aspx?schedule=2029"
       ],
       "verified_by_org_ids": [
         53,
         64
       ],
-      "source_kind": "official_conference",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 P.M.",
-      "venue": "",
+      "tipoff_as_posted": "3:30 p.m.",
+      "venue": "Dawes Gymnasium",
       "venue_location": "Carlinville, IL",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -79958,14 +79960,14 @@
       "status": "scheduled",
       "source_url": "https://websterathletics.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://websterathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         759
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Grant Gymnasium",
@@ -86450,20 +86452,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         344
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 P.M.",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "5:30 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -94864,14 +94866,14 @@
       "status": "scheduled",
       "source_url": "https://prairiefire.knox.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://prairiefire.knox.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         337
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 P.M.",
       "venue": "Memorial Gymnasium",
@@ -100132,20 +100134,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.illinoiscollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         297
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 P.M.",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -105370,14 +105372,14 @@
       "status": "scheduled",
       "source_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://midwestconference.org/schedule.aspx?schedule=3989"
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         372
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 p.m.",
       "venue": "Birkestrand Family Court",
@@ -109272,20 +109274,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         166
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 PM",
-      "venue": "Flood Arena",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -113474,20 +113476,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         264
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:00 P.M.",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "5:00 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -123642,14 +123644,14 @@
       "status": "scheduled",
       "source_url": "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         348
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM",
       "venue": "Alexander Gymnasium",
@@ -127656,20 +127658,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://prairiefire.knox.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         337
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 P.M.",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -131780,20 +131782,20 @@
       "home_org_id": 53,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://midwestconference.org/schedule.aspx?schedule=3989",
+      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://midwestconference.org/schedule.aspx?schedule=3989"
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         372
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:30 P.M.",
-      "venue": "",
-      "venue_location": "Beloit, WI",
+      "tipoff_as_posted": "5:30 p.m.",
+      "venue": "Flood Arena (Sports Center)",
+      "venue_location": "Beloit, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -136632,14 +136634,14 @@
       "status": "scheduled",
       "source_url": "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         166
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Small Athletic and Wellness Center",
@@ -145202,14 +145204,14 @@
       "status": "scheduled",
       "source_url": "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://midwestconference.org/schedule.aspx?schedule=3989",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://riponredhawks.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         53,
         577
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Doc Weiske '50 Memorial Gymnasium",
