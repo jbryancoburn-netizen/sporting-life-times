@@ -49,3 +49,13 @@ test('historic Pitt–WVU banner is separate and does not create a season-series
   away:{canonical:'ncaa:609518',name:'West Virginia'},home:{canonical:'ncaa:609824',name:'Pittsburgh'}};
  assert.equal(seasonSeriesLink(previousSeasonMeeting(pittWvu,indexSeasonSeries([first])),false),'');
 });
+
+test('an archive must not link to its own game on a changed feed date',()=>{
+ const earlier={...first,id:'401926132',date:'2026-11-15'};
+ const mismatched={...first,date:'2026-11-17'};
+ const g={...game,id:'ncaa:7',espnId:'401926143',day:'2026-11-18'};
+ const prior=previousSeasonMeeting(g,indexSeasonSeries([earlier,mismatched]));
+ assert.equal(prior.id,'401926132');
+ assert.equal(previousSeasonMeeting(g,indexSeasonSeries([mismatched])),null);
+ assert.match(seasonSeriesLink(prior,true,false),/https:\/\/www\.espn\.com\/womens-college-basketball\/boxscore\/_\/gameId\/401926132/);
+});

@@ -413,19 +413,21 @@ function indexSeasonSeries(events){
 function previousSeasonMeeting(g,index){
  const key=seriesPair(g.away?.canonical,g.home?.canonical);
  if(g.kind==='exhibition'||!seriesDay(g.day)||!key)return null;
- const match=index.get(key)?.find(([day])=>day<g.day);
+ const gameIds=new Set([g.id,g.espnId].map(cleanId).filter(Boolean));
+ const match=index.get(key)?.find(([day,result])=>day<g.day&&!gameIds.has(result?.id));
  if(!match?.[1])return null;
  const previous=match[1],awayWon=previous.winner===String(g.away.canonical);
  return {...previous,winnerTeam:awayWon?g.away.name:g.home.name,loserTeam:awayWon?g.home.name:g.away.name};
 }
-function seasonSeriesLink(previous,women){
+function seasonSeriesLink(previous,women,hasGamefile=true){
  if(!previous)return '';
  const date=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'})
   .format(new Date(previous.day+'T12:00:00Z'));
  const score=previous.winnerTeam+' '+previous.winnerScore+'–'+previous.loserScore+' '+previous.loserTeam;
- const href=gameDetailsHref(previous,women);
+ const href=hasGamefile?gameDetailsHref(previous,women):
+  'https://www.espn.com/'+(women?'womens-':'')+'college-basketball/boxscore/_/gameId/'+encodeURIComponent(previous.id);
  return '<a class="ledger26-season-series" href="'+esc(href)+'" aria-label="'+
-  esc('Season series, previous meeting '+date+': '+score+'. Open previous Gamefile.')+'">'+
+  esc('Season series, previous meeting '+date+': '+score+(hasGamefile?'. Open previous Gamefile.':'. Open ESPN box score.'))+'">'+
   '<strong>Season series</strong><span aria-hidden="true">·</span>'+
   '<span class="ledger26-series-score">'+esc(score)+'</span>'+
   '<span class="ledger26-series-date">'+esc(date)+'</span></a>';
@@ -872,7 +874,7 @@ function allDivisionRecentForm(games,events,ratings){
 const preservedRetroForecasts=new Map();
 let menFrozenForecasts=new Map();
 let womenPregameArchive=new Map();
-let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0,retroRatingDay='',seasonSeries=new Map();
+let retroCurrentEvents=[],retroProvisionalIds=[],retroMovementRevision=0,retroRatingDay='',seasonSeries=new Map(),seasonSeriesGamefiles=new Set();
 let netSnapshot=null;
 let search='',loaded=[],ratings=new Map(),retroTies=new Map(),retroPublished=null,retroPending=0,lastUpdate='',limit=initialLimit,loading=false,sourceError='';
 function buildPollRankings(polls,registry,women,verifiedTeams){
@@ -1472,7 +1474,8 @@ function card(original,featured,opened=false,broadcastOpened=false){
  const g=currentScore(original);
  const external=g.kind==='exhibition';
  const rivalry=rivalryFor(g);
- const previous=seasonSeriesLink(previousSeasonMeeting(g,seasonSeries),women);
+ const priorMeeting=previousSeasonMeeting(g,seasonSeries);
+ const previous=seasonSeriesLink(priorMeeting,women,priorMeeting&&seasonSeriesGamefiles.has(gameKey(priorMeeting.id,priorMeeting.day)));
  let forecastDetails='',liveTopline='';
  const scorebug=ledgerScorebug(g,markup=>{forecastDetails=markup;},markup=>{liveTopline=markup;});
  const source=external?(g.evidence==='secondary'?'Published secondary result':'University / cited result'):
@@ -1843,6 +1846,7 @@ function updateRetroTies(){
 }
 function refreshRETRO(){
  seasonSeries=indexSeasonSeries(retroPublished?.events);
+ seasonSeriesGamefiles=new Set(loaded.filter(g=>g.phase==='final'&&g.kind==='regular').map(g=>gameKey(cleanId(g.id),g.day)));
  const result=provisionalRetro(retroPublished,liveBoard,window.MBB_RETRO,women);
  retroPending=result.pending;
  retroCurrentEvents=result.events||retroPublished?.events||[];
