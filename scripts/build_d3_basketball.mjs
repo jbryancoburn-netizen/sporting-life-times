@@ -160,6 +160,49 @@ function identityKey(x){
     .replace(/\b(?:university|college|the|of|at)\b/g,'').replace(/[^a-z0-9]/g,'');
 }
 
+function matchesReviewedContestAlias(candidate,review,game,org,teams,gender){
+  if(candidate.date!==game.date||!new RegExp('^'+gender+'-[1-9][0-9]*$').test(candidate.id))return false;
+  const officialNCAA=/^NCAA (?:GraphQL|scoreboard mirror)$/.test(candidate.source_provider||'')||
+    candidate.source_url==='https://www.ncaa.com/game/'+candidate.id.split('-')[1];
+  if(!officialNCAA)return false;
+  return (Array.isArray(review.contest_aliases)?review.contest_aliases:[]).some(alias=>{
+    if(alias?.game_id!==candidate.id||typeof alias.away_id!=='string'||typeof alias.home_id!=='string'||
+       alias.away_org_id===alias.home_org_id)return false;
+    const away=org.get(alias.away_org_id),home=org.get(alias.home_org_id);
+    if(!away||!home||!([game.away,game.home].includes(away.id)&&[game.away,game.home].includes(home.id)))return false;
+    function sameSide(raw,previousId,official){
+      if(raw!==previousId&&raw!==official.id)return false;
+      const identified=teams.get(raw)?.ncaa_org_id;
+      return identified==null||identified===official.ncaa_org_id;
+    }
+    return sameSide(candidate.away,alias.away_id,away)&&sameSide(candidate.home,alias.home_id,home);
+  });
+}
+
+function reinstateReviewedFinal(list,matches,review,game,gender){
+  // Prefer the existing verified NCAA contest ID to a synthetic review ID,
+  // so game links survive when a previously unbound row becomes canonical.
+  const numeric=new RegExp('^'+gender+'-[1-9][0-9]*$');
+  const old=matches.find(x=>x.status==='final'&&numeric.test(x.id))||
+    matches.find(x=>numeric.test(x.id))||matches.find(x=>x.status==='final');
+  const id=old?.id||game.id;
+  const history=matches.flatMap(x=>Array.isArray(x.superseded_results)?x.superseded_results:[]);
+  for(const x of matches)if(x.status==='final'&&
+    !(x.id===id&&x.away===game.away&&x.home===game.home&&x.away_score===game.away_score&&
+      x.home_score===game.home_score&&x.neutral===game.neutral&&x.source_url===game.source_url)){
+    history.push({id:x.id,away:x.away,home:x.home,away_score:x.away_score,home_score:x.home_score,
+      neutral:x.neutral,source_url:x.source_url});
+  }
+  const corrected={...old,...game,id,result_disputed:false,result_resolution:review.resolution,
+    result_review_note:review.review_note,result_verified_at:review.verified_at,
+    result_source_game_ids:[...new Set(matches.flatMap(x=>[x.id,...(Array.isArray(x.result_source_game_ids)?x.result_source_game_ids:[])]))].sort(),
+    superseded_results:[...new Map(history.map(row=>[JSON.stringify(row),row])).values()]};
+  const matchedIds=new Set(matches.map(x=>x.id));
+  for(let i=list.length-1;i>=0;i--)if(matchedIds.has(list[i].id))list.splice(i,1);
+  list.push(corrected);
+  return corrected;
+}
+
 function rebuild(gender,previous,results,additionalTeams=[]){
   const teams=new Map((previous.teams||[]).filter(x=>x.d3_confirmed||!/ESPN Division III basketball group 52/.test(x.identity_source||'')).map(x=>[x.id,{...x}]));
   // Only the NCAA's year-specific sponsorship roster may establish a team as
@@ -245,13 +288,10 @@ function rebuild(gender,previous,results,additionalTeams=[]){
       if((!reviewed&&f.independent_school_count<2)||!org.has(f.away_org_id)||!org.has(f.home_org_id)||!validScore(f.away_score)||!validScore(f.home_score)||f.away_score===f.home_score||typeof f.neutral!=='boolean')continue;
       const a=org.get(f.away_org_id),h=org.get(f.home_org_id);
       const g={id:gender+'-official-'+f.date+'-'+a.ncaa_org_id+'-'+h.ncaa_org_id,date:f.date,away:a.id,home:h.id,status:'final',away_score:f.away_score,home_score:f.home_score,neutral:f.neutral,venue:f.venue,venue_location:f.venue_location,source_url:f.source_url,official_result_sources:f.sources,elo_eligible:true};
-      const matches=list.filter(x=>key(x)===key(g));
+      const matches=list.filter(x=>key(x)===key(g)||(reviewed&&matchesReviewedContestAlias(x,f,g,org,teams,gender)));
       const conflicting=matches.some(x=>x.status==='final'&&(x.away!==g.away||x.home!==g.home||x.away_score!==g.away_score||x.home_score!==g.home_score||x.neutral!==g.neutral));
       if(reviewed){
-        const old=matches.find(x=>x.status==='final');
-        const corrected={...old,...g,id:old?.id||g.id,result_disputed:false,result_resolution:f.resolution,result_review_note:f.review_note,result_verified_at:f.verified_at,superseded_results:matches.filter(x=>x.status==='final').map(x=>({away:x.away,home:x.home,away_score:x.away_score,home_score:x.home_score,neutral:x.neutral,source_url:x.source_url}))};
-        for(let i=list.length-1;i>=0;i--)if(key(list[i])===key(g))list.splice(i,1);
-        list.push(corrected);quarantine.delete(key(g));continue;
+        reinstateReviewedFinal(list,matches,f,g,gender);quarantine.delete(key(g));continue;
       }
       if(conflicting){quarantine.add(key(g));continue;}
       if(!matches.some(x=>x.status==='final'))list.push(g);
@@ -317,7 +357,9 @@ function rebuild(gender,previous,results,additionalTeams=[]){
     model:{k:K,home_elo_edge:HOME,status:'Provisional parameters; no DIII historical calibration claimed'},
     coverage:{discovered_teams:teams.size,confirmed_d3_teams:[...teams.values()].filter(t=>t.d3_confirmed).length,
       published_games:list.length,valid_fixtures:validFixtures,eligible_finals:rated,
-      scanned_days:scanned.length,failed_days:errors,full_school_calendar_audit:false,
+      scanned_days:scanned.length,failed_days:errors,
+      historical_scoreboard_replays:results.filter(r=>r.historical_replay).map(r=>({date:r.date,finals:r.items.filter(x=>x.game.status==='final').length})),
+      full_school_calendar_audit:false,
       membership_certified:false,
       note:'Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.'},
     teams:[...teams.values()].sort((a,b)=>a.name.localeCompare(b.name)),
@@ -347,6 +389,25 @@ function applyOfficialLogoCrosswalk(teams){
  }
  return {matched,unmatched:teams.length-matched};
 }
+function verifiedHistoricalScoreboardDays(report,gender,today){
+  if(report?.division!=='d3'||report?.gender!==gender||report?.season!==SEASON||!Array.isArray(report.days))return [];
+  const expected=new Map([['2026-11-06',86],['2026-11-15',37],['2026-11-17',57]]);
+  const result=[];
+  for(const row of report.days){
+    if(gender!=='women'||row.date>today||expected.get(row.date)!==row.expected_finals||
+       row.source_url!=='https://ncaa-api.henrygd.me/scoreboard/basketball-women/d3/'+row.date.replace(/-/g,'/')+'/all-conf'||
+       !Array.isArray(row.games)||row.games.length!==row.expected_finals)continue;
+    if(row.games.some(g=>!/^\d+$/.test(g.gameID||'')||statusOf(g)!=='final'))continue;
+    const items=row.games.map(g=>gameRecord(g,row.date,gender,'NCAA scoreboard mirror'));
+    if(items.some(r=>!r||r.game.status!=='final'))continue;
+    const ids=new Set(items.map(r=>r.game.id));
+    const pairs=new Set(items.map(r=>[r.game.away,r.game.home].sort().join('|')));
+    if(ids.size!==items.length||pairs.size!==items.length||result.some(d=>d.date===row.date))continue;
+    result.push({date:row.date,source:'NCAA scoreboard mirror',historical_replay:true,items});
+  }
+  return result;
+}
+
 async function run(gender,deep=false){
   fs.mkdirSync(DATA,{recursive:true});
   const file=path.join(DATA,'d3-'+gender+'-2026-27.json');
@@ -359,6 +420,19 @@ async function run(gender,deep=false){
     const batch=await Promise.all(dates.slice(i,i+3).map(d=>fetchDay(gender,d)));
     results.push(...batch);
     await new Promise(resolve=>setTimeout(resolve,400));
+  }
+  if(gender==='women'){
+    const recovery=path.join(DATA,'d3-women-scoreboard-recovery-2026-27.json');
+    if(fs.existsSync(recovery)){
+      const recovered=verifiedHistoricalScoreboardDays(JSON.parse(fs.readFileSync(recovery,'utf8')),gender,today);
+      for(const pinned of recovered){
+        const old=results.findIndex(r=>r.date===pinned.date);
+        if(old<0){results.push(pinned);continue;}
+        const merged=new Map(results[old].items.map(x=>[x.game.id,x]));
+        for(const row of pinned.items)if(!merged.has(row.game.id))merged.set(row.game.id,row);
+        results[old]={...pinned,items:[...merged.values()]};
+      }
+    }
   }
   const successful=results.filter(r=>!r.error).length;
   if(!successful&&!fs.existsSync(path.join(DATA,'d3-'+gender+'-first-party-final-evidence-2026-27.json')))throw Error('All NCAA DIII '+gender+' scoreboards failed: retaining previous publication');
@@ -413,6 +487,35 @@ function selftest(){
   assert.equal(linked.games[0].away,'hope-college');
   assert.equal(linked.teams.length,2);
   assert.equal(linked.teams.every(t=>t.d3_confirmed),true);
+  const a={id:'regis-college-massachusetts',ncaa_org_id:569};
+  const h={id:'emmanuel-college-massachusetts',ncaa_org_id:215};
+  const org=new Map([[569,a],[215,h]]);
+  const ambiguous={id:'regis-ma'};
+  const schools=new Map([[a.id,a],[h.id,h],[ambiguous.id,ambiguous]]);
+  const raw={id:'men-6670001',date:'2026-12-08',away:'regis-ma',home:'emmanuel-ma',status:'final',
+    away_score:67,home_score:94,neutral:false,source_url:'https://www.ncaa.com/game/6670001',source_provider:'NCAA scoreboard mirror'};
+  const second={...raw,id:'men-6670002',source_url:'https://www.ncaa.com/game/6670002'};
+  const revised={...raw,id:'men-official-2026-12-08-569-215',away:a.id,home:h.id,away_score:68,elo_eligible:true,
+    source_url:'https://goecsaints.com/sports/mens-basketball/stats/2026-27/regis-college/boxscore/15929'};
+  const review={contest_aliases:[{game_id:raw.id,away_id:raw.away,home_id:raw.home,away_org_id:569,home_org_id:215}],
+    resolution:'reviewed official box score or conference result',review_note:'Compare official participant box',verified_at:'2026-12-09'};
+  assert.equal(matchesReviewedContestAlias(raw,review,revised,org,schools,'men'),true);
+  assert.equal(matchesReviewedContestAlias({...raw,away:a.id},review,revised,org,schools,'men'),true);
+  assert.equal(matchesReviewedContestAlias(second,review,revised,org,schools,'men'),false);
+  assert.equal(matchesReviewedContestAlias({...raw,date:'2026-12-07'},review,revised,org,schools,'men'),false);
+  assert.equal(matchesReviewedContestAlias({...raw,away:'regis-co'},review,revised,org,schools,'men'),false);
+  assert.equal(matchesReviewedContestAlias(raw,review,revised,org,new Map([...schools,[ambiguous.id,{ncaa_org_id:117}]]),'men'),false);
+  assert.equal(matchesReviewedContestAlias(raw,{contest_aliases:[{...review.contest_aliases[0],away_org_id:215,home_org_id:215}]},
+    revised,org,schools,'men'),false);
+  const replay=[raw,second,revised];
+  const corrected=reinstateReviewedFinal(replay,[raw,revised],review,revised,'men');
+  assert.equal(replay.length,2);
+  assert(replay.includes(second));
+  assert.equal(corrected.id,raw.id);
+  assert.equal(corrected.away,revised.away);
+  assert.equal(corrected.away_score,68);
+  assert.deepEqual(corrected.result_source_game_ids,[raw.id,revised.id]);
+  assert.equal(corrected.superseded_results.find(x=>x.id===raw.id).away_score,67);
   console.log('DIII isolated Elo and final-score test passed');
 }
 if(process.argv.includes('--test'))selftest();

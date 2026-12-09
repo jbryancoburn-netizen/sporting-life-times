@@ -50,6 +50,16 @@ def extract(html, gender, owner, url, by_org, exact, today):
                 source_url=url,owner_org_id=owner))
     return out
 
+def https_evidence_url(value):
+    if not isinstance(value,str) or not value.strip():
+        return False
+    try:
+        source=urlsplit(value)
+        return source.scheme=="https" and bool(source.hostname) and not (
+            source.username or source.password)
+    except ValueError:
+        return False
+
 def reviewed_candidate(row, as_of):
     """Return an exact, already reviewed in-season result, or nothing."""
     if not isinstance(row, dict):
@@ -70,8 +80,7 @@ def reviewed_candidate(row, as_of):
         day=dt.date.fromisoformat(row["date"])
         if day.isoformat()!=row["date"] or not SEASON_START <= day <= min(SEASON_END, as_of):
             return None
-        source=urlsplit(row["source_url"])
-        if source.scheme!="https" or not source.hostname or source.username or source.password:
+        if not https_evidence_url(row["source_url"]):
             return None
         stamp=row["verified_at"]
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}",stamp):
@@ -143,7 +152,12 @@ def reconcile(rows, fixture_evidence=(), reviewed=(), *, as_of=None):
         else:
             r=dict(items[0])
         if resolution: r["resolution"]=resolution
-        r["sources"]=sorted({x["source_url"] for x in items+reviewed_rows})
+        sources={x["source_url"] for x in items+reviewed_rows}
+        for review in reviewed_rows:
+            supplemental=review.get("corroborating_urls")
+            if isinstance(supplemental,list):
+                sources.update(url for url in supplemental if https_evidence_url(url))
+        r["sources"]=sorted(sources)
         r["independent_school_count"]=len({x["owner_org_id"] for x in items})
         finals.append(r)
     return finals,conflicts

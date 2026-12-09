@@ -104,13 +104,15 @@ class D3ReviewedResults(unittest.TestCase):
 
     def test_review_overrides_scraped_scores_and_keeps_source_history(self):
         scraped = [observation(401, away_score=54),observation(623, away_score=56)]
-        reviewed = dict(REVIEW,venue="",venue_location="")
+        corroboration = "https://example.edu/official-away-box"
+        reviewed = dict(REVIEW,venue="",venue_location="",
+                        corroborating_urls=[corroboration,"http://example.edu/unverified",None])
         finals, conflicts = reconcile(scraped, reviewed=[reviewed], as_of=AS_OF)
         self.assertEqual(conflicts, [])
         result = finals[0]
         self.assertEqual(result["away_score"],55)
         self.assertEqual(result["independent_school_count"],2)
-        self.assertEqual(result["sources"], sorted([r["source_url"] for r in scraped]+[REVIEW["source_url"]]))
+        self.assertEqual(result["sources"], sorted([r["source_url"] for r in scraped]+[REVIEW["source_url"],corroboration]))
         self.assertEqual(result["venue"],"")
 
     def test_neutral_review_normalizes_orientation_and_scores_by_school(self):
