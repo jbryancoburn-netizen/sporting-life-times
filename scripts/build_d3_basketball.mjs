@@ -581,6 +581,26 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       if(typeof f.conference_game==='boolean'&&typeof g.conference_game!=='boolean')g.conference_game=f.conference_game;
     }
   }
+  // Retain referenced raw identities for future evidence validation, but omit
+  // fully reconciled, unreferenced alias rows from the published team directory.
+  const referenced=new Set(list.flatMap(g=>[g.away,g.home]));
+  const reconciledAliases=new Map();
+  for(const g of list)for(const [side,evidence] of Object.entries(g.scoreboard_team_aliases||{})){
+    const canonical=teams.get(g[side]);
+    if(!canonical||canonical.ncaa_org_id!==evidence.ncaa_org_id||!evidence.source_id||evidence.source_id===canonical.id)continue;
+    const ids=reconciledAliases.get(evidence.source_id)||new Set();
+    ids.add(canonical.id);reconciledAliases.set(evidence.source_id,ids);
+  }
+  let removedAliases=0;
+  for(const [alias,ids] of reconciledAliases){
+    if(ids.size!==1||referenced.has(alias))continue;
+    const raw=teams.get(alias);
+    if(!raw||raw.d3_confirmed||raw.membership_source)continue;
+    const canonical=teams.get([...ids][0]);
+    const proof=bind(raw,true);
+    if(proof.target?.id!==canonical.id||proof.conflict)continue;
+    teams.delete(alias);removedAliases++;
+  }
   const rated=rating(teams,list);
   const errors=results.filter(x=>x.error).map(x=>({date:x.date,error:x.error}));
   const scanned=results.filter(x=>!x.error).map(x=>x.date);
@@ -596,6 +616,8 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       historical_neutral_scorecard_disputes_resolved:historicalNeutralDisputesResolved,
       scanned_days:scanned.length,failed_days:errors,
       historical_scoreboard_replays:results.filter(r=>r.historical_replay).map(r=>({date:r.date,finals:r.items.filter(x=>x.game.status==='final').length})),
+      reconciled_scoreboard_aliases:reconciledAliases.size,
+      unreferenced_alias_rows_removed:removedAliases,
       full_school_calendar_audit:false,
       membership_certified:false,
       note:'Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.'},
@@ -781,6 +803,11 @@ function selftest(){
   assert.equal(joined.superseded_results[0].source_url,sameFixture.source_url);
   assert.equal(imported.coverage.duplicate_scorecards_collapsed,1);
   assert.equal(imported.coverage.eligible_finals,2);
+  assert.equal(imported.coverage.reconciled_scoreboard_aliases,2);
+  assert.equal(imported.coverage.unreferenced_alias_rows_removed,2);
+  assert.equal(imported.teams.some(t=>t.id===rawEMU.id||t.id===rawWash.id),false);
+  const retained=rebuild('women',{...baseline,games:[archived,{...nextDay,home:'unmatched-school'}]},[],[],schoolIndex);
+  assert.equal(retained.teams.some(t=>t.id===rawEMU.id),true);
   const claimsConflict={...rawEMU,ncaa_org_id:755};
   const ambiguousCrosswalk={schools:{...schoolIndex.schools,406:lookupRow('east-mennonite')}};
   const index=verifiedSchoolIdentityIndex(new Map(baseline.teams.map(t=>[t.id,t])),'women',schoolIndex);
