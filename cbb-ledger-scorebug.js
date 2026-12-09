@@ -869,7 +869,7 @@
     crestMarkup+
     '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+netBadge+spreadChip+(phase==='upcoming'?'':conference)+'</strong>'+
     '<small class="ledger26-record">'+esc(context)+
-    (phase==='upcoming'&&side==='home'&&g.rivalry&&g.rivalry.name?
+    ((phase==='upcoming'||g.leanLedger)&&side==='home'&&g.rivalry&&g.rivalry.name?
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
@@ -880,7 +880,7 @@
   const middle=teamLeads?'':pulseShell(g,phase,label);
   const leadAttributes=teamLeads?' data-team-leads'+pulseAttributes(g,phase,label):'';
   // Never reconstruct a game's pretipoff forecast from its postgame rating.
-  const saved=phase==='live'?g.livePregameForecast:null;
+  const saved=(phase==='live'||g.leanLedger&&phase==='final')?g.livePregameForecast:null;
   const savedSide=saved?.team===g.home?.name?1:saved?.team===g.away?.name?-1:0;
   const historical=saved&&savedSide?{
     margin:Number.isFinite(saved.margin)?savedSide*saved.margin:0,
@@ -893,7 +893,7 @@
      g.forecast.probability>0.5&&g.forecast.probability<=1){
    favoriteSide=g.forecast.team===g.home?.name?'home':g.forecast.team===g.away?.name?'away':null;
    favoriteMargin=g.forecast.margin;
-  }else if(phase==='live'&&!disputedForecast(g)&&historical?.showSpread!==false&&Number.isFinite(historical?.margin)){
+  }else if((phase==='live'||g.leanLedger&&phase==='final')&&!disputedForecast(g)&&historical?.showSpread!==false&&Number.isFinite(historical?.margin)){
    favoriteSide=historical.margin>0?'home':historical.margin<0?'away':null;
    favoriteMargin=historical.margin;
   }
@@ -906,7 +906,7 @@
       const actual=phase==='final'&&(g.away?.score!=null&&g.home?.score!=null&&Number.isFinite(Number(g.away.score))&&Number.isFinite(Number(g.home.score)))?
         ' · ACTUAL '+Number(g.away.score)+'–'+Number(g.home.score):'';
       const p=historical.probability;
-      const odds=phase==='live'&&Number.isFinite(p)&&p>=0&&p<=1?
+      const odds=(phase==='live'||g.leanLedger)&&Number.isFinite(p)&&p>=0&&p<=1?
         (p===0.5?'50% EACH':(p>0.5?g.home?.name:g.away?.name)+' '+Math.round(Math.max(p,1-p)*100)+'% WIN'):'';
       const line=historical.showSpread===false?'':spread===0?'EVEN':String(favorite)+' −'+spread.toFixed(1);
       return '<div class="ledger26-retro-receipt" aria-label="Original pregame RETRO forecast"><strong>RETRO PREGAME</strong><span>'+
