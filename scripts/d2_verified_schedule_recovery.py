@@ -61,6 +61,9 @@ def reconcile_verified_gaps(games, evidence):
                for g in games.values()):
             continue
         if stale:
+            if row.get("keep_ncaa_alias") and final.get("ncaa_id") == stale.get("ncaa_id") == row["stale_id"]:
+                final["game_id_aliases"] = list(dict.fromkeys([
+                    *(final.get("game_id_aliases") or []), row["stale_id"]]))
             games.pop(row["stale_id"])
             counts["stale_duplicates_removed"] += 1
         tournament = row.get("tournament")
@@ -91,6 +94,16 @@ def reconcile_verified_gaps(games, evidence):
             if replacement_pair != (row["away"], row["home"]) and (
                     successor.get("status") != "final" or successor.get("verified") is not True):
                 continue
+            if row.get("keep_ncaa_alias") and successor.get("ncaa_id") == game.get("ncaa_id") == row["id"]:
+                successor["game_id_aliases"] = list(dict.fromkeys([
+                    *(successor.get("game_id_aliases") or []), row["id"]]))
+            if row.get("calendar_alias") and replacement_pair == (row["away"], row["home"]):
+                successor["game_id_aliases"] = list(dict.fromkeys([
+                    *(successor.get("game_id_aliases") or []), row["id"]]))
+                sources = row.get("confirm_league_sources", [])
+                if len(set(sources)) >= 2 and successor.get("conference_game") is None and not successor.get("neutral"):
+                    successor["conference_game"] = True
+                    successor["conference_game_sources"] = sources
             games.pop(row["id"])
             counts["superseded_fixtures_removed"] += 1
             continue
@@ -99,4 +112,129 @@ def reconcile_verified_gaps(games, evidence):
         if row["status"] == "final":
             game.update(away_score=row["away_score"], home_score=row["home_score"])
         counts[row["status"]] += 1
+    for row in evidence.get("wrong_day_schedules", []):
+        stale = games.get(row["id"])
+        if (not stale or stale.get("status") != "scheduled" or stale.get("date") != row["stale_date"]
+                or any(stale.get(k) != row[k] for k in ("away", "home"))
+                or len(set(row.get("evidence", []))) < 2):
+            continue
+        matches = [g for g in games.values() if g.get("date") == row["official_date"]
+                   and all(g.get(k) == row[k] for k in ("away", "home"))
+                   and g.get("ncaa_id") in (None, row["id"])]
+        if len(matches) != 1:
+            continue
+        current = matches[0]
+        current["ncaa_id"] = row["id"]
+        current["game_id_aliases"] = list(dict.fromkeys([
+            *(current.get("game_id_aliases") or []), row["id"]]))
+        games.pop(row["id"])
+        counts["wrong_day_schedules_removed"] += 1
+    for row in evidence.get("unsupported_schedule_rows", []):
+        game = games.get(row["id"])
+        if (not game or game.get("status") not in ("scheduled", "unverified")
+                or game.get("verified") is True
+                or any(game.get(side+"_score") is not None for side in ("away", "home"))
+                or any(game.get(k) != row[k] for k in ("date", "away", "home"))
+                or len(set(row.get("evidence", []))) < 2):
+            continue
+        del games[row["id"]]
+        counts["unsupported_schedule_rows_quarantined"] += 1
     return dict(counts)
+
+
+def apply_verified_league_labels(games, teams, evidence):
+    """Set league flags from specific official marked fixtures, never team names alone."""
+    changed = 0
+    for row in evidence.get("conference_labels", []):
+        game = games.get(row["id"])
+        sources = row.get("evidence", [])
+        if (not game or game.get("conference_game") is not None
+                or game.get("elo_eligible") is not True or game.get("neutral")
+                or game.get("exhibition") or game.get("tournament")
+                or game.get("status") not in ("scheduled", "live", "final")
+                or any(game.get(k) != row[k] for k in ("date", "away", "home"))
+                or not row.get("league") or len(set(sources)) < 2
+                or any(not url.startswith("https://") for url in sources)):
+            continue
+        sides = [teams.get(game[key], {}) for key in ("away", "home")]
+        if not all(t.get("conference") == row["league"] and t.get("d2_confirmed") is True
+                   and not t.get("not_eligible_for_dii_elo") for t in sides):
+            continue
+        if "away_score" in row and any(game.get(k) != row[k] for k in ("away_score", "home_score")):
+            continue
+        game["conference_game"] = True
+        game["conference_game_sources"] = sources
+        changed += 1
+    return changed
+
+
+def apply_confirmed_schedule_fixtures(games, teams, evidence, today):
+    """Add exact future two-school confirmations, or an exact official reschedule."""
+    from datetime import date
+    added = changed = held = 0
+    for row in evidence.get("upcoming", []):
+        date_text = row["date"]
+        hosts = [teams.get(row[key], {}) for key in ("away", "home")]
+        sources = row.get("evidence", [])
+        raw_id = row.get("ncaa_id")
+        if (not date(2026,11,1) <= date.fromisoformat(date_text) <= date(2027,4,12)
+                or date_text < today.isoformat() or not isinstance(raw_id, str)
+                or not re.fullmatch(r"[1-9][0-9]{6}", raw_id)
+                or row["away"] == row["home"] or len(set(sources)) < 2
+                or any(not url.startswith("https://") for url in sources)
+                or not all(t.get("d2_confirmed") is True and not t.get("not_eligible_for_dii_elo")
+                           for t in hosts)):
+            held += 1
+            continue
+        sides = row["away"], row["home"]
+        prior = [g for k,g in games.items() if raw_id in (k,g.get("ncaa_id"))]
+        exact = [g for g in games.values() if g.get("date") == date_text
+                 and {g.get("away"),g.get("home")} == set(sides)]
+        if len(exact) > 1 or len(prior) > 1:
+            held += 1
+            continue
+        game = exact[0] if exact else None
+        if prior and (game is None or prior[0] is not game):
+            # Only a pinned, exact old date/ID can be moved; no fuzzy date joins.
+            old = prior[0]
+            if (game is not None or old.get("date") != row.get("old_date")
+                    or old.get("status") != "scheduled" or
+                    (old.get("away"),old.get("home")) != sides or old.get("neutral")):
+                held += 1
+                continue
+            game = old
+            game["date"] = date_text
+            changed += 1
+        if game is None and row.get("old_date"):
+            # A school-importer key need not have acquired the NCAA ID yet.
+            olds = [g for g in games.values() if g.get("date") == row["old_date"]
+                    and (g.get("away"),g.get("home")) == sides and not g.get("neutral")]
+            if len(olds) != 1 or olds[0].get("status") != "scheduled" or olds[0].get("ncaa_id") not in (None, raw_id):
+                held += 1
+                continue
+            game = olds[0]
+            game["date"] = date_text
+            game["ncaa_id"] = raw_id
+            game["game_id_aliases"] = list(dict.fromkeys([*(game.get("game_id_aliases") or []), raw_id]))
+            changed += 1
+        if game is None:
+            game = games[raw_id] = {
+                "id":raw_id,"ncaa_id":raw_id,"date":date_text,"away":sides[0],"home":sides[1],
+                "status":"scheduled","away_score":None,"home_score":None,"elo_eligible":True,
+                "verified":True,"neutral":False,"source":"Reciprocal official DII school schedules",
+                "source_url":sources[0]}
+            added += 1
+        if (game.get("away"),game.get("home")) != sides or game.get("neutral"):
+            continue
+        game["official_schedule_sources"] = sorted(set((game.get("official_schedule_sources") or []) + sources))
+        if row.get("venue") and not game.get("venue"):
+            game["venue"] = row["venue"]
+            game["venue_source_url"] = sources[-1]
+        if row.get("start_time") and (not game.get("start_time") or row.get("old_date")):
+            game["start_time"] = row["start_time"]
+            game["tipoff_source_url"] = sources[0]
+        if row.get("conference_game") is True and game.get("conference_game") is None:
+            if hosts[0].get("conference") and hosts[0].get("conference") == hosts[1].get("conference"):
+                game["conference_game"] = True
+                game["conference_game_sources"] = sources
+    return dict(added=added,rescheduled=changed,held=held)

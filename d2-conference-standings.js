@@ -24,8 +24,11 @@
     if (!key) return {rows:[], fixtures:[], verifiedFinals:0};
     const index = new Map(teams.map(t => [t.id, t]));
     const rows = new Map(teams.filter(t => league(t.conference) === key)
-      .map(t => [t.id,{...t, w:t.w || 0,l:t.l || 0,rating:Number.isFinite(t.elo) && !t.not_eligible_for_dii_elo ? t.elo : null,
-        overallRate:rate(t.w || 0,t.l || 0),leagueWins:0,leagueLosses:0,leagueRate:null}]));
+      .map(t => {
+        const w = t.overall_w ?? t.w ?? 0, l = t.overall_l ?? t.l ?? 0;
+        return [t.id,{...t, w,l,rating:Number.isFinite(t.elo) && !t.not_eligible_for_dii_elo ? t.elo : null,
+          overallRate:rate(w,l),leagueWins:0,leagueLosses:0,leagueRate:null}];
+      }));
     const seen = new Set(), fixtures = [];
     let verifiedFinals = 0;
     for (const game of games) {
