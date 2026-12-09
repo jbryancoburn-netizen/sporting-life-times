@@ -512,7 +512,19 @@ def audit_one(gender: str, data_dir: Path) -> tuple[dict, list[str]]:
     except ModuleNotFoundError:
         from d2_verified_records import record_results
     if any("overall_w" in t or "overall_l" in t for t in teams):
-        overall_w, overall_l = record_results(by_team, games)
+        outside = (data.get("outside_dii") or {}).get("games", [])
+        outside_teams = {(x.get("id")) for x in (data.get("outside_dii") or {}).get("teams", [])}
+        seen_outside = set()
+        for g in outside:
+            ident = g.get("id")
+            if (not ident or ident in game_ids or ident in seen_outside
+                    or g.get("elo_eligible") is not False or g.get("conference_game") is not False
+                    or g.get("verified") is not True
+                    or {g.get("away"),g.get("home")} - set(by_team) - outside_teams
+                    or (g.get("away") in by_team) == (g.get("home") in by_team)):
+                errors.append(f"{ident}: invalid outside-DII fixture")
+            seen_outside.add(ident)
+        overall_w, overall_l = record_results(by_team, games, outside)
         for ident, team in by_team.items():
             if (team.get("overall_w"), team.get("overall_l")) != (overall_w[ident], overall_l[ident]):
                 errors.append(f"{ident}: published overall W-L does not reconcile with verified results")

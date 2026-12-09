@@ -139,16 +139,29 @@ def reconcile_verified_gaps(games, evidence):
             continue
         del games[row["id"]]
         counts["unsupported_schedule_rows_quarantined"] += 1
+    for row in evidence.get("phantom_finals", []):
+        wrong, correct = games.get(row["id"]), games.get(row["canonical_id"])
+        result_fields=("away","home","away_score","home_score")
+        if (not wrong or not correct or wrong.get("date")!=row["date"]
+                or correct.get("date")!=row["date"] or wrong.get("status")!="final"
+                or correct.get("status")!="final" or correct.get("verified") is not True
+                or any(wrong[k]!=row[k] or correct[k]!=row["canonical_"+k] for k in result_fields)
+                or len(set(row.get("evidence", []))) < 2):
+            continue
+        del games[row["id"]]
+        counts["phantom_finals_removed"] += 1
     return dict(counts)
 
 
 def apply_verified_league_labels(games, teams, evidence):
     """Set league flags from specific official marked fixtures, never team names alone."""
     changed = 0
-    for row in evidence.get("conference_labels", []):
+    for row in (evidence.get("conference_labels", []) + evidence.get("nonconference_labels", [])):
         game = games.get(row["id"])
         sources = row.get("evidence", [])
-        if (not game or game.get("conference_game") is not None
+        label = row.get("conference_game", True)
+        if (not game or (label is True and game.get("conference_game") is not None)
+                or (label is False and game.get("conference_game") is not True)
                 or game.get("elo_eligible") is not True or game.get("neutral")
                 or game.get("exhibition") or game.get("tournament")
                 or game.get("status") not in ("scheduled", "live", "final")
@@ -162,7 +175,7 @@ def apply_verified_league_labels(games, teams, evidence):
             continue
         if "away_score" in row and any(game.get(k) != row[k] for k in ("away_score", "home_score")):
             continue
-        game["conference_game"] = True
+        game["conference_game"] = label
         game["conference_game_sources"] = sources
         changed += 1
     return changed

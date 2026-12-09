@@ -55,7 +55,7 @@ function mount(){
  }
 }
 const state={data:null,teams:new Map(),form:null,ranks:new Map(),watermarks:new Map()};
-const link=t=>'d2-team.html?gender='+encodeURIComponent(gender)+'&team='+encodeURIComponent(t.id);
+const link=t=>t.outside_division===true ? (/^https:\/\//.test(t.official_url||'')?t.official_url:'') : 'd2-team.html?gender='+encodeURIComponent(gender)+'&team='+encodeURIComponent(t.id);
 const name=t=>esc(t?.name||t?.id||'Unknown school');
 const gameLink=g=>'d2-game.html?gender='+encodeURIComponent(gender)+'&game='+encodeURIComponent(g.id);
 const tipMinute=v=>{const m=/^(1[0-2]|0?[1-9]):([0-5][0-9])\s*(AM|PM)\s*ET$/i.exec(String(v||'').trim());return m?(Number(m[1])%12)*60+Number(m[2])+(m[3].toUpperCase()==='PM'?720:0):1440;};
@@ -362,7 +362,7 @@ function renderDirectory(teams){
 }
 function renderHome(d){
 if(!desk)return;
-const teams=[...state.teams.values()].sort((a,b)=>Number(!!a.not_eligible_for_dii_elo)-Number(!!b.not_eligible_for_dii_elo)||a.name.localeCompare(b.name));
+const teams=[...state.teams.values()].filter(t=>!t.outside_division).sort((a,b)=>Number(!!a.not_eligible_for_dii_elo)-Number(!!b.not_eligible_for_dii_elo)||a.name.localeCompare(b.name));
 const games=d.games||[];
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
 if(desk==='conferences'){
@@ -618,6 +618,7 @@ function renderTeam(d){
  const upcoming=gs.filter(future);
  const rank=state.ranks.get(t.id);
  const schoolRecord=Number.isInteger(t.w)&&Number.isInteger(t.l)&&t.w+t.l?t.w+'–'+t.l:'—';
+ const overallRecord=Number.isInteger(t.overall_w)&&Number.isInteger(t.overall_l)&&t.overall_w+t.overall_l?t.overall_w+'–'+t.overall_l:'—';
  const leagueRecord=rated.filter(isLeague);
  const leagueWins=leagueRecord.filter(g=>{const [own,opp]=scoring(g);return own>opp;}).length;
  const average=items=>items.length?items.reduce((sum,value)=>sum+value,0)/items.length:null;
@@ -653,8 +654,8 @@ function renderTeam(d){
  el.innerHTML='<header class="d2td-hero" style="--d2td-team:'+color(t.primary)+';--d2td-accent:'+color(t.secondary)+'">'+
    (art?'<img class="d2td-watermark" src="'+art+'" alt="" aria-hidden="true" onerror="this.hidden=true">':'')+
    '<div class="d2td-hero-identity">'+logo(t)+'<div><p class="d2td-kicker">Division II · '+esc(edition)+' Team Desk</p><h1>'+name(t)+'</h1>'+
-   '<p class="d2td-hero-meta">'+[conf,t.city?esc(t.city):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
-   '<dl class="d2td-hero-stats'+(t.efficiency?' d2td-hero-stats--rated':'')+'">'+facts('DII record',schoolRecord)+
+   '<p class="d2td-hero-meta">'+[conf,t.team_location?.city&&t.team_location?.state?esc(t.team_location.city+', '+t.team_location.state):t.city?esc(t.city):'',t.season_home_venues?.length?esc('Home courts: '+t.season_home_venues.map(v=>v.venue).join(' / ')):t.season_home_venue?.venue?esc('Home: '+t.season_home_venue.venue):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
+   '<dl class="d2td-hero-stats'+(t.efficiency?' d2td-hero-stats--rated':'')+'">'+facts('DII record',schoolRecord)+facts('Overall (verified)',overallRecord)+
      facts('Conference',leagueRecord.length?leagueWins+'–'+(leagueRecord.length-leagueWins):'—')+
      facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+
      (t.efficiency?facts('RETRO Offense',t.efficiency.adj_o.toFixed(1))+
@@ -782,6 +783,7 @@ function renderGame(d){
   seen.add(url);src.push('<a href="'+safe+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>');
  }
  add(g.source_url,'Game result or fixture');
+ add(g.official_box_url,'Official box score');
  for(const u of (Array.isArray(g.official_schedule_sources)?g.official_schedule_sources:[]))add(u,
   Array.isArray(g.game_id_aliases)?(u==='https://www.ncaa.com/game/'+g.ncaa_id?'NCAA scoreboard':'Official tournament source'):'University or conference schedule');
  add(g.tipoff_source_url,'Tipoff verification');add(g.venue_source_url,'Venue verification');
@@ -845,7 +847,12 @@ async function init(){try{const [res,logoRepairs,radioRegistry]=await Promise.al
      art.split('/')[2]===String(repair.source||'').split('/')[2])state.watermarks.set(String(school.id),art);
    if(/^https:\/\//.test(repair.backup||''))school.schedule_logo_backup=repair.backup;
  }
-}state.data=d;const effRows=d.retro_efficiency?.version==='d2-box-efficiency-v1'&&Array.isArray(d.retro_efficiency.teams)?new Map(d.retro_efficiency.teams.map(r=>[r.team_id,r])):new Map();state.teams=new Map((d.teams||[]).map(t=>[String(t.id),{...t,efficiency:effRows.get(String(t.id))||null}]));indexRadio(radioRegistry);state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conferences'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
+}state.data=d;const effRows=d.retro_efficiency?.version==='d2-box-efficiency-v1'&&Array.isArray(d.retro_efficiency.teams)?new Map(d.retro_efficiency.teams.map(r=>[r.team_id,r])):new Map();state.teams=new Map((d.teams||[]).map(t=>[String(t.id),{...t,efficiency:effRows.get(String(t.id))||null}]));for(const t of (d.outside_dii?.teams||[])){
+ if(/^outside-[a-z0-9-]+$/.test(t.id||'')&&!state.teams.has(t.id))
+  state.teams.set(t.id,{...t,not_eligible_for_dii_elo:true,outside_division:true});
+}
+if(Array.isArray(d.outside_dii?.games))d.games=[...(d.games||[]),...d.outside_dii.games];
+indexRadio(radioRegistry);state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conferences'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
 mount();
 if(page==='home'&&desk==='scores')$('sl-games')?.addEventListener('error',ledgerConferenceFallback,true);
 if(page!=='home'||desk)init();

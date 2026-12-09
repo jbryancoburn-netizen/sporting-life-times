@@ -4,7 +4,7 @@ from collections import Counter
 LACKAWANNA = "lackawanna-college"
 
 
-def record_results(teams, games):
+def record_results(teams, games, outside=()):
     """Count verified regular results, never exhibitions, duplicate games or ties.
 
     A DII-v-DII result and a verified Lackawanna–DII regular-season result
@@ -36,10 +36,27 @@ def record_results(teams, games):
         winner, loser = (home, away) if sh > sa else (away, home)
         wins[winner] += 1
         losses[loser] += 1
+    for g in outside:
+        a,h=g.get("away"),g.get("home")
+        sa,sh=g.get("away_score"),g.get("home_score")
+        if ((a in teams)==(h in teams) or g.get("counts_overall") is not True
+                or g.get("elo_eligible") is not False or g.get("conference_game") is not False
+                or g.get("verified") is not True or g.get("status")!="final" or g.get("exhibition")
+                or type(sa) is not int or type(sh) is not int or min(sa,sh)<0 or sa==sh):
+            continue
+        key=(g.get("date"),frozenset((a,h)))
+        if key in counted:
+            continue
+        counted.add(key)
+        winner,loser=(a,h) if sa>sh else (h,a)
+        if winner in teams:
+            wins[winner]+=1
+        if loser in teams:
+            losses[loser]+=1
     return wins, losses
 
 
-def publish_overall_records(teams, games):
-    wins, losses = record_results(teams, games)
+def publish_overall_records(teams, games, outside=()):
+    wins, losses = record_results(teams, games, outside)
     for ident, row in teams.items():
         row.update(overall_w=wins[ident], overall_l=losses[ident])
