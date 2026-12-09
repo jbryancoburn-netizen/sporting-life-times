@@ -79,11 +79,18 @@ def main():
         # Retain evidence from prior successful crawls during outages.
         path=DATA/f"d3-{gender}-first-party-final-evidence-2026-27.json"
         previous=json.loads(path.read_text()) if path.exists() else {}
-        all_rows=previous.get("observations",[])+rows
+        # A fresh explicit result supersedes the same school's older report of that contest.
+        # Keep old observations separately for audit; never discard a game merely because a page omits it.
+        def observation_key(r):
+            return (r['owner_org_id'],r['date'],*sorted((r['away_org_id'],r['home_org_id'])))
+        refreshed={observation_key(r) for r in rows}
+        old=previous.get('observations',[])
+        history=previous.get('superseded_observations',[])+[r for r in old if observation_key(r) in refreshed and r not in rows]
+        all_rows=[r for r in old if observation_key(r) not in refreshed]+rows
         unique={json.dumps(r,sort_keys=True):r for r in all_rows}
         finals,conflicts=reconcile(unique.values())
         result=dict(division="d3",gender=gender,season="2026-27",as_of=today,
-            observations=list(unique.values()),finals=finals,conflicts=conflicts,
+            observations=list(unique.values()),superseded_observations=list({json.dumps(r,sort_keys=True):r for r in history}.values()),finals=finals,conflicts=conflicts,
             program_audit=[dict(org_id=o,new_results=len(g),error=e) for o,g,e in checks],
             certified=False)
         path.write_text(json.dumps(result,indent=2)+"\n")
