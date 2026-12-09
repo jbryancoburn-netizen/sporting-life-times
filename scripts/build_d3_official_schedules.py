@@ -1717,7 +1717,8 @@ def parse_presto_ical_calendar(raw, gender, owner, url, by_org, exact):
         # even if the owner is displayed second: never import points here.
         if separator.lower() != "at" and not explicit_neutral:
             unknown_site.append({"date": day, "member_org_ids": sorted((left_id, right_id)),
-                                 "source_url": url, "source_event_uid": uid})
+                                 "source_url": url, "source_event_uid": uid,
+                                 "tipoff_as_posted": tip})
             omitted["both_teams_verified_site_unknown"] += 1
             continue
         site = presto_ical_text(fields.get("LOCATION", ""))
@@ -1741,6 +1742,61 @@ def parse_presto_ical_calendar(raw, gender, owner, url, by_org, exact):
     }
 
 
+
+def correlate_presto_print_sites(html, gender, owner, print_url, rows, report):
+    binding = presto_calendar_binding(gender, owner)
+    if not binding or print_url != binding[0].replace("?print=ical", "?print=1"):
+        raise ValueError("This is not the verified school's print schedule")
+    visible = BeautifulSoup(html, "html.parser")
+    indexed = defaultdict(set)
+    for element in visible.select(".event-row[data-event-id]"):
+        uid = str(element.get("data-event-id", ""))
+        if not re.fullmatch(r"[a-z0-9]+", uid, re.I):
+            continue
+        classes = set(element.get("class", []))
+        sites = classes & {"home", "away", "neutral"}
+        flags = " ".join(str(n.get("title", "")) for n in element.select(".notation[title]"))
+        unusable = (len(sites) != 1 or
+                    bool(classes & {"exhibition", "scrimmage", "cancelled", "postponed"}) or
+                    bool(re.search(r"exhibition|scrimmage|do not count|cancelled|postponed", flags, re.I)))
+        if unusable:
+            indexed[uid].add(("unknown", ""))
+            continue
+        location = next((compact(l.get_text(" ", strip=True)).removeprefix("@ ")
+                         for l in element.select(".neutralsite, .event-location")
+                         if compact(l.get_text(" ", strip=True))), "")
+        indexed[uid].add((next(iter(sites)), location))
+    # An ICS 'vs.' event alone never verifies site. The school-owned HTML
+    # can do so only when the same provider UID anchors an explicit semantic
+    # home/away/neutral class. Do not key on repeated tip times or names.
+    released, held = [], []
+    for pending in report.get("site_unverified_rows", []):
+        event = str(pending.get("source_event_uid", "")).removesuffix("@prestosports.com")
+        roles = indexed.get(event, set())
+        sites = {site for site, location in roles}
+        others = [m for m in pending["member_org_ids"] if m != owner]
+        if len(sites) != 1 or "unknown" in sites or len(others) != 1:
+            held.append(pending)
+            continue
+        site = next(iter(sites))
+        locations = {location for role, location in roles if location}
+        other = others[0]
+        released.append({
+            "date": pending["date"], "away_org_id": other if site == "home" else owner,
+            "home_org_id": owner if site == "home" else other, "neutral": site == "neutral",
+            "source_owner_org_id": owner, "source_kind": "official_school",
+            "source_url": pending["source_url"], "site_source_url": print_url,
+            "tipoff_as_posted": pending.get("tipoff_as_posted", ""), "venue": "",
+            "venue_location": next(iter(locations)) if len(locations) == 1 else "",
+            "network_as_posted": "", "radio_as_posted": "", "tournament": "",
+            "source_event_uid": pending["source_event_uid"],
+        })
+    return rows + released, {
+        **report, "verified_member_opponents": len(rows) + len(released),
+        "site_unverified_rows": held, "site_rows_correlated_by_exact_presto_uid": len(released),
+    }
+
+
 def read_presto_ical_calendar(gender, owner, by_org, exact):
     source = presto_calendar_binding(gender, owner)
     if source is None:
@@ -1753,7 +1809,19 @@ def read_presto_ical_calendar(gender, owner, by_org, exact):
     opener = urllib.request.build_opener(NoCalendarRedirect())
     with opener.open(request, timeout=11) as response:
         raw = response.read(750_001)
-    return parse_presto_ical_calendar(raw.decode("utf-8-sig"), gender, owner, url, by_org, exact)
+    rows, report = parse_presto_ical_calendar(raw.decode("utf-8-sig"), gender, owner, url, by_org, exact)
+    if report["site_unverified_rows"]:
+        print_url = url.replace("?print=ical", "?print=1")
+        try:
+            with opener.open(urllib.request.Request(print_url, headers=HEADERS), timeout=10) as response:
+                printed = response.read(2_500_001)
+            if len(printed) > 2_500_000:
+                raise ValueError("Unexpectedly large team print schedule")
+            rows, report = correlate_presto_print_sites(
+                printed.decode("utf-8-sig"), gender, owner, print_url, rows, report)
+        except (OSError, UnicodeError, ValueError) as ex:
+            report["official_print_schedule_verification_error"] = str(ex)[:105]
+    return rows, report
 
 
 def inspect_source(gender, source, by_org, exact, preferred_url=None, deep_discovery=False):
@@ -2038,7 +2106,10 @@ def combine(gender, parsed):
             "date": date, "away_org_id": away, "home_org_id": home,
             "neutral": neutral, "status": "scheduled",
             "source_url": best["source_url"],
-            "official_schedule_sources": sorted({x["source_url"] for x in unique}),
+            "official_schedule_sources": sorted({
+                url for x in unique for url in (x["source_url"], x.get("site_source_url"))
+                if url
+            }),
             "verified_by_org_ids": owners,
             "source_kind": fixture_source_kind,
             "source_verification": (
@@ -2427,8 +2498,34 @@ def self_test_presto_ical_calendar():
     assert published[0]["venue"] == ""
     assert report["site_unverified_rows"] == [{
         "date": "2026-11-13", "member_org_ids": [76, 569],
-        "source_url": feed, "source_event_uid": "abc2@prestosports.com"
+        "source_url": feed, "source_event_uid": "abc2@prestosports.com",
+        "tipoff_as_posted": "6:30 PM ET",
     }]
+    print_url = feed.replace("?print=ical", "?print=1")
+    synthetic_print = (
+        '<table><tr class="event-row home" data-event-id="abc2"></tr>'
+        '<tr class="event-row neutral" data-event-id="othergame"></tr></table>')
+    updated, meta = correlate_presto_print_sites(
+        synthetic_print, "men", 76, print_url, published, report)
+    assert len(updated) == len(published) + 1 and not meta["site_unverified_rows"]
+    checked = updated[-1]
+    assert checked["home_org_id"] == 76 and checked["away_org_id"] == 569
+    assert checked["site_source_url"] == print_url and not checked["neutral"]
+    assert checked["tipoff_as_posted"] == "6:30 PM ET"
+    assert not {"away_score", "home_score"} & set(checked)
+    conflict = synthetic_print + '<div class="event-row neutral" data-event-id="abc2"></div>'
+    still_held, flags = correlate_presto_print_sites(
+        conflict, "men", 76, print_url, published, report)
+    assert still_held == published and flags["site_unverified_rows"]
+    try:
+        correlate_presto_print_sites(
+            synthetic_print, "men", 76, print_url.replace("www.bsubears.com", "example.com"),
+            published, report)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Unrelated print schedule trusted for exact Presto site")
+
     assert report["excluded_rows"]["opposite_sport_or_unlabeled"] == 1
     assert report["excluded_rows"]["preseason_or_cancelled"] == 2
     assert report["excluded_rows"]["not_own_team_game"] == 1
