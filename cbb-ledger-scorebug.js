@@ -69,7 +69,8 @@
     return '<div class="ledger26-status ledger26-status--pregame" data-phase="upcoming"><strong class="ledger26-pregame-empty">'+esc(g.suppressTipoffFallback?'NO FORECAST':(g.time||g.tipoff||'PREGAME'))+'</strong></div>';
   const team=f.team.trim(),percent=Math.round(f.probability*100);
   const spread=spreadLabel(f.margin);
-  const scores=Number.isFinite(f.projectedAwayScore)&&Number.isFinite(f.projectedHomeScore)&&
+  const pickEm=Number.isFinite(f.margin)&&!spread;
+  const scores=!pickEm&&Math.round(f.projectedAwayScore)!==Math.round(f.projectedHomeScore)&&Number.isFinite(f.projectedAwayScore)&&Number.isFinite(f.projectedHomeScore)&&
     f.projectedAwayScore>=0&&f.projectedHomeScore>=0;
   const awayScore=scores?Math.round(f.projectedAwayScore):null;
   const homeScore=scores?Math.round(f.projectedHomeScore):null;
@@ -81,7 +82,7 @@
   return '<div class="ledger26-status ledger26-status--pregame ledger26-status--compact" data-phase="upcoming" aria-label="'+esc(description)+'">'+
    '<div class="ledger26-pregame-inline ledger26-pregame-inline--prob">'+
     '<strong class="ledger26-pregame-prob">'+percent+'%</strong>'+
-    '<span class="ledger26-pregame-team" title="'+esc(team)+'">'+esc(percent===50?'EVEN':team)+'</span></div>'+
+    '<span class="ledger26-pregame-team" title="'+esc(team)+'">'+esc(pickEm?'PICK’EM':team)+'</span></div>'+
    (spread?'<div class="ledger26-pregame-inline ledger26-pregame-inline--margin">'+
     '<strong class="ledger26-pregame-edge">'+spread+'</strong>'+
     '<span class="ledger26-pregame-caption">'+(g.leanLedger?'spread':'RETRO SPREAD')+'</span></div>':'')+
@@ -861,13 +862,17 @@
    const watermark=validArt?'<span class="ledger26-ghost'+(/\b(?:UCF|Central Florida)\b/i.test(String(x.name||''))?' ledger26-ghost--ucf':'')+'" aria-hidden="true"><img src="'+esc(explicitArt)+'" alt="" loading="lazy" onload="window.SLTBasketballScorebug.cleanWatermark(this)"></span>':'';
 
    const spread=g.leanLedger&&side===favoriteSide?spreadLabel(favoriteMargin):'';
+   const cardMargin=phase==='upcoming'?g.forecast?.margin:historical?.showSpread===false?null:historical?.margin;
+   const pickEmChip=g.leanLedger&&side==='home'&&!disputedForecast(g)&&
+    Number.isFinite(cardMargin)&&!spreadLabel(cardMargin)?
+     '<span class="ledger26-favorite-spread" title="RETRO pregame pick’em">PICK’EM</span>':'';
    const spreadChip=spread?'<span class="ledger26-favorite-spread" title="RETRO pregame spread: '+esc(spread)+' points" aria-label="RETRO pregame spread '+esc(spread)+' points">'+spread+'</span>':'';
    const primary=color(x.color),ink=readableInk(primary,phase,outcome,g.solidTeamColors);
    const secondary=g.solidTeamColors?';--ledger26-secondary:'+color(x.secondaryColor||primary):'';
    const darkFill=ink==='#fffaf0'||ink==='#ffffff';
    return '<div class="ledger26-team ledger26-team--'+outcome+(darkFill?' ledger26-team--dark-fill':' ledger26-team--light-fill')+'" style="--ledger26-school:'+primary+';--ledger26-readable-ink:'+ink+secondary+'">'+watermark+
     crestMarkup+
-    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+netBadge+spreadChip+(phase==='upcoming'?'':conference)+'</strong>'+
+    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+netBadge+spreadChip+pickEmChip+(phase==='upcoming'?'':conference)+'</strong>'+
     '<small class="ledger26-record">'+esc(context)+
     ((phase==='upcoming'||g.leanLedger)&&side==='home'&&g.rivalry&&g.rivalry.name?
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
@@ -901,14 +906,15 @@
     (()=>{
       const favorite=historical.margin>0?g.home?.name:historical.margin<0?g.away?.name:'EVEN';
       const spread=Math.round(Math.abs(historical.margin)*2)/2;
-      const hasScores=Number.isFinite(historical.awayScore)&&Number.isFinite(historical.homeScore);
+      const hasScores=spread>0&&Number.isFinite(historical.awayScore)&&Number.isFinite(historical.homeScore)&&
+        Math.round(historical.awayScore)!==Math.round(historical.homeScore);
       const projection=hasScores?' · PROJECTED '+Math.round(historical.awayScore)+'–'+Math.round(historical.homeScore):'';
       const actual=phase==='final'&&(g.away?.score!=null&&g.home?.score!=null&&Number.isFinite(Number(g.away.score))&&Number.isFinite(Number(g.home.score)))?
         ' · ACTUAL '+Number(g.away.score)+'–'+Number(g.home.score):'';
       const p=historical.probability;
       const odds=(phase==='live'||g.leanLedger)&&Number.isFinite(p)&&p>=0&&p<=1?
         (p===0.5?'50% EACH':(p>0.5?g.home?.name:g.away?.name)+' '+Math.round(Math.max(p,1-p)*100)+'% WIN'):'';
-      const line=historical.showSpread===false?'':spread===0?'EVEN':String(favorite)+' −'+spread.toFixed(1);
+      const line=historical.showSpread===false?'':spread===0?'PICK’EM':String(favorite)+' −'+spread.toFixed(1);
       return '<div class="ledger26-retro-receipt" aria-label="Original pregame RETRO forecast"><strong>RETRO PREGAME</strong><span>'+
         esc([line,odds].filter(Boolean).join(' · '))+
         esc(line||odds?projection:projection.replace(/^ · /,''))+esc(actual)+'</span></div>';
