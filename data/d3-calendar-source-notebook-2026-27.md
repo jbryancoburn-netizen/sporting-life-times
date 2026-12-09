@@ -7,15 +7,16 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Measure | Men | Women |
 |---|---:|---:|
 | NCAA-listed teams | 406 | 415 |
-| University schedules | 362 | 382 |
-| Official conference calendars | 26 | 27 |
-| School and conference calendars unresolved | 18 | 6 |
+| University schedules | 374 | 382 |
+| Official conference calendars | 32 | 33 |
+| School and conference calendars unresolved | 0 | 0 |
 
 ## Men — verified calendar source URLs
 
 | School / NCAA ID | Verification | Working refresh source | Matched opponents |
 |---|---|---|---:|
 | Adrian College (4) | verified_university | [Exact verified URL](https://adrianbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
+| Albertus Magnus College (2798) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300749) | 16 |
 | Albion College (15) | verified_university | [Exact verified URL](https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Albright College (16) | verified_university | [Exact verified URL](https://www.albrightathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 22 |
 | Alfred State College (30170) | verified_university | [Exact verified URL](https://www.alfredstateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 9 |
@@ -27,6 +28,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Anderson University (Indiana) (939) | verified_university | [Exact verified URL](https://athletics.anderson.edu/sports/mbkb/2026-27/schedule?print=ical) | 8 |
 | Arcadia University (966) | verified_university | [Exact verified URL](https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Asbury University (30243) | verified_university | [Exact verified URL](https://www.asburyeagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 12 |
+| Augsburg University (38) | verified_university | [Exact verified URL](https://athletics.augsburg.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Augustana College (Illinois) (40) | verified_university | [Exact verified URL](https://www.athletics.augustana.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Aurora University (42) | verified_university | [Exact verified URL](https://athletics.aurora.edu/sports/mens-basketball/schedule/2026-2027?grid=true) | 17 |
 | Austin College (953) | verified_university | [Exact verified URL](https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical) | 8 |
@@ -46,6 +48,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Bethany College (West Virginia) (59) | verified_university | [Exact verified URL](https://bethanybison.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Bethany Lutheran College (30038) | verified_university | [Exact verified URL](https://www.blcvikings.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Bethel University (Minnesota) (60) | verified_university | [Exact verified URL](https://athletics.bethel.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
+| Blackburn College (64) | verified_conference | [Exact verified URL](https://sliac.org/schedule.aspx?schedule=2030) | 16 |
 | Bluffton University (987) | verified_conference | [Exact verified URL](https://heartlandconf.org/schedule.aspx?schedule=4398) | 25 |
 | Bowdoin College (69) | verified_university | [Exact verified URL](https://athletics.bowdoin.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Brandeis University (73) | verified_university | [Exact verified URL](https://www.brandeisjudges.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
@@ -58,8 +61,9 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Cairn University (1305) | verified_university | [Exact verified URL](https://www.cairnhighlanders.com/sports/mens-basketball/schedule?grid=true) | 16 |
 | California Institute of Technology (89) | verified_university | [Exact verified URL](https://www.gocaltech.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | California Lutheran University (105) | verified_university | [Exact verified URL](https://www.clusports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
+| Calvin University (114) | verified_university | [Exact verified URL](https://calvinknights.com/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
 | Capital University (117) | verified_university | [Exact verified URL](https://athletics.capital.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
-| Carleton College (118) | verified_conference | [Exact verified URL](https://miacathletics.com/schedule.aspx?schedule=3661) | 14 |
+| Carleton College (118) | verified_university | [Exact verified URL](https://athletics.carleton.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Carlow University (30253) | verified_university (FIRST-PARTY EVENT ARCHIVE; FULL SCHEDULE NOT CERTIFIED) | [Exact verified URL](https://www.carlow.edu/events/tag/mens-basketball/) | 19 |
 | Carnegie Mellon University (119) | verified_conference | [Exact verified URL](https://uaasports.info/schedule.aspx?schedule=1162) | 24 |
 | Carroll University (Wisconsin) (120) | verified_university | [Exact verified URL](https://www.gopios.com/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
@@ -79,6 +83,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Coe College (150) | verified_university | [Exact verified URL](https://www.kohawkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Colby College (151) | verified_university | [Exact verified URL](https://colbyathletics.com/sports/mens-basketball/schedule?grid=true) | 20 |
 | Colby-Sawyer College (152) | verified_university | [Exact verified URL](https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
+| Colorado College (154) | verified_university | [Exact verified URL](https://www.cctigers.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 12 |
 | Concordia College, Moorhead (161) | verified_conference | [Exact verified URL](https://miacathletics.com/schedule.aspx?schedule=3665) | 15 |
 | Concordia University Chicago (160) | verified_university | [Exact verified URL](https://www.cucougars.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Concordia University Texas (24400) | verified_university | [Exact verified URL](https://athletics.concordia.edu/sports/mens-basketball/schedule?grid=true) | 20 |
@@ -103,7 +108,10 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Eastern University (8968) | verified_university | [Exact verified URL](https://www.goeasterneagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Edgewood University (1066) | verified_university | [Exact verified URL](https://www.edgewoodeagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | Elizabethtown College (211) | verified_university | [Exact verified URL](https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 24 |
+| Elmhurst University (212) | verified_university | [Exact verified URL](https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Elmira College (213) | verified_university | [Exact verified URL](https://athletics.elmira.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
+| Elms College (532) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300753) | 16 |
+| Emerson College (214) | verified_university | [Exact verified URL](https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Emmanuel College (Massachusetts) (215) | verified_university | [Exact verified URL](https://www.goecsaints.com/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
 | Emory University (217) | verified_university | [Exact verified URL](https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Endicott College (8981) | verified_conference | [Exact verified URL](https://cnesports.org/schedule.aspx?schedule=4110) | 18 |
@@ -117,6 +125,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Franklin College (2694) | verified_university | [Exact verified URL](https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Gallaudet University (245) | verified_university | [Exact verified URL](https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Geneva College (30084) | verified_university | [Exact verified URL](https://athletics.geneva.edu/sports/mens-basketball/schedule?grid=true) | 20 |
+| George Fox University (1094) | verified_university | [Exact verified URL](https://athletics.georgefox.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Gettysburg College (258) | verified_university | [Exact verified URL](https://www.gettysburgsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Gordon College (1099) | verified_university | [Exact verified URL](https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true) | 17 |
 | Goucher College (1467) | verified_conference | [Exact verified URL](https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf) | 18 |
@@ -167,8 +176,10 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Knox College (337) | verified_university | [Exact verified URL](https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | La Roche University (1163) | verified_university | [Exact verified URL](https://larochesports.com/sports/mbkb/2026-27/schedule?print=ical) | 10 |
 | LaGrange College (1162) | verified_university | [Exact verified URL](https://www.lagrangepanthers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
+| Lake Forest College (344) | verified_university | [Exact verified URL](https://www.goforesters.com/sports/mens-basketball/schedule?grid=true) | 22 |
 | Lakeland University (1164) | verified_university | [Exact verified URL](https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Lancaster Bible College (30085) | verified_university | [Exact verified URL](https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true) | 16 |
+| Lasell University (8486) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300755) | 16 |
 | Lawrence University (348) | verified_conference | [Exact verified URL](https://midwestconference.org/schedule.aspx?schedule=4005) | 21 |
 | LeTourneau University (8490) | verified_university | [Exact verified URL](https://www.letuathletics.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | Lebanon Valley College (351) | verified_university | [Exact verified URL](https://www.godutchmen.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
@@ -205,6 +216,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Milwaukee School of Engineering (20220) | verified_university | [Exact verified URL](https://go-raiders.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Misericordia University (16142) | verified_university | [Exact verified URL](https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true) | 17 |
 | Mississippi University for Women (431) | verified_university | [Exact verified URL](https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
+| Mitchell College (30042) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300756) | 16 |
 | Monmouth College (Illinois) (438) | verified_university | [Exact verified URL](https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
 | Montclair State University (442) | verified_university | [Exact verified URL](https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 14 |
 | Moravian University (443) | verified_conference | [Exact verified URL](https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf) | 18 |
@@ -216,6 +228,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Nazareth University (461) | verified_university | [Exact verified URL](https://www.nazathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Nebraska Wesleyan University (462) | verified_university | [Exact verified URL](https://www.nwusports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Neumann University (1254) | verified_university | [Exact verified URL](https://www.neumannathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 21 |
+| New England College (467) | verified_university | [Exact verified URL](https://athletics.nec.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | New York University (479) | verified_university | [Exact verified URL](https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Nichols College (484) | verified_university | [Exact verified URL](https://www.nicholsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | North Carolina Wesleyan University (491) | verified_university | [Exact verified URL](https://ncwsports.com/sports/mens-basketball/schedule?grid=true) | 20 |
@@ -251,12 +264,14 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Randolph College (566) | verified_university | [Exact verified URL](https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 22 |
 | Randolph-Macon College (565) | verified_university | [Exact verified URL](https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 23 |
 | Regent University (30264) | verified_university | [Exact verified URL](https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true) | 20 |
+| Regis College (Massachusetts) (569) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300759) | 16 |
 | Rensselaer Polytechnic Institute (570) | verified_university | [Exact verified URL](https://www.rpiathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Rhode Island College (571) | verified_university | [Exact verified URL](https://www.goanchormen.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Rhodes College (573) | verified_university | [Exact verified URL](https://www.rhodeslynx.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | Ripon College (577) | verified_university | [Exact verified URL](https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Rivier University (18422) | verified_university | [Exact verified URL](https://www.rivierathletics.com/sports/mens-basketball/schedule?grid=true) | 16 |
 | Roanoke College (578) | verified_university | [Exact verified URL](https://maroons.roanoke.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
+| Rochester Institute of Technology (580) | verified_university | [Exact verified URL](https://www.ritathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Rockford University (582) | verified_university | [Exact verified URL](https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Roger Williams University (583) | verified_university | [Exact verified URL](https://www.rwuhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Rose-Hulman Institute of Technology (585) | verified_university | [Exact verified URL](https://athletics.rose-hulman.edu/sports/mens-basketball/schedule?grid=true) | 23 |
@@ -266,6 +281,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Rutgers, The State Univ. of New Jersey, Newark (589) | verified_university | [Exact verified URL](https://www.rutgersnewarkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
 | Saint Elizabeth University (9684) | verified_university | [Exact verified URL](https://seueagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Saint Francis University (600) | verified_university | [Exact verified URL](https://www.sfuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
+| Saint John's University (Minnesota) (602) | verified_university | [Exact verified URL](https://www.gojohnnies.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 19 |
 | Saint Joseph's College (Maine) (605) | verified_university | [Exact verified URL](https://www.gomonks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Saint Mary's University of Minnesota (612) | verified_university | [Exact verified URL](https://www.saintmaryssports.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 17 |
 | Saint Vincent College (30064) | verified_university | [Exact verified URL](https://athletics.stvincent.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
@@ -348,6 +364,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | University of Puget Sound (557) | verified_university | [Exact verified URL](https://www.loggerathletics.com/sports/mbball/schedule?grid=true) | 21 |
 | University of Redlands (567) | verified_university | [Exact verified URL](https://www.goredlands.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | University of Rochester (581) | verified_university | [Exact verified URL](https://uofrathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
+| University of Saint Joseph (Connecticut) (8687) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300762) | 16 |
 | University of Scranton (633) | verified_university | [Exact verified URL](https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | University of Southern Maine (662) | verified_university | [Exact verified URL](https://www.southernmainehuskies.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | University of St. Thomas (Texas) (2810) | verified_university | [Exact verified URL](https://www.ustcelts.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
@@ -364,6 +381,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | University of the South (652) | verified_university | [Exact verified URL](https://sewaneetigers.com/sports/mens-basketball/schedule?grid=true) | 18 |
 | Ursinus College (730) | verified_university | [Exact verified URL](https://www.ursinusathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Utica University (733) | verified_university | [Exact verified URL](https://www.uticapioneers.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 17 |
+| Vassar College (737) | verified_university | [Exact verified URL](https://www.vassarathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Vermont State University Castleton (123) | verified_university | [Exact verified URL](https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Vermont State University Lyndon (30065) | verified_university | [Exact verified URL](https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | Vermont State University-Johnson (324) | verified_university | [Exact verified URL](https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical) | 5 |
@@ -408,24 +426,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
-| Albertus Magnus College (2798) | [NCAA athletics](https://www.albertusfalcons.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 7 |
-| Augsburg University (38) | [NCAA athletics](https://athletics.augsburg.edu) | unsupported_calendar_or_opponent_format; Add a source-specific parser only after checking dates/opponents/home-away manually; 9 URLs checked | 6 |
-| Blackburn College (64) | [NCAA athletics](https://blackburnbeavers.com) | calendar_path_unavailable; Find school's current official athletics website and season-specific schedule path; 9 URLs checked | 5 |
-| Calvin University (114) | [NCAA athletics](https://calvinknights.com) | temporary_network_failure; Retry prior official published schedule without deleting verified entries; 1 URLs checked | 1 |
-| Colorado College (154) | [NCAA athletics](https://www.cctigers.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 11 |
-| Elmhurst University (212) | [NCAA athletics](https://elmhurstbluejays.com/) | unsupported_calendar_or_opponent_format; Add a source-specific parser only after checking dates/opponents/home-away manually; 9 URLs checked | 9 |
-| Elms College (532) | [NCAA athletics](https://ecblazers.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 6 |
-| Emerson College (214) | [NCAA athletics](https://www.emersonlions.com) | unsupported_calendar_or_opponent_format; Add a source-specific parser only after checking dates/opponents/home-away manually; 9 URLs checked | 8 |
-| George Fox University (1094) | [NCAA athletics](https://www.gfubruins.com) | calendar_path_unavailable; Find school's current official athletics website and season-specific schedule path; 9 URLs checked | 7 |
-| Lake Forest College (344) | [NCAA athletics](https://www.goforesters.com) | unsupported_calendar_or_opponent_format; Add a source-specific parser only after checking dates/opponents/home-away manually; 9 URLs checked | 3 |
-| Lasell University (8486) | [NCAA athletics](https://laserpride.lasell.edu) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 8 |
-| Mitchell College (30042) | [NCAA athletics](https://www.mitchellathletics.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 8 |
-| New England College (467) | [NCAA athletics](https://athletics.nec.edu/) | unsupported_calendar_or_opponent_format; Add a source-specific parser only after checking dates/opponents/home-away manually; 9 URLs checked | 0 |
-| Regis College (Massachusetts) (569) | [NCAA athletics](https://www.goregispride.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 6 |
-| Rochester Institute of Technology (580) | [NCAA athletics](https://www.ritathletics.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 0 |
-| Saint John's University (Minnesota) (602) | [NCAA athletics](https://www.gojohnnies.com) | gender_or_sport_ambiguous; Locate an official school or conference 2026-27 calendar; 9 URLs checked | 0 |
-| University of Saint Joseph (Connecticut) (8687) | [NCAA athletics](https://www.usjbluejays.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 6 |
-| Vassar College (737) | [NCAA athletics](https://www.vassarathletics.com/) | unsupported_calendar_or_opponent_format; Add a source-specific parser only after checking dates/opponents/home-away manually; 9 URLs checked | 10 |
 
 ## Women — verified calendar source URLs
 
@@ -433,6 +433,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 |---|---|---|---:|
 | Adrian College (4) | verified_university | [Exact verified URL](https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Agnes Scott College (11324) | verified_university | [Exact verified URL](https://www.ascscotties.com/sports/womens-basketball/schedule?grid=true) | 10 |
+| Albertus Magnus College (2798) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305) | 16 |
 | Albion College (15) | verified_university | [Exact verified URL](https://www.gobrits.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Albright College (16) | verified_university | [Exact verified URL](https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 22 |
 | Alfred State College (30170) | verified_university | [Exact verified URL](https://www.alfredstateathletics.com/sports/womens-basketball/schedule?grid=true) | 11 |
@@ -530,6 +531,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Elizabethtown College (211) | verified_university | [Exact verified URL](https://www.etownbluejays.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 24 |
 | Elmhurst University (212) | verified_university | [Exact verified URL](https://elmhurstbluejays.com/sports/womens-basketball/schedule/2026-27?grid=true) | 14 |
 | Elmira College (213) | verified_university | [Exact verified URL](https://athletics.elmira.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 19 |
+| Elms College (532) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309) | 16 |
 | Emerson College (214) | verified_university | [Exact verified URL](https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true) | 21 |
 | Emmanuel College (Massachusetts) (215) | verified_university | [Exact verified URL](https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true) | 24 |
 | Emory University (217) | verified_university | [Exact verified URL](https://www.emoryathletics.com/sports/womens-basketball/schedule?grid=true) | 17 |
@@ -598,6 +600,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Lake Forest College (344) | verified_university | [Exact verified URL](https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true) | 20 |
 | Lakeland University (1164) | verified_university | [Exact verified URL](https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true) | 14 |
 | Lancaster Bible College (30085) | verified_university | [Exact verified URL](https://www.lbcchargers.com/sports/womens-basketball/schedule?grid=true) | 18 |
+| Lasell University (8486) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311) | 16 |
 | Lawrence University (348) | verified_university | [Exact verified URL](https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true) | 21 |
 | LeTourneau University (8490) | verified_university | [Exact verified URL](https://www.letuathletics.com/sports/womens-basketball/schedule?grid=true) | 19 |
 | Lebanon Valley College (351) | verified_university | [Exact verified URL](https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
@@ -635,6 +638,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Milwaukee School of Engineering (20220) | verified_university | [Exact verified URL](https://go-raiders.com/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Misericordia University (16142) | verified_university | [Exact verified URL](https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true) | 17 |
 | Mississippi University for Women (431) | verified_university | [Exact verified URL](https://www.owlsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 14 |
+| Mitchell College (30042) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312) | 16 |
 | Monmouth College (Illinois) (438) | verified_university | [Exact verified URL](https://monmouthscots.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Montclair State University (442) | verified_university | [Exact verified URL](https://www.montclairathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 16 |
 | Moravian University (443) | verified_conference | [Exact verified URL](https://landmarkconference.org/schedule.aspx?schedule=2618) | 12 |
@@ -683,6 +687,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Randolph College (566) | verified_university | [Exact verified URL](https://www.randolphwildcats.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 19 |
 | Randolph-Macon College (565) | verified_university | [Exact verified URL](https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 22 |
 | Regent University (30264) | verified_university | [Exact verified URL](https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true) | 18 |
+| Regis College (Massachusetts) (569) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315) | 16 |
 | Rensselaer Polytechnic Institute (570) | verified_university | [Exact verified URL](https://www.rpiathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |
 | Rhode Island College (571) | verified_university | [Exact verified URL](https://www.goanchormen.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Rhodes College (573) | verified_university | [Exact verified URL](https://www.rhodeslynx.com/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
@@ -784,6 +789,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | University of Puget Sound (557) | verified_university | [Exact verified URL](https://www.loggerathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 20 |
 | University of Redlands (567) | verified_university | [Exact verified URL](https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
 | University of Rochester (581) | verified_university | [Exact verified URL](https://uofrathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
+| University of Saint Joseph (Connecticut) (8687) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318) | 16 |
 | University of Scranton (633) | verified_university | [Exact verified URL](https://athletics.scranton.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
 | University of Southern Maine (662) | verified_university | [Exact verified URL](https://www.southernmainehuskies.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 21 |
 | University of St. Thomas (Texas) (2810) | verified_university | [Exact verified URL](https://www.ustcelts.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
@@ -800,7 +806,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | University of the South (652) | verified_university | [Exact verified URL](https://sewaneetigers.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
 | Ursinus College (730) | verified_university | [Exact verified URL](https://www.ursinusathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
 | Utica University (733) | verified_university | [Exact verified URL](https://www.uticapioneers.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 17 |
-| Vassar College (737) | verified_university | [Exact verified URL](https://www.vassarathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 17 |
+| Vassar College (737) | verified_university | [Exact verified URL](https://www.vassarathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Vermont State University Castleton (123) | verified_university | [Exact verified URL](https://www.castletonsports.com/sports/womens-basketball/schedule?grid=true) | 22 |
 | Vermont State University Lyndon (30065) | verified_university | [Exact verified URL](https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true) | 22 |
 | Vermont State University-Johnson (324) | verified_university | [Exact verified URL](https://vtsubadgers.com/sports/wbkb/2026-27/schedule?print=ical) | 4 |
@@ -845,12 +851,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
-| Albertus Magnus College (2798) | [NCAA athletics](https://www.albertusfalcons.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 9 |
-| Elms College (532) | [NCAA athletics](https://ecblazers.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 9 |
-| Lasell University (8486) | [NCAA athletics](https://laserpride.lasell.edu) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 7 |
-| Mitchell College (30042) | [NCAA athletics](https://www.mitchellathletics.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 6 |
-| Regis College (Massachusetts) (569) | [NCAA athletics](https://www.goregispride.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 7 |
-| University of Saint Joseph (Connecticut) (8687) | [NCAA athletics](https://www.usjbluejays.com) | season_heading_not_verified; Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar; 9 URLs checked | 6 |
 
 ## Ongoing refresh procedure
 
