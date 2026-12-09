@@ -68,3 +68,43 @@ class SchoolBoxscore(unittest.TestCase):
         self.assertIsNotNone(parse_school_boxscore(html,g,proof,"men"))
         self.assertIsNone(parse_school_boxscore(html,g,{**proof,"local_tipoff":"17:00"},"men"))
         self.assertIsNone(parse_school_boxscore(html,g,{**proof,"time_source":""},"men"))
+
+    def test_reviewed_totals_reconcile_official_play_log_without_attributing_missing_basket(self):
+        def period(events, scores):
+            rows=[]
+            for side,label in events:
+                scores[side]+=1 if label=="FT" else 3 if label=="3PTR" else 2
+                play=f"GOOD {label} by PLAYER"
+                cells=["10:10",play if side==0 else "",scores[0],"",scores[1],
+                       play if side==1 else "","","",""]
+                rows.append("<tr>"+"".join(f"<td>{cell}</td>" for cell in cells)+"</tr>")
+            return '<table class="play-by-play"><tbody>'+"".join(rows)+"</tbody></table>"
+
+        def team(name, prior_points):
+            # Remove extra attempts from the shared fixture: the event log below
+            # has 2/2 FG, 1/1 from three, 4/4 at the line before the omitted dunk.
+            return side(name,prior_points,"2-2").replace("1-3","1-1").replace("4-5","4-4")
+
+        scores=[0,0]
+        first=period([(s,p) for s in (0,1) for p in ("3PTR","LAYUP","FT")],scores)
+        second=period([(s,"FT") for s in (0,1) for _ in range(3)]+[(1,"DUNK")],scores)
+        html=('<title>Men\'s Basketball vs Away on 11/18/2026 - Box Score - School Athletics</title>'
+              +'<section id="box-score">'+team("Away School",9)
+              +team("Home School",9).replace("<caption>Home School 9","<caption>Home School 11")
+              +'</section><section id="play-by-play">'+first+second+'</section>')
+        game={"id":"1","date":"2026-11-18","away":"a","home":"h","away_score":9,"home_score":11}
+        review={**game,"side":"home","original":{"fgm":2,"fga":2,"points":9},
+                "corrected":{"fgm":3,"fga":3,"points":11},
+                "corroborating_scorebook":"https://visitor.example/scorebook.pdf"}
+        source={"away_name":"Away School","home_name":"Home School","url":"https://school.example/boxscore"}
+        self.assertIsNone(parse_school_boxscore(html,game,source,"men"))
+        source["reviewed_shooting"]=review
+        box=parse_school_boxscore(html,game,source,"men")
+        self.assertEqual((box["home_stats"]["fgm"],box["home_stats"]["fga"],box["home_stats"]["points"]),(3,3,11))
+        self.assertEqual(box["home_players"],[])
+        self.assertEqual(sum(p["points"] for p in box["away_players"]),9)
+        self.assertEqual(box["boxscore_support_url"],review["corroborating_scorebook"])
+        for game_change in ({"id":"another"},{"date":"2026-11-19"},{"home":"other"},{"home_score":9}):
+            self.assertIsNone(parse_school_boxscore(html,{**game,**game_change},source,"men"))
+        self.assertIsNone(parse_school_boxscore(html.replace("GOOD DUNK","MISS DUNK"),game,source,"men"))
+        self.assertIsNone(parse_school_boxscore(html.replace("GOOD DUNK","GOOD 3PTR"),game,source,"men"))
