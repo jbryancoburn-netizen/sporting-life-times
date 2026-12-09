@@ -124,7 +124,8 @@
   if (page === 'college-basketball.html' && /^(teams|wbb-teams)$/.test(anchor)) {
     document.body.classList.add('cbb-directory-view');
   }
-  const header = element('div', '', 'cbb-site-header');
+  const isLedger = division === 1 && page === 'ncaam-slate.html';
+  const header = element('div', '', 'cbb-site-header' + (isLedger ? ' cbb-site-header--ledger' : ''));
   const mast = element('div', '', 'cbb-site-mast');
   const brand = link('Sporting Life & Times', 'college-basketball.html?gender=' + gender);
   brand.className = 'cbb-site-brand';
@@ -163,7 +164,7 @@
     if (!current[label]) continue;
     const item = link(displayLabel(label), current[label]);
     if (section === label) item.setAttribute('aria-current', 'location');
-    if (['Scores', 'Teams', 'Rankings'].includes(label) || (page === 'ncaam-slate.html' && label === 'Conferences')) item.classList.add('cbb-site-mobile-link');
+    if (['Scores', 'Teams', 'Rankings'].includes(label) || (isLedger && label === 'Conferences')) item.classList.add('cbb-site-mobile-link');
     nav.append(item);
   }
   if (current['Peegs Champions League']) {
@@ -197,17 +198,30 @@
         localStorage.setItem(storageKey, JSON.stringify(visits));
       }
     } catch { /* Default links still work with storage disabled. */ }
-    if (page === 'ncaam-slate.html') {
+    if (isLedger) {
       const shortcuts = element('nav', '', 'cbb-ledger-shortcuts');
       shortcuts.setAttribute('aria-label', 'Daily Ledger shortcuts');
       const fixed = ['NCAA NET', 'Forecast Ledger', 'Conference championship projections'];
-      for (const label of fixed) shortcuts.append(link(label, current[label]));
       const frequent = labels.filter(label => !fixed.includes(label) && Number(visits[label]) > 0)
         .sort((a, b) => Number(visits[b]) - Number(visits[a])).slice(0, 3);
-      if (frequent.length) {
-        shortcuts.append(element('span', 'Most visited', 'cbb-ledger-frequent-label'));
-        for (const label of frequent) shortcuts.append(link(label, current[label]));
-      }
+      const group = (title, slug, items) => {
+        const part = element('div', '', 'cbb-ledger-link-group cbb-ledger-link-group--' + slug);
+        part.setAttribute('role', 'group');
+        part.setAttribute('aria-label', title);
+        const caption = element('span', title, 'cbb-ledger-link-caption');
+        caption.setAttribute('aria-hidden', 'true');
+        const links = element('div', '', 'cbb-ledger-link-list');
+        for (const label of items) {
+          const compact = label === 'Conference championship projections' ? 'Conference projections' : label;
+          const item = link(compact, current[label]);
+          if (compact !== label) item.setAttribute('aria-label', label);
+          links.append(item);
+        }
+        part.append(caption, links);
+        return part;
+      };
+      shortcuts.append(group('Quick links', 'quick', fixed));
+      if (frequent.length) shortcuts.append(group('Most visited', 'frequent', frequent));
       header.append(shortcuts);
     }
   }
