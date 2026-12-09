@@ -436,6 +436,9 @@ def audit_one(gender: str, data_dir: Path) -> tuple[dict, list[str]]:
     source_categories = Counter()
     dates = set()
     warnings = []
+    overdue_fixtures = []
+    unclassified_same_conference = Counter()
+    snapshot_day = str(data.get("as_of") or "")[:10]
     for game in games:
         gid = str(game.get("id", ""))
         if not gid or gid in game_ids:
@@ -466,6 +469,13 @@ def audit_one(gender: str, data_dir: Path) -> tuple[dict, list[str]]:
         if not game.get("source_url"):
             missing_source += 1
         source_categories[str(game.get("source", "unknown"))] += 1
+        if game.get("elo_eligible") and not game.get("exhibition"):
+            if game.get("status") == "scheduled" and snapshot_day and when.isoformat() < snapshot_day:
+                overdue_fixtures.append({"id": gid, "date": when.isoformat(), "away": away, "home": home})
+            conference = by_team[home].get("conference")
+            if (conference and conference == by_team[away].get("conference") and not game.get("neutral")
+                    and not game.get("tournament") and game.get("conference_game") is None):
+                unclassified_same_conference[conference] += 1
         if game.get("status") != "final":
             continue
         scores = (game.get("away_score"), game.get("home_score"))
@@ -579,6 +589,8 @@ def audit_one(gender: str, data_dir: Path) -> tuple[dict, list[str]]:
         "teams": len(teams),
         "games": len(games),
         "verified_elo_finals": finals,
+        "overdue_eligible_fixtures": overdue_fixtures,
+        "same_conference_matchups_without_classification": dict(sorted(unclassified_same_conference.items())),
         "dated_game_days": len(dates),
         "no_venue": missing_venue,
         "no_network": missing_network,
