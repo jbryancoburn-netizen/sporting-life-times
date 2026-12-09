@@ -2,7 +2,7 @@ name: Morning Division I Bracket Watch verification
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '30 4 * * *'
       timezone: 'America/New_York'
 permissions:
   contents: read
