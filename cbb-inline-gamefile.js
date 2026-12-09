@@ -321,7 +321,42 @@
    const graph=global.SLTCourt?.gameFlow?.(plays,courtGame(g,women),playAttributor(raw,g))||'';
    return graph||missing('A scoring graph will appear when the source provides a consistent sequence of play-by-play scores.');
  }
- function retroModelExplanation(explanation,g){
+ // Athletics feeds can use off-brand hues. These two exact ESPN identities
+ // have explicitly verified university primary colors:
+ // https://trademarks.wsu.edu/university-marks/
+ // https://www.weber.edu/brand/colors.html
+ const verifiedChartPrimary=Object.freeze({'265':'#981e32','2692':'#492365'});
+ function chartSchoolColors(g,raw){
+   const hex=v=>{
+     const h=typeof v==='string'&&/^#?[a-f\d]{6}$/i.test(v)?v.replace(/^#/,'').toLowerCase():'';
+     return h?'#'+h:null;
+   };
+   const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+   const lum=c=>rgb(c).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)
+     .reduce((a,x,i)=>a+x*[.2126,.7152,.0722][i],0);
+   const visible=c=>c&&(lum('#f6f9fc')+.05)/(lum(c)+.05)>=3;
+   const dist=(a,b)=>Math.hypot(...rgb(a).map((x,i)=>x-rgb(b)[i]));
+   const sides=['away','home'];
+   const competitors=raw?.header?.competitions?.[0]?.competitors;
+   const candidates=sides.map(side=>{
+     const id=String(g[side]?.id??'');
+     const colors=g.retroMatchup?.[side]?.colors;
+     const source=Array.isArray(competitors)?competitors.find(
+       x=>x.homeAway===side&&String(x.team?.id??'')===id)?.team:null;
+     return [verifiedChartPrimary[id],colors?.primary,g[side]?.color,source?.color,
+       colors?.secondary,g[side]?.alternateColor,source?.alternateColor].map(hex).filter(Boolean);
+   });
+   const neutral='#4b5563';
+   const choice=candidates.map(set=>set.find(visible)||set[0]||neutral);
+   if(dist(...choice)<70){
+     for(const i of [1,0]){
+       const other=1-i, alternate=candidates[i].find(c=>visible(c)&&dist(c,choice[other])>=70);
+       if(alternate){choice[i]=alternate;break;}
+     }
+   }
+   return Object.fromEntries(sides.map((side,i)=>[side,{color:choice[i],outline:!visible(choice[i])}]));
+ }
+ function retroModelExplanation(explanation,g,raw){
    if(!explanation)return '';
    if(explanation.state!=='verified')
      return explanation.reason?'<p class="slt-gf-source" data-retro-model-breakdown="unavailable">'+esc(explanation.reason)+'</p>':'';
@@ -333,6 +368,9 @@
    const tile=(label,value,detail='')=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong>'+
      (detail?'<small>'+esc(detail)+'</small>':'')+'</div>';
    const home=name(g.home), away=name(g.away);
+   const teams=chartSchoolColors(g,raw);
+   const key=(side,label)=>'<span class="slt-gf-odds-key slt-gf-odds-key-'+side+'">'+
+     '<i aria-hidden="true"'+(teams[side].outline?' class="slt-gf-odds-light"':'')+'></i>'+esc(label)+'</span>';
    const points=Array.isArray(timeline)?timeline.filter(p=>Number.isFinite(p?.pos)&&p.pos>=0&&
      Number.isFinite(p.home)&&p.home>=0&&p.home<=100&&Number.isFinite(p.away)&&p.away>=0&&p.away<=100):[];
    const first=points[0], last=points.at(-1), span=last&&first?last.pos-first.pos:0;
@@ -340,14 +378,17 @@
      const x=(32+376*(point.pos-first.pos)/span).toFixed(2),y=(114-.99*point[side]).toFixed(2);
      return i?'H'+x+'V'+y:'M'+x+' '+y;
    }).join(' ');
-   const chart=points.length>1&&span>0?'<figure class="slt-gf-odds-chart"><figcaption><strong>Win probability by play</strong>'+
-     '<span class="slt-gf-odds-key"><i></i>'+esc(away)+'</span><span class="slt-gf-odds-key"><i></i>'+esc(home)+'</span></figcaption>'+
+   const line=side=>(teams[side].outline?'<path class="slt-gf-odds-underlay slt-gf-odds-underlay-'+side+'" d="'+curve(side)+'"/>':'')+
+     '<path class="slt-gf-odds-'+side+'" d="'+curve(side)+'"/>';
+   const chart=points.length>1&&span>0?'<figure class="slt-gf-odds-chart" style="--slt-odds-away:'+teams.away.color+
+     ';--slt-odds-home:'+teams.home.color+'"><figcaption><strong>Win probability by play</strong>'+
+     key('away',away)+key('home',home)+'</figcaption>'+
      '<svg viewBox="0 0 420 138" role="img" aria-label="'+esc('Win probability from '+
        [first.periodLabel,first.clock].filter(Boolean).join(' ')+' to '+[last.periodLabel,last.clock].filter(Boolean).join(' ')+
        '. '+away+' '+probability(last.away)+' and '+home+' '+probability(last.home)+' at the last plotted play.')+'">'+
        '<path class="slt-gf-odds-grid" d="M32 15H408 M32 64.5H408 M32 114H408"/>'+
        '<text x="1" y="18">100%</text><text x="7" y="67.5">50%</text><text x="13" y="117">0%</text>'+
-       '<path class="slt-gf-odds-away" d="'+curve('away')+'"/><path class="slt-gf-odds-home" d="'+curve('home')+'"/>'+
+       line('away')+line('home')+
        '<text x="32" y="131">'+esc([first.periodLabel,first.clock].filter(Boolean).join(' · '))+'</text>'+
        '<text x="408" y="131" text-anchor="end">'+esc([last.periodLabel,last.clock].filter(Boolean).join(' · '))+'</text></svg>'+
      '<p class="slt-gf-source">Game clock. Past plays only include possession when verified.'+
@@ -408,7 +449,7 @@
        pills.map(txt=>'<span>'+txt+'</span>').join('')+'</div>':'';
    }).join('');
    return wrap((asOf?'<p class="slt-gf-source">'+(state.state==='ended'?'Final':'Reported through')+' '+esc(asOf)+'</p>':'')+
-    retroModelExplanation(state.explanation,g)+
+    retroModelExplanation(state.explanation,g,raw)+
     (context.length?'<ul class="slt-gf-audit-plays">'+context.map(txt=>'<li>'+esc(txt)+'</li>').join('')+'</ul>':'')+
     rows+(state.explanation?.state==='verified'?'':'<p class="slt-gf-source">The audit describes what was reported. RETRO Live still weights score, time left and confirmed possession; runs and fouls aren’t added as separate weights.</p>'));
  }

@@ -54,3 +54,36 @@ test('the breakdown makes missing prior and possession explicit and does not for
  for(const text of ['No saved prior','Possession unconfirmed','Unknown','Last model estimate','81.7%'])assert.ok(html.includes(text),text);
  assert.doesNotMatch(html,/win probability by play|100\.0%/i);
 });
+function withOddsChart(g, raw=null, key='chart-colors'){
+ global.SLTRetroLiveAudit={audit:()=>({state:'current',explanation:{state:'verified',focus:'home',
+   timeline:[{pos:0,periodLabel:'H1',clock:'20:00',home:55,away:45},
+     {pos:200,periodLabel:'H1',clock:'16:40',home:61,away:39}]}})};
+ return gf.renderHTML(g,raw,null,false,key);
+}
+test('Washington State and Weber State use verified crimson and purple, not generic colors or an off-brand feed',()=>{
+ const html=withOddsChart({...game,away:{id:'265',name:'Washington St.',score:58},
+   home:{id:'2692',name:'Weber St.',score:70},retroMatchup:{
+   away:{colors:{primary:'#a60f2d',secondary:'#4d4d4d'}},
+   home:{colors:{primary:'#18005a',secondary:'#62548a'}}}});
+ assert.match(html,/--slt-odds-away:#981e32;--slt-odds-home:#492365/);
+ assert.match(html,/slt-gf-odds-key-away"><i aria-hidden="true"><\/i>Washington St\./);
+ assert.match(html,/slt-gf-odds-key-home"><i aria-hidden="true"><\/i>Weber St\./);
+});
+test('near-matching team colors can use a legible school alternate while pale colors keep a dark outline',()=>{
+ const html=withOddsChart({...game,retroMatchup:{
+  away:{colors:{primary:'#60253a'}},home:{colors:{primary:'#632338',secondary:'#224975'}}}});
+ assert.match(html,/--slt-odds-away:#60253a;--slt-odds-home:#224975/);
+ const pale=withOddsChart({...game,retroMatchup:{
+  away:{colors:{primary:'#ffffff'}},home:{colors:{primary:'#23419b'}}}});
+ assert.match(pale,/--slt-odds-away:#ffffff;--slt-odds-home:#23419b/);
+ assert.match(pale,/slt-gf-odds-underlay-away/);
+ assert.doesNotMatch(pale,/slt-gf-odds-underlay-home/);
+});
+test('unknown schools use neutral ink; only safe hex colors from an identity-matched feed can reach the chart',()=>{
+ const html=withOddsChart({...game,retroMatchup:{
+   away:{colors:{primary:'red"; background: url(bogus)'}},home:{colors:{primary:'not-a-color'}}}},
+   {header:{competitions:[{competitors:[{homeAway:'away',team:{id:'1',color:'A1211E'}},
+      {homeAway:'home',team:{id:'99',color:'224975'}}]}]}});
+ assert.match(html,/--slt-odds-away:#a1211e;--slt-odds-home:#4b5563/);
+ assert.doesNotMatch(html,/background: url\(bogus\)|--slt-odds-home:#224975/);
+});
