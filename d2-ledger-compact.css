@@ -39,6 +39,13 @@
 .sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-team .ledger26-scout{margin-top:1px}
 .sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-team-leads{margin-top:2px}
 
+/* An inscribed square keeps even opaque artwork corners inside both rings.
+   Only the foreground art shrinks; leave the rings and the watermark alone. */
+.sl-ledger-page .sl-game[data-d2-ledger-compact] .ledger26-crest .logo-shell.d2-crest.mbb-mark > img.mbb-mark__img{
+ width:calc((100% - var(--mbb-ring) * 2 - 2px) * .7071)!important;
+ height:calc((100% - var(--mbb-ring) * 2 - 2px) * .7071)!important;
+}
+
 /* Long TV names can shorten before the clock or forecast wrap. */
 @media(max-width:385px){
  .sl-ledger-page .sl-game[data-d2-ledger-compact] .sl-broadcast-summary{gap:4px;padding-inline:5px}
