@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-08T04:57:31.307Z",
+  "updated_at": "2026-12-09T01:53:02.108Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -6654,6 +6654,31 @@
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "592be8b6a4230a7e9fe8e1cbcabfdfcad0d7778911c66161dab80d0aa246f162"
       }
+    },
+    {
+      "id": "espn-nba-401937080",
+      "date": "2026-12-09T02:30Z",
+      "away": "SAS",
+      "home": "MEM",
+      "phase": "near_tipoff",
+      "captured_at": "2026-12-09T01:53:02.108Z",
+      "away_score": 113,
+      "home_score": 111,
+      "total": 224.284,
+      "margin": -2.557,
+      "pace": 100.929,
+      "home_win_prob": 0.499237,
+      "league_total_baseline": 224.312,
+      "source_games": 340,
+      "away_games": 24,
+      "home_games": 24,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "3bba64a99bb3aaa30a6bee55f88ee319717ef678db595492c28dd8fddf3a6d3b",
+        "boxscores_sha256": "ef5c814678189bb02bea19d44b44ccc30d934330a7799ebc5b625b8599c0d745",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "56e1a6509f6160f93f438f8f39aea04ec009224f0f5b2a3ca52ba8fb5584c228"
+      }
     }
   ],
   "results": {
@@ -8311,7 +8336,7 @@
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 266,
+        "forecasts": 267,
         "early": {
           "sample": 202,
           "team_score_mae": 9.354,
