@@ -2021,6 +2021,11 @@ def update(gender, bootstrap=False, live=False):
     tournament_date_aliases=reconcile_verified_tournament_date_aliases(
         gender,games,tournament.get("ncaa_cross_date_aliases",[]))
     enforce_dii_elo_member_gate(games, teams)
+    from d2_verified_schedule_recovery import recover_conference_flags, reconcile_verified_gaps
+    evidence = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
+    recovered_gaps = reconcile_verified_gaps(games, evidence[gender])
+    recovered_flags = recover_conference_flags(games, teams)
+    print(gender, "verified schedule recovery", recovered_gaps, recovered_flags)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
