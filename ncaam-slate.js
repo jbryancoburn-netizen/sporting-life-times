@@ -385,7 +385,7 @@ function broadcastStrip(g,opened=false,featured=false,liveTopline=''){
  const tv=network?(g.phase==='final'?'<span class="ledger26-network">'+esc(network)+'</span>':tvLinks(network)):'';
  const tvLabel=network||(g.phase==='upcoming'?'TBA':'Not listed');
  const time=formatClock(g.timed?{...g,phase:'upcoming'}:g);
- const press=g.phase==='upcoming'?'<button type="button" class="slt-team-press-btn" data-slt-ledger-press-open data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" aria-label="Read pregame press for '+esc(g.away.name)+' at '+esc(g.home.name)+'">PREGAME PRESS ›</button>':'';
+ const press=g.kind!=='exhibition'?'<button type="button" class="slt-team-press-btn" data-slt-ledger-press-open data-game-id="'+esc(g.id)+'" data-day="'+esc(g.day)+'" aria-label="Read pregame press for '+esc(g.away.name)+' at '+esc(g.home.name)+'">PREGAME PRESS ›</button>':'';
  const radio=g.kind==='exhibition'?'':'<span data-ledger-radio hidden></span>';
  const marquee=featured?'<span class="sl-broadcast-marquee" title="Marquee Matchup">'+
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.8 21 7 14.2l-5-4.9 6.9-1z"/></svg>Marquee</span>':'';
@@ -509,7 +509,11 @@ function reconcileLive(published,updates){
      prior.home.score===g.home.score&&Number.isFinite(prior.scoreObservedAt)&&
      Number.isFinite(g.scoreObservedAt)&&g.scoreObservedAt<prior.scoreObservedAt)continue;
   result.set(String(g.id),{...prior,...g,away:{...prior.away,...g.away},home:{...prior.home,...g.home},
-    venue:g.venue||prior.venue,broadcast:g.broadcast||prior.broadcast,probability:prior.probability});
+    venue:g.venue||prior.venue,broadcast:g.broadcast||prior.broadcast,probability:prior.probability,
+    date:g.timed&&g.date?g.date:prior.date||g.date,timed:Boolean(g.timed||prior.timed),
+    neutral:g.site_verified===true?g.neutral:prior.neutral??g.neutral,
+    site_verified:g.site_verified===true||prior.site_verified===true,
+    conference_game:g.conference_game??prior.conference_game});
  }
  return dedupeFixtures([...result.values()]);
 }
@@ -1344,9 +1348,9 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  const forecastKey=pregameKey(g);
  let livePregameForecast=null;
  try{
-   if(!women&&forecast&&!/\b(?:SOURCE CONFLICT|REVIEW|DISPUTED)\b/i.test(g.status||'')){
+   if(forecast&&!/\b(?:SOURCE CONFLICT|REVIEW|DISPUTED)\b/i.test(g.status||'')){
      localStorage.setItem(forecastKey,JSON.stringify(forecast));
-   }else if(!women&&g.phase==='live'&&!matchedHistoricalForecast?.frozen){
+   }else if(g.phase!=='upcoming'&&!matchedHistoricalForecast?.frozen){
      livePregameForecast=savedPregame(g);
 
    }
@@ -1361,13 +1365,13 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
   livePregameForecast,retroLivePrior:retroLivePrior(g),retroLiveEnabled:true,
   forecast,
   rivalry:(()=>{
-    if(g.phase!=='upcoming'||g.kind==='exhibition')return null;
+    if(g.kind==='exhibition')return null;
     const entry=rivalryFor(g);
     // Verified current-season H2H only, never an inferred all-time series.
     const events=retroPublished?.events;
     const h2h=Array.isArray(events)?events.filter(e=>{
       const pair=[String(e.home_id),String(e.away_id)].sort().join('|');
-      return pair===[String(g.home.canonical),String(g.away.canonical)].sort().join('|')&&
+      return String(e.date||'').slice(0,10)<g.day&&pair===[String(g.home.canonical),String(g.away.canonical)].sort().join('|')&&
         e.home_score!==null&&e.home_score!==undefined&&e.away_score!==null&&e.away_score!==undefined&&Number.isFinite(Number(e.home_score))&&Number.isFinite(Number(e.away_score))&&Number(e.home_score)!==Number(e.away_score);
     }):[];
     if(!entry&&!h2h.length)return null;
@@ -1863,7 +1867,7 @@ document.getElementById('sl-games').addEventListener('click',e=>{
   const game=displayGames().find(g=>String(g.id)===button.dataset.gameId&&g.day===button.dataset.day);
   if(game&&window.SLTBasketballScorebug?.openPress){
    window.SLTBasketballScorebug.openPress({
-    phase:'upcoming',gender:women?'women':'men',date:game.day,tipoff:formatClock(game),
+    phase:'upcoming',gender:women?'women':'men',date:game.day,tipoff:formatClock({...game,phase:'upcoming'}),
     venue:game.venue||'',network:game.broadcast||'',away:{name:game.away.name},home:{name:game.home.name}
    });
   }
