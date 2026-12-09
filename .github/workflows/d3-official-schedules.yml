@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/build_d3_official_schedules.py'
       - 'scripts/report_d3_calendar_sources.py'
+      - 'scripts/apply_d3_reviewed_sites.py'
+      - 'data/d3-reviewed-site-evidence-2026-27.json'
       - '.github/workflows/d3-official-schedules.yml'
   schedule:
     - cron: '19 8,20 * * *'
@@ -32,6 +34,8 @@ jobs:
           python -m py_compile scripts/report_d3_calendar_sources.py
       - name: Fetch official DIII men's and women's school schedules
         run: python scripts/build_d3_official_schedules.py --workers 30
+      - name: Apply exact independently reviewed DIII venues
+        run: python scripts/apply_d3_reviewed_sites.py
       - name: Publish an exact source register and 821-school recovery notebook
         run: python scripts/report_d3_calendar_sources.py
       - name: Validate source-linked fixture publication
