@@ -61,6 +61,7 @@ function gameRecord(raw, date, gender, source){
   return {game:{id,date,away:away.id,home:home.id,status,away_score:validScore(as)?Number(as):null,
     home_score:validScore(hs)?Number(hs):null,start_time:etTime(raw.startTime),source_url:url,
     source_provider:source,network:raw.broadcasterName||raw.network||'',neutral,
+    ...(typeof raw.conferenceGame==='boolean'?{conference_game:raw.conferenceGame}:{}),
     elo_eligible:away.d3_confirmed&&home.d3_confirmed},teams:[away,home]};
 }
 async function jsonAt(url){
