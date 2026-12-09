@@ -7,8 +7,9 @@ import datetime as dt
 import json
 import re
 from collections import defaultdict
+from urllib.parse import urlsplit
 from build_d3_official_schedules import (DATA, official_index, fetch_calendar,
-    parse_calendar, compact, calendar_date, resolve, BeautifulSoup)
+    parse_calendar, compact, calendar_date, resolve, SEASON_START, SEASON_END, BeautifulSoup)
 
 def extract(html, gender, owner, url, by_org, exact, today):
     fixtures, _ = parse_calendar(html, gender, owner, url, by_org, exact)
@@ -16,18 +17,16 @@ def extract(html, gender, owner, url, by_org, exact, today):
     out = []
     doc = BeautifulSoup(html, "html.parser")
     for table in doc.select("table"):
-        # Some Sidearm grids use Results, W/L, or a header row outside thead.
-        headers=[]
-        for header_row in table.select("tr"):
-            th=header_row.find_all("th",recursive=False)
-            labels=[compact(x.get_text(" ",strip=True)).lower() for x in th]
-            labels=["result" if x in ("results","score","w/l","result(s)") else "at" if x in ("site","home/away","h/a") else x for x in labels]
-            if all(x in labels for x in ("date","opponent","result")):
-                headers=labels;break
-        if not headers: continue
+        headers = [compact(x.get_text(" ", strip=True)).lower() for x in table.select("thead th")]
+        if not all(headers.count(x) == 1 for x in ("date", "at", "opponent", "result")):
+            continue
+        # SIDEARM serves matching rows directly under some tables, without
+        # a tbody. Accept either form, but never read nested tables or headers.
         for tr in table.select("tr"):
+            if tr.find_parent("table") is not table or not tr.find("td", recursive=False):
+                continue
             cells = [compact(x.get_text(" ", strip=True)) for x in tr.find_all(["td","th"], recursive=False)]
-            if len(cells) < len(headers): continue
+            if len(cells) != len(headers): continue
             row = dict(zip(headers,cells))
             date = calendar_date(row["date"])
             opponent = resolve(row["opponent"],by_org,exact)
@@ -38,7 +37,7 @@ def extract(html, gender, owner, url, by_org, exact, today):
             fixture = accepted.get((date,away,home))
             if not fixture: continue
             # Only explicit W/L followed by the reporting team's score first.
-            match = re.fullmatch(r"([WL])\s*,?\s*(\d{1,3})\s*[-–—]\s*(\d{1,3})(?:\s*(?:\((?:\d*\s*OT)\)|\d*\s*OT))?(?:\s+Final)?",row["result"],re.I)
+            match = re.fullmatch(r"([WL])\s*,?\s*(\d{1,3})\s*[-–]\s*(\d{1,3})(?:\s*\((?:\d*OT)\))?",row["result"],re.I)
             if not match: continue
             outcome, a,b = match.group(1).upper(),int(match.group(2)),int(match.group(3))
             if a==b or (outcome=="W")!=(a>b): continue
@@ -51,17 +50,54 @@ def extract(html, gender, owner, url, by_org, exact, today):
                 source_url=url,owner_org_id=owner))
     return out
 
-def reconcile(rows, fixture_evidence=(), reviewed=()):
+def reviewed_candidate(row, as_of):
+    """Return an exact, already reviewed in-season result, or nothing."""
+    if not isinstance(row, dict):
+        return None
+    a,h=row.get("away_org_id"),row.get("home_org_id")
+    if any(type(org) is not int or org <= 0 for org in (a,h)) or a==h:
+        return None
+    if row.get("source_type") not in ("official_box_score","official_conference_result"):
+        return None
+    if not isinstance(row.get("neutral"),bool):
+        return None
+    if not all(type(row.get(k)) is int and row[k]>=0 for k in ("away_score","home_score")) or row["away_score"]==row["home_score"]:
+        return None
+    if any(not isinstance(row.get(k), str) or not row[k].strip()
+           for k in ("date", "source_url", "review_note", "verified_at")):
+        return None
+    try:
+        day=dt.date.fromisoformat(row["date"])
+        if day.isoformat()!=row["date"] or not SEASON_START <= day <= min(SEASON_END, as_of):
+            return None
+        source=urlsplit(row["source_url"])
+        if source.scheme!="https" or not source.hostname or source.username or source.password:
+            return None
+        stamp=row["verified_at"]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}",stamp):
+            verified_day=dt.date.fromisoformat(stamp)
+        else:
+            verified=dt.datetime.fromisoformat(stamp)
+            if verified.utcoffset() is None:
+                return None
+            verified_day=verified.date()
+        if not day <= verified_day <= as_of:
+            return None
+    except (TypeError, ValueError):
+        return None
+    result=dict(row,venue=compact(row.get("venue")),venue_location=compact(row.get("venue_location")))
+    if result["neutral"] and a>h:
+        result.update(away_org_id=h,home_org_id=a,away_score=row["home_score"],home_score=row["away_score"])
+    return result
+
+def reconcile(rows, fixture_evidence=(), reviewed=(), *, as_of=None):
+    if as_of is None:
+        as_of=dt.datetime.now(dt.timezone.utc).date()
     reviewed_by_key=defaultdict(list)
-    for r in reviewed:
-        a,h=r.get("away_org_id"),r.get("home_org_id")
-        if not isinstance(a,int) or not isinstance(h,int) or a==h: continue
-        if r.get("source_type") not in ("official_box_score","official_conference_result"): continue
-        if not isinstance(r.get("neutral"),bool): continue
-        if not all(type(r.get(k)) is int and r[k]>=0 for k in ("away_score","home_score")) or r["away_score"]==r["home_score"]: continue
-        if not isinstance(r.get("source_url"),str) or not r["source_url"].startswith("https://"): continue
-        if not r.get("review_note") or not r.get("verified_at"): continue
-        reviewed_by_key[(r["date"],*sorted((a,h)))].append(r)
+    for row in reviewed:
+        r=reviewed_candidate(row,as_of)
+        if r:
+            reviewed_by_key[(r["date"],*sorted((r["away_org_id"],r["home_org_id"])))].append(r)
 
     verified_sites=defaultdict(set)
     for f in fixture_evidence:
@@ -73,7 +109,8 @@ def reconcile(rows, fixture_evidence=(), reviewed=()):
     groups=defaultdict(list)
     for r in rows: groups[(r["date"],*sorted((r["away_org_id"],r["home_org_id"])))].append(r)
     finals,conflicts=[],[]
-    for key, items in sorted(groups.items()):
+    for key in sorted(groups.keys() | reviewed_by_key.keys()):
+        items=groups.get(key,[])
         signatures={(r["away_org_id"],r["home_org_id"],r["away_score"],r["home_score"],r["neutral"]) for r in items}
         resolution=None
         reviewed_rows=reviewed_by_key.get(key,[])
@@ -81,7 +118,15 @@ def reconcile(rows, fixture_evidence=(), reviewed=()):
         if len(reviewed_signatures)>1:
             conflicts.append(dict(key=key,evidence=items+reviewed_rows,reason="authoritative sources disagree"));continue
         if len(reviewed_signatures)==1:
-            r=dict(items[0],**reviewed_rows[0])
+            # A reviewed result need not be present on a scraped calendar.
+            # Do not inherit potentially disputed venue or site data from a
+            # scraper; official sources that disagree on venue leave it blank.
+            choices=sorted(reviewed_rows,key=lambda x: (x["source_type"]!="official_box_score",
+                           not bool(x["venue"]),x["source_url"]))
+            r=dict(choices[0])
+            for field in ("venue","venue_location"):
+                values={x[field] for x in reviewed_rows if x[field]}
+                r[field]=next(iter(values)) if len(values)==1 else ""
             resolution="reviewed official box score or conference result"
         elif len(signatures)!=1:
             # Resolve site-only disagreements using previously independently
@@ -105,7 +150,8 @@ def reconcile(rows, fixture_evidence=(), reviewed=()):
 
 def main():
     register=json.loads((DATA/"d3-calendar-source-register-2026-27.json").read_text())
-    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    as_of=dt.datetime.now(dt.timezone.utc).date()
+    today=as_of.isoformat()
     for gender in ("men","women"):
         data=json.loads((DATA/f"d3-{gender}-2026-27.json").read_text())
         by_org,exact=official_index(data["teams"])
@@ -138,8 +184,8 @@ def main():
         fixture_evidence=fixture_data.get('fixtures',[]) if fixture_data.get('gender')==gender and fixture_data.get('season')=='2026-27' else []
         review_path=DATA/'d3-reviewed-result-corrections-2026-27.json'
         review=json.loads(review_path.read_text()) if review_path.exists() else {}
-        reviewed=[r for r in review.get('corrections',[]) if r.get('gender')==gender and r.get('away_org_id') in by_org and r.get('home_org_id') in by_org] if review.get('season')=='2026-27' and review.get('division')=='d3' else []
-        finals,conflicts=reconcile(unique.values(),fixture_evidence,reviewed)
+        reviewed=[r for r in review.get('corrections',[]) if isinstance(r,dict) and r.get('gender')==gender and type(r.get('away_org_id')) is int and type(r.get('home_org_id')) is int and r['away_org_id'] in by_org and r['home_org_id'] in by_org] if review.get('season')=='2026-27' and review.get('division')=='d3' else []
+        finals,conflicts=reconcile(unique.values(),fixture_evidence,reviewed,as_of=as_of)
         result=dict(division="d3",gender=gender,season="2026-27",as_of=today,
             observations=list(unique.values()),superseded_observations=list({json.dumps(r,sort_keys=True):r for r in history}.values()),finals=finals,conflicts=conflicts,
             program_audit=[dict(org_id=o,new_results=len(g),error=e) for o,g,e in checks],
