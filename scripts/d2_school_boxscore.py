@@ -105,7 +105,11 @@ def parse_school_boxscore(html,game,source,gender):
         result={k:game[k] for k in ("id","date","away","home","away_score","home_score")}
         result.update(official_url=source["url"],source_type="school")
         seen=set()
-        for table in soup.select("table.overall-stats.full[sortable-table]"):
+        # Sidearm can expose additional per-quarter or half player tables.
+        # Their captions use the same team names but are not final totals.
+        full_game = soup.find(id="box-score")
+        scope = full_game if full_game is not None else soup
+        for table in scope.select("table.overall-stats.full[sortable-table]"):
             caption=table.find("caption",recursive=False)
             label=re.fullmatch(r"(.+?)\s+(\d{1,3})",caption.get_text(" ",strip=True) if caption else "")
             if not label:continue

@@ -27,6 +27,21 @@ class SchoolBoxscore(unittest.TestCase):
         self.assertIsNone(parse_school_boxscore(html,{**g,"away_score":24},source,"men"))
         self.assertIsNone(parse_school_boxscore(html,g,{**source,"away_name":"Other"},"men"))
 
+    def test_full_game_box_ignores_separate_period_tabs(self):
+        title="<title>Women's Basketball vs Away on 11/15/2026 - Box Score - School Athletics</title>"
+        full=side("Home School",25,"10-20")+side("Away School",23,"9-20")
+        quarter=side("Home School",13,"4-10")+side("Away School",9,"2-8")
+        game={"id":"1","date":"2026-11-15","away":"a","home":"h","away_score":23,"home_score":25}
+        source={"away_name":"Away School","home_name":"Home School","url":"https://school.example/boxscore"}
+        html=title+'<div id="box-score">'+full+'</div><div id="1-box">'+quarter+'</div>'
+        result=parse_school_boxscore(html,game,source,"women")
+        self.assertEqual(result["away_stats"]["points"],23)
+        self.assertEqual(result["home_stats"]["points"],25)
+        self.assertIsNone(parse_school_boxscore(html,{**game,"away_score":9},source,"women"))
+        # Never prefer an unrelated pane that happens to match both final scores.
+        wrong=title+'<div id="box-score">'+quarter+'</div><div id="1-box">'+full+'</div>'
+        self.assertIsNone(parse_school_boxscore(wrong,game,source,"women"))
+
     def test_official_conference_index_binding_rejects_unverified_or_reversed_scores(self):
         from scripts.d2_conference_boxscore_sources import discover
         html='''<tr><th scope="row"><span class="hide-on-small-down">12/03/2026</span></th>
