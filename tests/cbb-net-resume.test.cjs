@@ -104,6 +104,7 @@ test('renders each quadrant and its record in a single no-wrap badge',async()=>{
     }
     append(...elements){this.children.push(...elements);}
     setAttribute(){}
+    addEventListener(){}
   }
   browser.document.createElement=tag=>new Element(tag);
   const net=snapshot('men');
@@ -114,8 +115,17 @@ test('renders each quadrant and its record in a single no-wrap badge',async()=>{
   await browser.window.SLTCBBNet.render('men',retro,{querySelectorAll:()=>[host]});
   const group=host.children.find(el=>el.className?.includes('cbb-net-records'));
   assert.equal(group.children.length,4);
+  const team=build('men',net,retro).byTeam.get(host.dataset.netResume);
   group.children.forEach((badge,index)=>{
-    assert.match(badge.textContent,new RegExp('^Q'+(index+1)+' \\d+-\\d+$'));
+    const [button,popup]=badge.children;
+    const [,wins,losses]=button.textContent.match(new RegExp('^Q'+(index+1)+' (\\d+)-(\\d+)$'));
+    const lists=popup.children.filter(el=>el.tag==='ul');
+    assert.equal(lists.flatMap(list=>list.children).length,Number(wins)+Number(losses));
+    const games=team.games[index];
+    for(const game of games){
+      assert.ok(lists.flatMap(list=>list.children).some(el=>
+        el.textContent.includes(game.name)&&el.textContent.includes(game.points+'–'+game.allowed)));
+    }
   });
   const css=fs.readFileSync(path.join(root,'cbb-net-resume.css'),'utf8');
   assert.match(css,/\.cbb-net-records\{[^}]*flex-wrap:nowrap;white-space:nowrap/);
