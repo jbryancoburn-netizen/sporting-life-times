@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Supreme Court case desk: oral arguments, public dockets, emergency orders and reporting, organized by term and case.">
+<title>Supreme Court Desk | Political Life and Times</title>
+<link rel="stylesheet" href="politics-supreme-court.css?v=20261209">
+<script src="politics-supreme-court.js?v=20261209" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to cases</a>
+<header class="masthead">
+  <div class="frame masthead-inner">
+    <a class="publication" href="politics.html">Political Life and Times</a>
+    <nav aria-label="Politics sections"><a href="politics.html">Top Stories</a><a href="politics-results.html">Election Results</a><a href="politics-house.html">States &amp; Districts</a><a href="politics-supreme-court.html" aria-current="page">Supreme Court</a></nav>
+  </div>
+</header>
+<main class="frame" id="main">
+  <section class="hero" aria-labelledby="desk-title">
+    <div>
+      <p class="kicker">The courts <span> / </span> Public record</p>
+      <h1 id="desk-title">Supreme Court Desk</h1>
+      <p>Follow a case from the decision below to the Court’s next step. Read the filings, listen to arguments, and find reporting that puts the record in context.</p>
+    </div>
+    <div class="hero-side">
+      <p class="kicker" id="term-mark">U.S. Supreme Court</p>
+      <a class="button primary" href="https://www.supremecourt.gov/oral_arguments/live.aspx">Official live audio <span aria-hidden="true">↗</span></a>
+      <p id="source-update" role="status">Loading the case index…</p>
+    </div>
+  </section>
+  <noscript><p class="notice">Enable JavaScript for case search and detail pages. The Court's source links below work without it.</p></noscript>
+  <section id="term-view" aria-label="Cases by term">
+    <div class="filters">
+      <label class="search">Find a case<input id="case-search" type="search" placeholder="Case name, party, or docket number" autocomplete="off"></label>
+      <label>Calendar session<select id="case-session"><option value="">All sessions</option></select></label>
+      <label>Docket view<select id="case-kind"><option value="">All tracked cases</option><option value="merits">Merits cases</option><option value="emergency">Emergency applications</option></select></label>
+    </div>
+    <div class="list-heading"><h2>Cases this term</h2><p id="match-count" aria-live="polite"></p></div>
+    <div id="case-list" class="case-list"></div>
+    <p class="notice" id="scope" hidden></p>
+  </section>
+  <article id="case-view" hidden aria-labelledby="case-title"></article>
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">The Court’s official sources</h2>
+    <div class="link-list">
+      <a href="https://www.supremecourt.gov/docket/docket.aspx">Search the full docket</a>
+      <a href="https://www.supremecourt.gov/oral_arguments/calendarsandlists.aspx">Calendars &amp; hearing lists</a>
+      <a href="https://www.supremecourt.gov/oral_arguments/argument_audio.aspx">Argument audio archive</a>
+      <a href="https://www.supremecourt.gov/oral_arguments/argument_transcript.aspx">Argument transcript archive</a>
+      <a href="https://www.supremecourt.gov/orders/ordersofthecourt.aspx">Orders of the Court</a>
+      <a href="https://www.supremecourt.gov/opinions/slipopinion/26">Opinions of the Court</a>
+      <a href="https://www.supremecourt.gov/orders/journal.aspx">Journal of the Court</a>
+    </div>
+    <p>This desk is an index, not the court record. It links only to publicly available materials. An emergency order may be unsigned or issued without an oral argument; an application is not itself a merits decision.</p>
+  </section>
+</main>
+<footer class="frame"><a href="politics.html">Political Life and Times</a><span>Public records and attributed reading</span></footer>
+</body>
+</html>
