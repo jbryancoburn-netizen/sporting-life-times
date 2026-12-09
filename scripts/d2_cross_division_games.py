@@ -60,7 +60,7 @@ def collect(teams, games, evidence, gender, today):
             if (day > today or not https(row.get("box_url"))
                     or type(sa) is not int or type(sh) is not int or min(sa,sh)<0 or sa==sh):
                 continue
-        elif day < today or sa is not None or sh is not None:
+        elif sa is not None or sh is not None:
             continue
         used.add(gid)
         pairs.add(key)
@@ -73,6 +73,8 @@ def collect(teams, games, evidence, gender, today):
             source_url=row["official_url"],
             official_schedule_sources=[row["official_url"],row["corroboration_url"]],
         )
+        if row["status"]=="scheduled" and day < today:
+            game["score_pending"]=True
         if https(row.get("box_url")): game["official_box_url"] = row["box_url"]
         if row.get("venue") and https(row.get("venue_source_url")):
             game.update(venue=row["venue"],venue_source_url=row["venue_source_url"])
