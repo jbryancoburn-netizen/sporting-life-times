@@ -44,7 +44,8 @@ SOURCES = {
         (520, "https://battlingbishops.com/sports/mens-basketball/schedule/2026-27?grid=true"),
         (118, "https://athletics.carleton.edu/sports/mens-basketball/schedule/2026-27?grid=true"),
         (30067, "https://morrisvillemustangs.com/sports/mens-basketball/schedule/2026-27?grid=true"),
-        (348, "https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026?grid=true"),
+        (179, "https://athletics.delval.edu/sports/mens-basketball/schedule/2026-27?grid=true"),
+        (348, "https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026-27?grid=true"),
         (30264, "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true"),
         (685, "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true"),
         (113, "https://goslugs.com/sports/mens-basketball/schedule/text"),
@@ -69,6 +70,8 @@ SOURCES = {
         (300, "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true"),
         (376, "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true"),
         (30067, "https://morrisvillemustangs.com/sports/womens-basketball/schedule/2026-27?grid=true"),
+        (118, "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true"),
+        (179, "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true"),
         (348, "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true"),
         (30264, "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true"),
         (685, "https://suriverhawks.com/sports/womens-basketball/schedule/2026-27?grid=true"),
@@ -1556,6 +1559,7 @@ PRESTO_2026_EDITION_SOURCES = {
     227: ("www.fitchburgfalcons.com", "Fitchburg St.", "Fitchburg St."),
     238: ("www.fsurams.com", "Framingham St.", "Framingham St."),
     324: ("vtsubadgers.com", "Vermont State Johnson", "Vermont State Johnson"),
+    325: ("www.juniatasports.net", "Juniata", ""),
     486: ("athletics.mcla.edu", "MCLA", "MCLA"),
     538: ("psblions.com", "Penn State Behrend", "Penn State Behrend"),
     621: ("www.salemstatevikings.com", "Salem St.", "Salem St."),
@@ -1565,12 +1569,29 @@ PRESTO_2026_EDITION_SOURCES = {
     953: ("www.acroos.com", "Austin College", "Austin College"),
     1163: ("larochesports.com", "La Roche", "La Roche"),
     1315: ("athletics.pittbradford.org", "Pitt.-Bradford", "Pitt.-Bradford"),
+    1467: ("athletics.goucher.edu", "Goucher", ""),
     11036: ("www.sagegators.com", "", "Russell Sage College"),
     24317: ("lesleyathletics.com", "Lesley University", "Lesley University"),
     25719: ("www.psaltoonalions.com", "Penn St.-Altoona", "Penn State-Altoona"),
     30225: ("delhibroncos.com", "SUNY Delhi", "SUNY Delhi"),
 }
 
+
+# These two editions have an independently replayed full-season first-party
+# feed + same-UID print calendar. Never replace their established conference
+# coverage when the print endpoint is temporarily down or too sparse.
+REVIEWED_PRESTO_CONFERENCE_REPLACEMENTS = {("men", 325), ("men", 1467)}
+
+
+def validate_reviewed_presto_replacement(gender, org, rows, report):
+    if (gender, org) not in REVIEWED_PRESTO_CONFERENCE_REPLACEMENTS:
+        return
+    season_years = {row["date"][:4] for row in rows}
+    if (len({canonical_key(row) for row in rows}) < 20 or
+            not {"2026", "2027"} <= season_years or
+            report.get("site_unverified_rows") or
+            not report.get("site_rows_correlated_by_exact_presto_uid")):
+        raise ValueError("Reviewed school iCal/print replay does not preserve full calendar evidence")
 
 def presto_calendar_binding(gender, org):
     source = PRESTO_2026_EDITION_SOURCES.get(org)
@@ -1821,6 +1842,7 @@ def read_presto_ical_calendar(gender, owner, by_org, exact):
                 printed.decode("utf-8-sig"), gender, owner, print_url, rows, report)
         except (OSError, UnicodeError, ValueError) as ex:
             report["official_print_schedule_verification_error"] = str(ex)[:105]
+    validate_reviewed_presto_replacement(gender, owner, rows, report)
     return rows, report
 
 
@@ -1853,7 +1875,8 @@ def inspect_source(gender, source, by_org, exact, preferred_url=None, deep_disco
     # Refresh it before repeating dozens of known-wrong generic HTML paths.
     i_cal = presto_calendar_binding(gender, org)
     i_cal_error = None
-    if i_cal and (deep_discovery or preferred_url == i_cal[0]):
+    if i_cal and (deep_discovery or preferred_url == i_cal[0] or (
+            not preferred_url and (gender, org) in REVIEWED_PRESTO_CONFERENCE_REPLACEMENTS)):
         try:
             rows, report = read_presto_ical_calendar(gender, org, by_org, exact)
             report["candidate_urls_tried"] = 1
@@ -2459,6 +2482,22 @@ def self_test_presto_ical_calendar():
     assert presto_calendar_binding("men", 324)[0].startswith("https://vtsubadgers.com/")
     assert presto_calendar_binding("women", 939) is None
     assert presto_calendar_binding("men", 11036) is None
+    assert presto_calendar_binding("men", 325) == (
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical", "Juniata")
+    assert presto_calendar_binding("women", 325) is None
+    assert presto_calendar_binding("men", 1467) == (
+        "https://athletics.goucher.edu/sports/mbkb/2026-27/schedule?print=ical", "Goucher")
+    for unverified, count in ((False, 19), (True, 20)):
+        try:
+            validate_reviewed_presto_replacement("men", 325, [
+                {"date": f"{2026 + idx % 2}-01-{1+idx:02d}", "away_org_id": 325, "home_org_id": 76}
+                for idx in range(count)],
+                {"site_unverified_rows": [{}] if unverified else [],
+                 "site_rows_correlated_by_exact_presto_uid": 10})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("A sparse or site-ambiguous feed replaced a conference calendar")
 
     def activity(n, date, summary, info="", uri="", sport="Men's Basketball", status="CONFIRMED"):
         return "\r\n".join([
