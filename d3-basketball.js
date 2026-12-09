@@ -102,7 +102,8 @@ const emblem=t=>{
  '<small class="logo-initials">'+esc(initials)+'</small></span>';
 };
 const team=id=>state.teams.get(id)||{id,name:id};
-const row=(t,i)=>'<div class="board-row"><span>'+esc(i==null?'':i+1)+'</span>'+emblem(t)+'<a class="school-link" href="'+teamLink(t)+'">'+esc(t.name)+'</a><span>'+esc(t.w||0)+'–'+esc(t.l||0)+'</span><span>'+pct(t)+'%</span><span class="elo">'+Math.round(t.elo||1500)+'</span></div>';
+const verificationLabel='DIII RETRO — UNDER DATA VERIFICATION';
+const row=(t,i)=>'<div class="board-row"><span>'+esc(i==null?'':i+1)+'</span>'+emblem(t)+'<a class="school-link" href="'+teamLink(t)+'">'+esc(t.name)+'</a><span>'+esc(t.w||0)+'–'+esc(t.l||0)+'</span><span>'+pct(t)+'%</span><span class="elo">'+(state.certified?Math.round(t.elo||1500):'—')+'</span></div>';
 function card(g){
  const unresolved=Boolean(g.home_away_unresolved);
  const a=g.away_external_label?outsideOpponent(g.away_external_label):team(g.away);
@@ -112,14 +113,14 @@ function card(g){
  const line=(t,points)=>({name:t.name||'Unverified opponent',score:scoreShown?points:null,
   id:t.id,crest:emblem(t),watermarkArt:t.schedule_logo||(t.slug?'https://www.ncaa.com/sites/default/files/images/logos/schools/bgl/'+encodeURIComponent(t.slug)+'.svg':''),secondaryColor:t.secondary,teamHref:state.teams.has(t.id)?teamLink(t):'',scouting:window.SLTSportsScorebug?.formAt?.(state.form,t.id,g.date,g.id,mode),color:/^#[0-9a-f]{6}$/i.test(t.primary||'')?t.primary:'#475569',
   record:(t.w||0)+'–'+(t.l||0),
-  retro:t.d3_confirmed&&t.games_rated&&Number.isFinite(t.elo)?'DIII RETRO '+Math.round(t.elo):'RETRO —',retroSnapshot:state.ranks?.has(t.id)?{elo:t.elo,rank:state.ranks.get(t.id)}:null});
+  retro:state.certified&&t.d3_confirmed&&t.games_rated&&Number.isFinite(t.elo)?'DIII RETRO '+Math.round(t.elo):'RETRO —',retroSnapshot:state.ranks?.has(t.id)?{elo:t.elo,rank:state.ranks.get(t.id)}:null});
  const scorebug=window.SLTSportsScorebug?.render({
   phase:mode,gender,leanLedger:true,solidTeamColors:true,showThreeRetroRanks:true,omitUnavailableRatings:true,pulseManagedExternally:true,tipoff:g.start_time||g.tipoff_as_posted,network:g.network,venue:g.venue_location||g.venue,status:live?'LIVE · SOURCE SNAPSHOT':'',
   ariaLabel:unresolved?'Teams listed alphabetically; home and away unverified':
    (a.name||'Away')+' at '+(h.name||'Home')+' scoreboard',
   away:line(a,g.away_score),home:line(h,g.home_score)
  })||'<p class="note">Scorebug unavailable.</p>';
- const p=mode==='upcoming'&&g.date>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())?window.SLTD3Desk.probability(a,h,g,state.data.model.home_elo_edge):null;
+ const p=state.certified&&mode==='upcoming'&&g.date>=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date())?window.SLTD3Desk.probability(a,h,g,state.data.model.home_elo_edge):null;
  const forecast=p===null?'':'<p class="ledger26-detail-note"><strong>Current DIII RETRO projection:</strong> '+esc(p>=.5?h.name:a.name)+' '+(100*Math.max(p,1-p)).toFixed(1)+'% · not a frozen pregame forecast</p>';
  const unresolvedNote=unresolved?
   '<p class="ledger26-detail-note"><strong>HOME / AWAY AND SITE DISPUTED.</strong> Teams listed alphabetically, not as verified away/home; no score or Elo is inferred.</p>':'';
@@ -175,7 +176,7 @@ function renderTeam(d){
  '<p class="d3-calendar-status">'+esc(calendarStatus)+(audit?.status==='parsed'?' · '+esc(audit.verified_member_opponents)+' NCAA-MATCHED OPPONENTS':'')+'</p>'+
   '<nav class="d3-team-nav"><a href="#d3-form">Form Book</a><a href="#d3-next">Next matchup</a><a href="#full-season-schedule">Schedule</a><a href="#d3-roster">Roster &amp; production</a></nav>'+teamRadioMarkup(state.radioEntries,id)+
  '<div class="team-stats"><div class="team-stat"><strong>'+esc(t.w||0)+'–'+esc(t.l||0)+'</strong><span>RATED DIII RECORD</span></div>'+
- '<div class="team-stat"><strong>'+Math.round(t.elo||1500)+'</strong><span>2026–27 ELO</span></div>'+
+ '<div class="team-stat"><strong>'+(state.certified?Math.round(t.elo||1500):'—')+'</strong><span>2026–27 RETRO</span></div>'+
  '<div class="team-stat"><strong>'+games.length+'</strong><span>PUBLISHED GAME ENTRIES</span></div></div>'+
  (!t.d3_confirmed?'<p class="note">The published source has not explicitly confirmed DIII division membership for this school. Its games do not count toward independent Elo.</p>':'')+
  form+nextBook+'<section class="panel" id="d3-roster"><h2>Roster &amp; Player Production</h2><p class="note">Verified DIII roster and season player feed not yet published. No inferred player totals.</p></section>'+ (layout?layout.schedule(schedule,'No school fixtures found in the published NCAA source window.'):
@@ -191,8 +192,9 @@ function renderHome(d){
  $('directory-count').textContent=String(d.coverage.official_directory_count??teams.length)+' NCAA-listed 2026–27 programs · '+(d.coverage.ncaa_projected_programs??'—')+' projected';
  $('elo-note').textContent='All schools start at 1500 each season; K='+d.model.k+', home edge='+d.model.home_elo_edge+
  ' points. Parameters are provisional, not historically calibrated. Cross-division games and unverified results are excluded.';
- const ranked=teams.filter(t=>t.d3_confirmed&&t.games_rated>0).sort((a,b)=>b.elo-a.elo||a.name.localeCompare(b.name));
+ const ranked=teams.filter(t=>state.certified&&t.d3_confirmed&&t.games_rated>0).sort((a,b)=>b.elo-a.elo||a.name.localeCompare(b.name));
  function drawRankings(){
+ if(!state.certified){$('elo-note').textContent=verificationLabel;$('elo-board').textContent='National rankings and forecasts are withheld pending independent season reconciliation.';return;}
  const q=$("d3-rank-search")?.value.trim().toLowerCase()||"";
  const visible=ranked.map((t,i)=>({t,i})).filter(({t})=>(t.name+" "+(t.conference||"")).toLowerCase().includes(q));
  if(window.SLTBasketballDeskLayout&&ranked.length){
@@ -254,9 +256,9 @@ function renderHome(d){
  const fmt=(w,l)=>w+l?(100*w/(w+l)).toFixed(1)+'%':'—';
  const table=(headers,rows,values)=>layout.standingsTable(headers,rows.map(t=>({name:t.name,href:teamLink(t),badge:emblem(t),values:values(t)})));
  host.innerHTML='<h2>'+esc(sel.value)+'</h2><p class="note">Verified league finals: '+result.finals+' · Same-conference games awaiting classification: '+result.unclassified+' · unresolved league results: '+result.unresolved+'. Standings are a verified subset, not official tiebreakers.</p>'+
- table(['Place','School','League W–L','League %','Rated W–L','RETRO'],result.actual,t=>[result.finals?t.cw+'–'+t.cl:'—',fmt(t.cw,t.cl),t.w+'–'+t.l,Number(t.elo).toFixed(1)])+
- '<h2>Projected conference standings</h2><p class="note">Current DIII RETRO expected wins, not official results. '+result.projected+' classified future games modeled. Unclassified fixtures are excluded; projections are not full-season certified.</p>'+
- (result.projected?table(['Place','School','Expected W','Expected L','Games left','Unmodeled'],result.projection,t=>[(t.cw+t.pw).toFixed(1),(t.cl+t.pl).toFixed(1),t.remaining,t.unknown]):'<p class="note">No classified future fixtures with sufficient rating evidence. No projection published.</p>')+
+ table(['Place','School','League W–L','League %','Rated W–L','RETRO'],result.actual,t=>[result.finals?t.cw+'–'+t.cl:'—',fmt(t.cw,t.cl),t.w+'–'+t.l,(state.certified?Number(t.elo).toFixed(1):'—')])+
+ '<h2>Projected conference standings</h2><p class="note">Current DIII RETRO expected wins, not official results. '+(state.certified?result.projected:0)+' classified future games modeled. Unclassified fixtures are excluded; projections are not full-season certified.</p>'+
+ (state.certified&&result.projected?table(['Place','School','Expected W','Expected L','Games left','Unmodeled'],result.projection,t=>[(t.cw+t.pw).toFixed(1),(t.cl+t.pl).toFixed(1),t.remaining,t.unknown]):'<p class="note">No projection published while DIII RETRO is under data verification.</p>')+
  '<h2>Conference game book</h2><label>Game date <input type="date" id="d3-conf-date" value="'+today+'"></label><div id="d3-conf-games"></div>';
  const picker=$('d3-conf-date');const draw=()=>{$('d3-conf-games').innerHTML=games.filter(g=>g.date===picker.value&&[g.away,g.home].some(id=>team(id).conference===sel.value)).map(card).join('')||'<p class="note">No published member games on this date.</p>';};picker.addEventListener('change',draw);draw();
  }
@@ -402,7 +404,8 @@ async function start(){
   const version=d.as_of+'|'+(fixtureData?.generated_utc||'')+'|'+verifiedLogoCount;
   if(state.version===version)return;
   state.version=version;
-  state.data=d;state.teams=new Map(d.teams.map(t=>[t.id,t]));state.ranks=new Map(d.teams.filter(t=>t.d3_confirmed&&t.games_rated&&Number.isFinite(t.elo)).sort((a,b)=>b.elo-a.elo).map((t,i)=>[t.id,i+1]));
+  state.certified=false; // Release requires independent season certification; never infer from a nonempty feed.
+  state.data=d;state.teams=new Map(d.teams.map(t=>[t.id,t]));state.ranks=new Map(d.teams.filter(t=>state.certified&&t.d3_confirmed&&t.games_rated&&Number.isFinite(t.elo)).sort((a,b)=>b.elo-a.elo).map((t,i)=>[t.id,i+1]));
   state.form=window.SLTSportsScorebug?.verifiedFormIndex?.(d.games.filter(g=>g.status==='final'&&g.elo_eligible&&!g.home_away_unresolved&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:team(g.away).name,homeName:team(g.home).name})));
   for(const id of ['game-date','prev-date','next-date','team-search','conference-select','d3-rank-search','d3-today','d3-filters','d3-game-search']){const node=$(id);if(node)node.replaceWith(node.cloneNode(true));}
   $('status').textContent='NCAA DIII game-source edition · '+(d.as_of?new Date(d.as_of).toLocaleString():'Source refresh pending')+' · '+verifiedLogoCount+' mapped school logos';
