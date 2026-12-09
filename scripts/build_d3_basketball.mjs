@@ -61,10 +61,15 @@ function gameRecord(raw, date, gender, source){
   const url=typeof raw.url==='string'&&raw.url.startsWith('https://')?raw.url:
      typeof raw.url==='string'&&raw.url.startsWith('/')?'https://www.ncaa.com'+raw.url:
      /^\d+$/.test(sourceId)?'https://www.ncaa.com/game/'+sourceId:'';
-  const neutral=raw.neutralSite===true||raw.isNeutralSite===true||raw.isNeutral===true;
+  const statedNeutral=[raw.neutralSite,raw.isNeutralSite,raw.isNeutral].filter(x=>typeof x==='boolean');
+  const neutral=statedNeutral.includes(true);
+  const epoch=Number(raw.startTimeEpoch);
+  const startTime=raw.hasStartTime===false?'':source==='NCAA GraphQL'&&Number.isSafeInteger(epoch)&&epoch>0?
+    new Date(epoch*1000).toISOString():raw.startTime;
   return {game:{id,date,away:away.id,home:home.id,status,away_score:validScore(as)?Number(as):null,
-    home_score:validScore(hs)?Number(hs):null,start_time:etTime(raw.startTime),source_url:url,
+    home_score:validScore(hs)?Number(hs):null,start_time:etTime(startTime),source_url:url,
     source_provider:source,network:raw.broadcasterName||raw.network||'',neutral,
+    ...(statedNeutral.length?{scoreboard_neutral_reported:neutral}:{}),
     ...(typeof raw.conferenceGame==='boolean'?{conference_game:raw.conferenceGame}:{}),
     elo_eligible:away.d3_confirmed&&home.d3_confirmed},teams:[away,home]};
 }
@@ -75,12 +80,17 @@ async function jsonAt(url){
   const v=await r.json();if(!v||typeof v!=='object'||v.errors)throw Error('Invalid scoreboard response');
   return v;
 }
-async function fetchDay(gender,date){
+function ncaaScoreboardUrl(gender,date){
+  // NCAA.com's public scoreboard uses the START year (2026) throughout 2026–27.
+  // The separate NCAA sponsorship directory below uses the END year (2027).
   const params={sportCode:gender==='men'?'MBB':'WBB',division:3,
-    seasonYear:Number(date.slice(0,4))+(Number(date.slice(5,7))>=7?1:0),contestDate:date.replace(/-/g,'/')};
-  const graphql='https://sdataprod.ncaa.com/?'+new URLSearchParams({
+    seasonYear:Number(SEASON.slice(0,4)),contestDate:date.replace(/-/g,'/')};
+  return 'https://sdataprod.ncaa.com/?'+new URLSearchParams({
     extensions:JSON.stringify({persistedQuery:{version:1,sha256Hash:HASH}}),
     variables:JSON.stringify(params)}).toString();
+}
+async function fetchDay(gender,date){
+  const graphql=ncaaScoreboardUrl(gender,date);
   const mirror='https://ncaa-api.henrygd.me/scoreboard/basketball-'+gender+'/d3/'+date.replace(/-/g,'/')+'/all-conf';
   const errors=[];let emptyRead=false;
   for(const [label,url] of [['NCAA GraphQL',graphql],['NCAA scoreboard mirror',mirror]]){
@@ -249,6 +259,51 @@ function finalSignature(game){
 function scoresBySchool(game){
   return JSON.stringify([[game.away,Number(game.away_score)],[game.home,Number(game.home_score)]]
     .sort((a,b)=>a[0].localeCompare(b[0])));
+}
+
+function mergeNCAAScoreboardRead(old,updated,gender){
+  if(!old)return updated;
+  if(old.status==='final'&&updated.status!=='final')return old;
+  const officialReview=old.result_resolution==='reviewed official box score or conference result';
+  if(old.status==='final'&&updated.status==='final'&&isNCAAScoreboardContest(updated,gender)&&
+     (officialReview||isNCAAScoreboardContest(old,gender))){
+    const oldNeutral=old.scoreboard_neutral_reported;
+    const incomingNeutral=updated.scoreboard_neutral_reported;
+    // Both reads can carry the identical literal NCAA team key while only one
+    // was already bound to the roster (for instance a DI vs DIII contest).
+    // Compare this slot proof, never the score, to establish school identity.
+    const rawKey=(row,side)=>row.scoreboard_team_aliases?.[side]?.source_id||row[side];
+    const same=(oldSide,newSide)=>old[oldSide]===updated[newSide]||
+      rawKey(old,oldSide)===updated[newSide]||old[oldSide]===rawKey(updated,newSide)||
+      rawKey(old,oldSide)===rawKey(updated,newSide);
+    const direct=same('away','away')&&same('home','home');
+    const reversed=same('away','home')&&same('home','away');
+    const samePair=direct||reversed;
+    const scoreConflict=samePair&&(Number(old.away_score)!==Number(direct?updated.away_score:updated.home_score)||
+      Number(old.home_score)!==Number(direct?updated.home_score:updated.away_score));
+    const siteConflict=(typeof oldNeutral==='boolean'&&typeof incomingNeutral==='boolean'&&oldNeutral!==incomingNeutral)||
+      (!direct&&reversed&&old.neutral!==true&&updated.neutral!==true);
+    const mismatch=!samePair?'different schools':old.date!==updated.date?'different dates':
+      scoreConflict?'different team-bound scores':siteConflict?'different site roles':'';
+    if(mismatch){
+      const observation={reason:mismatch,id:updated.id,date:updated.date,away:updated.away,home:updated.home,
+        away_score:updated.away_score,home_score:updated.home_score,neutral:incomingNeutral,
+        source_provider:updated.source_provider,source_url:updated.source_url};
+      const seen=Array.isArray(old.scoreboard_disagreements)?old.scoreboard_disagreements:[];
+      const scoreboard_disagreements=[...new Map([...seen,observation].map(row=>[JSON.stringify(row),row])).values()];
+      // A documented review remains authoritative; raw scores cannot silently
+      // reverse it. Without review retain both observations and quarantine.
+      return officialReview?{...old,scoreboard_disagreements}:{...old,scoreboard_disagreements,
+        result_disputed:true,result_dispute_kind:'independent',elo_eligible:false};
+    }
+    if(officialReview)return old;
+  }
+  // Most scoreboard responses omit neutral altogether. It is not false proof.
+  if(typeof updated.scoreboard_neutral_reported!=='boolean'&&
+     (old.neutral===true||typeof old.scoreboard_neutral_reported==='boolean')){
+    updated={...updated,neutral:old.neutral};
+  }
+  return {...old,...updated};
 }
 
 function mergeDuplicateD3Scorecards(list,gender){
@@ -489,13 +544,18 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       }
       const updated={...game,away:merged[0].id,home:merged[1].id};
       if(old?.status==='final'&&updated.status!=='final')continue;
-      const aliases={...old?.scoreboard_team_aliases};
-      for(let i=0;i<pair.length;i++)if(resolved[i].strict&&pair[i].id!==merged[i].id){
-        aliases[i===0?'away':'home']={source_id:pair[i].id,source_slug:pair[i].slug,
-          ncaa_org_id:merged[i].ncaa_org_id,source_url:NCAA_SCHOOL_INDEX};
+      const aliases={};
+      for(let i=0;i<pair.length;i++){
+        const side=i===0?'away':'home';
+        if(resolved[i].strict&&pair[i].id!==merged[i].id){
+          aliases[side]={source_id:pair[i].id,source_slug:pair[i].slug,
+            ncaa_org_id:merged[i].ncaa_org_id,source_url:NCAA_SCHOOL_INDEX};
+        }else if(old?.[side]===updated[side]&&old.scoreboard_team_aliases?.[side]){
+          aliases[side]=old.scoreboard_team_aliases[side];
+        }
       }
-      if(Object.keys(aliases).length)updated.scoreboard_team_aliases=aliases;
-      games.set(game.id,{...old,...updated});
+      updated.scoreboard_team_aliases=Object.keys(aliases).length?aliases:undefined;
+      games.set(game.id,mergeNCAAScoreboardRead(old,updated,gender));
     }
   }
   // Prior published contest rows keep their proven eligibility; merely seeing
@@ -603,7 +663,7 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       const reciprocal=f.source_verification==='reciprocal'&&
         (f.verified_by_org_ids||[]).includes(a)&&(f.verified_by_org_ids||[]).includes(h)&&
         new Set(f.official_schedule_sources||[]).size>=2;
-      if(f.neutral===true&&g.neutral!==true&&reciprocal&&g.source_provider==='NCAA scoreboard mirror'&&!g.result_resolution){
+      if(f.neutral===true&&g.neutral!==true&&reciprocal&&isNCAAScoreboardContest(g,gender)&&g.scoreboard_neutral_reported!==false&&!g.result_resolution){
         g.original_scoreboard_neutral=g.neutral;
         g.neutral=true;
         g.site_resolution='Neutral site explicitly corroborated by both official program calendars';
@@ -734,9 +794,11 @@ async function run(gender,deep=false){
       for(const pinned of recovered){
         const old=results.findIndex(r=>r.date===pinned.date);
         if(old<0){results.push(pinned);continue;}
-        const merged=new Map(results[old].items.map(x=>[x.game.id,x]));
-        for(const row of pinned.items)if(!merged.has(row.game.id))merged.set(row.game.id,row);
-        results[old]={...pinned,items:[...merged.values()]};
+        // Keep both exact-ID observations so source disagreements reach the
+        // scorecard quarantine, instead of dropping the pinned source here.
+        const current=results[old];
+        results[old]={...(current.error?pinned:current),historical_replay:true,
+          items:[...pinned.items,...current.items]};
       }
     }
   }
@@ -963,7 +1025,44 @@ function selftest(){
   assert.equal(restored.result_dispute_cleared_by.previous_kind,'independent');
   assert.deepEqual(restored.result_dispute_cleared_by.official_result_sources,resultSources);
   assert.deepEqual(restored.result_dispute_cleared_by.source_urls,resultSources);
-  console.log('DIII Elo, exact scoreboard aliases, and current/historical site reconciliation tests passed');
+  const urlVars=(g,d)=>JSON.parse(new URL(ncaaScoreboardUrl(g,d)).searchParams.get('variables'));
+  assert.deepEqual(urlVars('women','2026-12-08'),{sportCode:'WBB',division:3,seasonYear:2026,contestDate:'2026/12/08'});
+  assert.deepEqual(urlVars('men','2027-01-09'),{sportCode:'MBB',division:3,seasonYear:2026,contestDate:'2027/01/09'});
+  assert.equal(urlVars('women','2027-02-06').seasonYear,2026);
+  // These fields/roles match measured NCAA GraphQL output for Dec. 8.
+  const primaryRaw={contestId:6671457,url:'/game/6671457',gameState:'F',startTime:'15:00',
+    startTimeEpoch:1796760000,hasStartTime:true,teams:[
+      {isHome:true,seoname:'rochester-inst',nameShort:'RIT',score:72},
+      {isHome:false,seoname:'union-ny',nameShort:'Union (NY)',score:78}
+    ]};
+  const prim=gameRecord(primaryRaw,'2026-12-08','men','NCAA GraphQL').game;
+  assert.deepEqual([prim.id,prim.status,prim.away,prim.away_score,prim.home,prim.home_score,prim.start_time],
+    ['men-6671457','final','union-ny',78,'rochester-inst',72,'3:00 PM ET']);
+  assert.equal(prim.scoreboard_neutral_reported,undefined);
+  assert.equal(gameRecord({...primaryRaw,hasStartTime:false},'2026-12-08','men','NCAA GraphQL').game.start_time,'');
+  const explicitNeutral={...prim,neutral:true,scoreboard_neutral_reported:true,source_provider:'NCAA scoreboard mirror'};
+  assert.equal(mergeNCAAScoreboardRead(explicitNeutral,prim,'men').neutral,true);
+  const sameSchoolCanonical={...prim,away:'union-college-new-york',
+    scoreboard_team_aliases:{away:{source_id:prim.away,ncaa_org_id:727}}};
+  assert.equal(mergeNCAAScoreboardRead(prim,sameSchoolCanonical,'men').result_disputed,undefined);
+  assert.equal(mergeNCAAScoreboardRead(prim,sameSchoolCanonical,'men').away,sameSchoolCanonical.away);
+  assert.equal(mergeNCAAScoreboardRead(prim,{...sameSchoolCanonical,away_score:74},'men').scoreboard_disagreements[0].reason,
+    'different team-bound scores');
+  const conflicting={...prim,away_score:77,source_provider:'NCAA scoreboard mirror'};
+  const both=mergeNCAAScoreboardRead(conflicting,prim,'men');
+  assert.equal(both.away_score,77);
+  assert.equal(both.result_disputed,true);
+  assert.equal(both.scoreboard_disagreements[0].away_score,78);
+  assert.equal(mergeNCAAScoreboardRead(both,prim,'men').scoreboard_disagreements.length,1);
+  assert.equal(mergeNCAAScoreboardRead(prim,{...conflicting,date:'2026-12-09'},'men').scoreboard_disagreements[0].reason,'different dates');
+  assert.equal(mergeNCAAScoreboardRead(prim,{...conflicting,home:'unbound-other-team'},'men').scoreboard_disagreements[0].reason,'different schools');
+  assert.equal(mergeNCAAScoreboardRead(explicitNeutral,{...prim,scoreboard_neutral_reported:false},'men').result_disputed,true);
+  const adjudicated={...conflicting,result_resolution:'reviewed official box score or conference result',result_disputed:false};
+  const retainedReview=mergeNCAAScoreboardRead(adjudicated,prim,'men');
+  assert.equal(retainedReview.result_disputed,false);
+  assert.equal(retainedReview.away_score,77);
+  assert.equal(retainedReview.scoreboard_disagreements[0].away_score,78);
+  console.log('DIII NCAA season-start, source conflict, Elo and reviewed reconciliation tests passed');
 }
 if(process.argv.includes('--test'))selftest();
 else for(const gender of ['men','women'])await run(gender,process.argv.includes('--deep'));
