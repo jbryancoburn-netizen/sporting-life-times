@@ -27,3 +27,10 @@
 .d3-site-dispute .game-footer{border-top:1px solid #e8eef5;color:#334155}
 .d3-site-dispute .game-footer strong{display:block;margin-bottom:4px}
 .d3-site-dispute .game-footer a{margin-right:9px}
+
+/* Independent DIII routes share the college basketball desk components. */
+#d3-paper #home-content .columns>div:has(>section:not([hidden])){min-width:0}
+#d3-paper #elo-board .rank-table-wrap{overflow-x:auto}
+#d3-paper #elo-board .rank-table{width:100%}
+#d3-paper #d3-rank-search{width:100%;max-width:420px}
+#d3-paper .sl-day-controls{flex-wrap:wrap}

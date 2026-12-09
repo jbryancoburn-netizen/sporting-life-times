@@ -23,7 +23,7 @@
     'History': ['ncaam-history.html', 'ncaam-rivalry.html', 'cbb-logo-credits.html']
   };
   const section = lowerPage
-    ? query.has('team') ? 'Teams' : lowerSection[anchor] || lowerSection[view] || (page === 'd3-mens-basketball.html' ? 'Scores' : 'News')
+    ? query.has('team') ? 'Teams' : lowerSection[anchor] || lowerSection[view] || 'News'
     : page === 'college-basketball.html' && /^(teams|wbb-teams)$/.test(anchor) ? 'Teams'
     : Object.keys(sections).find(label => sections[label].includes(page));
 
@@ -33,11 +33,11 @@
     if (level !== 1) {
       const base = 'd' + level + '-' + edition + 's-basketball.html';
       const desk = (view, id) => level === 2 ? base + '?view=' + view
-        : base + (women ? '?view=desks' : '') + '#' + id;
+        : base + '?view=' + view + '#' + id;
       return {
         'Scores': desk('ledger', 'scores'), 'Teams': desk('teams', 'teams'),
         'Conferences': desk('conferences', 'conferences'), 'Rankings': desk('retro', 'elo'),
-        'News': level === 2 || women ? base : null,
+        'News': base,
         ...(level === 2 ? {'RETRO': desk('matchup', 'matchup-lab'), 'Matchup Lab': desk('matchup','matchup-lab')} : {}),
         'Sources & coverage': desk('sources', 'sources')
       };
