@@ -215,6 +215,8 @@ function ledgerGame(g,conferenceCard=false){
  const open=String(g.id)===new URLSearchParams(location.search).get('game');
  const receipt=gender==='men'?(pick?'<p class="ledger26-detail-note">'+(phase==='upcoming'?'RETRO pregame projection: ':'Saved RETRO pregame pick: ')+mensPickLine(pick,away,home)+'</p>':
    phase!=='upcoming'?'<p class="ledger26-detail-note">No saved pregame RETRO pick.</p>':''):eligibleForecast&&phase!=='upcoming'?'<p class="ledger26-detail-note">Published pregame estimate: '+esc(away.name)+' '+(100-g.pred_home_pct).toFixed(1)+'% · '+esc(home.name)+' '+g.pred_home_pct.toFixed(1)+'%</p>':'';
+ const prior=leanD2&&window.SLTCBBLowerSeries?.previous(g,state.seasonSeries);
+ const series=prior?window.SLTCBBLowerSeries.render(prior,id=>school(id).name,gameLink(prior)):'';
  const header=ledgerBroadcast(g,phase,interrupted?'':liveTopline,interrupted?interruptionLabel:'',
    phase==='upcoming'?pick:null,leanD2&&final?status:'');
  return '<article class="sl-game ledger26-card ledger26-card--'+gender+(conferenceCard?' slt-conference-game':'')+'" data-game-phase="'+phase+'"'+
@@ -222,7 +224,7 @@ function ledgerGame(g,conferenceCard=false){
    (leanD2?'<div class="d2-ledger-topline">'+header+'<a class="d2-ledger-gamefile" href="'+esc(gameLink(g))+
     '" aria-label="Open '+esc(matchup)+' Gamefile">Gamefile <span aria-hidden="true">›</span></a></div>':header)+
    '<details class="sl-game-expansion ledger26-expand" data-game-id="'+esc(g.id)+'"'+(open?' open':'')+'>'+
-   '<summary class="ledger26-summary" aria-label="Expand '+esc(matchup)+' game details">'+scorebug+
+   '<summary class="ledger26-summary" aria-label="Expand '+esc(matchup)+' game details">'+scorebug+series+
    (leanD2?'':'<span class="'+(conferenceCard?'ledger26-instruction':'ledger26-lean-open')+'" aria-hidden="true">Gamefile ›</span>')+
    '</summary><div class="ledger26-expanded">'+
    (detailsForecast?'<div class="ledger26-forecast-details">'+detailsForecast+'</div>':'')+receipt+
@@ -860,6 +862,7 @@ async function init(){try{const [res,logoRepairs,radioRegistry]=await Promise.al
   state.teams.set(t.id,{...t,not_eligible_for_dii_elo:true,outside_division:true});
 }
 if(Array.isArray(d.outside_dii?.games))d.games=[...(d.games||[]),...d.outside_dii.games];
+if(page==='home'&&desk==='scores')state.seasonSeries=window.SLTCBBLowerSeries?.build(d.games,2);
 indexRadio(radioRegistry);state.ranks=new Map(rankedTeams([...state.teams.values()]).map((t,i)=>[t.id,i+1]));state.form=window.SLTSportsScorebug?.verifiedFormIndex?.((d.games||[]).filter(g=>g.verified&&g.status==='final'&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:school(g.away).name,homeName:school(g.home).name,href:gameLink(g)})));const eligible=(d.teams||[]).filter(t=>!t.not_eligible_for_dii_elo).length;const summary=$('school-count-summary');if(summary)summary.textContent=eligible+' eligible DII programs · RETRO ratings';$('status').textContent='NCAA scoreboard / published program directory · '+(d.as_of?new Date(d.as_of).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'}):'Awaiting verified first refresh')+' · '+(d.quality?.status||'provisional coverage');if(document.body.dataset.page==='team')renderTeam(d);else if(document.body.dataset.page==='game')renderGame(d);else renderHome(d)}catch(e){$('status').textContent='Source feed unavailable; existing standings were not replaced with invented values.';const target=$('team-profile')||$('gamefile-profile')||(desk==='scores'?$('sl-games'):desk==='conferences'?$('conferences'):desk==='teams'?$('team-directory'):desk==='matchup-lab'?$('matchup-lab'):$('elo-board'));if(target){const tag=target.tagName==='UL'?'li':'div';target.innerHTML='<'+tag+' class="note">'+esc(e.message)+'</'+tag+'>';}}}
 mount();
 if(page==='home'&&desk==='scores')$('sl-games')?.addEventListener('error',ledgerConferenceFallback,true);

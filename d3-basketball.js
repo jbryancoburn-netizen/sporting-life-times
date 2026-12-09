@@ -163,6 +163,10 @@ function card(g){
   [g.completed_score_review?.claims?.find(c=>c.type==='official_ncaa_in_progress')?.source_url,'NCAA play-by-play (incomplete)']
  ].filter(([url])=>radioEvidenceUrl(url)).map(([url,label])=>
   '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join(' · '):'';
+ const prior=window.SLTCBBLowerSeries?.previous(g,state.seasonSeries);
+ const series=prior?window.SLTCBBLowerSeries.render(prior,id=>team(id).name,
+  own+'?'+new URLSearchParams({view:'ledger',date:prior.date,game:prior.id})):'';
+ const openGame='<span class="ledger26-instruction">OPEN GAME DETAILS +</span>';
  const links=(g.away_external_label?'':'<a href="'+teamLink(a)+'">'+esc(a.name)+'</a>')+
   (g.home_external_label?'':' · <a href="'+teamLink(h)+'">'+esc(h.name)+'</a>');
  return '<article class="game-card ledger26-card'+(unresolved?' d3-site-dispute':'')+'" data-d3-game-id="'+esc(g.id)+'">'+
@@ -170,7 +174,7 @@ function card(g){
   '</span>'+(reviewing?'<strong role="status">'+esc(completedReviewLabel)+'</strong>':'')+
   '<span>'+esc(g.network||'Broadcast unconfirmed')+'</span></div>'+
   '<details class="ledger26-expand"><summary class="ledger26-summary">'+scorebug+
-  forecast+'<span class="ledger26-instruction">OPEN GAME DETAILS +</span></summary>'+
+  forecast+(series?'<span class="cbb-archive-series-foot">'+series+openGame+'</span>':openGame)+'</summary>'+
   '<div class="ledger26-expanded">'+unresolvedNote+
   '<p class="ledger26-detail-note">'+esc(g.date+' · '+(g.start_time||g.tipoff_as_posted||'Time not verified')+
    (g.neutral?' · NEUTRAL SITE':''))+'</p>'+
@@ -483,6 +487,7 @@ async function start(){
   state.version=version;
   state.certified=false; // Release requires independent season certification; never infer from a nonempty feed.
   state.data=d;state.teams=new Map(d.teams.map(t=>[t.id,t]));state.ranks=new Map(d.teams.filter(t=>state.certified&&t.d3_confirmed&&t.games_rated&&Number.isFinite(t.elo)).sort((a,b)=>b.elo-a.elo).map((t,i)=>[t.id,i+1]));
+  state.seasonSeries=window.SLTCBBLowerSeries?.build(d.games,3);
   state.form=window.SLTSportsScorebug?.verifiedFormIndex?.(d.games.filter(g=>g.status==='final'&&g.elo_eligible&&!g.home_away_unresolved&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:team(g.away).name,homeName:team(g.home).name})));
   for(const id of ['game-date','prev-date','next-date','team-search','conference-select','d3-rank-search','d3-today','d3-filters','d3-game-search']){const node=$(id);if(node)node.replaceWith(node.cloneNode(true));}
   $('status').textContent='NCAA DIII game-source edition · '+(d.as_of?new Date(d.as_of).toLocaleString():'Source refresh pending')+' · '+verifiedLogoCount+' mapped school logos';

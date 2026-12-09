@@ -1,0 +1,13 @@
+.cbb-archive-series-foot{
+ display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:3px;
+}
+.cbb-archive-series{
+ display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;min-width:0;max-width:100%;
+ margin:1px 5px 3px 8px;padding:1px 3px;color:#344e69;
+ font:600 10px/1.3 Inter,system-ui,sans-serif;text-decoration:none;
+}
+.cbb-archive-series:hover,.cbb-archive-series:focus-visible{color:#174981;text-decoration:underline}
+.cbb-archive-series strong{font-weight:800;white-space:nowrap}
+.cbb-archive-series-score{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cbb-archive-series-date{font-size:.9em;white-space:nowrap}
+.cbb-archive-series-foot .ledger26-instruction{margin-inline-start:auto}
