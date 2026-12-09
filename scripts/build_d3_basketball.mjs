@@ -839,7 +839,22 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       }
       const matches=list.filter(x=>key(x)===key(g)||(reviewed&&matchesReviewedContestAlias(x,f,g,org,teams,gender)));
       if(reviewed){
-        reinstateReviewedFinal(list,matches,f,g,gender);quarantine.delete(key(g));continue;
+        if(f.exact_existing_ncaa_game_only===true){
+          const exact=matches.filter(x=>x.date===g.date&&x.status==='final'&&
+            !x.result_disputed&&!x.site_review_required&&!x.identity_review_required&&
+            validScore(x.away_score)&&validScore(x.home_score)&&
+            Array.isArray(f.contest_aliases)&&f.contest_aliases.some(alias=>{
+              if(!matchesReviewedContestAlias(x,{...f,contest_aliases:[alias]},g,org,teams,gender))return false;
+              const a=org.get(alias.away_org_id),h=org.get(alias.home_org_id);
+              return JSON.stringify([[a.id,Number(x.away_score)],[h.id,Number(x.home_score)]]
+                .sort((a,b)=>a[0].localeCompare(b[0])))===scoresBySchool(g);
+            }));
+          // This review can repair a verified NCAA card, never create one or
+          // silently merge unrelated/competing cards when its ID is missing.
+          if(exact.length!==1||matches.length!==1)continue;
+          reinstateReviewedFinal(list,exact,f,g,gender);
+        }else reinstateReviewedFinal(list,matches,f,g,gender);
+        quarantine.delete(key(g));continue;
       }
       const pair=key(g),proof=reciprocalFinals.get(pair)||[];
       proof.push(f);reciprocalFinals.set(pair,proof);
