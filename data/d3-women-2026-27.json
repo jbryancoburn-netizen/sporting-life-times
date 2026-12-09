@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T20:24:12.823Z",
+  "as_of": "2026-12-09T20:34:56.430Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,10 +14,10 @@
   "coverage": {
     "discovered_teams": 705,
     "confirmed_d3_teams": 415,
-    "published_games": 2495,
-    "valid_fixtures": 2495,
+    "published_games": 2479,
+    "valid_fixtures": 2479,
     "eligible_finals": 1381,
-    "duplicate_scorecards_collapsed": 532,
+    "duplicate_scorecards_collapsed": 548,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -38,7 +38,7 @@
         "finals": 57
       }
     ],
-    "reconciled_scoreboard_aliases": 375,
+    "reconciled_scoreboard_aliases": 377,
     "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
@@ -12860,7 +12860,7 @@
     {
       "id": "women-6663310",
       "date": "2026-11-06",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "muhlenberg-college",
       "status": "final",
       "away_score": 78,
@@ -12870,15 +12870,80 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "muhlenberg",
           "source_slug": "muhlenberg",
           "ncaa_org_id": 453,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 453,
+        "reviewed_duplicate_public_id": "women-official-2026-11-06-30114-453"
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-06-30114-453",
+          "date": "2026-11-06",
+          "away": "penn-state-university-abington",
+          "home": "muhlenberg-college",
+          "away_score": 78,
+          "home_score": 80,
+          "neutral": false,
+          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-11-06-30114-453",
+          "date": "2026-11-06",
+          "away": "penn-state-university-abington",
+          "home": "muhlenberg-college",
+          "away_score": 78,
+          "home_score": 80,
+          "neutral": false,
+          "source_url": "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6663310",
+        "women-official-2026-11-06-30114-453"
+      ],
+      "result_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6663310"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue_location": "Memorial Hall",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1500,
+      "pred_home_pct": 59.2
     },
     {
       "id": "women-6663437",
@@ -16431,7 +16496,7 @@
       "id": "women-6667709",
       "date": "2026-11-06",
       "away": "beloit-college",
-      "home": "iit",
+      "home": "illinois-institute-of-technology",
       "status": "final",
       "away_score": 57,
       "home_score": 61,
@@ -16440,81 +16505,59 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "beloit",
           "source_slug": "beloit",
           "ncaa_org_id": 53,
           "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "iit",
+          "source_slug": "iit",
+          "ncaa_org_id": 30172,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
-    },
-    {
-      "id": "women-official-2026-11-06-30114-453",
-      "date": "2026-11-06",
-      "away": "penn-state-university-abington",
-      "home": "muhlenberg-college",
-      "status": "final",
-      "away_score": 78,
-      "home_score": 80,
-      "neutral": false,
-      "venue": "",
-      "venue_location": "Memorial Hall",
-      "source_url": "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1500,
-      "pred_home_pct": 59.2,
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "school_result_org_id": 53,
+        "reviewed_duplicate_public_id": "women-official-2026-11-06-53-30172"
+      },
       "superseded_results": [
         {
-          "id": "women-official-2026-11-06-30114-453",
+          "id": "women-official-2026-11-06-53-30172",
           "date": "2026-11-06",
-          "away": "penn-state-university-abington",
-          "home": "muhlenberg-college",
-          "away_score": 78,
-          "home_score": 80,
+          "away": "beloit-college",
+          "home": "illinois-institute-of-technology",
+          "away_score": 57,
+          "home_score": 61,
           "neutral": false,
-          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
           "official_result_sources": [
-            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+            "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+            "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
           ]
         }
       ],
       "result_source_game_ids": [
-        "women-official-2026-11-06-30114-453"
+        "women-6667709",
+        "women-official-2026-11-06-53-30172"
       ],
       "result_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
-      "id": "women-official-2026-11-06-53-30172",
-      "date": "2026-11-06",
-      "away": "beloit-college",
-      "home": "illinois-institute-of-technology",
-      "status": "final",
-      "away_score": 57,
-      "home_score": 61,
-      "neutral": false,
-      "venue": "Keating Sports Center",
-      "venue_location": "Chicago, IL",
-      "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ncaa.com/game/6667709"
+      ],
       "official_result_sources": [
         "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "elo_eligible": true,
+      "venue": "Keating Sports Center",
+      "venue_location": "Chicago, IL",
       "venue_source_urls": [
         "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
@@ -23359,7 +23402,7 @@
     {
       "id": "women-6670466",
       "date": "2026-11-10",
-      "away": "iit",
+      "away": "illinois-institute-of-technology",
       "home": "north-park-university",
       "status": "final",
       "away_score": 61,
@@ -23369,7 +23412,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 496,
+        "reviewed_duplicate_public_id": "women-official-2026-11-10-30172-496"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "iit",
+          "source_slug": "iit",
+          "ncaa_org_id": 30172,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-10-30172-496",
+          "date": "2026-11-10",
+          "away": "illinois-institute-of-technology",
+          "home": "north-park-university",
+          "away_score": 61,
+          "home_score": 66,
+          "neutral": false,
+          "source_url": "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670466",
+        "women-official-2026-11-10-30172-496"
+      ],
+      "result_source_urls": [
+        "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670466"
+      ],
+      "official_result_sources": [
+        "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Carlson Gymnasium",
+      "venue_location": "Chicago, IL",
+      "venue_source_urls": [
+        "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1514.2,
+      "pregame_elo_away": 1509.8,
+      "pred_home_pct": 59.9
     },
     {
       "id": "women-6671858",
@@ -23821,31 +23917,6 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
-    },
-    {
-      "id": "women-official-2026-11-10-30172-496",
-      "date": "2026-11-10",
-      "away": "illinois-institute-of-technology",
-      "home": "north-park-university",
-      "status": "final",
-      "away_score": 61,
-      "home_score": 66,
-      "neutral": false,
-      "venue": "Carlson Gymnasium",
-      "venue_location": "Chicago, IL",
-      "source_url": "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.northpark.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.illinoistechathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1514.2,
-      "pregame_elo_away": 1509.8,
-      "pred_home_pct": 59.9
     },
     {
       "id": "women-official-2026-11-10-530-581",
@@ -25969,7 +26040,7 @@
     {
       "id": "women-6673326",
       "date": "2026-11-11",
-      "away": "wis-stevens-point",
+      "away": "university-of-wisconsin-stevens-point",
       "home": "lakeland-university",
       "status": "final",
       "away_score": 78,
@@ -25979,7 +26050,75 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 802,
+        "reviewed_duplicate_public_id": "women-official-2026-11-11-802-1164"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "wis-stevens-point",
+          "source_slug": "wis-stevens-point",
+          "ncaa_org_id": 802,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-11-802-1164",
+          "date": "2026-11-11",
+          "away": "university-of-wisconsin-stevens-point",
+          "home": "lakeland-university",
+          "away_score": 78,
+          "home_score": 48,
+          "neutral": false,
+          "source_url": "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-11-11-802-1164",
+          "date": "2026-11-11",
+          "away": "university-of-wisconsin-stevens-point",
+          "home": "lakeland-university",
+          "away_score": 78,
+          "home_score": 48,
+          "neutral": false,
+          "source_url": "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6673326",
+        "women-official-2026-11-11-802-1164"
+      ],
+      "result_source_urls": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6673326"
+      ],
+      "official_result_sources": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue": "Woltzen Gymnasium",
+      "venue_location": "Home",
+      "venue_source_urls": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1525.8,
+      "pred_home_pct": 55.6
     },
     {
       "id": "women-6673401",
@@ -26793,54 +26932,6 @@
       "pregame_elo_home": 1481.4,
       "pregame_elo_away": 1500,
       "pred_home_pct": 56.6
-    },
-    {
-      "id": "women-official-2026-11-11-802-1164",
-      "date": "2026-11-11",
-      "away": "university-of-wisconsin-stevens-point",
-      "home": "lakeland-university",
-      "status": "final",
-      "away_score": 78,
-      "home_score": 48,
-      "neutral": false,
-      "venue": "Woltzen Gymnasium",
-      "venue_location": "Plymouth, Wis.",
-      "source_url": "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1525.8,
-      "pred_home_pct": 55.6,
-      "superseded_results": [
-        {
-          "id": "women-official-2026-11-11-802-1164",
-          "date": "2026-11-11",
-          "away": "university-of-wisconsin-stevens-point",
-          "home": "lakeland-university",
-          "away_score": 78,
-          "home_score": 48,
-          "neutral": false,
-          "source_url": "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true",
-          "official_result_sources": [
-            "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "women-official-2026-11-11-802-1164"
-      ],
-      "result_source_urls": [
-        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://lakelandmuskies.com/sports/womens-basketball/schedule?grid=true"
-      ]
     },
     {
       "id": "women-6647255",
@@ -42280,7 +42371,7 @@
     {
       "id": "women-6670456",
       "date": "2026-11-18",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "salisbury-university",
       "status": "final",
       "away_score": 64,
@@ -42290,7 +42381,75 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 622,
+        "reviewed_duplicate_public_id": "women-official-2026-11-18-30114-622"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-18-30114-622",
+          "date": "2026-11-18",
+          "away": "penn-state-university-abington",
+          "home": "salisbury-university",
+          "away_score": 64,
+          "home_score": 68,
+          "neutral": false,
+          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-11-18-30114-622",
+          "date": "2026-11-18",
+          "away": "penn-state-university-abington",
+          "home": "salisbury-university",
+          "away_score": 64,
+          "home_score": 68,
+          "neutral": false,
+          "source_url": "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670456",
+        "women-official-2026-11-18-30114-622"
+      ],
+      "result_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670456",
+        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Maggs Physical Activities Center",
+      "venue_location": "Salisbury, MD",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1487.5,
+      "pregame_elo_away": 1480.9,
+      "pred_home_pct": 60.2
     },
     {
       "id": "women-6670482",
@@ -42672,8 +42831,8 @@
     {
       "id": "women-6671548",
       "date": "2026-11-18",
-      "away": "wis-superior",
-      "home": "wis-stevens-point",
+      "away": "university-of-wisconsin-superior",
+      "home": "university-of-wisconsin-stevens-point",
       "status": "final",
       "away_score": 52,
       "home_score": 78,
@@ -42682,7 +42841,66 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 802,
+        "reviewed_duplicate_public_id": "women-official-2026-11-18-804-802"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "wis-superior",
+          "source_slug": "wis-superior",
+          "ncaa_org_id": 804,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "wis-stevens-point",
+          "source_slug": "wis-stevens-point",
+          "ncaa_org_id": 802,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-18-804-802",
+          "date": "2026-11-18",
+          "away": "university-of-wisconsin-superior",
+          "home": "university-of-wisconsin-stevens-point",
+          "away_score": 52,
+          "home_score": 78,
+          "neutral": false,
+          "source_url": "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.uwsyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6671548",
+        "women-official-2026-11-18-804-802"
+      ],
+      "result_source_urls": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6671548"
+      ],
+      "official_result_sources": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.uwsyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Shirley Egner Court at Berg Gym",
+      "venue_location": "Stevens Point, Wis.",
+      "venue_source_urls": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.uwsyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1551.5,
+      "pregame_elo_away": 1463.8,
+      "pred_home_pct": 70.7
     },
     {
       "id": "women-6671794",
@@ -43545,79 +43763,6 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
-    },
-    {
-      "id": "women-official-2026-11-18-30114-622",
-      "date": "2026-11-18",
-      "away": "penn-state-university-abington",
-      "home": "salisbury-university",
-      "status": "final",
-      "away_score": 64,
-      "home_score": 68,
-      "neutral": false,
-      "venue": "Maggs Physical Activities Center",
-      "venue_location": "Salisbury, MD",
-      "source_url": "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1487.5,
-      "pregame_elo_away": 1480.9,
-      "pred_home_pct": 60.2,
-      "superseded_results": [
-        {
-          "id": "women-official-2026-11-18-30114-622",
-          "date": "2026-11-18",
-          "away": "penn-state-university-abington",
-          "home": "salisbury-university",
-          "away_score": 64,
-          "home_score": 68,
-          "neutral": false,
-          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "women-official-2026-11-18-30114-622"
-      ],
-      "result_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
-      "id": "women-official-2026-11-18-804-802",
-      "date": "2026-11-18",
-      "away": "university-of-wisconsin-superior",
-      "home": "university-of-wisconsin-stevens-point",
-      "status": "final",
-      "away_score": 52,
-      "home_score": 78,
-      "neutral": false,
-      "venue": "Shirley Egner Court at Berg Gym",
-      "venue_location": "Stevens Point, Wis.",
-      "source_url": "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.uwsyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.uwsyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1551.5,
-      "pregame_elo_away": 1463.8,
-      "pred_home_pct": 70.7
     },
     {
       "id": "women-6658427",
@@ -53355,8 +53500,8 @@
     {
       "id": "women-6673678",
       "date": "2026-11-22",
-      "away": "mit",
-      "home": "lyndon-st",
+      "away": "massachusetts-institute-of-technology",
+      "home": "vermont-state-university-lyndon",
       "status": "final",
       "away_score": 82,
       "home_score": 45,
@@ -53365,7 +53510,66 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 398,
+        "reviewed_duplicate_public_id": "women-official-2026-11-22-398-30065"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "mit",
+          "source_slug": "mit",
+          "ncaa_org_id": 398,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "lyndon-st",
+          "source_slug": "lyndon-st",
+          "ncaa_org_id": 30065,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-22-398-30065",
+          "date": "2026-11-22",
+          "away": "massachusetts-institute-of-technology",
+          "home": "vermont-state-university-lyndon",
+          "away_score": 82,
+          "home_score": 45,
+          "neutral": false,
+          "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6673678",
+        "women-official-2026-11-22-398-30065"
+      ],
+      "result_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673678"
+      ],
+      "official_result_sources": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue": "George W. Stannard Gymnasium",
+      "venue_location": "Lyndonville, VT",
+      "venue_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1502.2,
+      "pregame_elo_away": 1514.2,
+      "pred_home_pct": 57.6
     },
     {
       "id": "women-6674447",
@@ -53577,31 +53781,6 @@
       "pregame_elo_home": 1558.6,
       "pregame_elo_away": 1487.8,
       "pred_home_pct": 60.1
-    },
-    {
-      "id": "women-official-2026-11-22-398-30065",
-      "date": "2026-11-22",
-      "away": "massachusetts-institute-of-technology",
-      "home": "vermont-state-university-lyndon",
-      "status": "final",
-      "away_score": 82,
-      "home_score": 45,
-      "neutral": false,
-      "venue": "George W. Stannard Gymnasium",
-      "venue_location": "Lyndonville, VT",
-      "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1502.2,
-      "pregame_elo_away": 1514.2,
-      "pred_home_pct": 57.6
     },
     {
       "id": "women-official-2026-11-22-424-755",
@@ -54280,7 +54459,7 @@
     {
       "id": "women-6679562",
       "date": "2026-11-23",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "albright-college",
       "status": "final",
       "away_score": 54,
@@ -54290,25 +54469,53 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
-    },
-    {
-      "id": "women-official-2026-11-23-30114-16",
-      "date": "2026-11-23",
-      "away": "penn-state-university-abington",
-      "home": "albright-college",
-      "status": "final",
-      "away_score": 54,
-      "home_score": 57,
-      "neutral": false,
-      "venue": "George C. Bollman Center",
-      "venue_location": "READING",
-      "source_url": "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "school_result_org_id": 16,
+        "reviewed_duplicate_public_id": "women-official-2026-11-23-30114-16"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-23-30114-16",
+          "date": "2026-11-23",
+          "away": "penn-state-university-abington",
+          "home": "albright-college",
+          "away_score": 54,
+          "home_score": 57,
+          "neutral": false,
+          "source_url": "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6679562",
+        "women-official-2026-11-23-30114-16"
+      ],
+      "result_source_urls": [
+        "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ncaa.com/game/6679562"
+      ],
       "official_result_sources": [
         "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
-      "elo_eligible": true,
+      "venue": "George C. Bollman Center",
+      "venue_location": "READING",
       "venue_source_urls": [
         "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.albrightathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
@@ -57319,7 +57526,7 @@
     {
       "id": "women-6671182",
       "date": "2026-11-24",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "nazareth-university",
       "status": "final",
       "away_score": 56,
@@ -57329,7 +57536,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 461,
+        "reviewed_duplicate_public_id": "women-official-2026-11-24-30114-461"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-24-30114-461",
+          "date": "2026-11-24",
+          "away": "penn-state-university-abington",
+          "home": "nazareth-university",
+          "away_score": 56,
+          "home_score": 73,
+          "neutral": false,
+          "source_url": "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6671182",
+        "women-official-2026-11-24-30114-461"
+      ],
+      "result_source_urls": [
+        "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6671182"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Kidera Gymnasium",
+      "venue_location": "Rochester, NY",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1506.1,
+      "pregame_elo_away": 1455.4,
+      "pred_home_pct": 66.1
     },
     {
       "id": "women-6671228",
@@ -57829,7 +58089,7 @@
       "id": "women-6672632",
       "date": "2026-11-24",
       "away": "nichols-college",
-      "home": "mit",
+      "home": "massachusetts-institute-of-technology",
       "status": "final",
       "away_score": 74,
       "home_score": 64,
@@ -57838,7 +58098,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 398,
+        "reviewed_duplicate_public_id": "women-official-2026-11-24-484-398"
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "mit",
+          "source_slug": "mit",
+          "ncaa_org_id": 398,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-24-484-398",
+          "date": "2026-11-24",
+          "away": "nichols-college",
+          "home": "massachusetts-institute-of-technology",
+          "away_score": 74,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.nicholsathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672632",
+        "women-official-2026-11-24-484-398"
+      ],
+      "result_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672632"
+      ],
+      "official_result_sources": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.nicholsathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue": "Rockwell Cage",
+      "venue_location": "Cambridge, MA",
+      "venue_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.nicholsathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1528,
+      "pregame_elo_away": 1529.6,
+      "pred_home_pct": 59
     },
     {
       "id": "women-6672648",
@@ -58979,7 +59292,7 @@
       "id": "women-6678143",
       "date": "2026-11-24",
       "away": "amherst-college",
-      "home": "suny-new-paltz",
+      "home": "state-university-of-new-york-at-new-paltz",
       "status": "final",
       "away_score": 63,
       "home_score": 31,
@@ -58988,7 +59301,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 24,
+        "reviewed_duplicate_public_id": "women-official-2026-11-24-24-475"
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "suny-new-paltz",
+          "source_slug": "suny-new-paltz",
+          "ncaa_org_id": 475,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-24-24-475",
+          "date": "2026-11-24",
+          "away": "amherst-college",
+          "home": "state-university-of-new-york-at-new-paltz",
+          "away_score": 63,
+          "home_score": 31,
+          "neutral": false,
+          "source_url": "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.nphawks.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6678143",
+        "women-official-2026-11-24-24-475"
+      ],
+      "result_source_urls": [
+        "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6678143"
+      ],
+      "official_result_sources": [
+        "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.nphawks.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue": "Hawk Center",
+      "venue_location": "New Paltz, NY",
+      "venue_source_urls": [
+        "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.nphawks.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1490.3,
+      "pregame_elo_away": 1556.9,
+      "pred_home_pct": 49.8
     },
     {
       "id": "women-6678220",
@@ -59101,31 +59467,6 @@
       "pred_home_pct": 58.1
     },
     {
-      "id": "women-official-2026-11-24-24-475",
-      "date": "2026-11-24",
-      "away": "amherst-college",
-      "home": "state-university-of-new-york-at-new-paltz",
-      "status": "final",
-      "away_score": 63,
-      "home_score": 31,
-      "neutral": false,
-      "venue": "Athletic and Wellness Center",
-      "venue_location": "New Paltz, NY",
-      "source_url": "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.nphawks.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.nphawks.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1490.3,
-      "pregame_elo_away": 1556.9,
-      "pred_home_pct": 49.8
-    },
-    {
       "id": "women-official-2026-11-24-30036-30190",
       "date": "2026-11-24",
       "away": "mount-aloysius-college",
@@ -59174,31 +59515,6 @@
       ]
     },
     {
-      "id": "women-official-2026-11-24-30114-461",
-      "date": "2026-11-24",
-      "away": "penn-state-university-abington",
-      "home": "nazareth-university",
-      "status": "final",
-      "away_score": 56,
-      "home_score": 73,
-      "neutral": false,
-      "venue": "Kidera Gymnasium",
-      "venue_location": "Rochester, NY",
-      "source_url": "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1506.1,
-      "pregame_elo_away": 1455.4,
-      "pred_home_pct": 66.1
-    },
-    {
       "id": "women-official-2026-11-24-480-329",
       "date": "2026-11-24",
       "away": "the-city-college-of-new-york",
@@ -59222,31 +59538,6 @@
       "pregame_elo_home": 1489.7,
       "pregame_elo_away": 1462.4,
       "pred_home_pct": 63
-    },
-    {
-      "id": "women-official-2026-11-24-484-398",
-      "date": "2026-11-24",
-      "away": "nichols-college",
-      "home": "massachusetts-institute-of-technology",
-      "status": "final",
-      "away_score": 74,
-      "home_score": 64,
-      "neutral": false,
-      "venue": "Rockwell Cage",
-      "venue_location": "Cambridge, MA",
-      "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.nicholsathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.nicholsathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1528,
-      "pregame_elo_away": 1529.6,
-      "pred_home_pct": 59
     },
     {
       "id": "women-official-2026-11-24-491-745",
@@ -66951,7 +67242,7 @@
     {
       "id": "women-6670487",
       "date": "2026-12-02",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "wilson-college",
       "status": "final",
       "away_score": 99,
@@ -66961,15 +67252,80 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "wilson",
           "source_slug": "wilson",
           "ncaa_org_id": 12973,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true",
+        "school_result_org_id": 12973,
+        "reviewed_duplicate_public_id": "women-official-2026-12-02-30114-12973"
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-02-30114-12973",
+          "date": "2026-12-02",
+          "away": "penn-state-university-abington",
+          "home": "wilson-college",
+          "away_score": 99,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-12-02-30114-12973",
+          "date": "2026-12-02",
+          "away": "penn-state-university-abington",
+          "home": "wilson-college",
+          "away_score": 99,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670487",
+        "women-official-2026-12-02-30114-12973"
+      ],
+      "result_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670487",
+        "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue_location": "Chambersburg, Pa.",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1453.3,
+      "pregame_elo_away": 1447.2,
+      "pred_home_pct": 60.1
     },
     {
       "id": "women-6670489",
@@ -68719,7 +69075,7 @@
       "id": "women-6674518",
       "date": "2026-12-02",
       "away": "tufts-university",
-      "home": "mit",
+      "home": "massachusetts-institute-of-technology",
       "status": "final",
       "away_score": 57,
       "home_score": 64,
@@ -68728,15 +69084,81 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "tufts",
           "source_slug": "tufts",
           "ncaa_org_id": 717,
           "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "mit",
+          "source_slug": "mit",
+          "ncaa_org_id": 398,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 398,
+        "reviewed_duplicate_public_id": "women-official-2026-12-02-717-398"
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-02-717-398",
+          "date": "2026-12-02",
+          "away": "tufts-university",
+          "home": "massachusetts-institute-of-technology",
+          "away_score": 57,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-12-02-717-398",
+          "date": "2026-12-02",
+          "away": "tufts-university",
+          "home": "massachusetts-institute-of-technology",
+          "away_score": 57,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6674518",
+        "women-official-2026-12-02-717-398"
+      ],
+      "result_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6674518"
+      ],
+      "official_result_sources": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Rockwell Cage",
+      "venue_location": "Cambridge, MA",
+      "venue_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1513.9,
+      "pregame_elo_away": 1540.4,
+      "pred_home_pct": 55.5
     },
     {
       "id": "women-6674526",
@@ -69364,54 +69786,6 @@
       "pred_home_pct": 65
     },
     {
-      "id": "women-official-2026-12-02-30114-12973",
-      "date": "2026-12-02",
-      "away": "penn-state-university-abington",
-      "home": "wilson-college",
-      "status": "final",
-      "away_score": 99,
-      "home_score": 64,
-      "neutral": false,
-      "venue": "",
-      "venue_location": "Chambersburg, Pa.",
-      "source_url": "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1453.3,
-      "pregame_elo_away": 1447.2,
-      "pred_home_pct": 60.1,
-      "superseded_results": [
-        {
-          "id": "women-official-2026-12-02-30114-12973",
-          "date": "2026-12-02",
-          "away": "penn-state-university-abington",
-          "home": "wilson-college",
-          "away_score": 99,
-          "home_score": 64,
-          "neutral": false,
-          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "women-official-2026-12-02-30114-12973"
-      ],
-      "result_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.wilsonphoenix.com/sports/womens-basketball/schedule?grid=true"
-      ]
-    },
-    {
       "id": "women-official-2026-12-02-401-662",
       "date": "2026-12-02",
       "away": "university-of-massachusetts-boston",
@@ -69508,54 +69882,6 @@
       "pregame_elo_home": 1489.6,
       "pregame_elo_away": 1486.1,
       "pred_home_pct": 59.7
-    },
-    {
-      "id": "women-official-2026-12-02-717-398",
-      "date": "2026-12-02",
-      "away": "tufts-university",
-      "home": "massachusetts-institute-of-technology",
-      "status": "final",
-      "away_score": 57,
-      "home_score": 64,
-      "neutral": false,
-      "venue": "Rockwell Cage",
-      "venue_location": "Cambridge, MA",
-      "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1513.9,
-      "pregame_elo_away": 1540.4,
-      "pred_home_pct": 55.5,
-      "superseded_results": [
-        {
-          "id": "women-official-2026-12-02-717-398",
-          "date": "2026-12-02",
-          "away": "tufts-university",
-          "home": "massachusetts-institute-of-technology",
-          "away_score": 57,
-          "home_score": 64,
-          "neutral": false,
-          "source_url": "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "women-official-2026-12-02-717-398"
-      ],
-      "result_source_urls": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
     },
     {
       "id": "women-6648972",
@@ -76307,7 +76633,7 @@
       "id": "women-6671097",
       "date": "2026-12-05",
       "away": "penn-state-berks-college",
-      "home": "penn-st-abington",
+      "home": "penn-state-university-abington",
       "status": "final",
       "away_score": 58,
       "home_score": 89,
@@ -76316,15 +76642,81 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "penn-st-berks",
           "source_slug": "penn-st-berks",
           "ncaa_org_id": 30044,
           "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true",
+        "school_result_org_id": 30044,
+        "reviewed_duplicate_public_id": "women-official-2026-12-05-30044-30114"
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-05-30044-30114",
+          "date": "2026-12-05",
+          "away": "penn-state-berks-college",
+          "home": "penn-state-university-abington",
+          "away_score": 58,
+          "home_score": 89,
+          "neutral": false,
+          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-12-05-30044-30114",
+          "date": "2026-12-05",
+          "away": "penn-state-berks-college",
+          "home": "penn-state-university-abington",
+          "away_score": 58,
+          "home_score": 89,
+          "neutral": false,
+          "source_url": "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6671097",
+        "women-official-2026-12-05-30044-30114"
+      ],
+      "result_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6671097",
+        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue": "Bryn Athyn College | Asplundh Field House",
+      "venue_location": "Bryn Athyn, PA",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1461.7,
+      "pregame_elo_away": 1461,
+      "pred_home_pct": 59.3
     },
     {
       "id": "women-6671118",
@@ -78049,7 +78441,7 @@
       "id": "women-6674073",
       "date": "2026-12-05",
       "away": "smith-college",
-      "home": "mit",
+      "home": "massachusetts-institute-of-technology",
       "status": "final",
       "away_score": 51,
       "home_score": 37,
@@ -78058,15 +78450,66 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "smith",
           "source_slug": "smith",
           "ncaa_org_id": 644,
           "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "mit",
+          "source_slug": "mit",
+          "ncaa_org_id": 398,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 398,
+        "reviewed_duplicate_public_id": "women-official-2026-12-05-644-398"
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-05-644-398",
+          "date": "2026-12-05",
+          "away": "smith-college",
+          "home": "massachusetts-institute-of-technology",
+          "away_score": 51,
+          "home_score": 37,
+          "neutral": false,
+          "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.gosmithbears.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6674073",
+        "women-official-2026-12-05-644-398"
+      ],
+      "result_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6674073"
+      ],
+      "official_result_sources": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gosmithbears.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "venue": "Rockwell Cage",
+      "venue_location": "Cambridge, MA",
+      "venue_source_urls": [
+        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gosmithbears.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1524.5,
+      "pregame_elo_away": 1534.9,
+      "pred_home_pct": 57.8
     },
     {
       "id": "women-6674075",
@@ -79445,54 +79888,6 @@
       "pred_home_pct": 63.9
     },
     {
-      "id": "women-official-2026-12-05-30044-30114",
-      "date": "2026-12-05",
-      "away": "penn-state-berks-college",
-      "home": "penn-state-university-abington",
-      "status": "final",
-      "away_score": 58,
-      "home_score": 89,
-      "neutral": false,
-      "venue": "Bryn Athyn College | Asplundh Field House",
-      "venue_location": "Bryn Athyn, PA",
-      "source_url": "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1461.7,
-      "pregame_elo_away": 1461,
-      "pred_home_pct": 59.3,
-      "superseded_results": [
-        {
-          "id": "women-official-2026-12-05-30044-30114",
-          "date": "2026-12-05",
-          "away": "penn-state-berks-college",
-          "home": "penn-state-university-abington",
-          "away_score": 58,
-          "home_score": 89,
-          "neutral": false,
-          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "women-official-2026-12-05-30044-30114"
-      ],
-      "result_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
-      ]
-    },
-    {
       "id": "women-official-2026-12-05-462-802",
       "date": "2026-12-05",
       "away": "nebraska-wesleyan-university",
@@ -79516,31 +79911,6 @@
       "pregame_elo_home": 1568.2,
       "pregame_elo_away": 1512.7,
       "pred_home_pct": 57.9
-    },
-    {
-      "id": "women-official-2026-12-05-644-398",
-      "date": "2026-12-05",
-      "away": "smith-college",
-      "home": "massachusetts-institute-of-technology",
-      "status": "final",
-      "away_score": 51,
-      "home_score": 37,
-      "neutral": false,
-      "venue": "Rockwell Cage",
-      "venue_location": "Cambridge, MA",
-      "source_url": "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gosmithbears.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://mitathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gosmithbears.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1524.5,
-      "pregame_elo_away": 1534.9,
-      "pred_home_pct": 57.8
     },
     {
       "id": "women-official-2026-12-05-673-163",
@@ -79616,7 +79986,7 @@
     {
       "id": "women-6662044",
       "date": "2026-12-06",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "new-york-university",
       "status": "final",
       "away_score": 41,
@@ -79626,15 +79996,81 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "new-york-u",
           "source_slug": "new-york-u",
           "ncaa_org_id": 479,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 479,
+        "reviewed_duplicate_public_id": "women-official-2026-12-06-30114-479"
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-06-30114-479",
+          "date": "2026-12-06",
+          "away": "penn-state-university-abington",
+          "home": "new-york-university",
+          "away_score": 41,
+          "home_score": 89,
+          "neutral": false,
+          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        },
+        {
+          "id": "women-official-2026-12-06-30114-479",
+          "date": "2026-12-06",
+          "away": "penn-state-university-abington",
+          "home": "new-york-university",
+          "away_score": 41,
+          "home_score": 89,
+          "neutral": false,
+          "source_url": "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6662044",
+        "women-official-2026-12-06-30114-479"
+      ],
+      "result_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6662044"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "John A. Paulson Center",
+      "venue_location": "New York, NY",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1524.8,
+      "pregame_elo_away": 1471.4,
+      "pred_home_pct": 66.4
     },
     {
       "id": "women-6664260",
@@ -79871,54 +80307,6 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
-    },
-    {
-      "id": "women-official-2026-12-06-30114-479",
-      "date": "2026-12-06",
-      "away": "penn-state-university-abington",
-      "home": "new-york-university",
-      "status": "final",
-      "away_score": 41,
-      "home_score": 89,
-      "neutral": false,
-      "venue": "John A. Paulson Center",
-      "venue_location": "New York, NY",
-      "source_url": "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1524.8,
-      "pregame_elo_away": 1471.4,
-      "pred_home_pct": 66.4,
-      "superseded_results": [
-        {
-          "id": "women-official-2026-12-06-30114-479",
-          "date": "2026-12-06",
-          "away": "penn-state-university-abington",
-          "home": "new-york-university",
-          "away_score": 41,
-          "home_score": 89,
-          "neutral": false,
-          "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-            "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "women-official-2026-12-06-30114-479"
-      ],
-      "result_source_urls": [
-        "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.gonyuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
     },
     {
       "id": "women-official-2026-12-06-30190-461",

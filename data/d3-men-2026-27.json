@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T20:24:06.831Z",
+  "as_of": "2026-12-09T20:34:50.948Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,10 +14,10 @@
   "coverage": {
     "discovered_teams": 768,
     "confirmed_d3_teams": 406,
-    "published_games": 2529,
-    "valid_fixtures": 2529,
+    "published_games": 2520,
+    "valid_fixtures": 2520,
     "eligible_finals": 1339,
-    "duplicate_scorecards_collapsed": 524,
+    "duplicate_scorecards_collapsed": 533,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -13171,7 +13171,7 @@
       "id": "men-6660416",
       "date": "2026-11-06",
       "away": "colby-sawyer-college",
-      "home": "lyndon-st",
+      "home": "vermont-state-university-lyndon",
       "status": "final",
       "away_score": 81,
       "home_score": 91,
@@ -13180,7 +13180,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 152,
+        "reviewed_duplicate_public_id": "men-official-2026-11-06-152-30065"
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "lyndon-st",
+          "source_slug": "lyndon-st",
+          "ncaa_org_id": 30065,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-06-152-30065",
+          "date": "2026-11-06",
+          "away": "colby-sawyer-college",
+          "home": "vermont-state-university-lyndon",
+          "away_score": 81,
+          "home_score": 91,
+          "neutral": false,
+          "source_url": "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6660416",
+        "men-official-2026-11-06-152-30065"
+      ],
+      "result_source_urls": [
+        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6660416"
+      ],
+      "official_result_sources": [
+        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+      ],
+      "venue": "George W. Stannard Gymnasium",
+      "venue_location": "Lyndonville, VT",
+      "venue_source_urls": [
+        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1500,
+      "pred_home_pct": 59.2
     },
     {
       "id": "men-6660419",
@@ -13489,7 +13542,7 @@
     {
       "id": "men-6662341",
       "date": "2026-11-06",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "arcadia-university",
       "status": "final",
       "away_score": 84,
@@ -13499,7 +13552,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 966,
+        "reviewed_duplicate_public_id": "men-official-2026-11-06-30114-966"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-06-30114-966",
+          "date": "2026-11-06",
+          "away": "penn-state-university-abington",
+          "home": "arcadia-university",
+          "away_score": 84,
+          "home_score": 88,
+          "neutral": false,
+          "source_url": "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6662341",
+        "men-official-2026-11-06-30114-966"
+      ],
+      "result_source_urls": [
+        "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6662341"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Alumni Gymnasium",
+      "venue_location": "Glenside, Pa.",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1500,
+      "pred_home_pct": 59.2
     },
     {
       "id": "men-6662771",
@@ -16816,31 +16922,6 @@
       ]
     },
     {
-      "id": "men-official-2026-11-06-152-30065",
-      "date": "2026-11-06",
-      "away": "colby-sawyer-college",
-      "home": "vermont-state-university-lyndon",
-      "status": "final",
-      "away_score": 81,
-      "home_score": 91,
-      "neutral": false,
-      "venue": "George W. Stannard Gymnasium",
-      "venue_location": "Lyndonville, VT",
-      "source_url": "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1500,
-      "pred_home_pct": 59.2
-    },
-    {
       "id": "men-official-2026-11-06-30038-755",
       "date": "2026-11-06",
       "away": "bethany-lutheran-college",
@@ -16860,31 +16941,6 @@
       "venue_source_urls": [
         "https://washubears.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.blcvikings.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1500,
-      "pred_home_pct": 59.2
-    },
-    {
-      "id": "men-official-2026-11-06-30114-966",
-      "date": "2026-11-06",
-      "away": "penn-state-university-abington",
-      "home": "arcadia-university",
-      "status": "final",
-      "away_score": 84,
-      "home_score": 88,
-      "neutral": false,
-      "venue": "Alumni Gymnasium",
-      "venue_location": "Glenside, Pa.",
-      "source_url": "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.arcadiaknights.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1500,
       "pregame_elo_away": 1500,
@@ -24456,7 +24512,7 @@
       "id": "men-6660479",
       "date": "2026-11-11",
       "away": "st-olaf-college",
-      "home": "wis-stevens-point",
+      "home": "university-of-wisconsin-stevens-point",
       "status": "final",
       "away_score": 49,
       "home_score": 64,
@@ -24465,7 +24521,75 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 615,
+        "reviewed_duplicate_public_id": "men-official-2026-11-11-615-802"
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "wis-stevens-point",
+          "source_slug": "wis-stevens-point",
+          "ncaa_org_id": 802,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-11-615-802",
+          "date": "2026-11-11",
+          "away": "st-olaf-college",
+          "home": "university-of-wisconsin-stevens-point",
+          "away_score": 49,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        },
+        {
+          "id": "men-official-2026-11-11-615-802",
+          "date": "2026-11-11",
+          "away": "st-olaf-college",
+          "home": "university-of-wisconsin-stevens-point",
+          "away_score": 49,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6660479",
+        "men-official-2026-11-11-615-802"
+      ],
+      "result_source_urls": [
+        "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6660479"
+      ],
+      "official_result_sources": [
+        "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Bennett Court at Quandt Fieldhouse",
+      "venue_location": "Stevens Point, Wis.",
+      "venue_source_urls": [
+        "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1480.8,
+      "pred_home_pct": 61.9
     },
     {
       "id": "men-6660642",
@@ -27764,54 +27888,6 @@
       "result_source_urls": [
         "https://guilfordquakers.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://ncwsports.com/sports/mens-basketball/schedule?grid=true"
-      ]
-    },
-    {
-      "id": "men-official-2026-11-11-615-802",
-      "date": "2026-11-11",
-      "away": "st-olaf-college",
-      "home": "university-of-wisconsin-stevens-point",
-      "status": "final",
-      "away_score": 49,
-      "home_score": 64,
-      "neutral": false,
-      "venue": "Quandt Fieldhouse",
-      "venue_location": "Stevens Point, Wis.",
-      "source_url": "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1480.8,
-      "pred_home_pct": 61.9,
-      "superseded_results": [
-        {
-          "id": "men-official-2026-11-11-615-802",
-          "date": "2026-11-11",
-          "away": "st-olaf-college",
-          "home": "university-of-wisconsin-stevens-point",
-          "away_score": 49,
-          "home_score": 64,
-          "neutral": false,
-          "source_url": "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-            "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "men-official-2026-11-11-615-802"
-      ],
-      "result_source_urls": [
-        "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ]
     },
     {
@@ -46107,8 +46183,8 @@
     {
       "id": "men-6669213",
       "date": "2026-11-20",
-      "away": "lyndon-st",
-      "home": "cobleskill-st",
+      "away": "vermont-state-university-lyndon",
+      "home": "state-university-of-new-york-at-cobleskill",
       "status": "final",
       "away_score": 72,
       "home_score": 83,
@@ -46117,7 +46193,81 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true",
+        "school_result_org_id": 30065,
+        "reviewed_duplicate_public_id": "men-official-2026-11-20-30065-30083"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "lyndon-st",
+          "source_slug": "lyndon-st",
+          "ncaa_org_id": 30065,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "cobleskill-st",
+          "source_slug": "cobleskill-st",
+          "ncaa_org_id": 30083,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-20-30065-30083",
+          "date": "2026-11-20",
+          "away": "vermont-state-university-lyndon",
+          "home": "state-university-of-new-york-at-cobleskill",
+          "away_score": 72,
+          "home_score": 83,
+          "neutral": false,
+          "source_url": "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+          ]
+        },
+        {
+          "id": "men-official-2026-11-20-30065-30083",
+          "date": "2026-11-20",
+          "away": "vermont-state-university-lyndon",
+          "home": "state-university-of-new-york-at-cobleskill",
+          "away_score": 72,
+          "home_score": 83,
+          "neutral": false,
+          "source_url": "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6669213",
+        "men-official-2026-11-20-30065-30083"
+      ],
+      "result_source_urls": [
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6669213"
+      ],
+      "official_result_sources": [
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+      ],
+      "venue": "Iorio Gymnasium",
+      "venue_location": "Cobleskill, NY",
+      "venue_source_urls": [
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1470.7,
+      "pregame_elo_away": 1509.8,
+      "pred_home_pct": 53.7
     },
     {
       "id": "men-6670747",
@@ -47042,54 +47192,6 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
-    },
-    {
-      "id": "men-official-2026-11-20-30065-30083",
-      "date": "2026-11-20",
-      "away": "vermont-state-university-lyndon",
-      "home": "state-university-of-new-york-at-cobleskill",
-      "status": "final",
-      "away_score": 72,
-      "home_score": 83,
-      "neutral": false,
-      "venue": "Iorio Gymnasium",
-      "venue_location": "Cobleskill, NY",
-      "source_url": "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true",
-      "official_result_sources": [
-        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1470.7,
-      "pregame_elo_away": 1509.8,
-      "pred_home_pct": 53.7,
-      "superseded_results": [
-        {
-          "id": "men-official-2026-11-20-30065-30083",
-          "date": "2026-11-20",
-          "away": "vermont-state-university-lyndon",
-          "home": "state-university-of-new-york-at-cobleskill",
-          "away_score": 72,
-          "home_score": 83,
-          "neutral": false,
-          "source_url": "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-            "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "men-official-2026-11-20-30065-30083"
-      ],
-      "result_source_urls": [
-        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
-      ]
     },
     {
       "id": "men-official-2026-11-20-38-803",
@@ -49882,7 +49984,7 @@
     {
       "id": "men-6669210",
       "date": "2026-11-21",
-      "away": "penn-st-abington",
+      "away": "penn-state-university-abington",
       "home": "gwynedd-mercy-university",
       "status": "final",
       "away_score": 87,
@@ -49892,7 +49994,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+        "school_result_org_id": 12399,
+        "reviewed_duplicate_public_id": "men-official-2026-11-21-30114-12399"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-21-30114-12399",
+          "date": "2026-11-21",
+          "away": "penn-state-university-abington",
+          "home": "gwynedd-mercy-university",
+          "away_score": 87,
+          "home_score": 89,
+          "neutral": false,
+          "source_url": "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+            "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6669210",
+        "men-official-2026-11-21-30114-12399"
+      ],
+      "result_source_urls": [
+        "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6669210"
+      ],
+      "official_result_sources": [
+        "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "The Griffin Complex",
+      "venue_location": "Gwynedd Valley, PA",
+      "venue_source_urls": [
+        "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1473.7,
+      "pregame_elo_away": 1484.4,
+      "pred_home_pct": 57.8
     },
     {
       "id": "men-6669222",
@@ -52893,31 +53048,6 @@
         "neutral": true,
         "source_url": "https://www.cuwfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true"
       }
-    },
-    {
-      "id": "men-official-2026-11-21-30114-12399",
-      "date": "2026-11-21",
-      "away": "penn-state-university-abington",
-      "home": "gwynedd-mercy-university",
-      "status": "final",
-      "away_score": 87,
-      "home_score": 89,
-      "neutral": false,
-      "venue": "The Griffin Complex",
-      "venue_location": "Gwynedd Valley, PA",
-      "source_url": "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
-      "official_result_sources": [
-        "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
-        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
-        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1473.7,
-      "pregame_elo_away": 1484.4,
-      "pred_home_pct": 57.8
     },
     {
       "id": "men-official-2026-11-21-401-279",
@@ -57113,7 +57243,7 @@
       "id": "men-6669008",
       "date": "2026-11-24",
       "away": "colby-sawyer-college",
-      "home": "castleton",
+      "home": "vermont-state-university-castleton",
       "status": "final",
       "away_score": 65,
       "home_score": 81,
@@ -57122,7 +57252,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 123,
+        "reviewed_duplicate_public_id": "men-official-2026-11-24-152-123"
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "castleton",
+          "source_slug": "castleton",
+          "ncaa_org_id": 123,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-24-152-123",
+          "date": "2026-11-24",
+          "away": "colby-sawyer-college",
+          "home": "vermont-state-university-castleton",
+          "away_score": 65,
+          "home_score": 81,
+          "neutral": false,
+          "source_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6669008",
+        "men-official-2026-11-24-152-123"
+      ],
+      "result_source_urls": [
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6669008"
+      ],
+      "official_result_sources": [
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Glenbrook Gym",
+      "venue_location": "Castleton, VT",
+      "venue_source_urls": [
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1510.9,
+      "pregame_elo_away": 1462.3,
+      "pred_home_pct": 65.8
     },
     {
       "id": "men-6669087",
@@ -58770,7 +58953,7 @@
       "id": "men-6672953",
       "date": "2026-11-24",
       "away": "amherst-college",
-      "home": "old-westbury",
+      "home": "state-university-of-new-york-at-old-westbury",
       "status": "final",
       "away_score": 81,
       "home_score": 57,
@@ -58779,7 +58962,60 @@
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 24,
+        "reviewed_duplicate_public_id": "men-official-2026-11-24-24-524"
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "old-westbury",
+          "source_slug": "old-westbury",
+          "ncaa_org_id": 524,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-11-24-24-524",
+          "date": "2026-11-24",
+          "away": "amherst-college",
+          "home": "state-university-of-new-york-at-old-westbury",
+          "away_score": 81,
+          "home_score": 57,
+          "neutral": false,
+          "source_url": "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.oldwestburypanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6672953",
+        "men-official-2026-11-24-24-524"
+      ],
+      "result_source_urls": [
+        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672953"
+      ],
+      "official_result_sources": [
+        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.oldwestburypanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Clark Athletic Center",
+      "venue_location": "Old Westbury, NY",
+      "venue_source_urls": [
+        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.oldwestburypanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1518.2,
+      "pregame_elo_away": 1539,
+      "pred_home_pct": 56.3
     },
     {
       "id": "men-6673036",
@@ -60018,56 +60254,6 @@
       "pregame_elo_home": 1515.2,
       "pregame_elo_away": 1473.2,
       "pred_home_pct": 64.9
-    },
-    {
-      "id": "men-official-2026-11-24-152-123",
-      "date": "2026-11-24",
-      "away": "colby-sawyer-college",
-      "home": "vermont-state-university-castleton",
-      "status": "final",
-      "away_score": 65,
-      "home_score": 81,
-      "neutral": false,
-      "venue": "Glenbrook Gym",
-      "venue_location": "Castleton, VT",
-      "source_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1510.9,
-      "pregame_elo_away": 1462.3,
-      "pred_home_pct": 65.8
-    },
-    {
-      "id": "men-official-2026-11-24-24-524",
-      "date": "2026-11-24",
-      "away": "amherst-college",
-      "home": "state-university-of-new-york-at-old-westbury",
-      "status": "final",
-      "away_score": 81,
-      "home_score": 57,
-      "neutral": false,
-      "venue": "Clark Athletic Center Gym",
-      "venue_location": "Old Westbury, NY",
-      "source_url": "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.oldwestburypanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.oldwestburypanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1518.2,
-      "pregame_elo_away": 1539,
-      "pred_home_pct": 56.3
     },
     {
       "id": "men-6650130",
@@ -72473,7 +72659,7 @@
     {
       "id": "men-6661929",
       "date": "2026-12-05",
-      "away": "wis-stevens-point",
+      "away": "university-of-wisconsin-stevens-point",
       "home": "trine-university",
       "status": "final",
       "away_score": 80,
@@ -72483,15 +72669,80 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "wis-stevens-point",
+          "source_slug": "wis-stevens-point",
+          "ncaa_org_id": 802,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "trine",
           "source_slug": "trine",
           "ncaa_org_id": 30037,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "school_result_org_id": 802,
+        "reviewed_duplicate_public_id": "men-official-2026-12-05-802-30037"
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-05-802-30037",
+          "date": "2026-12-05",
+          "away": "university-of-wisconsin-stevens-point",
+          "home": "trine-university",
+          "away_score": 80,
+          "home_score": 75,
+          "neutral": false,
+          "source_url": "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        },
+        {
+          "id": "men-official-2026-12-05-802-30037",
+          "date": "2026-12-05",
+          "away": "university-of-wisconsin-stevens-point",
+          "home": "trine-university",
+          "away_score": 80,
+          "home_score": 75,
+          "neutral": false,
+          "source_url": "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6661929",
+        "men-official-2026-12-05-802-30037"
+      ],
+      "result_source_urls": [
+        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6661929"
+      ],
+      "official_result_sources": [
+        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue_location": "Angola, IN",
+      "venue_source_urls": [
+        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1494.4,
+      "pregame_elo_away": 1542.6,
+      "pred_home_pct": 52.4
     },
     {
       "id": "men-6661984",
@@ -74831,7 +75082,7 @@
       "id": "men-6669081",
       "date": "2026-12-05",
       "away": "penn-state-berks-college",
-      "home": "penn-st-abington",
+      "home": "penn-state-university-abington",
       "status": "final",
       "away_score": 70,
       "home_score": 85,
@@ -74840,15 +75091,66 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "penn-st-berks",
           "source_slug": "penn-st-berks",
           "ncaa_org_id": 30044,
           "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "penn-st-abington",
+          "source_slug": "penn-st-abington",
+          "ncaa_org_id": 30114,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "legacy_scoreboard_identity_review": {
+        "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
+        "reviewed_at": "2026-12-09",
+        "school_index_url": "https://www.ncaa.com/json/schools",
+        "school_result_url": "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "school_result_org_id": 30044,
+        "reviewed_duplicate_public_id": "men-official-2026-12-05-30044-30114"
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-05-30044-30114",
+          "date": "2026-12-05",
+          "away": "penn-state-berks-college",
+          "home": "penn-state-university-abington",
+          "away_score": 70,
+          "home_score": 85,
+          "neutral": false,
+          "source_url": "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "official_result_sources": [
+            "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6669081",
+        "men-official-2026-12-05-30044-30114"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6669081",
+        "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "venue": "Bryn Athyn College | Asplundh Field House",
+      "venue_location": "Bryn Athyn, PA",
+      "venue_source_urls": [
+        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "pregame_elo_home": 1478.6,
+      "pregame_elo_away": 1453,
+      "pred_home_pct": 62.7
     },
     {
       "id": "men-6669138",
@@ -79818,31 +80120,6 @@
       ]
     },
     {
-      "id": "men-official-2026-12-05-30044-30114",
-      "date": "2026-12-05",
-      "away": "penn-state-berks-college",
-      "home": "penn-state-university-abington",
-      "status": "final",
-      "away_score": 70,
-      "home_score": 85,
-      "neutral": false,
-      "venue": "Bryn Athyn College | Asplundh Field House",
-      "venue_location": "Bryn Athyn, PA",
-      "source_url": "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "official_result_sources": [
-        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://www.psuberksathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ],
-      "pregame_elo_home": 1478.6,
-      "pregame_elo_away": 1453,
-      "pred_home_pct": 62.7
-    },
-    {
       "id": "men-official-2026-12-05-30245-412",
       "date": "2026-12-05",
       "away": "johnson-wales-university-charlotte",
@@ -79961,54 +80238,6 @@
       "result_source_urls": [
         "https://washubears.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://websterathletics.com/sports/mens-basketball/schedule?grid=true"
-      ]
-    },
-    {
-      "id": "men-official-2026-12-05-802-30037",
-      "date": "2026-12-05",
-      "away": "university-of-wisconsin-stevens-point",
-      "home": "trine-university",
-      "status": "final",
-      "away_score": 80,
-      "home_score": 75,
-      "neutral": false,
-      "venue": "",
-      "venue_location": "Angola, Ind.",
-      "source_url": "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "venue_source_urls": [
-        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1494.4,
-      "pregame_elo_away": 1542.6,
-      "pred_home_pct": 52.4,
-      "superseded_results": [
-        {
-          "id": "men-official-2026-12-05-802-30037",
-          "date": "2026-12-05",
-          "away": "university-of-wisconsin-stevens-point",
-          "home": "trine-university",
-          "away_score": 80,
-          "home_score": 75,
-          "neutral": false,
-          "source_url": "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "official_result_sources": [
-            "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-            "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
-          ]
-        }
-      ],
-      "result_source_game_ids": [
-        "men-official-2026-12-05-802-30037"
-      ],
-      "result_source_urls": [
-        "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ]
     },
     {
