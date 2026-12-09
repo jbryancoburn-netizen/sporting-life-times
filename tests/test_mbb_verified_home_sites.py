@@ -1,4 +1,5 @@
 """Regression tests for source-backed RETRO home-court verification."""
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -56,7 +57,7 @@ class VerifiedHomeSiteTests(unittest.TestCase):
     def test_neutral_never_receives_home_edge(self):
         self.sites["games"]["2026-11-08|222|111"]["neutral"] = True
         g, c = self.check()
-        self.assertEqual(g["venue_verification"], "unverified")
+        self.assertEqual(g["venue_verification"], "verified_neutral")
         self.assertEqual(c["neutral_site"], 1)
 
     def test_mismatched_arena_fails_closed(self):
@@ -103,6 +104,41 @@ class VerifiedHomeSiteTests(unittest.TestCase):
         second, c2 = self.check(first)
         self.assertEqual(first, second)
         self.assertEqual(c1["verified_home"], c2["verified_home"])
+
+    def test_real_pretipoff_evidence_survives_a_forecast_refresh(self):
+        data = Path(__file__).resolve().parents[1] / "data"
+        def load(name):
+            return json.loads((data / name).read_text())
+        fixtures = load("ncaam-2026-27-upcoming-forecasts.json")["games"]
+        archive = load("retro-pregame-archive-2026-27.json")["predictions"]
+        crosswalk = load("ncaam-2026-27-espn-team-crosswalk.json")
+        for event_id, arena, site_key in [
+            ("espn:401921883", "The Barn by Blue Cross and Blue Shield of Minnesota", "2026-12-08|356|135"),
+            ("espn:401917563", "Jenny Craig Pavilion", "2026-12-08|30|301"),
+        ]:
+            with self.subTest(event=event_id):
+                game = next(row for row in fixtures if row["id"] == event_id).copy()
+                args = (crosswalk, {"games": {}}, {}, archive)
+                apply_verified_home_sites([game], *args)
+                self.assertEqual(game["venue_verification"], "verified_home")
+                self.assertEqual(game["venue_arena"], arena)
+                self.assertTrue(game["venue_source_url"].startswith("https://"))
+                verified = game.copy()
+                apply_verified_home_sites([game], *args)
+                self.assertEqual(game, verified)
+                game["date"] = "2026-12-09"
+                apply_verified_home_sites([game], *args)
+                self.assertEqual(game["venue_verification"], "unverified")
+                self.assertNotIn("venue_source_url", game)
+                game = verified.copy()
+                site = {"neutral": True, "arena": "New Neutral Arena", "source": "https://school.example.edu/correction",
+                        "verification": "exact_official_game_site"}
+                apply_verified_home_sites([game], crosswalk, {"games": {site_key: site}}, {}, archive)
+                self.assertEqual(game["venue_verification"], "verified_neutral")
+                self.assertEqual(game["venue_arena"], "New Neutral Arena")
+                apply_verified_home_sites([game], crosswalk, {"conflict_keys": [site_key]}, {}, archive)
+                self.assertEqual(game["venue_verification"], "unverified")
+                self.assertNotIn("venue_source_url", game)
 
 
 if __name__ == "__main__":

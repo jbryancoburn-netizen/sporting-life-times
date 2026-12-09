@@ -88,6 +88,8 @@ venue_audit = apply_verified_home_sites(
     load("data/ncaam-2026-27-espn-team-crosswalk.json"),
     load("data/mbb-slate-game-sites-2026-27.json"),
     load("data/mbb-arena-registry.json"),
+    load("data/retro-pregame-archive-2026-27.json")["predictions"],
+    load("data/cbb-forecast-venue-overrides-2026-27.json")["men"],
 )
 
 elo = {r["team_id"]: float(r["elo"]) for r in ratings["rankings"]}

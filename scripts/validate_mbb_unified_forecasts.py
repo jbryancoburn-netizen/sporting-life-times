@@ -17,7 +17,7 @@ def load(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-def validate(ratings, calibration, forecasts, sites, arenas, crosswalk):
+def validate(ratings, calibration, forecasts, sites, arenas, crosswalk, archive=(), overrides=None):
     if ratings.get("model") != "retro-clean-slate" or ratings.get("starting_elo") != 1500:
         raise ValueError("Unexpected RETRO model or starting rating")
     elo = {r["team_id"]: float(r["elo"]) for r in ratings["rankings"]}
@@ -32,7 +32,7 @@ def validate(ratings, calibration, forecasts, sites, arenas, crosswalk):
     if not isinstance(original, list) or not original:
         raise ValueError("Expected a populated forecast ledger")
     derived = copy.deepcopy(original)
-    audit = apply_verified_home_sites(derived, crosswalk, sites, arenas)
+    audit = apply_verified_home_sites(derived, crosswalk, sites, arenas, archive, overrides)
     if len(original) != len(derived):
         raise ValueError("Venue classification altered fixture count")
 
@@ -44,8 +44,8 @@ def validate(ratings, calibration, forecasts, sites, arenas, crosswalk):
         seen.add(game_id)
         if expected.get("venue_verification") != actual.get("venue_verification"):
             raise ValueError("Venue provenance mismatch: " + game_id)
-        if expected.get("venue_verification") == "verified_home":
-            for key in ("venue_source_url", "venue_evidence_method", "venue_evidence_key", "venue_arena"):
+        if expected.get("venue_verification") in ("verified_home", "verified_neutral"):
+            for key in ("venue_source_url", "venue_evidence_method", "venue_evidence_key", "venue_arena", "venue_verified_at"):
                 if actual.get(key) != expected.get(key):
                     raise ValueError("Home court evidence mismatch for " + game_id + ": " + key)
 
@@ -69,14 +69,17 @@ def validate(ratings, calibration, forecasts, sites, arenas, crosswalk):
         if actual.get("forecast_model") != "retro-central-elo-uncapped-v2":
             raise ValueError("Unexpected forecast formula: " + game_id)
 
-    if audit["verified_home"] + audit["unchanged_manual"] != sum(
+    verified_count = sum(audit[key] for key in (
+        "verified_home", "verified_neutral", "unchanged_manual", "archived_site_reused", "dated_overrides"
+    ))
+    if verified_count != sum(
         g.get("venue_verification") == "verified_home" or g.get("venue_verification") == "verified_neutral"
         for g in original
     ):
         raise ValueError("Verified venue count inconsistency")
     return {"status": "PASS", "fixtures": len(original), "official_home_matches": audit["verified_home"],
-            "manual_home_or_neutral": audit["unchanged_manual"], "unverified": len(original)-
-            audit["verified_home"]-audit["unchanged_manual"], "rating_date": ratings.get("as_of")}
+            "manual_home_or_neutral": audit["unchanged_manual"], "archived_site_reused": audit["archived_site_reused"],
+            "unverified": len(original)-verified_count, "rating_date": ratings.get("as_of")}
 
 
 if __name__ == "__main__":
@@ -87,4 +90,6 @@ if __name__ == "__main__":
         load("data/mbb-slate-game-sites-2026-27.json"),
         load("data/mbb-arena-registry.json"),
         load("data/ncaam-2026-27-espn-team-crosswalk.json"),
+        load("data/retro-pregame-archive-2026-27.json")["predictions"],
+        load("data/cbb-forecast-venue-overrides-2026-27.json")["men"],
     ), sort_keys=True))
