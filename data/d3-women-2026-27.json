@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T18:28:21.899Z",
+  "as_of": "2026-12-09T18:32:19.465Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,106 +14,23 @@
   "coverage": {
     "discovered_teams": 743,
     "confirmed_d3_teams": 415,
-    "published_games": 2680,
-    "valid_fixtures": 2679,
+    "published_games": 2672,
+    "valid_fixtures": 2671,
     "eligible_finals": 779,
-    "scanned_days": 53,
-    "failed_days": [
+    "scanned_days": 19,
+    "failed_days": [],
+    "historical_scoreboard_replays": [
       {
-        "date": "2026-10-15",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
+        "date": "2026-11-06",
+        "finals": 86
       },
       {
-        "date": "2026-10-16",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
+        "date": "2026-11-15",
+        "finals": 37
       },
       {
-        "date": "2026-10-17",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-18",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-19",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-20",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-21",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-22",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-23",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-24",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-25",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-26",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-27",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-28",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-29",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-30",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-10-31",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-11-01",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-11-26",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-12-23",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-12-24",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-12-25",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-12-26",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
-      {
-        "date": "2026-12-27",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
+        "date": "2026-11-17",
+        "finals": 57
       }
     ],
     "full_school_calendar_audit": false,
@@ -13484,20 +13401,44 @@
       "away_score": 43,
       "home_score": 80,
       "start_time": "7:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6667669",
+      "source_url": "https://otterbeincardinals.com/sports/womens-basketball/stats/2026-27/alma-college/boxscore/8107",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "venue": "Rike Center",
-      "venue_location": "Westerville, Ohio",
+      "venue_location": "Westerville, OH",
       "venue_source_urls": [
         "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.otterbeincardinals.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1500,
       "pregame_elo_away": 1500,
-      "pred_home_pct": 59.2
+      "pred_home_pct": 59.2,
+      "official_result_sources": [
+        "https://almascots.com/news/2026/11/6/womens-basketball-second-half-surge-lifts-15-otterbein-past-scots.aspx",
+        "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://otterbeincardinals.com/sports/womens-basketball/stats/2026-27/alma-college/boxscore/8107",
+        "https://www.otterbeincardinals.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Alma at Otterbein: both NCAA identities and away/home scores verified against official school sources; no matching prior ledger final.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6667669"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6667669",
+          "away": "alma-college",
+          "home": "otterbein-university",
+          "away_score": 43,
+          "home_score": 80,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6667669"
+        }
+      ]
     },
     {
       "id": "women-6667670",
@@ -13847,12 +13788,12 @@
       "away_score": 69,
       "home_score": 47,
       "start_time": "5:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6667688",
+      "source_url": "https://bwyellowjackets.com/sports/womens-basketball/stats/2026-27/hanover/boxscore/9233",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
-      "venue": "Collier Arena",
+      "venue": "John Collier Arena",
       "venue_location": "Hanover, IN",
       "venue_source_urls": [
         "https://athletics.hanover.edu/sports/womens-basketball/schedule?grid=true",
@@ -13860,7 +13801,31 @@
       ],
       "pregame_elo_home": 1500,
       "pregame_elo_away": 1500,
-      "pred_home_pct": 59.2
+      "pred_home_pct": 59.2,
+      "official_result_sources": [
+        "https://athletics.hanover.edu/sports/womens-basketball/schedule?grid=true",
+        "https://bwyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://bwyellowjackets.com/sports/womens-basketball/stats/2026-27/hanover/boxscore/9233",
+        "https://www.bwyellowjackets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Baldwin Wallace at Hanover: both NCAA identities and away/home scores verified against official school sources; no matching prior ledger final.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6667688"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6667688",
+          "away": "baldwin-wallace-university",
+          "home": "hanover-college",
+          "away_score": 69,
+          "home_score": 47,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6667688"
+        }
+      ]
     },
     {
       "id": "women-6667689",
@@ -13939,20 +13904,44 @@
       "away_score": 52,
       "home_score": 72,
       "start_time": "5:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6667693",
+      "source_url": "https://babsonathletics.com/sports/womens-basketball/stats/2026-27/roger-williams/boxscore/16362",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "venue": "Staake Gymnasium",
-      "venue_location": "Babson Park, Mass.",
+      "venue_location": "Babson Park, MA",
       "venue_source_urls": [
         "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.rwuhawks.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1500,
       "pregame_elo_away": 1500,
-      "pred_home_pct": 59.2
+      "pred_home_pct": 59.2,
+      "official_result_sources": [
+        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://babsonathletics.com/sports/womens-basketball/stats/2026-27/roger-williams/boxscore/16362",
+        "https://rwuhawks.com/news/2026/11/6/womens-basketball-womens-basketball-falls-at-babson-in-season-opener.aspx",
+        "https://www.rwuhawks.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Roger Williams at Babson: both NCAA identities and away/home scores verified against official school sources; no matching prior ledger final.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6667693"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6667693",
+          "away": "roger-williams-university",
+          "home": "babson-college",
+          "away_score": 52,
+          "home_score": 72,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6667693"
+        }
+      ]
     },
     {
       "id": "women-6667694",
@@ -49189,16 +49178,59 @@
       "id": "women-6673180",
       "date": "2026-12-07",
       "away": "regent-university",
-      "home": "notre-dame-md",
+      "home": "notre-dame-of-maryland-university",
       "status": "final",
       "away_score": 43,
       "home_score": 62,
       "start_time": "7:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6673180",
+      "source_url": "https://notredamegators.com/sports/womens-basketball/stats/2026-27/regent/boxscore/4440",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "MBK Sports Complex",
+      "venue_location": "Baltimore, Md.",
+      "official_result_sources": [
+        "https://notredamegators.com/sports/womens-basketball/stats/2026-27/regent/boxscore/4440",
+        "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true",
+        "https://regentroyals.com/sports/womens-basketball/stats/2026/notre-dame-of-maryland-university/boxscore/4654",
+        "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6673180",
+        "women-official-2026-12-07-30264-8600"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6673180",
+          "away": "regent-university",
+          "home": "notre-dame-md",
+          "away_score": 43,
+          "home_score": 62,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6673180"
+        },
+        {
+          "id": "women-official-2026-12-07-30264-8600",
+          "away": "regent-university",
+          "home": "notre-dame-of-maryland-university",
+          "away_score": 43,
+          "home_score": 62,
+          "neutral": false,
+          "source_url": "https://notredamegators.com/sports/womens-basketball/stats/2026-27/regent/boxscore/4440"
+        }
+      ],
+      "venue_source_urls": [
+        "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true",
+        "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1456.7,
+      "pregame_elo_away": 1442.3,
+      "pred_home_pct": 61.2
     },
     {
       "id": "women-6674013",
@@ -49219,16 +49251,59 @@
       "id": "women-6674504",
       "date": "2026-12-07",
       "away": "bryn-mawr-college",
-      "home": "penn-st-berks",
+      "home": "penn-state-berks-college",
       "status": "final",
       "away_score": 67,
       "home_score": 76,
       "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6674504",
+      "source_url": "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/bryn-mawr-college/boxscore/7299",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Beaver Athletics and Wellness Center",
+      "venue_location": "Reading, PA",
+      "official_result_sources": [
+        "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
+        "https://psuberksathletics.com/news/2026/12/7/womens-basketball-secures-victory-over-bryn-mawr-in-overtime.aspx",
+        "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/bryn-mawr-college/boxscore/7299",
+        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6674504",
+        "women-official-2026-12-07-82-30044"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6674504",
+          "away": "bryn-mawr-college",
+          "home": "penn-st-berks",
+          "away_score": 67,
+          "home_score": 76,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6674504"
+        },
+        {
+          "id": "women-official-2026-12-07-82-30044",
+          "away": "bryn-mawr-college",
+          "home": "penn-state-berks-college",
+          "away_score": 67,
+          "home_score": 76,
+          "neutral": false,
+          "source_url": "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/bryn-mawr-college/boxscore/7299"
+        }
+      ],
+      "venue_source_urls": [
+        "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1464.9,
+      "pregame_elo_away": 1516.4,
+      "pred_home_pct": 51.9
     },
     {
       "id": "women-6678139",
@@ -49244,68 +49319,6 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
-    },
-    {
-      "id": "women-official-2026-12-07-30264-8600",
-      "date": "2026-12-07",
-      "away": "regent-university",
-      "home": "notre-dame-of-maryland-university",
-      "status": "final",
-      "away_score": 43,
-      "home_score": 62,
-      "neutral": false,
-      "venue": "MBK Sports Complex",
-      "venue_location": "Baltimore, Md.",
-      "source_url": "https://notredamegators.com/sports/womens-basketball/stats/2026-27/regent/boxscore/4440",
-      "official_result_sources": [
-        "https://notredamegators.com/sports/womens-basketball/stats/2026-27/regent/boxscore/4440",
-        "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true",
-        "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true",
-        "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1456.7,
-      "pregame_elo_away": 1442.3,
-      "pred_home_pct": 61.2
-    },
-    {
-      "id": "women-official-2026-12-07-82-30044",
-      "date": "2026-12-07",
-      "away": "bryn-mawr-college",
-      "home": "penn-state-berks-college",
-      "status": "final",
-      "away_score": 67,
-      "home_score": 76,
-      "neutral": false,
-      "venue": "Beaver Athletics and Wellness Center",
-      "venue_location": "Reading, PA",
-      "source_url": "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/bryn-mawr-college/boxscore/7299",
-      "official_result_sources": [
-        "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
-        "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/bryn-mawr-college/boxscore/7299",
-        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1464.9,
-      "pregame_elo_away": 1516.4,
-      "pred_home_pct": 51.9
     },
     {
       "id": "women-6646742",
@@ -49400,17 +49413,60 @@
     {
       "id": "women-6662050",
       "date": "2026-12-08",
-      "away": "east-mennonite",
+      "away": "eastern-mennonite-university",
       "home": "randolph-college",
       "status": "final",
       "away_score": 56,
       "home_score": 48,
       "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6662050",
+      "source_url": "https://emuroyals.com/sports/womens-basketball/stats/2026-27/randolph-college/boxscore/7243",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Frances and Don Giles Gymnasium",
+      "venue_location": "Lynchburg, VA",
+      "official_result_sources": [
+        "https://emuroyals.com/sports/womens-basketball/stats/2026-27/randolph-college/boxscore/7243",
+        "https://randolphwildcats.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.randolphwildcats.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6662050",
+        "women-official-2026-12-08-203-566"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6662050",
+          "away": "east-mennonite",
+          "home": "randolph-college",
+          "away_score": 56,
+          "home_score": 48,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6662050"
+        },
+        {
+          "id": "women-official-2026-12-08-203-566",
+          "away": "eastern-mennonite-university",
+          "home": "randolph-college",
+          "away_score": 56,
+          "home_score": 48,
+          "neutral": false,
+          "source_url": "https://emuroyals.com/sports/womens-basketball/stats/2026-27/randolph-college/boxscore/7243"
+        }
+      ],
+      "venue_source_urls": [
+        "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.randolphwildcats.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "pregame_elo_home": 1522.9,
+      "pregame_elo_away": 1536.4,
+      "pred_home_pct": 57.4
     },
     {
       "id": "women-6667076",
@@ -49506,16 +49562,58 @@
       "id": "women-6669736",
       "date": "2026-12-08",
       "away": "emerson-college",
-      "home": "western-new-eng",
+      "home": "western-new-england-university",
       "status": "final",
       "away_score": 39,
       "home_score": 51,
       "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6669736",
+      "source_url": "https://emersonlions.com/sports/womens-basketball/stats/2026-27/western-new-england-university/boxscore/4463",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Anthony S. Caprio Alumni Healthful Living Center",
+      "venue_location": "Springfield, MA",
+      "official_result_sources": [
+        "https://emersonlions.com/sports/womens-basketball/stats/2026-27/western-new-england-university/boxscore/4463",
+        "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.wnegoldenbears.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6669736",
+        "women-official-2026-12-08-214-775"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6669736",
+          "away": "emerson-college",
+          "home": "western-new-eng",
+          "away_score": 39,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6669736"
+        },
+        {
+          "id": "women-official-2026-12-08-214-775",
+          "away": "emerson-college",
+          "home": "western-new-england-university",
+          "away_score": 39,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://emersonlions.com/sports/womens-basketball/stats/2026-27/western-new-england-university/boxscore/4463"
+        }
+      ],
+      "venue_source_urls": [
+        "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.wnegoldenbears.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1557.9,
+      "pregame_elo_away": 1508.2,
+      "pred_home_pct": 65.9
     },
     {
       "id": "women-6669771",
@@ -49567,31 +49665,116 @@
       "id": "women-6670301",
       "date": "2026-12-08",
       "away": "gwynedd-mercy-university",
-      "home": "penn-st-harrisburg",
+      "home": "penn-state-harrisburg",
       "status": "final",
       "away_score": 63,
       "home_score": 73,
       "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6670301",
+      "source_url": "https://psuharrisburgsports.com/sports/womens-basketball/stats/2026-27/gwynedd-mercy/boxscore/5702",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Capital Union Building",
+      "venue_location": "Middletown, PA",
+      "official_result_sources": [
+        "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://psuharrisburgsports.com/news/2026/12/8/womens-basketball-big-second-half-results-in-comeback-victory-for-womens-hoops.aspx",
+        "https://psuharrisburgsports.com/sports/womens-basketball/stats/2026-27/gwynedd-mercy/boxscore/5702"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6670301",
+        "women-official-2026-12-08-12399-30081"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6670301",
+          "away": "gwynedd-mercy-university",
+          "home": "penn-st-harrisburg",
+          "away_score": 63,
+          "home_score": 73,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6670301"
+        },
+        {
+          "id": "women-official-2026-12-08-12399-30081",
+          "away": "gwynedd-mercy-university",
+          "home": "penn-state-harrisburg",
+          "away_score": 63,
+          "home_score": 73,
+          "neutral": false,
+          "source_url": "https://psuharrisburgsports.com/sports/womens-basketball/stats/2026-27/gwynedd-mercy/boxscore/5702"
+        }
+      ],
+      "venue_source_urls": [
+        "https://gounitedeast.com/schedule.aspx?schedule=3833",
+        "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1451.7,
+      "pred_home_pct": 65.8
     },
     {
       "id": "women-6670542",
       "date": "2026-12-08",
       "away": "greenville-university",
-      "home": "washington-st-louis",
+      "home": "washington-university-in-st-louis",
       "status": "final",
       "away_score": 42,
       "home_score": 108,
       "start_time": "8:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6670542",
+      "source_url": "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Field House",
+      "venue_location": "St. Louis, MO",
+      "official_result_sources": [
+        "https://greenvillepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://washubears.com/news/2026/12/8/no-17-20-washu-womens-basketball-thrashes-greenville-108-42.aspx",
+        "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6670542",
+        "women-official-2026-12-08-1111-755"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6670542",
+          "away": "greenville-university",
+          "home": "washington-st-louis",
+          "away_score": 42,
+          "home_score": 108,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6670542"
+        },
+        {
+          "id": "women-official-2026-12-08-1111-755",
+          "away": "greenville-university",
+          "home": "washington-university-in-st-louis",
+          "away_score": 42,
+          "home_score": 108,
+          "neutral": false,
+          "source_url": "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290"
+        }
+      ],
+      "venue_source_urls": [
+        "https://greenvillepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1510.8,
+      "pregame_elo_away": 1483.6,
+      "pred_home_pct": 63
     },
     {
       "id": "women-6671230",
@@ -49681,16 +49864,58 @@
       "id": "women-6673350",
       "date": "2026-12-08",
       "away": "swarthmore-college",
-      "home": "penn-st-brandywine",
+      "home": "penn-state-brandywine",
       "status": "final",
       "away_score": 88,
       "home_score": 55,
       "start_time": "7:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6673350",
+      "source_url": "https://gounitedeast.com/schedule.aspx?schedule=3832",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "",
+      "venue_location": "Media, PA",
+      "official_result_sources": [
+        "https://gounitedeast.com/schedule.aspx?schedule=3832",
+        "https://swarthmoreathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6673350",
+        "women-official-2026-12-08-686-30189"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6673350",
+          "away": "swarthmore-college",
+          "home": "penn-st-brandywine",
+          "away_score": 88,
+          "home_score": 55,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6673350"
+        },
+        {
+          "id": "women-official-2026-12-08-686-30189",
+          "away": "swarthmore-college",
+          "home": "penn-state-brandywine",
+          "away_score": 88,
+          "home_score": 55,
+          "neutral": false,
+          "source_url": "https://gounitedeast.com/schedule.aspx?schedule=3832"
+        }
+      ],
+      "venue_source_urls": [
+        "https://gounitedeast.com/schedule.aspx?schedule=3832",
+        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1500,
+      "pregame_elo_away": 1530.6,
+      "pred_home_pct": 54.9
     },
     {
       "id": "women-6673435",
@@ -49779,16 +50004,59 @@
       "id": "women-6675927",
       "date": "2026-12-08",
       "away": "manhattanville-university",
-      "home": "mt-st-vincent",
+      "home": "university-of-mount-saint-vincent",
       "status": "final",
       "away_score": 56,
       "home_score": 51,
       "start_time": "6:15 PM ET",
-      "source_url": "https://www.ncaa.com/game/6675927",
+      "source_url": "https://govaliants.com/sports/womens-basketball/stats/2026-27/university-of-mount-saint-vincent/boxscore/16348",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Peter Jay Sharp Center",
+      "venue_location": "Riverdale, NY",
+      "official_result_sources": [
+        "https://govaliants.com/sports/womens-basketball/stats/2026-27/university-of-mount-saint-vincent/boxscore/16348",
+        "https://umsvathletics.com/news/2026/12/8/womens-basketball-kennedys-28-sparks-fourth-quarter-charge-but-dolphins-fall-just-short.aspx",
+        "https://umsvathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.govaliants.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Exact Dec. 7–8 fixture verified against school or conference results; retain the existing NCAA game link and bind aliases to the two reviewed NCAA organizations.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6675927",
+        "women-official-2026-12-08-382-451"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6675927",
+          "away": "manhattanville-university",
+          "home": "mt-st-vincent",
+          "away_score": 56,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6675927"
+        },
+        {
+          "id": "women-official-2026-12-08-382-451",
+          "away": "manhattanville-university",
+          "home": "university-of-mount-saint-vincent",
+          "away_score": 56,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://govaliants.com/sports/womens-basketball/stats/2026-27/university-of-mount-saint-vincent/boxscore/16348"
+        }
+      ],
+      "venue_source_urls": [
+        "https://umsvathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.govaliants.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1540.7,
+      "pregame_elo_away": 1520.2,
+      "pred_home_pct": 62.1
     },
     {
       "id": "women-6678179",
@@ -49858,190 +50126,6 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
-    },
-    {
-      "id": "women-official-2026-12-08-1111-755",
-      "date": "2026-12-08",
-      "away": "greenville-university",
-      "home": "washington-university-in-st-louis",
-      "status": "final",
-      "away_score": 42,
-      "home_score": 108,
-      "neutral": false,
-      "venue": "Field House",
-      "venue_location": "St. Louis, MO",
-      "source_url": "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290",
-      "official_result_sources": [
-        "https://greenvillepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://washubears.com/sports/womens-basketball/stats/2026-27/greenville-university/boxscore/7290"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://greenvillepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://washubears.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1510.8,
-      "pregame_elo_away": 1483.6,
-      "pred_home_pct": 63
-    },
-    {
-      "id": "women-official-2026-12-08-12399-30081",
-      "date": "2026-12-08",
-      "away": "gwynedd-mercy-university",
-      "home": "penn-state-harrisburg",
-      "status": "final",
-      "away_score": 63,
-      "home_score": 73,
-      "neutral": false,
-      "venue": "Capital Union Building",
-      "venue_location": "Middletown, PA",
-      "source_url": "https://psuharrisburgsports.com/sports/womens-basketball/stats/2026-27/gwynedd-mercy/boxscore/5702",
-      "official_result_sources": [
-        "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true",
-        "https://psuharrisburgsports.com/sports/womens-basketball/stats/2026-27/gwynedd-mercy/boxscore/5702"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://gounitedeast.com/schedule.aspx?schedule=3833",
-        "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1451.7,
-      "pred_home_pct": 65.8
-    },
-    {
-      "id": "women-official-2026-12-08-203-566",
-      "date": "2026-12-08",
-      "away": "eastern-mennonite-university",
-      "home": "randolph-college",
-      "status": "final",
-      "away_score": 56,
-      "home_score": 48,
-      "neutral": false,
-      "venue": "Frances and Don Giles Gymnasium",
-      "venue_location": "Lynchburg, VA",
-      "source_url": "https://emuroyals.com/sports/womens-basketball/stats/2026-27/randolph-college/boxscore/7243",
-      "official_result_sources": [
-        "https://emuroyals.com/sports/womens-basketball/stats/2026-27/randolph-college/boxscore/7243",
-        "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.randolphwildcats.com/sports/womens-basketball/schedule/2026-2027?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.randolphwildcats.com/sports/womens-basketball/schedule/2026-2027?grid=true"
-      ],
-      "pregame_elo_home": 1522.9,
-      "pregame_elo_away": 1536.4,
-      "pred_home_pct": 57.4
-    },
-    {
-      "id": "women-official-2026-12-08-214-775",
-      "date": "2026-12-08",
-      "away": "emerson-college",
-      "home": "western-new-england-university",
-      "status": "final",
-      "away_score": 39,
-      "home_score": 51,
-      "neutral": false,
-      "venue": "Anthony S. Caprio Alumni Healthful Living Center",
-      "venue_location": "Springfield, MA",
-      "source_url": "https://emersonlions.com/sports/womens-basketball/stats/2026-27/western-new-england-university/boxscore/4463",
-      "official_result_sources": [
-        "https://emersonlions.com/sports/womens-basketball/stats/2026-27/western-new-england-university/boxscore/4463",
-        "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.wnegoldenbears.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.wnegoldenbears.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1557.9,
-      "pregame_elo_away": 1508.2,
-      "pred_home_pct": 65.9
-    },
-    {
-      "id": "women-official-2026-12-08-382-451",
-      "date": "2026-12-08",
-      "away": "manhattanville-university",
-      "home": "university-of-mount-saint-vincent",
-      "status": "final",
-      "away_score": 56,
-      "home_score": 51,
-      "neutral": false,
-      "venue": "Peter Jay Sharp Center",
-      "venue_location": "Riverdale, NY",
-      "source_url": "https://govaliants.com/sports/womens-basketball/stats/2026-27/university-of-mount-saint-vincent/boxscore/16348",
-      "official_result_sources": [
-        "https://govaliants.com/sports/womens-basketball/stats/2026-27/university-of-mount-saint-vincent/boxscore/16348",
-        "https://umsvathletics.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.govaliants.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://umsvathletics.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.govaliants.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1540.7,
-      "pregame_elo_away": 1520.2,
-      "pred_home_pct": 62.1
-    },
-    {
-      "id": "women-official-2026-12-08-686-30189",
-      "date": "2026-12-08",
-      "away": "swarthmore-college",
-      "home": "penn-state-brandywine",
-      "status": "final",
-      "away_score": 88,
-      "home_score": 55,
-      "neutral": false,
-      "venue": "",
-      "venue_location": "Media, PA",
-      "source_url": "https://gounitedeast.com/schedule.aspx?schedule=3832",
-      "official_result_sources": [
-        "https://gounitedeast.com/schedule.aspx?schedule=3832",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_disputed": false,
-      "result_resolution": "reviewed official box score or conference result",
-      "result_review_note": "Date, participants, final score and game site independently reviewed against official athletics results and published calendars; no final present for this pair in the public DIII ledger snapshot.",
-      "result_verified_at": "2026-12-09",
-      "superseded_results": [],
-      "venue_source_urls": [
-        "https://gounitedeast.com/schedule.aspx?schedule=3832",
-        "https://swarthmoreathletics.com/sports/womens-basketball/schedule?grid=true"
-      ],
-      "pregame_elo_home": 1500,
-      "pregame_elo_away": 1530.6,
-      "pred_home_pct": 54.9
     },
     {
       "id": "women-6646582",
