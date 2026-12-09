@@ -230,6 +230,114 @@
       box.append(more);
     }
   }
+  function courtRecordURL(source) {
+    const url=safeURL(source);
+    return url && ['www.supremecourt.gov','supremecourt.gov','www.govinfo.gov','www.loc.gov','tile.loc.gov','uscode.house.gov'].includes(new URL(url).hostname) ? url : null;
+  }
+  function showPrecedents(box,source) {
+    const groups=new Map();
+    const labels=new Map((source?.questionGroups??[]).map(g=>[g.id,g.label]));
+    const rows=(source?.cases??[]).filter(c=>c.title&&courtRecordURL(c.opinionUrl));
+    const sorted=rows.sort((a,b)=>String(a.date).localeCompare(b.date));
+    for(const c of sorted){
+      const keys=c.groupIds?.length?c.groupIds:(c.issueTags?.length?c.issueTags:['Other court records']);
+      for(const tag of keys){
+        if(!groups.has(tag))groups.set(tag,[]);
+        groups.get(tag).push(c);
+      }
+    }
+    if(!rows.length) { box.append(el('p','No source-verified precedents are available here yet.','caption'));return; }
+    const filter=el('select');
+    const all=el('option','All topics');all.value='';filter.append(all);
+    for(const group of groups.keys()){
+      const opt=el('option',labels.get(group)||group);opt.value=group;filter.append(opt);
+    }
+    const label=el('label','Filter official decisions by topic','precedent-filter');label.append(filter);box.append(label);
+    const out=el('ul');box.append(out);
+    function draw(){
+      out.replaceChildren();
+      const selected=filter.value?groups.get(filter.value):sorted;
+      for(const c of selected){
+        const li=el('li');
+        li.append(el('small',[c.citation,readDate(c.date)||c.year,c.documentType].filter(Boolean).join(' · ')));
+        li.append(makeLink(c.title+' ↗',courtRecordURL(c.opinionUrl),'record-title'));
+        const links=el('div','','filing-links');
+        if(c.selection==='supplemental')li.append(el('small','Supplemental reading; not cited in the opening merits briefs.'));
+        for(const row of c.relatedDocuments??[]){
+          const url=courtRecordURL(row.opinionUrl);
+          if(url)links.append(makeLink(row.documentType||row.title,url));
+        }
+        for(const mention of c.briefCitations??[]){
+          const url=courtRecordURL(mention.firstPageUrl??mention.briefUrl);
+          if(!url)continue;
+          const p=(mention.printedPages??[]).join(', ');
+          const filer=mention.party==='petitioners'?'DHS':mention.party==='respondents'?'D.V.D.':'Merits';
+          links.append(makeLink(filer+' brief'+(p?' · p. '+p:'')+' ↗',url));
+        }
+        if(links.childElementCount)li.append(links);
+        out.append(li);
+      }
+    }
+    filter.addEventListener('change',draw);draw();
+  }
+  function showTranscriptCitations(box,source) {
+    const readers=source?.justices??[];
+    const cases=new Map((source?.cases??[]).map(x=>[x.id,x]));
+    const root=source?.references??readers.flatMap(j=>(j.references??[]).map(r=>({
+      ...(cases.get(r.caseId)??{}),...r,justice:j.name,
+      caseTitle:cases.get(r.caseId)?.title,
+      lines:Array.isArray(r.transcriptLines)?r.transcriptLines.join('–'):r.transcriptLines
+    })));
+    if(!Array.isArray(root)||!root.length){box.append(el('p','The speaker-by-speaker audit is not available here yet.','caption'));return;}
+    const filter=el('select'),all=el('option','All justices');all.value='';filter.append(all);
+    const names=[...new Set([...readers.map(j=>typeof j==='string'?j:j.name),...root.map(r=>r.justice)])].filter(Boolean);
+    for(const name of names){const o=el('option',name);o.value=name;filter.append(o);}
+    const label=el('label','Find citations by justice','precedent-filter');label.append(filter);box.append(label);
+    const list=el('ul');const stats=el('p','','caption');stats.setAttribute('aria-live','polite');box.append(stats,list);
+    function draw(){
+      list.replaceChildren();
+      const entries=root.filter(x=>!filter.value||x.justice===filter.value);
+      stats.textContent=entries.length===1?'1 verified reference':entries.length+' verified references';
+      if(!entries.length) {
+        const justice=readers.find(j=>j.name===filter.value);
+        const li=el('li',justice?.note||'No case reference was identified for this justice in the transcript.');
+        const questions=el('div','','filing-links');
+        for(const q of justice?.questionLinks??[]) {
+          const url=courtRecordURL(q.url);
+          if(url)questions.append(makeLink(q.title+' ↗',url));
+        }
+        const link=courtRecordURL(justice?.transcriptUrl);
+        if(!questions.childElementCount&&link)questions.append(makeLink('Official transcript ↗',link));
+        if(questions.childElementCount)li.append(questions);
+        list.append(li);
+      }
+      for(const r of entries){
+        const row=el('li');
+        const officialURL=courtRecordURL(r.opinionUrl);
+        const pinpoint=courtRecordURL(r.pinpointOfficialUrl??r.pinpointUrl);
+        const transcriptPage=r.transcriptPdfPage??r.pdfPage;
+        const printed=r.transcriptPrintedPage??r.printedPage;
+        const rawTranscript=courtRecordURL(r.transcriptUrl??source.transcriptUrl);
+        const rawAtPage=rawTranscript&&transcriptPage?rawTranscript.replace(/#.*$/,'')+'#page='+transcriptPage:rawTranscript;
+        row.append(el('small',[r.justice,r.citation].filter(Boolean).join(' · ')));
+        if(officialURL)row.append(makeLink((r.caseTitle??r.title)+' ↗',officialURL,'record-title'));
+        else row.append(el('span',r.caseTitle??r.title,'record-title'));
+        const links=el('div','','filing-links');
+        if(rawAtPage){
+          const cross=r.transcriptEndPrintedPage>printed;
+          const loc=cross
+            ? ' · pp. '+printed+'–'+r.transcriptEndPrintedPage+(r.transcriptStartLine?' (starts at line '+r.transcriptStartLine+')':'')
+            : (printed?' · p. '+printed:'')+(r.lines?' · lines '+r.lines:'');
+          links.append(makeLink('Official transcript'+loc,rawAtPage));
+        }
+        if(pinpoint)links.append(makeLink(r.pinpointLabel||'Referenced passage',pinpoint));
+        else if(officialURL)links.append(el('small','No verified passage pinpoint.'));
+        if(links.childElementCount)row.append(links);
+        list.append(row);
+      }
+    }
+    filter.addEventListener('change',draw);draw();
+  }
   async function showCase(c, data, guide) {
     const caseView = byId('case-view');
     byId('term-view').hidden = true;
@@ -281,6 +389,18 @@
     const skeleton = el('p','Loading the public docket…','caption'); filings.append(skeleton);
     left.append(hearing);
     if (guide?.timeline?.length) left.append(guideTimeline(guide));
+    let precedentLoad=null;
+    if (c.id==='26-426') {
+      const citations=section('Cases cited by the justices','December 9 oral argument. Each entry links its transcript page and the full official opinion. Quoted but unnamed cases are included only when the source can be verified.');
+      citations.id='case-citations';right.prepend(citations);
+      citations.append(makeLink('Compare historical immigration and deportation votes ↗','politics-justices.html?issue=immigration','button'));
+      const precedents=section('Earlier decisions','Full official court opinions and related orders. Where indexed, links point to the party brief that cites the case.');
+      precedents.id='case-precedents';left.append(precedents);
+      precedentLoad=Promise.all([
+        json('data/scotus-dvd-official-decisions.json').catch(()=>null).then(data=>showPrecedents(precedents,data)),
+        json('data/scotus-dvd-transcript-references.json').catch(()=>null).then(data=>showTranscriptCitations(citations,data))
+      ]);
+    }
     left.append(filings);
     if (guide?.related?.length) {
       const emergencies = section('Emergency proceedings','These stays and orders are separate from the merits decision. Earlier proceedings are included for context.');
@@ -321,13 +441,14 @@
     const jump = el('nav','','case-jumps');
     jump.setAttribute('aria-label','On this case page');
     for (const [key,label] of [
-      ['case-hearing','Audio & transcript'], ['case-timeline','Timeline'], ['case-briefs','Main briefs'], ['case-filings','Public docket'],
+      ['case-hearing','Audio & transcript'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
     ]) if (layout.querySelector('#'+key)) jump.append(makeLink(label,'#'+key));
     head.append(jump);
     caseView.append(makeLink('← Back to cases this term',deskURL,'back'),head,layout);
     const detail = c.detail_path ? 'data/scotus-cases/' + c.id + '.json' : null;
     await Promise.all([
+      precedentLoad,
       (detail ? json(detail).then(x => x.id === c.id && Array.isArray(x.filings) ? x.filings : []).catch(() => []) : Promise.resolve(c.filings ?? []))
         .then(rows => { skeleton.remove(); appendFilings(filings,c,rows); }),
       json(readingURL).catch(() => null).then(source => {

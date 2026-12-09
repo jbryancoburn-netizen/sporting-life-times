@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The sitting Supreme Court justices: voting histories, opinions, dissents, and precedent by issue.">
+<title>Justice Dossiers | Political Life and Times</title>
+<link rel="stylesheet" href="politics-supreme-court.css?v=20261209-precedents">
+<link rel="stylesheet" href="politics-justices.css?v=20261209">
+<script src="politics-justices.js?v=20261209-full-record" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to justice dossiers</a>
+<header class="masthead">
+  <div class="frame masthead-inner">
+    <a class="publication" href="politics.html">Political Life and Times</a>
+    <nav aria-label="Politics sections"><a href="politics.html">Top Stories</a><a href="politics-supreme-court.html">Supreme Court Desk</a><a href="politics-justices.html" aria-current="page">Justice Dossiers</a></nav>
+  </div>
+</header>
+<main class="frame" id="main">
+  <section class="hero" aria-labelledby="justice-desk-title">
+    <div>
+      <p class="kicker">The courts <span>/</span> Voting records and opinions</p>
+      <h1 id="justice-desk-title">Justice Dossiers</h1>
+      <p>Trace each sitting justice’s votes and opinions from their first term. Filter by legal issue, read the underlying decisions, and compare how often each justice broke with the Court.</p>
+    </div>
+    <div class="hero-side">
+      <a class="button" href="https://www.supremecourt.gov/about/biographies.aspx">Official biographies ↗</a>
+      <p id="justice-status" role="status">Loading source-backed records…</p>
+    </div>
+  </section>
+  <noscript><p class="notice">Enable JavaScript to filter and compare the dossiers. The source links below still work.</p></noscript>
+  <section class="justice-roster" aria-labelledby="roster-heading">
+    <div class="list-heading"><h2 id="roster-heading">The sitting Court</h2><p id="justice-roster-count"></p></div>
+    <div id="justice-cards" class="justice-cards"></div>
+  </section>
+  <article id="justice-panel" hidden aria-labelledby="profile-title"></article>
+  <section id="comparison-panel" class="case-section comparison-panel" hidden aria-labelledby="compare-title"></section>
+  <section class="sources" aria-labelledby="justice-source-heading">
+    <h2 id="justice-source-heading">Sources and reading the numbers</h2>
+    <div class="link-list">
+      <a href="https://scdb.la.psu.edu/data/2026-release-01/">Supreme Court Database 2026 release</a>
+      <a href="https://scdb.la.psu.edu/online-codebook/">Dataset codebook</a>
+      <a href="https://www.supremecourt.gov/about/members_text.aspx">Official service dates</a>
+      <a href="https://www.supremecourt.gov/opinions/slipopinion/26">Current-term Court opinions</a>
+    </div>
+    <p id="justice-method">A vote, an authored opinion and a joinder are different facts. Missing or unpublished votes are not counted as agreement. Historical patterns are evidence to examine, not a forecast or a probability that a justice will vote a certain way.</p>
+  </section>
+</main>
+<footer class="frame"><a href="politics-supreme-court.html">Supreme Court Desk</a><span>Political Life and Times</span></footer>
+</body>
+</html>
