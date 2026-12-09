@@ -163,7 +163,7 @@
     if (!current[label]) continue;
     const item = link(displayLabel(label), current[label]);
     if (section === label) item.setAttribute('aria-current', 'location');
-    if (['Scores', 'Teams', 'Rankings'].includes(label)) item.classList.add('cbb-site-mobile-link');
+    if (['Scores', 'Teams', 'Rankings'].includes(label) || (page === 'ncaam-slate.html' && label === 'Conferences')) item.classList.add('cbb-site-mobile-link');
     nav.append(item);
   }
   if (current['Peegs Champions League']) {
@@ -176,6 +176,41 @@
   indexLink.addEventListener('click', () => footer.focus({ preventScroll: true }));
   nav.append(indexLink);
   header.append(mast, nav);
+  if (division === 1) {
+    const labels = ['Teams', 'Conferences', 'Rankings', 'NCAA NET', 'Brackets', 'Players',
+      'Player statistics', 'RETRO Game Impact', 'Forecast Ledger', 'Matchup Lab',
+      'Conference championship projections', 'News', 'RETRO'];
+    const keys = labels.map(label => {
+      const url = new URL(current[label], location.href);
+      return [label, url.pathname.split('/').pop(), url.searchParams.get('poll') || '', url.hash];
+    });
+    const landing = keys.find(([, file, poll, hash]) => file === page &&
+      (poll === (query.get('poll') || (page === 'ncaam-rankings.html' ? 'retro' : ''))) &&
+      (!hash || hash === location.hash));
+    const storageKey = 'slt-cbb-page-visits-' + gender;
+    let visits = {};
+    try {
+      visits = JSON.parse(localStorage.getItem(storageKey) || "{}") || {};
+      if (landing) {
+        const label = landing[0];
+        visits[label] = (Number(visits[label]) || 0) + 1;
+        localStorage.setItem(storageKey, JSON.stringify(visits));
+      }
+    } catch { /* Default links still work with storage disabled. */ }
+    if (page === 'ncaam-slate.html') {
+      const shortcuts = element('nav', '', 'cbb-ledger-shortcuts');
+      shortcuts.setAttribute('aria-label', 'Daily Ledger shortcuts');
+      const fixed = ['NCAA NET', 'Forecast Ledger', 'Conference championship projections'];
+      for (const label of fixed) shortcuts.append(link(label, current[label]));
+      const frequent = labels.filter(label => !fixed.includes(label) && Number(visits[label]) > 0)
+        .sort((a, b) => Number(visits[b]) - Number(visits[a])).slice(0, 3);
+      if (frequent.length) {
+        shortcuts.append(element('span', 'Most visited', 'cbb-ledger-frequent-label'));
+        for (const label of frequent) shortcuts.append(link(label, current[label]));
+      }
+      header.append(shortcuts);
+    }
+  }
   if (section && (lowerPage && query.has('team') || sections.Teams.includes(page) || page === 'cbb-player.html')) {
     const back = link('← ' + (page === 'cbb-player.html' ? 'Player statistics' : 'Team directory'), current[section]);
     back.className = 'cbb-site-return';

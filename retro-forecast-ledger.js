@@ -39,6 +39,20 @@ import {indexEdition, summarize} from './retro-intelligence/metrics.js';
       }
       row.append(node('span', 'Home margin: forecast ' + points(game.predicted_home_margin)
         + ', actual ' + points(game.actual_home_margin)));
+      if (gender === 'men') {
+        const capture = Date.parse(game.captured_at_utc);
+        const venue = {verified_home:'Verified home',verified_neutral:'Verified neutral',neutral:'Verified neutral',
+          unverified:'Unverified',disputed:'Disputed'}[game.venue_verification];
+        const bonus = game.home_court_elo_applied;
+        row.append(node('small', [
+          Number.isFinite(capture) ? 'Graded capture ' + new Date(capture).toLocaleString('en-US', {
+            timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'
+          }) : 'Capture time unavailable',
+          game.ratings_as_of && 'Ratings through ' + game.ratings_as_of,
+          venue && [venue,game.venue_arena].filter(Boolean).join(' · '),
+          Number.isFinite(bonus) ? 'Home adjustment +' + bonus + ' Elo' : 'Home adjustment unrecorded'
+        ].filter(Boolean).join(' · ')));
+      }
       return row;
     }));
     if (!games.length) byId('forecast-games').append(node('li', 'No scored forecasts on this date.'));

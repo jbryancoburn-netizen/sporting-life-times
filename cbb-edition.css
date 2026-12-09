@@ -490,3 +490,13 @@ html.cbb-edition-ready body {
     border-radius: 8px;
   }
 }
+
+.cbb-ledger-shortcuts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .8rem;
+  padding: .4rem .65rem;
+}
+.cbb-ledger-shortcuts a { color: inherit; }
+.cbb-ledger-frequent-label { font-weight: 700; }

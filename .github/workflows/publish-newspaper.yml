@@ -113,7 +113,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/check-nba-logo-contract.py
       - name: Certify rebuilt NCAA game slate source and layout contracts
-        run: node tests/ncaam-slate.test.cjs
+        run: node --test tests/ncaam-slate.test.cjs tests/cbb-ledger-shortcuts.test.cjs
       # Safety net: GitHub's best-effort scheduled jobs can miss game windows.
       # Rebuild the two gender-specific result streams INSIDE this Pages artifact
       # without modifying or committing the independent source publisher history.
@@ -149,7 +149,10 @@ jobs:
       # probability-only source rows. Rebuild margin and probability together
       # from the exact RETRO ratings snapshot in this deployed artifact.
       - name: Rebuild independent MBB forecasts before publication gate
-        run: python3 scripts/rebuild_mbb_unified_forecasts.py
+        run: |
+          python3 -m unittest discover -s tests -p test_mbb_verified_home_sites.py
+          python3 scripts/rebuild_mbb_unified_forecasts.py
+          python3 scripts/validate_mbb_unified_forecasts.py
       - name: Certify RETRO forecasts cover live Division I fixtures
         run: node tests/mbb-retro-forecast-coverage.test.cjs
       - name: Protect Courtside sourced scorebugs and independent USRS

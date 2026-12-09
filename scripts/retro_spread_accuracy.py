@@ -54,6 +54,18 @@ def pretipoff_capture_is_valid(p):
     except (KeyError, TypeError, ValueError, OverflowError):
         return False
 
+def archived_home_edge(prediction):
+    recorded = prediction.get("home_court_elo_applied")
+    if numeric(recorded):
+        return recorded
+    # This version of the exact timed men's capture used the 100-Elo home
+    # adjustment for sourced home courts and zero for sourced neutral courts.
+    if (prediction.get("capture_source") == "exact_timed_scoreboard_before_tipoff"
+            and prediction.get("forecast_model") == "retro-central-elo-uncapped-v2"):
+        return {"verified_home": 100, "neutral": 0}.get(prediction.get("venue_verification"))
+    return None
+
+
 def main():
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     today = now[:10]
@@ -87,6 +99,7 @@ def main():
             "forecast_model": p.get("forecast_model"),
             "ratings_as_of": p.get("ratings_as_of"),
             "venue_verification": p.get("venue_verification", "unknown"),
+            "home_court_elo_applied": p.get("home_court_elo_applied"),
             "captured_at_utc": now, "source_as_of": source.get("as_of")
         })
         keys.add(key)
@@ -149,7 +162,11 @@ def main():
             "winner_correct": (p["home_win_probability"] >= 0.5) == home_wins,
             "brier": round((p["home_win_probability"] - int(home_wins)) ** 2, 8),
             "forecast_model": p.get("forecast_model"),
-            "captured_at_utc": p["captured_at_utc"]
+            "captured_at_utc": p["captured_at_utc"],
+            "ratings_as_of": p.get("ratings_as_of"),
+            "venue_verification": p.get("venue_verification"),
+            "venue_arena": p.get("venue_arena"),
+            "home_court_elo_applied": archived_home_edge(p)
         })
     def metrics(rows):
         n = len(rows)

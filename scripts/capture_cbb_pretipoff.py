@@ -200,7 +200,7 @@ def verify_venues(fixtures, gender, registry, crosswalk=None, official_sites=Non
             f['venue_verification'] = 'unverified'
 
 
-def extend(archive, fixtures, predictions, now, ratings_date):
+def extend(archive, fixtures, predictions, now, ratings_date, home_edge=None):
     if archive.get('season') != SEASON or not isinstance(archive.get('predictions'), list):
         raise ValueError('Unexpected archive schema')
     originals = archive['predictions']
@@ -233,12 +233,13 @@ def extend(archive, fixtures, predictions, now, ratings_date):
         if not math.isfinite(margin) or not math.isfinite(prob) or not 0 <= prob <= 1:
             failures.append({'id': f['id'], 'reason': 'invalid model output'})
             continue
+        home_bonus = {} if home_edge is None else {'home_court_elo_applied': home_edge if f['venue_verification'] == 'verified_home' else 0}
         out.append({k:v for k,v in f.items() if k not in
                     ('neutral','home_espn_id','away_espn_id','scoreboard_arena','scoreboard_venue_id','scoreboard_city','venue_conflict') and v is not None} | {
             'projected_home_margin': round(margin * 2) / 2, 'raw_model_home_margin': margin,
             'home_win_probability': prob, 'forecast_model': version, 'ratings_as_of': ratings_date,
             'venue_verification': f['venue_verification'], 'captured_at_utc': now.isoformat(),
-            'capture_source': 'exact_timed_scoreboard_before_tipoff'})
+            'capture_source': 'exact_timed_scoreboard_before_tipoff'} | home_bonus)
     return out, failures
 
 
@@ -346,7 +347,8 @@ def main():
         venue_counts={v:sum(f['venue_verification']==v for f in games)
                       for v in ('verified_home','neutral','unverified','disputed')}
         models=([None]*len(games) if stale else men_models(games,ratings) if g=='men' else women_models(games,ratings))
-        new, gaps=extend(archive,games,models,dt.datetime.now(UTC),ratings['as_of'])
+        home_edge=ratings['parameters']['home_edge'] if g=='men' else None
+        new, gaps=extend(archive,games,models,dt.datetime.now(UTC),ratings['as_of'],home_edge)
         if args.write and new:
             archive['predictions']=sorted(archive['predictions']+new,key=lambda x:(x['date'],x['id']))
             dest=DATA/filename
