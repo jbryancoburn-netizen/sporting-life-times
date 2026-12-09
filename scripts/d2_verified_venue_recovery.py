@@ -59,8 +59,11 @@ def dated_schedule(url, gender):
     short_sports = {"mbb", "mbball", "basketball-men"} if gender == "men" else {
         "wbb", "wbball", "wbasket", "basketball-women"}
     q = parse_qs(url.query)
-    return url.path.endswith("/schedule.aspx") and (
-        url.hostname in CONFERENCES or q.get("path", [""])[0].lower() in short_sports)
+    short_path=(url.hostname in {"govalkyries.com","wnmumustangs.com"} and
+                any(re.fullmatch(r"/sports/"+short+r"/schedule(?:/2026-27(?:26)?|/)?",
+                                 url.path) for short in short_sports))
+    return short_path or (url.path.endswith("/schedule.aspx") and (
+        url.hostname in CONFERENCES or q.get("path", [""])[0].lower() in short_sports))
 
 
 def exact(game, row, gender):
@@ -89,7 +92,23 @@ def exact(game, row, gender):
                 or not secure_url(row.get("facility_verification_url"))):
             return None
     elif kind == "official_dated_schedule":
-        if not dated_schedule(url, gender):
+        college_calendar = (url and url.hostname == "www.cn.edu"
+                            and re.fullmatch(r"/event/(?:mens|womens)-basketball-(?:at|vs)-[^/]+/",url.path)
+                            and url.path.startswith("/event/" + ("mens" if gender=="men" else "womens") + "-")
+                            and row.get("source_school") in {"carson-newman", "carson-newman-university"}
+                            and dated_schedule(secure_url(row.get("school_schedule_url")),gender))
+        if not (dated_schedule(url, gender) or college_calendar):
+            return None
+    elif kind == "official_ticket_event":
+        schedule=secure_url(row.get("school_schedule_url"))
+        if (not url or url.hostname!="events.hometownticketing.com"
+                or url.path!="/boxoffice/shepherdrams/entity/schools/1"
+                or row.get("source_school") not in {"shepherd", "shepherd-university"}
+                or not schedule or schedule.hostname!="shepherdrams.com"
+                or not dated_schedule(schedule,gender)
+                or row.get("vendor_authority_url")!="https://shepherdrams.com/news/2026/7/24/general-shepherd-athletics-is-moving-to-hometown-ticketing.aspx"
+                or row.get("facility_verification_url")!="https://shepherdrams.com/sports/2018/7/30/facilities.aspx"
+                or arena!="Butcher Athletic Center" or city!="Shepherdstown, WV"):
             return None
     else:
         return None
@@ -100,8 +119,9 @@ def exact(game, row, gender):
             return None
     elif role not in {"home", "away"} or game.get("neutral") or game.get(role) != school:
         return None
-    return ("Dated broadcast event; facility independently verified" if kind == "broadcast_event"
-            else "Named venue on exact official school fixture")
+    return {"broadcast_event": "Dated broadcast event; facility independently verified",
+            "official_ticket_event": "Named venue on dated school ticket listing",
+            "official_dated_schedule": "Named venue on exact official school fixture"}[kind]
 
 
 def apply_verified_venue_batch(gender, games, evidence):
