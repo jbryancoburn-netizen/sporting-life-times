@@ -183,17 +183,22 @@ function renderHome(d){
  $('elo-note').textContent='All schools start at 1500 each season; K='+d.model.k+', home edge='+d.model.home_elo_edge+
  ' points. Parameters are provisional, not historically calibrated. Cross-division games and unverified results are excluded.';
  const ranked=teams.filter(t=>t.d3_confirmed&&t.games_rated>0).sort((a,b)=>b.elo-a.elo||a.name.localeCompare(b.name));
+ function drawRankings(){
+ const q=$("d3-rank-search")?.value.trim().toLowerCase()||"";
+ const visible=ranked.map((t,i)=>({t,i})).filter(({t})=>(t.name+" "+(t.conference||"")).toLowerCase().includes(q));
  if(window.SLTBasketballDeskLayout&&ranked.length){
-  $('elo-board').innerHTML=window.SLTBasketballDeskLayout.rankingTable(ranked.slice(0,35).map((t,i)=>({
+  $('elo-board').innerHTML=window.SLTBasketballDeskLayout.rankingTable(visible.map(({t,i})=>({
    rank:i+1,name:t.name,badge:emblem(t),href:teamLink(t),color:t.primary,note:t.conference,rating:Number(t.elo).toFixed(1),record:t.w+'–'+t.l
   })));
  }else{
- $('elo-board').innerHTML=ranked.length?'<div class="board-row board-header"><span>#</span><span></span><span>PROGRAM</span><span>W–L</span><span>PCT</span><span>ELO</span></div>'+ranked.slice(0,35).map((t,i)=>row(t,i)).join(''):'<p class="note">No eligible finals are published yet. Rankings will begin only after confirmed DIII results.</p>';
+ $('elo-board').innerHTML=ranked.length?'<div class="board-row board-header"><span>#</span><span></span><span>PROGRAM</span><span>W–L</span><span>PCT</span><span>ELO</span></div>'+visible.map(({t,i})=>row(t,i)).join(''):'<p class="note">No eligible finals are published yet. Rankings will begin only after confirmed DIII results.</p>';
  }
+ }
+ drawRankings(); $("d3-rank-search")?.addEventListener("input",drawRankings);
  const dates=[...new Set(games.map(g=>g.date))].sort(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value])),today=parts.year+'-'+parts.month+'-'+parts.day;
  const input=$('game-date');
  const requestedDate=new URLSearchParams(location.search).get('date');
- input.value=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate||'') ? requestedDate : dates.find(x=>x>=today)||dates.at(-1)||today;
+ input.value=/^\d{4}-\d{2}-\d{2}$/.test(requestedDate||'') ? requestedDate : today;
  const filters=$('d3-filters'),search=$('d3-game-search'),count=$('d3-game-count');
  let filter='all';
  const dateLabel=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -224,7 +229,7 @@ function renderHome(d){
   });
  }
  search?.addEventListener('input',draw);
- input.addEventListener('change',draw);draw();
+ input.addEventListener('change',draw);$('d3-today')?.addEventListener('click',()=>{input.value=today;draw();});draw();
  for(const [id,n] of [['prev-date',-1],['next-date',1]])$(id).addEventListener('click',()=>{
   const target=n<0?dates.findLast(date=>date<input.value):dates.find(date=>date>input.value);
   if(target){input.value=target;draw();}
@@ -238,7 +243,9 @@ function renderHome(d){
   window.SLTBasketballDeskLayout.standingsTable(['Place','School','W–L','PCT','RETRO'],a.map(t=>({
    name:t.name,href:teamLink(t),badge:emblem(t),values:[t.w+'–'+t.l,((t.w+t.l)?t.w/(t.w+t.l):0).toFixed(3),Number(t.elo).toFixed(1)]
   }))):a.map((t,i)=>row(t,i)).join('')):'<p class="note">Conference standings pending verified membership and league-only game reconciliation.</p>';}
- sel.addEventListener('change',conf);conf();
+ const requestedConference=new URLSearchParams(location.search).get('conference');
+ if(requestedConference&&confs.includes(requestedConference))sel.value=requestedConference;
+ sel.addEventListener('change',()=>{const url=new URL(location.href);if(sel.value)url.searchParams.set('conference',sel.value);else url.searchParams.delete('conference');history.replaceState(null,'',url);conf();});conf();
  $('coverage').innerHTML='<b>'+games.length+'</b> published games, <b>'+d.coverage.eligible_finals+'</b> Elo-eligible finals, and <b>'+d.coverage.scanned_days+'</b> recently checked NCAA dates.<br>'+
  '<b>'+esc(d.coverage.official_directory_count??0)+'</b> schools recorded in the NCAA’s official 2026–27 sport-sponsor directory. The July projection was <b>'+esc(d.coverage.ncaa_projected_programs??'—')+'</b>; difference <b>'+esc(d.coverage.official_vs_projection_gap??'—')+'</b> remains to reconcile.<br>'+
  '<b>'+d.coverage.failed_days.length+'</b> checked dates failed their primary and fallback reads; prior published games were retained.<br>'+
@@ -379,7 +386,7 @@ async function start(){
   state.version=version;
   state.data=d;state.teams=new Map(d.teams.map(t=>[t.id,t]));
   state.form=window.SLTSportsScorebug?.verifiedFormIndex?.(d.games.filter(g=>g.status==='final'&&g.elo_eligible&&!g.home_away_unresolved&&!g.exhibition).map(g=>({id:g.id,date:g.date,away:g.away,home:g.home,awayScore:g.away_score,homeScore:g.home_score,awayName:team(g.away).name,homeName:team(g.home).name})));
-  for(const id of ['game-date','prev-date','next-date','team-search','conference-select']){const node=$(id);if(node)node.replaceWith(node.cloneNode(true));}
+  for(const id of ['game-date','prev-date','next-date','team-search','conference-select','d3-rank-search','d3-today','d3-filters','d3-game-search']){const node=$(id);if(node)node.replaceWith(node.cloneNode(true));}
   $('status').textContent='NCAA DIII game-source edition · '+(d.as_of?new Date(d.as_of).toLocaleString():'Source refresh pending')+' · '+verifiedLogoCount+' mapped school logos';
   if(new URLSearchParams(location.search).has('team')){
    $('home-content').hidden=true;$('team-detail').hidden=false;renderTeam(d);
