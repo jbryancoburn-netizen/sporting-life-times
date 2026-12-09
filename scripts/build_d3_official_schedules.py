@@ -2093,13 +2093,63 @@ def canonical_key(item):
         (item["home_org_id"], item["away_org_id"]))))
 
 
-def combine(gender, parsed):
+REVIEWED_LANDMARK_PDF = "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+
+
+def reviewed_landmark_evidence(gender, entries, snapshot):
+    """Resolve only still-observed stale-PDF conflicts using exact archived school evidence.
+
+    A fresh opposing school claim, missing live matchup, or another league
+    source leaves the current evidence in quarantine. This is not school
+    calendar coverage: the normal audit still reports any league fallback.
+    """
+    if gender != "men" or not isinstance(snapshot, dict):
+        return entries
+    captured = [snapshot.get("school_calendar_observation"),
+                snapshot.get("opponent_schedule_observation")]
+    prior = snapshot.get("prior_published_source_conflict") or {}
+    if not all(isinstance(row, dict) for row in captured):
+        return entries
+    key = canonical_key(captured[0])
+    if (key != canonical_key(captured[1]) or
+            key != (prior.get("date"), tuple(prior.get("members", []))) or
+            REVIEWED_LANDMARK_PDF not in prior.get("source_urls", [])):
+        return entries
+    orientation = lambda row: (row["away_org_id"], row["home_org_id"], bool(row["neutral"]))
+    desired = orientation(captured[0])
+    tipoff = captured[0].get("tipoff_as_posted")
+    if (orientation(captured[1]) != desired or captured[1].get("tipoff_as_posted") != tipoff or
+            not tipoff or desired[2] or
+            {row.get("source_owner_org_id") for row in captured} != set(key[1]) or
+            len({urlsplit(row.get("source_url", "")).hostname for row in captured}) != 2 or
+            any(row.get("source_kind") != "official_school" or
+                not row.get("source_url", "").startswith("https://") for row in captured)):
+        return entries
+    old = [row for row in entries if row.get("source_url") == REVIEWED_LANDMARK_PDF and
+           row.get("source_kind") == "official_conference" and orientation(row) != desired]
+    current = [row for row in entries if row not in old]
+    if (not old or not current or
+            not any(row.get("source_kind") == "official_school" and
+                    row.get("source_owner_org_id") in key[1] and
+                    urlsplit(row.get("source_url", "")).hostname.removeprefix("www.") in
+                    {urlsplit(school["source_url"]).hostname.removeprefix("www.")
+                     for school in captured} for row in current) or
+            any(orientation(row) != desired or
+                row.get("tipoff_as_posted") not in (None, "", tipoff) for row in current)):
+        return entries
+    return [*captured, *current]
+
+
+def combine(gender, parsed, reviewed_landmark=()):
     grouped = defaultdict(list)
     for source_rows in parsed:
         for entry in source_rows:
             grouped[canonical_key(entry)].append(entry)
+    candidates = {canonical_key(item["school_calendar_observation"]): item for item in reviewed_landmark
+                  if isinstance(item, dict) and isinstance(item.get("school_calendar_observation"), dict)}
     fixtures, conflicts = [], []
     for (date, members), evidence in sorted(grouped.items()):
+        evidence = reviewed_landmark_evidence(gender, evidence, candidates.get((date, members)))
         home_designations = {x["home_org_id"] for x in evidence if not x["neutral"]}
         neutral_designations = {bool(x["neutral"]) for x in evidence}
         if len(home_designations) > 1 or len(neutral_designations) > 1:
@@ -2319,7 +2369,10 @@ def process(gender, workers=30, dry_run=False):
                     gathered.append(recovered)
             audit.append(report)
 
-    fixtures, conflicts = combine(gender, gathered)
+    reviewed_landmark_file = DATA / "d3-reviewed-landmark-site-fixtures-2026-27.json"
+    reviewed_landmark = (json.loads(reviewed_landmark_file.read_text())
+                         if gender == "men" and reviewed_landmark_file.is_file() else [])
+    fixtures, conflicts = combine(gender, gathered, reviewed_landmark)
     successful = sum(a["status"] == "parsed" for a in audit)
     if successful < 1:
         raise ValueError(f"No official {gender} calendars parsed; preserving last certified dataset")

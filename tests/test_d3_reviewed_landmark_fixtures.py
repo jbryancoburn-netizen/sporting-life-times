@@ -1,0 +1,54 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from scripts.build_d3_official_schedules import combine, REVIEWED_LANDMARK_PDF
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class TwoOfficialLandmarkTeams(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.review = json.loads((ROOT / "data/d3-reviewed-landmark-site-fixtures-2026-27.json").read_text())
+
+    def test_exact_five_supersede_only_the_old_league_pdf_on_corroboration(self):
+        sources = []
+        for proof in self.review:
+            opponent = proof["opponent_schedule_observation"]
+            old = {**opponent, "source_url": REVIEWED_LANDMARK_PDF, "source_kind": "official_conference",
+                   "home_org_id": opponent["away_org_id"], "away_org_id": opponent["home_org_id"]}
+            sources.extend([old, opponent])
+        before, conflicts = combine("men", [sources])
+        self.assertEqual((len(before), len(conflicts)), (0, 5))
+        afterward, held = combine("men", [sources], self.review)
+        self.assertEqual((len(afterward), len(held)), (5, 0))
+        self.assertEqual({a["source_verification"] for a in afterward}, {"reciprocal"})
+        self.assertTrue(all(REVIEWED_LANDMARK_PDF not in a["official_schedule_sources"] for a in afterward))
+        self.assertEqual(combine("women", [sources], self.review)[0], [])
+        self.assertEqual(combine("men", [[]], self.review)[0], [])
+
+    def test_never_overwrites_changed_school_claim_or_other_source(self):
+        proof = self.review[0]
+        live = proof["opponent_schedule_observation"]
+        bad_orientation = {"home_org_id": live["away_org_id"], "away_org_id": live["home_org_id"]}
+        old = {**live, **bad_orientation, "source_url": REVIEWED_LANDMARK_PDF, "source_kind": "official_conference"}
+        self.assertEqual(len(combine("men", [[old]], self.review)[0]), 1)  # no current conflict to adjudicate
+        for other in ({**live, "tipoff_as_posted": "6:00 PM ET"},
+                      {**live, **bad_orientation, "source_url": "https://official-league.example/calendar"}):
+            fixtures, conflicts = combine("men", [[old, live, other]], self.review)
+            self.assertEqual(len(fixtures), 0)
+            self.assertEqual(len(conflicts), 1)
+
+    def test_same_calendar_time_and_date_keep_source_provenance(self):
+        proof = copy.deepcopy(self.review[0])
+        live = proof["opponent_schedule_observation"]
+        old = {**live, "home_org_id": live["away_org_id"], "away_org_id": live["home_org_id"],
+               "source_url": REVIEWED_LANDMARK_PDF, "source_kind": "official_conference"}
+        proof["school_calendar_observation"]["date"] = "2026-12-06"
+        self.assertEqual(combine("men", [[old, live]], [proof])[0], [])
+
+
+if __name__ == "__main__":
+    unittest.main()
