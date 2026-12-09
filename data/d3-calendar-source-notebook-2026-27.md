@@ -7,8 +7,8 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Measure | Men | Women |
 |---|---:|---:|
 | NCAA-listed teams | 406 | 415 |
-| University schedules | 374 | 382 |
-| Official conference calendars | 32 | 33 |
+| University schedules | 376 | 384 |
+| Official conference calendars | 30 | 31 |
 | School and conference calendars unresolved | 0 | 0 |
 
 ## Men — verified calendar source URLs
@@ -96,7 +96,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | DePauw University (177) | verified_university | [Exact verified URL](https://depauwtigers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | DeSales University (20) | verified_university | [Exact verified URL](https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Dean College (30219) | verified_university | [Exact verified URL](https://www.deanbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
-| Delaware Valley University (179) | verified_conference | [Exact verified URL](https://gomacsports.com/schedule.aspx?schedule=7613) | 18 |
+| Delaware Valley University (179) | verified_university | [Exact verified URL](https://athletics.delval.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Denison University (182) | verified_university | [Exact verified URL](https://www.denisonbigred.com/sports/mbball/schedule?grid=true) | 25 |
 | Dickinson College (185) | verified_university | [Exact verified URL](https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true) | 22 |
 | Dominican University (Illinois) (1332) | verified_university | [Exact verified URL](https://www.dustars.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 19 |
@@ -180,7 +180,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Lakeland University (1164) | verified_university | [Exact verified URL](https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Lancaster Bible College (30085) | verified_university | [Exact verified URL](https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true) | 16 |
 | Lasell University (8486) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300755) | 16 |
-| Lawrence University (348) | verified_conference | [Exact verified URL](https://midwestconference.org/schedule.aspx?schedule=4005) | 21 |
+| Lawrence University (348) | verified_university | [Exact verified URL](https://vikings.lawrence.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | LeTourneau University (8490) | verified_university | [Exact verified URL](https://www.letuathletics.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | Lebanon Valley College (351) | verified_university | [Exact verified URL](https://www.godutchmen.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Lehman College (279) | verified_university | [Exact verified URL](https://www.lehmanathletics.com/sports/mens-basketball/schedule?grid=true) | 19 |
@@ -482,7 +482,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | California Lutheran University (105) | verified_university | [Exact verified URL](https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true) | 19 |
 | Calvin University (114) | verified_university | [Exact verified URL](https://calvinknights.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
 | Capital University (117) | verified_university | [Exact verified URL](https://athletics.capital.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
-| Carleton College (118) | verified_conference | [Exact verified URL](https://miacathletics.com/schedule.aspx?schedule=3675) | 16 |
+| Carleton College (118) | verified_university | [Exact verified URL](https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 19 |
 | Carlow University (30253) | verified_university (FIRST-PARTY EVENT ARCHIVE; FULL SCHEDULE NOT CERTIFIED) | [Exact verified URL](https://www.carlow.edu/events/tag/womens-basketball/) | 21 |
 | Carnegie Mellon University (119) | verified_conference | [Exact verified URL](https://uaasports.info/schedule.aspx?schedule=1154) | 25 |
 | Carroll University (Wisconsin) (120) | verified_university | [Exact verified URL](https://www.gopios.com/sports/womens-basketball/schedule?grid=true) | 18 |
@@ -517,7 +517,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | DePauw University (177) | verified_university | [Exact verified URL](https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | DeSales University (20) | verified_university | [Exact verified URL](https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true) | 18 |
 | Dean College (30219) | verified_university | [Exact verified URL](https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
-| Delaware Valley University (179) | verified_conference | [Exact verified URL](https://gomacsports.com/schedule.aspx?schedule=7633) | 18 |
+| Delaware Valley University (179) | verified_university | [Exact verified URL](https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |
 | Denison University (182) | verified_university | [Exact verified URL](https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Dickinson College (185) | verified_university | [Exact verified URL](https://www.dickinsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Dominican University (Illinois) (1332) | verified_university | [Exact verified URL](https://www.dustars.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 19 |

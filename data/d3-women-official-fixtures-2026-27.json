@@ -3,18 +3,18 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-09T20:16:02.359355+00:00",
+  "generated_utc": "2026-12-09T20:37:05.353611+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 382,
-  "official_conference_calendar_fallbacks": 33,
+  "verified_source_calendars": 384,
+  "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 33,
+  "school_calendars_missing": 31,
   "school_calendars_unresolved": 0,
   "source_status_counts": {
-    "parsed": 382,
-    "parsed_conference": 33
+    "parsed": 384,
+    "parsed_conference": 31
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -50,6 +50,7 @@
     "113": "https://goslugs.com/sports/womens-basketball/schedule/text",
     "114": "https://calvinknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "117": "https://athletics.capital.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+    "118": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
     "120": "https://www.gopios.com/sports/womens-basketball/schedule?grid=true",
     "121": "https://athletics.carthage.edu/sports/womens-basketball/schedule/2026-27?grid=true",
     "122": "https://athletics.case.edu/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -73,6 +74,7 @@
     "166": "https://www.cornellrams.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "168": "https://www.cortlandreddragons.com/sports/womens-basketball/schedule?grid=true",
     "177": "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+    "179": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
     "182": "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "185": "https://www.dickinsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
     "190": "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -1053,15 +1055,18 @@
     },
     {
       "owner_org_id": 118,
-      "source_url": "https://miacathletics.com/schedule.aspx?schedule=3675",
-      "status": "parsed_conference",
-      "calendar_origin": "official_conference_team_calendar",
-      "readable_rows": 24,
-      "verified_member_opponents": 16,
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "readable_rows": 28,
+      "verified_member_opponents": 19,
       "excluded_rows": {
-        "missing_or_ambiguous_ncaa_opponent": 8
+        "identity_not_d3_matched_but_posted": 8,
+        "conditional_or_ambiguous_opponent": 1
       },
-      "failed_school_calendar_urls": 9
+      "status": "parsed",
+      "calendar_origin": "pinned_official_url",
+      "candidate_urls_tried": 1,
+      "verified_direct_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "discovery_method": "official_school_url_or_vendor_variant"
     },
     {
       "owner_org_id": 119,
@@ -1508,15 +1513,18 @@
     },
     {
       "owner_org_id": 179,
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
-      "status": "parsed_conference",
-      "calendar_origin": "official_conference_team_calendar",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 26,
       "verified_member_opponents": 18,
       "excluded_rows": {
-        "missing_or_ambiguous_ncaa_opponent": 8
+        "identity_not_d3_matched_but_posted": 6,
+        "conditional_or_ambiguous_opponent": 2
       },
-      "failed_school_calendar_urls": 1
+      "status": "parsed",
+      "calendar_origin": "pinned_official_url",
+      "candidate_urls_tried": 1,
+      "verified_direct_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "discovery_method": "official_school_url_or_vendor_variant"
     },
     {
       "owner_org_id": 182,
@@ -3584,7 +3592,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "status": "parsed",
@@ -3891,7 +3899,7 @@
         "bye_or_missing_opponent": 10
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 570,
@@ -6653,7 +6661,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 2810,
@@ -6713,7 +6721,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 8490,
@@ -6802,7 +6810,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 8688,
@@ -7671,7 +7679,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 30044,
@@ -8618,8 +8626,8 @@
     }
   ],
   "fixture_count": 4632,
-  "reciprocal_fixtures": 2795,
-  "unresolved_opponent_fixture_count": 1565,
+  "reciprocal_fixtures": 2798,
+  "unresolved_opponent_fixture_count": 1575,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-women-2026-11-06-73-other-3415eb321a6f",
@@ -13272,6 +13280,21 @@
       "venue_location": "Poughkeepsie, N.Y."
     },
     {
+      "id": "d3-women-2026-11-21-179-other-7e7c2feac467",
+      "date": "2026-11-21",
+      "source_owner_org_id": 179,
+      "external_opponent_label": "Washington College (Md.)",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue_location": "Chestertown, MD"
+    },
+    {
       "id": "d3-women-2026-11-21-200-other-20d9180d8ba6",
       "date": "2026-11-21",
       "source_owner_org_id": 200,
@@ -14472,6 +14495,21 @@
       "venue_location": "Claremont, CA / Roberts Pavilion"
     },
     {
+      "id": "d3-women-2026-11-28-118-other-16d034a83fa2",
+      "date": "2026-11-28",
+      "source_owner_org_id": 118,
+      "external_opponent_label": "Caltech",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "2:00 PM PT / 4:00 PM CT",
+      "venue_location": "Pasadena, Calif. / Braun Gymnasium"
+    },
+    {
       "id": "d3-women-2026-11-28-121-other-1ce4f0c0e6f2",
       "date": "2026-11-28",
       "source_owner_org_id": 121,
@@ -15160,6 +15198,21 @@
       "source_url": "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "7:00 PM",
       "venue_location": "Pasadena, CA"
+    },
+    {
+      "id": "d3-women-2026-12-02-179-other-c183818bae7a",
+      "date": "2026-12-02",
+      "source_owner_org_id": 179,
+      "external_opponent_label": "King's College (Pa.) * *",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "7:00 p.m.",
+      "venue_location": "Wilkes-Barre, PA"
     },
     {
       "id": "d3-women-2026-12-02-200-other-bc088031feb4",
@@ -17995,6 +18048,21 @@
       "source_url": "https://www.owlsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "5 p.m.",
       "venue_location": "Jackson, MS"
+    },
+    {
+      "id": "d3-women-2026-12-16-179-other-4549732c5993",
+      "date": "2026-12-16",
+      "source_owner_org_id": 179,
+      "external_opponent_label": "Drexel University",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "6:00 p.m.",
+      "venue_location": "Philadelphia, PA"
     },
     {
       "id": "d3-women-2026-12-16-259-other-24fc2b19f10f",
@@ -22212,6 +22280,21 @@
       "venue_location": "Oswego, N.Y."
     },
     {
+      "id": "d3-women-2027-01-16-179-other-e93b902b2894",
+      "date": "2027-01-16",
+      "source_owner_org_id": 179,
+      "external_opponent_label": "FDU-Florham * *",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue_location": "Madison, NJ"
+    },
+    {
       "id": "d3-women-2027-01-16-245-other-519bd2fef5b3",
       "date": "2027-01-16",
       "source_owner_org_id": 245,
@@ -24175,6 +24258,21 @@
       "source_url": "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "7:00 PM",
       "venue_location": "Orange, CA / Harold Hutton Sports Center"
+    },
+    {
+      "id": "d3-women-2027-01-27-179-other-670c53835507",
+      "date": "2027-01-27",
+      "source_owner_org_id": 179,
+      "external_opponent_label": "King's College (Pa.) * *",
+      "placement": "home",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "6:00 p.m.",
+      "venue_location": "Doylestown, PA / James Work Gymnasium"
     },
     {
       "id": "d3-women-2027-01-27-200-other-c778668053d8",
@@ -28542,6 +28640,21 @@
       "venue_location": "Cortland, N.Y. / Whitney T. Corey '43 Gymnasium"
     },
     {
+      "id": "d3-women-2027-02-20-179-other-ff3b796cc794",
+      "date": "2027-02-20",
+      "source_owner_org_id": 179,
+      "external_opponent_label": "FDU-Florham * *",
+      "placement": "home",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "1:00 p.m.",
+      "venue_location": "Doylestown, PA / James Work Gymnasium"
+    },
+    {
       "id": "d3-women-2027-02-20-242-other-00c179bacc9d",
       "date": "2027-02-20",
       "source_owner_org_id": 242,
@@ -29320,6 +29433,21 @@
       "source_url": "https://brooklyncollegeathletics.com/sports/womens-basketball/schedule?grid=true",
       "tipoff_as_posted": "TBA",
       "venue_location": ""
+    },
+    {
+      "id": "d3-women-2027-02-23-118-other-fb80603c0933",
+      "date": "2027-02-23",
+      "source_owner_org_id": 118,
+      "external_opponent_label": "MIAC Playoffs (if necessary)",
+      "placement": "neutral",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "TBD",
+      "venue_location": "TBD"
     },
     {
       "id": "d3-women-2027-02-23-126-other-3757fbdd6244",
@@ -30462,6 +30590,21 @@
       "venue_location": "TBD"
     },
     {
+      "id": "d3-women-2027-02-25-118-other-945f0ea943ca",
+      "date": "2027-02-25",
+      "source_owner_org_id": 118,
+      "external_opponent_label": "MIAC Playoffs (if necessary)",
+      "placement": "neutral",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "TBD",
+      "venue_location": "TBD"
+    },
+    {
       "id": "d3-women-2027-02-25-296-other-2c2b27562687",
       "date": "2027-02-25",
       "source_owner_org_id": 296,
@@ -30835,6 +30978,21 @@
       "source_url": "https://gobrockport.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "tipoff_as_posted": "",
       "venue_location": ""
+    },
+    {
+      "id": "d3-women-2027-02-27-118-other-6a440ec722b3",
+      "date": "2027-02-27",
+      "source_owner_org_id": 118,
+      "external_opponent_label": "MIAC Playoffs (if necessary)",
+      "placement": "neutral",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "TBD",
+      "venue_location": "TBD"
     },
     {
       "id": "d3-women-2027-02-27-126-other-140cb7b2beea",
@@ -32335,14 +32493,14 @@
       "status": "scheduled",
       "source_url": "https://www.go-knights.net/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.go-knights.net/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         750
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 PM",
       "venue": "Levick Arena",
@@ -34177,14 +34335,14 @@
       "status": "scheduled",
       "source_url": "https://udspartans.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://udspartans.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         192
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
       "venue": "Levick Arena",
@@ -34449,23 +34607,23 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://landmarkconference.org/schedule.aspx?schedule=2615"
       ],
       "verified_by_org_ids": [
         179,
         1467
       ],
-      "source_kind": "official_conference",
+      "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "",
-      "venue": "",
+      "tipoff_as_posted": "6:00 p.m.",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 55-49",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -37919,23 +38077,23 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true",
-        "https://gomacsports.com/schedule.aspx?schedule=7633"
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://gobrynmawr.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         82,
         179
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "5:00 PM",
-      "venue": "",
-      "venue_location": "Doylestown,PA",
+      "tipoff_as_posted": "5:00 p.m.",
+      "venue": "James Work Gymnasium",
+      "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "L, 41-49",
+      "tournament": "W, 49-41",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -40229,23 +40387,23 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         8968
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "6:00 PM",
-      "venue": "",
-      "venue_location": "Doylestown, Pa.",
+      "tipoff_as_posted": "6:00 p.m.",
+      "venue": "James Work Gymnasium",
+      "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "W, 51-43",
+      "tournament": "L, 43-51",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -41439,20 +41597,20 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://miacathletics.com/schedule.aspx?schedule=3675",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         84,
         118
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 P.M.",
-      "venue": "",
-      "venue_location": "Northfield, MN // West Gym",
+      "tipoff_as_posted": "3:00 PM",
+      "venue": "West Gym",
+      "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -45611,14 +45769,14 @@
       "status": "scheduled",
       "source_url": "https://www.neumannathletics.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.neumannathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         1254
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "The Mirenda Center for Sport, Spirituality and Character Development",
@@ -54793,14 +54951,14 @@
       "status": "scheduled",
       "source_url": "https://www.gomightymacs.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.gomightymacs.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         303
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5 p.m.",
       "venue": "Alumnae Hall",
@@ -58207,14 +58365,14 @@
       "status": "scheduled",
       "source_url": "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         516
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "Rush Gym",
@@ -63193,14 +63351,14 @@
       "status": "scheduled",
       "source_url": "https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true",
-        "https://gomacsports.com/schedule.aspx?schedule=7633"
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         20,
         179
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 PM",
       "venue": "Billera Hall Gymnasium",
@@ -63220,13 +63378,13 @@
       "source_url": "https://athletics.augsburg.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://athletics.augsburg.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://miacathletics.com/schedule.aspx?schedule=3675"
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         38,
         118
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3 p.m.",
       "venue": "Si Melby Hall",
@@ -66997,18 +67155,20 @@
       "home_org_id": 161,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://miacathletics.com/schedule.aspx?schedule=3671",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://miacathletics.com/schedule.aspx?schedule=3671"
       ],
       "verified_by_org_ids": [
+        118,
         161
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "6:00 P.M.",
-      "venue": "",
-      "venue_location": "Moorhead, MN // Memorial Auditorium",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "6:00 PM",
+      "venue": "Memorial Auditorium",
+      "venue_location": "Moorhead, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -67991,20 +68151,20 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://miacathletics.com/schedule.aspx?schedule=3675",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.hamlineathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         268
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 P.M.",
-      "venue": "",
-      "venue_location": "Northfield, MN // West Gym",
+      "tipoff_as_posted": "7:00 PM",
+      "venue": "West Gym",
+      "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -70785,19 +70945,19 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         397
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
-      "venue": "",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -74745,19 +74905,19 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.cedarcrestathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         14795
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 p.m.",
-      "venue": "",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -76053,14 +76213,14 @@
       "status": "scheduled",
       "source_url": "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://gwyneddathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         12399
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 P.M.",
       "venue": "The Griffin Complex",
@@ -84773,19 +84933,19 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.gallaudetbison.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         245
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 p.m.",
-      "venue": "",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -86541,19 +86701,19 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         595
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7 p.m.",
-      "venue": "West Gymnasium",
+      "tipoff_as_posted": "7:00 PM",
+      "venue": "West Gym",
       "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -86819,14 +86979,14 @@
       "status": "scheduled",
       "source_url": "https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
-        "https://gomacsports.com/schedule.aspx?schedule=7633"
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         16142
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 PM",
       "venue": "Anderson Center",
@@ -90773,14 +90933,14 @@
       "status": "scheduled",
       "source_url": "https://www.stkatesathletics.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.stkatesathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         597
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1 PM",
       "venue": "Butler Center",
@@ -91231,19 +91391,19 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.arcadiaknights.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         966
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
-      "venue": "",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -95869,17 +96029,19 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gogusties.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://gogusties.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        118,
         266
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
-      "venue": "",
+      "venue": "West Gym",
       "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -96193,20 +96355,20 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         351
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 p.m.",
-      "venue": "",
-      "venue_location": "Doylestown, Pa.",
+      "venue": "James Work Gymnasium",
+      "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -100247,14 +100409,14 @@
       "status": "scheduled",
       "source_url": "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://miacathletics.com/schedule.aspx?schedule=3675"
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         376
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Leonard Center",
@@ -105483,14 +105645,14 @@
       "status": "scheduled",
       "source_url": "https://athletics.stolaf.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://athletics.stolaf.edu/sports/womens-basketball/schedule?grid=true",
-        "https://miacathletics.com/schedule.aspx?schedule=3675"
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.stolaf.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         615
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "Bob Gelle Court at Skoglund Center",
@@ -108853,19 +109015,19 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true",
-        "https://gomacsports.com/schedule.aspx?schedule=7633"
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         20,
         179
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
-      "venue": "",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -114397,18 +114559,18 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.stolaf.edu/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.stolaf.edu/sports/womens-basketball/schedule?grid=true",
-        "https://miacathletics.com/schedule.aspx?schedule=3675"
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.stolaf.edu/sports/womens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         615
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7 p.m.",
+      "tipoff_as_posted": "7:00 PM",
       "venue": "West Gym",
       "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
@@ -118721,20 +118883,20 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://miacathletics.com/schedule.aspx?schedule=3675",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://miacathletics.com/schedule.aspx?schedule=3675"
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         376
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3:00 P.M.",
-      "venue": "",
-      "venue_location": "Northfield, MN // West Gym",
+      "tipoff_as_posted": "3:00 PM",
+      "venue": "West Gym",
+      "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -119103,14 +119265,14 @@
       "status": "scheduled",
       "source_url": "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         397
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 pm",
       "venue": "",
@@ -123709,14 +123871,14 @@
       "status": "scheduled",
       "source_url": "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         595
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "Claire Lynch Hall",
@@ -127341,19 +127503,19 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.augsburg.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://athletics.augsburg.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://miacathletics.com/schedule.aspx?schedule=3675"
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         38,
         118
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "3 p.m.",
-      "venue": "West Gymnasium",
+      "tipoff_as_posted": "3:00 PM",
+      "venue": "West Gym",
       "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -128127,19 +128289,19 @@
       "home_org_id": 179,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gomacsports.com/schedule.aspx?schedule=7633",
+      "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
-        "https://gomacsports.com/schedule.aspx?schedule=7633"
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         16142
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
-      "venue": "",
+      "venue": "James Work Gymnasium",
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
@@ -132629,14 +132791,14 @@
       "status": "scheduled",
       "source_url": "https://www.csssaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.csssaints.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         618
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "Reif Gym (Burns Wellness Commons)",
@@ -132935,14 +133097,14 @@
       "status": "scheduled",
       "source_url": "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         351
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "6 p.m.",
       "venue": "Sorrentino Gymnasium",
@@ -136745,14 +136907,14 @@
       "status": "scheduled",
       "source_url": "https://www.hamlineathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://miacathletics.com/schedule.aspx?schedule=3675",
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.hamlineathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         118,
         268
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "Hutton Arena",
@@ -137171,14 +137333,14 @@
       "status": "scheduled",
       "source_url": "https://www.arcadiaknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://gomacsports.com/schedule.aspx?schedule=7633",
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.arcadiaknights.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
         179,
         966
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "1:00 p.m.",
       "venue": "Alumni Gymnasium",
@@ -141869,18 +142031,20 @@
       "home_org_id": 118,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://miacathletics.com/schedule.aspx?schedule=3671",
+      "source_url": "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://athletics.carleton.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://miacathletics.com/schedule.aspx?schedule=3671"
       ],
       "verified_by_org_ids": [
+        118,
         161
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "7:45 P.M.",
-      "venue": "",
-      "venue_location": "Northfield, MN // West Gym",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "7:45 PM",
+      "venue": "West Gym",
+      "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
