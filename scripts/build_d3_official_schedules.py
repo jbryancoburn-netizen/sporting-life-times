@@ -2100,10 +2100,14 @@ REVIEWED_LANDMARK_PDF = "https://s3.amazonaws.com/landmarkconference.org/documen
 # their zone and print local Eastern wall clocks. Never generalize this to
 # unreviewed teams, source domains, sports, date keys or other venue audits.
 REVIEWED_LANDMARK_EASTERN_SCHOOL_HOSTS = {
+    124: "catholicathletics.com",
     190: "drewrangers.com",
     211: "etownbluejays.com",
     325: "juniatasports.net",
+    373: "lycomingathletics.com",
+    443: "moraviansports.com",
     633: "athletics.scranton.edu",
+    685: "suriverhawks.com",
     784: "gowilkesu.com",
     1467: "athletics.goucher.edu",
 }
@@ -2185,7 +2189,51 @@ def reviewed_landmark_evidence(gender, entries, snapshot):
     return [*captured, *current]
 
 
-def combine(gender, parsed, reviewed_landmark=()):
+REVIEWED_PALESTRA_KEY = ("2027-01-10", (633, 685))
+REVIEWED_PALESTRA_SCHEDULES = {
+    633: "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+    685: "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+}
+REVIEWED_PALESTRA_ORGANIZER = "https://landmarkconference.org/news/2026/8/24/08242026-palestra-announcement.aspx"
+REVIEWED_PALESTRA_PENN = "https://pennathletics.evenue.net/promotions/SUSQUEHANNA"
+
+
+def reviewed_landmark_palestra_evidence(gender, key, entries, proof):
+    """Normalize the administrative Away flag only on the verified Penn event."""
+    if (gender != "men" or key != REVIEWED_PALESTRA_KEY or not isinstance(proof, dict) or
+            (proof.get("schema_version"), proof.get("division"), proof.get("gender"), proof.get("season"),
+             proof.get("date"), proof.get("ncaa_org_ids"), proof.get("neutral"),
+             proof.get("venue"), proof.get("venue_location"), proof.get("tipoff_as_posted"),
+             proof.get("organizer_source_url"), proof.get("venue_host_source_url")) !=
+            (1, "d3", "men", "2026-27", "2027-01-10", [633, 685], True,
+             "The Palestra", "Philadelphia, PA", "7:30 PM ET",
+             REVIEWED_PALESTRA_ORGANIZER, REVIEWED_PALESTRA_PENN)):
+        return entries
+    if {row.get("source_owner_org_id") for row in entries} != {633, 685}:
+        return entries
+    for row in entries:
+        owner = row["source_owner_org_id"]
+        place = compact(row.get("venue", "") + " " + row.get("venue_location", "")).lower()
+        if (row.get("source_kind") != "official_school" or
+                row.get("source_url") != REVIEWED_PALESTRA_SCHEDULES[owner] or
+                "palestra" not in place or "philadelphia" not in place or
+                reviewed_landmark_eastern_clock(row) != (19, 30) or
+                (row["neutral"] is not True and
+                 (owner, row["away_org_id"], row["home_org_id"]) != (685, 685, 633))):
+            return entries
+    if not any(row["source_owner_org_id"] == 633 and row["neutral"] is True for row in entries):
+        return entries  # Don't turn two current non-neutral site claims into neutral.
+    return [
+        {**row, "neutral": True, "venue": proof["venue"], "venue_location": proof["venue_location"],
+         "tipoff_as_posted": proof["tipoff_as_posted"],
+         "site_source_url": REVIEWED_PALESTRA_ORGANIZER if row["source_owner_org_id"] == 633
+         else REVIEWED_PALESTRA_PENN,
+         "tournament": "2027 Landmark Conference Gameday at The Palestra"}
+        for row in entries
+    ]
+
+
+def combine(gender, parsed, reviewed_landmark=(), reviewed_palestra=None):
     grouped = defaultdict(list)
     for source_rows in parsed:
         for entry in source_rows:
@@ -2195,6 +2243,8 @@ def combine(gender, parsed, reviewed_landmark=()):
     fixtures, conflicts = [], []
     for (date, members), evidence in sorted(grouped.items()):
         evidence = reviewed_landmark_evidence(gender, evidence, candidates.get((date, members)))
+        evidence = reviewed_landmark_palestra_evidence(
+            gender, (date, members), evidence, reviewed_palestra)
         home_designations = {x["home_org_id"] for x in evidence if not x["neutral"]}
         neutral_designations = {bool(x["neutral"]) for x in evidence}
         if len(home_designations) > 1 or len(neutral_designations) > 1:
@@ -2417,7 +2467,10 @@ def process(gender, workers=30, dry_run=False):
     reviewed_landmark_file = DATA / "d3-reviewed-landmark-site-fixtures-2026-27.json"
     reviewed_landmark = (json.loads(reviewed_landmark_file.read_text())
                          if gender == "men" and reviewed_landmark_file.is_file() else [])
-    fixtures, conflicts = combine(gender, gathered, reviewed_landmark)
+    reviewed_palestra_file = DATA / "d3-reviewed-landmark-palestra-2026-27.json"
+    reviewed_palestra = (json.loads(reviewed_palestra_file.read_text())
+                         if gender == "men" and reviewed_palestra_file.is_file() else None)
+    fixtures, conflicts = combine(gender, gathered, reviewed_landmark, reviewed_palestra)
     successful = sum(a["status"] == "parsed" for a in audit)
     if successful < 1:
         raise ValueError(f"No official {gender} calendars parsed; preserving last certified dataset")
