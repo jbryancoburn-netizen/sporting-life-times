@@ -104,12 +104,14 @@ function sourcedGameLocations(raw,day,knownGames){
  for(const event of raw?.events||[]){
   const key=gameKey(event?.id,day);
   if(!names.has(key))continue;
-  const address=event?.competitions?.[0]?.venue?.address||{};
+  const competition=event?.competitions?.[0];
+  const address=competition?.venue?.address||{};
   const city=String(address.city||'').trim();
   const state=String(address.state||address.stateCode||'').trim();
   const country=String(address.country||'').trim();
   const region=state||(country&&!/^(?:US|USA|United States|United States of America)$/i.test(country)?country:'');
-  sites.set(key,{name:names.get(key),city:city.length<=80?city:'',region:region.length<=80?region:''});
+  sites.set(key,{name:names.get(key),city:city.length<=80?city:'',region:region.length<=80?region:'',
+    ...(typeof competition?.neutralSite==='boolean'?{neutral:competition.neutralSite}:{})});
  }
  return sites;
 }
@@ -118,7 +120,9 @@ function enrichGameLocation(g,site){
  const venue=published||reported;
  // Do not attach the ESPN address to a different officially verified arena.
  const match=Boolean(reported&&venue&&reported.toLowerCase()===venue.toLowerCase());
- return {...g,venue,venueCity:match?String(site.city||''):'',venueRegion:match?String(site.region||''):''};
+ const verifiedSite=match&&g.site_verified!==true&&typeof site?.neutral==='boolean'?
+   {site_verified:true,neutral:site.neutral}:{};
+ return {...g,...verifiedSite,venue,venueCity:match?String(site.city||''):'',venueRegion:match?String(site.region||''):''};
 }
 // Verified school labels for ESPN opponents whose displayName repeats the school.
 const outsideSchoolLabels={'508':'Cornerstone','111242':'Wheaton (MA)'};
@@ -1765,7 +1769,7 @@ async function refreshVenues(day,force=false){
   const url='https://site.api.espn.com/apis/site/v2/sports/basketball/'+sport+'/scoreboard?limit=1000&dates='+day.replaceAll('-','');
   const data=await fetchJSON(url);
   if(selected!==day)return;
-  const sites=sourcedGameLocations(data,day,[...loaded,...liveBoard]);
+  const sites=sourcedGameLocations(data,day,reconcileLive(fixtureMerge(),liveBoard));
   for(const [key,site] of sites)sourcedVenueByGame.set(key,site);
   if(sites.size)render();
  }catch{venueCheckedAt.delete(day);}
