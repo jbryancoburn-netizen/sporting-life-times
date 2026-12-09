@@ -390,12 +390,23 @@ function reinstateReviewedFinal(list,matches,review,game,gender){
     !(x.id===id&&x.away===game.away&&x.home===game.home&&x.away_score===game.away_score&&
       x.home_score===game.home_score&&x.neutral===game.neutral&&x.source_url===game.source_url)){
     history.push({id:x.id,away:x.away,home:x.home,away_score:x.away_score,home_score:x.home_score,
-      neutral:x.neutral,source_url:x.source_url});
+      neutral:x.neutral,source_url:x.source_url,scoreboard_team_aliases:x.scoreboard_team_aliases});
   }
   const corrected={...old,...game,id,result_disputed:false,result_resolution:review.resolution,
     result_review_note:review.review_note,result_verified_at:review.verified_at,
     result_source_game_ids:[...new Set(matches.flatMap(x=>[x.id,...(Array.isArray(x.result_source_game_ids)?x.result_source_game_ids:[])]))].sort(),
+    result_source_urls:[...new Set([game.source_url,...matches.flatMap(x=>[x.source_url,
+      ...(Array.isArray(x.result_source_urls)?x.result_source_urls:[])])].filter(Boolean))].sort(),
     superseded_results:[...new Map(history.map(row=>[JSON.stringify(row),row])).values()]};
+  // An alias belongs to its school, not to its previous home/away slot.
+  const oldAliases=Object.values(old?.scoreboard_team_aliases||{});
+  const remapped={};
+  for(const side of ['away','home']){
+    const aliases=oldAliases.filter(alias=>alias.ncaa_org_id===review[side+'_org_id']);
+    if(aliases.length===1)remapped[side]=aliases[0];
+  }
+  if(Object.keys(remapped).length)corrected.scoreboard_team_aliases=remapped;
+  else delete corrected.scoreboard_team_aliases;
   delete corrected.result_dispute_kind;
   const matchedIds=new Set(matches.map(x=>x.id));
   for(let i=list.length-1;i>=0;i--)if(matchedIds.has(list[i].id))list.splice(i,1);
@@ -780,6 +791,17 @@ function selftest(){
   assert.equal(corrected.away_score,68);
   assert.deepEqual(corrected.result_source_game_ids,[raw.id,revised.id]);
   assert.equal(corrected.superseded_results.find(x=>x.id===raw.id).away_score,67);
+  const oldAlias={source_id:raw.home,ncaa_org_id:215};
+  const originalRoles={...raw,scoreboard_team_aliases:{home:oldAlias}};
+  const roleFix={...revised,home:revised.away,away:revised.home,away_score:revised.home_score,home_score:revised.away_score};
+  const flipped=reinstateReviewedFinal([originalRoles],[originalRoles],{...review,away_org_id:215,home_org_id:569},roleFix,'men');
+  assert.deepEqual(flipped.scoreboard_team_aliases,{away:oldAlias});
+  assert.deepEqual(flipped.superseded_results[0].scoreboard_team_aliases,{home:oldAlias});
+  assert.deepEqual(flipped.result_source_urls,[raw.source_url,roleFix.source_url].sort());
+  const scheduled={...originalRoles,status:'scheduled',away_score:null,home_score:null};
+  const completed=reinstateReviewedFinal([scheduled],[scheduled],{...review,away_org_id:569,home_org_id:215},revised,'men');
+  assert.equal(completed.id,scheduled.id);
+  assert.deepEqual(completed.result_source_urls,[scheduled.source_url,revised.source_url].sort());
   const rosterTeam=(id,name,ncaa_org_id)=>({id,name,ncaa_org_id,d3_confirmed:true,
     membership_year:2027,membership_source:officialRosterUrl('women')});
   const wash=rosterTeam('washington-university-in-st-louis','Washington University in St. Louis',755);
