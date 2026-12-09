@@ -2035,6 +2035,14 @@ def update(gender, bootstrap=False, live=False):
     recovered_gaps["explicit_league_flags"] = apply_verified_league_labels(games, teams, evidence[gender])
     recovered_flags = recover_conference_flags(games, teams)
     print(gender, "verified schedule recovery", recovered_gaps, recovered_flags)
+    # Exact contest metadata enriches venue text, not model home/neutral status.
+    from d2_game_venues import enrich as enrich_ncaa_game_venues
+    venue_seed_file=DATA/"d2-game-venue-evidence-2026-27.json"
+    venue_seed=json.loads(venue_seed_file.read_text()) if venue_seed_file.exists() else {}
+    venue_coverage=enrich_ncaa_game_venues(
+        gender, list(games.values()), teams, today,
+        venue_seed.get(gender, {}) if venue_seed.get("season")==SEASON else {},
+        daily=not rapid)
     # Ratings start at 1500 on every new season; only NCAA verified DII-v-DII finals count.
     rating={key:1500.0 for key in teams}
     wins={key:0 for key in teams};losses={key:0 for key in teams}
@@ -2136,6 +2144,7 @@ def update(gender, bootstrap=False, live=False):
         "official_midwest_tipoff_broadcasts":midwest_broadcasts,
         "official_gsc_schedule_reconciliation":gsc_quality,
         "official_gsc_venue_evidence":gsc_venue_quality,
+        "official_ncaa_game_venues":venue_coverage,
         "official_cacc_schedule_reconciliation":cacc_quality,
         "official_psac_schedule_reconciliation":psac_quality,
         "official_lackawanna_calendar":guest_calendar_quality,
