@@ -1364,7 +1364,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
  }catch{/* The archived forecast is still available where published. */}
  return window.SLTBasketballScorebug?.render({
   gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
-  retroLivePlay:g.retroLivePlay,
+  retroLivePlay:g.retroLivePlay,liveTimeout:g.liveTimeout===true,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
   pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, captureDetails,captureLiveTopline,
   date:g.day,tipoff:formatClock(g),venue:g.venue||'',network:g.broadcast||'',suppressPress:true,
@@ -1405,7 +1405,7 @@ const currentScore=(original,now=Date.now())=>{
     (g.home.score!==null&&s.home<g.home.score)||
     (g.away.score===s.away&&g.home.score===s.home))return g;
  return {...g,away:{...g.away,score:s.away},home:{...g.home,score:s.home},
-  retroLivePlay:null,possession:null};
+  retroLivePlay:null,possession:null,liveTimeout:false};
 };
 function card(original,featured,opened=false,broadcastOpened=false){
  const g=currentScore(original);
@@ -1453,7 +1453,9 @@ const openGamefile=(details,force=false,movementRequest=null,background=false)=>
  const panel=details.querySelector('[data-inline-game-id]');
  if(!base||!panel||!window.SLTInlineGamefile)return;
  const g=currentScore(base);
- const pending=window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,background,updateInView:fn=>keepLedgerView(document.getElementById('sl-games'),fn),movementVersion:retroMovementRevision,movementRequest,getMovement:request=>gamefileRetroMovement(g,request),onLiveScore:s=>{
+ const play=retroPlayStates.get(g.day+'|'+g.id);
+ const sourceRevision=play?[play.playId,play.progress,play.possession??''].join(':'):'';
+ const pending=window.SLTInlineGamefile.mount(panel,{...g,retroLiveEnabled:true,retroLivePrior:retroLivePrior(g),retroMatchup:gamefileRetroMatchup(g)},{women,feed:sourceFeed,force,background,sourceRevision,updateInView:fn=>keepLedgerView(document.getElementById('sl-games'),fn),movementVersion:retroMovementRevision,movementRequest,getMovement:request=>gamefileRetroMovement(g,request),onLiveScore:s=>{
    if(!details.isConnected||base.phase!=='live'||s.id!==base.id||s.day!==base.day)return;
    const prior=currentScore(base);
    if((prior.away.score!==null&&s.away<prior.away.score)||
@@ -1923,17 +1925,22 @@ async function refreshVisibleRetroPlays(){
   else {
    const g=games.get(gameKey(state.gameId,state.day));
    const element=cards.find(c=>c.querySelector('[data-ledger-broadcast]')?.dataset.ledgerBroadcast===gameKey(g.id,g.day));
-   if(element?.querySelector('[data-retro-live-play]')&&!currentScore(g).retroLivePlay)dirty=true;
+   const current=currentScore(g);
+   if(element?.querySelector('[data-retro-live-play]')&&!current.retroLivePlay)dirty=true;
+   if(element?.querySelector('[data-retro-timeout]')&&!current.liveTimeout)dirty=true;
   }
  }
  const tracked=cards.flatMap(card=>{
   const summary=card.querySelector('.sl-broadcast-summary--live');
   if(!summary||card.dataset.gameInterrupted==='true')return [];
   const r=summary.getBoundingClientRect();
-  if(r.bottom<=0||r.top>=height)return [];
+  const active=card.querySelector('.sl-game-expansion[open] [data-inline-panel="summary"]:not([hidden]) [data-retro-game-audit]');
+  const box=active?.getBoundingClientRect();
+  const reading=Boolean(box&&box.bottom>0&&box.top<height);
+  if(!reading&&(r.bottom<=0||r.top>=height))return [];
   const g=games.get(card.querySelector('[data-ledger-broadcast]')?.dataset.ledgerBroadcast);
-  return g?.kind==='regular'&&g.playByPlayAvailable!==false&&!/halftime|half\s*time|intermission/i.test(g.status||'')?[g]:[];
- }).slice(0,3);
+  return g?.kind==='regular'&&g.playByPlayAvailable!==false&&!/halftime|half\s*time|intermission/i.test(g.status||'')?[{g,reading}]:[];
+ }).sort((a,b)=>Number(b.reading)-Number(a.reading)).slice(0,3).map(x=>x.g);
  if(!tracked.length){if(dirty)render();return;}
  retroPlayPoll=true;
  try{

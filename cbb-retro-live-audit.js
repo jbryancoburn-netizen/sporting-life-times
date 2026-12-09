@@ -4,10 +4,10 @@
  * https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf
  */
 (function(global,factory){
- const api=factory();
+ const api=factory(()=>typeof module!=='undefined'&&module.exports?require('./cbb-retro-live.js'):global.SLTRetroLive);
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else global.SLTRetroLiveAudit=api;
-})(typeof window!=='undefined'?window:globalThis,function(){
+})(typeof window!=='undefined'?window:globalThis,function(getModel){
  'use strict';
  const MAX_LIVE_AGE=90000, WINDOW=180, RULES_URL='https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/rules/common/2026-27PRXBB_MajorRulesDifferences.pdf';
  const sides=['away','home'];
@@ -65,7 +65,7 @@
    const teamId=uid(p?.team?.id);
    const side=sides.find(which=>teamIds[which]===teamId)||null;
    const entry={id,sequence,period,clock,pos,away,home,side,kind:kind(p),type:uid(p?.type?.id),
-    value:asInt(p?.scoreValue,3),scoring:p?.scoringPlay===true,text:clean(p?.text),
+    value:asInt(p?.scoreValue,3),scoring:p?.scoringPlay===true,eventType:uid(p?.type?.text),text:clean(p?.text),
     participant:p?.participants?.length===1?uid(p.participants[0]?.athlete?.id):'',
     wall:parseDate(p?.wallclock)};
    const old=byId.get(id),same=bySequence.get(sequence);
@@ -198,8 +198,92 @@
   }
   return {latest,possession};
  }
- const unavailable=(reason,state='unavailable')=>({state,reason});
- function audit(raw,g,women,{now=Date.now()}={}){
+ function modelStatus(period,clock,women){
+  const reg=women?4:2;
+  const label=period>reg?(period-reg)+'OT':['','1st','2nd','3rd','4th'][period];
+  return clock+' - '+label;
+ }
+ function modelPossession(before,p){
+  // The published compact model uses turnover handoffs. Other context,
+  // including rebounds and bonuses, must not sneak in as new model features.
+  if(!before||p.period!==before.period||p.kind!=='turnover'||!p.side||
+     scoringAction(before,p)?.points!==0)return null;
+  return {possession:opposite(p.side),possessionReason:'Reported turnover transferred possession.'};
+ }
+ const forecastUnavailable=reason=>({state:'unavailable',reason});
+ function explain(plays,g,women,{now,raw,clock,period,progress,ended,breakTime,broken,complete,focus='home'}){
+  const model=getModel();
+  if(!model?.attribution||!model?.estimate||!model?.percentages)return forecastUnavailable('The RETRO Live model isn’t loaded.');
+  focus=focus==='away'?'away':'home';
+  const priorKnown=finite(g.retroLivePrior)&&g.retroLivePrior>=0&&g.retroLivePrior<=1;
+  const prior=priorKnown?g.retroLivePrior:null;
+  const fmt=p=>{
+   const value=model.percentages(p);
+   return value?{away:Number(value.away),home:Number(value.home)}:null;
+  };
+  const end=plays.at(-1);
+  const stateFor=(p,addition)=>({status:modelStatus(p.period,p.clock,women),away:p.away,home:p.home,...addition});
+  const base=stateFor({...end,clock,period});
+  const tracked=!(ended||breakTime)?model.playState(raw,g,women,now):null;
+  const known=tracked?.playId===end.id&&tracked.action==='turnover'&&
+   tracked.wall<=now+10000&&now-tracked.wall<=45000?modelPossession(plays.at(-2),end):null;
+  // Accept a confirmed possession at a matched live scoreboard only; never
+  // apply a later possession to a replay or to a newer event summary.
+  const board=!(ended||breakTime)&&boardPosition(g.status,women)===progress&&
+   asInt(g.away?.score)===end.away&&asInt(g.home?.score)===end.home&&
+   (g.possession==='away'||g.possession==='home')?
+   {possession:g.possession,possessionReason:'Matched live scoreboard reports possession.'}:null;
+  const liveInput=known||board;
+  const estimates={scoreClock:fmt(model.estimate({...base,prior,women})),
+    live:fmt(model.estimate({...base,...liveInput,prior,women}))};
+  if(!estimates.scoreClock||!estimates.live)return forecastUnavailable('RETRO Live cannot verify a score-and-clock model input.');
+  const baseline={priorKnown,beforeTip:priorKnown?Math.round((focus==='home'?prior:1-prior)*1000)/10:null,
+   scoreClock:estimates.scoreClock[focus],live:estimates.live[focus]};
+  const timeline=[];
+  let latest=null,previous=null,partial=!complete;
+  if(!broken){
+   // Only chart a consecutive verified path to the current score. A source
+   // correction starts a new segment; no false connection across the gap.
+   let from=0;
+   for(let i=1;i<plays.length;i++)if(scoringAction(plays[i-1],plays[i])===null){from=i;partial=true;}
+   for(let i=from;i<plays.length;i++){
+    const p=plays[i],q=i>from?plays[i-1]:null;
+    const d=q?scoringAction(q,p):null;
+    const handoff=q?modelPossession(q,p):null;
+    // A provider often logs the steal and several administrative rows at the
+    // same stopped game clock. They do not take away the verified handoff.
+    const canCarry=q&&previous?.possession&&q.period===p.period&&q.pos===p.pos&&d?.points===0&&
+     (/^(?:substitution|.*timeout)$/i.test(p.eventType)||
+      p.kind==='steal'&&p.side===previous.possession&&q.kind==='turnover'&&q.side===opposite(p.side));
+    const observed=handoff||(canCarry?{possession:previous.possession,possessionReason:previous.possessionReason}:null);
+    const snapshot=stateFor(p,observed);
+    const action=!!d?.points||Boolean(handoff);
+    // A duplicate substitution at a stopped clock isn't a new forecast.
+    if(previous&&q.pos===p.pos&&p.period===q.period&&!action&&
+       previous.possession===snapshot.possession&&p.away===q.away&&p.home===q.home)continue;
+    const percentages=fmt(model.estimate({...snapshot,prior,women}));
+    if(!percentages)continue;
+    timeline.push({pos:p.pos,clock:p.clock,periodLabel:periodLabel(p.period,women),...percentages,
+     playId:p.id,text:action?p.text:undefined,possessionKnown:Boolean(observed)});
+    if(previous&&action){
+     const change=model.attribution(previous,snapshot,{prior,women,focus});
+     if(change)latest={clock:p.clock,periodLabel:periodLabel(p.period,women),text:p.text,side:p.side,playId:p.id,...change};
+    }
+    previous=snapshot;
+   }
+   // Verify the scoreboard estimate without inventing a historical play.
+   const point=timeline.at(-1);
+   if(point&&(point.pos!==progress||liveInput&&(point.home!==estimates.live.home||point.away!==estimates.live.away))){
+    timeline.push({pos:progress,clock,periodLabel:periodLabel(period,women),...estimates.live,possessionKnown:Boolean(liveInput)});
+   }
+  }
+  const reason=broken?'The current score is verified, but malformed play rows prevent a historical chart.':
+   partial?'Only the consecutive reconciled scores are shown; earlier play history is incomplete or corrected.':'';
+  return {state:'verified',reason,focus,modelId:model.modelId,baseline,latest,timeline,
+   timelineComplete:!partial&&!broken,possessionKnown:Boolean(liveInput),possessionReason:liveInput?.possessionReason||null};
+ }
+ const unavailable=(reason,state='unavailable')=>({state,reason,explanation:forecastUnavailable(reason)});
+ function audit(raw,g,women,{now=Date.now(),focus}={}){
   if(!['live','final'].includes(g?.phase))return unavailable('Game context is available after tipoff.');
   if(g.disputed)return unavailable('Game context is withheld while the result is under review.');
   if(!Array.isArray(raw?.plays)||!raw.plays.length)return unavailable('Play-by-play is not available for this game.');
@@ -254,7 +338,8 @@
   return {...snapshot,state:ended?'ended':'current',reason:'',...last,
    recent:recentFacts(plays,progress,broken),
    run:scoringRun(plays,broken,start),trajectory:trajectory(plays,complete),
-   fouls:teamFouls(plays,teamIds,raw,women,period,complete)};
+   fouls:teamFouls(plays,teamIds,raw,women,period,complete),
+   explanation:explain(plays,g,women,{now,raw,period,clock,progress,ended,breakTime,broken,complete,focus})};
  }
  return {audit};
 });

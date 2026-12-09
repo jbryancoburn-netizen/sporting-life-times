@@ -7,7 +7,7 @@
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis,function(global){
  'use strict';
- const cache=new Map(), selectedTabs=new Map(), movementSearches=new Map(), movementRequests=new Map(), inFlight=new Map();
+ const cache=new Map(), selectedTabs=new Map(), modelFocuses=new Map(), movementSearches=new Map(), movementRequests=new Map(), inFlight=new Map();
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const validURL=v=>/^https:\/\/[^\s"'<>]+$/i.test(String(v||''))?String(v):'';
  const num=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v):null;
@@ -321,10 +321,62 @@
    const graph=global.SLTCourt?.gameFlow?.(plays,courtGame(g,women),playAttributor(raw,g))||'';
    return graph||missing('A scoring graph will appear when the source provides a consistent sequence of play-by-play scores.');
  }
- function retroGameAudit(raw,g,women){
+ function retroModelExplanation(explanation,g){
+   if(!explanation)return '';
+   if(explanation.state!=='verified')
+     return explanation.reason?'<p class="slt-gf-source" data-retro-model-breakdown="unavailable">'+esc(explanation.reason)+'</p>':'';
+   const {baseline={},latest,timeline=[],focus}=explanation;
+   if(!['away','home'].includes(focus))return '';
+   const focusName=name(g[focus]),opponent=focus==='away'?'home':'away';
+   const probability=n=>Number.isFinite(n)&&n>=0&&n<=100?n.toFixed(1)+'%':'—';
+   const delta=n=>Number.isFinite(n)?(Math.abs(n)<.05?'0.0':(n>0?'+':'−')+Math.abs(n).toFixed(1))+' pp':'Unknown';
+   const tile=(label,value,detail='')=>'<div><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong>'+
+     (detail?'<small>'+esc(detail)+'</small>':'')+'</div>';
+   const home=name(g.home), away=name(g.away);
+   const points=Array.isArray(timeline)?timeline.filter(p=>Number.isFinite(p?.pos)&&p.pos>=0&&
+     Number.isFinite(p.home)&&p.home>=0&&p.home<=100&&Number.isFinite(p.away)&&p.away>=0&&p.away<=100):[];
+   const first=points[0], last=points.at(-1), span=last&&first?last.pos-first.pos:0;
+   const curve=side=>points.map((point,i)=>{
+     const x=(32+376*(point.pos-first.pos)/span).toFixed(2),y=(114-.99*point[side]).toFixed(2);
+     return i?'H'+x+'V'+y:'M'+x+' '+y;
+   }).join(' ');
+   const chart=points.length>1&&span>0?'<figure class="slt-gf-odds-chart"><figcaption><strong>Win probability by play</strong>'+
+     '<span class="slt-gf-odds-key"><i></i>'+esc(away)+'</span><span class="slt-gf-odds-key"><i></i>'+esc(home)+'</span></figcaption>'+
+     '<svg viewBox="0 0 420 138" role="img" aria-label="'+esc('Win probability from '+
+       [first.periodLabel,first.clock].filter(Boolean).join(' ')+' to '+[last.periodLabel,last.clock].filter(Boolean).join(' ')+
+       '. '+away+' '+probability(last.away)+' and '+home+' '+probability(last.home)+' at the last plotted play.')+'">'+
+       '<path class="slt-gf-odds-grid" d="M32 15H408 M32 64.5H408 M32 114H408"/>'+
+       '<text x="1" y="18">100%</text><text x="7" y="67.5">50%</text><text x="13" y="117">0%</text>'+
+       '<path class="slt-gf-odds-away" d="'+curve('away')+'"/><path class="slt-gf-odds-home" d="'+curve('home')+'"/>'+
+       '<text x="32" y="131">'+esc([first.periodLabel,first.clock].filter(Boolean).join(' · '))+'</text>'+
+       '<text x="408" y="131" text-anchor="end">'+esc([last.periodLabel,last.clock].filter(Boolean).join(' · '))+'</text></svg>'+
+     '<p class="slt-gf-source">Game clock. Past plays only include possession when verified.'+
+       (explanation.timelineComplete===false?' Partial play history.':'')+'</p></figure>':'';
+   const active=g.phase==='live';
+   const score=latest?.score, clock=latest?.clockChange, poss=latest?.possession;
+   const lastShift=latest&&Number.isFinite(latest.prior)&&Number.isFinite(latest.after)&&Number.isFinite(latest.total)?
+     '<div class="slt-gf-odds-last"><strong>Why the odds moved</strong><p>'+
+       esc([latest.periodLabel,latest.clock].filter(Boolean).join(' · '))+
+       (latest.text?' · '+esc(latest.text):'')+'</p><p><b>'+esc(probability(latest.prior))+' → '+esc(probability(latest.after))+
+       '</b> for '+esc(focusName)+' <span>('+esc(delta(latest.total))+')</span></p>'+
+       '<div class="slt-gf-odds-tiles slt-gf-odds-factors">'+
+       tile('Score change',delta(score))+tile('Clock change',delta(clock))+tile('Possession',delta(poss),latest.possessionReason||'')+'</div></div>':'';
+   return '<div class="slt-gf-odds-model" data-retro-model-breakdown="verified"><h5>How RETRO sees this game</h5>'+
+     '<div class="slt-gf-odds-focus" role="group" aria-label="Team perspective">'+['away','home'].map(side=>
+       '<button type="button" class="slt-gf-odds-side" data-retro-model-focus="'+side+'" aria-pressed="'+
+       String(side===focus)+'">'+esc(name(g[side]))+'</button>').join('')+'</div>'+
+     '<p class="slt-gf-source">Win chance for '+esc(focusName)+' vs. '+esc(name(g[opponent]))+'.</p>'+
+     '<div class="slt-gf-odds-tiles">'+tile('Pregame RETRO',probability(baseline.beforeTip),
+       baseline.priorKnown===false?'No saved prior':'Saved before tipoff')+
+       tile('Score + clock',probability(baseline.scoreClock),'Without possession')+
+       tile(active?'RETRO Live':'Last model estimate',probability(baseline.live),
+         explanation.possessionKnown?'Verified possession included':'Possession unconfirmed')+'</div>'+
+     lastShift+chart+(explanation.reason?'<p class="slt-gf-source">'+esc(explanation.reason)+'</p>':'')+'<p class="slt-gf-source">pp = percentage points. Runs and fouls are shown below as context, not extra weights.</p></div>';
+ }
+ function retroGameAudit(raw,g,women,key){
    const audit=global.SLTRetroLiveAudit?.audit;
    if(!audit||g.kind!=='regular'||!g.retroLiveEnabled||!['live','final'].includes(g.phase))return '';
-   const state=audit(raw,g,women,{now:Date.now()});
+   const state=audit(raw,g,women,{now:Date.now(),focus:modelFocuses.get(key)||'home'});
    const heading='<h4>RETRO Live · Game audit</h4>';
    const wrap=content=>'<section class="slt-gf-retro-audit" aria-label="Verified game context" data-retro-game-audit="'+esc(state.state)+'">'+heading+content+'</section>';
    if(!['current','ended'].includes(state.state))
@@ -356,8 +408,9 @@
        pills.map(txt=>'<span>'+txt+'</span>').join('')+'</div>':'';
    }).join('');
    return wrap((asOf?'<p class="slt-gf-source">'+(state.state==='ended'?'Final':'Reported through')+' '+esc(asOf)+'</p>':'')+
+    retroModelExplanation(state.explanation,g)+
     (context.length?'<ul class="slt-gf-audit-plays">'+context.map(txt=>'<li>'+esc(txt)+'</li>').join('')+'</ul>':'')+
-    rows+'<p class="slt-gf-source">The audit describes what was reported. RETRO Live still weights score, time left and confirmed possession; runs and fouls aren’t added as separate weights.</p>');
+    rows+(state.explanation?.state==='verified'?'':'<p class="slt-gf-source">The audit describes what was reported. RETRO Live still weights score, time left and confirmed possession; runs and fouls aren’t added as separate weights.</p>'));
  }
  function retroTimeline(plays,g,women){
    if(!g.retroLiveEnabled)return '';
@@ -438,7 +491,7 @@
    const matchup=global.SLTRetroMatchup?.render(g.retroMatchup,matchupObserved(g,raw,teamBox),women)||'';
    const team=ncaaTeamStats(teamBox,g)||espnTeamStats(raw,g)||
      missing('Verified team totals are not available. No statistics have been estimated.');
-   const audit=retroGameAudit(raw,g,women);
+   const audit=retroGameAudit(raw,g,women,key);
    const complete=g.phase==='final'&&completePlayerBox(raw,g);
    const players=(complete?espnPlayers(raw,g,women,true):ncaaPlayers(playerBox,g,raw,women))||espnPlayers(raw,g,women)||
      missing('Player box scores have not been published for this matchup.');
@@ -474,7 +527,7 @@
      (showMovement?keyPanel('movement','<div data-retro-movement-body></div>'):'')+
      keyPanel('summary',audit+'<h4>Period-by-period scoring</h4>'+periods+
        '<h4>Color Game Flow and scoring segments</h4>'+
-       (hasPlays?flow(raw,g,women)+retroTimeline(reportedPlays,g,women):missing('Interactive scoring segments are unavailable: the source did not supply play-by-play events for this game. Period scoring above remains available when reported.')))+
+       (hasPlays?flow(raw,g,women)+(audit.includes('data-retro-model-breakdown="verified"')?'':retroTimeline(reportedPlays,g,women)):missing('Interactive scoring segments are unavailable: the source did not supply play-by-play events for this game. Period scoring above remains available when reported.')))+
      keyPanel('team','<h4>Complete available team statistics</h4>'+team)+
      keyPanel('players','<h4>Player-by-player box score</h4>'+players+impact)+
      (hasPlays?keyPanel('plays','<h4>Play-by-play · all reported events</h4>'+playLog(raw,g)):
@@ -502,8 +555,20 @@
    if(!node.dataset.listeners){
      node.dataset.listeners='true';
      node.addEventListener('click',e=>{
-       const b=e.target.closest('[data-inline-tab],[data-inline-refresh],[data-retro-movement-reset]');
+       const b=e.target.closest('[data-inline-tab],[data-inline-refresh],[data-retro-movement-reset],[data-retro-model-focus]');
        if(!b||!node.contains(b))return;
+       const side=b.dataset.retroModelFocus,shown=node._gfileAudit;
+       if((side==='home'||side==='away')&&shown&&shown.key===node.dataset.gfileKey){
+         const root=b.closest('[data-retro-game-audit]');
+         if(root){
+           modelFocuses.delete(shown.key);
+           modelFocuses.set(shown.key,side);
+           if(modelFocuses.size>40)modelFocuses.delete(modelFocuses.keys().next().value);
+           root.outerHTML=retroGameAudit(shown.raw,shown.g,shown.women,shown.key);
+           node.querySelector('[data-retro-model-focus="'+side+'"]')?.focus({preventScroll:true});
+         }
+         return;
+       }
        if(b.hasAttribute('data-retro-movement-reset')){
          movementRequests.delete(node.dataset.gfileKey);switchTab(node,'movement');
          node.querySelector('[data-inline-tab="movement"]')?.focus();return;
@@ -529,7 +594,7 @@
    }
    node._gfile={g,options};
    const prevStamp=node.dataset.snapshot;
-   const stamp=[g.id,g.phase,g.away.score,g.home.score,women,JSON.stringify(g.retroMatchup??null),options.movementVersion??0,options.force?'forced':''].join('|');
+   const stamp=[g.id,g.phase,g.away.score,g.home.score,women,g.status,g.possession,options.sourceRevision??'',JSON.stringify(g.retroMatchup??null),options.movementVersion??0,options.force?'forced':''].join('|');
    if(prevStamp===stamp&&!options.force&&node.querySelector('[data-inline-panel]')){
      if(options.movementRequest)switchTab(node,'movement');return;
    }
@@ -550,10 +615,14 @@
       document.activeElement.matches('input,textarea,select,[contenteditable="true"]'))return;
    if(options.background&&populated&&node._gfileHTML===render){node.dataset.snapshot=stamp;return;}
    const update=()=>{
+    const focus=document.activeElement&&node.contains(document.activeElement)?
+      document.activeElement.dataset?.retroModelFocus:null;
+    node._gfileAudit={raw,g,women,key};
     node.innerHTML=render;
     node._gfileHTML=render;
     node.dataset.snapshot=stamp;
     switchTab(node,selectedTabs.get(key));
+    if(focus==='home'||focus==='away')node.querySelector('[data-retro-model-focus="'+focus+'"]')?.focus({preventScroll:true});
    };
    if(options.background&&populated&&options.updateInView)options.updateInView(update);else update();
  }
