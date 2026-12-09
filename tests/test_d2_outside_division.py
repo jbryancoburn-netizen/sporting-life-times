@@ -1,7 +1,9 @@
+import json
 import unittest
 from datetime import date
+from pathlib import Path
 from scripts.d2_cross_division_games import collect
-from scripts.d2_verified_records import record_results
+from scripts.d2_verified_records import publish_overall_records, record_results
 from scripts.d2_puerto_rico_recovery import load_teams, apply_games
 
 class OutsideDivisionTests(unittest.TestCase):
@@ -47,3 +49,50 @@ class OutsideDivisionTests(unittest.TestCase):
         self.assertEqual(apply_games(self.teams,games,pr,"men",self.today),0)
         self.assertFalse(games["6678420"]["conference_game"])
         self.assertTrue(games["6678420"]["elo_eligible"])
+
+    def test_verified_anchorage_evergreen_results_count_only_in_anchorage_overall(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "d2-cross-division-2026-27.json"
+        evidence = json.loads(path.read_text())
+        teams = {"alaska-anchorage": {"d2_confirmed": True, "w": 2, "l": 3, "elo": 1492.0}}
+        opponents, results = collect(teams, {}, evidence, "men", self.today)
+        self.assertEqual(list(opponents), ["outside-evergreen-state"])
+        self.assertEqual(
+            [(g["id"], g["date"], g["away"], g["home"], g["away_score"], g["home_score"]) for g in results],
+            [
+                ("6661835", "2026-11-06", "outside-evergreen-state", "alaska-anchorage", 65, 94),
+                ("6661836", "2026-11-07", "outside-evergreen-state", "alaska-anchorage", 72, 88),
+            ],
+        )
+        for result in results:
+            self.assertTrue(result["verified"])
+            self.assertTrue(result["counts_overall"])
+            self.assertFalse(result["elo_eligible"])
+            self.assertFalse(result["conference_game"])
+            self.assertFalse(result["neutral"])
+            self.assertNotEqual(*result["official_schedule_sources"])
+        publish_overall_records(teams, [], results)
+        self.assertEqual(teams["alaska-anchorage"], {
+            "d2_confirmed": True, "w": 2, "l": 3, "elo": 1492.0, "overall_w": 2, "overall_l": 0,
+        })
+        self.assertEqual(collect(teams, {"source-alias": {"ncaa_id": "6661835"}}, evidence, "men", self.today)[1], results[1:])
+
+    def test_verified_simon_fraser_washington_loss_counts_only_in_sfu_overall(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "d2-cross-division-2026-27.json"
+        evidence = json.loads(path.read_text())
+        team_id = "simon-fraser-university"
+        teams = {team_id: {"d2_confirmed": True, "w": 2, "l": 4, "elo": 1473.8}}
+        opponents, results = collect(teams, {}, evidence, "men", self.today)
+        self.assertEqual(list(opponents), ["outside-washington"])
+        self.assertEqual(len(results), 1)
+        result, = results
+        self.assertEqual((result["id"], result["date"], result["away"], result["home"]),
+                         ("6679190", "2026-11-17", team_id, "outside-washington"))
+        self.assertEqual((result["away_score"], result["home_score"]), (59, 96))
+        self.assertTrue(result["counts_overall"])
+        self.assertFalse(result["elo_eligible"])
+        self.assertFalse(result["conference_game"])
+        self.assertEqual(collect(teams, {}, evidence, "women", self.today), ({}, []))
+        publish_overall_records(teams, [], results)
+        self.assertEqual(teams[team_id], {
+            "d2_confirmed": True, "w": 2, "l": 4, "elo": 1473.8, "overall_w": 0, "overall_l": 1,
+        })

@@ -14,11 +14,177 @@ except ImportError:
 ORGANIZERS = {"www.sporttours.net", "collegetournamentshawaii.com"}
 
 
+# These are reviewed exact event pages, not blanket host allowlists. In
+# particular, a general facility page never proves a specific matchup.
+EXACT_NEUTRAL_EVENTS = {
+    "https://smcathletics.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        ("men", "Best Western Windjammer Doc Jacobs Classic", "Ross Sports Center", "Colchester, VT"),
+    },
+    "https://puertoricocollegesportstours.com/game-schedule-d2-1": {
+        ("women", "2026 Puerto Rico Clasico", "Coliseo Roger Luis Mendoza", "Caguas, PR"),
+        ("women", "2026 Puerto Rico Clasico", "Coliseo Guillermo Angulo", "Carolina, PR"),
+    },
+    "https://fscmocs.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        ("men", "Mocs Christmas Classic", "George W. Jenkins Field House", "Lakeland, FL"),
+    },
+    "https://smusaints.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        ("men", "Bob Grisham Invitational", "Marcus Pavilion", "Lacey, WA"),
+    },
+    "https://nsusharks.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        ("men", "West Liberty Christmas Invitational", "Academic, Sports and Recreation Complex", "West Liberty, WV"),
+    },
+    "https://athletics.biola.edu/sports/mens-basketball/schedule/2026-27?grid=true": {
+        ("men", "46th Tom Byron Classic", "Murchison Gymnasium", "Santa Barbara, CA"),
+    },
+    "https://saintleolions.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        ("men", "Saint Leo Christmas Classic", "Marion Bowman Activities Center", "Saint Leo, FL"),
+    },
+    "https://daemenwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true": {
+        ("women", "Lynn Holiday Classic", "de Hoernle Sports Center", "Boca Raton, FL"),
+    },
+    "https://lynnfightingknights.com/news/2026/9/24/womens-basketball-lynn-womens-basketball-announces-2026-27-schedule.aspx": {
+        ("women", "Lynn Holiday Classic", "de Hoernle Sports Center", "Boca Raton, FL"),
+    },
+}
+
+# Only the actual basketball calendar of each of the two participants may
+# independently support a change to a game's modeled site designation.
+PARTICIPANT_CALENDARS = {
+    ("men", "alaska-fairbanks"): "https://alaskananooks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "american-international"): "https://aicyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "biola"): "https://athletics.biola.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "lubbock-christian"): "https://lcuchaps.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "michigan-tech"): "https://michigantechhuskies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "molloy"): "https://molloylions.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "nova-southeastern"): "https://nsusharks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "point-park"): "https://pointparksports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "post"): "https://posteagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "middle-georgia"): "https://mgaknights.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("men", "palm-beach-atlantic"): "https://pbasailfish.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    ("women", "daemen-university"): "https://daemenwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true",
+    ("women", "middle-georgia-state-university"): "https://mgaknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
+    ("women", "palm-beach-atlantic-university"): "https://pbasailfish.com/sports/womens-basketball/schedule/2026-27?grid=true",
+}
+
+
+def _participant_neutral_urls(gender, row, fixture):
+    proofs = row.get("neutral_participant_proofs", {})
+    teams = {fixture["away"], fixture["home"]}
+    if not isinstance(proofs, dict) or len(teams) != 2 or set(proofs) != teams:
+        return []
+    urls = []
+    for team in sorted(teams):
+        proof = proofs[team]
+        if not isinstance(proof, dict):
+            return []
+        url = proof.get("source_url")
+        if (proof.get("date") != fixture["date"] or proof.get("role") != "neutral"
+                or proof.get("opponent") not in teams - {team}
+                or not url or url != PARTICIPANT_CALENDARS.get((gender, team))
+                or url not in {row["source_url"], *row.get("corroborating_urls", [])}):
+            return []
+        urls.append(url)
+    return urls if len({secure_url(url).hostname for url in urls}) == 2 else []
+
+
+EXACT_EVENT_CORROBORATORS = {
+    "https://smcathletics.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        PARTICIPANT_CALENDARS[("men", "american-international")],
+        PARTICIPANT_CALENDARS[("men", "molloy")],
+        "https://dyusaints.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    },
+    "https://puertoricocollegesportstours.com/game-schedule-d2-1": {
+        "https://uvawisecavs.com/sports/womens-basketball/schedule",
+        "https://gotiffindragons.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://maryvillesaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://disfrutacarolina.com/descubre-carolina-2/servicios-al-turista-extranjero/",
+    },
+    "https://fscmocs.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        PARTICIPANT_CALENDARS[("men", "post")],
+        PARTICIPANT_CALENDARS[("men", "lubbock-christian")],
+        PARTICIPANT_CALENDARS[("men", "michigan-tech")],
+    },
+    "https://smusaints.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        "https://wildcatsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://hpusharks.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+    },
+    "https://nsusharks.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        PARTICIPANT_CALENDARS[("men", "point-park")],
+        "https://events.pointpark.edu/event/point-park-university-mens-basketball-vs-nova-southeastern",
+    },
+    "https://athletics.biola.edu/sports/mens-basketball/schedule/2026-27?grid=true": {
+        PARTICIPANT_CALENDARS[("men", "alaska-fairbanks")],
+        "https://athletics.westmont.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+    },
+    "https://saintleolions.com/sports/mens-basketball/schedule/2026-27?grid=true": {
+        PARTICIPANT_CALENDARS[("men", "middle-georgia")],
+        PARTICIPANT_CALENDARS[("men", "palm-beach-atlantic")],
+    },
+    "https://daemenwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true": {
+        PARTICIPANT_CALENDARS[("women", "palm-beach-atlantic-university")],
+        "https://lynnfightingknights.com/news/2026/9/24/womens-basketball-lynn-womens-basketball-announces-2026-27-schedule.aspx",
+    },
+    "https://lynnfightingknights.com/news/2026/9/24/womens-basketball-lynn-womens-basketball-announces-2026-27-schedule.aspx": {
+        PARTICIPANT_CALENDARS[("women", "middle-georgia-state-university")],
+        PARTICIPANT_CALENDARS[("women", "palm-beach-atlantic-university")],
+    },
+}
+
+
+def _apply_exact_neutral_proof(gender, games, row, outcomes):
+    primary = row.get("source_url")
+    identity = gender, row.get("tournament"), row.get("arena"), row.get("city")
+    source = secure_url(primary)
+    allowed = EXACT_EVENT_CORROBORATORS.get(primary, set())
+    supporting = [url for url in row.get("corroborating_urls", []) if url in allowed]
+    if (not source or identity not in EXACT_NEUTRAL_EVENTS.get(primary, set())
+            or not any(secure_url(url).hostname != source.hostname for url in supporting)
+            or row.get("neutral") is not True):
+        return
+    g = games.get(row.get("id"))
+    keys = ("id", "date", "away", "home")
+    if (not g or any(not row.get(k) or row[k] != g.get(k) for k in keys)
+            or g.get("status") != "scheduled" or g.get("conference_game") is True
+            or g.get("away_score") is not None or g.get("home_score") is not None):
+        return
+    if any(other is not g and other.get("date") == g["date"]
+           and {other.get("away"), other.get("home")} == {g["away"], g["home"]}
+           for other in games.values()):
+        outcomes["held_conflicts"] += 1
+        return
+    value = f"{row['arena']} · {row['city']}"
+    old_site = place(g.get("venue"))
+    if old_site and old_site != value:
+        outcomes["held_conflicts"] += 1
+        return
+
+    if not old_site:
+        outcomes["venues_confirmed"] += 1
+        g.update(venue=value, venue_city=row["city"], venue_source_url=primary,
+                 venue_method="Official tournament fixture and venue",
+                 venue_facility_source_url=supporting[0],
+                 tournament=row["tournament"])
+
+    participants = _participant_neutral_urls(gender, row, g)
+    if g.get("neutral") is not True:
+        if participants:
+            outcomes["site_roles_corrected"] += 1
+            g.update(neutral=True,
+                     site_designation="Neutral site confirmed by both official school schedules",
+                     neutral_source_url=participants[0], neutral_source_urls=participants)
+        else:
+            # The court is known; this is not enough to change home advantage.
+            outcomes["site_roles_held"] += 1
+
+
 def patch_tournament_sites(gender, games, evidence):
     outcomes = Counter()
     if evidence.get("season") != "2026-27":
         return {}
     for row in evidence.get(gender, []):
+        if row.get("proof_type") == "exact_neutral_event":
+            _apply_exact_neutral_proof(gender, games, row, outcomes)
+            continue
         source = secure_url(row.get("source_url"))
         valid_sources = [u for u in map(secure_url, row.get("corroborating_urls", [])) if u]
         if (not source or source.hostname not in ORGANIZERS

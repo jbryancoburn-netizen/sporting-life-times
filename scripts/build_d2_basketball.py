@@ -2064,8 +2064,12 @@ def update(gender, bootstrap=False, live=False):
         gender,list(games.values()),official_event_venue_source)
     from d2_verified_venue_recovery import (apply_reviewed_site_roles, apply_verified_venue_batch,
                                             load_verified_venue_batch)
-    for label in ("final-box", "broadcast", "school", "reviewed-more", "official-upcoming"):
-        path=DATA/f"d2-{label}-venue-backfill-2026-27.json"
+    separately_verified_venue_files={
+        "near-term-campus":"d2-near-term-campus-venues-2026-27.json",
+        "merced-ticket":"d2-merced-ticket-venues-2026-27.json",
+    }
+    for label in ("final-box", "broadcast", "school", "reviewed-more", "official-upcoming", *separately_verified_venue_files):
+        path=DATA/separately_verified_venue_files.get(label,f"d2-{label}-venue-backfill-2026-27.json")
         if path.exists():
             school_venue_coverage[label]=apply_verified_venue_batch(
                 gender,list(games.values()),load_verified_venue_batch(path))
