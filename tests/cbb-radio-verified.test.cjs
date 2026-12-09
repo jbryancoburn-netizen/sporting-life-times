@@ -16,7 +16,7 @@ test('published directory covers all six editions with distinct safe sources',()
   assert.match(e.source_url,/^https:\/\/[^\s"'<>]+$/);
   assert.ok(e.team_id&&e.label&&e.scope);
   assert.ok(['AM/FM','Digital audio'].includes(e.medium));
-  const k=[e.division,e.gender,e.team_id,e.medium,e.label].join('|');
+  const k=[e.division,e.gender,e.team_id,e.medium,e.label,e.game_date,e.opponent_team_id].join('|');
   assert.ok(!keys.has(k),k);keys.add(k);
  }
  for(const division of ['I','II','III'])for(const gender of ['men','women'])
@@ -82,4 +82,54 @@ test('D-III official fixture audio preserves source and rejects unsafe or guesse
   assert.equal((html.match(/Selected station/g)||[]).length,1);
   assert.match(html,/Selected games/);assert.doesNotMatch(html,/WRONG/);
  }
+});
+test('D-I confirmed radio only follows the exact edition, school, opponent and game day',async()=>{
+ const base=record('I','men','125','Confirmed 96.3 FM','Dec. 9 only');
+ const data={season:'2026-27',entries:[
+  {...base,game_date:'2026-12-09',opponent_team_id:'126'},
+  {...record('I','men','125','NO DATE'),opponent_team_id:'126'},
+  {...record('I','men','125','WRONG OPPONENT'),game_date:'2026-12-09',opponent_team_id:'127'},
+  {...record('I','women','125','WRONG EDITION'),game_date:'2026-12-09',opponent_team_id:'126'}
+ ]};
+ const ctx={window:{},document:{querySelectorAll:()=>[]},URLSearchParams,location:{search:''},
+   fetch:async k=>({ok:true,json:async()=>k.includes('verified-2026-27')?data:{season:'2026-27',teams:{}}})};
+ vm.runInNewContext(read('cbb-radio-calendar.js'),ctx);
+ const g={day:'2026-12-09',away:{id:'125',name:'Visitors'},home:{id:'126',name:'Hosts'}};
+ const node=domNode();
+ await ctx.window.SLTRadioCalendar.mountGame(node,g,'men');
+ assert.match(node.innerHTML,/Confirmed 96\.3 FM ↗/);
+ assert.doesNotMatch(node.innerHTML,/check this game|NO DATE|WRONG OPPONENT|WRONG EDITION/);
+ await ctx.window.SLTRadioCalendar.mountGame(node,{...g,day:'2026-12-10'},'men');
+ assert.doesNotMatch(node.innerHTML,/Confirmed 96\.3 FM/);
+});
+test('D-I official calendar match accepts the exact source school name when the scorebug abbreviates it',async()=>{
+ const data={season:'2026-27',teams:{125:{source:url,games:{'2026-12-09':{'Central University':[['91.1 FM',url]]}}}}};
+ const ctx={window:{},document:{querySelectorAll:()=>[]},URLSearchParams,location:{search:''},
+   fetch:async k=>({ok:true,json:async()=>k.includes('verified-2026-27')?{season:'2026-27',entries:[]}:data})};
+ vm.runInNewContext(read('cbb-radio-calendar.js'),ctx);
+ const node=domNode();
+ const g={day:'2026-12-09',away:{id:'125',name:'Visitors'},home:{id:'126',name:'Cent. U',full:'Central Bears',schoolName:'Central University'}};
+ await ctx.window.SLTRadioCalendar.mountGame(node,g,'women');
+ assert.match(node.innerHTML,/91\.1 FM/);
+});
+test('DIII Ledger reveals sourced team audio, and rivalry-only audio never appears for another matchup',()=>{
+ const ctx={window:{},document:{body:{dataset:{gender:'men'}}}};
+ const raw=read('d3-basketball.js'),cut=raw.lastIndexOf('\nstart();');
+ assert.ok(cut>0);
+ vm.runInNewContext(raw.slice(0,cut)+`\nwindow.unit={gameRadioMarkup,state};})();`,ctx);
+ const u=ctx.window.unit;
+ u.state.teams.set('hope-college',{name:'Hope College'});
+ u.state.teams.set('calvin-university',{name:'Calvin University'});
+ u.state.teams.set('other-opponent',{name:'Other'});
+ const base=record('III','men','hope-college','Rivalry Audio','Rivalry only','Digital audio');
+ u.state.radioEntries=[{...base,opponent_team_id:'calvin-university'},
+  {...base,team_id:'calvin-university',opponent_team_id:'hope-college'},
+  {...base,label:'WRONG EDITION',gender:'women',opponent_team_id:'calvin-university'}];
+ const game={away:'hope-college',home:'calvin-university',date:'2027-01-23'};
+ const html=u.gameRadioMarkup(game);
+ assert.match(html,/This matchup.*Rivalry Audio/);
+ assert.equal((html.match(/Rivalry Audio/g)||[]).length,1);
+ assert.doesNotMatch(html,/WRONG EDITION/);
+ assert.equal(u.gameRadioMarkup({...game,home:'other-opponent'}),'');
+ assert.match(u.gameRadioMarkup({...game,radio_as_posted:'Game listing',source_url:url}),/Game listing/);
 });

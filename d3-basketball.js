@@ -7,22 +7,42 @@ const radioEvidenceUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(u)
 const radioText=v=>typeof v==='string'?v.trim():'';
 const radioMetadata=f=>radioText(f.radio_as_posted)&&radioEvidenceUrl(f.radio_source_url||f.source_url)?
  {radio_as_posted:radioText(f.radio_as_posted),radio_source_url:radioEvidenceUrl(f.radio_source_url||f.source_url)}:{};
-function gameRadioMarkup(g){
- const {radio_as_posted:label,radio_source_url:url}=radioMetadata(g);
- return label&&url?'<p class="ledger26-detail-note">Audio as posted: <a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a></p>':'';
-}
-function teamRadioMarkup(entries,id){
+function verifiedTeamRadio(entries,id){
  const valid=(Array.isArray(entries)?entries:[]).filter(e=>e&&e.division==='III'&&e.gender===gender&&
    e.team_id===id&&['AM/FM','Digital audio'].includes(e.medium)&&radioText(e.label)&&radioText(e.scope)&&radioEvidenceUrl(e.source_url));
  const seen=new Set();
- const links=valid.filter(e=>{const k=[e.medium,e.label,e.scope,e.source_url].join('|');if(seen.has(k))return false;seen.add(k);return true;});
+ return valid.filter(e=>{const k=[e.medium,e.label,e.scope,e.source_url].join('|');if(seen.has(k))return false;seen.add(k);return true;});
+}
+const radioAnchor=e=>'<a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a>';
+function gameRadioMarkup(g){
+ const {radio_as_posted:label,radio_source_url:url}=radioMetadata(g);
+ if(label&&url)return '<p class="ledger26-detail-note">Audio as posted: '+radioAnchor({label,source_url:url})+'</p>';
+ const shown=new Set();
+ const refs=[[g.away,g.home],[g.home,g.away]].flatMap(([team,opponent])=>{
+  if(!state.teams.has(team))return [];
+  return verifiedTeamRadio(state.radioEntries,team).filter(e=>
+    (!e.opponent_team_id||e.opponent_team_id===opponent)&&(!e.game_date||e.game_date===g.date))
+    .slice(0,2).flatMap(e=>{
+      const key=[e.label,e.source_url,e.scope].join('|');
+      // A single broadcast covering both schools should only appear once.
+      if(shown.has(key))return [];
+      shown.add(key);
+      return ['<li><strong>'+esc(e.opponent_team_id?'This matchup':state.teams.get(team).name)+'</strong> · '+
+        radioAnchor(e)+' ('+esc(e.medium+' · '+e.scope)+')</li>'];
+    });
+ });
+ return refs.length?'<details class="d3-calendar-status"><summary>Team radio &amp; audio</summary><ul>'+refs.join('')+
+   '</ul><p>Team listings do not confirm carriage unless they name this matchup.</p></details>':'';
+}
+function teamRadioMarkup(entries,id){
+ const links=verifiedTeamRadio(entries,id);
  return links.length?'<details class="d3-calendar-status"><summary>Team radio &amp; audio</summary><ul>'+links.map(e=>
   '<li><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a> ('+esc(e.medium+' · '+e.scope)+')</li>').join('')+
   '</ul><p>Check individual games for confirmed stations.</p></details>':'';
 }
 let radioEntries;
 function loadRadioEntries(){
- return radioEntries??=fetch('data/cbb-radio-verified-2026-27.json?v=20261208',{cache:'no-cache'})
+ return radioEntries??=fetch('data/cbb-radio-verified-2026-27.json?v=20261209',{cache:'no-cache'})
   .then(response=>response.ok?response.json():null)
   .then(data=>data?.season==='2026-27'&&Array.isArray(data.entries)?data.entries:[]).catch(()=>{radioEntries=null;return [];});
 }
@@ -327,11 +347,11 @@ function renderHome(d){
 }
 async function start(){
  try{
-  const [r,logoRepairs]=await Promise.all([fetch('data/d3-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
-    .then(response=>response.ok?response.json():null).catch(()=>null)]);
+  const [r,logoRepairs,currentRadio]=await Promise.all([fetch('data/d3-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
+    .then(response=>response.ok?response.json():null).catch(()=>null),loadRadioEntries()]);
   if(!r.ok)throw Error('DIII game publisher has not delivered a dataset.');
   const d=await r.json();
-  if(new URLSearchParams(location.search).has('team'))state.radioEntries=await loadRadioEntries();
+  state.radioEntries=currentRadio;
   if(d.gender!==gender||d.division!=='d3'||d.season!=='2026-27'||d.starting_elo!==1500||!Array.isArray(d.games)||!Array.isArray(d.teams))
     throw Error('Wrong division, gender, or Elo dataset refused.');
   const logoCrosswalk=await loadLogoOverlay();
