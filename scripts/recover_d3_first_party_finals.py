@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Recover explicit final results from validated first-party school grids.
+Produce evidence candidates; quarantine conflicting scores/sites, never guess.
+"""
+import concurrent.futures as cf
+import datetime as dt
+import json
+import re
+from collections import defaultdict
+from build_d3_official_schedules import (DATA, official_index, fetch_calendar,
+    parse_calendar, compact, calendar_date, resolve, BeautifulSoup)
+
+def extract(html, gender, owner, url, by_org, exact, today):
+    fixtures, _ = parse_calendar(html, gender, owner, url, by_org, exact)
+    accepted = {(f["date"], f["away_org_id"], f["home_org_id"]): f for f in fixtures}
+    out = []
+    doc = BeautifulSoup(html, "html.parser")
+    for table in doc.select("table"):
+        headers = [compact(x.get_text(" ", strip=True)).lower() for x in table.select("thead th")]
+        if not headers or not all(x in headers for x in ("date", "opponent", "result")):
+            continue
+        for tr in table.select("tbody tr"):
+            cells = [compact(x.get_text(" ", strip=True)) for x in tr.find_all(["td","th"], recursive=False)]
+            if len(cells) != len(headers): continue
+            row = dict(zip(headers,cells))
+            date = calendar_date(row["date"])
+            opponent = resolve(row["opponent"],by_org,exact)
+            if not date or date > today or not opponent or opponent == owner: continue
+            site = row.get("at","").lower()
+            if site not in ("home","away","neutral"): continue
+            away,home = (owner,opponent) if site=="away" else (opponent,owner)
+            fixture = accepted.get((date,away,home))
+            if not fixture: continue
+            # Only explicit W/L followed by the reporting team's score first.
+            match = re.fullmatch(r"([WL])\s*,?\s*(\d{1,3})\s*[-–]\s*(\d{1,3})(?:\s*\((?:\d*OT)\))?",row["result"],re.I)
+            if not match: continue
+            outcome, a,b = match.group(1).upper(),int(match.group(2)),int(match.group(3))
+            if a==b or (outcome=="W")!=(a>b): continue
+            # Neutral fixtures get a stable orientation; zero home edge.
+            if site=="neutral": away,home=sorted((owner,opponent))
+            scores={owner:a,opponent:b}
+            out.append(dict(date=date,away_org_id=away,home_org_id=home,
+                away_score=scores[away],home_score=scores[home],neutral=site=="neutral",
+                venue=fixture["venue"],venue_location=fixture["venue_location"],
+                source_url=url,owner_org_id=owner))
+    return out
+
+def reconcile(rows, fixture_evidence=()):
+    verified_sites=defaultdict(set)
+    for f in fixture_evidence:
+        if f.get('source_verification') not in ('reciprocal','single_official_conference') or f.get('neutral_home_designation_unconfirmed') or f.get('neutral') not in (True,False): continue
+        a,h=f.get('away_org_id'),f.get('home_org_id')
+        if not isinstance(a,int) or not isinstance(h,int) or a==h: continue
+        if f['neutral']: a,h=sorted((a,h))
+        verified_sites[(f['date'],*sorted((a,h)))].add((a,h,f['neutral']))
+    groups=defaultdict(list)
+    for r in rows: groups[(r["date"],*sorted((r["away_org_id"],r["home_org_id"])))].append(r)
+    finals,conflicts=[],[]
+    for key, items in sorted(groups.items()):
+        signatures={(r["away_org_id"],r["home_org_id"],r["away_score"],r["home_score"],r["neutral"]) for r in items}
+        resolution=None
+        if len(signatures)!=1:
+            # Resolve site-only disagreements using previously independently
+            # verified fixture evidence, provided all scores agree by school.
+            scores={tuple(sorted(((r['away_org_id'],r['away_score']),(r['home_org_id'],r['home_score'])))) for r in items}
+            sites=verified_sites.get(key,set())
+            if len(scores)==1 and len(sites)==1 and len({r['owner_org_id'] for r in items})>=2:
+                a,h,neutral=next(iter(sites))
+                score=dict(next(iter(scores)))
+                r=dict(items[0],away_org_id=a,home_org_id=h,neutral=neutral,away_score=score[a],home_score=score[h],venue="",venue_location="")
+                resolution="site resolved by independently verified official fixture; reciprocal school scores agree"
+            else:
+                conflicts.append(dict(key=key,evidence=items,reason="score disagreement" if len(scores)>1 else "site evidence insufficient or contradictory"));continue
+        else:
+            r=dict(items[0])
+        if resolution: r["resolution"]=resolution
+        r["sources"]=sorted({x["source_url"] for x in items})
+        r["independent_school_count"]=len({x["owner_org_id"] for x in items})
+        finals.append(r)
+    return finals,conflicts
+
+def main():
+    register=json.loads((DATA/"d3-calendar-source-register-2026-27.json").read_text())
+    today=dt.datetime.now(dt.timezone.utc).date().isoformat()
+    for gender in ("men","women"):
+        data=json.loads((DATA/f"d3-{gender}-2026-27.json").read_text())
+        by_org,exact=official_index(data["teams"])
+        schools={x["ncaa_org_id"]:x for x in register["schools"] if x["gender"]==gender}
+        def work(owner):
+            entry=schools.get(owner,{})
+            url=entry.get("previously_verified_university_url") or (entry.get("verified_2026_27_schedule_url") if entry.get("status")=="verified_university" else "")
+            if not url: return owner,[],"No independently verified university grid"
+            try:
+                _,_,html=fetch_calendar((owner,url))
+                return owner,extract(html,gender,owner,url,by_org,exact,today),None
+            except Exception as e: return owner,[],str(e)[:180]
+        with cf.ThreadPoolExecutor(max_workers=12) as pool:
+            checks=list(pool.map(work,sorted(by_org)))
+        rows=[r for _,games,_ in checks for r in games]
+        # Retain evidence from prior successful crawls during outages.
+        path=DATA/f"d3-{gender}-first-party-final-evidence-2026-27.json"
+        previous=json.loads(path.read_text()) if path.exists() else {}
+        # A fresh explicit result supersedes the same school's older report of that contest.
+        # Keep old observations separately for audit; never discard a game merely because a page omits it.
+        def observation_key(r):
+            return (r['owner_org_id'],r['date'],*sorted((r['away_org_id'],r['home_org_id'])))
+        refreshed={observation_key(r) for r in rows}
+        old=previous.get('observations',[])
+        history=previous.get('superseded_observations',[])+[r for r in old if observation_key(r) in refreshed and r not in rows]
+        all_rows=[r for r in old if observation_key(r) not in refreshed]+rows
+        unique={json.dumps(r,sort_keys=True):r for r in all_rows}
+        fixture_path=DATA/f'd3-{gender}-official-fixtures-2026-27.json'
+        fixture_data=json.loads(fixture_path.read_text()) if fixture_path.exists() else {}
+        fixture_evidence=fixture_data.get('fixtures',[]) if fixture_data.get('gender')==gender and fixture_data.get('season')=='2026-27' else []
+        finals,conflicts=reconcile(unique.values(),fixture_evidence)
+        result=dict(division="d3",gender=gender,season="2026-27",as_of=today,
+            observations=list(unique.values()),superseded_observations=list({json.dumps(r,sort_keys=True):r for r in history}.values()),finals=finals,conflicts=conflicts,
+            program_audit=[dict(org_id=o,new_results=len(g),error=e) for o,g,e in checks],
+            certified=False)
+        path.write_text(json.dumps(result,indent=2)+"\n")
+        print(gender,len(checks),"programs",len(finals),"candidate finals",len(conflicts),"conflicts")
+if __name__=="__main__": main()

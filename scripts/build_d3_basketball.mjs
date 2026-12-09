@@ -227,6 +227,41 @@ function rebuild(gender,previous,results,additionalTeams=[]){
       }
     }
   }
+  // Import independently corroborated first-party results, canonicalized by
+  // date and NCAA organization IDs. Quarantine disagreements, not just IDs.
+  const evidencePath=path.join(DATA,'d3-'+gender+'-first-party-final-evidence-2026-27.json');
+  if(fs.existsSync(evidencePath)){
+    const evidence=JSON.parse(fs.readFileSync(evidencePath,'utf8'));
+    if(evidence.division!=='d3'||evidence.gender!==gender||evidence.season!==SEASON)throw Error('Wrong DIII evidence identity');
+    const org=new Map([...teams.values()].filter(t=>t.d3_confirmed&&t.membership_year===2027).map(t=>[t.ncaa_org_id,t]));
+    const key=g=>g.date+'|'+[g.away,g.home].sort().join('|');
+    const quarantine=new Set();
+    for(const c of evidence.conflicts||[]){
+      const [date,a,h]=c.key||[];
+      if(org.has(a)&&org.has(h))quarantine.add(date+'|'+[org.get(a).id,org.get(h).id].sort().join('|'));
+    }
+    for(const f of evidence.finals||[]){
+      if(f.independent_school_count<2||!org.has(f.away_org_id)||!org.has(f.home_org_id)||!validScore(f.away_score)||!validScore(f.home_score)||f.away_score===f.home_score||typeof f.neutral!=='boolean')continue;
+      const a=org.get(f.away_org_id),h=org.get(f.home_org_id);
+      const g={id:gender+'-official-'+f.date+'-'+a.ncaa_org_id+'-'+h.ncaa_org_id,date:f.date,away:a.id,home:h.id,status:'final',away_score:f.away_score,home_score:f.home_score,neutral:f.neutral,venue:f.venue,venue_location:f.venue_location,source_url:f.source_url,official_result_sources:f.sources,elo_eligible:true};
+      const matches=list.filter(x=>key(x)===key(g));
+      const conflicting=matches.some(x=>x.status==='final'&&(x.away!==g.away||x.home!==g.home||x.away_score!==g.away_score||x.home_score!==g.home_score||x.neutral!==g.neutral));
+      if(conflicting){quarantine.add(key(g));continue;}
+      if(!matches.some(x=>x.status==='final'))list.push(g);
+    }
+    for(const g of list)if(quarantine.has(key(g))){g.elo_eligible=false;g.result_disputed=true;}
+  }
+  // Collapse same-day pair duplicates; conflicting finals are excluded.
+  const groups=new Map();
+  for(const g of list){const key=g.date+'|'+[g.away,g.home].sort().join('|');const arr=groups.get(key)||[];arr.push(g);groups.set(key,arr);}
+  list.length=0;
+  for(const entries of groups.values()){
+    const finals=entries.filter(g=>g.status==='final');
+    const signatures=new Set(finals.map(g=>JSON.stringify([g.away,g.home,g.away_score,g.home_score,g.neutral])));
+    const selected={...(finals[0]||entries[0])};
+    if(signatures.size>1||entries.some(g=>g.result_disputed)){selected.elo_eligible=false;selected.result_disputed=true;}
+    list.push(selected);
+  }
   const rated=rating(teams,list);
   const errors=results.filter(x=>x.error).map(x=>({date:x.date,error:x.error}));
   const scanned=results.filter(x=>!x.error).map(x=>x.date);
@@ -280,7 +315,7 @@ async function run(gender,deep=false){
     await new Promise(resolve=>setTimeout(resolve,400));
   }
   const successful=results.filter(r=>!r.error).length;
-  if(!successful)throw Error('All NCAA DIII '+gender+' scoreboards failed: retaining previous publication');
+  if(!successful&&!fs.existsSync(path.join(DATA,'d3-'+gender+'-first-party-final-evidence-2026-27.json')))throw Error('All NCAA DIII '+gender+' scoreboards failed: retaining previous publication');
   const directory=await officialDirectory(gender);
   const next=rebuild(gender,previous,results,directory.teams);
   if(today>='2026-11-15'&&today<='2027-04-15'&&!next.coverage.eligible_finals)
