@@ -21,7 +21,8 @@ def run():
                 games[org].append(f)
         if len(teams)!=len(audit) or len(teams)!=feed["school_calendars_checked"]:
             raise ValueError("Partial NCAA source ledger")
-        tally=Counter()
+        # Preserve all three status keys even when an edition has no rows in one bucket.
+        tally=Counter(verified_university=0, verified_conference=0, unresolved=0)
         for org,team in sorted(teams.items(),key=lambda x:x[1]["name"]):
             a=audit[org];m=missing.get(org,{})
             status={"parsed":"verified_university","parsed_conference":"verified_conference"}.get(a["status"],"unresolved")
