@@ -443,15 +443,38 @@ function tournament(){if(!projection){$('#app').innerHTML=empty('The bracket cou
  const f=projection;
  const {regional,slotHTML,seedList}=window.SLTBracketWatch.render(f,name);
  const miles=n=>Number.isFinite(n)?number(n,0)+' mi':'Not verified';
- const topDetails=f.geographicReview?.topSeeds||[], venues=f.firstWeekendReview?.pods||[];
+ const topDetails=new Map((f.geographicReview?.topSeeds||[]).map(t=>[t.trueSeed,t]));
+ const teamsBySeed=new Map(f.selected.map(t=>[t.trueSeed,t]));
+ const venues=[...(f.firstWeekendReview?.pods||[])].sort((a,b)=>a.trueSeed-b.trueSeed);
  const finalFour=f.geographicReview?.semifinalPaths||[];
- const details='<section class="panel" id="geography">'+header('Campus to venue','Geography audit')+
-  '<p class="muted">First-weekend sites and regionals are separate decisions. For No. 1 overall, we project the school’s closest eligible choice unless another preference is known. Later seeds get the best remaining legal options. Mileage is approximate and straight-line.</p>'+
-  '<div class="table-wrap bracket-geo-scroll" tabindex="0" aria-label="Geography audit for the 16 protected seeds"><table class="table"><thead><tr><th>True seed</th><th>Team</th><th>First weekend</th><th>Regional</th></tr></thead><tbody>'+
-  venues.map(x=>{const top=topDetails.find(t=>t.trueSeed===x.trueSeed);return '<tr><td>'+x.trueSeed+'</td><th scope="row">'+esc(x.team)+'</th><td>'+esc(x.site)+' · '+miles(x.miles)+(x.firstChoice&&x.site!==x.firstChoice?'<br><small>'+esc(x.firstChoice)+' unavailable in the legal assignment</small>':'')+'</td><td>'+esc(x.region)+(top?' · '+miles(top.miles):'')+'</td></tr>'}).join('')+
-  '</tbody></table></div>'+(venues.length?'':'<p>First-weekend sites are under review: no legal allocation was found with the current inputs.</p>')+
-  (finalFour.length?'<p class="note">Regional winners feed the projected semifinals: '+esc(finalFour.map(p=>p.join(' vs. ')).join(' and '))+'.</p>':'')+
-  '<p class="note">Campus coordinates: '+(f.geographicReview?.verifiedCampuses||0)+' of 76 projected teams. Season venue-use evidence: '+esc(f.firstWeekendReview?.venueEvidenceAsOf||'unavailable')+'.</p></section>';
+ const routeRows=venues.map(x=>{
+  const t=teamsBySeed.get(x.trueSeed),top=topDetails.get(x.trueSeed);
+  const teamColor=t&&window.MBBLogos.colorForESPN(ids.get(t.team_id))?.primary;
+  const hue=/^#[0-9a-f]{6}$/i.test(teamColor||'')?' style="--geo-team:'+esc(teamColor)+'"':'';
+  const regionalCity=(f.regionSites?.[x.region]||'').split(' · ')[0];
+  const alternate=x.firstChoice&&x.site!==x.firstChoice;
+  return '<li class="bracket-geo-pill"'+hue+'>'+
+   '<span class="bracket-geo-rank"><span class="seed-sr-only">Overall seed </span>#'+esc(x.trueSeed)+'</span>'+
+   '<div class="bracket-geo-team">'+(t?name(t):esc(x.team))+'</div>'+
+   '<div class="bracket-geo-stop bracket-geo-stop--weekend"><div class="bracket-geo-stop-label">First weekend</div>'+
+   '<strong>'+esc(x.site||'Site pending')+'</strong><span class="bracket-geo-foot">'+
+    (x.arena?'<span>'+esc(x.arena)+'</span>':'')+'<span class="bracket-geo-mile">'+esc(miles(x.miles))+'</span></span>'+
+   (alternate?'<small class="bracket-geo-alt">'+esc(x.firstChoice)+' unavailable in this bracket</small>':'')+'</div>'+
+   '<span class="bracket-geo-arrow" aria-hidden="true">→</span>'+
+   '<div class="bracket-geo-stop bracket-geo-stop--regional"><div class="bracket-geo-stop-label">Regional</div>'+
+   '<strong>'+esc(x.region||'Region pending')+'</strong><span class="bracket-geo-foot">'+
+   (regionalCity?'<span>'+esc(regionalCity)+'</span>':'')+
+   (Number.isFinite(top?.miles)?'<span class="bracket-geo-mile">'+esc(miles(top.miles))+'</span>':'')+'</span></div></li>';
+ }).join('');
+ const details='<section class="panel bracket-geo" id="geography" aria-labelledby="bracket-geo-title"><header class="seed-section-heading">'+
+  '<p class="seed-section-kicker">Campus to venue · 16 protected seeds</p><h2 id="bracket-geo-title">Geography audit</h2>'+
+  '<p class="muted">First-weekend sites and regionals are separate decisions. We project the closest eligible choices for No. 1 overall unless another preference is known. Later seeds get the best remaining legal options. Distances are approximate and straight-line.</p></header>'+
+  (routeRows?'<ol class="bracket-geo-list" role="list" aria-label="Projected routes in overall seed order">'+routeRows+'</ol>':
+   '<p class="bracket-geo-empty" role="status">First-weekend sites are under review: no legal allocation was found with the current inputs.</p>')+
+  '<footer class="bracket-geo-summary">'+(finalFour.length?'<p><strong>Projected semifinals</strong> '+
+   finalFour.map(p=>'<span class="bracket-geo-summary-pill">'+esc(p.join(' vs. '))+'</span>').join('')+'</p>':'')+
+  '<p><span class="bracket-geo-summary-pill">Campus locations: '+esc(f.geographicReview?.verifiedCampuses||0)+'/76</span>'+
+  '<span class="bracket-geo-summary-pill">Venue data: '+esc(f.firstWeekendReview?.venueEvidenceAsOf||'unavailable')+'</span></p></footer></section>';
  $('#app').innerHTML='<header class="tournament-dek"><div class="eyebrow">2027 NCAA tournament · Men’s Division I</div><h1>Bracket Watch</h1>'+
  '<p>A projected 76-team field. The NCAA has not selected or seeded these teams.</p>'+
  '<dl class="tournament-numbers"><div><dt>Projected teams</dt><dd>76</dd></div><div><dt>Projected AQs</dt><dd>32</dd></div><div><dt>At-large bids</dt><dd>44</dd></div><div><dt>Opening-round games</dt><dd>12</dd></div></dl></header>'+

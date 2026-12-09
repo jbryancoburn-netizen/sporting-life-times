@@ -15,7 +15,7 @@ body[data-page="tournament"] #app {
 
 body[data-page="tournament"] .cbb-site-nav { flex-wrap: wrap; }
 
-body[data-page="tournament"] :is(#field,#opening,#s-curve,#seed-lines,#bubble,#committee-vs-elo,#method) {
+body[data-page="tournament"] :is(#field,#opening,#s-curve,#seed-lines,#geography,#bubble,#committee-vs-elo,#method) {
   scroll-margin-top: 7rem;
 }
 
@@ -59,7 +59,7 @@ body[data-page="tournament"] #app .tournament-index a {
   color: var(--bracket-blue);
   font-weight: 750;
 }
-body[data-page="tournament"] #app > :is(#field,#opening,#s-curve,#bubble,#committee-vs-elo,#method) {
+body[data-page="tournament"] #app > :is(#field,#opening,#s-curve,#geography,#bubble,#committee-vs-elo,#method) {
   margin: 0 0 1.125rem;
   background: #fff;
   border: 1px solid var(--bracket-line);
@@ -69,10 +69,10 @@ body[data-page="tournament"] #app > :is(#field,#opening,#s-curve,#bubble,#commit
   padding: clamp(12px,2.6vw,26px);
   min-width: 0;
 }
-body[data-page="tournament"] #app :is(#field,#opening,#s-curve,#bubble,#committee-vs-elo,#method) :is(.panel-head,.seed-section-heading) { margin: 0 0 1rem; }
+body[data-page="tournament"] #app :is(#field,#opening,#s-curve,#geography,#bubble,#committee-vs-elo,#method) :is(.panel-head,.seed-section-heading) { margin: 0 0 1rem; }
 body[data-page="tournament"] #app :is(#opening,#bubble,#committee-vs-elo,#method) > h2 { margin-top: 0; }
-body[data-page="tournament"] #app :is(#field,#opening,#s-curve,#bubble,#committee-vs-elo,#method) > h2,
-body[data-page="tournament"] #app :is(#field,#s-curve) :is(.panel-head,.seed-section-heading) > h2 {
+body[data-page="tournament"] #app :is(#field,#opening,#s-curve,#geography,#bubble,#committee-vs-elo,#method) > h2,
+body[data-page="tournament"] #app :is(#field,#s-curve,#geography) :is(.panel-head,.seed-section-heading) > h2 {
   font-family: inherit;
   color: var(--bracket-ink);
   margin: .18rem 0 .35rem;
@@ -482,7 +482,112 @@ body[data-page="tournament"] #app .seed-sr-only {
   body[data-page="tournament"] #app .opening-grid { grid-template-columns: minmax(0,1fr); }
 }
 
-/* Keep the audit local to its scroll area on phone widths. */
-.bracket-geo-scroll { max-width: 100%; overflow-x: auto; }
-.bracket-geo-scroll th[scope="row"] { text-align: left; }
-.bracket-geo-scroll small { color: #536378; }
+/* Geography routes use the same linked crests and compact seed pills as the S-curve. */
+body[data-page="tournament"] #app .bracket-geo .seed-section-heading > p:last-child {
+  max-width: 75ch;
+}
+body[data-page="tournament"] #app .bracket-geo-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .43rem;
+  list-style: none;
+}
+body[data-page="tournament"] #app .bracket-geo-pill {
+  --geo-team: var(--bracket-accent);
+  display: grid;
+  grid-template-columns: 2.8rem minmax(7.5rem,1.12fr) minmax(0,1.24fr) 1.35rem minmax(0,1fr);
+  grid-template-areas: "rank team weekend arrow regional";
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+  padding: .55rem .78rem .55rem .67rem;
+  border: 1px solid var(--bracket-line);
+  border-inline-start: 3px solid var(--geo-team);
+  border-radius: 1.45rem;
+  background: #fff;
+}
+body[data-page="tournament"] #app .bracket-geo-pill:nth-child(even) { background: #f6f9fc; }
+body[data-page="tournament"] #app .bracket-geo-rank {
+  grid-area: rank;
+  justify-self: start;
+  min-width: 2.02rem;
+  padding: .28rem .42rem;
+  text-align: center;
+  border-radius: 999px;
+  background: #e7eff7;
+  color: var(--bracket-blue);
+  font: 800 .82rem/1.15 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body[data-page="tournament"] #app .bracket-geo-team { grid-area: team; min-width: 0; }
+body[data-page="tournament"] #app .bracket-geo-team .team-name {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  min-height: 42px;
+  color: var(--bracket-ink);
+  font: 800 .91rem/1.16 Inter, system-ui, sans-serif !important;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+body[data-page="tournament"] #app .bracket-geo-team .mbb-mark { --mbb-size: 38px !important; flex: none; }
+body[data-page="tournament"] #app .bracket-geo-team .team-name:focus-visible { outline: 2px solid var(--bracket-accent); outline-offset: 2px; border-radius: .55rem; }
+body[data-page="tournament"] #app .bracket-geo-stop {
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: .13rem;
+  min-height: 2.45rem;
+  padding-inline-start: .75rem;
+  border-inline-start: 1px solid var(--bracket-line);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body[data-page="tournament"] #app .bracket-geo-stop--weekend { grid-area: weekend; }
+body[data-page="tournament"] #app .bracket-geo-stop--regional { grid-area: regional; }
+body[data-page="tournament"] #app .bracket-geo-stop-label {
+  color: var(--bracket-muted);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+body[data-page="tournament"] #app .bracket-geo-stop > strong { color: var(--bracket-ink); font-size: .91rem; }
+body[data-page="tournament"] #app .bracket-geo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .14rem .35rem;
+  color: var(--bracket-muted);
+  font-size: .72rem;
+}
+body[data-page="tournament"] #app .bracket-geo-mile {
+  color: var(--bracket-blue);
+  background: #e7eff7;
+  border-radius: 999px;
+  padding: .13rem .36rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+body[data-page="tournament"] #app .bracket-geo-arrow { grid-area: arrow; text-align: center; color: var(--bracket-accent); font-size: 1rem; }
+body[data-page="tournament"] #app .bracket-geo-alt { color: var(--bracket-gold); font-weight: 650; font-size: .69rem; }
+body[data-page="tournament"] #app .bracket-geo-empty { color: var(--bracket-muted); padding: .9rem; border-radius: .9rem; background: var(--bracket-alt); }
+body[data-page="tournament"] #app .bracket-geo-summary { display: flex; flex-wrap: wrap; gap: .35rem 1rem; padding-top: .75rem; }
+body[data-page="tournament"] #app .bracket-geo-summary > p { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem; margin: 0; color: var(--bracket-muted); font-size: .75rem; }
+body[data-page="tournament"] #app .bracket-geo-summary-pill { padding: .24rem .49rem; border-radius: 999px; background: var(--bracket-alt); color: var(--bracket-blue); }
+@media (max-width: 650px) {
+  body[data-page="tournament"] #app .bracket-geo-pill {
+    grid-template-columns: 2.43rem minmax(0,1fr) .85rem minmax(0,.85fr);
+    grid-template-areas: "rank team team team" "weekend weekend arrow regional";
+    gap: .24rem .45rem;
+    border-radius: 1rem;
+    padding: .43rem .48rem .51rem;
+  }
+  body[data-page="tournament"] #app .bracket-geo-stop { align-self: stretch; padding-inline-start: .48rem; }
+  body[data-page="tournament"] #app .bracket-geo-stop--weekend { border: 0; padding-inline-start: .2rem; }
+  body[data-page="tournament"] #app .bracket-geo-team .mbb-mark { --mbb-size: 33px !important; }
+  body[data-page="tournament"] #app .bracket-geo-arrow { font-size: .84rem; }
+}
