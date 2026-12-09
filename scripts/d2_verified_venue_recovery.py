@@ -19,6 +19,17 @@ theciaa.com themiaa.com thepacwest.com thesac.com thesiac.com
 """.split())
 
 
+# Manually reviewed university, tournament organizer, or authorized event hosts.
+REVIEWED_FINAL_SOURCE_HOSTS = set("""
+dominicanathletics.com esuhornets.com gannonsports.com goaugie.com goriverhawksgo.com
+goskyhawks.com goswords.com gothunderwolves.com griffinathletics.com kingtornado.com
+kwcpanthers.com lewisflyers.com lopers.com mssulions.com msumavericks.com nmuwildcats.com
+ohiodominicanpanthers.com parksiderangers.com rattlerathletics.com salemtigers.com
+scsuhuskies.com snhupenmen.com stjomosports.com uttylerpatriots.com warriorathletics.com
+westminstergriffins.com wscwildcats.com www.flocollege.com www.flohoops.com
+www.gbcathletics.com www.kovalchickcomplex.com www.udc.edu
+""".split())
+
 def secure_url(value):
     if not isinstance(value, str) or any(c in value for c in '\n\r\t'):
         return None
@@ -76,13 +87,23 @@ def exact(game, row, gender):
         return None
     url = secure_url(row.get("source_url"))
     kind = row.get("kind")
-    if kind == "official_final_box":
-        if (game.get("status") != "final" or game.get("verified") is not True
-                or any(type(row.get(k)) is not int or row.get(k) != game.get(k)
-                       for k in ("away_score", "home_score"))
-                or not official_game_box(url, gender)):
+    if kind in {"official_final_box", "official_final_recap", "official_final_event", "official_final_site_schedule"}:
+        if (game.get("status") != "final" or game.get("verified") is not True or
+                any(type(row.get(k)) is not int or row.get(k) != game.get(k)
+                    for k in ("away_score", "home_score"))):
             return None
-        return "Official game box score"
+        if kind == "official_final_box":
+            return "Official game box score" if official_game_box(url, gender) else None
+        if (not url or url.hostname not in REVIEWED_FINAL_SOURCE_HOSTS or
+                not row.get("fixture_result_url") or row["fixture_result_url"] != game.get("source_url") or
+                not secure_url(row["fixture_result_url"]) or
+                row.get("published_neutral") is not bool(game.get("neutral"))):
+            return None
+        return {
+            "official_final_recap": "Named court on exact reviewed official game recap",
+            "official_final_event": "Named court on exact reviewed tournament or event listing",
+            "official_final_site_schedule": "Named court on exact reviewed official school fixture",
+        }[kind]
     if game.get("status") not in {"scheduled", "live", "final"}:
         return None
     if kind == "broadcast_event":
@@ -108,6 +129,24 @@ def exact(game, row, gender):
                 row.get("facility_verification_url") != "https://utdcomets.com/sports/2025/7/14/utd-activity-center.aspx" or
                 arena != "UTD Activity Center (Main Gym)" or city != "Richardson, TX"):
             return None
+    elif kind == "reviewed_school_ticket_event":
+        alt = secure_url(row.get("sports_schedule_corroboration"))
+        if (not url or not alt or not dated_schedule(alt, gender) or
+                row.get("source_role") != "home" or row.get("date_as_posted") != game["date"]):
+            return None
+        if gender == "women" and row.get("source_school") == "northwood-university":
+            if (url.hostname != "events.hometownticketing.com" or
+                    url.path != "/boxoffice/northwood/entity/schools/1" or
+                    not row.get("ticket_edition_proof") or
+                    row.get("facility_verification_url") != "https://calendar.northwood.edu/riepma_arena_799" or
+                    arena != "Riepma Arena" or city != "Midland, MI"):
+                return None
+        elif (gender != "men" or row.get("source_school") != "carson-newman" or
+              url.hostname != "carson-newman-university-f36q.vivenushop.com" or
+              url.path != "/event/mens-basketball-vs-lincoln-memorial-fbenj2" or
+              alt.hostname != "lmurailsplitters.com" or arena != "Holt Fieldhouse" or
+              city != "Jefferson City, TN"):
+            return None
     elif kind == "official_ticket_event":
         schedule=secure_url(row.get("school_schedule_url"))
         if (not url or url.hostname!="events.hometownticketing.com"
@@ -131,7 +170,8 @@ def exact(game, row, gender):
     return {"broadcast_event": "Dated broadcast event; facility independently verified",
             "official_ticket_event": "Named venue on dated school ticket listing",
             "official_dated_schedule": "Named venue on exact official school fixture",
-            "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar"}[kind]
+            "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar",
+            "reviewed_school_ticket_event": "Named court on game-specific official school ticket listing"}[kind]
 
 
 def apply_verified_venue_batch(gender, games, evidence):
@@ -175,12 +215,54 @@ def apply_verified_venue_batch(gender, games, evidence):
         proof = row.get("facility_verification_url")
         if proof:
             game["venue_facility_source_url"] = proof
+        if "source_site_role" in row:
+            # Preserve as a source observation only. This venue loader never
+            # changes a neutral flag, a rating, or the original result record.
+            game["venue_site_role_as_reported"] = row["source_site_role"]
+        corroboration = row.get("corroborating_source_url")
+        if secure_url(corroboration):
+            game["venue_corroboration_url"] = corroboration
         if replace:
-            game["venue_corroboration_url"] = row["corroborating_source_url"]
             if current:
                 game["prior_venue_as_reported"] = current
         applied[row["kind"]] += 1
     return dict(applied)
+
+
+def apply_reviewed_site_roles(gender, games, evidence):
+    """Change home advantage only after an exact, independently sourced adjudication."""
+    if evidence.get("season") != "2026-27":
+        return 0
+    records = (evidence.get("reviewed_roles") or {}).get(gender, {})
+    pairs = Counter((g["date"], frozenset((g["away"], g["home"]))) for g in games)
+    fixed = 0
+    for game in games:
+        row = records.get(game["id"], {})
+        if (row.get("neutral_evidence_status") not in {"double-explicit", "explicit-and-host", "school-and-conference"}
+                or any(row.get(k) != game.get(k) for k in ("id", "date", "away", "home"))
+                or pairs[(game["date"], frozenset((game["away"], game["home"])))] != 1
+                or game.get("conference_game") is True):
+            continue
+        hosts = {url.hostname.removeprefix("www.") for url in map(secure_url, row.get("independent_sources", [])) if url}
+        if len(hosts) < 2:
+            continue
+        if game["status"] == "final":
+            if (game.get("verified") is not True or
+                any(type(row.get(k)) is not int or row[k] != game.get(k) for k in ("away_score", "home_score"))):
+                continue
+        elif game["status"] != "scheduled" or row.get("status") != "scheduled":
+            continue
+        expected = place(row.get("venue"))
+        actual = place(game.get("venue"))
+        if actual and expected and expected.casefold() != actual.casefold():
+            continue
+        fixed += int(not game.get("neutral"))
+        game.update(neutral=True, site_designation="Neutral site confirmed by independent official sources",
+                    neutral_source_url=row["independent_sources"][0], neutral_source_urls=row["independent_sources"])
+        # Do not guess the building even if the host/site role is confirmed.
+        if not actual and not expected and row.get("venue_city"):
+            game["venue_city"] = row["venue_city"]
+    return fixed
 
 
 def load_verified_venue_batch(path):
