@@ -1,0 +1,502 @@
+{
+  "source": "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401925951",
+  "format": {
+    "regulation": {
+      "periods": 2,
+      "displayName": "Half",
+      "slug": "half",
+      "clock": 1200
+    },
+    "overtime": {
+      "displayName": "Half",
+      "slug": "half",
+      "clock": 300
+    }
+  },
+  "header": {
+    "id": "401925951",
+    "league": {
+      "id": "41"
+    },
+    "competitions": [
+      {
+        "date": "2026-12-09T19:00Z",
+        "id": "401925951",
+        "status": {
+          "displayClock": "16:06",
+          "period": 2,
+          "type": {
+            "id": "2",
+            "name": "STATUS_IN_PROGRESS",
+            "state": "in",
+            "completed": false,
+            "description": "In Progress",
+            "detail": "16:06 - 2nd Half",
+            "shortDetail": "16:06 - 2nd",
+            "statusPrimary": "16:06",
+            "statusSecondary": "2nd"
+          },
+          "displayPeriod": "2nd"
+        },
+        "competitors": [
+          {
+            "team": {
+              "id": "2692"
+            },
+            "homeAway": "home",
+            "score": "44",
+            "possession": false,
+            "fouls": {
+              "teamFouls": 0,
+              "teamFoulsCurrent": 0,
+              "foulsToGive": 0,
+              "bonusState": "NONE"
+            }
+          },
+          {
+            "team": {
+              "id": "265"
+            },
+            "homeAway": "away",
+            "score": "37",
+            "possession": false,
+            "fouls": {
+              "teamFouls": 0,
+              "teamFoulsCurrent": 0,
+              "foulsToGive": 0,
+              "bonusState": "NONE"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "boxscore": {
+    "teams": [
+      {
+        "team": {
+          "id": "265"
+        },
+        "statistics": [
+          {
+            "name": "technicalFouls",
+            "displayValue": "0",
+            "abbreviation": "TECH",
+            "label": "Technical Fouls"
+          },
+          {
+            "name": "totalTechnicalFouls",
+            "displayValue": "0",
+            "abbreviation": "TECH",
+            "label": "Total Technical Fouls"
+          },
+          {
+            "name": "flagrantFouls",
+            "displayValue": "0",
+            "abbreviation": "FLAG",
+            "label": "Flagrant Fouls"
+          },
+          {
+            "name": "fouls",
+            "displayValue": "12",
+            "abbreviation": "PF",
+            "label": "Fouls"
+          }
+        ]
+      },
+      {
+        "team": {
+          "id": "2692"
+        },
+        "statistics": [
+          {
+            "name": "technicalFouls",
+            "displayValue": "0",
+            "abbreviation": "TECH",
+            "label": "Technical Fouls"
+          },
+          {
+            "name": "totalTechnicalFouls",
+            "displayValue": "0",
+            "abbreviation": "TECH",
+            "label": "Total Technical Fouls"
+          },
+          {
+            "name": "flagrantFouls",
+            "displayValue": "0",
+            "abbreviation": "FLAG",
+            "label": "Flagrant Fouls"
+          },
+          {
+            "name": "fouls",
+            "displayValue": "14",
+            "abbreviation": "PF",
+            "label": "Fouls"
+          }
+        ]
+      }
+    ],
+    "players": [
+      {
+        "team": {
+          "id": "265"
+        },
+        "statistics": [
+          {
+            "labels": [
+              "PF"
+            ],
+            "athletes": []
+          }
+        ]
+      },
+      {
+        "team": {
+          "id": "2692"
+        },
+        "statistics": [
+          {
+            "labels": [
+              "PF"
+            ],
+            "athletes": [
+              {
+                "athlete": {
+                  "id": "5240272",
+                  "displayName": "Augustine Ekwe"
+                },
+                "stats": [
+                  "4"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "columns": [
+    "id",
+    "sequence",
+    "period",
+    "clock",
+    "typeId",
+    "typeText",
+    "scoreAway",
+    "scoreHome",
+    "teamId",
+    "points",
+    "scoring",
+    "description",
+    "wall",
+    "athlete"
+  ],
+  "rows": [
+    ["401925951122755395","122755395",1,"20:00","615","Jumpball",0,0,null,0,false,"Start game",null,null],
+    ["401925951122755396","122755396",1,"19:58","615","Jumpball",0,0,"265",0,false,"Jump Ball won by Washington State",null,"5460886"],
+    ["401925951122755397","122755397",1,"19:58","615","Jumpball",0,0,"2692",0,false,"Jump Ball lost by Weber State",null,"5240272"],
+    ["401925951122755400","122755400",1,"19:41","572","LayUpShot",0,0,"265",2,false,"Sebastian Akins misses layup",null,"5241913"],
+    ["401925951122755401","122755401",1,"19:40","586","Offensive Rebound",0,0,"265",0,false,"Mohamed Sankhe Offensive Rebound.",null,"5460886"],
+    ["401925951122755403","122755403",1,"19:40","519","PersonalFoul",0,0,"2692",0,false,"Foul on Chamberlain Burgess.",null,"5459817"],
+    ["401925951122755407","122755407",1,"19:33","558","JumpShot",0,0,"265",2,false,"Ronnie Harrison misses 9-foot jumper",null,"5241435"],
+    ["401925951122755409","122755409",1,"19:30","586","Offensive Rebound",0,0,"265",0,false,"Mohamed Sankhe Offensive Rebound.",null,"5460886"],
+    ["401925951122755410","122755410",1,"19:29","598","Lost Ball Turnover",0,0,"265",0,false,"Mohamed Sankhe bad pass\nturnover",null,"5460886"],
+    ["401925951122755411","122755411",1,"19:29","607","Steal",0,0,"2692",0,false,"Dylan Warlick Steal.",null,"5061579"],
+    ["401925951122755414","122755414",1,"19:23","558","JumpShot",0,0,"2692",3,false,"Chamberlain Burgess misses 24-foot three point jumper",null,"5459817"],
+    ["401925951122755415","122755415",1,"19:20","586","Offensive Rebound",0,0,"2692",0,false,"Augustine Ekwe Offensive Rebound.",null,"5240272"],
+    ["401925951122755416","122755416",1,"19:18","558","JumpShot",0,0,"2692",3,false,"Mason Abittan misses 23-foot three point jumper",null,"5239111"],
+    ["401925951122755418","122755418",1,"19:15","587","Defensive Rebound",0,0,"265",0,false,"Ronnie Harrison Defensive Rebound.",null,"5241435"],
+    ["401925951122755419","122755419",1,"18:54","572","LayUpShot",0,0,"265",2,false,"Ronnie Harrison misses layup",null,"5241435"],
+    ["401925951122755420","122755420",1,"18:51","587","Defensive Rebound",0,0,"2692",0,false,"Mason Abittan Defensive Rebound.",null,"5239111"],
+    ["401925951122755421","122755421",1,"18:36","558","JumpShot",0,0,"2692",2,false,"Dylan Warlick misses 6-foot jumper",null,"5061579"],
+    ["401925951122755424","122755424",1,"18:31","587","Defensive Rebound",0,0,"265",0,false,"Mohamed Sankhe Defensive Rebound.",null,"5460886"],
+    ["401925951122755425","122755425",1,"18:17","558","JumpShot",0,0,"265",3,false,"Lazerek Houston misses 23-foot three point jumper",null,"5460883"],
+    ["401925951122755428","122755428",1,"18:12","587","Defensive Rebound",0,0,"2692",0,false,"Chamberlain Burgess Defensive Rebound.",null,"5459817"],
+    ["401925951122755430","122755430",1,"17:57","574","DunkShot",0,2,"2692",2,true,"Chamberlain Burgess makes 0-foot dunk (Dylan Warlick assists)",null,null],
+    ["401925951122755433","122755433",1,"17:42","519","PersonalFoul",0,2,"2692",0,false,"Foul on Mason Abittan.",null,"5239111"],
+    ["401925951122755437","122755437",1,"17:35","558","JumpShot",0,2,"265",2,false,"Ronnie Harrison misses 4-foot jumper",null,"5241435"],
+    ["401925951122755440","122755440",1,"17:32","587","Defensive Rebound",0,2,"2692",0,false,"Mason Abittan Defensive Rebound.",null,"5239111"],
+    ["401925951122755441","122755441",1,"17:27","572","LayUpShot",0,4,"2692",2,true,"Gavin Lowe makes layup (Dylan Warlick assists)",null,null],
+    ["401925951122755444","122755444",1,"17:10","558","JumpShot",0,4,"265",3,false,"Jaylen Harrell misses 23-foot three point jumper",null,"5144104"],
+    ["401925951122755445","122755445",1,"17:07","587","Defensive Rebound",0,4,"2692",0,false,"Chamberlain Burgess Defensive Rebound.",null,"5459817"],
+    ["401925951122755446","122755446",1,"16:54","572","LayUpShot",0,4,"2692",2,false,"Dylan Warlick misses layup",null,"5061579"],
+    ["401925951122755447","122755447",1,"16:51","587","Defensive Rebound",0,4,"265",0,false,"Ronnie Harrison Defensive Rebound.",null,"5241435"],
+    ["401925951122755449","122755449",1,"16:46","519","PersonalFoul",0,4,"265",0,false,"Foul on Mohamed Sankhe.",null,"5460886"],
+    ["401925951122755450","122755450",1,"16:46","598","Lost Ball Turnover",0,4,"265",0,false,"Mohamed Sankhe turnover",null,"5460886"],
+    ["401925951122755453","122755453",1,"16:46","584","Substitution",0,4,"265",0,false,"Mohamed Sankhe subbing out for Washington State",null,"5460886"],
+    ["401925951122755454","122755454",1,"16:46","584","Substitution",0,4,"265",0,false,"Tyler Kropp subbing in for Washington State",null,"5144141"],
+    ["401925951122755458","122755458",1,"16:32","519","PersonalFoul",0,4,"265",0,false,"Foul on Tyler Kropp.",null,"5144141"],
+    ["401925951122755473","122755473",1,"16:32","540","MadeFreeThrow",0,4,"2692",1,false,"Augustine Ekwe misses free throw 1 of 2",null,"5240272"],
+    ["401925951122755474","122755474",1,"16:32","449","Dead Ball Rebound",0,4,"2692",0,false,"Weber State Deadball Team Rebound.",null,null],
+    ["401925951122755478","122755478",1,"16:32","540","MadeFreeThrow",0,5,"2692",1,true,"Augustine Ekwe makes free throw 2 of 2",null,"5240272"],
+    ["401925951122755480","122755480",1,"16:17","598","Lost Ball Turnover",0,5,"265",0,false,"Sebastian Akins bad pass\nturnover",null,"5241913"],
+    ["401925951122755481","122755481",1,"16:17","607","Steal",0,5,"2692",0,false,"Chamberlain Burgess Steal.",null,"5459817"],
+    ["401925951122755483","122755483",1,"16:05","572","LayUpShot",0,7,"2692",2,true,"Chamberlain Burgess makes layup (Augustine Ekwe assists)",null,null],
+    ["401925951122755485","122755485",1,"16:05","519","PersonalFoul",0,7,"265",0,false,"Foul on Ronnie Harrison.",null,"5241435"],
+    ["401925951122755489","122755489",1,"16:05","540","MadeFreeThrow",0,8,"2692",1,true,"Chamberlain Burgess makes free throw 1 of 1",null,"5459817"],
+    ["401925951122755494","122755494",1,"15:49","558","JumpShot",3,8,"265",3,true,"Jaylen Harrell makes 26-foot three point jumper (Lazerek Houston assists)",null,null],
+    ["401925951122755498","122755498",1,"15:29","572","LayUpShot",3,8,"2692",2,false,"Dylan Warlick misses layup",null,"5061579"],
+    ["401925951122755499","122755499",1,"15:27","586","Offensive Rebound",3,8,"2692",0,false,"Dylan Warlick Offensive Rebound.",null,"5061579"],
+    ["401925951122755521","122755521",1,"15:27","598","Lost Ball Turnover",3,8,"2692",0,false,"Dylan Warlick bad pass\nturnover",null,"5061579"],
+    ["401925951122755522","122755522",1,"15:27","607","Steal",3,8,"265",0,false,"Sebastian Akins Steal.",null,"5241913"],
+    ["401925951122755523","122755523",1,"15:27","580","OfficialTVTimeOut",3,8,null,0,false,"Official TV Timeout",null,null],
+    ["401925951122755544","122755544",1,"15:27","584","Substitution",3,8,"265",0,false,"Ronnie Harrison subbing out for Washington State",null,"5241435"],
+    ["401925951122755545","122755545",1,"15:27","584","Substitution",3,8,"265",0,false,"Sebastian Akins subbing out for Washington State",null,"5241913"],
+    ["401925951122755546","122755546",1,"15:27","584","Substitution",3,8,"265",0,false,"RJ Jones subbing in for Washington State",null,"5175042"],
+    ["401925951122755547","122755547",1,"15:27","584","Substitution",3,8,"265",0,false,"Jamari Phillips subbing in for Washington State",null,"4869779"],
+    ["401925951122755509","122755509",1,"15:12","519","PersonalFoul",3,8,"2692",0,false,"Foul on Augustine Ekwe.",null,"5240272"],
+    ["401925951122755511","122755511",1,"15:12","584","Substitution",3,8,"2692",0,false,"Mason Abittan subbing out for Weber State",null,"5239111"],
+    ["401925951122755512","122755512",1,"15:12","584","Substitution",3,8,"2692",0,false,"Dylan Warlick subbing out for Weber State",null,"5061579"],
+    ["401925951122755513","122755513",1,"15:12","584","Substitution",3,8,"2692",0,false,"ArDarius Grayson subbing in for Weber State",null,"5313295"],
+    ["401925951122755514","122755514",1,"15:12","584","Substitution",3,8,"2692",0,false,"Aaron Powell subbing in for Weber State",null,"4873091"],
+    ["401925951122755515","122755515",1,"15:00","558","JumpShot",5,8,"265",2,true,"Jamari Phillips makes 20-foot jumper (Jaylen Harrell assists)",null,null],
+    ["401925951122755518","122755518",1,"14:27","558","JumpShot",5,10,"2692",2,true,"Gavin Lowe makes 17-foot jumper",null,"5459819"],
+    ["401925951122755519","122755519",1,"14:07","558","JumpShot",5,10,"265",3,false,"Lazerek Houston misses 25-foot three point jumper",null,"5460883"],
+    ["401925951122755580","122755580",1,"14:03","587","Defensive Rebound",5,10,"2692",0,false,"Chamberlain Burgess Defensive Rebound.",null,"5459817"],
+    ["401925951122755581","122755581",1,"13:54","598","Lost Ball Turnover",5,10,"2692",0,false,"Gavin Lowe out of bounds bad pass turnover",null,"5459819"],
+    ["401925951122755582","122755582",1,"13:54","584","Substitution",5,10,"265",0,false,"Lazerek Houston subbing out for Washington State",null,"5460883"],
+    ["401925951122755583","122755583",1,"13:54","584","Substitution",5,10,"265",0,false,"Sebastian Akins subbing in for Washington State",null,"5241913"],
+    ["401925951122755584","122755584",1,"13:40","572","LayUpShot",7,10,"265",2,true,"Sebastian Akins makes layup",null,"5241913"],
+    ["401925951122755586","122755586",1,"13:24","519","PersonalFoul",7,10,"265",0,false,"Foul on Sebastian Akins.",null,"5241913"],
+    ["401925951122755588","122755588",1,"13:23","598","Lost Ball Turnover",7,10,"2692",0,false,"ArDarius Grayson bad pass\nturnover",null,"5313295"],
+    ["401925951122755589","122755589",1,"13:23","607","Steal",7,10,"265",0,false,"Jamari Phillips Steal.",null,"4869779"],
+    ["401925951122755590","122755590",1,"13:19","572","LayUpShot",7,10,"265",2,false,"Jamari Phillips misses layup",null,"4869779"],
+    ["401925951122755591","122755591",1,"13:19","449","Dead Ball Rebound",7,10,"2692",0,false,"Weber State Deadball Team Rebound.",null,null],
+    ["401925951122755592","122755592",1,"13:08","572","LayUpShot",7,10,"2692",2,false,"ArDarius Grayson misses layup",null,"5313295"],
+    ["401925951122755593","122755593",1,"13:04","586","Offensive Rebound",7,10,"2692",0,false,"Augustine Ekwe Offensive Rebound.",null,"5240272"],
+    ["401925951122755594","122755594",1,"13:04","437","TipShot",7,10,"2692",2,false,"Augustine Ekwe misses tip in layup",null,"5240272"],
+    ["401925951122755595","122755595",1,"13:03","586","Offensive Rebound",7,10,"2692",0,false,"Chamberlain Burgess Offensive Rebound.",null,"5459817"],
+    ["401925951122755596","122755596",1,"12:58","558","JumpShot",7,10,"2692",2,false,"Augustine Ekwe misses 10-foot jumper",null,"5240272"],
+    ["401925951122755597","122755597",1,"12:54","587","Defensive Rebound",7,10,"265",0,false,"Jamari Phillips Defensive Rebound.",null,"4869779"],
+    ["401925951122755598","122755598",1,"12:34","519","PersonalFoul",7,10,"265",0,false,"Foul on Jaylen Harrell.",null,"5144104"],
+    ["401925951122755599","122755599",1,"12:34","598","Lost Ball Turnover",7,10,"265",0,false,"Jaylen Harrell turnover",null,"5144104"],
+    ["401925951122755661","122755661",1,"12:34","584","Substitution",7,10,"265",0,false,"Jaylen Harrell subbing out for Washington State",null,"5144104"],
+    ["401925951122755662","122755662",1,"12:34","584","Substitution",7,10,"265",0,false,"Ladji Dembele subbing in for Washington State",null,"5117582"],
+    ["401925951122755663","122755663",1,"12:17","572","LayUpShot",7,12,"2692",2,true,"Augustine Ekwe makes layup (Gavin Lowe assists)",null,null],
+    ["401925951122755665","122755665",1,"12:07","519","PersonalFoul",7,12,"2692",0,false,"Foul on Augustine Ekwe.",null,"5240272"],
+    ["401925951122755667","122755667",1,"12:07","584","Substitution",7,12,"2692",0,false,"Chamberlain Burgess subbing out for Weber State",null,"5459817"],
+    ["401925951122755668","122755668",1,"12:07","584","Substitution",7,12,"2692",0,false,"Gavin Lowe subbing out for Weber State",null,"5459819"],
+    ["401925951122755669","122755669",1,"12:07","584","Substitution",7,12,"2692",0,false,"Augustine Ekwe subbing out for Weber State",null,"5240272"],
+    ["401925951122755670","122755670",1,"12:07","584","Substitution",7,12,"2692",0,false,"Mason Abittan subbing in for Weber State",null,"5239111"],
+    ["401925951122755671","122755671",1,"12:07","584","Substitution",7,12,"2692",0,false,"Declan Cutler subbing in for Weber State",null,"5241318"],
+    ["401925951122755672","122755672",1,"12:07","584","Substitution",7,12,"2692",0,false,"Dylan Warlick subbing in for Weber State",null,"5061579"],
+    ["401925951122755673","122755673",1,"12:04","572","LayUpShot",7,12,"265",2,false,"Tyler Kropp misses layup",null,"5144141"],
+    ["401925951122755674","122755674",1,"12:01","587","Defensive Rebound",7,12,"2692",0,false,"Declan Cutler Defensive Rebound.",null,"5241318"],
+    ["401925951122755675","122755675",1,"11:47","558","JumpShot",7,12,"2692",2,false,"Aaron Powell misses 19-foot jumper",null,"4873091"],
+    ["401925951122755676","122755676",1,"11:43","587","Defensive Rebound",7,12,"265",0,false,"Ladji Dembele Defensive Rebound.",null,"5117582"],
+    ["401925951122755677","122755677",1,"11:31","598","Lost Ball Turnover",7,12,"265",0,false,"Ladji Dembele 3 second turnover",null,"5117582"],
+    ["401925951122755678","122755678",1,"11:25","580","OfficialTVTimeOut",7,12,null,0,false,"Official TV Timeout",null,null],
+    ["401925951122755679","122755679",1,"11:25","584","Substitution",7,12,"265",0,false,"Tyler Kropp subbing out for Washington State",null,"5144141"],
+    ["401925951122755720","122755720",1,"11:25","584","Substitution",7,12,"265",0,false,"Ronnie Harrison subbing in for Washington State",null,"5241435"],
+    ["401925951122755721","122755721",1,"10:52","572","LayUpShot",7,14,"2692",2,true,"Dylan Warlick makes layup",null,"5061579"],
+    ["401925951122755722","122755722",1,"10:38","572","LayUpShot",9,14,"265",2,true,"Sebastian Akins makes layup",null,"5241913"],
+    ["401925951122755723","122755723",1,"10:22","572","LayUpShot",9,14,"2692",2,false,"Dylan Warlick misses layup",null,"5061579"],
+    ["401925951122755724","122755724",1,"10:19","587","Defensive Rebound",9,14,"265",0,false,"Ronnie Harrison Defensive Rebound.",null,"5241435"],
+    ["401925951122755725","122755725",1,"10:11","572","LayUpShot",11,14,"265",2,true,"Ronnie Harrison makes layup (Sebastian Akins assists)",null,null],
+    ["401925951122755727","122755727",1,"9:50","558","JumpShot",11,14,"2692",2,false,"ArDarius Grayson misses 13-foot jumper",null,"5313295"],
+    ["401925951122755728","122755728",1,"9:47","587","Defensive Rebound",11,14,"265",0,false,"Jamari Phillips Defensive Rebound.",null,"4869779"],
+    ["401925951122755730","122755730",1,"9:44","558","JumpShot",14,14,"265",3,true,"RJ Jones makes 24-foot three point jumper (Jamari Phillips assists)",null,null],
+    ["401925951122755732","122755732",1,"9:44","578","RegularTimeOut",14,14,"2692",0,false,"Weber State Timeout",null,null],
+    ["401925951122755733","122755733",1,"9:44","584","Substitution",14,14,"2692",0,false,"Dylan Warlick subbing out for Weber State",null,"5061579"],
+    ["401925951122755734","122755734",1,"9:44","584","Substitution",14,14,"2692",0,false,"Brock Felder subbing in for Weber State",null,"5177725"],
+    ["401925951122755735","122755735",1,"9:27","558","JumpShot",14,14,"2692",3,false,"Mason Abittan misses 23-foot three point jumper",null,"5239111"],
+    ["401925951122755736","122755736",1,"9:27","587","Defensive Rebound",14,14,"265",0,false,"Ronnie Harrison Defensive Rebound.",null,"5241435"],
+    ["401925951122755739","122755739",1,"9:27","519","PersonalFoul",14,14,"2692",0,false,"Foul on Declan Cutler.",null,"5241318"],
+    ["401925951122755761","122755761",1,"9:27","584","Substitution",14,14,"2692",0,false,"ArDarius Grayson subbing out for Weber State",null,"5313295"],
+    ["401925951122755762","122755762",1,"9:27","584","Substitution",14,14,"2692",0,false,"Declan Cutler subbing out for Weber State",null,"5241318"],
+    ["401925951122755763","122755763",1,"9:27","584","Substitution",14,14,"2692",0,false,"Brock Felder subbing out for Weber State",null,"5177725"],
+    ["401925951122755764","122755764",1,"9:27","584","Substitution",14,14,"2692",0,false,"Gavin Lowe subbing in for Weber State",null,"5459819"],
+    ["401925951122755765","122755765",1,"9:27","584","Substitution",14,14,"2692",0,false,"Dyllan Thompson subbing in for Weber State",null,"5238167"],
+    ["401925951122755766","122755766",1,"9:27","584","Substitution",14,14,"2692",0,false,"Augustine Ekwe subbing in for Weber State",null,"5240272"],
+    ["401925951122755768","122755768",1,"9:14","584","Substitution",14,14,"2692",0,false,"Augustine Ekwe subbing out for Weber State",null,"5240272"],
+    ["401925951122755769","122755769",1,"9:14","584","Substitution",14,14,"2692",0,false,"Brock Felder subbing in for Weber State",null,"5177725"],
+    ["401925951122755772","122755772",1,"9:10","558","JumpShot",14,14,"265",3,false,"RJ Jones misses 23-foot three point jumper",null,"5175042"],
+    ["401925951122755773","122755773",1,"9:07","587","Defensive Rebound",14,14,"2692",0,false,"Dyllan Thompson Defensive Rebound.",null,"5238167"],
+    ["401925951122755777","122755777",1,"9:04","519","PersonalFoul",14,14,"265",0,false,"Foul on Ladji Dembele.",null,"5117582"],
+    ["401925951122755800","122755800",1,"9:04","540","MadeFreeThrow",14,15,"2692",1,true,"Dyllan Thompson makes free throw 1 of 2",null,"5238167"],
+    ["401925951122755802","122755802",1,"9:04","584","Substitution",14,15,"265",0,false,"Ladji Dembele subbing out for Washington State",null,"5117582"],
+    ["401925951122755804","122755804",1,"9:04","584","Substitution",14,15,"265",0,false,"Mohamed Sankhe subbing in for Washington State",null,"5460886"],
+    ["401925951122755806","122755806",1,"9:04","540","MadeFreeThrow",14,15,"2692",1,false,"Dyllan Thompson misses free throw 2 of 2",null,"5238167"],
+    ["401925951122755807","122755807",1,"9:03","587","Defensive Rebound",14,15,"265",0,false,"Ronnie Harrison Defensive Rebound.",null,"5241435"],
+    ["401925951122755808","122755808",1,"8:50","598","Lost Ball Turnover",14,15,"265",0,false,"RJ Jones bad pass\nturnover",null,"5175042"],
+    ["401925951122755809","122755809",1,"8:50","607","Steal",14,15,"2692",0,false,"Mason Abittan Steal.",null,"5239111"],
+    ["401925951122755810","122755810",1,"8:41","574","DunkShot",14,17,"2692",2,true,"Mason Abittan makes 1-foot dunk",null,"5239111"],
+    ["401925951122755819","122755819",1,"8:24","572","LayUpShot",16,17,"265",2,true,"Sebastian Akins makes layup",null,"5241913"],
+    ["401925951122755830","122755830",1,"8:15","558","JumpShot",16,20,"2692",3,true,"Aaron Powell makes 25-foot three point jumper (Gavin Lowe assists)",null,null],
+    ["401925951122755833","122755833",1,"7:50","558","JumpShot",16,20,"265",2,false,"RJ Jones misses 16-foot jumper",null,"5175042"],
+    ["401925951122755834","122755834",1,"7:47","587","Defensive Rebound",16,20,"2692",0,false,"Mason Abittan Defensive Rebound.",null,"5239111"],
+    ["401925951122755835","122755835",1,"7:38","558","JumpShot",16,23,"2692",3,true,"Aaron Powell makes 24-foot three point jumper (Mason Abittan assists)",null,null],
+    ["401925951122755838","122755838",1,"7:30","579","ShortTimeOut",16,23,"265",0,false,"Washington State Timeout",null,null],
+    ["401925951122755906","122755906",1,"7:30","584","Substitution",16,23,"2692",0,false,"Aaron Powell subbing out for Weber State",null,"4873091"],
+    ["401925951122755907","122755907",1,"7:30","584","Substitution",16,23,"2692",0,false,"Dylan Warlick subbing in for Weber State",null,"5061579"],
+    ["401925951122755908","122755908",1,"7:30","584","Substitution",16,23,"265",0,false,"RJ Jones subbing out for Washington State",null,"5175042"],
+    ["401925951122755909","122755909",1,"7:30","584","Substitution",16,23,"265",0,false,"Jamari Phillips subbing out for Washington State",null,"4869779"],
+    ["401925951122755910","122755910",1,"7:30","584","Substitution",16,23,"265",0,false,"Jaylen Harrell subbing in for Washington State",null,"5144104"],
+    ["401925951122755911","122755911",1,"7:30","584","Substitution",16,23,"265",0,false,"Lazerek Houston subbing in for Washington State",null,"5460883"],
+    ["401925951122755914","122755914",1,"7:06","558","JumpShot",16,23,"265",2,false,"Lazerek Houston misses 9-foot jumper",null,"5460883"],
+    ["401925951122755917","122755917",1,"7:03","586","Offensive Rebound",16,23,"265",0,false,"Mohamed Sankhe Offensive Rebound.",null,"5460886"],
+    ["401925951122755920","122755920",1,"7:03","519","PersonalFoul",16,23,"2692",0,false,"Foul on Dyllan Thompson.",null,"5238167"],
+    ["401925951122755922","122755922",1,"7:03","540","MadeFreeThrow",16,23,"265",1,false,"Mohamed Sankhe misses free throw 1 of 2",null,"5460886"],
+    ["401925951122755923","122755923",1,"7:03","449","Dead Ball Rebound",16,23,"265",0,false,"Washington State Deadball Team Rebound.",null,null],
+    ["401925951122755924","122755924",1,"7:03","584","Substitution",16,23,"2692",0,false,"Dyllan Thompson subbing out for Weber State",null,"5238167"],
+    ["401925951122755925","122755925",1,"7:03","584","Substitution",16,23,"2692",0,false,"Chamberlain Burgess subbing in for Weber State",null,"5459817"],
+    ["401925951122755929","122755929",1,"7:03","540","MadeFreeThrow",16,23,"265",1,false,"Mohamed Sankhe misses free throw 2 of 2",null,"5460886"],
+    ["401925951122755931","122755931",1,"7:02","587","Defensive Rebound",16,23,"2692",0,false,"Chamberlain Burgess Defensive Rebound.",null,"5459817"],
+    ["401925951122755936","122755936",1,"6:52","558","JumpShot",16,26,"2692",3,true,"Dylan Warlick makes 25-foot three point jumper (Gavin Lowe assists)",null,null],
+    ["401925951122755938","122755938",1,"6:40","598","Lost Ball Turnover",16,26,"265",0,false,"Lazerek Houston bad pass\nturnover",null,"5460883"],
+    ["401925951122755939","122755939",1,"6:40","607","Steal",16,26,"2692",0,false,"Dylan Warlick Steal.",null,"5061579"],
+    ["401925951122755940","122755940",1,"6:35","572","LayUpShot",16,28,"2692",2,true,"Dylan Warlick makes layup",null,"5061579"],
+    ["401925951122755947","122755947",1,"6:21","558","JumpShot",19,28,"265",3,true,"Ronnie Harrison makes 23-foot three point jumper (Sebastian Akins assists)",null,null],
+    ["401925951122755949","122755949",1,"6:21","579","ShortTimeOut",19,28,"2692",0,false,"Weber State Timeout",null,null],
+    ["401925951122755950","122755950",1,"6:21","584","Substitution",19,28,"265",0,false,"Mohamed Sankhe subbing out for Washington State",null,"5460886"],
+    ["401925951122755951","122755951",1,"6:21","584","Substitution",19,28,"265",0,false,"Tyler Kropp subbing in for Washington State",null,"5144141"],
+    ["401925951122755952","122755952",1,"6:03","519","PersonalFoul",19,28,"265",0,false,"Foul on Ronnie Harrison.",null,"5241435"],
+    ["401925951122755954","122755954",1,"6:03","540","MadeFreeThrow",19,28,"2692",1,false,"Chamberlain Burgess misses free throw 1 of 3",null,"5459817"],
+    ["401925951122755955","122755955",1,"6:03","449","Dead Ball Rebound",19,28,"2692",0,false,"Weber State Deadball Team Rebound.",null,null],
+    ["401925951122755956","122755956",1,"6:03","540","MadeFreeThrow",19,28,"2692",1,false,"Chamberlain Burgess misses free throw 2 of 3",null,"5459817"],
+    ["401925951122755957","122755957",1,"6:03","449","Dead Ball Rebound",19,28,"2692",0,false,"Weber State Deadball Team Rebound.",null,null],
+    ["401925951122755958","122755958",1,"6:03","584","Substitution",19,28,"2692",0,false,"Brock Felder subbing out for Weber State",null,"5177725"],
+    ["401925951122755959","122755959",1,"6:03","584","Substitution",19,28,"2692",0,false,"Augustine Ekwe subbing in for Weber State",null,"5240272"],
+    ["401925951122755980","122755980",1,"6:03","584","Substitution",19,28,"265",0,false,"Ronnie Harrison subbing out for Washington State",null,"5241435"],
+    ["401925951122755981","122755981",1,"6:03","584","Substitution",19,28,"265",0,false,"Casey Jones subbing in for Washington State",null,"4897857"],
+    ["401925951122755982","122755982",1,"6:03","540","MadeFreeThrow",19,28,"2692",1,false,"Chamberlain Burgess misses free throw 3 of 3",null,"5459817"],
+    ["401925951122755983","122755983",1,"6:02","587","Defensive Rebound",19,28,"265",0,false,"Lazerek Houston Defensive Rebound.",null,"5460883"],
+    ["401925951122755984","122755984",1,"5:38","558","JumpShot",19,28,"265",2,false,"Sebastian Akins misses 10-foot jumper",null,"5241913"],
+    ["401925951122755985","122755985",1,"5:36","586","Offensive Rebound",19,28,"265",0,false,"Tyler Kropp Offensive Rebound.",null,"5144141"],
+    ["401925951122755989","122755989",1,"5:36","598","Lost Ball Turnover",19,28,"265",0,false,"Sebastian Akins bad pass\nturnover",null,"5241913"],
+    ["401925951122755990","122755990",1,"5:36","607","Steal",19,28,"2692",0,false,"Chamberlain Burgess Steal.",null,"5459817"],
+    ["401925951122755991","122755991",1,"5:36","584","Substitution",19,28,"265",0,false,"Sebastian Akins subbing out for Washington State",null,"5241913"],
+    ["401925951122755992","122755992",1,"5:36","584","Substitution",19,28,"265",0,false,"Jamari Phillips subbing in for Washington State",null,"4869779"],
+    ["401925951122755994","122755994",1,"5:20","558","JumpShot",19,30,"2692",2,true,"Augustine Ekwe makes 10-foot hook shot (Gavin Lowe assists)",null,null],
+    ["401925951122755999","122755999",1,"5:15","519","PersonalFoul",19,30,"2692",0,false,"Foul on Gavin Lowe.",null,"5459819"],
+    ["401925951122756001","122756001",1,"5:15","540","MadeFreeThrow",20,30,"265",1,true,"Lazerek Houston makes free throw 1 of 2",null,"5460883"],
+    ["401925951122756002","122756002",1,"5:15","540","MadeFreeThrow",21,30,"265",1,true,"Lazerek Houston makes free throw 2 of 2",null,"5460883"],
+    ["401925951122756009","122756009",1,"4:58","558","JumpShot",21,33,"2692",3,true,"Dylan Warlick makes 24-foot three point jumper (Gavin Lowe assists)",null,null],
+    ["401925951122756012","122756012",1,"4:38","572","LayUpShot",21,33,"265",2,false,"Lazerek Houston misses layup",null,"5460883"],
+    ["401925951122756013","122756013",1,"4:33","586","Offensive Rebound",21,33,"265",0,false,"Tyler Kropp Offensive Rebound.",null,"5144141"],
+    ["401925951122756014","122756014",1,"4:33","437","TipShot",23,33,"265",2,true,"Tyler Kropp makes 0-foot tip in layup",null,"5144141"],
+    ["401925951122756017","122756017",1,"4:19","558","JumpShot",23,33,"2692",2,false,"Augustine Ekwe misses 7-foot hook shot",null,"5240272"],
+    ["401925951122756018","122756018",1,"4:15","587","Defensive Rebound",23,33,"265",0,false,"Jamari Phillips Defensive Rebound.",null,"4869779"],
+    ["401925951122756020","122756020",1,"3:54","572","LayUpShot",23,33,"265",2,false,"Jaylen Harrell misses layup",null,"5144104"],
+    ["401925951122756021","122756021",1,"3:49","586","Offensive Rebound",23,33,"265",0,false,"Casey Jones Offensive Rebound.",null,"4897857"],
+    ["401925951122756022","122756022",1,"3:49","437","TipShot",25,33,"265",2,true,"Casey Jones makes 0-foot tip in layup",null,"4897857"],
+    ["401925951122756024","122756024",1,"3:35","558","JumpShot",25,36,"2692",3,true,"Mason Abittan makes 28-foot three point jumper (Gavin Lowe assists)",null,null],
+    ["401925951122756036","122756036",1,"3:11","558","JumpShot",25,36,"265",2,false,"Jamari Phillips misses 19-foot jumper",null,"4869779"],
+    ["401925951122756038","122756038",1,"3:07","587","Defensive Rebound",25,36,"2692",0,false,"Chamberlain Burgess Defensive Rebound.",null,"5459817"],
+    ["401925951122756040","122756040",1,"2:58","598","Lost Ball Turnover",25,36,"2692",0,false,"Gavin Lowe bad pass\nturnover",null,"5459819"],
+    ["401925951122756041","122756041",1,"2:58","607","Steal",25,36,"265",0,false,"Jaylen Harrell Steal.",null,"5144104"],
+    ["401925951122756042","122756042",1,"2:52","558","JumpShot",25,36,"265",3,false,"Jamari Phillips misses 23-foot three point jumper",null,"4869779"],
+    ["401925951122756043","122756043",1,"2:50","587","Defensive Rebound",25,36,"2692",0,false,"Gavin Lowe Defensive Rebound.",null,"5459819"],
+    ["401925951122756044","122756044",1,"2:46","572","LayUpShot",25,38,"2692",2,true,"Augustine Ekwe makes layup (Gavin Lowe assists)",null,null],
+    ["401925951122756046","122756046",1,"2:46","519","PersonalFoul",25,38,"265",0,false,"Foul on Jaylen Harrell.",null,"5144104"],
+    ["401925951122756048","122756048",1,"2:46","580","OfficialTVTimeOut",25,38,null,0,false,"Official TV Timeout",null,null],
+    ["401925951122756077","122756077",1,"2:46","540","MadeFreeThrow",25,38,"2692",1,false,"Augustine Ekwe misses free throw 1 of 1",null,"5240272"],
+    ["401925951122756085","122756085",1,"2:46","584","Substitution",25,38,"2692",0,false,"Gavin Lowe subbing out for Weber State",null,"5459819"],
+    ["401925951122756086","122756086",1,"2:46","584","Substitution",25,38,"2692",0,false,"ArDarius Grayson subbing in for Weber State",null,"5313295"],
+    ["401925951122756087","122756087",1,"2:46","584","Substitution",25,38,"265",0,false,"Jaylen Harrell subbing out for Washington State",null,"5144104"],
+    ["401925951122756088","122756088",1,"2:46","584","Substitution",25,38,"265",0,false,"Lazerek Houston subbing out for Washington State",null,"5460883"],
+    ["401925951122756089","122756089",1,"2:46","584","Substitution",25,38,"265",0,false,"Ronnie Harrison subbing in for Washington State",null,"5241435"],
+    ["401925951122756090","122756090",1,"2:46","584","Substitution",25,38,"265",0,false,"Sebastian Akins subbing in for Washington State",null,"5241913"],
+    ["401925951122756078","122756078",1,"2:44","587","Defensive Rebound",25,38,"265",0,false,"Sebastian Akins Defensive Rebound.",null,"5241913"],
+    ["401925951122756106","122756106",1,"2:23","558","JumpShot",25,38,"265",3,false,"Sebastian Akins misses 25-foot three point jumper",null,"5241913"],
+    ["401925951122756107","122756107",1,"2:19","586","Offensive Rebound",25,38,"265",0,false,"Tyler Kropp Offensive Rebound.",null,"5144141"],
+    ["401925951122756108","122756108",1,"2:12","558","JumpShot",25,38,"265",3,false,"Sebastian Akins misses 24-foot three point jumper",null,"5241913"],
+    ["401925951122756109","122756109",1,"2:04","586","Offensive Rebound",25,38,"265",0,false,"Casey Jones Offensive Rebound.",null,"4897857"],
+    ["401925951122756110","122756110",1,"2:04","437","TipShot",27,38,"265",2,true,"Casey Jones makes 0-foot tip in layup",null,"4897857"],
+    ["401925951122756115","122756115",1,"1:48","558","JumpShot",27,38,"2692",3,false,"Chamberlain Burgess misses 24-foot three point jumper",null,"5459817"],
+    ["401925951122756116","122756116",1,"1:43","587","Defensive Rebound",27,38,"265",0,false,"Sebastian Akins Defensive Rebound.",null,"5241913"],
+    ["401925951122756140","122756140",1,"1:32","519","PersonalFoul",27,38,"2692",0,false,"Foul on Chamberlain Burgess.",null,"5459817"],
+    ["401925951122756144","122756144",1,"1:32","584","Substitution",27,38,"2692",0,false,"Chamberlain Burgess subbing out for Weber State",null,"5459817"],
+    ["401925951122756145","122756145",1,"1:32","584","Substitution",27,38,"2692",0,false,"Mason Abittan subbing out for Weber State",null,"5239111"],
+    ["401925951122756146","122756146",1,"1:32","584","Substitution",27,38,"2692",0,false,"Aaron Powell subbing in for Weber State",null,"4873091"],
+    ["401925951122756147","122756147",1,"1:32","584","Substitution",27,38,"2692",0,false,"Gavin Lowe subbing in for Weber State",null,"5459819"],
+    ["401925951122756148","122756148",1,"1:32","540","MadeFreeThrow",28,38,"265",1,true,"Ronnie Harrison makes free throw 1 of 2",null,"5241435"],
+    ["401925951122756152","122756152",1,"1:32","540","MadeFreeThrow",29,38,"265",1,true,"Ronnie Harrison makes free throw 2 of 2",null,"5241435"],
+    ["401925951122756154","122756154",1,"1:20","519","PersonalFoul",29,38,"265",0,false,"Foul on Jamari Phillips.",null,"4869779"],
+    ["401925951122756160","122756160",1,"1:20","540","MadeFreeThrow",29,39,"2692",1,true,"ArDarius Grayson makes free throw 1 of 3",null,"5313295"],
+    ["401925951122756163","122756163",1,"1:20","540","MadeFreeThrow",29,40,"2692",1,true,"ArDarius Grayson makes free throw 2 of 3",null,"5313295"],
+    ["401925951122756165","122756165",1,"1:20","584","Substitution",29,40,"2692",0,false,"Dylan Warlick subbing out for Weber State",null,"5061579"],
+    ["401925951122756166","122756166",1,"1:20","584","Substitution",29,40,"2692",0,false,"Augustine Ekwe subbing out for Weber State",null,"5240272"],
+    ["401925951122756167","122756167",1,"1:20","584","Substitution",29,40,"2692",0,false,"Declan Cutler subbing in for Weber State",null,"5241318"],
+    ["401925951122756168","122756168",1,"1:20","584","Substitution",29,40,"2692",0,false,"Brock Felder subbing in for Weber State",null,"5177725"],
+    ["401925951122756169","122756169",1,"1:20","584","Substitution",29,40,"265",0,false,"Jamari Phillips subbing out for Washington State",null,"4869779"],
+    ["401925951122756170","122756170",1,"1:20","584","Substitution",29,40,"265",0,false,"RJ Jones subbing in for Washington State",null,"5175042"],
+    ["401925951122756175","122756175",1,"1:20","540","MadeFreeThrow",29,41,"2692",1,true,"ArDarius Grayson makes free throw 3 of 3",null,"5313295"],
+    ["401925951122756176","122756176",1,"1:07","572","LayUpShot",31,41,"265",2,true,"Ronnie Harrison makes layup (Sebastian Akins assists)",null,null],
+    ["401925951122756191","122756191",1,"0:50","519","PersonalFoul",31,41,"265",0,false,"Foul on Tyler Kropp.",null,"5144141"],
+    ["401925951122756193","122756193",1,"0:50","540","MadeFreeThrow",31,42,"2692",1,true,"Declan Cutler makes free throw 1 of 2",null,"5241318"],
+    ["401925951122756195","122756195",1,"0:50","540","MadeFreeThrow",31,42,"2692",1,false,"Declan Cutler misses free throw 2 of 2",null,"5241318"],
+    ["401925951122756196","122756196",1,"0:48","587","Defensive Rebound",31,42,"265",0,false,"Tyler Kropp Defensive Rebound.",null,"5144141"],
+    ["401925951122756201","122756201",1,"0:44","519","PersonalFoul",31,42,"265",0,false,"Foul on Tyler Kropp.",null,"5144141"],
+    ["401925951122756203","122756203",1,"0:44","598","Lost Ball Turnover",31,42,"265",0,false,"Tyler Kropp turnover",null,"5144141"],
+    ["401925951122756205","122756205",1,"0:44","584","Substitution",31,42,"2692",0,false,"Declan Cutler subbing out for Weber State",null,"5241318"],
+    ["401925951122756206","122756206",1,"0:44","584","Substitution",31,42,"2692",0,false,"Dyllan Thompson subbing in for Weber State",null,"5238167"],
+    ["401925951122756207","122756207",1,"0:44","584","Substitution",31,42,"265",0,false,"Tyler Kropp subbing out for Washington State",null,"5144141"],
+    ["401925951122756208","122756208",1,"0:44","584","Substitution",31,42,"265",0,false,"Ladji Dembele subbing in for Washington State",null,"5117582"],
+    ["401925951122756209","122756209",1,"0:37","519","PersonalFoul",31,42,"2692",0,false,"Foul on Dyllan Thompson.",null,"5238167"],
+    ["401925951122756210","122756210",1,"0:37","598","Lost Ball Turnover",31,42,"2692",0,false,"Dyllan Thompson turnover",null,"5238167"],
+    ["401925951122756212","122756212",1,"0:37","584","Substitution",31,42,"2692",0,false,"Dyllan Thompson subbing out for Weber State",null,"5238167"],
+    ["401925951122756213","122756213",1,"0:37","584","Substitution",31,42,"2692",0,false,"Declan Cutler subbing in for Weber State",null,"5241318"],
+    ["401925951122756214","122756214",1,"0:08","572","LayUpShot",31,42,"265",2,false,"Ladji Dembele misses layup",null,"5117582"],
+    ["401925951122756215","122756215",1,"0:08","618","Block Shot",31,42,"2692",0,false,"Declan Cutler Block.",null,"5241318"],
+    ["401925951122756217","122756217",1,"0:03","587","Defensive Rebound",31,42,"2692",0,false,"Declan Cutler Defensive Rebound.",null,"5241318"],
+    ["401925951122756218","122756218",1,"0:00","412","End Period",31,42,null,0,false,"End of 1st half",null,null],
+    ["401925951122756300","122756300",2,"20:00","584","Substitution",31,42,"2692",0,false,"ArDarius Grayson subbing out for Weber State",null,"5313295"],
+    ["401925951122756301","122756301",2,"20:00","584","Substitution",31,42,"2692",0,false,"Aaron Powell subbing out for Weber State",null,"4873091"],
+    ["401925951122756302","122756302",2,"20:00","584","Substitution",31,42,"2692",0,false,"Declan Cutler subbing out for Weber State",null,"5241318"],
+    ["401925951122756303","122756303",2,"20:00","584","Substitution",31,42,"2692",0,false,"Brock Felder subbing out for Weber State",null,"5177725"],
+    ["401925951122756304","122756304",2,"20:00","584","Substitution",31,42,"2692",0,false,"Chamberlain Burgess subbing in for Weber State",null,"5459817"],
+    ["401925951122756305","122756305",2,"20:00","584","Substitution",31,42,"2692",0,false,"Mason Abittan subbing in for Weber State",null,"5239111"],
+    ["401925951122756306","122756306",2,"20:00","584","Substitution",31,42,"2692",0,false,"Dylan Warlick subbing in for Weber State",null,"5061579"],
+    ["401925951122756307","122756307",2,"20:00","584","Substitution",31,42,"2692",0,false,"Augustine Ekwe subbing in for Weber State",null,"5240272"],
+    ["401925951122756308","122756308",2,"20:00","584","Substitution",31,42,"265",0,false,"RJ Jones subbing out for Washington State",null,"5175042"],
+    ["401925951122756309","122756309",2,"20:00","584","Substitution",31,42,"265",0,false,"Ladji Dembele subbing out for Washington State",null,"5117582"],
+    ["401925951122756310","122756310",2,"20:00","584","Substitution",31,42,"265",0,false,"Casey Jones subbing out for Washington State",null,"4897857"],
+    ["401925951122756311","122756311",2,"20:00","584","Substitution",31,42,"265",0,false,"Jaylen Harrell subbing in for Washington State",null,"5144104"],
+    ["401925951122756312","122756312",2,"20:00","584","Substitution",31,42,"265",0,false,"Lazerek Houston subbing in for Washington State",null,"5460883"],
+    ["401925951122756313","122756313",2,"20:00","584","Substitution",31,42,"265",0,false,"Mohamed Sankhe subbing in for Washington State",null,"5460886"],
+    ["401925951122756321","122756321",2,"19:44","558","JumpShot",31,42,"2692",3,false,"Gavin Lowe misses 23-foot three point jumper",null,"5459819"],
+    ["401925951122756322","122756322",2,"19:41","587","Defensive Rebound",31,42,"265",0,false,"Sebastian Akins Defensive Rebound.",null,"5241913"],
+    ["401925951122756323","122756323",2,"19:36","574","DunkShot",33,42,"265",2,true,"Ronnie Harrison makes 0-foot dunk (Sebastian Akins assists)",null,null],
+    ["401925951122756327","122756327",2,"19:27","598","Lost Ball Turnover",33,42,"2692",0,false,"Gavin Lowe bad pass\nturnover",null,"5459819"],
+    ["401925951122756328","122756328",2,"19:27","607","Steal",33,42,"265",0,false,"Lazerek Houston Steal.",null,"5460883"],
+    ["401925951122756330","122756330",2,"19:15","519","PersonalFoul",33,42,"2692",0,false,"Foul on Augustine Ekwe.",null,"5240272"],
+    ["401925951122756335","122756335",2,"19:06","519","PersonalFoul",33,42,"2692",0,false,"Foul on Mason Abittan.",null,"5239111"],
+    ["401925951122756337","122756337",2,"19:01","558","JumpShot",33,42,"265",3,false,"Sebastian Akins misses 24-foot three point jumper",null,"5241913"],
+    ["401925951122756338","122756338",2,"18:57","587","Defensive Rebound",33,42,"2692",0,false,"Gavin Lowe Defensive Rebound.",null,"5459819"],
+    ["401925951122756341","122756341",2,"18:46","558","JumpShot",33,42,"2692",3,false,"Dylan Warlick misses 25-foot three point jumper",null,"5061579"],
+    ["401925951122756342","122756342",2,"18:43","587","Defensive Rebound",33,42,"265",0,false,"Mohamed Sankhe Defensive Rebound.",null,"5460886"],
+    ["401925951122756345","122756345",2,"18:33","558","JumpShot",33,42,"265",3,false,"Jaylen Harrell misses 23-foot three point jumper",null,"5144104"],
+    ["401925951122756346","122756346",2,"18:29","586","Offensive Rebound",33,42,"265",0,false,"Jaylen Harrell Offensive Rebound.",null,"5144104"],
+    ["401925951122756350","122756350",2,"18:26","519","PersonalFoul",33,42,"2692",0,false,"Foul on Dylan Warlick.",null,"5061579"],
+    ["401925951122756352","122756352",2,"18:26","540","MadeFreeThrow",34,42,"265",1,true,"Ronnie Harrison makes free throw 1 of 2",null,"5241435"],
+    ["401925951122756353","122756353",2,"18:26","540","MadeFreeThrow",35,42,"265",1,true,"Ronnie Harrison makes free throw 2 of 2",null,"5241435"],
+    ["401925951122756354","122756354",2,"18:13","598","Lost Ball Turnover",35,42,"2692",0,false,"Mason Abittan bad pass\nturnover",null,"5239111"],
+    ["401925951122756355","122756355",2,"18:13","607","Steal",35,42,"265",0,false,"Sebastian Akins Steal.",null,"5241913"],
+    ["401925951122756356","122756356",2,"18:07","572","LayUpShot",35,42,"265",2,false,"Ronnie Harrison misses layup",null,"5241435"],
+    ["401925951122756357","122756357",2,"18:03","586","Offensive Rebound",35,42,"265",0,false,"Jaylen Harrell Offensive Rebound.",null,"5144104"],
+    ["401925951122756358","122756358",2,"18:01","519","PersonalFoul",35,42,"265",0,false,"Foul on Mohamed Sankhe.",null,"5460886"],
+    ["401925951122756359","122756359",2,"18:01","598","Lost Ball Turnover",35,42,"265",0,false,"Mohamed Sankhe turnover",null,"5460886"],
+    ["401925951122756361","122756361",2,"17:48","572","LayUpShot",35,42,"2692",2,false,"Dylan Warlick misses layup",null,"5061579"],
+    ["401925951122756362","122756362",2,"17:48","618","Block Shot",35,42,"265",0,false,"Mohamed Sankhe Block.",null,"5460886"],
+    ["401925951122756363","122756363",2,"17:47","587","Defensive Rebound",35,42,"265",0,false,"Lazerek Houston Defensive Rebound.",null,"5460883"],
+    ["401925951122756364","122756364",2,"17:32","572","LayUpShot",35,42,"265",2,false,"Jaylen Harrell misses layup",null,"5144104"],
+    ["401925951122756365","122756365",2,"17:32","618","Block Shot",35,42,"2692",0,false,"Augustine Ekwe Block.",null,"5240272"],
+    ["401925951122756366","122756366",2,"17:28","587","Defensive Rebound",35,42,"2692",0,false,"Dylan Warlick Defensive Rebound.",null,"5061579"],
+    ["401925951122756367","122756367",2,"17:09","598","Lost Ball Turnover",35,42,"2692",0,false,"Chamberlain Burgess bad pass\nturnover",null,"5459817"],
+    ["401925951122756380","122756380",2,"16:54","519","PersonalFoul",35,42,"2692",0,false,"Foul on Gavin Lowe.",null,"5459819"],
+    ["401925951122756382","122756382",2,"16:54","584","Substitution",35,42,"2692",0,false,"Chamberlain Burgess subbing out for Weber State",null,"5459817"],
+    ["401925951122756383","122756383",2,"16:54","584","Substitution",35,42,"2692",0,false,"Mason Abittan subbing out for Weber State",null,"5239111"],
+    ["401925951122756384","122756384",2,"16:54","584","Substitution",35,42,"2692",0,false,"ArDarius Grayson subbing in for Weber State",null,"5313295"],
+    ["401925951122756385","122756385",2,"16:54","584","Substitution",35,42,"2692",0,false,"Aaron Powell subbing in for Weber State",null,"4873091"],
+    ["401925951122756386","122756386",2,"16:52","598","Lost Ball Turnover",35,42,"265",0,false,"Sebastian Akins bad pass\nturnover",null,"5241913"],
+    ["401925951122756387","122756387",2,"16:52","607","Steal",35,42,"2692",0,false,"Dylan Warlick Steal.",null,"5061579"],
+    ["401925951122756388","122756388",2,"16:46","558","JumpShot",35,42,"2692",3,false,"ArDarius Grayson misses 23-foot three point jumper",null,"5313295"],
+    ["401925951122756389","122756389",2,"16:42","587","Defensive Rebound",35,42,"265",0,false,"Sebastian Akins Defensive Rebound.",null,"5241913"],
+    ["401925951122756390","122756390",2,"16:37","572","LayUpShot",37,42,"265",2,true,"Sebastian Akins makes layup",null,"5241913"],
+    ["401925951122756391","122756391",2,"16:25","558","JumpShot",37,44,"2692",2,true,"Gavin Lowe makes 11-foot pullup jump shot",null,"5459819"],
+    ["401925951122756392","122756392",2,"16:08","558","JumpShot",37,44,"265",3,false,"Ronnie Harrison misses 25-foot three point jumper",null,"5241435"],
+    ["401925951122756393","122756393",2,"16:06","586","Offensive Rebound",37,44,"265",0,false,"Mohamed Sankhe Offensive Rebound.",null,"5460886"],
+    ["401925951122756394","122756394",2,"16:06","519","PersonalFoul",37,44,"2692",0,false,"Foul on Augustine Ekwe.","2026-12-09T20:15:06Z","5240272"]
+  ]
+}
