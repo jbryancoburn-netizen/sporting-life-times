@@ -305,3 +305,17 @@ body[data-page="women-team"] #desk .wbb-identity h1 {
  background:#e4eefb;border:1px solid #9fb4cf;color:#1e456e;
  font:800 9px/1.1 Inter,system-ui,sans-serif;white-space:nowrap;
 }
+
+/* Pin the live NET quadrant to the upper-right of each schedule scorebug.
+   Date/site/status may wrap independently; reserve the badge's space in TV. */
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair):has(> .sched-date-cell > .cbb-net-schedule-badge){
+ position:relative;
+}
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair) > .sched-date-cell > .cbb-net-schedule-badge{
+ position:absolute;inset-block-start:5px;inset-inline-end:7px;
+ z-index:1;margin:0;padding:1px 6px;
+ min-width:27px;box-sizing:border-box;justify-content:center;
+}
+#full-season-schedule.victorian-team-calendar .mbb-schedule-table > tbody > tr[data-game-site]:not([hidden]):has(> .sched-matchup-cell .team-game-sidepair):has(> .sched-date-cell > .cbb-net-schedule-badge) > .sched-network-cell{
+ padding-inline-end:34px!important;
+}
