@@ -7,6 +7,17 @@ const limits={
 };
 const venues=['home','neutral','away'];
 const memo=new Map();
+const easternDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',
+ year:'numeric',month:'2-digit',day:'2-digit'});
+function gameDay(value){
+ if(typeof value!=='string')return null;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+ if(!/T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(value))return null;
+ const date=new Date(value);
+ if(!Number.isFinite(date.getTime()))return null;
+ const parts=Object.fromEntries(easternDay.formatToParts(date).map(({type,value})=>[type,value]));
+ return parts.year+'-'+parts.month+'-'+parts.day;
+}
 const norm=name=>String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const schoolWords=name=>String(name||'').toLowerCase()
  .replace(/\bsaint\b/g,'st').replace(/\bstate\b/g,'st')
@@ -26,8 +37,9 @@ function quadrant(gender,rank,venue){
 }
 function build(gender,net,retro){
  const byTeam=new Map();
- const seen=new Set(); let gamesThrough=net?.as_of;
- if(net?.season!==season||net.source_url!==source(gender)||!Array.isArray(net.rankings)||!retro?.rankings)return {byTeam,asOf:null};
+ const seen=new Set(), seenIds=new Set();
+ const hasFinals=Array.isArray(retro?.events);
+ if(net?.season!==season||net.source_url!==source(gender)||!/^\d{4}-\d{2}-\d{2}$/.test(net.as_of)||!Array.isArray(net.rankings)||!Array.isArray(retro?.rankings))return {byTeam,asOf:null};
  const schoolNames=new Map(retro.rankings.map(team=>[String(team.team_id),team.team]));
  const teamsByRank=new Map();
  if(gender==='women'){
@@ -60,39 +72,44 @@ function build(gender,net,retro){
   const id=teamsByRank.get(row.rank);
   if(!id||!Number.isInteger(row.rank)||row.rank<1)continue;
   const official=Array.isArray(row.quadrants)&&row.quadrants.length===4&&row.quadrants.every(v=>/^\d+-\d+$/.test(v));
-  byTeam.set(id,{rank:row.rank,official,records:official?[...row.quadrants]:null,
-   counts:Array.from({length:4},()=>[0,0]),games:Array.from({length:4},()=>[]),classified:0,skipped:0});
+  byTeam.set(id,{rank:row.rank,officialRecords:official?[...row.quadrants]:null,
+   records:null,counts:Array.from({length:4},()=>[0,0]),games:Array.from({length:4},()=>[]),
+   through:null,classified:0,skipped:0});
  }
- for(const event of retro.events||[]){
-  if(!event.date)continue;
+ // Unscored fixtures never enter the season ledger. Its older men's rows omit
+ // status, while women's finals explicitly carry it.
+ for(const event of hasFinals?retro.events:[]){
+  const day=gameDay(event.date);
+  if(!day||day<'2026-11-01'||day>'2027-04-30'||(event.status&&event.status!=='final')||event.exhibition===true)continue;
   const homeId=String(event.home_id),awayId=String(event.away_id);
   const home=byTeam.get(homeId),away=byTeam.get(awayId);
-  const homeScore=event.home_score,awayScore=event.away_score;
-  if(homeScore==null||awayScore==null||!Number.isFinite(Number(homeScore))||
-     !Number.isFinite(Number(awayScore))||Number(homeScore)===Number(awayScore))continue;
-  const eventKey=[event.date.slice(0,10),homeId,awayId].join('|');
-  if(seen.has(eventKey))continue;
+  if(homeId===awayId||(!home&&!away))continue;
+  const homeScore=Number(event.home_score),awayScore=Number(event.away_score);
+  if(!Number.isInteger(homeScore)||!Number.isInteger(awayScore)||Math.min(homeScore,awayScore)<1||homeScore===awayScore)continue;
+  const eventKey=[day,...[homeId,awayId].sort()].join('|');
+  const id=event.id==null?'':String(event.id).replace(/^espn:/,'');
+  if(seen.has(eventKey)||(id&&seenIds.has(id)))continue;
   seen.add(eventKey);
-  const homeWin=Number(homeScore)>Number(awayScore);
+  if(id)seenIds.add(id);
+  const homeWin=homeScore>awayScore;
   for(const [team,opp,opponentId,venue,won,points,allowed] of [
    [home,away,awayId,'home',homeWin,homeScore,awayScore],
    [away,home,homeId,'away',!homeWin,awayScore,homeScore]
   ]){
    if(!team)continue;
-   const q=event.site_verified===true?quadrant(gender,opp?.rank,event.neutral===true?'neutral':venue):null;
+   const site=event.neutral===true?'neutral':venue;
+   const q=event.site_verified===true&&typeof event.neutral==='boolean'?quadrant(gender,opp?.rank,site):null;
    if(q===null){team.skipped++;continue;}
    team.counts[q-1][won?0:1]++;
-   if(event.date.slice(0,10)>net.as_of && team.official){
-    const pair=team.records[q-1].split('-').map(Number); pair[won?0:1]++;
-    team.records[q-1]=pair.join('-'); team.live=true;
-   }
-   if(event.date.slice(0,10)>gamesThrough)gamesThrough=event.date.slice(0,10);
-   team.games[q-1].push({name:schoolNames.get(opponentId),rank:opp.rank,venue:event.neutral?'neutral':venue,
-    date:event.date.slice(0,10),won,points,allowed});
+   if(!team.through||day>team.through)team.through=day;
+   team.games[q-1].push({name:schoolNames.get(opponentId),rank:opp.rank,venue:site,date:day,won,points,allowed});
    team.classified++;
   }
  }
- return {byTeam,asOf:net.as_of,gamesThrough};
+ for(const team of byTeam.values()){
+  if(hasFinals)team.records=team.counts.map(pair=>pair.join('-'));
+ }
+ return {byTeam,asOf:net.as_of};
 }
 function load(gender,retro){
  if(!memo.has(gender)){
@@ -151,28 +168,26 @@ function quadrantRecord(team,index,value){
    popup.append(list);
   }
  }
- const verified=team.counts[index].join('-');
- if(team.official&&team.records[index]!==verified)popup.append(node('p','The verified game list may be incomplete for this NCAA record.','cbb-net-note'));
  wrap.append(button,popup);
  return wrap;
 }
 function records(team,interactive=false){
  const group=node('div','','cbb-net-badges');
- const values=team.records||(team.classified?team.counts.map(pair=>pair.join('–')):[]);
+ group.classList.add('cbb-net-records');
+ const values=team.records||[];
  for(let i=0;i<4;i++)group.append(interactive?quadrantRecord(team,i,values[i]||'—'):
   node('span','Q'+(i+1)+' '+(values[i]||'—'),'cbb-net-q'+(i+1)));
  return group;
 }
 function detail(team){
- if(team.live)return 'Live quadrant records · NCAA baseline + verified finals';
- if(team.official)return 'NCAA quadrant records';
- if(team.classified)return 'Site calculation · '+team.classified+' verified games'+(team.skipped?' · '+team.skipped+' unclassified':'');
- return 'Quadrant records unavailable';
+ if(!team.records)return 'Local quadrant records unavailable';
+ return 'Local quadrant records · '+team.classified+' classified finals'+
+  (team.skipped?' · '+team.skipped+' unclassified':'');
 }
 function rules(gender){
  const details=node('details','','cbb-net-rules');
  details.append(node('summary','NET rules and quadrant cutoffs'));
- details.append(node('p','The NCAA Evaluation Tool uses game results and adjusted efficiency. A game’s quadrant uses the opponent’s current NET rank and whether your team played at home, at a neutral site, or away. Quadrants can change as ranks move. Non-Division I games have no NET quadrant.'));
+ details.append(node('p','The NCAA Evaluation Tool uses game results and adjusted efficiency. A game’s quadrant uses the opponent’s current NET rank and whether your team played at home, at a neutral site, or away. Quadrants can change as ranks move. Local records use classified Division I finals with verified venues. The NCAA publishes official ranks and its own records on its release schedule.'));
  const table=node('table');
  const head=table.createTHead().insertRow();
  for(const label of ['Quadrant','Home','Neutral','Away'])head.append(node('th',label));
@@ -199,7 +214,17 @@ async function render(gender,retro,root=document){
   host.dataset.netRendered='true';
   const team=snapshot.byTeam.get(host.dataset.netResume);
   if(!team){if(host.dataset.netResume)host.append(node('small','NET not available','cbb-net-note'));continue;}
-  host.append(badges(gender,team),records(team,host.id==='team-net-resume'),node('small',detail(team)+(' · NET through '+snapshot.asOf)+(team.live?' · finals through '+snapshot.gamesThrough:''),'cbb-net-note'));
+  const isTeamPage=host.id==='team-net-resume';
+  const current=records(team,isTeamPage);
+  current.setAttribute('aria-label','Locally calculated quadrant records');
+  current.title=detail(team)+' · NET through '+snapshot.asOf+(team.through?' · finals through '+team.through:'');
+  host.append(badges(gender,team),current,node('small',detail(team)+(' · NET through '+snapshot.asOf)+(team.through?' · finals through '+team.through:''),'cbb-net-note'));
+  if(isTeamPage&&team.officialRecords){
+   const official=node('details','','cbb-net-rules');
+   official.append(node('summary','NCAA-published quadrant records · through '+snapshot.asOf),
+    records({records:team.officialRecords}));
+   host.append(official);
+  }
  }
 }
 function monitorScheduleQuadrants(gender,snapshot){

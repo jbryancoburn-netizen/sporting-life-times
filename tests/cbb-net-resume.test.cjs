@@ -1,0 +1,122 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.join(__dirname, '..');
+const browser = {window:{},document:{readyState:'loading',addEventListener(){}}};
+for(const file of ['cbb-conference-standings.js','cbb-net-resume.js']){
+  vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),browser);
+}
+const {build,quadrant} = browser.window.SLTCBBNet;
+const snapshot = gender => require(path.join(root,'data','ncaa-net-'+gender+'-2026-27.json'));
+const ledger = prefix => require(path.join(root,'data',prefix+'-2026-27-retro-primary.json'));
+
+for(const [gender,prefix,fixture] of [
+  ['men','ncaam','espn:401921883'],
+  ['women','ncaaw','401918811']
+]){
+  test(gender+' counts the real final even when its date is covered by official NET',()=>{
+    const net = snapshot(gender);
+    const retro = ledger(prefix);
+    const game = retro.events.find(event=>event.id===fixture);
+    assert.ok(game);
+    // Simulate delayed ingestion after the official through-games date advances.
+    const edition = {...net,as_of:'2026-12-10'};
+    const before = build(gender,edition,{...retro,events:retro.events.filter(event=>event!==game)});
+    const after = build(gender,edition,retro);
+    assert.equal(after.byTeam.size,net.rankings.length);
+    for(const [id,opp,venue,won] of [
+      [game.home_id,game.away_id,'home',game.home_score>game.away_score],
+      [game.away_id,game.home_id,'away',game.away_score>game.home_score]
+    ]){
+      const team = after.byTeam.get(id);
+      const q = quadrant(gender,after.byTeam.get(opp).rank,venue)-1;
+      const record = before.byTeam.get(id).records[q].split('-').map(Number);
+      record[won?0:1]++;
+      assert.equal(team.records[q],record.join('-'));
+      assert.deepEqual(Array.from(team.officialRecords),net.rankings.find(row=>row.rank===team.rank).quadrants);
+    }
+  });
+}
+
+test('a NET refresh moves a completed neutral game and leaves the NCAA totals intact',()=>{
+  const net = snapshot('men');
+  const retro = ledger('ncaam');
+  const game = retro.events.find(event=>event.id==='espn:401906764');
+  assert.equal(game.neutral,true);
+  const initial = build('men',net,{...retro,events:[game]});
+  const initialRank = initial.byTeam.get(game.away_id).rank;
+  const swapRank = initialRank<=50 ? 51 : 50;
+  const next = {...net,rankings:net.rankings.map(row=>({...row,
+    rank:row.rank===initialRank?swapRank:row.rank===swapRank?initialRank:row.rank}))};
+  const updated = build('men',next,{...retro,events:[game]});
+  const team = initial.byTeam.get(game.home_id);
+  const refreshed = updated.byTeam.get(game.home_id);
+  assert.notEqual(team.records.join(),refreshed.records.join());
+  assert.equal(refreshed.records[quadrant('men',swapRank,'neutral')-1],'1-0');
+  assert.deepEqual(refreshed.officialRecords,team.officialRecords);
+});
+
+test('deduplicates finals and skips live, unranked and unverified opponents',()=>{
+  const net = snapshot('women');
+  const retro = ledger('ncaaw');
+  const game = retro.events.find(event=>event.id==='401918811');
+  const {byTeam} = build('women',net,{...retro,events:[
+    game,{...game,id:'espn:'+game.id,date:'2026-12-10T00:00Z'},
+    {...game,id:'duplicate',date:'2026-12-10T00:00Z',home_id:game.away_id,away_id:game.home_id},
+    {...game,id:'live',date:'2026-12-11',status:'in'},
+    {...game,id:'no-site',date:'2026-12-12',site_verified:false},
+    {...game,id:'outside',date:'2026-12-13',away_id:'999999'}
+  ]});
+  const team = byTeam.get(game.home_id);
+  assert.equal(team.classified,1);
+  assert.equal(team.skipped,2);
+  assert.equal(team.through,'2026-12-09');
+});
+
+test('matches every NCAA quadrant boundary for both editions and all sites',()=>{
+  const limits = {
+    men:{home:[30,75,160],neutral:[50,100,200],away:[75,135,240]},
+    women:{home:[25,55,90],neutral:[35,65,105],away:[45,80,130]}
+  };
+  for(const [gender,sites] of Object.entries(limits)){
+    for(const [site,cuts] of Object.entries(sites)){
+      cuts.forEach((rank,index)=>{
+        assert.equal(quadrant(gender,rank,site),index+1);
+        assert.equal(quadrant(gender,rank+1,site),index+2);
+      });
+    }
+  }
+});
+
+test('renders each quadrant and its record in a single no-wrap badge',async()=>{
+  class Element {
+    constructor(tag){
+      this.tag=tag;
+      this.dataset={};
+      this.children=[];
+      this.classList={add:name=>{this.className+=' '+name;}};
+    }
+    append(...elements){this.children.push(...elements);}
+    setAttribute(){}
+  }
+  browser.document.createElement=tag=>new Element(tag);
+  const net=snapshot('men');
+  const retro=ledger('ncaam');
+  browser.fetch=async()=>({ok:true,json:async()=>net});
+  const host=new Element('div');
+  host.dataset.netResume='ncaa:609554';
+  await browser.window.SLTCBBNet.render('men',retro,{querySelectorAll:()=>[host]});
+  const group=host.children.find(el=>el.className?.includes('cbb-net-records'));
+  assert.equal(group.children.length,4);
+  group.children.forEach((badge,index)=>{
+    assert.match(badge.textContent,new RegExp('^Q'+(index+1)+' \\d+-\\d+$'));
+  });
+  const css=fs.readFileSync(path.join(root,'cbb-net-resume.css'),'utf8');
+  assert.match(css,/\.cbb-net-records\{[^}]*flex-wrap:nowrap;white-space:nowrap/);
+  assert.match(css,/\.cbb-net-record button\{white-space:nowrap\}/);
+  const ranking=fs.readFileSync(path.join(root,'ncaam-rankings.html'),'utf8');
+  assert.match(ranking,/\.cbb-net-badges\.cbb-net-records\{flex-wrap:nowrap\}/);
+});

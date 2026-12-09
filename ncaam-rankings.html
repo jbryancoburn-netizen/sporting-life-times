@@ -19,11 +19,12 @@
 }
 .poll-wl strong { font-size:16px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 </style>
-<link rel="stylesheet" href="cbb-net-resume.css?v=20261207"><script src="cbb-conference-standings.js?v=net-identity-20261207"></script><script src="cbb-net-resume.js?v=women-net-identity-20261208"></script>
+<link rel="stylesheet" href="cbb-net-resume.css?v=verified-finals-20261209"><script src="cbb-conference-standings.js?v=net-identity-20261207"></script><script src="cbb-net-resume.js?v=verified-finals-20261209"></script>
 <style>
 /* Use the whole card width for NET, not the school-name column beside W–L. */
 #rank-content .rank-scoreline [data-net-resume]{grid-area:net;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;min-width:0}
 #rank-content [data-net-resume] .cbb-net-badges{display:flex;flex-wrap:wrap;gap:2px;margin:0;font:700 clamp(9px,2.5vw,11px)/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#rank-content [data-net-resume] .cbb-net-badges.cbb-net-records{flex-wrap:nowrap}
 #rank-content [data-net-resume] .cbb-net-badges :is(span,strong){white-space:nowrap;padding:2px clamp(1px,.5vw,4px)}
 #rank-content [data-net-resume] .cbb-net-badges small,#rank-content [data-net-resume] > .cbb-net-note{display:none}
 .rank-team-colors #rank-content .rank-table tbody tr.rank-scoreline td.rank-explanation:has(>[data-net-resume]){
@@ -344,7 +345,7 @@ if(k==='retro'&&metrics.length){
 if(k==='retro'&&window.SLTCBBNet){
  const rulesHost=document.createElement('section');
  rulesHost.className='cbb-net-panel';
- rulesHost.append(window.SLTCBBNet.rules(gender));
+ rulesHost.append('Quadrant records are calculated locally from classified Division I finals using the latest published NCAA NET ranks.',window.SLTCBBNet.rules(gender));
  rankContent.before(rulesHost);
  void window.SLTCBBNet.render(gender,overall);
 }
