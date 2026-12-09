@@ -654,7 +654,7 @@ function renderTeam(d){
  el.innerHTML='<header class="d2td-hero" style="--d2td-team:'+color(t.primary)+';--d2td-accent:'+color(t.secondary)+'">'+
    (art?'<img class="d2td-watermark" src="'+art+'" alt="" aria-hidden="true" onerror="this.hidden=true">':'')+
    '<div class="d2td-hero-identity">'+logo(t)+'<div><p class="d2td-kicker">Division II · '+esc(edition)+' Team Desk</p><h1>'+name(t)+'</h1>'+
-   '<p class="d2td-hero-meta">'+[conf,t.team_location?.city&&t.team_location?.state?esc(t.team_location.city+', '+t.team_location.state):t.city?esc(t.city):'',t.season_home_venue?.venue?esc('Home: '+t.season_home_venue.venue):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
+   '<p class="d2td-hero-meta">'+[conf,t.team_location?.city&&t.team_location?.state?esc(t.team_location.city+', '+t.team_location.state):t.city?esc(t.city):'',t.season_home_venues?.length?esc('Home courts: '+t.season_home_venues.map(v=>v.venue).join(' / ')):t.season_home_venue?.venue?esc('Home: '+t.season_home_venue.venue):'','2026–27'].filter(Boolean).join('<span aria-hidden="true">·</span>')+'</p></div></div>'+
    '<dl class="d2td-hero-stats'+(t.efficiency?' d2td-hero-stats--rated':'')+'">'+facts('DII record',schoolRecord)+facts('Overall (verified)',overallRecord)+
      facts('Conference',leagueRecord.length?leagueWins+'–'+(leagueRecord.length-leagueWins):'—')+
      facts('RETRO',rank?t.elo.toFixed(1):'—',rank?'<small>#'+rank+' in Division II</small>':'')+
