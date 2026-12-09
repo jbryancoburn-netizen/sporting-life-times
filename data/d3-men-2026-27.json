@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T19:02:38.950Z",
+  "as_of": "2026-12-09T19:05:01.453Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -18,15 +18,15 @@
     "valid_fixtures": 2529,
     "eligible_finals": 1183,
     "duplicate_scorecards_collapsed": 524,
-    "competing_same_day_results": 2,
+    "competing_same_day_results": 1,
     "scoreboard_identity_review_required": 0,
-    "neutral_site_scorecard_disputes_resolved": 2,
+    "neutral_site_scorecard_disputes_resolved": 1,
     "historical_neutral_scorecard_disputes_resolved": 0,
     "scanned_days": 16,
     "failed_days": [],
     "historical_scoreboard_replays": [],
     "reconciled_scoreboard_aliases": 319,
-    "unreferenced_alias_rows_removed": 18,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -73896,6 +73896,30 @@
               "source_id": "trinity-ct",
               "source_slug": "trinity-ct",
               "ncaa_org_id": 713,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
+        },
+        {
+          "id": "men-6672371",
+          "date": "2026-12-08",
+          "away": "trinity-college-connecticut",
+          "home": "university-of-hartford",
+          "away_score": 82,
+          "home_score": 48,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6672371",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "trinity-ct",
+              "source_slug": "trinity-ct",
+              "ncaa_org_id": 713,
+              "source_url": "https://www.ncaa.com/json/schools"
+            },
+            "home": {
+              "source_id": "hartford",
+              "source_slug": "hartford",
+              "ncaa_org_id": 272,
               "source_url": "https://www.ncaa.com/json/schools"
             }
           }

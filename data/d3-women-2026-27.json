@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T19:02:50.601Z",
+  "as_of": "2026-12-09T19:05:12.795Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2495,
     "valid_fixtures": 2494,
-    "eligible_finals": 1219,
+    "eligible_finals": 1220,
     "duplicate_scorecards_collapsed": 532,
-    "competing_same_day_results": 13,
+    "competing_same_day_results": 11,
     "scoreboard_identity_review_required": 0,
-    "neutral_site_scorecard_disputes_resolved": 13,
+    "neutral_site_scorecard_disputes_resolved": 11,
     "historical_neutral_scorecard_disputes_resolved": 0,
     "scanned_days": 19,
     "failed_days": [],
@@ -39,7 +39,7 @@
       }
     ],
     "reconciled_scoreboard_aliases": 329,
-    "unreferenced_alias_rows_removed": 24,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -1526,7 +1526,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1506.4,
+      "elo": 1506.8,
       "w": 5,
       "l": 5,
       "games_rated": 10,
@@ -2420,7 +2420,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1553.2,
+      "elo": 1552.7,
       "w": 6,
       "l": 1,
       "games_rated": 7,
@@ -2440,10 +2440,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1500.9,
+      "elo": 1487.7,
       "w": 3,
-      "l": 3,
-      "games_rated": 6,
+      "l": 4,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2787,7 +2787,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1522.1,
+      "elo": 1522.5,
       "w": 5,
       "l": 3,
       "games_rated": 8
@@ -4071,10 +4071,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1504.2,
-      "w": 3,
+      "elo": 1517.4,
+      "w": 4,
       "l": 3,
-      "games_rated": 6,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4345,7 +4345,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1468.9,
+      "elo": 1468.8,
       "w": 1,
       "l": 4,
       "games_rated": 5,
@@ -9407,7 +9407,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1566.9,
+      "elo": 1566.4,
       "w": 5,
       "l": 0,
       "games_rated": 5,
@@ -55676,11 +55676,11 @@
       "away_score": 58,
       "home_score": 56,
       "start_time": "2:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6661028",
+      "source_url": "https://www.iwusports.com/sports/womens-basketball/stats/2026-27/depauw/boxscore/20305",
       "source_provider": "NCAA scoreboard mirror",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "ill-wesleyan",
@@ -55689,8 +55689,50 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "result_disputed": true,
-      "result_dispute_kind": "independent"
+      "result_disputed": false,
+      "venue": "Neal Fieldhouse",
+      "venue_location": "Greencastle, IN",
+      "official_result_sources": [
+        "https://depauwtigers.com/facilities/neal-fieldhouse/8",
+        "https://depauwtigers.com/news/2026/11/28/womens-basketball-depauw-falls-to-illinois-wesleyan-in-midwest-challenge-opening-game.aspx",
+        "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://fs.ncaa.org/Docs/stats/ForSIDs/Policies.pdf#page=9",
+        "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.iwusports.com/sports/womens-basketball/stats/2026-27/depauw/boxscore/20305"
+      ],
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Both schools agree on the score and Neal Fieldhouse. DePauw explicitly says Illinois Wesleyan visited and lists Home; its official facility listing confirms normal campus basketball arena. NCAA statistics policy says regular home sites count as home even in a tournament, regardless of the opposing side labeling the event neutral.",
+      "result_verified_at": "2026-12-09",
+      "result_source_game_ids": [
+        "women-6661028"
+      ],
+      "result_source_urls": [
+        "https://www.iwusports.com/sports/womens-basketball/stats/2026-27/depauw/boxscore/20305",
+        "https://www.ncaa.com/game/6661028"
+      ],
+      "superseded_results": [
+        {
+          "id": "women-6661028",
+          "date": "2026-11-28",
+          "away": "illinois-wesleyan-university",
+          "home": "depauw-university",
+          "away_score": 58,
+          "home_score": 56,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6661028",
+          "scoreboard_team_aliases": {
+            "away": {
+              "source_id": "ill-wesleyan",
+              "source_slug": "ill-wesleyan",
+              "ncaa_org_id": 300,
+              "source_url": "https://www.ncaa.com/json/schools"
+            }
+          }
+        }
+      ],
+      "pregame_elo_home": 1501.8,
+      "pregame_elo_away": 1504.4,
+      "pred_home_pct": 58.9
     },
     {
       "id": "women-6661896",
@@ -57371,9 +57413,9 @@
       "network": "",
       "neutral": false,
       "elo_eligible": true,
-      "pregame_elo_home": 1501.8,
+      "pregame_elo_home": 1487.7,
       "pregame_elo_away": 1542.4,
-      "pred_home_pct": 53.5,
+      "pred_home_pct": 51.5,
       "venue": "Neal Fieldhouse",
       "venue_location": "Greencastle, Ind.",
       "venue_source_urls": [
@@ -59795,9 +59837,9 @@
         "https://elmhurstbluejays.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.iwusports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1504.4,
+      "pregame_elo_home": 1518.5,
       "pregame_elo_away": 1517.6,
-      "pred_home_pct": 57.4
+      "pred_home_pct": 59.4
     },
     {
       "id": "women-6661469",
@@ -63801,9 +63843,9 @@
       "network": "",
       "neutral": false,
       "elo_eligible": true,
-      "pregame_elo_home": 1489,
+      "pregame_elo_home": 1475.3,
       "pregame_elo_away": 1551.5,
-      "pred_home_pct": 50.4,
+      "pred_home_pct": 48.4,
       "venue": "Neal Fieldhouse",
       "venue_location": "Greencastle, Ind.",
       "venue_source_urls": [
@@ -68411,8 +68453,8 @@
         "https://www.gopios.com/sports/womens-basketball/schedule?grid=true"
       ],
       "pregame_elo_home": 1496,
-      "pregame_elo_away": 1514.6,
-      "pred_home_pct": 56.6
+      "pregame_elo_away": 1528.3,
+      "pred_home_pct": 54.7
     },
     {
       "id": "women-6668019",
@@ -69868,8 +69910,8 @@
         "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "pregame_elo_home": 1521.4,
-      "pregame_elo_away": 1539.6,
-      "pred_home_pct": 56.7
+      "pregame_elo_away": 1539.1,
+      "pred_home_pct": 56.8
     },
     {
       "id": "women-6669893",
@@ -70435,8 +70477,8 @@
       "neutral": false,
       "elo_eligible": true,
       "pregame_elo_home": 1520.9,
-      "pregame_elo_away": 1507.4,
-      "pred_home_pct": 61.1,
+      "pregame_elo_away": 1507.9,
+      "pred_home_pct": 61,
       "venue": "Carlson Gymnasium",
       "venue_location": "Chicago, IL",
       "venue_source_urls": [
@@ -73315,8 +73357,8 @@
       "neutral": false,
       "elo_eligible": true,
       "pregame_elo_home": 1480.5,
-      "pregame_elo_away": 1555.2,
-      "pred_home_pct": 48.6,
+      "pregame_elo_away": 1554.7,
+      "pred_home_pct": 48.7,
       "venue": "Anderson Athletic Center",
       "venue_location": "Kalamazoo, MI",
       "venue_source_urls": [
