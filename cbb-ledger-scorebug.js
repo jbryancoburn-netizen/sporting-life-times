@@ -796,7 +796,9 @@
    const power=g.showThreeRetroRanks?x.retroSnapshot:null;
    const powerRank=Number.isInteger(power?.rank)&&power.rank>0?(power.tied?'T-':'#')+power.rank:'—';
    const powerValue=typeof power?.elo==='number'&&Number.isFinite(power.elo)?power.elo.toFixed(1):'—';
-   const context=g.showThreeRetroRanks?'':[x.record||'0–0',retro+daily].join(' · ');
+   const affiliation=x.affiliation;
+   const affiliationBadge=affiliation?.label?'<span class="ledger26-affiliation" title="'+esc(affiliation.explanation||affiliation.label)+'">'+esc(affiliation.label)+'</span>':'';
+   const context=g.showThreeRetroRanks?'':[x.record||'0–0',affiliation?.label||retro+daily].join(' · ');
    const eff=x.efficiency;
    const efficiencyStat=(label,rank,value,kind)=>{
      const ranked=Number.isInteger(rank)&&rank>0;
@@ -810,12 +812,12 @@
    const def=canShow(eff?.defenseRank,eff?.adjD)?efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def'):'';
    const d2=x.divisionRetro;
    const divisionRating=Number.isFinite(d2?.elo)&&Number.isInteger(d2?.rank)&&d2.rank>0;
-   const metrics=divisionRating?
+   const metrics=affiliationBadge+(divisionRating?
     '<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(d2.rank)+
     ' aria-label="Division II RETRO rank '+d2.rank+' rating '+d2.elo.toFixed(1)+'">'+
     '<span class="ledger26-eff-label">DII RETRO</span><b>#'+d2.rank+'</b>'+
-    '<span class="ledger26-eff-value">'+d2.elo.toFixed(1)+'</span></span>':overallBadge+off+def;
-   const efficiency=(eff||g.showThreeRetroRanks)&&metrics?'<span class="ledger26-efficiency" role="group" aria-label="'+
+    '<span class="ledger26-eff-value">'+d2.elo.toFixed(1)+'</span></span>':overallBadge+off+def);
+   const efficiency=(eff||g.showThreeRetroRanks||divisionRating)&&metrics?'<span class="ledger26-efficiency" role="group" aria-label="'+
      (divisionRating?'Published Division II RETRO rating':g.omitUnavailableRatings?'Published RETRO ratings':'Current RETRO overall, offensive and defensive national rankings')+'">'+metrics+'</span>':'';
    const finalDelta=g.showThreeRetroRanks&&phase==='final'&&(g.leanLedger||!g.showRetroDesk&&g.compactFinal)&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,(g.leanLedger?'Day ':'Daily RETRO ')+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1)+(g.leanLedger?' <span aria-hidden="true">›</span>':''),'ledger26-rating-delta'):'';
 
