@@ -37,7 +37,7 @@ def official_game_box(url, gender):
         "wbb", "wbball", "wbasket", "basketball-women"}
     if url.hostname == "www.ncaa.com":
         return bool(re.fullmatch(r"/game/[0-9]+", url.path))
-    if ("/sports/" + sport + "/stats/2026-27/" in url.path and
+    if (re.search(r"/sports/" + sport + r"/stats/2026-(?:20)?27/", url.path) and
             re.search(r"/boxscore/[^/]+$", url.path)):
         return True
     if url.path.endswith("/boxscore.aspx"):
@@ -99,6 +99,15 @@ def exact(game, row, gender):
                             and dated_schedule(secure_url(row.get("school_schedule_url")),gender))
         if not (dated_schedule(url, gender) or college_calendar):
             return None
+    elif kind == "official_utd_calendar_event":
+        if (not url or url.hostname != "calendar.utdallas.edu" or
+                not re.fullmatch(r"/event/comet-womensmens-basketball-[0-9]+",url.path) or
+                row.get("source_school") != "university-of-texas-at-dallas" or
+                row.get("source_role") != "home" or
+                row.get("date_as_posted") != game["date"] or
+                row.get("facility_verification_url") != "https://utdcomets.com/sports/2025/7/14/utd-activity-center.aspx" or
+                arena != "UTD Activity Center (Main Gym)" or city != "Richardson, TX"):
+            return None
     elif kind == "official_ticket_event":
         schedule=secure_url(row.get("school_schedule_url"))
         if (not url or url.hostname!="events.hometownticketing.com"
@@ -121,11 +130,12 @@ def exact(game, row, gender):
         return None
     return {"broadcast_event": "Dated broadcast event; facility independently verified",
             "official_ticket_event": "Named venue on dated school ticket listing",
-            "official_dated_schedule": "Named venue on exact official school fixture"}[kind]
+            "official_dated_schedule": "Named venue on exact official school fixture",
+            "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar"}[kind]
 
 
 def apply_verified_venue_batch(gender, games, evidence):
-    """Fill only a vacant, unique fixture; never change result, time or home-court."""
+    """Fill only a vacant unique fixture or supersede an explicitly reviewed bad venue."""
     applied = Counter()
     if evidence.get("season") != "2026-27":
         return {}
@@ -144,7 +154,20 @@ def apply_verified_venue_batch(gender, games, evidence):
         if not method:
             applied["rejected"] += 1
             continue
-        if place(game.get("venue")):
+        current = place(game.get("venue"))
+        replace = place(row.get("replace_venue"))
+        if "replace_venue" in row:
+            corroboration = secure_url(row.get("corroborating_source_url"))
+            primary = secure_url(row.get("source_url"))
+            if (row["kind"] != "official_final_box" or not replace or not primary or
+                    not corroboration or corroboration.hostname == primary.hostname or
+                    not official_game_box(corroboration, gender) or replace == place(row["venue"])):
+                applied["rejected"] += 1
+                continue
+            if current and current.casefold() not in {replace.casefold(), place(row["venue"]).casefold()}:
+                applied["changed_since_review"] += 1
+                continue
+        if current and (not replace or current.casefold() == place(row["venue"]).casefold()):
             applied["already_named"] += 1
             continue
         game.update(venue=place(row["venue"]), venue_city=place(row["venue_city"]),
@@ -152,6 +175,10 @@ def apply_verified_venue_batch(gender, games, evidence):
         proof = row.get("facility_verification_url")
         if proof:
             game["venue_facility_source_url"] = proof
+        if replace:
+            game["venue_corroboration_url"] = row["corroborating_source_url"]
+            if current:
+                game["prior_venue_as_reported"] = current
         applied[row["kind"]] += 1
     return dict(applied)
 

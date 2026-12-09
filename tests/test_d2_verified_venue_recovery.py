@@ -41,6 +41,35 @@ class VenueEvidenceTest(unittest.TestCase):
         self.assertEqual(self.apply(dict(self.game,venue="Different confirmed site")),{"already_named":1})
         self.assertEqual(self.apply(dict(self.game,neutral=True)),{"rejected":1})
 
+    def test_reviewed_replacement_requires_exact_prior_value_and_two_box_hosts(self):
+        self.row.update(replace_venue="Pioneer Field · St. Louis, MO",
+                        source_url="https://sample.edu/sports/mens-basketball/stats/2026-2027/team/boxscore/123")
+        old = dict(self.game, venue=self.row["replace_venue"], elo_eligible=True)
+        self.assertEqual(self.apply(dict(old)), {"rejected": 1})
+        self.row["corroborating_source_url"] = "https://sample.edu/boxscore.aspx?id=123&path=mbball"
+        self.assertEqual(self.apply(dict(old)), {"rejected": 1})
+        self.row["corroborating_source_url"] = "https://opponent.edu/boxscore.aspx?id=456&path=mbball"
+        self.assertEqual(self.apply(dict(old, venue="Different gym")), {"changed_since_review": 1})
+        self.assertEqual(self.apply(dict(old, away_score=88)), {"rejected": 1})
+        self.assertEqual(self.apply(old), {"official_final_box": 1})
+        self.assertEqual(old["venue"], self.row["venue"])
+        self.assertEqual(old["prior_venue_as_reported"], self.row["replace_venue"])
+        self.assertTrue(old["elo_eligible"])
+        self.assertEqual(self.apply(old), {"already_named": 1})
+
+    def test_ut_dallas_calendar_requires_exact_home_date_and_authoritative_facility(self):
+        self.game.update(home="university-of-texas-at-dallas", status="scheduled")
+        self.row.update(home=self.game["home"], kind="official_utd_calendar_event",
+                        source_role="home", source_school=self.game["home"],
+                        date_as_posted=self.game["date"], venue="UTD Activity Center (Main Gym) · Richardson, TX",
+                        venue_city="Richardson, TX",
+                        source_url="https://calendar.utdallas.edu/event/comet-womensmens-basketball-2149",
+                        facility_verification_url="https://utdcomets.com/sports/2025/7/14/utd-activity-center.aspx")
+        self.assertEqual(self.apply(dict(self.game)), {"official_utd_calendar_event": 1})
+        self.assertEqual(self.apply(dict(self.game, neutral=True)), {"rejected": 1})
+        self.row["date_as_posted"] = "2026-11-04"
+        self.assertEqual(self.apply(dict(self.game)), {"rejected": 1})
+
     def test_wrong_opponent_requires_exact_final_with_independent_evidence(self):
         review={**self.game,"actual_home":"missouri-state-d1",
                 "evidence":["https://missouristatebears.com/game-center/8039",
