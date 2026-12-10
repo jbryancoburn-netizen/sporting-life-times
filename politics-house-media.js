@@ -60,6 +60,7 @@ function app(host,data){
    add(member,a,(mode==='district'?el('span','Past officeholder'):null));add(item,member);
   }
   add(item,meta,title,date,scheduled?el('span',' · '+localTime(r)+(r.time_basis==='program'?' (program start)':'') ,'onair-time'):null);
+  if(r.source_headline&&r.source_headline!==r.program)add(item,el('p',r.source_headline,'onair-original-headline'));
   if(scheduled){
    add(links,link('Booking announcement ↗',r.url),link('Where to watch or listen ↗',r.watch_url));
   }else{
@@ -71,7 +72,7 @@ function app(host,data){
  function draw(){
   const query=String(search?.value||'').toLowerCase().trim();
   const filtered=baseRows.filter(r=>(!medium.value||medium.value===r.format)&&(!reach.value||reach.value===r.scope)&&
-   (!query||[r.name,r.district,r.program,r.outlet].join(' ').toLowerCase().includes(query)));
+   (!query||[r.name,r.district,r.program,r.outlet,r.source_headline||''].join(' ').toLowerCase().includes(query)));
   const {archive:all,coming:next}=groups(baseRows);
   const {archive:past,coming:future}=groups(filtered);
   tally.replaceChildren();
@@ -95,6 +96,16 @@ function app(host,data){
  const audit=host.querySelector('[data-media-audit]');
  const auditText=el('p','Only named guests, interviews and attributable segments are indexed. Mentions, campaign ads and floor footage are not guest appearances. A posting date is labeled when the airtime is unavailable.');
  add(audit,auditText);
+ if(mode==='district'&&roster?.bioguide){
+  const dossier=el('a','Open this member’s full dossier ↗');
+  dossier.href='politics-members.html?member='+encodeURIComponent(roster.bioguide);
+  add(audit,add(el('p'),dossier));
+ }
+ const coverage=Object.entries(data.collector_health||{}).filter(([key])=>key!=='clerk');
+ if(coverage.length){
+  const healthy=coverage.filter(([,state])=>state==='checked').length;
+  add(audit,el('p',healthy+' of '+coverage.length+' automated source endpoints were reached on the latest run. This is not a census of local stations.'));
+ }
  if(data.roster_verified)add(audit,el('p','House Clerk roster checked '+displayed(data.roster_verified)+'.'));
  if(data.booking_checked||data.automated_booking_checked){
   const last=[data.booking_checked,data.automated_booking_checked].filter(Boolean).sort().at(-1);

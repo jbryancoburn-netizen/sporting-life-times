@@ -1,174 +1,235 @@
 #!/usr/bin/env python3
-"""Source-checked, free congressional district news refresh (all 435, batched).
+"""Refresh 435 district news desks using first-party RSS plus targeted discovery.
 
-Do not invent local reporting: accept only an explicit district reference or
-a named 2026 ballot candidate in a politics/House context. Do not infer a
-district merely from a newspaper's state or a city in its title. Original
-publisher title, named source, publication date and discovery feed URL are
-retained; linked publishers own the articles.
-
-The existing IA-01 desk/polls/roll calls are NOT edited by this job.
+No article bodies; keep publisher headlines, dates, source links and the exact
+district/roster evidence. A general state story or a name mention in the body
+is not enough to put an article on a district's desk.
 """
 from __future__ import annotations
+
 import concurrent.futures
 import datetime as dt
-import email.utils
+from email.utils import parsedate_to_datetime
 import json
 import os
-import pathlib
+from pathlib import Path
 import re
-import sys
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
-ROOT=pathlib.Path(__file__).resolve().parent.parent
+
+from politics_district_sources import FEEDS, LOW_SIGNAL, SOURCE_BLOCK, exact_title_members, feed_items, identity_index, member_aliases, scalar, source_scope, textkey
+
+ROOT=Path(__file__).resolve().parent.parent
 ATLAS=ROOT/"politics-house-atlas.json"
+ROSTER=ROOT/"data/politics-house-media.json"
 OUT=ROOT/"data/politics-district-news.json"
 BASE="https://news.google.com/rss/search?"
-HEADERS={"User-Agent":"SportingLifeTimes-DistrictDesk/1.1 (source-linked headlines; no scraping; no paid APIs)"}
 BATCH=int(os.environ.get("DISTRICT_NEWS_BATCH","75"))
 MAX_ARTICLES=12
 MAX_AGE=dt.timedelta(days=35)
 NOW=dt.datetime.now(dt.timezone.utc)
-POLITICS=re.compile(r"\b(congress|congressional|house|representative|rep\.?|election|campaign|ballot|legislat|district|vote|voting|democrat|republican|politic|primary)\b",re.I)
-DIGIT_ORD={1:"st",2:"nd",3:"rd"}
-def ordinal(n:int)->str:
-    return str(n)+("th" if n%100 in (11,12,13) else DIGIT_ORD.get(n%10,"th"))
-def pull(url:str)->bytes:
-    req=urllib.request.Request(url,headers=HEADERS)
-    with urllib.request.urlopen(req,timeout=18) as f:return f.read(1_500_000)
-def published(raw):
-    try:
-        t=email.utils.parsedate_to_datetime(raw)
-        return t.replace(tzinfo=dt.timezone.utc) if t.tzinfo is None else t.astimezone(dt.timezone.utc)
-    except (ValueError,TypeError,IndexError):return None
-def clean_title(title,publisher):
-    title=title.strip()
-    suffix=" - "+publisher
-    return title[:-len(suffix)].strip() if title.lower().endswith(suffix.lower()) else title
-def candidates(row):
+POLITICS=re.compile(r"\b(?:congress(?:ional)?|house|representative|rep\.?|election|campaign|ballot|legislat[a-z]*|district|vote|voting|democrat[a-z]*|republican[a-z]*|politic[a-z]*|primary)\b",re.I)
+ORD={1:"st",2:"nd",3:"rd"}
+
+def ordinal(n):
+    return str(n)+("th" if n%100 in (11,12,13) else ORD.get(n%10,"th"))
+
+def pull(url):
+    req=Request(url,headers={"User-Agent":"Political Life & Times district desk (public source-linked RSS)","Accept":"application/rss+xml, application/xml, text/xml, */*"})
+    with urlopen(req,timeout=15) as f:
+        raw=f.read(4_000_001)
+        if len(raw)>4_000_000: raise ValueError("Feed exceeds bound")
+        return raw
+
+def iso(when):
+    return when.isoformat(timespec="seconds").replace("+00:00","Z")
+
+def candidate_names(row):
     snapshot=row.get("official_2026_candidate_snapshot") or {}
-    return [str(c.get("name") or "").strip() for c in (snapshot.get("candidates") or [])
-            if len(str(c.get("name") or "").strip())>10 and " " in str(c.get("name") or "")]
-def check_title(title,row,state_name,people):
+    return [name for c in snapshot.get("candidates",[]) if (name:=str(c.get("name") or "").strip()) and len(name)>10 and " " in name]
+
+def explicit_district(title,row,state_name):
     district=int(row["district"])
     suffix=ordinal(district)
-    escaped=re.escape(state_name)
+    label=re.escape(state_name)
     number=f"0?{district}"
     federal=r"(?:congressional|U\.?S\.?\s+House|United States House)"
     phrases=[
-        rf"\b{escaped}(?:'s|’s)?\s+(?:{suffix}|{number})\s+{federal}\s+district\b",
-        rf"\b{escaped}(?:'s|’s)?\s+{federal}\s+district\s+{number}\b",
-        rf"\b(?:{suffix}|{number})\s+{federal}\s+district\s+(?:of|in)\s+{escaped}\b"
+        rf"\b{label}(?:'s|’s)?\s+(?:{suffix}|{number})\s+{federal}\s+district\b",
+        rf"\b{label}(?:'s|’s)?\s+{federal}\s+district\s+{number}\b",
+        rf"\b(?:{suffix}|{number})\s+{federal}\s+district\s+(?:of|in)\s+{label}\b",
+        rf"\b{label}(?:'s|’s)?\s+(?:{suffix}|{number})\s+congressional\s+seat\b",
     ]
-    for p in phrases:
-        if re.search(p,title,re.I):return "named_2026_district"
-    if row["at_large"] and re.search(rf"\b{escaped}\s+at[- ]large\b",title,re.I) and re.search(r"congressional|U\\.?S\\.?\\s+House",title,re.I):
+    if any(re.search(x,title,re.I) for x in phrases):return "named_2026_district"
+    if row["at_large"] and re.search(rf"\b{label}(?:'s|’s)?\s+at[- ]large\b",title,re.I) and re.search(federal,title,re.I):
         return "state_at_large_seat"
-    for name in people:
-        if re.search(r"(?<![\w])"+re.escape(name)+r"(?![\w])",title,re.I) and POLITICS.search(title):
+    return None
+
+def relevance(title,row,state_name,index,include_candidates=True):
+    if why:=explicit_district(title,row,state_name):
+        return why
+    if row["id"] in exact_title_members(title,index):
+        return "verified_current_house_member"
+    if include_candidates and POLITICS.search(title):
+        t=" "+textkey(title)+" "
+        if any(" "+textkey(name)+" " in t for name in candidate_names(row)):
             return "verified_2026_ballot_candidate"
     return None
-def query_for(row,state_name):
+
+def query_for(row,state_name,member):
     district=int(row["district"])
-    exact='"'+state_name+" "+ordinal(district)+' congressional district"'
-    exact2='"'+state_name+" congressional district "+str(district)+'"'
-    terms=[exact,exact2]
-    for name in candidates(row)[:4]:
+    terms=[f'"{state_name} {ordinal(district)} congressional district"',f'"{state_name} congressional district {district}"']
+    if member and member.get("name"):
+        # The Clerk's unambiguous alias handles middle names/initials omitted
+        # by a headline, while retaining the source's official identity.
+        names=sorted(member_aliases(member),key=lambda s:(len(s),s))
+        terms+=['"'+a+'"' for a in names]
+    for name in candidate_names(row)[:3]:
         terms.append('"'+name+'"')
     if row["at_large"]:terms.append('"'+state_name+' at-large"')
-    q=" OR ".join(terms)+" when:21d"
-    return BASE+urllib.parse.urlencode({"q":q,"hl":"en-US","gl":"US","ceid":"US:en"})
-def one(row,state_name):
-    people=candidates(row)
-    url=query_for(row,state_name)
+    q=" OR ".join(dict.fromkeys(terms))+" when:21d"
+    return BASE+urlencode({"q":q,"hl":"en-US","gl":"US","ceid":"US:en"})
+
+def item(title,publisher,url,when,district,why,source_kind,scope,source_url):
+    return {"title":title,"source":publisher,"url":url,"published_at":iso(when),
+            "topic":"CANDIDATE & GOVERNMENT" if why=="verified_2026_ballot_candidate" else "HOUSE & DISTRICT",
+            "district_id":district,"match_reason":why,"source_kind":source_kind,
+            "scope":scope,"source_url":source_url,
+            "via":"Original publisher RSS" if source_kind=="publisher" else "Google News RSS / original publisher attributed"}
+
+def current(when):
+    return NOW-MAX_AGE <= when <= NOW+dt.timedelta(hours=2)
+
+def search(row,state_name,index,member,get=pull):
+    url=query_for(row,state_name,member)
+    found=[]
     try:
-        root=ET.fromstring(pull(url))
-        articles=[]
-        seen=set()
-        for node in root.findall(".//item"):
-            raw_title=node.findtext("title") or ""
+        rss=ET.fromstring(get(url))
+        if rss.find("channel") is None: raise ValueError("Missing RSS channel")
+        for node in rss.findall("./channel/item"):
             source=node.find("source")
-            publisher=(source.text or "").strip() if source is not None else ""
-            published_at=published(node.findtext("pubDate"))
-            link=(node.findtext("link") or "").strip()
-            title=clean_title(raw_title,publisher)
-            if re.search(r"\b(latest polls|polling averages|betting odds|election odds)\b",title,re.I):continue
-            if not publisher or not published_at or not link.startswith("https://") or len(title)<16 or len(title)>230:
+            publisher=scalar(source.text if source is not None else "")
+            raw_title=scalar(node.findtext("title"))
+            suffix=" - "+publisher
+            title=raw_title[:-len(suffix)] if raw_title.lower().endswith(suffix.lower()) else raw_title
+            try:
+                when=parsedate_to_datetime(node.findtext("pubDate"))
+                link=scalar(node.findtext("link"))
+                u=urlsplit(link)
+                if when.tzinfo is None or not current(when) or u.scheme!="https" or not u.hostname or u.username or u.password:continue
+            except (TypeError,ValueError,OverflowError):
                 continue
-            if published_at>NOW+dt.timedelta(days=1) or NOW-published_at>MAX_AGE:
+            if not publisher or publisher.casefold() in SOURCE_BLOCK or LOW_SIGNAL.search(title) or not 16<=len(title)<=230:
                 continue
-            reason=check_title(title,row,state_name,people)
-            if not reason:continue
-            key=re.sub(r"[^a-z0-9]","",title.casefold())
-            if key in seen:continue
-            seen.add(key)
-            articles.append({
-                "title":title,"source":publisher,"url":link,
-                "published_at":published_at.isoformat(timespec="seconds").replace("+00:00","Z"),
-                "topic":"HOUSE & DISTRICT" if reason!="verified_2026_ballot_candidate" else "CANDIDATE & GOVERNMENT",
-                "district_id":row["id"],"match_reason":reason,
-                "via":"Google News RSS / original publisher attributed"
-            })
-        articles.sort(key=lambda x:x["published_at"],reverse=True)
-        return row["id"],articles[:MAX_ARTICLES],None
-    except (ET.ParseError,urllib.error.URLError,TimeoutError,OSError,ValueError) as e:
-        return row["id"],[],type(e).__name__
-def main():
-    if not 1<=BATCH<=125:raise ValueError("Batch must be 1..125")
-    atlas=json.loads(ATLAS.read_text(encoding="utf-8"))
+            if why:=relevance(title,row,state_name,index):
+                found.append(item(title,publisher,link,when,row["id"],why,"discovery",source_scope(publisher),url))
+        return row["id"],found,None
+    except (ET.ParseError,TimeoutError,OSError,ValueError) as err:
+        return row["id"],[],type(err).__name__
+
+def collect_original(rows,states,index,get=pull):
+    def one(spec):
+        feed,publisher,scope,state,_=spec
+        try:
+            return feed,publisher,scope,state,feed_items(get(feed),feed),None
+        except (ET.ParseError,TimeoutError,OSError,ValueError) as err:
+            return feed,publisher,scope,state,[],type(err).__name__
+    articles={};health={};available={}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        for feed,publisher,scope,state,entries,error in pool.map(one,FEEDS):
+            health[feed]={"name":publisher,"scope":scope,"state":state,"status":error or "reachable"}
+            if error:continue
+            checked=iso(NOW)
+            health[feed]["checked_at"]=checked
+            available[state]=available.get(state,0)+1
+            for r in entries:
+                if not current(r["published_at"]):continue
+                matches=exact_title_members(r["title"],index,state)
+                for row in rows:
+                    if state and row["state"]!=state:continue
+                    why=explicit_district(r["title"],row,states[row["state"]])
+                    if not why and row["id"] in matches:why="verified_current_house_member"
+                    if why:
+                        articles.setdefault(row["id"],[]).append(item(r["title"],publisher,r["url"],r["published_at"],row["id"],why,"publisher",scope,feed))
+    return articles,health,available
+
+def combine(incoming,old):
+    # Prefer the publisher's URL to a discovery redirect for a duplicate,
+    # retain dates and metadata from the selected source, never overwrite other districts.
+    seen={}
+    for row in incoming+old:
+        try:
+            when=dt.datetime.fromisoformat(row["published_at"].replace("Z","+00:00"))
+            if not current(when) or row["source"].casefold() in SOURCE_BLOCK or LOW_SIGNAL.search(row["title"]):continue
+        except (AttributeError,TypeError,ValueError,KeyError):
+            continue
+        k=textkey(row["title"])
+        if not k:continue
+        r={**row,"scope":row.get("scope") or source_scope(row["source"]),"source_kind":row.get("source_kind") or ("discovery" if "news.google.com/" in row["url"] else "publisher")}
+        incumbent=seen.get(k)
+        if not incumbent or (r["source_kind"]=="publisher",r["published_at"])>(incumbent["source_kind"]=="publisher",incumbent["published_at"]):
+            seen[k]=r
+    return sorted(seen.values(),key=lambda r:(r["published_at"],r["source_kind"]=="publisher",r["title"]),reverse=True)[:MAX_ARTICLES]
+
+def build(atlas, roster, obj, batch=BATCH, get=pull):
     rows=atlas["districts"]
-    if len(rows)!=435:raise AssertionError("House ledger must contain 435 districts")
-    state_names={s["code"]:s["name"] for s in atlas["states"]}
-    if OUT.exists():
-        obj=json.loads(OUT.read_text(encoding="utf-8"))
-    else:
-        obj={"schema_version":1,"districts":{},"next_index":0,"last_completed_cycle":None}
+    ids={r["id"] for r in rows}
+    if len(rows)!=435 or len(ids)!=435:raise ValueError("Expected exactly 435 unique voting districts")
+    if set(roster)!=ids:raise ValueError("Clerk roster does not cover all districts")
+    if not 0<=batch<=125:raise ValueError("Batch must be 0..125")
+    states={s["code"]:s["name"] for s in atlas["states"]}
+    index,_=identity_index(roster)
     cursor=int(obj.get("next_index",0))%435
-    index=list(range(cursor,min(435,cursor+BATCH)))
-    if len(index)<BATCH:index+=list(range(0,BATCH-len(index)))
-    batch=[rows[i] for i in index]
-    print("District news window:",batch[0]["id"],"to",batch[-1]["id"],"("+str(len(batch))+" districts)",flush=True)
-    ok=0;added=0;failures=[]
-    # Modest concurrency, free public discovery feeds; no user tracking or authentication.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
-        futures=[executor.submit(one,row,state_names[row["state"]]) for row in batch]
-        for f in concurrent.futures.as_completed(futures):
-            did,latest,err=f.result()
-            d=obj.setdefault("districts",{}).setdefault(did,{})
-            if err:
-                failures.append([did,err])
-                d["last_attempt_error"]=err
-                continue
-            ok+=1
-            old=d.get("articles",[])
-            seen=set();combined=[]
-            for article in sorted(latest+old,key=lambda x:x["published_at"],reverse=True):
-                try:date=dt.datetime.fromisoformat(article["published_at"].replace("Z","+00:00"))
-                except (ValueError,KeyError):continue
-                if NOW-date>MAX_AGE:continue
-                key=re.sub(r"[^a-z0-9]","",article["title"].casefold())
-                if key not in seen:
-                    seen.add(key);combined.append(article)
-            d["articles"]=combined[:MAX_ARTICLES]
-            added+=len([x for x in latest if x not in old])
-            d["news_checked_at"]=NOW.isoformat(timespec="seconds").replace("+00:00","Z")
-            d.pop("last_attempt_error",None)
-    obj["next_index"]=(cursor+BATCH)%435
-    obj["updated_at"]=NOW.isoformat(timespec="seconds").replace("+00:00","Z")
-    obj["district_count"]=435
-    obj["districts_checked_this_batch"]=ok
-    obj["districts_with_articles"]=sum(bool(x.get("articles")) for x in obj["districts"].values())
-    obj["districts_checked_total"]=sum(bool(x.get("news_checked_at")) for x in obj["districts"].values())
-    obj["last_error_count"]=len(failures)
-    obj["last_errors"]=failures[:20]
-    if obj["next_index"]<=cursor:obj["last_completed_cycle"]=obj["updated_at"]
+    window=[rows[(cursor+i)%435] for i in range(batch)]
+    ledger=obj.setdefault("districts",{})
+    if set(ledger)-ids:raise ValueError("Unexpected district in existing news ledger")
+    direct,health,available=collect_original(rows,states,index,get)
+    ok=0;failures=[];discovered={}
+    if window:
+        print("District queue:",window[0]["id"],"to",window[-1]["id"],flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            tasks=[pool.submit(search,row,states[row["state"]],index,(roster[row["id"]].get("member") or {}),get) for row in window]
+            for future in concurrent.futures.as_completed(tasks):
+                did,latest,err=future.result()
+                entry=ledger.setdefault(did,{})
+                entry["news_attempted_at"]=iso(NOW)
+                if err:
+                    failures.append([did,err])
+                    entry["last_attempt_error"]=err
+                else:
+                    ok+=1
+                    discovered[did]=latest
+                    entry["news_checked_at"]=iso(NOW)
+                    entry.pop("last_attempt_error",None)
+    for did in sorted(ids):
+        entry=ledger.setdefault(did,{})
+        sources=available.get(None,0)+available.get(did[:2],0)
+        if sources:
+            entry.update(publisher_sources_checked_at=iso(NOW),publisher_feeds_checked=sources)
+        entry["articles"]=combine(direct.get(did,[])+discovered.get(did,[]),entry.get("articles",[]))
+    if batch and cursor+batch>=435:
+        # A traversal is not a guarantee that every request worked.
+        obj["last_completed_cycle"]=iso(NOW)
+    obj.update(schema_version=1,next_index=(cursor+batch)%435,updated_at=iso(NOW),district_count=435,
+               districts_checked_this_batch=ok,districts_with_articles=sum(bool(x["articles"]) for x in ledger.values()),
+               districts_checked_total=sum(bool(x.get("news_checked_at")) for x in ledger.values()),
+               last_error_count=len(failures),last_errors=sorted(failures)[:20],publisher_feed_health=health,
+               source_method="Direct publisher RSS and district/name-matched public discovery; dates and links reflect source metadata.")
+    return obj
+
+def main():
+    atlas=json.loads(ATLAS.read_text(encoding="utf-8"))
+    roster=json.loads(ROSTER.read_text(encoding="utf-8"))["districts"]
+    obj=json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"districts":{}}
+    build(atlas,roster,obj)
     OUT.parent.mkdir(parents=True,exist_ok=True)
-    OUT.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-    print("Verified feeds checked",ok,"/",len(batch),"newly discovered",added,
-          "districts with retained news",obj["districts_with_articles"],
-          "total ever checked",obj["districts_checked_total"],"errors",len(failures),flush=True)
+    temp=OUT.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"),sort_keys=True)+"\n",encoding="utf-8")
+    temp.replace(OUT)
+    print("Verified district searches",obj["districts_checked_this_batch"],"/",BATCH,
+          "retained coverage",obj["districts_with_articles"],"of 435 districts",
+          "publisher feeds",sum(x["status"]=="reachable" for x in obj["publisher_feed_health"].values()),
+          "search errors",obj["last_error_count"],flush=True)
 
 if __name__=="__main__":main()

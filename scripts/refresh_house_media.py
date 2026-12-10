@@ -1,5 +1,6 @@
 """Publish only source-linked House appearances. Refresh first-party roster and narrow feeds."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 from email.utils import parsedate_to_datetime
 import hashlib
@@ -13,6 +14,8 @@ from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+
+from politics_district_sources import FEEDS, ISO_DATE_LEAD, feed_items, identity_index, textkey
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/politics-house-media.json"
@@ -121,6 +124,51 @@ def pbs_rows(xml, districts, today):
                      "PBS News Hour lists this interview as a discussion of "+topic[:180]+".",
                      date_basis="published",source_kind="pbs_rss")
 
+def radio_rows(xml, spec, districts, today):
+    """Only exact named interview participants in first-party program metadata."""
+    feed,outlet,scope,state,format=spec
+    if format!="radio":return
+    full,surnames=identity_index(districts)
+    programs={
+        "https://www.iowapublicradio.org/podcast/river-to-river/rss.xml":"River to River",
+        "https://www.wusf.org/podcast/florida-matters/rss.xml":"Florida Matters Live & Local",
+    }
+    for r in feed_items(xml,feed):
+        day=r["published_at"].astimezone(ET_ZONE).date()
+        if not today-dt.timedelta(days=45)<=day<=today:continue
+        title=ISO_DATE_LEAD.sub("",r["title"])
+        details=r["metadata"]
+        # A hosted episode needs on-air evidence, not a news story announcing
+        # a visit or merely quoting a member. A state affiliate's rebroadcast
+        # isn't a local independent appearance.
+        if not (r["has_audio"] or re.search(r"\b(?:interview|transcript|speaks with|spoke with|spoke to|joins us|joined us|tells us)\b",details,re.I)):
+            continue
+        if scope!="national" and (re.search(r"\b(?:courtesy of NPR|NPR's|from NPR|NPR News)\b",details,re.I) or r["attribution"].upper()=="NPR"):
+            continue
+        match=re.match(r"^"+ROLE+r"\s+(.+?)(?:,\s*[DRI]-(?:[A-Z][a-z.]+)?,)?\s+(?:on|talks about|discusses|speaks about|joins)\s+.+",title,re.I)
+        if not match:continue
+        alias=textkey(match[1])
+        who=full.get(alias)
+        if not who and state:
+            people=[x for x in surnames.get(alias,[]) if x[0][:2]==state]
+            if len(people)==1:who=people[0]
+        if not who:continue
+        district,member=who
+        if state and district[:2]!=state:continue
+        surname=re.escape(member["last"])
+        is_guest=(
+            bool(re.search(r"\b(?:interviews?|speaks? with|spoke with|spoke to|talks? with|sat down with|speaks? to)\b.{0,90}\b"+surname+r"\b",details,re.I)) or
+            bool(re.search(r"\b"+surname+r"\b.{0,65}\b(?:joins us|joined us|joins the show|joined the show|joins|joined|tells us)\b",details,re.I))
+        )
+        if not is_guest:continue
+        program=programs.get(feed)
+        if not program and outlet=="NPR":
+            if re.search(r"\bMorning Edition\b",details,re.I):program="Morning Edition"
+            elif re.search(r"\bAll Things Considered\b",details,re.I):program="All Things Considered"
+        yield record(district,member,"aired",day.isoformat(),program or outlet+" interview",outlet,"radio",scope,r["url"],
+                     r["title"],date_basis="published",source_kind="broadcaster_rss",source_headline=r["title"])
+
+
 class HTMLHeadings(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -203,6 +251,15 @@ def collect(data, get=remote, today=TODAY):
     try:
         new.extend(pbs_rows(get(PBS),data["districts"],today));source_health["pbs"]="checked"
     except Exception as error:source_health["pbs"]=type(error).__name__
+    # Bounded parallel reads keep the scheduled job within its budget.
+    broadcasters=[spec for spec in FEEDS if spec[-1]=="radio"]
+    def one_radio(spec):
+        try:return spec[0],list(radio_rows(get(spec[0]),spec,data["districts"],today)),"checked"
+        except Exception as error:return spec[0],[],type(error).__name__
+    with ThreadPoolExecutor(max_workers=4) as workers:
+        for url,rows,state in workers.map(one_radio,broadcasters):
+            source_health[url]=state
+            new.extend(rows)
     candidates=set()
     for source in (ABC_PRESS,ABC):
         try:

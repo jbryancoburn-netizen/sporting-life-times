@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Search congressional member roll calls, exact recorded votes, official bill text, and the primary chamber documents.">
+<title>Congressional Roll Calls | Political Life &amp; Times</title>
+<link rel="stylesheet" href="politics-vote-history.css?v=20261210">
+<script defer src="politics-vote-history.js?v=20261210"></script>
+</head>
+<body class="pl-roll-page">
+<main data-politics-vote-page>
+  <nav aria-label="Public records desks" class="pl-roll-nav">
+    <a href="politics.html">Political Life &amp; Times</a>
+    <a href="politics-house.html">House districts</a>
+    <a href="politics-members.html?chamber=house">Representatives</a>
+    <a href="politics-members.html?chamber=senate">Senators</a>
+    <a href="politics-legislation.html">Bills &amp; laws</a>
+  </nav>
+  <header class="pl-roll-intro">
+    <p class="pl-roll-kicker">Congress · Official voting record</p>
+    <h1 data-vote-title>Congressional Roll Calls</h1>
+    <p>Find how a member voted. Browse by Congress and session, then read the original roll call or open the bill file for the official summary and full text.</p>
+    <a data-vote-profile hidden>Back to member dossier</a>
+  </header>
+  <section class="pl-roll-chooser" aria-label="Select a member">
+    <form data-vote-chooser action="politics-vote-history.html">
+      <label class="pl-vote-field">Member name or Bioguide ID
+        <input name="member" aria-describedby="pl-vote-select-status" autocomplete="off" list="pl-vote-names" placeholder="e.g. Glenn Grothman or G000576" required>
+      </label>
+      <datalist id="pl-vote-names"></datalist>
+      <label class="pl-vote-field">Chamber
+        <select name="chamber"><option value="house">House</option><option value="senate">Senate</option></select>
+      </label>
+      <button class="pl-vote-more" type="submit">Open roll calls</button>
+    </form>
+    <p id="pl-vote-select-status" role="status" data-vote-selector-status></p>
+  </section>
+  <section data-vote-host class="pl-vote-history" aria-label="Recorded votes">
+    <p class="pl-vote-note">Select a member above, or open their voting record from a <a href="politics-members.html">congressional dossier</a>.</p>
+  </section>
+  <footer class="pl-roll-footer">
+    <a href="https://clerk.house.gov/Votes">House Clerk records</a>
+    <a href="https://www.senate.gov/votes/">U.S. Senate records</a>
+    <a href="https://www.senate.gov/legislative/HowTo/how_to_votes.htm">About roll-call records</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -62,3 +62,10 @@ details summary{font-weight:740;cursor:pointer;padding:.55rem 0}
 .source-group h3{color:var(--navy);font-size:.92rem}
 .source-group a{font-weight:650;line-height:1.4}
 .source-group li .doc-meta{margin:.2rem 0 0;font-size:.82rem}
+
+/* Congressional Research Service's own text, distinct from bill text and reporting. */
+#official-summary{border-left:.32rem solid #087573;background:linear-gradient(155deg,#eef9f7 0%,#fff 66%);overflow-wrap:anywhere}
+#official-summary .doc-meta{display:inline-block;border:1px solid #99cabc;border-radius:999px;background:#e5f4ee;color:#164d41;padding:.22rem .62rem;font-weight:750}
+#official-summary details{margin:.85rem 0;border-top:1px solid #b8d9d0;padding-top:.7rem}
+#official-summary details summary{cursor:pointer;color:#105c55;font-weight:750}
+#official-summary p{max-width:78ch;line-height:1.52}

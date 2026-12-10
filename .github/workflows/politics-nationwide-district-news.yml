@@ -25,6 +25,7 @@ jobs:
       - name: Check importer syntax and official 435-seat source
         run: |
           python3 -m py_compile scripts/collect-politics-district-news.py
+          python3 -m unittest discover -s tests -p test_politics_district_sources.py
           python3 - <<'PY'
           from pathlib import Path
           import json
@@ -52,7 +53,7 @@ jobs:
                   assert article['district_id']==did
                   assert article['url'].startswith('https://')
                   assert article['source'] and article['title'] and article['published_at']
-                  assert article['match_reason'] in ('named_2026_district','state_at_large_seat','verified_2026_ballot_candidate')
+                  assert article['match_reason'] in ('named_2026_district','state_at_large_seat','verified_2026_ballot_candidate','verified_current_house_member','editor_verified_house_member','official_house_release')
           print('PASS',doc['districts_checked_total'],'ever checked /',doc['districts_with_articles'],'with verified articles')
           PY
       - name: Commit only approved source-linked news evidence

@@ -80,6 +80,8 @@
     if (filter.kind && c.kind !== filter.kind) return false;
     if (filter.state && caseStatus(c).state !== filter.state) return false;
     if (filter.session && (c.session ?? '') !== filter.session) return false;
+    if (filter.material === 'transcript' && !(c.kind === 'merits' && officialDoc(c,'transcript'))) return false;
+    if (filter.material === 'opinion' && !(c.kind === 'merits' && officialDoc(c,'opinion'))) return false;
     const needle = simplify(filter.query);
     const haystack = simplify([c.id, c.title, ...aliases(c)].join(' '));
     return !needle || needle.split(' ').every(part => haystack.includes(part));
@@ -423,30 +425,38 @@
       byId('term-view').prepend(lead);
     }
     const stats=byId('term-stats');
-    for(const [type,value,label] of [
-      ['merits',cases.filter(c=>c.kind==='merits').length,'Merits cases tracked'],
-      ['emergency',cases.filter(c=>c.kind==='emergency').length,'Emergency applications tracked'],
-      ['argument',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'transcript')).length,'Casefiles with transcripts'],
-      ['opinion',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'opinion')).length,'Merits opinions linked'],
-      ['certiorari',cases.filter(c=>c.kind==='certiorari').length,'Certiorari writings']
+    const number = new Intl.NumberFormat('en-US');
+    for(const [type,value,label,note,href] of [
+      ['merits',cases.filter(c=>c.kind==='merits').length,'Merits casefiles','Granted or noted cases. This includes pending and decided cases.','?view=merits'],
+      ['emergency',cases.filter(c=>c.kind==='emergency').length,'Emergency applications','Tracked requests for stays and other urgent relief, not a full Court census.','?view=emergency'],
+      ['argument',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'transcript')).length,'Casefiles with transcripts','Counts casefiles, not hearings. Consolidated cases may share a transcript.','?view=merits&material=transcript'],
+      ['opinion',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'opinion')).length,'Merits opinions linked','Casefiles with a full official merits opinion. Excludes emergency and certiorari orders.','?view=merits&material=opinion'],
+      ['certiorari',cases.filter(c=>c.kind==='certiorari').length,'Certiorari writings','Only tracked orders with a separate writing, not every denial of review.','?view=certiorari']
     ]){
-      const stat=el('div','','term-stat stat-'+type);
-      stat.append(el('strong',String(value)),el('span',label));stats.append(stat);
+      const stat=makeLink('',deskURL+href+'#term-index-title','term-stat stat-'+type+' evidence-total');
+      stat.dataset.evidence=type;
+      stat.append(el('strong',number.format(value)),el('span',label),el('small',note),el('span','Open '+number.format(value)+' casefiles →','evidence-total-link'));stats.append(stat);
     }
     stats.hidden=false;
+    window.SLTCourtPositionBoard?.mount(byId('published-justice-positions'),{cases,term:data.term});
     const search = byId('case-search');
     const session = byId('case-session');
     const kind = byId('case-kind');
     const [stateLabel,state]=selectLabel('Case status',caseStatusFilters,'case-status-filter');
     kind.closest('.filters').append(stateLabel);
+    const [materialLabel,material]=selectLabel('Linked record',[
+      ['','Any linked record'],['transcript','Argument transcript'],['opinion','Merits opinion']
+    ],'case-material-filter');
+    kind.closest('.filters').append(materialLabel);
     const values = [...new Set(cases.filter(c => c.session).sort((a,b) => (b.argument_date ?? '').localeCompare(a.argument_date ?? '')).map(c => c.session))];
     values.forEach(value => { const option = el('option', value); option.value = value; session.append(option); });
     const params = new URLSearchParams(location.search);
     if (params.has('q')) search.value = params.get('q').slice(0,120);
-    if (['emergency','certiorari'].includes(params.get('view'))) kind.value = params.get('view');
+    if (['merits','emergency','certiorari'].includes(params.get('view'))) kind.value = params.get('view');
+    if (['transcript','opinion'].includes(params.get('material'))) material.value=params.get('material');
     if (courtStatusStates.has(params.get('status'))) state.value = params.get('status');
     function render() {
-      const filtered = sortCases(cases.filter(c => matches(c, {query: search.value, kind: kind.value, session: session.value, state: state.value})), etToday());
+      const filtered = sortCases(cases.filter(c => matches(c, {query: search.value, kind: kind.value, session: session.value, state: state.value, material: material.value})), etToday());
       byId('match-count').textContent = filtered.length + ' of ' + cases.length + ' tracked cases';
       const list = byId('case-list');
       list.replaceChildren();
@@ -478,7 +488,11 @@
       if (!filtered.length) list.append(el('p','No cases match. Try another name or clear a filter.','notice'));
     }
     search.addEventListener('input',render);
-    kind.addEventListener('change', () => { if (['emergency','certiorari'].includes(kind.value)) session.value = ''; render(); });
+    kind.addEventListener('change', () => {
+      if (['emergency','certiorari'].includes(kind.value)) { session.value = ''; material.value = ''; }
+      render();
+    });
+    material.addEventListener('change', () => { if (material.value) kind.value='merits'; render(); });
     session.addEventListener('change',render);
     state.addEventListener('change',render);
     const scope = byId('scope');
@@ -490,6 +504,7 @@
     ].join(' ');
     scope.hidden = false;
     render();
+    if(location.hash==='#term-index-title')byId('term-index-title')?.scrollIntoView({block:'start'});
   }
   function section(label, copy) {
     const s = el('section', '', 'case-section');
@@ -914,6 +929,11 @@
       recordStrip.append(film,questionTracker,precedentMap);
     }
     recordStrip.append(hearing);
+    const positionBoard=el('section','','court-position-board');
+    positionBoard.id='case-justice-positions';
+    positionBoard.setAttribute('aria-label','What the justices said and decided');
+    positionBoard.hidden=true;
+    recordStrip.append(positionBoard);
     const scout=makeCaseScout(c);
     layout.querySelector('.case-column:last-child').append(scout);
     left.append(filings);
@@ -987,12 +1007,12 @@
     const jump = el('nav','','case-jumps');
     jump.setAttribute('aria-label','On this case page');
     for (const [key,label] of [
-      ['case-status','Case status'], ['case-film-room','Film room'], ['case-question-tracker','Question tracker'], ['case-precedent-map','Precedent map'],
+      ['case-status','Case status'], ['case-justice-positions','Justice positions'], ['case-film-room','Film room'], ['case-question-tracker','Question tracker'], ['case-precedent-map','Precedent map'],
       ['case-hearing',c.kind==='merits'?'Audio & transcript':'Orders & writings'], ['case-scout','Scout the case'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
     ]) if (recordStrip.querySelector('#'+key) || layout.querySelector('#'+key)) {
       const anchor=makeLink(label,'#'+key);
-      if(key==='case-film-room'||key==='case-question-tracker'||key==='case-precedent-map')anchor.hidden=true;
+      if(key==='case-justice-positions'||key==='case-film-room'||key==='case-question-tracker'||key==='case-precedent-map')anchor.hidden=true;
       jump.append(anchor);
     }
     const strip = el('div','','case-breadcrumb');
@@ -1000,6 +1020,8 @@
     caseView.append(strip,head,jump,recordStrip,layout);
 
     await Promise.all([
+      Promise.resolve(window.SLTCourtPositionBoard?.mount(positionBoard,{cases:data.cases,term:data.term,casefile:c}))
+        .then(ready=>{if(ready)jump.querySelector('[href="#case-justice-positions"]').hidden=false;}),
       precedentLoad,
       questionTracker?Promise.resolve(window.SLTCourtQuestionTracker?.mount(questionTracker,c))
         .then(ready=>{if(ready)questionTracker.hidden=false;}).catch(()=>{}):null,

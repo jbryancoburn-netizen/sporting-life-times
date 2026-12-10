@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Read what congressional candidates and members promised, then check the original congressional records for their follow-through.">
+<title>Promise Ledger | Political Life &amp; Times</title>
+<link rel="stylesheet" href="politics-desk-system.css?v=20261210-edition">
+<link rel="stylesheet" href="politics-campaign-promises.css?v=20261210-ledger">
+<script src="politics-campaign-promises.js?v=20261210-ledger" defer></script>
+</head><body data-politics-desk="promises">
+<header class="pol-mast"><div class="pol-mast-inner"><a class="pol-brand" href="politics.html"><span class="pol-brand-mark" aria-hidden="true"><b></b><b></b><b></b></span><span>Political Life <i>&amp;</i> Times</span></a><nav aria-label="Political Life and Times desks"><a href="politics.html">Front page</a><a href="politics-house.html">House</a><a href="politics-members.html?chamber=senate">Senate</a><a href="politics-legislation.html">Bills &amp; laws</a><a href="politics-supreme-court.html">Supreme Court</a><a href="politics-campaign-promises.html" aria-current="page">Promise Ledger</a></nav></div></header>
+<main class="pl-shell" id="view-content">
+<header class="pl-hero">
+<div class="pl-hero-copy">
+<p class="pl-kicker"><span></span> Congressional accountability</p>
+<h1>The Promise Ledger</h1>
+<p>What was said, what they did, and what actually happened. Follow the evidence, not the party line.</p>
+<div class="pl-actions"><a href="#pledges">Read the commitments</a><a href="#method">How grades work</a></div>
+</div>
+<div id="pl-tally" class="pl-tally" aria-busy="true"><p>Checking recorded coverage…</p></div>
+</header>
+<section class="pl-notice" aria-labelledby="pl-coverage-title">
+<div><p class="pl-kicker">Coverage</p><h2 id="pl-coverage-title">A source-verified pilot, not a ranking of Congress</h2></div>
+<p id="pl-coverage-info">New records appear when a pledge and its evidence can be checked. Not being listed is not a grade or a claim that someone made no promises.</p>
+</section>
+<section id="pledges" class="pl-pledges" aria-labelledby="pl-pledges-title">
+<p class="pl-kicker">The record</p><h2 id="pl-pledges-title">Commitments and evidence</h2>
+<div id="pl-context"></div>
+<form class="pl-filters" id="pl-filters">
+<label>Search commitments <input type="search" id="pl-search" name="q" placeholder="Name, district, topic…" autocomplete="off"></label>
+<label>Chamber <select id="pl-chamber"><option value="">Both chambers</option><option value="house">House</option><option value="senate">Senate</option></select></label>
+<label>Stage <select id="pl-stage"><option value="">All stages</option></select></label>
+</form>
+<p id="pl-results" role="status">Loading documented commitments…</p>
+<div id="pl-grid" class="pl-grid"></div>
+</section>
+<section class="pl-method" id="method" aria-labelledby="pl-method-title">
+<p class="pl-kicker">Rules of the ledger</p><h2 id="pl-method-title">A vote is not a law. A law is not always implementation.</h2>
+<ol class="pl-method-grid">
+<li><strong>Read the promise literally.</strong> The original words and source type stay visible. A campaign pledge, an office commitment and a party-leadership pledge are marked separately.</li>
+<li><strong>Separate action from result.</strong> Sponsoring or voting can fulfill a promise to take that action. It does not by itself fulfill a promise to pass, enact or implement a policy.</li>
+<li><strong>Keep every kind of pledge visible.</strong> An unmet trigger, a deadline that hasn’t arrived, an ambiguous promise, or missing evidence is shown explicitly; it is not scored as failure.</li>
+<li><strong>Grade only resolved promises.</strong> Kept = 1 point, partly kept = ½, not kept or directly contradicted = 0. A provisional member grade requires at least 3 resolved commitments in one election cycle; the denominator is printed next to it. A ≥ 90%, B ≥ 80%, C ≥ 70%, D ≥ 60%; below 60% is F.</li>
+</ol>
+<noscript><p>The interactive ledger requires JavaScript. Open the <a href="data/politics-campaign-promises.json">original source index</a>.</p></noscript>
+</section>
+</main>
+<footer class="pl-footer"><a href="politics.html">Political Life &amp; Times</a><span>Records and evidence, with no party or policy preference in the grade.</span></footer>
+</body></html>

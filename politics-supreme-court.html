@@ -12,7 +12,9 @@
 <script src="politics-court-film-room.js?v=20261210-film-room" defer></script>
 <script src="politics-court-precedent-map.js?v=20261210-film-room" defer></script>
 <script src="politics-court-questions.js?v=20261210-film-room" defer></script>
-<script src="politics-supreme-court.js?v=20261210-document-sources" defer></script>
+<link rel="stylesheet" href="politics-court-position-board.css?v=20261210-record">
+<script src="politics-court-position-board.js?v=20261210-record" defer></script>
+<script src="politics-supreme-court.js?v=20261210-position-board" defer></script>
 <link rel="stylesheet" href="politics-desk-system.css?v=20261210-edition-court-status">
 </head>
 <body data-politics-desk="court">
@@ -35,6 +37,7 @@
   <noscript><p class="notice">Enable JavaScript for case search and detail pages. The Court's source links below work without it.</p></noscript>
   <section id="term-view" aria-labelledby="term-index-title">
     <div id="term-stats" class="term-stats" aria-label="Cases and documents indexed in this desk" hidden></div>
+    <section id="published-justice-positions" class="court-position-board" aria-label="Published justice positions" hidden></section>
     <details class="case-section document-library" id="court-document-library"><summary>Search full Court documents</summary></details>
     <div class="list-heading term-heading"><div><p class="kicker">Term index</p><h2 id="term-index-title">Cases this term</h2></div><p id="match-count" aria-live="polite"></p></div>
     <div class="filters">

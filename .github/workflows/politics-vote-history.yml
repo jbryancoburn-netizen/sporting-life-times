@@ -1,0 +1,100 @@
+name: Refresh official congressional vote history
+
+on:
+  schedule:
+    - cron: '17 0,3,6,9,12,15,18,21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/politics-vote-history.yml'
+      - 'scripts/refresh_politics_vote_history.py'
+      - 'data/politics-vote-history-senate-ids.json'
+  workflow_dispatch:
+    inputs:
+      congress:
+        description: 'Optional Congress number for a historical backfill'
+        type: string
+        required: false
+      session:
+        description: 'Optional individual session to backfill'
+        type: choice
+        options: ['', '1', '2']
+        required: false
+
+permissions:
+  contents: write
+concurrency:
+  group: politics-vote-history
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Update official floor-vote records
+        shell: bash
+        env:
+          BACKFILL_CONGRESS: ${{ inputs.congress }}
+          BACKFILL_SESSION: ${{ inputs.session }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n "${BACKFILL_CONGRESS}" ]]; then
+            if [[ ! "${BACKFILL_CONGRESS}" =~ ^[0-9]{3}$ ]]; then exit 2; fi
+            args+=(--congress "${BACKFILL_CONGRESS}")
+          fi
+          if [[ -n "${BACKFILL_SESSION}" ]]; then
+            if [[ ! "${BACKFILL_SESSION}" =~ ^[12]$ ]]; then exit 2; fi
+            args+=(--session "${BACKFILL_SESSION}")
+          fi
+          python scripts/refresh_politics_vote_history.py --max-fetch 180 "${args[@]}"
+      - name: Extend verified historical coverage when current records are complete
+        if: github.event_name == 'schedule'
+        shell: bash
+        run: |
+          set -euo pipefail
+          congress=$(python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/politics-vote-history/index.json").read_text())
+          by = {c: [r for r in data["sessions"] if r["congress"] == c] for c in (117, 118, 119, 120)}
+          active = max(c for c in by if by[c])
+          if any(r["missing"] for r in by[active]) or len(by[active]) < 2:
+              raise SystemExit(0)
+          for c in range(active - 1, 116, -1):
+              if len(by[c]) != 4 or any(r["missing"] for r in by[c]):
+                  print(c)
+                  break
+          PY
+          )
+          if [[ -n "${congress}" ]]; then
+            # The official endpoints may be temporarily unavailable; preserve current updates.
+            python scripts/refresh_politics_vote_history.py --max-fetch 120 --congress "${congress}" || true
+          fi
+      - name: Check archive integrity and identity matching
+        run: |
+          python scripts/refresh_politics_vote_history.py --check
+          python -m unittest discover -s tests -p test_politics_vote_history.py
+      - name: Commit archive data for the Pages publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- data/politics-vote-history/index.json data/politics-vote-history/house-*.json data/politics-vote-history/senate-*.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'Congressional Vote Archive'
+          git config user.email 'vote-archive@users.noreply.github.com'
+          git commit -m 'Refresh official congressional roll calls'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep 2
+          done
+          exit 1
