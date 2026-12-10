@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-10T21:31:37.028Z",
+  "as_of": "2026-12-10T21:38:16.643Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -18,7 +18,7 @@
     "valid_fixtures": 2482,
     "eligible_finals": 1517,
     "reviewed_external_finals": 4,
-    "reviewed_postponements": 3,
+    "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
     "duplicate_scorecards_collapsed": 582,
     "competing_same_day_results": 0,
@@ -42,7 +42,7 @@
       }
     ],
     "reconciled_scoreboard_aliases": 387,
-    "unreferenced_alias_rows_removed": 1,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -38271,17 +38271,17 @@
       "neutral": true,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
-        "home": {
-          "source_id": "lagrange",
-          "source_slug": "lagrange",
-          "ncaa_org_id": 1162,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
         "away": {
           "source_id": "sewanee",
           "source_slug": "sewanee",
           "ncaa_org_id": 652,
           "source_url": "https://sewaneetigers.com/sports/womens-basketball/stats/2026-27/lagrange-college/boxscore/10131"
+        },
+        "home": {
+          "source_id": "lagrange",
+          "source_slug": "lagrange",
+          "ncaa_org_id": 1162,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
       },
       "venue": "The Cage Center",
@@ -82293,17 +82293,17 @@
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
-        "home": {
-          "source_id": "penn-st-harrisburg",
-          "source_slug": "penn-st-harrisburg",
-          "ncaa_org_id": 30081,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
         "away": {
           "source_id": "penn-st-brandywine",
           "source_slug": "penn-st-brandywine",
           "ncaa_org_id": 30189,
           "source_url": "https://psuharrisburgsports.com/boxscore.aspx?id=5701&path=wbball"
+        },
+        "home": {
+          "source_id": "penn-st-harrisburg",
+          "source_slug": "penn-st-harrisburg",
+          "ncaa_org_id": 30081,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
       },
       "venue": "Capital Union Building",
@@ -86080,17 +86080,17 @@
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
-        "home": {
-          "source_id": "gust-adolphus",
-          "source_slug": "gust-adolphus",
-          "ncaa_org_id": 266,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
         "away": {
           "source_id": "st-marys-mn",
           "source_slug": "st-marys-mn",
           "ncaa_org_id": 612,
           "source_url": "https://gogusties.com/boxscore.aspx?id=20254&path=wbball"
+        },
+        "home": {
+          "source_id": "gust-adolphus",
+          "source_slug": "gust-adolphus",
+          "ncaa_org_id": 266,
+          "source_url": "https://www.ncaa.com/json/schools"
         }
       },
       "venue": "Gus Young Court",
@@ -87400,7 +87400,7 @@
       "date": "2026-12-09",
       "away": "medgar-evers-college",
       "home": "centenary-university-new-jersey",
-      "status": "scheduled",
+      "status": "postponed",
       "away_score": null,
       "home_score": null,
       "start_time": "7:00 PM ET",
@@ -87408,7 +87408,7 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": true,
+      "elo_eligible": false,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "medgar-evers",
@@ -87424,11 +87424,19 @@
         }
       },
       "venue": "John M. Reeves Student Recreation Center",
-      "venue_location": "Hackettstown, N.J.",
+      "venue_location": "Hackettstown, NJ",
       "venue_source_urls": [
         "https://www.centenarycyclones.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true"
-      ]
+      ],
+      "reviewed_postponement": {
+        "source_urls": [
+          "https://www.ncaa.com/game/6670275",
+          "https://www.centenarycyclones.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://mecathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        ],
+        "verified_at": "2026-12-10"
+      }
     },
     {
       "id": "women-6670406",
