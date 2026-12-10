@@ -403,3 +403,103 @@ def apply_confirmed_schedule_fixtures(games, teams, evidence, today):
                 game["conference_game"] = True
                 game["conference_game_sources"] = sources
     return dict(added=added,rescheduled=changed,held=held)
+
+
+def apply_reviewed_school_fixtures(games, teams, evidence, today):
+    """Add independently verified league dates even without an NCAA game ID.
+
+    Only a specific, scoreless NCAA listing can be removed in favor of a
+    confirmed replacement, and only if the genuine return date still exists.
+    Do not alias the incorrect listing to an event with a different opponent.
+    """
+    from datetime import date
+    from urllib.parse import urlsplit
+
+    def independent_hosts(urls):
+        if not isinstance(urls, list) or not all(isinstance(u, str) for u in urls):
+            return set()
+        parsed = [urlsplit(u) for u in urls]
+        if any(u.scheme != "https" or not u.hostname or u.username or u.password for u in parsed):
+            return set()
+        return {u.hostname.removeprefix("www.") for u in parsed}
+
+    counts = {"added": 0, "matched": 0, "unsupported_ncaas_removed": 0, "held": 0}
+    for row in evidence.get("school_upcoming", []):
+        away, home, day = (row[k] for k in ("away", "home", "date"))
+        sources = row.get("evidence", [])
+        clock = row.get("start_time")
+        league = row.get("league")
+        gid = row.get("id", "")
+        if (away == home or not league or not isinstance(gid, str)
+                or not re.fullmatch(r"d2schoolgrid-2026-(?:men|women)-" +
+                    re.escape(f"{away}-{day}-{home}"), gid)
+                or not date(2026,11,1) <= date.fromisoformat(day) <= date(2027,4,12)
+                or len(independent_hosts(sources)) < 2
+                or (clock and not re.fullmatch(r"(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET", clock))
+                or not all(teams.get(t, {}).get("d2_confirmed") is True
+                           and not teams[t].get("not_eligible_for_dii_elo")
+                           and teams[t].get("conference") == league for t in (away, home))):
+            counts["held"] += 1
+            continue
+        matches = [g for g in games.values() if g.get("date") == day
+                   and {g.get("away"), g.get("home")} == {away, home}]
+        game = matches[0] if len(matches) == 1 else None
+        if (len(matches) > 1 or (gid in games and games[gid] is not game)
+                or (game and ((game.get("away"), game.get("home")) != (away, home)
+                              or game.get("neutral")
+                              or game.get("status") not in ("scheduled", "final", "live")
+                              or game.get("conference_game") is False))
+                or (game is None and day < today.isoformat())):
+            counts["held"] += 1
+            continue
+
+        rejected = None
+        if old := row.get("reject_wrong_opponent"):
+            old_id = old.get("id")
+            rematch_id = old.get("true_fixture_id")
+            r = games.get(rematch_id, {})
+            rejected = games.get(old_id)
+            if (not re.fullmatch(r"[1-9][0-9]{6}", old_id or "")
+                    or not re.fullmatch(r"[1-9][0-9]{6}", rematch_id or "")
+                    or old_id == rematch_id or old.get("rejected_home") in (None, away, home)
+                    or len(independent_hosts(sources)) < 3
+                    or old.get("true_fixture_date", "") <= day
+                    or (r.get("date"), r.get("away"), r.get("home")) != (
+                        old.get("true_fixture_date"), away, old.get("rejected_home"))
+                    or r.get("ncaa_id") not in (None, rematch_id)
+                    or r.get("status") not in ("scheduled", "live", "final")
+                    or (rejected is not None and (rejected.get("id") != old_id
+                        or rejected.get("ncaa_id") != old_id
+                        or rejected.get("source_url") != f"https://www.ncaa.com/game/{old_id}"
+                        or rejected.get("date") != day or rejected.get("away") != away
+                        or rejected.get("home") != old.get("rejected_home")
+                        or rejected.get("status") != "scheduled" or rejected.get("neutral")
+                        or any(rejected.get(side+"_score") is not None for side in ("away", "home"))))):
+                counts["held"] += 1
+                continue
+        if game is None:
+            game = games[gid] = {
+                "id": gid, "date": day, "away": away, "home": home,
+                "status": "scheduled", "away_score": None, "home_score": None,
+                "elo_eligible": True, "verified": True, "neutral": False,
+                "source": "Independently verified DII school and conference schedules",
+                "source_url": sources[0],
+            }
+            counts["added"] += 1
+        else:
+            counts["matched"] += 1
+        game["official_schedule_sources"] = sorted(set(game.get("official_schedule_sources") or []).union(sources))
+        if game.get("conference_game") is None:
+            game["conference_game"] = True
+            game["conference_game_sources"] = sources
+        if clock and not game.get("start_time"):
+            game["start_time"] = clock
+            game["tipoff_source_url"] = sources[0]
+        if (not game.get("venue") and row.get("venue")
+                and row.get("venue_source_url") in sources):
+            game["venue"] = row["venue"]
+            game["venue_source_url"] = row["venue_source_url"]
+        if rejected is not None:
+            del games[old_id]
+            counts["unsupported_ncaas_removed"] += 1
+    return counts
