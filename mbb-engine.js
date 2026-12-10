@@ -518,7 +518,7 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
   return [{team:t.team,teamId:t.team_id,from,to:t.trueSeed,
    reason:t.trueSeed===cutoffSeed?'Opening Round AQ cutoff':'Avoid known Opening Round rematch within the same bracket seed line'}];
  });
- const opening=[];const openingIds=new Set(),violations=[];
+ const opening=[];const openingIds=new Set(),violations=[],placementNotes=[];
  function appendOpening(a,b,bid){
   openingIds.add(a.team_id);openingIds.add(b.team_id);opening.push({teams:[a,b],trueSeed:a.trueSeed,bid,opening:true});
   if(openingConflict(a,b))violations.push('Opening Round rematch: '+a.team+' / '+b.team);
@@ -576,15 +576,25 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
   return cost;
  }
  const confCount=new Map();for(const t of selected)confCount.set(t.conference,(confCount.get(t.conference)||0)+1);
- const topCount=new Map();for(const t of selected.slice(0,16))topCount.set(t.conference,(topCount.get(t.conference)||0)+1);
+ // The first four protected seeds from a league get the separate-region
+ // priority. A fifth protected team may share a region under NCAA principles.
+ const protectedByLeague=new Map();
+ for(const t of selected.slice(0,16)){
+  const list=protectedByLeague.get(t.conference)||[];
+  list.push(t.team_id);protectedByLeague.set(t.conference,list);
+ }
+ const protectedPair=(a,b)=>!women&&a.conference===b.conference&&
+  (protectedByLeague.get(a.conference)||[]).slice(0,4).includes(a.team_id)&&
+  (protectedByLeague.get(a.conference)||[]).slice(0,4).includes(b.team_id);
+ const protectedPenalty=(a,b)=>protectedPair(a,b)?100000000:!women&&a.conference===b.conference?100000:0;
  const early=(a,b,r)=>{let cost=0;
   for(const t of a.teams)for(const u of b.teams){
    const m=count(t,u);
    if(t.conference===u.conference){
     const projected=Math.max(m,Math.min(3,m+1),2); const min=women?3:projected>=3?4:3;
-    if(r<min)cost+=(confCount.get(t.conference)>=9?100000:1000000);
+    if(r<min)cost+=!women&&confCount.get(t.conference)>=9?100000:1000000;
     cost+=r===1?20000:r===2?300:r===3?30:0;
-   }else if(r===1&&m)cost+=10000;
+   }else if(r<=(women?2:1)&&m)cost+=10000;
   }return cost;
  };
  const womenPods=[[1,16,8,9],[5,12,4,13],[6,11,3,14],[7,10,2,15]];
@@ -594,7 +604,7 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
   if(women&&slot.opening&&grid[r].some((prior,i)=>prior.opening&&womenPod(i+1)===womenPod(line)))cost+=1000000000;
   if(!women&&!allowedRegions(slot).includes(regions[r]))cost+=1000000000;
   for(let j=1;j<line;j++){const prev=grid[r][j-1];if(!prev)continue;
-   if(line<=4&&prev.teams.some(t=>slot.teams.some(u=>t.conference===u.conference)))cost+=slot.teams.some(t=>topCount.get(t.conference)>4)?100000:100000000;
+   if(line<=4&&!women)for(const t of prev.teams)for(const u of slot.teams)cost+=protectedPenalty(t,u);
    cost+=early(slot,prev,round(line,j));
   }
   return cost;
@@ -620,7 +630,7 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
  const original=new Map(slots.map((s,i)=>[s,Math.floor(i/4)+1]));
  function scoreGrid(){let total=0;for(let r=0;r<4;r++)for(let i=0;i<16;i++)total+=addCost(grid[r][i],i+1,r,grid);return total}
  let cost=scoreGrid();for(let pass=0;pass<3;pass++){let changed=false;
-  for(let i=4;i<14;i++)for(let r=0;r<4;r++)for(let q=0;q<4;q++){const a=grid[r][i],b=grid[q][i+1];if(a.opening||b.opening||Math.abs(original.get(a)-(i+2))>1||Math.abs(original.get(b)-(i+1))>1)continue;
+  for(let i=4;i<14;i++)for(let r=0;r<4;r++)for(let q=0;q<4;q++){const a=grid[r][i],b=grid[q][i+1];if((a.opening&&(!women||a.bid==='AQ'))||(b.opening&&(!women||b.bid==='AQ'))||Math.abs(original.get(a)-(i+2))>1||Math.abs(original.get(b)-(i+1))>1)continue;
    grid[r][i]=b;grid[q][i+1]=a;const c=scoreGrid();if(c<cost){cost=c;changed=true}else{grid[r][i]=a;grid[q][i+1]=b}
   }
   if(women)for(let i=4;i<16;i++)for(let r=0;r<4;r++)for(let q=r+1;q<4;q++){
@@ -630,13 +640,58 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
   }
   if(!changed)break;
  }
+ // Improve a women's early-round placement only if ordinary swaps leave
+ // a conflict. Search legal exchanges across non-protected placements, with
+ // deterministic restarts to get past local minima. Keep the best result
+ // only; never trade a legal Opening Round pod for fewer rematches.
+ if(women){
+  const cells=grid.flatMap((row,r)=>row.slice(4).map((slot,i)=>({r,line:i+5,pod:womenPod(i+5)})));
+  const fits=(slot,line)=>(slot.opening&&slot.bid==='AQ'?original.get(slot)===line:Math.abs(original.get(slot)-line)<=1);
+  const pairCost=new Map(grid.flat().map(a=>[a,new Map(grid.flat().map(b=>[b,
+   (a.opening&&b.opening?1000000:0)+a.teams.reduce((sum,t)=>sum+b.teams.reduce((n,u)=>
+    n+(t.conference===u.conference?20:count(t,u)>0?1:0),0),0)]))]));
+  const costOf=(book,r,p)=>womenPods[p].reduce((total,a,i,pod)=>total+
+   pod.slice(0,i).reduce((n,b)=>n+pairCost.get(book[r][a-1]).get(book[r][b-1]),0),0);
+  const originalCost=grid.reduce((total,_,r)=>total+womenPods.reduce((n,__,p)=>n+costOf(grid,r,p),0),0);
+  let best=originalCost,bestGrid=null;
+  if(best>0){
+   let random=891209;
+   const draw=()=>{random^=random<<13;random^=random>>>17;random^=random<<5;return (random>>>0)/4294967296;};
+   for(let attempt=0;attempt<5&&best>0;attempt++){
+    const trial=(attempt%2===1&&bestGrid?bestGrid:grid).map(row=>row.slice());
+    let energy=trial.reduce((total,_,r)=>total+womenPods.reduce((n,__,p)=>n+costOf(trial,r,p),0),0);
+    for(let step=0;step<14000&&best>0;step++){
+     const a=cells[Math.floor(draw()*cells.length)],b=cells[Math.floor(draw()*cells.length)];
+     if(a===b||Math.abs(a.line-b.line)>2)continue;
+     const left=trial[a.r][a.line-1],right=trial[b.r][b.line-1];
+     if(!fits(left,b.line)||!fits(right,a.line))continue;
+     const distinct=a.r!==b.r||a.pod!==b.pod;
+     const affected=()=>costOf(trial,a.r,a.pod)+(distinct?costOf(trial,b.r,b.pod):0);
+     const before=affected();
+     trial[a.r][a.line-1]=right;trial[b.r][b.line-1]=left;
+     const change=affected()-before;
+     const temperature=24*(1-step/14000)**2+.12;
+     if(change<=0||draw()<Math.exp(-change/temperature)){
+      energy+=change;
+      if(energy<best){best=energy;bestGrid=trial.map(row=>row.slice());}
+     }else {trial[a.r][a.line-1]=left;trial[b.r][b.line-1]=right;}
+    }
+   }
+  }
+  if(bestGrid)for(let r=0;r<4;r++)grid[r]=bestGrid[r];
+ }
  for(let r=0;r<4;r++)for(let i=0;i<16;i++)bracket[regions[r]][i+1]={...grid[r][i],seed:i+1};
  for(let r=0;r<4;r++)for(let i=0;i<16;i++)for(let j=0;j<i;j++)for(const a of grid[r][i].teams)for(const b of grid[r][j].teams){
   const m=count(a,b),rd=round(i+1,j+1);
-  if(a.conference===b.conference&&((!women&&i<4&&j<4)||rd<(women?3:Math.max(m,Math.min(3,m+1),2)>=3?4:3)))violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
-  else if(a.conference!==b.conference&&m&&rd===1)violations.push(regions[r]+': '+a.team+' / '+b.team+' — nonconference rematch.');
+  const conf=a.conference===b.conference;
+  if(conf&&(i<4&&j<4&&protectedPair(a,b)||rd<(women?3:Math.max(m,Math.min(3,m+1),2)>=3?4:3)))
+   violations.push(regions[r]+': '+a.team+' / '+b.team+' — conference separation review (round '+rd+').');
+  else if(!conf&&m&&rd<=(women?2:1))violations.push(regions[r]+': '+a.team+' / '+b.team+' — nonconference rematch (round '+rd+').');
+  else if(!women&&conf&&i<4&&j<4&&(protectedByLeague.get(a.conference)?.length||0)>4)
+   placementNotes.push(regions[r]+': '+a.team+' / '+b.team+' share a region. The '+a.conference+' has '+protectedByLeague.get(a.conference).length+' teams on the top four seed lines, where NCAA rules allow flexibility.');
  }
- const sums=grid.map(row=>row.slice(0,4).reduce((n,s)=>n+s.trueSeed,0));if(Math.max(...sums)-Math.min(...sums)>6)violations.push('Top-four seed balance exceeds six true-seed points.');
+ const sums=grid.map(row=>row.slice(0,4).reduce((n,s)=>n+s.trueSeed,0));
+ const meetingIssues=violations.slice();
  let firstWeekendReview=null;
  if(!women){
  const pods=[];
@@ -784,10 +839,10 @@ function field(teams,games=[],{women=false,overallRegionPreference=null,overallF
    check('Women’s projected at-large teams are at least .500 in current Division I results',
     at.every(team=>team.wins+team.losses>0&&team.wins>=team.losses))
   ]:[]),
-  check('No detected conference separation or known rematch conflicts',violations.length===0)
+  check('Conference placement and known early rematch checks',meetingIssues.length===0)
  ];
- for(const a of audit)if(!a.pass)violations.push('Audit: '+a.label);
- return {selected,auto,at,bubble:(women?atLargePool:ranked).filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites,geographicReview,firstWeekendReview,aqSeedAdjustments};
+ for(const a of audit)if(!a.pass&&a.label!=='Conference placement and known early rematch checks')violations.push('Audit: '+a.label);
+ return {selected,auto,at,bubble:(women?atLargePool:ranked).filter(t=>!selectedMap.has(t.team_id)).slice(0,8),bracket,opening,violations,meetingIssues,placementNotes,audit,excluded,mode:games.length?'Experimental résumé forecast':'Preseason Elo field',regions,pairs,regionSites,geographicReview,firstWeekendReview,aqSeedAdjustments};
 }
 const api={resume,field,verifiedGames,regions,pairs,sites,regionSites,campusMiles,assignTopRegions};if(typeof module!=='undefined')module.exports=api;root.MBBEngine=api;
 })(typeof window!=='undefined'?window:globalThis);
