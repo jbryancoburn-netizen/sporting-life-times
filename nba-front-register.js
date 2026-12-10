@@ -125,7 +125,7 @@ function tablesMarkup(data,meta,records){
 }
 function render(data,meta,records){
  const s=slate(data.schedule,data.archive,meta);return '<section class="nba-front-register" id="nba-at-a-glance" aria-labelledby="nba-peek-title">'+
-  '<div class="nfr-title"><div><p class="nfr-kicker">NBA · Season desk</p><h2 id="nba-peek-title">The league at a glance</h2></div><nav aria-label="NBA data desks"><a href="nba-game-center.html">Daily Ledger</a><a href="nba-standings.html">Standings</a><a href="nba-players.html">Player Leaders</a><a href="nba-rankings.html">RETRO Rankings</a><a href="nba-predictions.html">Forecasts</a></nav></div>'+
+  '<div class="nfr-title"><h2 id="nba-peek-title">Scores &amp; season snapshot</h2></div>'+
   slateMarkup(s,meta)+'<div class="nfr-split">'+tablesMarkup(data,meta,records)+leadersMarkup(data,meta)+'</div></section>';
 }
 window.NBAFrontRegister={render};
