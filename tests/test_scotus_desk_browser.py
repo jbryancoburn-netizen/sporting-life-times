@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         assert page.get_by_role('heading', name='Department of Homeland Security', exact=False).is_visible()
         assert page.get_by_text('10:08 a.m. ET', exact=False).is_visible()
         assert page.get_by_role('link', name='Listen to the Court’s recording', exact=False).get_attribute('href').endswith('/26-426')
-        assert page.get_by_role('link', name='Read the official transcript', exact=False).get_attribute('href').endswith('/26-426_g2bh.pdf')
+        assert page.get_by_role('link', name='Read the official transcript', exact=False).get_attribute('href').endswith('/26-426_j42k.pdf')
         assert page.locator('#case-timeline li').count() == 9
         page.get_by_text('more public docket entries', exact=False).first.click()
         assert page.locator('#case-filings li').count() >= 40

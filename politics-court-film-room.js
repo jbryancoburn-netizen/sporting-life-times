@@ -6,7 +6,7 @@ const BOOK='https://www.supremecourt.gov/visiting/activities/pdf/AboutTheCourtBo
 const RECORD_HOSTS=new Set([COURT,'supremecourt.gov','www.govinfo.gov','www.loc.gov','tile.loc.gov','www.ca1.uscourts.gov','uscourts.gov','uscode.house.gov']);
 const SEATS=[
  ['barrett','Barrett',23,'2–3'],['gorsuch','Gorsuch',27,'13–21'],['sotomayor','Sotomayor',7,'3–10'],
- ['thomas','Thomas',5,'14–16'],['roberts','Roberts',13,'9–13'],['alito','Alito',33,'12–18'],
+ ['thomas','Thomas',5,'14–16'],['roberts','Roberts',13,'9–13'],['alito','Alito',33,'13–19'],
  ['kagan','Kagan',9,'5–8'],['kavanaugh','Kavanaugh',24,'21–24'],['jackson','Jackson',11,'5–14']
 ];
 const SECTIONS=[
