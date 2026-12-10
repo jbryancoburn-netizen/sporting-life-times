@@ -1,36 +1,64 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="All 435 U.S. House district profiles in 50 clickable states, with source-linked 2026 district polling, certified candidate snapshots, historical election results and geography safeguards.">
-<meta name="theme-color" content="#f8f7f3"><title>All 435 House Districts | Political Life and Times</title>
-<link rel="stylesheet" href="politics-house.css?v=20261101-candidate-portraits2"><link rel="stylesheet" href="politics-national-watch.css?v=20261101-unified435"><script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script><script src="politics-house-geography.js?v=20261101-2" defer></script><script src="politics-race-experience.js?v=20261103-historic-finalists1" defer></script><script src="politics-house.js?v=20261101-unified435" defer></script><link rel="stylesheet" href="politics-victorian-unified.css?v=20261106-batch4">
-<script src="politics-2026-returns.js?v=20261106-batch4" defer></script>
-<script src="politics-portraits-calls.js?v=20261106-1" defer></script><link rel="stylesheet" href="slt-sections-nav.css?v=20261109a"><script defer src="slt-sections-nav.js?v=20261109a"></script></head>
-<body data-house-page="atlas"><main class="paper" id="view-content">
-<div class="strip"><span>POLITICAL LIFE AND TIMES · CIVIC AFFAIRS</span><span>ALL 435 HOUSE SEATS · EVIDENCE DESK</span></div>
-<header class="mast"><span class="folio">POLITICAL LIFE AND TIMES · 2026 ELECTION ATLAS</span><h1>The House <em>of Representatives</em></h1><p>Explore 2026 reported congressional returns, then visit every state and district. Called victories and historical comparisons are identified separately.</p></header>
-<nav class="nav" aria-label="Political newspaper navigation"><a href="politics.html">← Political front page</a><a href="#national-map">Select a state</a><a href="#all-states">State directory</a><a href="politics-ballots.html">Official candidate ledger</a><a href="politics-fl-redistricting.html">Florida redraw</a><a href="politics-results.html">2026 Election Results</a><a href="politics-members.html?chamber=house">Current House members</a><a href="politics-members.html?chamber=senate">Current senators</a></nav>
-
-<section class="hero"><div><p class="eyebrow">NATIONAL U.S. HOUSE DIRECTORY · NOVEMBER 3, 2026</p><h2>The 2026 House · results, districts and the road to 218.</h2>
-<p><a class="plt-primary-link" href="#house-returns">Explore 2026 reported returns ↓</a></p><p>Choose a state in the directory or national selector. On its state page, click the actual district shapes to open individual profiles. Each district has a dedicated linked profile with verified 2026 state-government candidate records when available, dated poll releases or explicitly labeled public poll compilations, and actual 2024 House results where available.</p>
-<p id="atlas-updated" class="eyebrow">2026 RETURNS ABOVE · GEOGRAPHIC DISTRICT ATLAS BELOW</p>
-</div><aside class="caution"><strong>Read these colors correctly</strong>
-<p><b>State colors</b> indicate the actual 2024 presidential two-party vote margin, not a House forecast. <b>District colors</b> indicate a dated 2026 House poll lead where available; otherwise, an actual 2024 House result only when boundaries have not changed. Missing comparable evidence stays neutral gray. Lighter colors mean narrower observed margins, not lower confidence or fewer votes.</p></aside></section>
-<div class="metrics" id="metrics"><div class="metric"><b>—</b><span>Individual House seat pages</span></div><div class="metric"><b>—</b><span>Clickable states</span></div><div class="metric"><b>—</b><span>Offices with source-checked candidate slate</span></div><div class="metric"><b>—</b><span>Districts with published 2026 district polls</span></div></div>
-<section id="coverage-section"><div class="section-heading"><h3>District evidence and research coverage</h3><p>Measured from source records · not a forecast</p></div><div class="evidence-coverage-grid" id="coverage-board" aria-live="polite"><p>Auditing 435 district source records…</p></div><p class="footnote">An empty polling or ballot field means the desk has not independently verified that record, not that the district has no candidates or polls. Countywide presidential returns are not district-level results.</p></section>
-<section class="national-watch-section" aria-label="Source-based House contests to watch">
-<div class="national-watch-head"><span>THE 2026 HOUSE · EVIDENCE WATCH</span><h2>Which congressional seats deserve a closer look?</h2>
-<p id="national-watch-count">Checking credible district-specific observations…</p>
-<p>Only close or conflicting observed evidence qualifies. This is not a model-certified 2026 forecast or predicted result.</p>
-</div><div class="national-watch-grid" id="national-watch-races" aria-live="polite"></div>
-</section><section id="national-map"><div class="section-heading"><h3>Choose your state</h3><p>Geographic state outlines · click any state to open all its congressional districts</p></div>
-<div class="board-scroll"><div class="national-shape-map" id="state-tiles" aria-label="Actual geographic shapes of all 50 states, clickable to their congressional maps"><p class="geography-notice">Loading actual state outlines…</p></div></div><p class="map-source">Geographic outlines: U.S. Census-derived US Atlas · Alaska and Hawaii shown as insets · click or keyboard-select a state.</p>
-<div class="legend"><span><i class="swatch blue"></i> Democratic statewide 2024 win</span><span><i class="swatch red"></i> Republican statewide 2024 win</span><span><i class="swatch gray"></i> No comparable evidence (district views)</span><span>Strength of shade = size of observed margin</span></div>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#122940">
+<meta name="description" content="Find the people serving in the U.S. House today, browse all 435 voting districts and 50 states, and read the official legislative record.">
+<title>U.S. House Desk | Political Life &amp; Times</title>
+<link rel="stylesheet" href="slt-sections-nav.css?v=20261109a"><script defer src="slt-sections-nav.js?v=20261109a"></script>
+<link rel="stylesheet" href="politics-house-desk.css?v=20261210"><script defer src="politics-house-desk.js?v=20261210"></script>
+</head>
+<body class="house-desk">
+<main class="hd-frame" id="view-content">
+<nav class="hd-nav" aria-label="Political Life &amp; Times navigation">
+  <a class="hd-brand" href="politics.html">Political Life <span>&amp;</span> Times</a>
+  <div><a aria-current="page" href="politics-house.html">House</a><a href="politics-members.html?chamber=senate">Senate</a><a href="politics-legislation.html">Bills &amp; laws</a><a href="politics-supreme-court.html">Supreme Court</a></div>
+</nav>
+<header class="hd-hero">
+  <div class="hd-heading"><p class="hd-kicker"><span class="hd-dot"></span> Political Life &amp; Times · Congress</p>
+  <h1>U.S. House Desk</h1>
+  <p class="hd-lead">See who holds each seat. Open any district or member’s official votes, bills and committee records.</p>
+  <div class="hd-actions"><a href="#all-states" class="hd-button hd-primary">Find a district or member</a><a href="#national-map" class="hd-button hd-quiet">Explore the map</a></div></div>
+  <aside class="hd-hero-side" id="house-composition" aria-label="Current House seat counts" aria-busy="true">
+    <p class="hd-kicker">House composition</p><h2>Who holds the seats?</h2><p role="status">Loading the House Clerk’s roster…</p>
+  </aside>
+</header>
+<nav class="hd-source-bar" aria-label="Original House documents">
+  <a href="https://clerk.house.gov/Home/ViewFloors">Floor activity</a>
+  <a href="https://clerk.house.gov/Votes">Roll call votes</a>
+  <a href="https://www.govinfo.gov/app/collection/CREC">Congressional Record</a>
+  <a href="politics-house-media.html">House On Air</a>
+</nav>
+<div class="hd-layout">
+<section id="all-states" class="hd-panel" aria-labelledby="hd-directory-title">
+  <header class="hd-section-head"><p class="hd-kicker">Directory</p><h2 id="hd-directory-title">Every voting district</h2><p>Search by district, state or representative. Open the district for its geography and election records, or the member file for congressional documents.</p></header>
+  <form class="hd-filters" id="house-filters">
+    <div class="hd-search"><label for="house-query">District, state or representative</label><input id="house-query" type="search" placeholder="WI-06, Indiana, Glenn Grothman…" autocomplete="off"></div>
+    <div><label for="house-state">State</label><select id="house-state"><option value="">All 50 states</option></select></div>
+    <div><label for="house-status">Party or vacancy</label><select id="house-status"><option value="">All seats</option><option value="D">Democratic</option><option value="R">Republican</option><option value="I">Independent</option><option value="vacant">Vacant</option></select></div>
+  </form>
+  <div class="hd-list-head"><p id="house-results-status" role="status">Loading active House seats…</p><a id="house-state-map-link" class="hd-minor" hidden>State district map</a></div>
+  <ul class="hd-results" id="house-results"></ul>
+  <button id="house-more" class="hd-button hd-outline" type="button" hidden>Show more districts</button>
+  <noscript><p>The interactive directory requires JavaScript. See the <a href="https://clerk.house.gov/Members">official House roster</a> for all seats.</p></noscript>
 </section>
-<section id="all-states"><div class="section-heading"><h3>All 50 states</h3><p>Pick any state to explore its numbered districts</p></div>
-<div class="toolbar"><label for="state-search">Find a state<input type="search" id="state-search" placeholder="Florida, Pennsylvania, California…" autocomplete="off"></label></div>
-<div class="state-list" id="state-list" aria-live="polite"></div></section>
-<section><div class="section-heading"><h3>The source rule</h3></div>
-<p class="footnote">We use official state candidate-list snapshots, FEC district counts and registration counts, MEDSL's original-source-derived 2024 election returns, original published district-specific polling, and clearly labeled secondary summaries of published district polls. Samples and sponsors from the secondary summaries have not been independently verified. A registration does not prove ballot status; national generic ballot polls do not establish a local lead. Nine redrawn states cannot use 2024 district votes without reaggregation into 2026 boundaries. Our independent 2026 House model has not been certified.</p>
+<aside class="hd-side">
+  <section id="national-map" class="hd-panel hd-map" aria-labelledby="hd-map-title">
+    <header class="hd-section-head"><p class="hd-kicker">Geography</p><h2 id="hd-map-title">Explore by state</h2><p>Select a state to open its district page. Colors only indicate the selected state.</p></header>
+    <div id="state-tiles" class="hd-map-body"><p role="status">Loading the U.S. geographic map…</p></div>
+    <p class="hd-source">State outlines: <a href="https://github.com/topojson/us-atlas">US Atlas</a>, derived from the U.S. Census. Alaska and Hawaiʻi are shown as insets.</p>
+    <details class="hd-state-directory"><summary>Open the alphabetical state directory</summary><ul id="state-list"></ul></details>
+  </section>
+  <section id="house-delegations" class="hd-panel" aria-labelledby="hd-delegations-title">
+    <header class="hd-section-head"><p class="hd-kicker">House representation</p><h2 id="hd-delegations-title">Delegates &amp; resident commissioner</h2><p>These offices are listed separately from the 435 voting seats.</p></header>
+    <ul class="hd-delegates" id="house-delegates"><li>Loading the House Clerk’s roster…</li></ul>
+  </section>
+</aside>
+</div>
+<section id="house-returns" class="hd-panel hd-archive" aria-labelledby="hd-archive-title">
+ <header class="hd-section-head"><p class="hd-kicker">Archive · November 3, 2026 election</p><h2 id="hd-archive-title">The 2026 election</h2><p>Returns, ballots and district boundaries are dated election records. They are not used to identify who is currently serving.</p></header>
+ <div class="hd-actions"><a class="hd-button hd-outline" href="politics-results.html">Open election results</a><a href="politics-ballots.html">Candidate filings and ballots</a><a href="politics-fl-redistricting.html">Florida redistricting records</a></div>
 </section>
-<footer><span>POLITICAL LIFE AND TIMES · ORIGINAL ELECTION RESEARCH · NO ENDORSEMENTS</span><span><a href="politics.html">Political front page</a> · <a href="POLITICS_DATA_POLICY.md">Data policy</a></span></footer>
-</main></body></html>
+<footer class="hd-footer"><a href="politics.html">Political Life &amp; Times</a><span>Original public records</span><a href="https://clerk.house.gov/Members">House Clerk</a></footer>
+</main>
+</body></html>

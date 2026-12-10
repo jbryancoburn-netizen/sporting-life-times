@@ -13,7 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "politics-news.json"
@@ -125,13 +125,17 @@ def build(fetcher=fetch_one, now: dt.datetime | None = None) -> dict:
     now = now or NOW()
     articles = []
     status = {}
-    for source, url, hosts in FEEDS:
+    def provider(feed):
+        source, url, hosts = feed
         try:
             found = fetcher(source, url, hosts, now)
-            status[source] = {"status": "ok" if found else "no_recent_matching_stories", "count": len(found)}
-            articles.extend(found)
+            return source, found, {"status": "ok" if found else "no_recent_matching_stories", "count": len(found)}
         except Exception as error:
-            status[source] = {"status": "error", "detail": str(error)[:115], "count": 0}
+            return source, [], {"status": "error", "detail": str(error)[:115], "count": 0}
+    with ThreadPoolExecutor(max_workers=len(FEEDS)) as pool:
+        for source, found, report in pool.map(provider, FEEDS):
+            articles.extend(found)
+            status[source] = report
     # Avoid duplicate syndications, retain original publisher dates.
     dedup = {}
     for article in sorted(articles, key=lambda item: item["published_at"], reverse=True):
@@ -148,12 +152,42 @@ def build(fetcher=fetch_one, now: dt.datetime | None = None) -> dict:
         "category": "U.S. politics"
     }
 
+def retain_on_outage(data: dict, previous: dict) -> dict:
+    """Keep recently verified headlines when their publisher feed times out."""
+    checked = as_utc(data["updated_at"])
+    if data.get("status") != "ok" or not checked:
+        return data
+    hosts_by_feed = {source: hosts for source, _, hosts in FEEDS}
+    merged = {item["url"].lower().rstrip("/"): item for item in data["articles"]}
+    for item in previous.get("articles", []):
+        source = item.get("source", "")
+        health = data["sources"].get(source, {})
+        title = item.get("title")
+        url = allowed_article_link(item.get("url", ""), hosts_by_feed.get(source, ()))
+        published = as_utc(item.get("published_at", ""))
+        if health.get("status") != "error" or not title or not url or not published:
+            continue
+        if not 0 <= (checked - published).total_seconds() <= 72 * 3600:
+            continue
+        merged.setdefault(url.lower().rstrip("/"), {
+            "title": title[:240], "url": url, "source": source,
+            "published_at": published.isoformat(timespec="seconds"), "retained": True
+        })
+    data["articles"] = sorted(merged.values(), key=lambda a: a["published_at"], reverse=True)[:90]
+    data["article_count"] = len(data["articles"])
+    return data
+
+
 def main() -> int:
     data = build()
     print("Politics news providers:", json.dumps(data["sources"], sort_keys=True))
     if data["status"] != "ok":
         print("Not publishing insufficient source coverage; retaining last good edition.", file=sys.stderr)
         return 1
+    try:
+        data = retain_on_outage(data, json.loads(OUTPUT.read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
+        pass
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Published", data["article_count"], "links from", data["source_count"], "reachable feeds.")
     return 0

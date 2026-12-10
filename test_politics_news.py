@@ -34,5 +34,16 @@ class PoliticsNewsTests(unittest.TestCase):
         self.assertEqual(report["articles"], [])
         self.assertEqual(report["status"], "insufficient_sources")
 
+    def test_retains_only_recent_valid_originals_from_failed_providers(self):
+        t = "2026-12-10T12:00:00+00:00"
+        original = [{"title":"Verified old edition","url":"https://www.pbs.org/example","source":"PBS News","published_at":"2026-12-10T09:00:00+00:00"},
+                    {"title":"Untrusted link","url":"https://example.net/example","source":"PBS News","published_at":"2026-12-10T09:00:00+00:00"},
+                    {"title":"Too old","url":"https://www.pbs.org/expired","source":"PBS News","published_at":"2026-12-01T09:00:00+00:00"}]
+        report = news.retain_on_outage({"status":"ok","updated_at":t,"sources":{"PBS News":{"status":"error"}},"articles":[]},
+                                       {"articles":original})
+        self.assertEqual(report["article_count"], 1)
+        self.assertTrue(report["articles"][0]["retained"])
+        self.assertEqual(report["articles"][0]["published_at"], original[0]["published_at"])
+
 if __name__ == "__main__":
     unittest.main()

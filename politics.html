@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Political Life and Times | Political News</title>
-<link rel="stylesheet" href="politics-edition.css?v=1">
-<script src="politics-edition.js?v=1" defer></script>
+<link rel="stylesheet" href="politics-edition.css?v=20261210-record-updates">
+<script src="politics-edition.js?v=20261210-freshness" defer></script>
+<script src="politics-record-updates.js?v=20261210" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -25,14 +26,25 @@
 </nav>
 </header>
 <main>
-<aside class="atlas-note" aria-labelledby="political-records-title"><h2 id="political-records-title">The Public Record</h2>
-<p>Read the originals: member votes, bill versions, enacted laws, and Supreme Court filings.</p>
-<nav aria-label="Browse original public documents">
-<a href="politics-members.html?chamber=house">House Member Files</a> ·
-<a href="politics-members.html?chamber=senate">Senate Member Files</a> ·
-<a href="politics-legislation.html">Bill &amp; Law Files</a> ·
+<section class="public-record" aria-labelledby="political-records-title">
+<p class="public-record-kicker">Congress &amp; the Courts</p>
+<h2 id="political-records-title">The Public Record</h2>
+<p>Read the originals: recorded votes, bill text, enacted laws, and Supreme Court documents.</p>
+<nav aria-label="Browse original public documents" class="public-record-nav">
+<a href="politics-members.html?chamber=house">House Member Files</a>
+<a href="politics-members.html?chamber=senate">Senate Member Files</a>
+<a href="politics-legislation.html">Bill &amp; Law Files</a>
 <a href="politics-supreme-court.html">Supreme Court Case Files</a>
-</nav></aside>
+</nav>
+<h3>Recent official records</h3>
+<p id="public-record-updates-status" class="public-update-muted" role="status">Loading official record updates…</p>
+<div class="public-record-updates" id="public-record-updates">
+<section id="public-house-updates" class="public-update house"><h3>House votes</h3><ul></ul><p class="public-update-muted"></p><a href="https://clerk.house.gov/Votes">House Clerk vote archive</a></section>
+<section id="public-senate-updates" class="public-update senate"><h3>Senate votes</h3><ul></ul><p class="public-update-muted"></p><a href="https://www.senate.gov/legislative/votes_new.htm">Senate roll-call archive</a></section>
+<section id="public-court-updates" class="public-update court"><h3>Supreme Court</h3><ul></ul><p class="public-update-muted"></p><a href="politics-supreme-court.html#court-document-library">Search official Court documents</a></section>
+<section id="public-law-updates" class="public-update law"><h3>Published laws</h3><ul></ul><p class="public-update-muted"></p><a href="politics-legislation.html?view=laws">Find full enacted laws</a></section>
+</div>
+</section>
 
 <section id="top-stories" aria-labelledby="top-title">
 <div class="section-heading"><h2 id="top-title">Top Stories</h2><p id="news-status" role="status">Loading publisher headlines…</p></div>

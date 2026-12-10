@@ -8,10 +8,11 @@
   const esc = (s="") => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
   const clean = (s="") => String(s).normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase();
   const memberUrl = m => `politics-members.html?member=${encodeURIComponent(m)}`;
-  const memberIndex = (chamber="",state="") => {
+  const memberIndex = (chamber="",state="",sort="") => {
     const p = new URLSearchParams();
     if (chamber) p.set("chamber",chamber);
     if (state) p.set("state",state);
+    if (sort) p.set("sort",sort);
     return "politics-members.html" + (p.size ? "?" + p : "");
   };
   const clerk = "https://clerk.house.gov/Members";
@@ -64,6 +65,18 @@
       ${a(memberIndex("house",state),"House member files")}</div><small>Senate roster checked ${date(d.roster_dates.senate)}.</small>`;
   }
 
+  const compareName = (a,b) => String(a.sort || a.name).localeCompare(String(b.sort || b.name),"en",{sensitivity:"base"})
+    || a.name.localeCompare(b.name,"en",{sensitivity:"base"});
+  const seatNumber = m => {
+    const number = /^([A-Z]{2})-(\d+)$/.exec(m.seat || "");
+    return number ? Number(number[2]) : Infinity;
+  };
+  function compareDistrict(d,a,b) {
+    return (d.states[a.state] || a.state).localeCompare(d.states[b.state] || b.state,"en")
+      || (Number(b.chamber==="house")-Number(a.chamber==="house"))
+      || (seatNumber(a)-seatNumber(b)) || compareName(a,b);
+  }
+
   function index(d) {
     const people = Object.values(d.members).filter(validPerson);
     const houses = people.filter(p=>p.chamber==="house");
@@ -72,6 +85,10 @@
     const vacancies = Object.values(d.house_offices).filter(o=>!o.member);
     const chamber = ["house","senate"].includes(params.get("chamber")) ? params.get("chamber") : "";
     const state = Object.hasOwn(d.states,params.get("state")) ? params.get("state") : "";
+    const requestedSort = params.get("sort");
+    const chosenSort = chamber === "senate" ? "last-name" :
+      ["last-name","district"].includes(requestedSort) ? requestedSort :
+      chamber === "house" && state ? "district" : "last-name";
     surface.innerHTML = header("Political Life & Times / Public records", "Congressional Member Files",
       "Start with a person. See the bills they sponsored, how they voted on a recorded question, and what they said in the Congressional Record, with links to the original documents.") +
       `<div class="member-totals" aria-label="Roster counts">
@@ -86,6 +103,7 @@
           <label>Member name, state or district <input type="search" id="member-search" placeholder="Glenn Grothman, Wisconsin or WI-06" autocomplete="off"></label>
           <label>Chamber <select id="member-chamber"><option value="">Both chambers</option><option value="house" ${chamber==="house"?"selected":""}>House</option><option value="senate" ${chamber==="senate"?"selected":""}>Senate</option></select></label>
           <label>State or territory <select id="member-state"><option value="">All places</option>${Object.entries(d.states).sort((a,b)=>a[1].localeCompare(b[1])).map(([code,name])=>`<option value="${esc(code)}" ${state===code?"selected":""}>${esc(name)}</option>`).join("")}</select></label>
+          <label>Sort by <select id="member-sort"><option value="last-name" ${chosenSort==="last-name"?"selected":""}>Last name (A–Z)</option><option value="district" ${chosenSort==="district"?"selected":""} ${chamber==="senate"?"disabled":""}>District number</option></select></label>
         </div>
         <p id="member-results-status" role="status"></p>
         <ul class="member-grid" id="member-results"></ul>
@@ -100,15 +118,17 @@
     const search = document.querySelector("#member-search");
     const chambers = document.querySelector("#member-chamber");
     const states = document.querySelector("#member-state");
+    const sort = document.querySelector("#member-sort");
     const results = document.querySelector("#member-results");
     const status = document.querySelector("#member-results-status");
     const more = document.querySelector("#member-more");
-    const all = [...people, ...vacancies.map(o=>({...o,name:"Vacant House seat",chamber:"house",sort:"zz"+o.seat}))]
-      .sort((a,b)=>a.sort.localeCompare(b.sort));
+    const all = [...people, ...vacancies.map(o=>({...o,name:"Vacant House seat",chamber:"house",sort:"zz"+o.seat}))];
+    const byName = [...all].sort(compareName);
+    const byDistrict = [...all].sort((a,b)=>compareDistrict(d,a,b));
     let limit=48;
     function show() {
       const words = clean(search.value).trim().split(/\s+/).filter(Boolean);
-      const set = all.filter(m => (!chambers.value || m.chamber===chambers.value) && (!states.value || m.state===states.value)
+      const set = (sort.value === "district" ? byDistrict : byName).filter(m => (!chambers.value || m.chamber===chambers.value) && (!states.value || m.state===states.value)
         && words.every(w=> clean([m.name,m.id,place(m,d),m.role].join(" ")).includes(w)));
       status.textContent = `${set.length} matching ${set.length===1?"file":"files"} · showing ${Math.min(limit,set.length)}`;
       results.innerHTML = set.slice(0,limit).map(m=>`<li><p>${validPerson(m)?details(m):a("https://clerk.house.gov/Members/ViewVacancies",m.name,"member-person")}</p>
@@ -118,13 +138,16 @@
     }
     function change() {
       limit=48;
-      const target = memberIndex(chambers.value,states.value);
+      sort.querySelector('option[value="district"]').disabled = chambers.value === "senate";
+      if (chambers.value === "senate") sort.value = "last-name";
+      const target = memberIndex(chambers.value,states.value,sort.value);
       if (typeof history.replaceState === "function") history.replaceState(null,"",target);
       show();
     }
     search.addEventListener("input",()=>{limit=48;show();});
     chambers.addEventListener("change",change);
     states.addEventListener("change",change);
+    sort.addEventListener("change",change);
     more.addEventListener("click",()=>{const start=limit;limit+=48;show();results.children[start]?.querySelector("a")?.focus();});
     show();
   }
