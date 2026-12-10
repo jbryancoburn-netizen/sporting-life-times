@@ -126,9 +126,13 @@ const verificationLabel='DIII RETRO — UNDER DATA VERIFICATION';
 const completedReviewLabel='Completed · score under review';
 const isCompletedScoreReview=g=>g.status==='completed_score_review'&&Boolean(g.completed_score_review);
 const reviewedReplay=g=>g.status==='final'&&g.result_resolution==='reviewed official host game replay'?g.official_replay_review:null;
+const reviewedExternalFinal=g=>g.status==='final'&&g.elo_eligible===false&&
+ !g.result_disputed&&!g.identity_review_required&&!g.site_review_required&&
+ g.result_resolution==='reviewed official result against outside-DIII opponent'?g.reviewed_external_result:null;
 const row=(t,i)=>'<div class="board-row"><span>'+esc(i==null?'':i+1)+'</span>'+emblem(t)+'<a class="school-link" href="'+teamLink(t)+'">'+esc(t.name)+'</a><span>'+esc(t.w||0)+'–'+esc(t.l||0)+'</span><span>'+pct(t)+'%</span><span class="elo">'+(state.certified?Math.round(t.elo||1500):'—')+'</span></div>';
 function card(g){
- const unresolved=Boolean(g.home_away_unresolved),reviewing=isCompletedScoreReview(g),replay=reviewedReplay(g);
+ const unresolved=Boolean(g.home_away_unresolved),reviewing=isCompletedScoreReview(g),replay=reviewedReplay(g),
+  reviewedExternal=reviewedExternalFinal(g);
  const a=g.away_external_label?outsideOpponent(g.away_external_label):team(g.away);
  const h=g.home_external_label?outsideOpponent(g.home_external_label):team(g.home);
  const final=!unresolved&&g.status==='final',live=!unresolved&&g.status==='live';
@@ -149,6 +153,7 @@ function card(g){
   '<p class="ledger26-detail-note"><strong>HOME / AWAY AND SITE DISPUTED.</strong> Teams listed alphabetically, not as verified away/home; no score or Elo is inferred.</p>':'';
  const eligibility=replay?'Final score verified from the arena scoreboard in the official game replay.':
   reviewing?'The schools report different final scores. No score or RETRO result is shown until it is verified.':
+  reviewedExternal?'Final verified from official results. Opponent is outside NCAA DIII; this game is excluded from DIII RETRO and conference standings.':
   g.schedule_only?'No final result reported':
   g.elo_eligible?'NCAA-verified DIII result':'Opponent eligibility unverified; excluded from Elo';
  const citations=(g.conflict_sources||[]).filter(v=>/^https:\/\//.test(v)).map((v,i)=>
@@ -180,7 +185,9 @@ function card(g){
    (g.neutral?' · NEUTRAL SITE':''))+'</p>'+
   '<p class="ledger26-detail-note">'+esc(eligibility)+'</p>'+
   (g.venue_location?'<p class="ledger26-detail-note">Location: '+esc(g.venue_location)+'</p>':'')+
-  gameRadioMarkup(g)+'<p>'+links+'</p><p>'+source(g)+(citations?' · '+citations:'')+'</p>'+
+  gameRadioMarkup(g)+'<p>'+links+'</p><p>'+source(g)+(citations?' · '+citations:'')+
+  (radioEvidenceUrl(reviewedExternal?.source_url)?' · <a href="'+esc(reviewedExternal.source_url)+
+  '" target="_blank" rel="noopener noreferrer">OFFICIAL GAME RESULT ↗</a>':'')+'</p>'+
   (completionSources?'<p class="ledger26-detail-note">'+completionSources+'</p>':'')+
   (replaySources?'<p class="ledger26-detail-note">'+replaySources+'</p>':'')+
   (final&&g.elo_eligible&&!replay?window.SLTBoxImpact?.ncaaSlot(g,a,h,gender,3)||'':'')+
@@ -441,8 +448,11 @@ async function start(){
   // Official school schedules also contain legitimate opponents outside
   // the NCAA DIII membership crosswalk. Show them without a fake team ID,
   // score, predicted winner, or Elo eligibility.
-  const reviewedDuplicateFixtures=new Map(d.games.filter(g=>isCompletedScoreReview(g)||reviewedReplay(g)).map(g=>
-    [g.completed_score_review?.duplicate_school_calendar_fixture?.id,g.completed_score_review?.duplicate_school_calendar_fixture]));
+  const reviewedDuplicateFixtures=new Map(d.games.map(g=>{
+    const proof=(isCompletedScoreReview(g)||reviewedReplay(g)?g.completed_score_review:
+      reviewedExternalFinal(g))?.duplicate_school_calendar_fixture;
+    return [proof?.id,proof];
+  }).filter(([id])=>id));
   let unresolvedOpponentGames=0;
   for(const f of fixtureData?.unresolved_opponent_fixtures||[]){
     const proof=reviewedDuplicateFixtures.get(f.id);
