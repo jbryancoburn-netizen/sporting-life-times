@@ -6,6 +6,7 @@ on:
     paths:
       - 'd3-*-basketball.html'
       - 'd3-basketball.js'
+      - 'd3-reviewed-school-finals.js'
       - 'd3-basketball.css'
       - 'scripts/build_d3_basketball.mjs'
       - 'scripts/d3_reviewed_external_results.mjs'
@@ -17,11 +18,13 @@ on:
       - 'data/d3-reviewed-external-results-2026-27.json'
       - 'data/d3-reviewed-postponements-2026-27.json'
       - 'data/d3-reviewed-duplicate-fixtures-2026-27.json'
+      - 'data/d3-reviewed-school-fixture-finals-2026-27.json'
       - 'data/d3-reviewed-legacy-scoreboard-aliases-2026-27.json'
       - 'tests/test_d3_reviewed_results.py'
       - 'tests/d3-reviewed-external-results.test.mjs'
       - 'tests/d3-reviewed-postponements.test.mjs'
       - 'tests/d3-reviewed-fixture-duplicates.test.mjs'
+      - 'tests/d3-reviewed-school-fixture-finals.test.mjs'
       - 'scripts/recover_d3_logo_slugs.py'
       - '.github/workflows/d3-basketball.yml'
   schedule:
@@ -53,6 +56,7 @@ jobs:
           node --test tests/d3-reviewed-external-results.test.mjs
           node --test tests/d3-reviewed-postponements.test.mjs
           node --test tests/d3-reviewed-fixture-duplicates.test.mjs
+          node --test tests/d3-reviewed-school-fixture-finals.test.mjs
       - name: Recover first-party school results
         run: |
           python3 -m pip install beautifulsoup4
