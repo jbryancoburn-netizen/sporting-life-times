@@ -576,38 +576,54 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
  white-space:normal;overflow-wrap:normal;word-break:normal;text-transform:none;
 }
 
-/* Scorebug badges are controls, not a second heading line. Give the school
-   name the only flexible width; keep conference, record, NET and spread legible. */
-@media(max-width:620px){
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):has(>.ledger26-conference-link):not(:has(>.ledger26-poll)){
-  flex-wrap:nowrap;column-gap:4px;
- }
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-conference-link):not(:has(>.ledger26-poll))>.ledger26-team-link{
-  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
- }
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):not(:has(>.ledger26-poll))>.ledger26-conference-link{
-  width:36px;height:28px;margin-inline-start:0;
-  grid-template:minmax(0,1fr) / minmax(0,1fr);
- }
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-conference-link):not(:has(>.ledger26-poll))>.cbb-net-game{
-  margin-inline-start:0;padding-inline:4px;
- }
+/* Keep the school and game badges on one line at every Ledger width. Only
+   the school label can give up space; scores and reachable controls stay put. */
+.sl-ledger-page #sl-games .ledger26-single-line-heading{
+ display:flex;align-items:center;flex-wrap:nowrap;min-width:0;gap:3px;white-space:nowrap;
 }
-@media(max-width:420px){
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):has(>.ledger26-conference-link):not(:has(>.ledger26-poll)){
-  column-gap:3px;
+#sl-games .ledger26-single-line-heading>:is(.ledger26-team-link,.ledger26-team-label){
+ flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#sl-games .ledger26-single-line-heading>:not(.ledger26-team-link,.ledger26-team-label){
+ flex:none;white-space:nowrap;
+}
+.sl-ledger-page #sl-games .ledger26-three-states .ledger26-single-line-heading .ledger26-conference-link{
+ margin-inline-start:0;grid-template:minmax(0,1fr) / minmax(0,1fr);
+}
+#sl-games .ledger26-single-line-heading>.cbb-net-game{margin-inline-start:0;padding-inline:4px}
+#sl-games .ledger26-single-line-heading>.ledger26-conference-mark{margin:0}
+#sl-games .ledger26-small-polls,#sl-games .ledger26-small-league-record,#sl-games .ledger26-school-compact{display:none}
+#sl-games .ledger26-form-and-poll{display:contents}
+@media(max-width:620px){
+ /* The same poll data remains visible beside the existing recent-form strip. */
+ .sl-ledger-page #sl-games .ledger26-single-line-heading>.ledger26-poll{display:none}
+ #sl-games .ledger26-form-and-poll:has(.ledger26-small-polls){display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin-top:3px}
+ #sl-games .ledger26-small-polls{display:inline-flex;flex:none;align-items:center;gap:3px}
+ #sl-games .ledger26-small-polls .ledger26-poll{
+  margin:0;padding:1px 3px;border:1px solid currentColor;border-radius:3px;
+  font-size:9px;line-height:1.1;white-space:nowrap;color:var(--ledger26-readable-ink,currentColor)!important;
+ }
+ .sl-ledger-page #sl-games .ledger26-scorebug .ledger26-team .ledger26-form-and-poll>.ledger26-scout{margin-block:0}
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-single-line-heading .ledger26-conference-link{
+  width:36px;height:28px;
  }
 }
 @media(max-width:380px){
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):not(:has(>.ledger26-poll))>.ledger26-conference-link{
-  width:33px;
- }
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-conference-link):not(:has(>.ledger26-poll))>.ledger26-favorite-spread{
-  padding-inline:4px;
- }
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-single-line-heading .ledger26-conference-link{width:33px}
+ #sl-games .ledger26-single-line-heading>.ledger26-favorite-spread{padding-inline:4px}
 }
 @media(max-width:355px){
- .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):not(:has(>.ledger26-poll))>.ledger26-conference-link{
-  width:32px;height:24px;
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-single-line-heading .ledger26-conference-link{width:32px;height:24px}
+ /* On the narrowest phones, give the name the space of the league split.
+    Keep the overall record inline and the league record beside recent form. */
+ #sl-games .ledger26-inline-league-record{display:none}
+ #sl-games .ledger26-form-and-poll:has(.ledger26-small-league-record){display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin-top:3px}
+ #sl-games .ledger26-small-league-record{
+  display:inline-flex;flex:none;font:700 9px/1.15 Arial,sans-serif;white-space:nowrap;
+  color:var(--ledger26-readable-ink,currentColor);
  }
+ #sl-games .ledger26-school-full{
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;
+ }
+ #sl-games .ledger26-school-compact{display:inline}
 }
