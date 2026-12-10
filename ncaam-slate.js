@@ -107,6 +107,52 @@ const liveStatusFromEvent=(event,women)=>{
  return String(type.shortDetail||type.detail||type.description||'LIVE');
 };
 const gameKey=(id,day)=>String(id||'')+'|'+String(day||'');
+const finalTextOvertime=value=>{
+ const m=String(value||'').trim().match(/^final\s*(?:\/\s*|\(\s*|\s+)([1-9]\d?)?\s*OT\s*\)?$/i);
+ return m?Number(m[1]||1):null;
+};
+const finalLabel=overtime=>'Final'+(overtime>0?' ('+(overtime===1?'':overtime)+'OT)':'');
+function finalEventOvertime(event,women){
+ const status=event?.status,type=status?.type;
+ if(type?.state!=='post'||type.completed!==true||
+    /forfeit|cancel|postpon|suspend|disput|review/i.test([type.name,type.shortDetail,type.detail,type.description].join(' ')))return null;
+ for(const label of [type.shortDetail,type.detail]){
+  const n=finalTextOvertime(label);
+  if(n!==null)return n;
+ }
+ const regulation=women?4:2,period=status.period;
+ return Number.isSafeInteger(period)&&period>=regulation&&period<regulation+100?period-regulation:null;
+}
+// Reuse the date's scoreboard response for older, archived finals as well as
+// games currently being polled. A label never changes the score or matchup.
+function indexFinalOvertime(raw,day,women){
+ const index=new Map();
+ for(const event of raw?.events||[]){
+  if(!validId(event?.id)||isoDate(event.date)!==day)continue;
+  const overtime=finalEventOvertime(event,women);
+  const competitors=event.competitions?.[0]?.competitors||[];
+  if(overtime===null||competitors.length!==2)continue;
+  const teams=competitors.map(t=>{
+   const score=t.score?.value??t.score?.displayValue??t.score;
+   return [String(t.team?.id||''),score==null||score===''?NaN:Number(score)];
+  });
+  if(teams.some(([id,score])=>!validId(id)||!Number.isSafeInteger(score)||score<0||score>500)||
+     teams[0][0]===teams[1][0]||teams[0][1]===teams[1][1])continue;
+  const key=gameKey(event.id,day);
+  const entry={overtime,signature:JSON.stringify(teams.sort())};
+  const prior=index.get(key);
+  if(!index.has(key))index.set(key,entry);
+  else if(!prior||prior.overtime!==overtime||prior.signature!==entry.signature)index.set(key,null);
+ }
+ return index;
+}
+function withFinalOvertime(game,index){
+ if(game.phase!=='final'||game.kind==='exhibition')return game;
+ const entry=index?.get(gameKey(game.id,game.day));
+ const signature=entry?JSON.stringify([[String(game.away.id),game.away.score],[String(game.home.id),game.home.score]].sort()):null;
+ const overtime=entry&&entry.signature===signature?entry.overtime:game.overtimePeriods??finalTextOvertime(game.status);
+ return overtime===null?game:{...game,overtimePeriods:overtime,status:finalLabel(overtime)};
+}
 // Accept only source-reported venues for the exact event/date and competitors.
 function sourcedGameVenues(raw,day,knownGames){
  const known=new Map((knownGames||[]).filter(g=>g?.day===day).map(g=>[gameKey(g.id,g.day),g]));
@@ -194,7 +240,8 @@ function normalizeMen(feed,forecasts,crossList,outside={},archivedFinals=null){
       if(previous){
         if(phase==='final'&&previous.day===g.day&&
            previous.away.id===String(g.away_id)&&previous.home.id===String(g.home_id)){
-          previous.phase='final';previous.status='Final';
+          const sameFinal=previous.phase==='final'&&previous.away.score===as&&previous.home.score===hs;
+          previous.phase='final';previous.status=finalLabel(sameFinal?finalTextOvertime(previous.status):null);
           previous.away.score=as;previous.home.score=hs;previous.completed=true;
           previous.source='NCAA-origin verified final';previous.evidence='final-source';
         }
@@ -434,7 +481,7 @@ function seasonSeriesLink(previous,women,hasGamefile=true){
 }
 const formatClock=g=>{
   if(g.phase==='live')return String(g.status||'LIVE').replace(/^\d+\/\d+\s*-\s*/,'');
-  if(g.phase==='final')return 'FINAL';
+  if(g.phase==='final')return finalLabel(g.overtimePeriods??finalTextOvertime(g.status)).toUpperCase();
   if(!g.timed||!g.date)return 'TIPOFF TBA';
   const d=new Date(g.date);
   return Number.isFinite(+d)?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(d):'TIPOFF TBA';
@@ -548,6 +595,7 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
   if(!women&&(String(event.id)==='401909496'||/cancel|postpon/i.test([event.status?.type?.name,event.status?.type?.description,event.status?.type?.detail].join(' '))))return[];
   const state=event.status?.type?.state,phase=state==='in'?'live':state==='post'?'final':'upcoming';
   const completed=phase==='final'&&event.status?.type?.completed===true;
+  const overtimePeriods=completed?finalEventOvertime(event,women):null;
   const siteVerified=typeof match.neutralSite==='boolean',neutral=!siteVerified||match.neutralSite===true;
   const ap=score(away.score?.value??away.score?.displayValue??away.score);
   const hp=score(home.score?.value??home.score?.displayValue??home.score);
@@ -557,7 +605,9 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
     away:{id:String(away.team.id),canonical:a?String(a.id):'',name:String(away.team.id)==='2145'?'Colorado Springs':a?.name||label(away,a)||prior?.away?.name||named(away),full:a?.espn_name||label(away,a)||prior?.away?.full||named(away),schoolName:away.team?.location||'',feedLogo:away.team?.logo||prior?.away?.feedLogo||'',abbreviation:away.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(away.timeoutsRemaining)?away.timeoutsRemaining:null,score:phase==='upcoming'?null:ap},
     home:{id:String(home.team.id),canonical:h?String(h.id):'',name:String(home.team.id)==='2145'?'Colorado Springs':h?.name||label(home,h)||prior?.home?.name||named(home),full:h?.espn_name||label(home,h)||prior?.home?.full||named(home),schoolName:home.team?.location||'',feedLogo:home.team?.logo||prior?.home?.feedLogo||'',abbreviation:home.team?.abbreviation||'',timeoutsRemaining:Number.isInteger(home.timeoutsRemaining)?home.timeoutsRemaining:null,score:phase==='upcoming'?null:hp},
     venue:match.venue?.fullName||'',broadcast:(match.broadcasts||[]).flatMap(x=>x.names||[]).join(' / '),
-    status:liveStatusFromEvent(event,women),momentum:phase==='live'?momentumFromCompetition(match,away,home):null,
+    status:phase==='final'?finalLabel(overtimePeriods):liveStatusFromEvent(event,women),
+    overtimePeriods,
+    momentum:phase==='live'?momentumFromCompetition(match,away,home):null,
     playByPlayAvailable:typeof match.playByPlayAvailable==='boolean'?match.playByPlayAvailable:null,
     possession:phase==='live'&&[away.team.id,home.team.id].includes(String(match?.possession))?
       (String(match.possession)===String(away.team.id)?'away':'home'):null,
@@ -580,7 +630,12 @@ function reconcileLive(published,updates){
   if(prior.phase==='live'&&g.phase==='live'&&prior.away.score===g.away.score&&
      prior.home.score===g.home.score&&Number.isFinite(prior.scoreObservedAt)&&
      Number.isFinite(g.scoreObservedAt)&&g.scoreObservedAt<prior.scoreObservedAt)continue;
-  result.set(String(g.id),{...prior,...g,away:{...prior.away,...g.away},home:{...prior.home,...g.home},
+  const sameFinal=g.phase==='final'&&prior.phase==='final'&&
+    g.away.score===prior.away.score&&g.home.score===prior.home.score;
+  const overtime=g.phase==='final'?(g.overtimePeriods??finalTextOvertime(g.status)??
+    (sameFinal?(prior.overtimePeriods??finalTextOvertime(prior.status)):null)):null;
+  result.set(String(g.id),{...prior,...g,overtimePeriods:overtime,
+    status:overtime===null?g.status:finalLabel(overtime),away:{...prior.away,...g.away},home:{...prior.home,...g.home},
     venue:g.venue||prior.venue,broadcast:g.broadcast||prior.broadcast,probability:prior.probability,
     date:g.timed&&g.date?g.date:prior.date||g.date,timed:Boolean(g.timed||prior.timed),
     neutral:g.site_verified===true?g.neutral:prior.neutral??g.neutral,
@@ -1454,7 +1509,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
    }
  }catch{/* The archived forecast is still available where published. */}
  return window.SLTBasketballScorebug?.render({
-  gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
+  gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',overtimePeriods:g.overtimePeriods,momentum:g.momentum||null,possession:g.possession||null,
   retroLivePlay:g.retroLivePlay,liveTimeout:g.liveTimeout===true,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
   pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, singleLineTeamHeading:true, captureDetails,captureLiveTopline,
@@ -1568,7 +1623,7 @@ document.addEventListener('toggle',event=>{
 },true);
 // Broadcast listings are independent of whether a game has tipped off.
 // Enrich by exact event ID AND date; never borrow another fixture's network.
-const broadcastByDate=new Map();
+const broadcastByDate=new Map(),finalOvertimeByDate=new Map();
 const confirmedTipoffsByDate=new Map();
 let broadcastRequestDay='';
 const broadcastCheckedAt=new Map();
@@ -1596,6 +1651,7 @@ async function refreshBroadcasts(day,force=false){
    futureFixturesByDate.set(day,upcoming);
   }
   broadcastByDate.set(day,byId);
+  finalOvertimeByDate.set(day,indexFinalOvertime(raw,day,women));
   confirmedTipoffsByDate.set(day,tipoffs);
   broadcastCheckedAt.set(day,Date.now());
   if(selected===day)render();
@@ -1634,7 +1690,8 @@ const broadcastPairKey=(gender,day,a,b)=>gender+'|'+day+'|'+[String(a),String(b)
  const cached=publishedBroadcasts.get(broadcastPairKey(women?'women':'men',g.day,g.away.id,g.home.id));
  const confirmedTime=confirmedTipoffsByDate.get(g.day)?.get(String(g.id));
  const game=enrichGameLocation({...g,broadcast:broadcaster||g.broadcast||cached||'',date:g.timed?g.date:(confirmedTime||g.date),timed:g.timed||Boolean(confirmedTime)},site);
- return women?fillWomenForecast(game,rankOf(game.home,ratings,true),rankOf(game.away,ratings,true),scoreCalibration,retroPublished):game;
+ const withEnding=withFinalOvertime(game,finalOvertimeByDate.get(g.day));
+ return women?fillWomenForecast(withEnding,rankOf(game.home,ratings,true),rankOf(game.away,ratings,true),scoreCalibration,retroPublished):withEnding;
 });
 
 function addCardExtras(shown){
@@ -2052,5 +2109,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{indexSeasonSeries,previousSeasonMeeting,seasonSeriesLink,indexLedgerAffiliations,ledgerRatingContext,keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
+return{indexSeasonSeries,previousSeasonMeeting,seasonSeriesLink,indexLedgerAffiliations,ledgerRatingContext,keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,indexFinalOvertime,withFinalOvertime,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
 });
