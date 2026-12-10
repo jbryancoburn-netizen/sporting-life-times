@@ -406,11 +406,11 @@ def apply_confirmed_schedule_fixtures(games, teams, evidence, today):
 
 
 def apply_reviewed_school_fixtures(games, teams, evidence, today):
-    """Add independently verified league dates even without an NCAA game ID.
+    """Add independently verified games even without an NCAA game ID.
 
-    Only a specific, scoreless NCAA listing can be removed in favor of a
-    confirmed replacement, and only if the genuine return date still exists.
-    Do not alias the incorrect listing to an event with a different opponent.
+    League status is explicit and can remain unconfirmed when source markers
+    disagree. A neutral fixture requires a separate official host/site source.
+    An incorrect existing listing is never aliased to a different opponent.
     """
     from datetime import date
     from urllib.parse import urlsplit
@@ -429,8 +429,15 @@ def apply_reviewed_school_fixtures(games, teams, evidence, today):
         sources = row.get("evidence", [])
         clock = row.get("start_time")
         league = row.get("league")
+        conference = row.get("conference_game", True)
+        neutral = row.get("neutral", False)
+        neutral_url = row.get("neutral_site_source_url")
         gid = row.get("id", "")
-        if (away == home or not league or not isinstance(gid, str)
+        if (away == home or not isinstance(gid, str)
+                or type(neutral) is not bool
+                or (conference is not None and type(conference) is not bool)
+                or (conference is True and (not league or neutral))
+                or (neutral and (len(independent_hosts(sources)) < 3 or neutral_url not in sources))
                 or not re.fullmatch(r"d2schoolgrid-2026-(?:men|women)-" +
                     re.escape(f"{away}-{day}-{home}"), gid)
                 or not date(2026,11,1) <= date.fromisoformat(day) <= date(2027,4,12)
@@ -438,23 +445,28 @@ def apply_reviewed_school_fixtures(games, teams, evidence, today):
                 or (clock and not re.fullmatch(r"(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET", clock))
                 or not all(teams.get(t, {}).get("d2_confirmed") is True
                            and not teams[t].get("not_eligible_for_dii_elo")
-                           and teams[t].get("conference") == league for t in (away, home))):
+                           and (conference is not True or teams[t].get("conference") == league)
+                           for t in (away, home))):
             counts["held"] += 1
             continue
         matches = [g for g in games.values() if g.get("date") == day
                    and {g.get("away"), g.get("home")} == {away, home}]
         game = matches[0] if len(matches) == 1 else None
         if (len(matches) > 1 or (gid in games and games[gid] is not game)
-                or (game and ((game.get("away"), game.get("home")) != (away, home)
-                              or game.get("neutral")
+                or (game and ((not neutral and (game.get("away"), game.get("home")) != (away, home))
+                              or bool(game.get("neutral")) != neutral
                               or game.get("status") not in ("scheduled", "final", "live")
-                              or game.get("conference_game") is False))
+                              or (conference is not None and game.get("conference_game") is not None
+                                  and game.get("conference_game") is not conference)))
                 or (game is None and day < today.isoformat())):
             counts["held"] += 1
             continue
 
         rejected = None
         if old := row.get("reject_wrong_opponent"):
+            if neutral or conference is not True:
+                counts["held"] += 1
+                continue
             old_id = old.get("id")
             rematch_id = old.get("true_fixture_id")
             r = games.get(rematch_id, {})
@@ -481,7 +493,7 @@ def apply_reviewed_school_fixtures(games, teams, evidence, today):
             game = games[gid] = {
                 "id": gid, "date": day, "away": away, "home": home,
                 "status": "scheduled", "away_score": None, "home_score": None,
-                "elo_eligible": True, "verified": True, "neutral": False,
+                "elo_eligible": True, "verified": True, "neutral": neutral,
                 "source": "Independently verified DII school and conference schedules",
                 "source_url": sources[0],
             }
@@ -489,9 +501,17 @@ def apply_reviewed_school_fixtures(games, teams, evidence, today):
         else:
             counts["matched"] += 1
         game["official_schedule_sources"] = sorted(set(game.get("official_schedule_sources") or []).union(sources))
-        if game.get("conference_game") is None:
-            game["conference_game"] = True
+        if neutral:
+            game.setdefault("neutral_source_url", neutral_url)
+            if row.get("tournament"):
+                game.setdefault("tournament", row["tournament"])
+        if game.get("conference_game") is None and conference is not None:
+            game["conference_game"] = conference
             game["conference_game_sources"] = sources
+        if game.get("conference_game") is None and row.get("conference_status_note"):
+            game.setdefault("conference_status_note", row["conference_status_note"])
+        if not game.get("start_time") and row.get("tipoff_status_note"):
+            game.setdefault("tipoff_status_note", row["tipoff_status_note"])
         if clock and not game.get("start_time"):
             game["start_time"] = clock
             game["tipoff_source_url"] = sources[0]
