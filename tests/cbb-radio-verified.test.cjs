@@ -73,9 +73,9 @@ test('D-III official fixture audio preserves source and rejects unsafe or guesse
   assert.ok(cut>0);
   vm.runInNewContext(raw.slice(0,cut)+`\nwindow.unit={radioMetadata,gameRadioMarkup,teamRadioMarkup};})();`,ctx);
   const u=ctx.window.unit;
-  assert.equal(u.gameRadioMarkup({radio_as_posted:'Unattributed'}),'');
-  assert.equal(u.gameRadioMarkup({radio_as_posted:'Unsafe',source_url:'javascript:demo'}),'');
-  assert.match(u.gameRadioMarkup({radio_as_posted:'WJCU <HD>',source_url:url}),/Audio as posted.*WJCU &lt;HD&gt;/);
+  assert.equal(u.gameRadioMarkup({status:'scheduled',radio_as_posted:'Unattributed'}),'');
+  assert.equal(u.gameRadioMarkup({status:'scheduled',radio_as_posted:'Unsafe',source_url:'javascript:demo'}),'');
+  assert.match(u.gameRadioMarkup({status:'scheduled',radio_as_posted:'WJCU <HD>',source_url:url}),/Audio as posted.*WJCU &lt;HD&gt;/);
   const good=record('III',gender,'x','Selected station');
   const html=u.teamRadioMarkup([good,good,record('II',gender,'x','WRONG'),
    record('III',gender==='men'?'women':'men','x','WRONG')],'x');
@@ -121,17 +121,27 @@ test('DIII Ledger reveals sourced team audio, and rivalry-only audio never appea
  u.state.teams.set('hope-college',{name:'Hope College'});
  u.state.teams.set('calvin-university',{name:'Calvin University'});
  u.state.teams.set('other-opponent',{name:'Other'});
- const base=record('III','men','hope-college','Rivalry Audio','Rivalry only','Digital audio');
+ const base={...record('III','men','hope-college','Rivalry Audio','Rivalry only','Digital audio'),
+  game_id:'men-1112233',game_date:'2027-01-23',listen_url:'https://example.edu/direct-radio?x=1&y=2'};
  u.state.radioEntries=[{...base,opponent_team_id:'calvin-university'},
   {...base,team_id:'calvin-university',opponent_team_id:'hope-college'},
   {...base,label:'WRONG EDITION',gender:'women',opponent_team_id:'calvin-university'}];
- const game={away:'hope-college',home:'calvin-university',date:'2027-01-23'};
+ const game={id:'men-1112233',away:'hope-college',home:'calvin-university',date:'2027-01-23',status:'scheduled'};
  const html=u.gameRadioMarkup(game);
- assert.match(html,/This matchup.*Rivalry Audio/);
+ assert.match(html,/Confirmed for this game.*Rivalry Audio/);
+ assert.match(html,/example.edu\/direct-radio\?x=1&amp;y=2/);
+ assert.match(html,/>Source</);
  assert.equal((html.match(/Rivalry Audio/g)||[]).length,1);
  assert.doesNotMatch(html,/WRONG EDITION/);
  assert.equal(u.gameRadioMarkup({...game,home:'other-opponent'}),'');
- assert.match(u.gameRadioMarkup({...game,radio_as_posted:'Game listing',source_url:url}),/Game listing/);
+  const exactWithSchool=u.gameRadioMarkup({...game,radio_as_posted:'Game listing',source_url:url});
+ assert.match(exactWithSchool,/direct-radio/);
+ assert.doesNotMatch(exactWithSchool,/Game listing/);
+ assert.equal(u.gameRadioMarkup({...game,status:'postponed'}),'');
+ assert.equal(u.gameRadioMarkup({...game,id:'wrong-same-pair'}),'');
+ assert.equal(u.gameRadioMarkup({...game,date:'2027-01-24'}),'');
+ assert.match(u.gameRadioMarkup({...game,id:'different',official_radio_fixture_id:game.id}),/direct-radio/);
+ assert.match(u.gameRadioMarkup({...game,id:'wrong-same-pair',radio_as_posted:'Game listing',source_url:url}),/Game listing/);
 });
 test('D-II confirmed radio requires exact game identity and never becomes another team’s listing',()=>{
  const accepted=registry.entries.filter(e=>e.division==='II' && e.game_id);
@@ -154,11 +164,11 @@ test('D-II confirmed radio requires exact game identity and never becomes anothe
    assert.ok(html.includes(row.label));
    assert.doesNotMatch(u.radioDirectory([row.team_id],exact),new RegExp(row.game_id));
    if(row.listen_url){
-    assert.ok(u.radioForGame(exact).includes(row.listen_url));
+    assert.ok(u.radioForGame(exact).includes(row.listen_url.replace(/&/g,'&amp;')));
     assert.match(u.radioForGame(exact),/>Source</);
    }
    for(const invalid of [
-    {...exact,id:'same-pair-wrong-id'}, {...exact,date:'2026-12-11'},
+    {...exact,id:'same-pair-wrong-id'}, {...exact,date:'2026-10-01'},
     {...exact,home:'wrong-school'}, {...exact,status:'postponed'},
     {...exact,status_detail:'Cancelled'}]) assert.equal(u.radioForGame(invalid),'');
   }
