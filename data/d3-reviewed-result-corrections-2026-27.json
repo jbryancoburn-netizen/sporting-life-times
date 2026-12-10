@@ -1827,6 +1827,46 @@
           "home_org_id": 123
         }
       ]
+    },
+    {
+      "gender": "men",
+      "date": "2026-12-08",
+      "away_org_id": 123,
+      "home_org_id": 30083,
+      "away_score": 83,
+      "home_score": 90,
+      "neutral": false,
+      "venue": "Iorio Gymnasium",
+      "venue_location": "Cobleskill, NY",
+      "source_type": "official_box_score",
+      "source_url": "https://fightingtigers.cobleskill.edu/sports/mens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/8516",
+      "corroborating_urls": [
+        "https://castletonsports.com/sports/mens-basketball/stats/2026-27/suny-cobleskill/boxscore/12995",
+        "https://castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6673644"
+      ],
+      "review_note": "Both official schools agree SUNY Cobleskill won at home 90–83. Keep the original NCAA contest ID, bind only the exact legacy identities, and suppress its matching duplicate schedule row.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "contest_aliases": [
+        {
+          "game_id": "men-6673644",
+          "away_id": "castleton",
+          "home_id": "cobleskill-st",
+          "away_org_id": 123,
+          "home_org_id": 30083
+        }
+      ],
+      "duplicate_school_calendar_fixture": {
+        "id": "d3-men-2026-12-08-123-other-c28a58b71653",
+        "date": "2026-12-08",
+        "source_owner_org_id": 123,
+        "external_opponent_label": "SUNY Cobleskill",
+        "placement": "away",
+        "source_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      }
     }
   ]
 }

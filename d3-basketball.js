@@ -155,6 +155,7 @@ function card(g){
   reviewing?'The schools report different final scores. No score or RETRO result is shown until it is verified.':
   postponed?'The original game was postponed. No score is counted for this date.'+
     (postponed.rescheduled_date?' Official replacement date: '+postponed.rescheduled_date+'.':''):
+  final&&g.reviewed_schedule_duplicate?.exhibition===true?'Exhibition. Shown for reference; excluded from DIII RETRO and conference standings.':
   reviewedExternal?'Final verified from official results. Opponent is outside NCAA DIII; this game is excluded from DIII RETRO and conference standings.':
   g.schedule_only?'No final result reported':
   g.elo_eligible?'NCAA-verified DIII result':'Opponent eligibility unverified; excluded from Elo';
@@ -463,6 +464,14 @@ async function start(){
       reviewedExternalFinal(g))?.duplicate_school_calendar_fixture;
     return [proof?.id,proof];
   }).filter(([id])=>id));
+  // New reviewed rows are matched to a final that is still in the actual
+  // rendered game map. Exact date, owner, placement, opponent and source
+  // must still match the fixture snapshot; never match by a fuzzy school name.
+  const coveredFixtures=new Map([...merged.entries()].flatMap(([gameKey,g])=>{
+    const detail=g.reviewed_schedule_duplicate;
+    return g.status==='final'&&!g.result_disputed&&!g.identity_review_required&&!g.site_review_required&&detail?.fixture?.id?
+      [[detail.fixture.id,{gameKey,g,detail}]]:[];
+  }));
   let unresolvedOpponentGames=0;
   for(const f of fixtureData?.unresolved_opponent_fixtures||[]){
     const proof=reviewedDuplicateFixtures.get(f.id);
@@ -470,6 +479,23 @@ async function start(){
     const school=orgIds.get(f.source_owner_org_id),other=String(f.external_opponent_label||'').trim();
     if(!school||!other||!/^202[67]-\d{2}-\d{2}$/.test(f.date)||
       !['away','home','neutral'].includes(f.placement)||!/^https:\/\//.test(f.source_url||''))continue;
+    const covered=coveredFixtures.get(f.id);
+    if(covered&&covered.g.date===f.date&&covered.detail.owner_team_id===school.id&&
+       ['date','source_owner_org_id','placement','external_opponent_label','source_url']
+         .every(k=>covered.detail.fixture[k]===f[k])){
+      if(covered.g[f.placement]===school.id)continue;
+      // The one source-confirmed cross-division owner alias needs a correct
+      // Team Desk link after removing its placeholder. Never use it for Elo.
+      if(covered.g.elo_eligible===false&&['away','home'].includes(f.placement)){
+        const display={...covered.g,[f.placement]:school.id};
+        const key=f.date+'|'+[display.away,display.home].sort().join('|');
+        if(merged.get(key)?.id===covered.g.id)continue;
+        if(display.away!==display.home&&!merged.has(key)){
+          merged.delete(covered.gameKey);merged.set(key,display);
+          continue;
+        }
+      }
+    }
     const fixture={...f,away:f.placement==='away'?school.id:null,home:f.placement!=='away'?school.id:null,
       away_external_label:f.placement==='away'?null:other,
       home_external_label:f.placement==='away'?other:null,

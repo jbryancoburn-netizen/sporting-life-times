@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {applyReviewedExternalD3Results,EXTERNAL_RESULT_RESOLUTION} from './d3_reviewed_external_results.mjs';
 import {applyReviewedD3Postponements} from './d3_reviewed_postponements.mjs';
+import {attachReviewedD3FixtureDuplicates} from './d3_reviewed_fixture_duplicates.mjs';
 
 const ROOT=process.cwd(), DATA=path.join(ROOT,'data');
 const SEASON='2026-27', START='2026-10-15', END='2027-04-15';
@@ -984,6 +985,9 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
     if(proof.target?.id!==canonical.id||proof.conflict)continue;
     teams.delete(alias);removedAliases++;
   }
+  const reviewedFixturePath=path.join(DATA,'d3-reviewed-duplicate-fixtures-2026-27.json');
+  const reviewedFixtureDuplicates=attachReviewedD3FixtureDuplicates(gender,list,teams,fs.existsSync(reviewedFixturePath)?
+    JSON.parse(fs.readFileSync(reviewedFixturePath,'utf8')):null);
   const rated=rating(teams,list);
   const errors=results.filter(x=>x.error).map(x=>({date:x.date,error:x.error}));
   const scanned=results.filter(x=>!x.error).map(x=>x.date);
@@ -995,6 +999,7 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
       published_games:list.length,valid_fixtures:validFixtures,eligible_finals:rated,
       reviewed_external_finals:reviewedExternalFinals,
       reviewed_postponements:reviewedPostponements,
+      reviewed_fixture_duplicates:reviewedFixtureDuplicates,
       duplicate_scorecards_collapsed:collapsed.duplicates,competing_same_day_results:collapsed.conflicts,
       scoreboard_identity_review_required:list.filter(g=>g.identity_review_required).length,
       neutral_site_scorecard_disputes_resolved:neutralSiteScorecardDisputesResolved,
