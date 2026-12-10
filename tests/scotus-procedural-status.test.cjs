@@ -23,7 +23,9 @@ test('26A701 denies the overall injunction request; the two disclosed positions 
   assert.equal(row.date,'2026-12-03');
   assert.match(row.source,/120326zr_bqm1\.pdf$/);
   assert.match(row.position,/Alito and Gorsuch.*James Childs only/);
-  assert.equal(evidence.cases['26A701'].lowerCourtRecords.length,2);
+  const lower=evidence.cases['26A701'].lowerCourtRecords;
+  assert.equal(lower.length,3);
+  assert.deepEqual(lower.slice(1).map(x=>new URL(x.url).hash),['#page=7','#page=39']);
   assert.ok(matches(index['26A701'],{state:'denied',query:'patriots'}));
   assert.ok(!matches(index['26A701'],{state:'decided',query:'patriots'}));
 });

@@ -271,3 +271,8 @@
 [data-politics-desk="court"] .case-status-context {color:var(--pol-muted)}
 [data-politics-desk="court"] .case-status-source {font:680 .78rem/1.35 var(--pol-text);color:var(--pol-link)}
 @media(min-width:860px){[data-politics-desk="court"] .filters:has(.case-status-filter){grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))}}
+[data-politics-desk="court"] .case-status-panel > h2 {grid-column:1/-1}
+[data-politics-desk="court"] .case-status-line,[data-politics-desk="court"] .case-status-source{
+  display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .63rem;
+}
+[data-politics-desk="court"] .case-status-line time {font:600 .76rem/1.38 var(--pol-text);color:var(--pol-muted)}
