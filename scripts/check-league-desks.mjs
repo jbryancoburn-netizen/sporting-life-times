@@ -33,8 +33,15 @@ for(const page of found){
  }else if(['d2-mens-basketball.html','d2-womens-basketball.html'].includes(page)){
   assert(html.includes('d2-basketball.js'),'DII newspaper renderer missing: '+page);
   assert(html.includes('d2-basketball.css'),'DII newspaper stylesheet missing: '+page);
-  for(const id of ['game-grid','elo-board','team-directory','conference-board'])
+  // DII uses one shared mount for the conference list and selected league.
+  // The interactive standings board is constructed only on a league route.
+  for(const id of ['game-grid','elo-board','team-directory','conferences'])
    assert(html.includes('id="'+id+'"'),'DII desk '+id+' missing: '+page);
+  assert(/<script\b[^>]*\bsrc=["']d2-conference-desk\.js(?:\?[^"']*)?["']/.test(html),
+   'DII conference desk script missing: '+page);
+  const renderer=read('d2-conference-desk.js');
+  for(const id of ['conference-board','d2-conference-pill-list','d2-conf-sort'])
+   assert(renderer.includes('id="'+id+'"'),'DII rendered desk '+id+' missing: '+page);
  }else if(['d3-mens-basketball.html','d3-womens-basketball.html'].includes(page)){
   assert(html.includes('d3-basketball.js'),'DIII newspaper renderer missing: '+page);
   assert(html.includes('d3-basketball.css'),'DIII newspaper stylesheet missing: '+page);
