@@ -56,3 +56,9 @@ button:disabled{opacity:.5;cursor:default}
 .record-footer{border-top:1px solid var(--edge);display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:1rem max(1.1rem,calc((100vw - 1150px)/2));color:var(--muted);font-size:.83rem}
 details summary{font-weight:740;cursor:pointer;padding:.55rem 0}
 @media(max-width:490px){#records{padding:.8rem .65rem 2rem}.record-mast{gap:.4rem;padding:.7rem}.record-card{grid-template-columns:1fr;gap:.3rem}.record-card>.record-button{justify-self:start}.record-controls{gap:.6rem}.record-controls label:first-child{flex-basis:100%}}
+
+#source-library{scroll-margin-top:1rem}
+.source-group{margin-top:1.05rem;border-top:1px solid var(--edge);padding-top:.8rem}
+.source-group h3{color:var(--navy);font-size:.92rem}
+.source-group a{font-weight:650;line-height:1.4}
+.source-group li .doc-meta{margin:.2rem 0 0;font-size:.82rem}
