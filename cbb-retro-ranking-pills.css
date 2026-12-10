@@ -240,3 +240,19 @@
  .rank-scoreline .cbb-ranking-game > .cbb-ranking-game__quadrants > .cbb-net-game{padding-inline:4px;font-size:9px}
  .rank-scoreline .cbb-ranking-game:has(> .cbb-ranking-game__quadrants:not(:empty)) > .cbb-ranking-game__detail{font-size:9px}
 }
+
+/* Conference links keep a clear lane beside the RETRO rating. Let the
+   rating allocate its full intrinsic width even when mobile fonts grow. */
+@media(max-width:650px){
+ .rank-team-colors #rank-content .rank-table-wrap--retro:not(.rank-table-wrap--published) tr.rank-scoreline:has(.rank-conference-link){
+  grid-template-columns:37px minmax(0,1fr) minmax(58px,max-content);
+  column-gap:8px;
+ }
+}
+/* Keep keyboard focus visible without drawing over the neighboring badge. */
+.rank-team-colors #rank-content .rank-scoreline .rank-school .rank-conference-link:is(:hover,:focus-visible){
+ outline-offset:-2px;
+}
+@media(hover:none){
+ .rank-team-colors #rank-content .rank-scoreline .rank-school .rank-conference-link:hover:not(:focus-visible){outline:none}
+}
