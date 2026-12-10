@@ -120,10 +120,23 @@ def publish(games, teams, prior, now, k, home_edge):
             saved = next((previous[str(i)] for i in g.get("game_id_aliases", []) if str(i) in previous), None)
         try:
             captured = dt.datetime.fromisoformat(saved["captured_at"]) if saved else None
-            valid = captured is not None and captured <= now and captured < start and all(
-                saved.get(key) == value for key, value in match.items())
+            same_fixture = captured is not None and captured.utcoffset() is not None and captured <= now and all(
+                saved.get(key) == match[key] for key in ("away", "home", "neutral"))
+            valid = same_fixture and captured < start and saved.get("tipoff") == match["tipoff"]
+            previous_clock = g.get("tipoff_corrected_from")
+            previous_start = tipoff({**g, "start_time": previous_clock}) if previous_clock else None
+            # The official same-game correction above does not make an old
+            # receipt a new prediction. Preserve its original metadata only
+            # when the capture can be proven to predate BOTH possible tips.
+            clock_corrected = (same_fixture and previous_start is not None and
+                len(set(g.get("tipoff_source_urls") or [])) >= 2 and
+                captured < min(previous_start, start) and saved.get("tipoff") == previous_start.isoformat())
         except (ValueError, KeyError, TypeError):
-            valid = False
+            valid = clock_corrected = False
+
+        if clock_corrected:
+            g["retro_mens_pick"] = saved
+            continue
 
         if g.get("status") in ("live", "final") or now >= start:
             if valid and g.get("status") in ("scheduled", "live", "final"):
