@@ -2317,6 +2317,124 @@ def retained_fixture_source(fixture, owner, previous_status, known_school, known
             return url, kind
     return None
 
+
+# Exact four independently checked PAC games. Do not alias bare Westminster,
+# Bethany, or W&J nationally; other NCAA programs share similar short names.
+_WESTMINSTER_REVIEW = {
+    ("2027-01-06", 1451, 59): {
+        1451: {"bethany", "bethany college"},
+        59: {"westminster", "westminster college"},
+    },
+    ("2027-01-09", 751, 1451): {
+        751: {"westminster", "westminster college"},
+        1451: {"w&j", "washington & jefferson", "washington & jefferson college"},
+    },
+}
+_WESTMINSTER_HOSTS = {
+    59: "bethanybison.com", 751: "gopresidents.com", 1451: "athletics.westminster.edu",
+}
+
+
+def reconcile_reviewed_westminster_fixtures(gender, fixtures, conflicts, external_rows,
+                                           by_org, manifest, today):
+    """Promote only explicitly reviewed PAC pairings, never replace a changed game."""
+    records = manifest.get("fixtures") if isinstance(manifest, dict) else None
+    if (not isinstance(records, list) or manifest.get("season") != "2026-27" or
+            not re.fullmatch(r"2026-12-10", str(manifest.get("reviewed_on"))) or
+            len(records) != 4):
+        raise ValueError("Invalid four-game Westminster review manifest")
+    expected = {(g, *pair) for g in ("men", "women") for pair in _WESTMINSTER_REVIEW}
+    actual = {(r["gender"], r["date"], r["away_org_id"], r["home_org_id"]) for r in records}
+    if actual != expected:
+        raise ValueError("Westminster review attempted to modify another fixture")
+    candidates = [item for item in records if item["gender"] == gender]
+    output = list(fixtures)
+    external = list(external_rows)
+    same_day = defaultdict(list)
+    for fixture in fixtures:
+        same_day[fixture["date"]].append(fixture)
+    for item in candidates:
+        day, away, home = (item[k] for k in ("date", "away_org_id", "home_org_id"))
+        pair = {away, home}
+        if not pair.issubset(by_org):
+            raise ValueError("Reviewed Westminster school is not a current NCAA DIII member")
+        school = item["school_schedule_sources"]
+        sources = []
+        if set(school) != {str(n) for n in pair}:
+            raise ValueError("Westminster game requires two separate team calendars")
+        for org in pair:
+            url = school[str(org)]
+            parts = urlsplit(url)
+            if (parts.scheme, parts.netloc, parts.path, parts.query, parts.fragment) != (
+                "https", _WESTMINSTER_HOSTS[org],
+                f"/sports/{gender}s-basketball/schedule/2026-27", "grid=true", ""
+            ):
+                raise ValueError("Westminster evidence is not the bound university calendar")
+            sources.append(url)
+        conference = item["conference_schedule_source"]
+        if conference != "https://pacathletics.org/schedule.aspx?schedule=" + {"men": "3165", "women": "3155"}[gender]:
+            raise ValueError("Westminster conference schedule does not identify the edition")
+        if (not re.fullmatch(r"(?:[1-9]|1[0-2]):[0-5]\d [AP]M ET", item["tipoff_as_posted"]) or
+                not compact(item["venue"]) or not compact(item["venue_location"])):
+            raise ValueError("Westminster game requires a reviewed venue and Eastern tipoff")
+        if any(c.get("date") == day and set(c.get("members", ())) == pair for c in conflicts):
+            continue  # Fresh official source disagreement is still a hold.
+        opponents = [f for f in same_day[day] if
+                     {f["away_org_id"], f["home_org_id"]} & pair]
+        matches = [f for f in opponents if {f["away_org_id"], f["home_org_id"]} == pair]
+        if len(matches) > 1 or len(opponents) > len(matches):
+            continue  # A team has a different published game; do not double book it.
+        if matches:
+            current = matches[0]
+            if (current["away_org_id"] != away or current["home_org_id"] != home or
+                    current["neutral"] or current["status"] != "scheduled"):
+                continue
+            current = {
+                **current, "conference_game": True,
+                "official_schedule_sources": sorted(
+                    set(current.get("official_schedule_sources", ())) | set(sources + [conference])),
+            }
+            # Keep fresh details, including rescheduled tipoffs. Fill only
+            # empty fields from the independently documented same fixture.
+            for field in ("tipoff_as_posted", "venue", "venue_location"):
+                if not current.get(field):
+                    current[field] = item[field]
+            output[output.index(matches[0])] = current
+        else:
+            if day < today:
+                continue  # An archived schedule alone cannot revive a past fixture.
+            current = {
+                "id": f"d3-{gender}-{day}-{min(pair)}-{max(pair)}",
+                "date": day, "away_org_id": away, "home_org_id": home,
+                "neutral": False, "status": "scheduled", "conference_game": True,
+                "source_url": school[str(home)],
+                "official_schedule_sources": sorted(sources + [conference]),
+                "verified_by_org_ids": sorted(pair),
+                "source_kind": "official_conference_and_school", "source_verification": "reciprocal",
+                "tipoff_as_posted": item["tipoff_as_posted"], "venue": item["venue"],
+                "venue_location": item["venue_location"], "network_as_posted": "",
+                "radio_as_posted": "", "tournament": "", "neutral_home_designation_unconfirmed": False,
+            }
+            output.append(current)
+        # Remove only the exact opponent placeholder from one of these two
+        # teams' own schedules, after the canonical game really exists.
+        aliases = _WESTMINSTER_REVIEW[(day, away, home)]
+        def replaced(old):
+            owner = old.get("source_owner_org_id")
+            if owner not in pair or old.get("date") != day:
+                return False
+            old_url = urlsplit(old.get("source_url", ""))
+            if (old_url.scheme != "https" or old_url.netloc.removeprefix("www.") != _WESTMINSTER_HOSTS[owner] or
+                    not old_url.path.startswith(f"/sports/{gender}s-basketball/schedule") or
+                    old.get("placement") != ("away" if owner == away else "home")):
+                return False
+            label = re.sub(r"(?:\s*\*)+\s*$", "", compact(old.get("external_opponent_label", ""))).lower()
+            return label in aliases[owner]
+        external = [old for old in external if not replaced(old)]
+    return sorted(output, key=lambda f: (f["date"], min(f["away_org_id"], f["home_org_id"]),
+                                         max(f["away_org_id"], f["home_org_id"]))), external
+
+
 def process(gender, workers=30, dry_run=False):
     current = json.loads((DATA / f"d3-{gender}-2026-27.json").read_text())
     if current["gender"] != gender or current["division"] != "d3" or current["starting_elo"] != 1500:
@@ -2471,6 +2589,12 @@ def process(gender, workers=30, dry_run=False):
     reviewed_palestra = (json.loads(reviewed_palestra_file.read_text())
                          if gender == "men" and reviewed_palestra_file.is_file() else None)
     fixtures, conflicts = combine(gender, gathered, reviewed_landmark, reviewed_palestra)
+    reviewed_westminster = DATA / "d3-reviewed-westminster-fixtures-2026-27.json"
+    if reviewed_westminster.is_file():
+        fixtures, external_rows = reconcile_reviewed_westminster_fixtures(
+            gender, fixtures, conflicts, external_rows, by_org,
+            json.loads(reviewed_westminster.read_text()),
+            dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat())
     successful = sum(a["status"] == "parsed" for a in audit)
     if successful < 1:
         raise ValueError(f"No official {gender} calendars parsed; preserving last certified dataset")
@@ -2737,7 +2861,46 @@ def self_test_presto_ical_calendar():
             raise AssertionError("Unverified or internally inconsistent Presto iCal accepted")
 
 
+
+def self_test_reviewed_westminster_fixtures():
+    path = DATA / "d3-reviewed-westminster-fixtures-2026-27.json"
+    manifest = json.loads(path.read_text())
+    school = {owner: {} for owner in (59, 751, 1451)}
+    for gender in ("men", "women"):
+        unresolved = {
+            "date": "2027-01-09", "source_owner_org_id": 1451,
+            "placement": "home", "external_opponent_label": "W&J * *",
+            "source_url": f"https://athletics.westminster.edu/sports/{gender}s-basketball/schedule?grid=true",
+        }
+        wrong = {**unresolved, "external_opponent_label": "Westminster College (Missouri)"}
+        fixtures, external = reconcile_reviewed_westminster_fixtures(
+            gender, [], [], [unresolved, wrong], school, manifest, "2026-12-10")
+        assert external == [wrong]
+        assert [(g["date"], g["away_org_id"], g["home_org_id"]) for g in fixtures] == [
+            ("2027-01-06", 1451, 59), ("2027-01-09", 751, 1451)]
+        assert all(g["conference_game"] and g["status"] == "scheduled" and not g["neutral"]
+                   and g["source_verification"] == "reciprocal" and len(g["official_schedule_sources"]) == 3
+                   and not {"home_score", "away_score", "pred_home_pct"}.intersection(g) for g in fixtures)
+        assert reconcile_reviewed_westminster_fixtures(
+            gender, fixtures, [], external, school, manifest, "2026-12-10") == (fixtures, external)
+        assert reconcile_reviewed_westminster_fixtures(
+            gender, [], [], [unresolved], school, manifest, "2027-01-10") == ([], [unresolved])
+        conflict = [{"date": "2027-01-09", "members": [751, 1451]}]
+        held, leftover = reconcile_reviewed_westminster_fixtures(
+            gender, [], conflict, [unresolved], school, manifest, "2026-12-10")
+        assert [g["date"] for g in held] == ["2027-01-06"] and leftover == [unresolved]
+        changed = {**fixtures[1], "away_org_id": 1451, "home_org_id": 751, "venue": "Different arena"}
+        held, leftover = reconcile_reviewed_westminster_fixtures(
+            gender, [changed], [], [unresolved], school, manifest, "2026-12-10")
+        assert held[1] == changed and leftover == [unresolved]
+        booked = {**fixtures[1], "away_org_id": 59}
+        held, leftover = reconcile_reviewed_westminster_fixtures(
+            gender, [booked], [], [unresolved], school, manifest, "2026-12-10")
+        assert held[1] == booked and leftover == [unresolved]
+
+
 def self_test():
+    self_test_reviewed_westminster_fixtures()
     self_test_presto_ical_calendar()
     teams = [
         {"ncaa_org_id": 286, "name": "Hope College", "membership_year": 2027, "d3_confirmed": True},
