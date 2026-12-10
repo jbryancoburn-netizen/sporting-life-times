@@ -11,9 +11,52 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const isoDate=v=>{const d=new Date(v);return Number.isFinite(+d)?new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d):''};
 const today=()=>isoDate(Date.now());
 const affiliationLabels={
- d2:'NCAA DII',d3:'NCAA DIII',naia:'NAIA',uscaa:'USCAA','uscaa-di':'USCAA DI',
- 'nccaa-di':'NCCAA DI',njcaa:'NJCAA',outside:'Non-NCAA'
+ d2:'NCAA DII',d3:'NCAA DIII',naia:'NAIA',uscaa:'USCAA','uscaa-di':'USCAA DI','uscaa-ii':'USCAA DII',
+ 'nccaa-di':'NCCAA DI','nccaa-ii':'NCCAA DII',njcaa:'NJCAA',cccaa:'CCCAA',nwac:'NWAC',
+ 'usports':'U SPORTS',ccaa:'CCAA (Canada)',cca:'California Collegiate Alliance',outside:'Non-NCAA'
 };
+const divisionSchoolAliases=new Map([
+ ['wheaton ma','Wheaton College (Massachusetts)'],
+ ['barry buccaneers','Barry'],
+ ['rhode island college anchormen','Rhode Island College'],
+ ['hardin simmons cowboys','Hardin-Simmons University'],
+ ['western oregon wolves','Western Oregon'],
+ ['hawai i hilo vulcans','Hawaiʻi–Hilo']
+]);
+const schoolKey=value=>String(value||'').normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+// Use the official, same-edition DII publication. No projection, placeholder
+// Elo, or Division III rating can be smuggled into a DI scoreboard.
+function indexLedgerLowerDivision(data,gender,division){
+ if(!['men','women'].includes(gender)||!['d2','d3'].includes(division)||
+    data?.gender!==gender||data.season!=='2026-27'||data.division!==(division==='d2'?'II':'d3')||
+    !Array.isArray(data.teams))return new Map();
+ const confirmed=data.teams.filter(t=>/^[a-z0-9-]+$/.test(t?.id||'')&&t.name&&t[division+'_confirmed']===true);
+ const counts=new Map();
+ for(const t of confirmed)counts.set(t.id,(counts.get(t.id)||0)+1);
+ const teams=confirmed.filter(t=>counts.get(t.id)===1);
+ const ranked=division==='d2'?teams.filter(t=>!t.not_eligible_for_dii_elo&&Number.isFinite(t.elo)&&
+   (t.w||0)+(t.l||0)>0).sort((a,b)=>b.elo-a.elo||b.w-a.w||a.name.localeCompare(b.name)):[];
+ const ranks=new Map(ranked.map((t,i)=>[t.id,i+1]));
+ return new Map(teams.map(t=>[division+'|'+t.id,{name:t.name,
+  href:division==='d2'?'d2-team.html?gender='+gender+'&team='+t.id:'d3-'+(gender==='women'?'womens':'mens')+'-basketball.html?team='+t.id,
+  slug:t.slug,logo:t.schedule_logo,division,conference:t.conference,
+  divisionRetro:ranks.has(t.id)?{rank:ranks.get(t.id),elo:t.elo,asOf:isoDate(data.as_of)}:null
+ }]));
+}
+function resolveLedgerLowerDivision(team,registered,byId,byName,sourceAliases=[]){
+ if(!team||team.canonical)return null;
+ // An explicit outside affiliation blocks every NCAA name fallback. Exact
+ // edition-specific provider IDs survive different feed name styles.
+ if(registered&&!['d2','d3'].includes(registered.kind))return null;
+ const exact=registered?.division_team_id?byId.get(registered.kind+'|'+registered.division_team_id):null;
+ if(exact)return exact;
+ const label=String(team.id)==='2145'?'University of Colorado Colorado Springs':'';
+ const matches=new Set([registered?.name,team.schoolName,team.name,team.full,label,...sourceAliases]
+  .map(schoolKey).map(k=>byName.get(schoolKey(divisionSchoolAliases.get(k)||k)))
+  .filter(s=>s&&(!registered||s.division===registered.kind)));
+ return matches.size===1?[...matches][0]:null;
+}
+
 function indexLedgerAffiliations(payload,gender){
  if(payload?.season!=='2026-27'||!['men','women'].includes(gender))return null;
  const out=new Map();
@@ -35,7 +78,7 @@ function ledgerRatingContext(team,hasDI,registered,division){
  const reason=kind==='d2'?(division?.divisionRetro?'A separate Division II RETRO rating, not a DI rating.':'No published Division II RETRO rating.') :
   kind==='d3'?'Division III RETRO ratings are not shown on the Division I ledger.' :
   'No published RETRO rating for this association.';
- return {kind,label:[label,short].filter(Boolean).join(' · '),explanation:[registered?.name||team?.name,label,league,reason].filter(Boolean).join(' · ')};
+ return {kind,label:[label,short].filter(Boolean).join(' · '),explanation:[registered?.name||team?.name,label,league,reason].filter(Boolean).join(' · '),sourceURL:registered?.source_url||''};
 }
 
 // Only a source-frozen forecast can seed the women's live number. Never
@@ -1062,47 +1105,28 @@ const divisionTeams=new Map(),divisionTeamsById=new Map();
 let verifiedAffiliations=new Map();
 const verifiedAffiliation=t=>t&&!t.canonical?verifiedAffiliations.get(String(t.id)):null;
 let divisionTeamRequest;
-const divisionSchoolAliases=new Map([
- ['wheaton ma','Wheaton College (Massachusetts)'],
- ['barry buccaneers','Barry'],
- ['rhode island college anchormen','Rhode Island College'],
- ['hardin simmons cowboys','Hardin-Simmons University'],
- ['western oregon wolves','Western Oregon'],
- ['hawai i hilo vulcans','Hawaiʻi–Hilo']
-]);
-const schoolKey=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-function loadDivisionTeams(){
+function loadDivisionTeams(onUpdate){
  const gender=women?'women':'men';
- const facts=fetchJSON('data/cbb-ledger-affiliations-2026-27.json').then(d=>{
-  verifiedAffiliations=indexLedgerAffiliations(d,gender)??verifiedAffiliations;
+ const facts=fetchJSON('data/cbb-ledger-affiliations-2026-27.json?v=season-coverage-20261210').then(data=>{
+  const parsed=indexLedgerAffiliations(data,gender);
+  if(parsed?.size){verifiedAffiliations=parsed;onUpdate();}
  }).catch(()=>{});
  return Promise.all([facts,...['d2','d3'].map(async division=>{
   const data=await fetchJSON('data/'+division+'-'+gender+'-2026-27.json').catch(()=>null);
-  if(data?.gender!==gender||data.season!=='2026-27'||data.division!==(division==='d2'?'II':'d3')||!Array.isArray(data.teams))return;
-  const ranked=division==='d2'?data.teams.filter(t=>!t.not_eligible_for_dii_elo&&
-   Number.isFinite(t.elo)&&(t.w||0)+(t.l||0)>0).sort((a,b)=>b.elo-a.elo||b.w-a.w||a.name.localeCompare(b.name)):[];
-  const ranks=new Map(ranked.map((team,index)=>[team.id,index+1]));
-  for(const team of data.teams){
-   if(!/^[a-z0-9-]+$/.test(team.id)||!team.name||(division==='d3'?team.d3_confirmed!==true:team.d2_confirmed!==true))continue;
-   const href=division==='d2'?'d2-team.html?gender='+gender+'&team='+team.id:
-     'd3-'+(women?'womens':'mens')+'-basketball.html?team='+team.id;
-   const key=schoolKey(team.name);
-   const school={href,slug:team.slug,logo:team.schedule_logo,division,conference:team.conference,
-     divisionRetro:ranks.has(team.id)?{rank:ranks.get(team.id),elo:team.elo}:null};
-   divisionTeamsById.set(division+'|'+team.id,school);
+  const index=indexLedgerLowerDivision(data,gender,division);
+  for(const [id,school] of index){
+   divisionTeamsById.set(id,school);
+   const key=schoolKey(school.name);
    divisionTeams.set(key,divisionTeams.has(key)?null:school);
   }
+  if(index.size)onUpdate();
  })]);
 }
 const lowerDivisionTeam=t=>{
- if(t?.canonical)return null;
- const registered=verifiedAffiliation(t);
- if(registered)return divisionTeamsById.get(registered.kind+'|'+registered.division_team_id)||null;
- const label=String(t?.id)==='2145'?'University of Colorado Colorado Springs':'';
+ if(!t||t.canonical)return null;
  const mark=outsideMark(t);
- const matches=new Set([t?.schoolName,t?.name,t?.full,label,mark?.school,mark?.corrected_name,...(mark?.aliases||[])]
-  .map(schoolKey).map(key=>divisionTeams.get(schoolKey(divisionSchoolAliases.get(key)||key))).filter(Boolean));
- return matches.size===1?[...matches][0]:null;
+ return resolveLedgerLowerDivision(t,verifiedAffiliation(t),divisionTeamsById,divisionTeams,
+  [mark?.school,mark?.corrected_name,...(mark?.aliases||[])]);
 };
 const teamPage=t=>lowerDivisionTeam(t)?.href||(women?
   (validId(t?.canonical)?'ncaaw-team.html?team='+encodeURIComponent(t.canonical):''):
@@ -1745,7 +1769,7 @@ const render=(preserveView=true)=>{
  const host=document.getElementById('sl-games');
  const slate=displayGames();
  if(!divisionTeamRequest&&slate.some(game=>[game.away,game.home].some(team=>!team.canonical))){
-  divisionTeamRequest=loadDivisionTeams().then(()=>{if(divisionTeams.size||verifiedAffiliations.size)render();});
+  divisionTeamRequest=loadDivisionTeams(()=>render());
  }
  const marquee=marqueeGames(slate,selected);
  const canonicalSections=ledgerSections(selectGames(slate,selected,filter,search),marquee);
@@ -2109,5 +2133,5 @@ setInterval(()=>{if(document.hidden||!window.SLTInlineGamefile)return;
  });
 },30000);
 }
-return{indexSeasonSeries,previousSeasonMeeting,seasonSeriesLink,indexLedgerAffiliations,ledgerRatingContext,keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,indexFinalOvertime,withFinalOvertime,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
+return{indexSeasonSeries,previousSeasonMeeting,seasonSeriesLink,indexLedgerAffiliations,ledgerRatingContext,indexLedgerLowerDivision,resolveLedgerLowerDivision,keepLedgerView,replaceLedgerCards,stableLedgerSections,indexMarqueeStakes,marqueeEligible,selectMarqueeGames,indexWomenPregameArchive,womenArchivedPregame,indexMenFrozenForecasts,menFrozenPregame,applyMenFrozenPregame,sourcedGameVenues,sourcedGameLocations,enrichGameLocation,indexFinalOvertime,withFinalOvertime,normalizeMen,normalizeOutsideFinals,normalizeWomen,fillWomenForecast,liveEvents,reconcileLive,provisionalRetro,normalizeExhibitions,selectGames,gameDetailsHref,formatClock,isoDate,shift,tvLinks,broadcastStrip,marqueeTipoffOrder,upcomingMarqueeGames,start};
 });

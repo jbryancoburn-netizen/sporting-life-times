@@ -202,18 +202,17 @@
   return '<button type="button" class="'+classes+' ledger26-explain-retro" data-ledger-retro-change="'+esc(id)+
    '" data-retro-rating-day="'+esc(day)+'" aria-label="Explain '+esc(t.name||'team')+' daily RETRO change '+esc(signed)+' Elo and rank on '+esc(day)+'">'+markup+'</button>';
  }
- // Keep the NCAA rating slots as before; only hide empty ratings for known
- // outside opponents or those awaiting affiliation verification. Older cached
- // ledger scripts supply the badge label without the structured kind.
- const outsideNCAARatings=affiliation=>affiliation?.kind?
-  /^(?:naia|(?:uscaa|nccaa)(?:-di)?|njcaa|outside|unknown)$/.test(affiliation.kind):
-  /^(?:NAIA|(?:USCAA|NCCAA)(?: DI)?|NJCAA|Non-NCAA|Affiliation unverified)(?: · |$)/.test(affiliation?.label||'');
+ // Only the card’s Division I team can use the DI RETRO/OFF/DEF tiles.
+ // Older cached callers send badge text instead of the structured kind.
+ const outsideNCAARatings=affiliation=>Boolean(affiliation?.kind?
+  affiliation.kind!=='d1':
+  /^(?:NCAA DII(?:I)?|NAIA|USCAA|NCCAA|NJCAA|CCCAA|NWAC|U SPORTS|CCAA|CCA|Non-NCAA|Affiliation unverified)(?: | · |$)/.test(affiliation?.label||''));
  // Final-game RETRO desk: daily network rating changes are not per-game Elo swings.
  function finalRetroDesk(g){
   const teams=[g.away,g.home];
   const available=teams.filter(t=>t?.retroSnapshot&&Number.isFinite(Number(t.retroSnapshot.elo)));
   // Do not add an empty postgame box when ratings have not yet published.
-  if(!available.length&&!g.showRetroDesk)return '';
+  if(!available.length&&(!g.showRetroDesk||teams.every(t=>outsideNCAARatings(t?.affiliation))))return '';
   const line=t=>{
    const p=t?.retroSnapshot;
    if(!p||!Number.isFinite(Number(p.elo)))return g.showRetroDesk&&!outsideNCAARatings(t?.affiliation)?'<span class="ledger26-final-team"><span class="ledger26-final-school">'+esc(t?.name||'School')+'</span> · RETRO —</span>':'';
@@ -814,7 +813,7 @@
    const powerValue=typeof power?.elo==='number'&&Number.isFinite(power.elo)?power.elo.toFixed(1):'—';
    const affiliation=x.affiliation;
    const omitUnavailable=g.omitUnavailableRatings||outsideNCAARatings(affiliation);
-   const affiliationBadge=affiliation?.label?'<span class="ledger26-affiliation" title="'+esc(affiliation.explanation||affiliation.label)+'">'+esc(affiliation.label)+'</span>':'';
+   const affiliationBadge=affiliation?.label?'<span class="ledger26-affiliation" data-ledger-affiliation="'+esc(affiliation.kind||'')+'" title="'+esc(affiliation.explanation||affiliation.label)+'">'+esc(affiliation.label)+'</span>':'';
    const context=g.showThreeRetroRanks?'':[x.record||'0–0',affiliation?.label||retro+daily].join(' · ');
    const eff=x.efficiency;
    const efficiencyStat=(label,rank,value,kind)=>{
@@ -828,12 +827,14 @@
    const off=canShow(eff?.offenseRank,eff?.adjO)?efficiencyStat('OFF',eff?.offenseRank,eff?.adjO,'off'):'';
    const def=canShow(eff?.defenseRank,eff?.adjD)?efficiencyStat('DEF',eff?.defenseRank,eff?.adjD,'def'):'';
    const d2=x.divisionRetro;
-   const divisionRating=Number.isFinite(d2?.elo)&&Number.isInteger(d2?.rank)&&d2.rank>0;
+   const divisionRating=(affiliation?.kind==='d2'||!affiliation?.kind&&/^NCAA DII(?: · |$)/.test(affiliation?.label||''))&&
+    Number.isFinite(d2?.elo)&&Number.isInteger(d2?.rank)&&d2.rank>0;
    const metrics=divisionRating?
     '<span class="ledger26-eff-stat ledger26-eff-overall"'+retroTierAttribute(d2.rank)+
-    ' aria-label="Division II RETRO rank '+d2.rank+' rating '+d2.elo.toFixed(1)+'">'+
+    ' title="'+esc('Independent Division II RETRO ranking'+(d2.asOf?' through '+d2.asOf:'')+'; not a Division I rating')+
+    '" aria-label="Division II RETRO rank '+d2.rank+' rating '+d2.elo.toFixed(1)+'">'+
     '<span class="ledger26-eff-label">DII RETRO</span><b>#'+d2.rank+'</b>'+
-    '<span class="ledger26-eff-value">'+d2.elo.toFixed(1)+'</span></span>':overallBadge+off+def;
+    '<span class="ledger26-eff-value">'+d2.elo.toFixed(1)+'</span></span>':outsideNCAARatings(affiliation)?'':overallBadge+off+def;
    const efficiency=(eff||g.showThreeRetroRanks||divisionRating)&&metrics?'<span class="ledger26-efficiency" role="group" aria-label="'+
      (divisionRating?'Published Division II RETRO rating':omitUnavailable?'Published RETRO ratings':'Current RETRO overall, offensive and defensive national rankings')+'">'+metrics+'</span>':'';
    const finalDelta=g.showThreeRetroRanks&&phase==='final'&&(g.leanLedger||!g.showRetroDesk&&g.compactFinal)&&typeof power?.dailyChange==='number'&&Number.isFinite(power.dailyChange)?retroChangeControl(g,x,(g.leanLedger?'Day ':'Daily RETRO ')+(roundedDayDelta(power.dailyChange)>0?'+':'')+roundedDayDelta(power.dailyChange).toFixed(1)+(g.leanLedger?' <span aria-hidden="true">›</span>':''),'ledger26-rating-delta'):'';
