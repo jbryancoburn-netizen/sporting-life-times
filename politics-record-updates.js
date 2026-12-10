@@ -63,7 +63,7 @@
     return recent(Object.entries(data.laws??{}).filter(([id,row])=>/^119-(?:private-)?[1-9]\d{0,4}$/.test(id)&&
         Array.isArray(row)&&/^PLAW-119(?:pub|pvt)l[1-9]\d*$/.test(row[3])).map(([id,[bill,title,day,pkg]])=>({
       day,title,meta:(id.includes("private")?"Private Law ":"Public Law ")+id.replace("private-",""),
-      source:"https://www.govinfo.gov/content/pkg/"+pkg+"/pdf/"+pkg+".pdf",
+      source:"https://www.congress.gov/119/plaws/"+pkg.slice("PLAW-119".length)+"/"+pkg+".pdf",
       sourceLabel:"Full enacted text",file:"politics-legislation.html?law="+id,fileLabel:"Law file"
     })));
   }
