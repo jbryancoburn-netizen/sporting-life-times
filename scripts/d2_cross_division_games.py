@@ -4,7 +4,7 @@ from datetime import date
 from urllib.parse import urlsplit
 
 # Canadian CCAA is not the NCAA DII California Collegiate Athletic Association.
-DIVISIONS = {"DI","DIII","NAIA","USCAA","NCCAA","NJCAA","CCAA (Canada)"}
+DIVISIONS = {"DI","DIII","NAIA","USCAA","NCCAA","NJCAA","CCAA (Canada)","Other"}
 SEASON = "2026-27"
 OPPONENT_ID = re.compile(r"outside-[a-z0-9]+(?:-[a-z0-9]+)*")
 CLOCK = re.compile(r"(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET")
@@ -31,7 +31,10 @@ def collect(teams, games, evidence, gender, today):
     }
     used = set(games)
     used.update(str(g.get("ncaa_id")) for g in games.values() if g.get("ncaa_id"))
-    pairs = set()
+    # The NCAA feed can later publish a verified school-origin fixture under a
+    # new result ID. Match the exact date and canonical pair, not the source ID.
+    pairs = {(g.get("date"), frozenset((g.get("away"), g.get("home"))))
+             for g in games.values() if g.get("away") and g.get("home")}
     verified = []
     for row in edition.get("games", []):
         gid = row.get("id","")
@@ -53,7 +56,7 @@ def collect(teams, games, evidence, gender, today):
             continue
         if not date(2026,10,15) <= day <= date(2027,4,12):
             continue
-        key = (day, frozenset((a,h)))
+        key = (day.isoformat(), frozenset((a,h)))
         if key in pairs:
             continue
         sa,sh=(row.get(k) for k in ("away_score","home_score"))
