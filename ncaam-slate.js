@@ -817,9 +817,20 @@ function indexMenFrozenForecasts(archive){
  return index;
 }
 function menFrozenPregame(g,index){
- const forecast=index.get(frozenMenKey(g.day,g.id,g.away?.canonical,g.home?.canonical));
- const currentTip=String(g.date||'').includes('T')?Date.parse(g.date):NaN;
- return forecast&&(!Number.isFinite(currentTip)||forecast.captured<currentTip)?forecast:null;
+ const away=g.away?.canonical,home=g.home?.canonical;
+ if(!away||!home||away===home)return null;
+ // The final archive can carry a synthetic noon date, not a tipoff.
+ const currentTip=g.timed!==false&&String(g.date||'').includes('T')?Date.parse(g.date):NaN;
+ const beforeTip=f=>f&&(!Number.isFinite(currentTip)||f.captured<currentTip);
+ const exact=index?.get(frozenMenKey(g.day,g.id,away,home));
+ if(exact)return beforeTip(exact)?exact:null;
+ // A neutral fixture can switch nominal home/away between official feeds.
+ // Match the same day, game ID, and two canonical teams. Only the frozen
+ // archive's verified neutral classification allows a reversed match.
+ if(g.kind!=='regular'||(g.site_verified===true&&g.neutral!==true))return null;
+ const reversed=index?.get(frozenMenKey(g.day,g.id,home,away));
+ if(!beforeTip(reversed)||!['neutral','verified-neutral'].includes(reversed.venue))return null;
+ return {...reversed,margin:reversed.margin===0?0:-reversed.margin,probability:1-reversed.probability};
 }
 // Both the summary and Movement tab consume the same immutable pregame pick.
 function applyMenFrozenPregame(g,frozen){

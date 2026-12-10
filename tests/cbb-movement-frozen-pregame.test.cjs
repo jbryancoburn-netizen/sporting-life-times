@@ -41,3 +41,50 @@ test('late or mismatched archive rows cannot replace a forecast, and completed g
  const final={...game,phase:'final'};
  assert.equal(applyMenFrozenPregame(final,menFrozenPregame(final,verified)),final);
 });
+
+const neutralRows=[
+ {id:'espn:401926230',date:'2026-12-09',tipoff_at_utc:'2026-12-09T21:00:00Z',
+  away_id:'ncaa:609868',home_id:'ncaa:609717',projected_home_margin:-11,
+  home_win_probability:.243238,venue_verification:'neutral'},
+ {id:'espn:401921688',date:'2026-12-09',tipoff_at_utc:'2026-12-10T01:30:00Z',
+  away_id:'ncaa:609551',home_id:'ncaa:609850',projected_home_margin:-17.5,
+  home_win_probability:.144443,venue_verification:'verified_neutral'}
+].map(r=>({...r,captured_at_utc:'2026-12-06T06:44:49Z'}));
+const reverseFixture=r=>({id:r.id.replace('espn:',''),day:r.date,date:r.tipoff_at_utc,kind:'regular',
+  phase:'final',away:{canonical:r.home_id},home:{canonical:r.away_id}});
+
+test('reversed neutral-site finals preserve the named favorite and original probability',()=>{
+ const index=archive(neutralRows);
+ for(const r of neutralRows){
+  const fixture=reverseFixture(r);
+  const frozen=menFrozenPregame(fixture,index);
+  assert.equal(frozen.margin,-r.projected_home_margin);
+  assert.equal(frozen.probability,1-r.home_win_probability);
+  const direct=menFrozenPregame({...fixture,away:fixture.home,home:fixture.away},index);
+  assert.equal(direct.margin,r.projected_home_margin);
+  assert.equal(direct.probability,r.home_win_probability);
+  assert.equal(applyMenFrozenPregame(fixture,frozen),fixture);
+  const live=applyMenFrozenPregame({...fixture,phase:'live'},frozen);
+  assert.equal(live.projectedHomeMargin,-r.projected_home_margin);
+  assert.equal(live.probability,1-r.home_win_probability);
+ }
+});
+test('rejects reversed nonneutral, contradictory, wrong-day, wrong-team and after-tip records',()=>{
+ const [r]=neutralRows,fixture=reverseFixture(r),index=archive([r]);
+ for(const venue_verification of ['verified_home','unverified','']){
+  assert.equal(menFrozenPregame(fixture,archive([{...r,venue_verification}])),null);
+ }
+ for(const patch of [{site_verified:true,neutral:false},{kind:'exhibition'},
+   {home:{canonical:'ncaa:123456'}},{day:'2026-12-08'},{id:'401926239'},
+   {date:'2026-12-06T06:44:48Z'}]){
+  assert.equal(menFrozenPregame({...fixture,...patch},index),null);
+ }
+ assert.equal(menFrozenPregame(fixture,archive([{...r,captured_at_utc:r.tipoff_at_utc}])),null);
+});
+test('a synthetic final timestamp is not an earlier tip; a verified timestamp still is',()=>{
+ const [r]=neutralRows, fixture=reverseFixture(r);
+ const sameDay=archive([{...r,captured_at_utc:'2026-12-09T15:44:49Z'}]);
+ const noon={...fixture,date:'2026-12-09T12:00:00Z'};
+ assert.equal(menFrozenPregame({...noon,timed:false},sameDay).margin,11);
+ assert.equal(menFrozenPregame({...noon,timed:true},sameDay),null);
+});
