@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const scopes={local:'Local',state:'Statewide',national:'National'};
-const formats={tv:'TV',radio:'Radio',podcast:'Podcast',audio:'Audio'};
+const formats={tv:'TV / video',radio:'Radio',podcast:'Podcast',audio:'Audio'};
 const DISTRICT=/^[A-Z]{2}-\d{2}$/;
 const dateKey=(now,zone='America/New_York')=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 const displayed=(date,short=false)=>new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:short?'short':'long',day:'numeric',year:short?undefined:'numeric'}).format(new Date(date+'T12:00:00Z'));
@@ -64,7 +64,7 @@ function app(host,data){
   if(scheduled){
    add(links,link('Booking announcement ↗',r.url),link('Where to watch or listen ↗',r.watch_url));
   }else{
-   add(links,link(r.format==='tv'?'Watch / source ↗':'Listen / source ↗',r.url),link('Transcript ↗',r.transcript_url));
+   add(links,link(r.format==='tv'?'Watch / source ↗':'Listen / source ↗',r.url),r.watch_url!==r.url?link('Play recording ↗',r.watch_url):null,link('Transcript ↗',r.transcript_url));
   }
   add(item,links);return item;
  }
