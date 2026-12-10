@@ -162,6 +162,7 @@ function render(payload){
    forecast:prediction?{team:fav.code,probability:prediction.margin>=0?prediction.homeWin:1-prediction.homeWin,
     margin:Math.abs(prediction.margin),projectedAwayScore:prediction.awayScore,projectedHomeScore:prediction.homeScore}:null});
   const gameHref=encodeURIComponent(g.id);
+  const stamp=fullDay(etDay(Date.parse(g.date)));
   return '<article class="sl-game ledger26-card" data-nba-card>'+
    shared.ledgerMeta({tipoff:phase==='upcoming'?time+' ET':'',venue:g.venue,network:g.network})+
    '<details class="ledger26-expand sl-game-expansion" data-nba-game="'+esc(g.id)+'" data-nba-home="'+esc(g.home.code)+'" data-nba-away="'+esc(g.away.code)+'" data-nba-phase="'+phase+'" data-nba-away-score="'+esc(g.away.score)+'" data-nba-home-score="'+esc(g.home.score)+'"'+(previouslyOpen.has(String(g.id))?' open':'')+'>'+
@@ -169,7 +170,8 @@ function render(payload){
    '<span class="ledger26-instruction">OPEN GAME DETAILS <span aria-hidden="true">+</span></span></summary>'+
    '<div class="ledger26-expanded">'+(pregameSafe?projected(g):'<div class="nba-live-stat-content" aria-live="polite">Opening game statistics…</div>')+
    '<div class="ledger26-links"><a class="nba-live-game-link" href="nba-live-game.html?game='+gameHref+'">Full Gamefile ↗</a>'+
-   (playing||final?'<a class="nba-live-game-link" href="live-game.html?league=nba&game='+gameHref+'">Live Dispatch ↗</a>':'')+'</div></div></details></article>';
+   (final?'<a class="nba-live-game-link" href="nba-game-center.html?game='+gameHref+'&amp;date='+stamp+'#nba-selected-game">Box-score archive ↗</a>':'')+
+   (playing?'<a class="nba-live-game-link" href="live-game.html?league=nba&game='+gameHref+'">Live Dispatch ↗</a>':'')+'</div></div></details></article>';
  }).join('');
  for(const card of document.querySelectorAll('#nba-live-feed details[data-nba-game][open]'))loadNBABox(card);
 }
@@ -187,7 +189,8 @@ function fromNba(raw){
  const games=raw.scoreboard?.games||raw.games||[];
  const today=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const todayKey=today.year+today.month+today.day;
  const dated=games.filter(g=>{const d=g.gameTimeUTC||g.gameTime;if(!d)return false;const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(d)).map(x=>[x.type,x.value]));return p.year+p.month+p.day===todayKey});
- return {events:dated.map(g=>{
+ const officialDay=String(raw.scoreboard?.gameDate||'').replaceAll('-','');
+ return {verifiedDay:officialDay,events:dated.map(g=>{
   const home=g.homeTeam||{},away=g.awayTeam||{},st=Number(g.gameStatus)||1;
   const comp=(t,side)=>({homeAway:side,team:{displayName:t.teamName?((t.teamCity||'')+' '+t.teamName).trim():t.teamTricode,abbreviation:t.teamTricode},score:t.score,records:[]});
   return {id:String(g.gameId),date:g.gameTimeUTC||g.gameTime,competitions:[{venue:g.arenaName?{fullName:g.arenaName,address:{city:g.arenaCity,state:g.arenaState}}:null,competitors:[comp(away,'away'),comp(home,'home')]}],status:{period:Number(g.period)||0,displayClock:officialGameClock(g.gameClock),type:{state:st===3?'post':st===2?'in':'pre',shortDetail:g.gameStatusText||''}}};
@@ -274,7 +277,7 @@ async function update(){
    if(!response.ok)throw Error('HTTP '+response.status);
    const data=normalize(await response.json());
    if(!Array.isArray(data.events))throw Error('invalid events');
-   return {name,events:data.events};
+   return {name,events:data.events,verifiedDay:data.verifiedDay};
   }catch(error){console.warn('NBA feed failed:',name,error.message);return null}
   finally{clearTimeout(timeout)}
  }));
@@ -375,7 +378,9 @@ async function update(){
   status.textContent=(successful.length?'SOURCES · '+successful.join(' + '):'Published NBA archive')+' · '+(chosenDay?prettyDay(fullDay(today))+' · ':'')+'checked '+new Date(lastOK).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET'+(today===actualToday?' · refreshes every 30 seconds':'');
   return;
  }
- if(successful.length){
+ const dayConfirmed=fetched.some(result=>result?.name==='ESPN selected day'||
+  (result?.name==='NBA official fallback'&&result.verifiedDay===today));
+ if(dayConfirmed){
   root.innerHTML='<p class="hub-small">No NBA games listed for '+esc(prettyDay(fullDay(today)))+'. Choose another date above.</p>';
   status.textContent='No NBA games listed · '+prettyDay(fullDay(today));
  }else{

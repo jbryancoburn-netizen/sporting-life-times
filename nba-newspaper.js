@@ -43,7 +43,7 @@ const image=t=>logoImg(t);
 
 const section=(k,h,path,label)=>'<div class="panel-head"><div><div class="eyebrow">'+k+'</div><h2>'+h+'</h2></div>'+(path?'<a href="'+path+'">'+(label||'Explore →')+'</a>':'')+'</div>';
 const blank=t=>'<div class="nba-empty">'+esc(t)+'</div>';
-let data={},rates={},seed={},prior={},records={},ordered=[],lastState='',filter='',playerFilter='',eloAligned=false;
+let data={},rates={},seed={},prior={},records={},ordered=[],lastState='',filter='',playerFilter=(new URLSearchParams(location.search).get('player')||'').slice(0,100).trim().toLowerCase(),eloAligned=false;
 const gets=[['current','data/nba-2026-27-current-provisional.json'],['earned','data/nba-elo-shadow-2026-27.json'],['schedule','data/nba-upcoming-schedule.json'],['archive','data/nba-game-center.json'],['leaders','data/nba-player-leaders.json'],['news','data/nba-top-stories.json'],['wire','data/nba-roster-wire-snapshot.json']];
 async function fetchAll(){let result=await Promise.all(gets.map(async x=>[x[0],await load(x[1])]));
  // Keep the last successfully read news and data if a single refresh request fails.
@@ -165,7 +165,8 @@ function directory(){
 function home(){
  document.body.classList.add('chronicle-front-page');
  const reports=stories(null,true);
- const frontNews='<section class="chronicle-nameplate"><h1>The Hardwood Chronicle</h1><p>National Basketball Association</p></section><section class="cbb-front-edition" id="slt-nba-front-news" aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">The Leading Stories</h2>'+reports.status+'</div><div class="chronicle-news-content">'+reports.markup+'</div></section>';
+ const register=window.NBAFrontRegister?.render(data,meta,records)||'';
+ const frontNews='<section class="chronicle-nameplate"><h1>The Hardwood Chronicle</h1><p>National Basketball Association</p></section>'+register+'<section class="cbb-front-edition" id="slt-nba-front-news" aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">The Leading Stories</h2>'+reports.status+'</div><div class="chronicle-news-content">'+reports.markup+'</div></section>';
  return frontNews+'<section class="chronicle-desks" aria-labelledby="chronicle-desks-title"><h2 id="chronicle-desks-title">Basketball Desks</h2><div class="chronicle-desk-grid"><section><h3>Games &amp; Teams</h3><a href="nba-game-center.html">Daily Ledger</a><a href="nba-standings.html">Standings</a><a href="nba-conference.html?conference=East">Conference Standings</a><a href="#teams">Team Directory</a></section><section><h3>RETRO &amp; Statistics</h3><a href="nba-rankings.html">RETRO Rankings</a><a href="nba-players.html">Player Leaders</a><a href="nba-matchups.html">Matchup Lab</a><a href="nba-predictions.html">RETRO Predictions</a></section><section><h3>Sources &amp; Records</h3><a href="nba-cup.html">NBA Cup</a><a href="nba-playoffs.html">Playoff Picture</a></section></div></section>'+directory();
 }
 function table(headers,rows){return '<div class="nba-table-wrap conference-ledger-scroll"><table class="nba-table conference-ledger slt-edition-standings"><thead><tr>'+headers.map(h=>'<th class="'+(h[1]||'')+'">'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
@@ -174,7 +175,7 @@ function standingTeam(t){
  // Keep full team names in their own element, not in an image/placeholder.
  return '<a class="nba-standings-identity" style="--nba-club-color:'+meta[t][3]+'" href="'+tl(t)+'" aria-label="'+esc(name(t))+' team page"><span class="nba-standings-logo" data-team-code="'+esc(t)+'" aria-hidden="true">'+logoImg(t)+'</span><strong class="nba-standings-name">'+esc(name(t))+'</strong></a>';
 }
-function standingRows(list){return list.map((t,i)=>{let r=records[t],pct=r.w+r.l?r.w/(r.w+r.l):0;return '<tr><td class="num nba-standing-place-cell"><span class="nba-standing-place ledger-place">'+(i+1)+'</span></td><td class="nba-standings-club-cell">'+standingTeam(t)+'</td><td class="num">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+fmt(pct,3)+'</td><td class="num">'+rank(t)+'</td><td class="num">'+fmt(rates[t],1)+'</td><td class="num">'+dailyElo(t)+'</td></tr>';});}
+function standingRows(list){return list.map((t,i)=>{let r=records[t],pct=r.w+r.l?r.w/(r.w+r.l):0;return '<tr><td class="num nba-standing-place-cell"><span class="nba-standing-place ledger-place">'+(i+1)+'</span></td><td class="nba-standings-club-cell">'+standingTeam(t)+'</td><td class="num">'+r.w+'</td><td class="num">'+r.l+'</td><td class="num">'+fmt(pct,3)+'</td><td class="num">'+(rank(t)||'—')+'</td><td class="num">'+fmt(rates[t],1)+'</td><td class="num">'+dailyElo(t)+'</td></tr>';});}
 const standingHeads=[['#','num'],['Club'],['W','num'],['L','num'],['PCT','num'],['Elo #','num'],['RETRO Elo','num'],['Daily Δ','num']];
 function standings(){
  const blocs=['East','West'].map(conf=>'<section class="panel"><div class="eyebrow">Conference Table · 2026–27</div>'+section('Official divisions · independent ledger',conf+'ern Conference','nba-conference.html?conference='+conf,'Full conference →')+table(standingHeads,standingRows(stand(conf)))+'</section>').join('');
@@ -391,7 +392,12 @@ function render(){stamp();const app=$('#app');if(!app)return;
 }
 await fetchAll();
 // Keep the news and 30-club directory available if RETRO is temporarily offline.
-if(page==='home'||ordered.length===30)render();
+function pageReady(){
+ if(page==='home'||page==='players')return true;
+ if(page==='standings'||page==='conference')return Boolean(data.current?.events?.length);
+ return ordered.length===30;
+}
+if(pageReady())render();
 else $('#app').innerHTML='<div class="nba-empty">The published 30-team Elo ratings could not be loaded. The NBA desk will retry automatically. <a href="nba-game-center.html">Existing Game Center →</a></div>';
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-franchise-stat]');if(!btn)return;const widget=btn.closest('.nba-franchise-leader-widget');if(!widget)return;widget.querySelectorAll('[data-franchise-stat]').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));widget.querySelector('.nba-franchise-leader-body').innerHTML=franchiseLeaders(widget.dataset.franchise,btn.dataset.franchiseStat);});
 document.addEventListener('click',e=>{const tab=e.target.closest('[data-leader-stat]');if(!tab)return;const next=tab.getAttribute('data-leader-stat');if(!leaderCategories.some(x=>x[0]===next))return;leaderCategory=next;const content=$('#nba-leader-content');if(content)content.innerHTML=leaders(next,5);document.querySelectorAll('.nba-leader-tab').forEach(b=>{const active=b.getAttribute('data-leader-stat')===next;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});});
@@ -405,7 +411,7 @@ setInterval(async()=>{
  try{const old=data,prev=JSON.stringify({r:data.current?.games_played,e:data.earned?.games_played,el:data.earned?.events?.at(-1)?.id,s:data.schedule?.updated_at,n:data.news?.updated_at,p:data.leaders?.updated_at});
  await fetchAll();
  const next=JSON.stringify({r:data.current?.games_played,e:data.earned?.games_played,el:data.earned?.events?.at(-1)?.id,s:data.schedule?.updated_at,n:data.news?.updated_at,p:data.leaders?.updated_at});
- if((prev!==next||(page==='home'?!$('#app .slt-front-news'):!$('#app h1')))&&(page==='home'||ordered.length===30)){const pos=window.scrollY;render();window.scrollTo(0,pos);}else stamp();
+ if((prev!==next||(page==='home'?!$('#app .slt-front-news'):!$('#app h1')))&&pageReady()){const pos=window.scrollY;render();window.scrollTo(0,pos);}else stamp();
  }catch(err){console.warn('NBA refresh skipped:',err);}
 },60000);
 })();
