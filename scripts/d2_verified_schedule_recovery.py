@@ -94,6 +94,11 @@ def reconcile_verified_gaps(games, evidence):
             if replacement_pair != (row["away"], row["home"]) and (
                     successor.get("status") != "final" or successor.get("verified") is not True):
                 continue
+            if "replacement_final_scores" in row and (
+                    successor.get("status") != "final" or successor.get("verified") is not True
+                    or [successor.get("away_score"), successor.get("home_score")]
+                        != row["replacement_final_scores"]):
+                continue
             if row.get("keep_ncaa_alias") and successor.get("ncaa_id") == game.get("ncaa_id") == row["id"]:
                 successor["game_id_aliases"] = list(dict.fromkeys([
                     *(successor.get("game_id_aliases") or []), row["id"]]))
@@ -302,7 +307,55 @@ def reconcile_verified_gaps(games, evidence):
             continue
         game.update(start_time=new_tip, tipoff_source_url=sources[0], tipoff_source_urls=sources)
         counts["reviewed_tipoff_corrections_applied"] += 1
+    counts["official_tipoffs"] = apply_verified_tipoff_clocks(games, evidence.get("verified_tipoffs", []))
     return dict(counts)
+
+
+def apply_verified_tipoff_clocks(games, evidence):
+    """Apply reciprocal schedule clocks without altering final scores or fixture identity."""
+    from urllib.parse import urlsplit
+
+    clock = re.compile(r"(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET")
+    changed = 0
+    for row in evidence:
+        sources = row.get("evidence", [])
+        source_hosts = set()
+        for raw in sources:
+            if not isinstance(raw, str):
+                continue
+            url = urlsplit(raw)
+            if (url.scheme == "https" and url.hostname and not (url.username or url.password)
+                    and re.search(r"/sports/(?:mens|womens)-basketball/schedule/2026-27$", url.path)):
+                source_hosts.add(url.hostname.removeprefix("www."))
+        ident = row["ncaa_id"]
+        previous, corrected = row["old_tipoff"], row["tipoff"]
+        if (len(source_hosts) < 2 or not re.fullmatch(r"[1-9][0-9]{6}", ident)
+                or not clock.fullmatch(corrected)
+                or (previous not in ("", "TBA") and not clock.fullmatch(previous))):
+            continue
+        candidates = [g for g in games.values() if str(g.get("ncaa_id") or g.get("id")) == ident]
+        if len(candidates) != 1:
+            continue
+        game = candidates[0]
+        pair = {row["away"], row["home"]}
+        if (game.get("status") not in ("scheduled", "live", "final")
+                or (game.get("status") == "final" and game.get("verified") is not True)
+                or (game.get("date"), game.get("away"), game.get("home")) != (row["date"], row["away"], row["home"])
+                or len(pair) != 2
+                or (game.get("start_time") or "") not in (previous, corrected)
+                or sum(g.get("date") == row["date"] and {g.get("away"), g.get("home")} == pair
+                       for g in games.values()) != 1):
+            continue
+        if game.get("start_time") != corrected:
+            changed += 1
+        game.update(start_time=corrected, tipoff_source_url=sources[0], tipoff_source_urls=sources)
+        if game.get("status") == "scheduled":
+            game["fixture_verified"] = True
+        if clock.fullmatch(previous) and previous != corrected:
+            # This is a misreported clock, not a rescheduling, and the
+            # previous clock is needed to validate existing pre-tip receipts.
+            game["tipoff_corrected_from"] = previous
+    return changed
 
 
 def apply_verified_league_labels(games, teams, evidence):
