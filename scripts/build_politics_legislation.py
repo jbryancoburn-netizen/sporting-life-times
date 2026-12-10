@@ -5,6 +5,7 @@ import concurrent.futures
 from datetime import datetime
 from collections import defaultdict
 import json
+from html import unescape
 from pathlib import Path
 import re
 import subprocess
@@ -139,6 +140,8 @@ def get_sources(input_, snapshots=True):
     if snapshots:
         jobs.extend((f'{BULK}/{k}',input_/f'{k}.html') for k in KINDS)
     jobs.extend((f'{GPO}/sitemap/PLAW_{y}_sitemap.xml',input_/f'laws-{y}.xml') for y in (2025,2026))
+    jobs.extend((f'https://www.archives.gov/federal-register/laws/{part}',input_/f'nara-{part.split(".")[0]}.html')
+                for part in ('119-first-session','current.html'))
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(lambda args:download(*args),jobs))
 
@@ -175,6 +178,26 @@ def directory_refresh(root, kind, local):
     if not seen or len(seen) < len(local)*.95:
         raise ValueError(f'Incomplete directory listing for {kind}: {len(seen)} vs {len(local)}')
     return todo
+
+
+def nara_law_rows(root):
+    rows={}
+    for doc in sorted(root.glob('nara-*.html')):
+        for raw in re.findall(r'<tr\b[^>]*>(.*?)</tr>',doc.read_text(encoding='utf-8'),re.S|re.I):
+            cells=[' '.join(unescape(re.sub(r'<[^>]*>','',x)).split())
+                   for x in re.findall(r'<td\b[^>]*>(.*?)</td>',raw,re.S|re.I)]
+            if len(cells)<4 or not re.fullmatch(r'119-[1-9]\d*',cells[0]):
+                continue
+            bill=re.fullmatch(r'(H\.R\.|S\.|H\.J\.\s*Res\.|S\.J\.\s*Res\.)\s*([1-9]\d*)',cells[1],re.I)
+            if not bill:
+                continue
+            kind=re.sub(r'[^a-z]','',bill[1].lower())
+            day=''
+            match=re.match(r'([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),\s+(202[56])$',cells[3])
+            if match:
+                day=datetime.strptime(f'{match[1]} {match[2]} {match[3]}','%b %d %Y').strftime('%Y-%m-%d')
+            rows[cells[0]]=[f'119-{kind}-{bill[2]}',cells[2],day]
+    return rows
 
 
 def build(root, out, allow_partial=False):
@@ -221,15 +244,37 @@ def build(root, out, allow_partial=False):
             if m:
                 official_laws[f'{CONGRESS}-{"private-" if m[2]=="pvt" else ""}{m[3]}']=m[1]
 
+    nara = nara_law_rows(root)
     def check_law(entry):
         law,pkg=entry
         path=root/'mods'/f'{pkg}.xml'
         path.parent.mkdir(parents=True,exist_ok=True)
-        if not path.exists():
-            download(f'{GPO}/metadata/pkg/{pkg}/mods.xml',path)
-        m=ET.parse(path).getroot()
-        if m.findtext('./{*}extension/{*}accessId')!=pkg:
-            raise ValueError(f'Law package identity mismatch: {pkg}')
+        try:
+            if not path.exists():
+                download(f'{GPO}/metadata/pkg/{pkg}/mods.xml',path)
+            m=ET.parse(path).getroot()
+            if m.findtext('./{*}extension/{*}accessId')!=pkg:
+                raise ValueError(f'Law package identity mismatch: {pkg}')
+        except (ET.ParseError,ValueError,subprocess.CalledProcessError):
+            if law not in nara:
+                raise
+            # The Archives independently binds the originating bill and law. Check that the
+            # published GPO original is really a PDF, not an HTML error served with status 200.
+            pdf=root/'law-pdf-check'/f'{pkg}.pdf'
+            pdf.parent.mkdir(parents=True,exist_ok=True)
+            if not pdf.exists():
+                try:
+                    download(f'{GPO}/content/pkg/{pkg}/pdf/{pkg}.pdf',pdf)
+                except subprocess.CalledProcessError:
+                    pass
+            original=''
+            if pdf.exists():
+                with pdf.open('rb') as handle:
+                    if handle.read(5)==b'%PDF-':
+                        original=pkg
+            print(f'{law}: exact National Archives match; '
+                  + ('GPO slip PDF verified' if original else 'GPO slip PDF unavailable; not linked'))
+            return law,[*nara[law],original,'pub']
         ids=set()
         for bill in m.findall('./{*}extension/{*}bill'):
             kind,num=bill.get('type','').lower(),bill.get('number','')
