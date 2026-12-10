@@ -75,6 +75,7 @@
   }
   function matches(c, filter) {
     if (filter.kind && c.kind !== filter.kind) return false;
+    if (filter.state && caseStatus(c).state !== filter.state) return false;
     if (filter.session && (c.session ?? '') !== filter.session) return false;
     const needle = simplify(filter.query);
     const haystack = simplify([c.id, c.title, ...aliases(c)].join(' '));
@@ -104,8 +105,84 @@
     questions:'question', audio:'audio', audio_mp3:'audio', transcript:'transcript',
     order:'court-order', clarification:'court-order'
   };
+
+  const courtStatusStates = new Set(['granted','denied','partial','withdrawn','dismissed','decided','pending','unknown','cert-denied']);
+  const caseStatusFilters = [
+    ['','All case statuses'],['pending','Pending'],['decided','Merits decided'],
+    ['dismissed','Dismissed'],['cert-denied','Review denied'],['granted','Emergency relief granted'],
+    ['denied','Emergency relief denied'],['partial','Emergency relief partly granted'],
+    ['withdrawn','Emergency request withdrawn'],['unknown','Status not verified']
+  ];
+  function caseStatus(c) {
+    const docket=safeURL(c.docket_url,true);
+    const row=c.procedural_record;
+    const verified=courtStatusStates.has(row?.state) && !!safeURL(row.sourceUrl,true) ? row : null;
+    const newerThanVerified=Boolean(verified?.date&&c.latest_date>verified.date);
+    const original=String(c.status||'').trim();
+    if(c.kind==='emergency') {
+      const fallback = [
+        ['partial',/^(?:application|emergency relief) (?:partly granted|granted in part|denied in part)\b/i],
+        ['granted',/^(?:application|emergency relief) granted\b/i],
+        ['denied',/^(?:application|emergency relief) denied\b/i],
+        ['withdrawn',/^(?:application|emergency request) withdrawn\b/i],
+        ['dismissed',/^(?:application|emergency request) dismissed\b/i],
+        ['pending',/^(?:application (?:pending|filed)|pending)\b/i]
+      ].find(([,rule])=>rule.test(original))?.[0] || 'unknown';
+      const checked=verified && !(newerThanVerified && fallback!=='unknown' && fallback!==verified.state)?verified:null;
+      const state=checked && !['decided','cert-denied'].includes(checked.state) ? checked.state : fallback;
+      const label={
+        granted:'Emergency relief granted', denied:'Emergency relief denied', partial:'Emergency relief partly granted',
+        withdrawn:'Emergency request withdrawn', dismissed:'Emergency request dismissed', pending:'Emergency request pending',
+        unknown:'Emergency outcome not verified'
+      }[state];
+      return {
+        state,label,scope:'Emergency request',
+        date:checked?.date || c.opinion_date,
+        source:safeURL(checked?.sourceUrl,true)||officialDoc(c,'opinion')||officialDoc(c,'order')||docket,
+        sourceLabel:checked?.sourceUrl?.toLowerCase().includes('.pdf')||officialDoc(c,'opinion')||officialDoc(c,'order')?'Official emergency order':'Official emergency docket',
+        detail:checked?.relief||null,position:checked?.disclosedPosition||null,
+        context:'This status is for the emergency request, not a ruling on the underlying merits.'
+      };
+    }
+    if(c.kind==='certiorari') {
+      const state=/\bdenied\b/i.test(original)?'cert-denied':'unknown';
+      return {
+        state,label:state==='cert-denied'?'Supreme Court review denied':'Review status not verified',scope:'Review petition',
+        date:c.opinion_date,
+        source:docket||officialDoc(c,'order_opinion'),sourceLabel:docket?'Official Supreme Court docket':'Official separate writing',
+        context:'A denial of review is not a Supreme Court ruling on the underlying merits.'
+      };
+    }
+    const fallback= /^dismissed\b/i.test(original)?'dismissed'
+      : /^decided$/i.test(original)||officialDoc(c,'opinion')?'decided'
+      : /^(?:argued|argument scheduled|granted|pending)\b/i.test(original)?'pending':'unknown';
+    const changed = verified?.state==='pending' && ['decided','dismissed'].includes(fallback)
+      || newerThanVerified && fallback!=='unknown' && fallback!==verified?.state;
+    const checked=changed?null:verified;
+    const state=checked && ['dismissed','decided','pending','unknown'].includes(checked.state) ? checked.state : fallback;
+    const labels={decided:'Supreme Court merits decided',dismissed:'Dismissed at the Supreme Court',
+      pending:'Supreme Court merits pending',unknown:'Supreme Court merits status not verified'};
+    const detail=checked?.labelDetail || (
+      state==='pending' && /^argued$/i.test(original)?'Argued'
+      : state==='pending' && /^argument scheduled$/i.test(original)?'Argument scheduled'
+      : state==='pending' && /^granted\b/i.test(original)?'Review granted; argument date not announced'
+      : null);
+    return {
+      state,label:labels[state],scope:'Merits case',
+      date:checked?.date||(state==='decided'?c.opinion_date:state==='pending'&&detail==='Argued'?c.argument_date:null),
+      source:safeURL(checked?.sourceUrl,true)||(state==='decided'?officialDoc(c,'opinion'):null)||docket,
+      sourceLabel:state==='decided'&&officialDoc(c,'opinion')?'Full official opinion':'Official Supreme Court docket',
+      detail,context:state==='dismissed'?'The Supreme Court case was dismissed without a merits opinion.':null
+    };
+  }
+  function relatedEmergencyRows(c, cases) {
+    if(c.kind!=='merits')return [];
+    const ids=new Set((c.related_cases??c.related??[]).map(x=>typeof x==='string'?x:x?.id));
+    return cases.filter(x=>x.kind==='emergency'&&ids.has(x.id)).map(x=>({case:x,status:caseStatus(x)}))
+      .sort((a,b)=>String(b.status.date??'').localeCompare(String(a.status.date??'')));
+  }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ID, safeURL, readDate, matches, sortCases, officialDoc, recordScout, filingKind, filingDocs, caseDocs, certCase };
+    module.exports = { ID, safeURL, readDate, matches, sortCases, officialDoc, recordScout, filingKind, filingDocs, caseDocs, certCase, caseStatus, relatedEmergencyRows };
     return;
   }
   const el = (name, value, cls) => {
@@ -293,6 +370,36 @@
     if(location.hash==='#court-document-library'){panel.open=true;openLibrary();panel.scrollIntoView({block:'start'});}
   }
   function casePath(id) { return deskURL + '?case=' + encodeURIComponent(id); }
+
+  function renderCaseStatusBadge(info) {
+    const badge=el('span',info.label,'case-status-badge');
+    badge.dataset.state=info.state;
+    return badge;
+  }
+  function caseStatusPanel(c, cases) {
+    const primary=caseStatus(c);
+    const box=section('Case status','');
+    box.classList.add('case-status-panel');
+    box.id='case-status';
+    function row(info, linkedCase) {
+      const item=el('div','','case-status-item');
+      const line=el('div','','case-status-line');
+      line.append(renderCaseStatusBadge(info));
+      if(info.date&&readDate(info.date))line.append(dateEl(info.date));
+      item.append(el('p',linkedCase?'Related emergency request · No. '+linkedCase.id:info.scope,'kicker'),line);
+      if(info.detail)item.append(el('p',info.detail,'case-status-context'));
+      if(info.position)item.append(el('p','Disclosed position: '+info.position,'case-status-context'));
+      if(info.context&&!linkedCase)item.append(el('p',info.context,'case-status-context'));
+      const sources=el('div','','case-status-source');
+      if(info.source)sources.append(makeLink(info.sourceLabel+' ↗',info.source));
+      if(linkedCase)sources.append(makeLink('Open emergency casefile',casePath(linkedCase.id)+'#case-status'));
+      if(sources.childElementCount)item.append(sources);
+      return item;
+    }
+    box.append(row(primary));
+    for(const related of relatedEmergencyRows(c,cases))box.append(row(related.status,related.case));
+    return box;
+  }
   function showList(data, cases, guides) {
     mountDocumentLibrary(cases,loadCaseDetail);
     const leadCase = cases.find(c => c.id === guides?.featured);
@@ -327,13 +434,16 @@
     const search = byId('case-search');
     const session = byId('case-session');
     const kind = byId('case-kind');
+    const [stateLabel,state]=selectLabel('Case status',caseStatusFilters,'case-status-filter');
+    kind.closest('.filters').append(stateLabel);
     const values = [...new Set(cases.filter(c => c.session).sort((a,b) => (b.argument_date ?? '').localeCompare(a.argument_date ?? '')).map(c => c.session))];
     values.forEach(value => { const option = el('option', value); option.value = value; session.append(option); });
     const params = new URLSearchParams(location.search);
     if (params.has('q')) search.value = params.get('q').slice(0,120);
     if (['emergency','certiorari'].includes(params.get('view'))) kind.value = params.get('view');
+    if (courtStatusStates.has(params.get('status'))) state.value = params.get('status');
     function render() {
-      const filtered = sortCases(cases.filter(c => matches(c, {query: search.value, kind: kind.value, session: session.value})), etToday());
+      const filtered = sortCases(cases.filter(c => matches(c, {query: search.value, kind: kind.value, session: session.value, state: state.value})), etToday());
       byId('match-count').textContent = filtered.length + ' of ' + cases.length + ' tracked cases';
       const list = byId('case-list');
       list.replaceChildren();
@@ -344,11 +454,12 @@
         cardTop.append(badge(c.kind),el('small','No. '+c.id,'case-card-docket'));
         const detail = el('span', '', 'details');
         detail.append(el('strong',c.title));
-        const displayDate=c.argument_date||c.opinion_date;
-        const date=readDate(displayDate);
+        const info=caseStatus(c);
+        const displayDate=info.date||c.argument_date;
         const status=el('span','','case-card-status');
-        status.append(el('span',c.status||'Status not listed','row-status'));
-        if(date)status.append(dateEl(displayDate));
+        status.append(renderCaseStatusBadge(info));
+        if(info.detail)status.append(el('small',info.detail,'case-status-context'));
+        if(readDate(displayDate))status.append(dateEl(displayDate));
         const facts = el('span','','case-card-facts');
         if(Number.isInteger(c.filing_count))facts.append(el('span',c.filing_count+' docket entries'));
         if(officialDoc(c,'transcript'))facts.append(el('span','Transcript'));
@@ -366,6 +477,7 @@
     search.addEventListener('input',render);
     kind.addEventListener('change', () => { if (['emergency','certiorari'].includes(kind.value)) session.value = ''; render(); });
     session.addEventListener('change',render);
+    state.addEventListener('change',render);
     const scope = byId('scope');
     const coverage = data.coverage ?? {};
     scope.textContent = [
@@ -390,6 +502,11 @@
       if (label) box.append(el('p',label));
       const courtUrl = safeURL(court.url);
       if (courtUrl) box.append(makeLink('Lower-court opinion and docket record ↗',courtUrl));
+    }
+    const originals=(c.procedural_record?.lowerCourtRecords??[]).filter(row=>courtRecordURL(row.url)&&row.title);
+    if(originals.length){
+      box.append(el('h3','Full lower-court orders'));
+      guideLinks(box,originals);
     }
     const cases = c.related_cases ?? c.related ?? [];
     if (cases.length) {
@@ -501,7 +618,7 @@
   }
   function courtRecordURL(source) {
     const url=safeURL(source);
-    return url && ['www.supremecourt.gov','supremecourt.gov','www.govinfo.gov','www.loc.gov','tile.loc.gov','uscode.house.gov','www.opn.ca6.uscourts.gov','media.ca1.uscourts.gov'].includes(new URL(url).hostname) ? url : null;
+    return url && ['www.supremecourt.gov','supremecourt.gov','www.govinfo.gov','www.loc.gov','tile.loc.gov','uscode.house.gov','www.opn.ca6.uscourts.gov','media.ca1.uscourts.gov','www.ca1.uscourts.gov'].includes(new URL(url).hostname) ? url : null;
   }
   function showPrecedents(box,source) {
     const groups=new Map();
@@ -742,7 +859,7 @@
     const title = el('h1',c.title); title.id='case-title';
     head.append(title);
     document.title = c.title + ' | Supreme Court Desk';
-    const meta = ['No. ' + c.id,c.status,readDate(c.argument_date || c.opinion_date),guide?.argument_reported_time || (c.argument_time ? 'Court convenes ' + c.argument_time : ''),c.session].filter(Boolean);
+    const meta = ['No. ' + c.id,c.argument_date?'Argument: '+readDate(c.argument_date):null,guide?.argument_reported_time || (c.argument_time ? 'Court convenes ' + c.argument_time : ''),c.session].filter(Boolean);
     head.append(el('p',meta.join(' · '),'meta'));
     if (aliases(c).filter(a => a !== c.title).length) head.append(el('p','Also listed as: ' + aliases(c).filter(a => a !== c.title).join('; '),'caption'));
     const actions = el('div','','actions');
@@ -757,6 +874,7 @@
     head.append(actions);
     const layout = el('div','','case-layout');
     const recordStrip = el('div','','case-record-strip');
+    recordStrip.append(caseStatusPanel(c,data.cases));
     const left = el('div','','case-column'), right = el('div','','case-column');
     layout.append(left,right);
     const hearing = section(c.kind === 'certiorari' ? 'Orders and separate writings' : c.kind === 'emergency' ? 'Orders and case status' : 'Oral argument and decision',
@@ -866,7 +984,7 @@
     const jump = el('nav','','case-jumps');
     jump.setAttribute('aria-label','On this case page');
     for (const [key,label] of [
-      ['case-film-room','Film room'], ['case-question-tracker','Question tracker'], ['case-precedent-map','Precedent map'],
+      ['case-status','Case status'], ['case-film-room','Film room'], ['case-question-tracker','Question tracker'], ['case-precedent-map','Precedent map'],
       ['case-hearing',c.kind==='merits'?'Audio & transcript':'Orders & writings'], ['case-scout','Scout the case'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
     ]) if (recordStrip.querySelector('#'+key) || layout.querySelector('#'+key)) {
@@ -893,7 +1011,7 @@
           }
         }
         const official = readingItems(prior,merged.filter(x => x.kind === 'lower-court'));
-        if (!official) prior.append(el('p','No direct lower-court document is indexed for this docket yet.','caption'));
+        if (!official && !c.procedural_record?.lowerCourtRecords?.some(row=>courtRecordURL(row.url))) prior.append(el('p','No direct lower-court document is indexed for this docket yet.','caption'));
         let count = 0;
         for (const kind of ['reporting','analysis','scholarship']) count += readingItems(reading,merged.filter(x => x.kind === kind),mediumNames[kind]);
         if (!count) reading.append(el('p','No verified outside reading is indexed for this case yet.','caption'));
@@ -906,10 +1024,11 @@
   async function start() {
     const update = byId('source-update');
     try {
-      const [data,guides,writings,rawSupplement] = await Promise.all([
+      const [data,guides,writings,rawSupplement,statusSources] = await Promise.all([
         json(termURL),json(guideURL).catch(() => null),
         json('data/scotus-justice-current-term-2026.json').catch(() => null),
-        json('data/scotus-source-files-2026.json').catch(() => null)
+        json('data/scotus-source-files-2026.json').catch(() => null),
+        json('data/scotus-procedural-status-2026.json').catch(() => null)
       ]);
       const supplement=rawSupplement?.term===2026 ? rawSupplement : null;
       if (data.term !== 2026 || !Array.isArray(data.cases)) throw new Error('Invalid term index');
@@ -926,6 +1045,10 @@
       }
       if(writings?.term===2026 && Array.isArray(writings.cases)) {
         cases.push(...writings.cases.map(record=>certCase(record,supplement)).filter(c=>c&&!cases.some(x=>x.id===c.id)));
+      }
+      if(statusSources?.term===data.term)for(const c of cases){
+        const row=statusSources.cases?.[c.id];
+        if(row && courtStatusStates.has(row.state) && safeURL(row.sourceUrl,true))c.procedural_record=row;
       }
       byId('term-mark').textContent = 'October Term ' + data.term;
       const updated = new Date(data.fetched_at);
