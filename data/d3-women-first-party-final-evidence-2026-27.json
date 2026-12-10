@@ -2477,6 +2477,18 @@
       "owner_org_id": 123
     },
     {
+      "date": "2026-12-09",
+      "away_org_id": 30065,
+      "home_org_id": 123,
+      "away_score": 40,
+      "home_score": 79,
+      "neutral": false,
+      "venue": "Glenbrook Gym",
+      "venue_location": "Castleton, VT",
+      "source_url": "https://www.castletonsports.com/sports/womens-basketball/schedule?grid=true",
+      "owner_org_id": 123
+    },
+    {
       "date": "2026-11-07",
       "away_org_id": 124,
       "home_org_id": 773,
@@ -20945,6 +20957,18 @@
       "owner_org_id": 18422
     },
     {
+      "date": "2026-12-09",
+      "away_org_id": 18422,
+      "home_org_id": 511,
+      "away_score": 60,
+      "home_score": 50,
+      "neutral": false,
+      "venue": "Andrews Gym",
+      "venue_location": "Northfield, Vt.",
+      "source_url": "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true",
+      "owner_org_id": 18422
+    },
+    {
       "date": "2026-11-06",
       "away_org_id": 1355,
       "home_org_id": 20220,
@@ -29806,6 +29830,7 @@
       "independent_school_count": 1
     },
     {
+      "gender": "women",
       "date": "2026-11-13",
       "away_org_id": 538,
       "home_org_id": 581,
@@ -29814,10 +29839,31 @@
       "neutral": false,
       "venue": "Louis Alexander Palestra",
       "venue_location": "Rochester, NY",
-      "source_url": "https://uofrathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "owner_org_id": 581,
+      "source_type": "official_box_score",
+      "source_url": "https://uofrathletics.com/sports/womens-basketball/stats/2026-27/penn-state-behrend/boxscore/21761",
+      "corroborating_urls": [
+        "https://uofrathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://psblions.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://www.ncaa.com/game/6663968"
+      ],
+      "review_note": "Tournament host Rochester labels this a home game at its Palestra; exact NCAA score is preserved.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6663968",
+          "away_id": "penn-st-behrend",
+          "home_id": "rochester-ny",
+          "away_org_id": 538,
+          "home_org_id": 581
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
       "sources": [
-        "https://uofrathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://psblions.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://uofrathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://uofrathletics.com/sports/womens-basketball/stats/2026-27/penn-state-behrend/boxscore/21761",
+        "https://www.ncaa.com/game/6663968"
       ],
       "independent_school_count": 1
     },
@@ -32797,17 +32843,40 @@
       "independent_school_count": 1
     },
     {
+      "gender": "women",
       "date": "2026-11-16",
       "away_org_id": 30225,
       "home_org_id": 30044,
       "away_score": 72,
       "home_score": 62,
       "neutral": false,
-      "venue": "Beaver Athletics and Wellness Center",
+      "venue": "Beaver Athletics & Wellness Center",
       "venue_location": "Reading, PA",
-      "source_url": "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true",
-      "owner_org_id": 30044,
+      "source_type": "official_box_score",
+      "source_url": "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/suny-delhi/boxscore/7293",
+      "corroborating_urls": [
+        "https://psuberksathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://delhibroncos.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://www.ncaa.com/game/6674858"
+      ],
+      "review_note": "Penn State Berks official box score records a 72\u201362 SUNY Delhi away win at the Beaver Athletics & Wellness Center.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6674858",
+          "away_id": "suny-delhi",
+          "home_id": "penn-st-berks",
+          "away_org_id": 30225,
+          "home_org_id": 30044
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
       "sources": [
+        "https://delhibroncos.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://psuberksathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://psuberksathletics.com/sports/womens-basketball/stats/2026-2027/suny-delhi/boxscore/7293",
+        "https://www.ncaa.com/game/6674858",
         "https://www.psuberksathletics.com/sports/womens-basketball/schedule?grid=true"
       ],
       "independent_school_count": 1
@@ -44552,18 +44621,43 @@
       "independent_school_count": 2
     },
     {
+      "gender": "women",
       "date": "2026-12-05",
       "away_org_id": 656,
       "home_org_id": 123,
       "away_score": 54,
       "home_score": 50,
       "neutral": false,
-      "venue": "",
+      "venue": "Glenbrook Gymnasium",
       "venue_location": "Castleton, VT",
-      "source_url": "https://www.corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "owner_org_id": 656,
+      "source_type": "official_box_score",
+      "source_url": "https://castletonsports.com/sports/womens-basketball/stats/2026-27/umass-dartmouth/boxscore/13019",
+      "corroborating_urls": [
+        "https://castletonsports.com/sports/womens-basketball/schedule?grid=true",
+        "https://corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673183",
+        "https://corsairathletics.com/sports/womens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/17867"
+      ],
+      "review_note": "Castleton official schedule explicitly reports the 54\u201350 UMass Dartmouth away conference win at Glenbrook Gym; existing NCAA scorecard has the same date, teams and score.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6673183",
+          "away_id": "umass-dartmouth",
+          "home_id": "castleton",
+          "away_org_id": 656,
+          "home_org_id": 123
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
       "sources": [
-        "https://www.corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://castletonsports.com/sports/womens-basketball/schedule?grid=true",
+        "https://castletonsports.com/sports/womens-basketball/stats/2026-27/umass-dartmouth/boxscore/13019",
+        "https://corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://corsairathletics.com/sports/womens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/17867",
+        "https://www.corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673183"
       ],
       "independent_school_count": 1
     },
@@ -47245,6 +47339,22 @@
     },
     {
       "date": "2026-12-09",
+      "away_org_id": 30065,
+      "home_org_id": 123,
+      "away_score": 40,
+      "home_score": 79,
+      "neutral": false,
+      "venue": "Glenbrook Gym",
+      "venue_location": "Castleton, VT",
+      "source_url": "https://www.castletonsports.com/sports/womens-basketball/schedule?grid=true",
+      "owner_org_id": 123,
+      "sources": [
+        "https://www.castletonsports.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "independent_school_count": 1
+    },
+    {
+      "date": "2026-12-09",
       "away_org_id": 259,
       "home_org_id": 681,
       "away_score": 68,
@@ -47323,6 +47433,22 @@
         "https://www.southernmainehuskies.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "independent_school_count": 2
+    },
+    {
+      "date": "2026-12-09",
+      "away_org_id": 18422,
+      "home_org_id": 511,
+      "away_score": 60,
+      "home_score": 50,
+      "neutral": false,
+      "venue": "Andrews Gym",
+      "venue_location": "Northfield, Vt.",
+      "source_url": "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true",
+      "owner_org_id": 18422,
+      "sources": [
+        "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "independent_school_count": 1
     },
     {
       "date": "2026-12-09",
@@ -47540,7 +47666,7 @@
     },
     {
       "org_id": 123,
-      "new_results": 1,
+      "new_results": 2,
       "error": null
     },
     {
@@ -49135,7 +49261,7 @@
     },
     {
       "org_id": 18422,
-      "new_results": 4,
+      "new_results": 5,
       "error": null
     },
     {
