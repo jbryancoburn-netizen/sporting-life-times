@@ -18,9 +18,9 @@ function fixture(row){
   return {game,teams};
 }
 
-test('labels exactly the three original NCAA cards postponed, without affecting replacement finals',()=>{
+test('labels exactly the four original NCAA cards postponed, without affecting replacement finals',()=>{
   assert.deepEqual(register.postponements.map(row=>row.existing_game_id).sort(),
-    ['women-6670035','women-6670381','women-6673376']);
+    ['women-6670035','women-6670275','women-6670381','women-6673376']);
   for(const row of register.postponements){
     const {game,teams}=fixture(row);
     const replacement={...game,id:'women-900000',date:row.rescheduled_date||'2026-12-18',
@@ -61,6 +61,25 @@ test('a live or final NCAA score, wrong ID, reversed teams, or an identity dispu
     assert.equal(applyReviewedD3Postponements('women',[game],teams,register,asOf),0);
     assert.deepEqual(game,before);
   }
+});
+
+test('the exact Centenary–Medgar Evers card stays scoreless and cannot override a same-day duplicate',()=>{
+  const row=register.postponements.find(row=>row.existing_game_id==='women-6670275');
+  assert.deepEqual([row.date,row.away_org_id,row.home_org_id,row.expected_away_id,row.expected_home_id],
+    ['2026-12-09',403,12884,'medgar-evers-college','centenary-university-new-jersey']);
+  assert.equal(row.rescheduled_date,undefined);
+  const {game,teams}=fixture(row);
+  const duplicate={...game,id:'women-900002',source_url:'https://www.ncaa.com/game/900002',
+    status:'final',away_score:55,home_score:61};
+  const competing=[game,duplicate];
+  const before=structuredClone(competing);
+  assert.equal(applyReviewedD3Postponements('women',competing,teams,register,asOf),0);
+  assert.deepEqual(competing,before);
+  assert.equal(applyReviewedD3Postponements('women',[game],teams,register,asOf),1);
+  assert.equal(game.id,'women-6670275');
+  assert.equal(game.status,'postponed');
+  assert.deepEqual([game.away_score,game.home_score],[null,null]);
+  assert.equal(Object.hasOwn(game.reviewed_postponement,'rescheduled_date'),false);
 });
 
 test('the independent review manifest keeps nine same-date exact-existing final guards',()=>{
