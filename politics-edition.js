@@ -21,7 +21,7 @@
     heading.append(link);
     const meta = document.createElement('p');
     meta.className = 'story-meta';
-    meta.textContent = item.source + ' · ' + stamp.format(Date.parse(item.published_at)) + ' ET';
+    meta.textContent = item.source + ' · ' + stamp.format(Date.parse(item.published_at)) + ' ET' + (item.retained ? ' · Last verified' : '');
     article.append(meta, heading);
     return article;
   }
@@ -43,7 +43,10 @@
       const checked = Date.parse(data.updated_at);
       if (!fresh.length || !Number.isFinite(checked)) throw new Error('Invalid feed');
       articles = fresh;
-      status.textContent = (Date.now() - checked > 3 * 3600000 ? 'Last available edition · ' : 'Feed updated ') + stamp.format(checked) + ' ET';
+      status.textContent = (Date.now() - checked > 3 * 3600000 ? 'Last available edition · ' : 'Sources checked ') + stamp.format(checked) + ' ET';
+      if (Date.now() - Date.parse(fresh[0].published_at) > 3 * 3600000) {
+        status.textContent += ' · Newest headline ' + stamp.format(Date.parse(fresh[0].published_at)) + ' ET';
+      }
       const distinct = new Set();
       const lead = fresh.filter(item => {
         if (distinct.has(item.source)) return false;
@@ -58,9 +61,10 @@
         column.append(...items.map(story));
         return column;
       }));
+      const allPublishers = new Set(fresh.map(item => item.source));
       const previous = publisher.value;
-      publisher.replaceChildren(new Option('All publishers', ''), ...[...distinct].sort().map(source => new Option(source, source)));
-      if (distinct.has(previous)) publisher.value = previous;
+      publisher.replaceChildren(new Option('All publishers', ''), ...[...allPublishers].sort().map(source => new Option(source, source)));
+      if (allPublishers.has(previous)) publisher.value = previous;
       renderWire();
     } catch {
       status.textContent = articles.length ? 'Feed temporarily unavailable · Showing last loaded headlines' : 'Headlines temporarily unavailable';

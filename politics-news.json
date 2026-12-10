@@ -1,112 +1,133 @@
 {
-  "updated_at": "2026-12-10T08:16:06+00:00",
+  "updated_at": "2026-12-10T15:42:07+00:00",
   "status": "ok",
-  "source_count": 6,
-  "article_count": 59,
+  "source_count": 3,
+  "article_count": 57,
   "sources": {
     "PBS News": {
-      "status": "ok",
-      "count": 20
+      "status": "error",
+      "detail": "<urlopen error timed out>",
+      "count": 0
     },
     "NPR": {
-      "status": "ok",
-      "count": 10
+      "status": "error",
+      "detail": "<urlopen error timed out>",
+      "count": 0
     },
     "Axios": {
       "status": "ok",
-      "count": 12
+      "count": 14
     },
     "ProPublica": {
       "status": "ok",
-      "count": 2
+      "count": 1
     },
     "POLITICO": {
-      "status": "ok",
-      "count": 8
+      "status": "error",
+      "detail": "HTTP Error 402: Payment Required",
+      "count": 0
     },
     "BBC News": {
       "status": "ok",
-      "count": 7
+      "count": 5
     }
   },
   "articles": [
     {
+      "title": "Luigi Mangione state murder case can proceed, judge rules",
+      "url": "https://www.axios.com/2026/12/10/luigi-mangione-judge-decides-state-murder-case",
+      "source": "Axios",
+      "published_at": "2026-12-10T15:01:02+00:00"
+    },
+    {
+      "title": "The shrinking field of women White House contenders",
+      "url": "https://www.axios.com/2026/12/10/women-contenders-president-2028",
+      "source": "Axios",
+      "published_at": "2026-12-10T10:20:05+00:00"
+    },
+    {
       "title": "House passes bill that would ban lawmakers from buying stocks",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6070728/congress-stock-trading-ban",
       "source": "NPR",
-      "published_at": "2026-12-10T02:07:07+00:00"
+      "published_at": "2026-12-10T02:07:07+00:00",
+      "retained": true
     },
     {
       "title": "Vance praises Joe Gruters amid RNC chair fight",
       "url": "https://www.politico.com/news/2026/12/09/vance-gruters-rnc-chair-fight-01203573",
       "source": "POLITICO",
-      "published_at": "2026-12-10T00:15:12+00:00"
+      "published_at": "2026-12-10T00:15:12+00:00",
+      "retained": true
     },
     {
       "title": "Nvidia cuts Jensen Huang's pay to $1 after affair and return to AI chipmaker",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6071012/nvidia-jensen-huang-salary",
       "source": "NPR",
-      "published_at": "2026-12-09T23:47:39+00:00"
+      "published_at": "2026-12-09T23:47:39+00:00",
+      "retained": true
     },
     {
       "title": "GOP Sen. Capito on shutdown talks and benefits of permitting reform",
       "url": "https://www.pbs.org/newshour/show/gop-sen-capito-on-shutdown-talks-and-benefits-of-permitting-reform",
       "source": "PBS News",
-      "published_at": "2026-12-09T23:40:47+00:00"
+      "published_at": "2026-12-09T23:40:47+00:00",
+      "retained": true
     },
     {
       "title": "82 attorneys' law licenses are suspended over tampered bar exam scores in Arkansas",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6069818/82-attorneys-law-licenses-are-suspended-over-tampered-bar-exam-scores-in-arkansas",
       "source": "NPR",
-      "published_at": "2026-12-09T23:35:57+00:00"
+      "published_at": "2026-12-09T23:35:57+00:00",
+      "retained": true
     },
     {
       "title": "Supreme Court weighs Trump's third-country deportations",
       "url": "https://www.pbs.org/newshour/show/supreme-court-weighs-trumps-third-country-deportations",
       "source": "PBS News",
-      "published_at": "2026-12-09T23:35:11+00:00"
+      "published_at": "2026-12-09T23:35:11+00:00",
+      "retained": true
     },
     {
       "title": "A look Trump's relationship with Nvidia and his personal financial gains",
       "url": "https://www.pbs.org/newshour/show/a-look-trumps-relationship-with-nvidia-and-his-personal-financial-gains",
       "source": "PBS News",
-      "published_at": "2026-12-09T23:25:38+00:00"
+      "published_at": "2026-12-09T23:25:38+00:00",
+      "retained": true
     },
     {
       "title": "Miami's diplomatic star rises under Trump as city prepares to host G20",
       "url": "https://www.pbs.org/newshour/politics/miamis-diplomatic-star-rises-under-trump-as-city-prepares-to-host-g20",
       "source": "PBS News",
-      "published_at": "2026-12-09T23:02:58+00:00"
+      "published_at": "2026-12-09T23:02:58+00:00",
+      "retained": true
     },
     {
       "title": "WATCH: Trump hosts Hanukkah reception at the White House",
       "url": "https://www.pbs.org/newshour/politics/watch-trump-hosts-hanukkah-reception-at-the-white-house",
       "source": "PBS News",
-      "published_at": "2026-12-09T23:00:45+00:00"
+      "published_at": "2026-12-09T23:00:45+00:00",
+      "retained": true
     },
     {
       "title": "AOC isn't running for president. Which other Bernie Sanders loyalists are stepping into the void?",
       "url": "https://www.pbs.org/newshour/politics/aoc-isnt-running-for-president-which-other-bernie-sanders-loyalists-are-stepping-into-the-void",
       "source": "PBS News",
-      "published_at": "2026-12-09T22:16:43+00:00"
+      "published_at": "2026-12-09T22:16:43+00:00",
+      "retained": true
     },
     {
       "title": "As women like Ocasio-Cortez pass on running for president, the 2028 field may be overwhelmingly male",
       "url": "https://www.pbs.org/newshour/politics/as-women-like-ocasio-cortez-pass-on-running-for-president-the-2028-field-may-be-overwhelmingly-male",
       "source": "PBS News",
-      "published_at": "2026-12-09T21:58:59+00:00"
+      "published_at": "2026-12-09T21:58:59+00:00",
+      "retained": true
     },
     {
       "title": "Justice Department rescinds subpoenas to ex-FBI officials involved in Trump classified files case",
       "url": "https://www.pbs.org/newshour/politics/justice-department-rescinds-subpoenas-to-ex-fbi-officials-involved-in-trump-classified-files-case",
       "source": "PBS News",
-      "published_at": "2026-12-09T21:45:59+00:00"
-    },
-    {
-      "title": "Mitch McConnell makes first Senate speech since medical leave",
-      "url": "https://www.bbc.co.uk/news/videos/c3pw4p4e8wwdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-09T21:29:31+00:00"
+      "published_at": "2026-12-09T21:45:59+00:00",
+      "retained": true
     },
     {
       "title": "Fed raises interest rates as Trump demands a cut - here's what it means",
@@ -118,13 +139,15 @@
       "title": "WATCH LIVE: House passes short-term government funding bill in bid to avoid shutdown",
       "url": "https://www.pbs.org/newshour/politics/watch-live-house-passes-short-term-government-funding-bill-in-bid-to-avoid-shutdown",
       "source": "PBS News",
-      "published_at": "2026-12-09T20:13:39+00:00"
+      "published_at": "2026-12-09T20:13:39+00:00",
+      "retained": true
     },
     {
       "title": "Marco Rubio leaves door open for White House bid",
       "url": "https://www.politico.com/news/2026/12/09/marco-rubio-door-open-2028-01202151",
       "source": "POLITICO",
-      "published_at": "2026-12-09T19:47:04+00:00"
+      "published_at": "2026-12-09T19:47:04+00:00",
+      "retained": true
     },
     {
       "title": "Rubio calls Ukraine's Zelensky 'ungrateful' for questioning Trump's support",
@@ -148,13 +171,15 @@
       "title": "Republicans are on divergent paths as they try to avoid another government shutdown",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6070659/government-funding-congress-shutdown",
       "source": "NPR",
-      "published_at": "2026-12-09T18:20:36+00:00"
+      "published_at": "2026-12-09T18:20:36+00:00",
+      "retained": true
     },
     {
       "title": "Congress could delay making states pay for SNAP benefits based on errors in the food aid program",
       "url": "https://www.pbs.org/newshour/politics/congress-could-delay-making-states-pay-for-snap-benefits-based-on-errors-in-the-food-aid-program",
       "source": "PBS News",
-      "published_at": "2026-12-09T18:16:50+00:00"
+      "published_at": "2026-12-09T18:16:50+00:00",
+      "retained": true
     },
     {
       "title": "How Trump has failed to reshape the Federal Reserve",
@@ -166,37 +191,43 @@
       "title": "LISTEN: Supreme Court hears religious liberty case involving Orthodox Jewish prayer group",
       "url": "https://www.pbs.org/newshour/politics/listen-live-supreme-court-hears-religious-liberty-case-involving-orthodox-jewish-prayer-group",
       "source": "PBS News",
-      "published_at": "2026-12-09T16:03:48+00:00"
+      "published_at": "2026-12-09T16:03:48+00:00",
+      "retained": true
     },
     {
       "title": "WATCH: Rubio holds year-end news conference as U.S. tackles ongoing global crises",
       "url": "https://www.pbs.org/newshour/world/watch-live-rubio-holds-year-end-news-conference-as-u-s-tackles-ongoing-global-crises",
       "source": "PBS News",
-      "published_at": "2026-12-09T14:23:43+00:00"
+      "published_at": "2026-12-09T14:23:43+00:00",
+      "retained": true
     },
     {
       "title": "Trump pressuring the Federal Reserve to lower interest rates ahead of its meeting",
       "url": "https://www.pbs.org/newshour/economy/trump-pressuring-the-federal-reserve-to-lower-interest-rates-ahead-of-its-meeting",
       "source": "PBS News",
-      "published_at": "2026-12-09T13:57:09+00:00"
+      "published_at": "2026-12-09T13:57:09+00:00",
+      "retained": true
     },
     {
       "title": "Hacks on water facilities more widespread than previously thought, new research finds",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6069939/cyberattack-water-facilities-research",
       "source": "NPR",
-      "published_at": "2026-12-09T13:00:00+00:00"
+      "published_at": "2026-12-09T13:00:00+00:00",
+      "retained": true
     },
     {
       "title": "SCOTUS to weigh third-country deportation policy. And, CEO accused of helping Megaspeed",
       "url": "https://www.npr.org/2026/12/09/g-s1-158286/up-first-newsletter-megaspeed-nvidia-third-country-removals-fed-rates-alexandria-ocasio-cortez",
       "source": "NPR",
-      "published_at": "2026-12-09T12:10:33+00:00"
+      "published_at": "2026-12-09T12:10:33+00:00",
+      "retained": true
     },
     {
       "title": "Why Zelenskyy doesn’t think Trump wants Ukraine to win",
       "url": "https://www.politico.com/video/2026/12/09/why-zelenskyy-doesnt-think-trump-wants-ukraine-to-win-2251490",
       "source": "POLITICO",
-      "published_at": "2026-12-09T10:45:00+00:00"
+      "published_at": "2026-12-09T10:45:00+00:00",
+      "retained": true
     },
     {
       "title": "AOC's Senate bid could give Silicon Valley's critics a powerful new platform",
@@ -214,19 +245,22 @@
       "title": "Legal and media coalition pushes courts for access to denaturalization records",
       "url": "https://www.npr.org/2026/12/09/g-s1-158162/access-denaturalization-records-doj",
       "source": "NPR",
-      "published_at": "2026-12-09T10:00:00+00:00"
+      "published_at": "2026-12-09T10:00:00+00:00",
+      "retained": true
     },
     {
       "title": "'We are outside of society,' says deportee as U.S. Supreme Court weighs Trump policy",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6053937/supreme-court-third-country-deportation",
       "source": "NPR",
-      "published_at": "2026-12-09T10:00:00+00:00"
+      "published_at": "2026-12-09T10:00:00+00:00",
+      "retained": true
     },
     {
       "title": "House panel says CIA interfered with findings about 'Havana syndrome'",
       "url": "https://www.npr.org/2026/12/09/nx-s1-6070439/house-panel-intelligence-havana-syndrome",
       "source": "NPR",
-      "published_at": "2026-12-09T06:49:16+00:00"
+      "published_at": "2026-12-09T06:49:16+00:00",
+      "retained": true
     },
     {
       "title": "PIPs for Congress: Senate GOP raises the bar for 2028",
@@ -238,43 +272,50 @@
       "title": "Senate turns down resolution to reject Trump's nuclear deal with Saudi Arabia",
       "url": "https://www.pbs.org/newshour/politics/senate-turns-down-resolution-to-reject-trumps-nuclear-deal-with-saudi-arabia",
       "source": "PBS News",
-      "published_at": "2026-12-09T00:29:17+00:00"
+      "published_at": "2026-12-09T00:29:17+00:00",
+      "retained": true
     },
     {
       "title": "Shamed for slow election results, California sped up vote counting this year. Here's how",
       "url": "https://www.pbs.org/newshour/politics/shamed-for-slow-election-results-california-sped-up-vote-counting-this-year-heres-how",
       "source": "PBS News",
-      "published_at": "2026-12-09T00:18:36+00:00"
+      "published_at": "2026-12-09T00:18:36+00:00",
+      "retained": true
     },
     {
       "title": "House and Senate Republicans at odds over how to avoid government shutdown",
       "url": "https://www.pbs.org/newshour/show/house-and-senate-republicans-at-odds-over-how-to-avoid-government-shutdown",
       "source": "PBS News",
-      "published_at": "2026-12-08T23:55:39+00:00"
+      "published_at": "2026-12-08T23:55:39+00:00",
+      "retained": true
     },
     {
       "title": "DOJ says Chinese CEO helped Megaspeed smuggle Nvidia chips into China",
       "url": "https://www.pbs.org/newshour/show/doj-accuses-chinese-ceo-of-smuggling-nvidia-chips-into-china",
       "source": "PBS News",
-      "published_at": "2026-12-08T23:50:28+00:00"
+      "published_at": "2026-12-08T23:50:28+00:00",
+      "retained": true
     },
     {
       "title": "How a Supreme Court case could make it harder to register to vote",
       "url": "https://www.pbs.org/newshour/show/how-a-supreme-court-case-could-make-it-harder-to-register-to-vote",
       "source": "PBS News",
-      "published_at": "2026-12-08T23:40:29+00:00"
+      "published_at": "2026-12-08T23:40:29+00:00",
+      "retained": true
     },
     {
       "title": "Blue wave gives Democrats new power in state politics",
       "url": "https://www.pbs.org/newshour/show/blue-wave-gives-democrats-new-power-in-state-politics",
       "source": "PBS News",
-      "published_at": "2026-12-08T23:30:56+00:00"
+      "published_at": "2026-12-08T23:30:56+00:00",
+      "retained": true
     },
     {
       "title": "Supreme Court heads toward possibly dismantling another federal voting law",
       "url": "https://www.npr.org/2026/12/08/nx-s1-6068032/supreme-court-majority-seems-headed-toward-dismembering-another-federal-voting-law",
       "source": "NPR",
-      "published_at": "2026-12-08T22:56:49+00:00"
+      "published_at": "2026-12-08T22:56:49+00:00",
+      "retained": true
     },
     {
       "title": "How does Trump's Lincoln Memorial promenade proposal compare with historic DC plan?",
@@ -286,19 +327,15 @@
       "title": "WATCH: Speaker Emerita Nancy Pelosi gives farewell speech on the House floor",
       "url": "https://www.pbs.org/newshour/politics/watch-live-speaker-emerita-nancy-pelosi-gives-farewell-speech-on-the-house-floor",
       "source": "PBS News",
-      "published_at": "2026-12-08T21:37:57+00:00"
+      "published_at": "2026-12-08T21:37:57+00:00",
+      "retained": true
     },
     {
       "title": "AOC’s Senate bid has the progressive left scrambling",
       "url": "https://www.politico.com/news/2026/12/08/alexandria-ocasio-cortez-progressive-scramble-01199440",
       "source": "POLITICO",
-      "published_at": "2026-12-08T21:26:50+00:00"
-    },
-    {
-      "title": "What AOC's Senate run could mean for her political future",
-      "url": "https://www.bbc.co.uk/news/videos/cxyvd2jedn3jo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "published_at": "2026-12-08T21:24:03+00:00"
+      "published_at": "2026-12-08T21:26:50+00:00",
+      "retained": true
     },
     {
       "title": "Supreme Court weighs the future of citizenship-related voter purges",
@@ -328,7 +365,8 @@
       "title": "‘I think she cruises’: AOC starts to clear the New York Senate field",
       "url": "https://www.politico.com/news/2026/12/08/alexandria-ocasio-cortez-senate-new-york-field-01198479",
       "source": "POLITICO",
-      "published_at": "2026-12-08T16:19:18+00:00"
+      "published_at": "2026-12-08T16:19:18+00:00",
+      "retained": true
     },
     {
       "title": "AOC is running for Senate. Some supporters still see a future president.",
@@ -346,7 +384,8 @@
       "title": "AOC announces run for the Senate",
       "url": "https://www.politico.com/news/2026/12/08/aoc-2028-senate-new-york-01197823",
       "source": "POLITICO",
-      "published_at": "2026-12-08T13:18:38+00:00"
+      "published_at": "2026-12-08T13:18:38+00:00",
+      "retained": true
     },
     {
       "title": "The Health Department Built a System to Fight Misinformation. Then Trump Dismantled It.",
@@ -358,7 +397,8 @@
       "title": "Nancy Pelosi’s farewell",
       "url": "https://www.politico.com/video/2026/12/08/nancy-pelosis-farewell-2250206",
       "source": "POLITICO",
-      "published_at": "2026-12-08T10:45:00+00:00"
+      "published_at": "2026-12-08T10:45:00+00:00",
+      "retained": true
     },
     {
       "title": "Trump's White House messaging reboot starts with a new press secretary",
@@ -371,18 +411,6 @@
       "url": "https://www.axios.com/2026/12/07/trump-government-shutdown-funding-lapse-deadline",
       "source": "Axios",
       "published_at": "2026-12-07T20:24:36+00:00"
-    },
-    {
-      "title": "Progressives are waiting on AOC",
-      "url": "https://www.politico.com/video/2026/12/07/progressives-are-waiting-on-aoc-2249070",
-      "source": "POLITICO",
-      "published_at": "2026-12-07T10:45:00+00:00"
-    },
-    {
-      "title": "Help Us Report on Military Sexual Violence and the Challenges Women in Uniform Face Under Trump",
-      "url": "https://www.propublica.org/getinvolved/sexual-violence-military-callout",
-      "source": "ProPublica",
-      "published_at": "2026-12-07T09:55:00+00:00"
     }
   ],
   "editorial_policy": "Headline, publication date, publisher and direct link only. Article bodies and publisher images not republished.",

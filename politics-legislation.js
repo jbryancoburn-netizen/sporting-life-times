@@ -116,6 +116,36 @@
     return group;
   };
   const displayAction=row=>row?.[0] ? (niceDate(row[0]) || row[0]) : '';
+  async function addRecentRollCalls(box,key,publishedActions){
+    try{
+      const response=await fetch("data/politics-member-records.json",{cache:"no-cache",signal:AbortSignal.timeout(10000)});
+      if(!response.ok)return;
+      const source=await response.json();
+      if(source.schema!==1 || source.congress!==119)return;
+      const already=new Set(publishedActions.flatMap(row=>row[2].map(([name,number])=>name.toLowerCase()+"-"+Number(number))));
+      const paths={
+        house:/^https:\/\/clerk\.house\.gov\/Votes\/\d+$/,
+        senate:/^https:\/\/www\.senate\.gov\/legislative\/LIS\/roll_call_votes\/vote\d+\/vote_\d+_\d+_\d+\.htm$/
+      };
+      const rows=Object.entries(paths).flatMap(([name,path])=>(source.votes?.[name]??[])
+        .filter(v=>v.bill===key && Number.isInteger(v.number) && niceDate(v.day) &&
+          !already.has(name+"-"+v.number) && path.test(v.url))
+        .map(v=>({...v,room:name==="house"?"House":"Senate"})))
+        .sort((a,b)=>b.day.localeCompare(a.day)||b.number-a.number);
+      if(!rows.length)return;
+      const recent=el("div","record-section");
+      recent.setAttribute("aria-label","Other official roll calls");
+      recent.append(el("h3","","Recent official roll calls"),
+        el("p","muted","From the chamber’s vote records. These can post before the bill’s action history updates."));
+      group(recent,rows,(li,row)=>{
+        li.append(el("span","doc-meta",niceDate(row.day)+" · "+row.room),
+          el("p","",[row.question,row.result].filter(Boolean).join(" · ")));
+        sourceButtons(li,[[row.url,row.room+" roll call "+row.number,true]]);
+      });
+      box.insertBefore(recent,box.querySelector(".timeline"));
+    }catch{}
+  }
+
   async function billFile(key,index) {
     if(!validBill(key)) throw Error('Unrecognized bill number');
     const [,kind,num]=key.split('-');
@@ -138,7 +168,13 @@
     if(data.versions.length) group(docs,data.versions,(li,[pkg,label,date])=>{
       li.append(el('h3','',label||pkg));
       if(date)li.append(el('span','doc-meta',niceDate(date)));
-      sourceButtons(li,pkgLinks(pkg).concat([[GPO+'/content/pkg/'+pkg+'/xml/'+pkg+'.xml','XML as published']]));
+      const version = new RegExp('^BILLS-119'+kind+num+'([a-z][a-z0-9]*)$').exec(pkg)?.[1];
+      if(!version)return;
+      const congressPDF='https://www.congress.gov/119/bills/'+kind+num+'/'+pkg+'.pdf';
+      sourceButtons(li,[[congressPDF,'Congress.gov PDF',true],
+        [externalBill(key)+'/text/'+version,'Congress.gov full text'],
+        ...pkgLinks(pkg).map(([url,label])=>[url,label==='GovInfo'?'GovInfo record':'GovInfo '+label]),
+        [GPO+'/content/pkg/'+pkg+'/xml/'+pkg+'.xml','GovInfo XML']]);
     }); else docs.append(el('p','muted','No full text version in the GovInfo snapshot. Check the bill’s official text list below.'));
     sourceButtons(docs,[[externalBill(key)+'/text','Official Congress.gov text list'],[data.url,'Official bill record']]);
     const actions=section('actions','Official actions & roll calls',
@@ -148,6 +184,7 @@
       if(votes.length) sourceButtons(li,votes.map(([ch,no,url])=>[url,ch+' roll call '+no]));
     });
     list.classList.add('timeline');
+    void addRecentRollCalls(actions,key,data.actions);
     if (!data.actions.length) actions.append(el('p','muted','No actions in this snapshot.'));
     sourceButtons(actions,[[externalBill(key)+'/all-actions','Congress.gov: all actions']]);
     const people=section('sponsors','Sponsors & cosponsors');
