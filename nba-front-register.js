@@ -78,7 +78,8 @@ function gameMarkup(g,meta){
  const t=(code,value,win)=>'<span class="nfr-game-team'+(win?' nfr-winner':'')+'"><img loading="lazy" alt="" width="23" height="23" src="assets/nba-logos/'+e(code)+'.png"><span class="nfr-team-name">'+e(meta[code][0])+'</span>'+(value!==null?'<b>'+e(value)+'</b>':'')+'</span>';
  const link=g.state==='final'&&g.from==='box'?'nba-game-center.html?date='+g.key+'&amp;game='+encodeURIComponent(g.id)+'#nba-selected-game':
   g.state==='live'?'nba-live-game.html?game='+encodeURIComponent(g.id):'nba-game-center.html?date='+g.key+'&amp;game='+encodeURIComponent(g.id);
- return '<a class="nfr-game" data-state="'+g.state+'" href="'+link+'"><span class="nfr-game-status"><b>'+e(g.status)+'</b>'+(g.network?'<span>'+e(g.network)+'</span>':'')+'</span>'+
+ return '<a class="nfr-game" data-state="'+g.state+'" data-nba-phase="'+g.state+'" data-nba-date="'+new Date(g.when).toISOString()+
+   '" data-nba-game="'+e(g.id)+'" data-nba-away="'+e(g.away)+'" data-nba-home="'+e(g.home)+'" href="'+link+'"><span class="nfr-game-status"><b>'+e(g.status)+'</b>'+(g.network?'<span>'+e(g.network)+'</span>':'')+'</span>'+
    t(g.away,g.awayScore,g.state==='final'&&g.awayScore>g.homeScore)+
    t(g.home,g.homeScore,g.state==='final'&&g.homeScore>g.awayScore)+
    '<span class="nfr-game-action">'+(g.state==='final'&&g.from==='box'?'Open box score':g.state==='live'?'Follow live':'Open game')+' <span aria-hidden="true">→</span></span></a>';
@@ -124,7 +125,7 @@ function tablesMarkup(data,meta,records){
 }
 function render(data,meta,records){
  const s=slate(data.schedule,data.archive,meta);return '<section class="nba-front-register" id="nba-at-a-glance" aria-labelledby="nba-peek-title">'+
-  '<div class="nfr-title"><div><p class="nfr-kicker">NBA · Season desk</p><h2 id="nba-peek-title">The league at a glance</h2></div><nav aria-label="NBA data desks"><a href="nba-game-center.html">Daily Ledger</a><a href="nba-standings.html">Standings</a><a href="nba-players.html">Player Leaders</a><a href="nba-rankings.html">RETRO Rankings</a></nav></div>'+
+  '<div class="nfr-title"><div><p class="nfr-kicker">NBA · Season desk</p><h2 id="nba-peek-title">The league at a glance</h2></div><nav aria-label="NBA data desks"><a href="nba-game-center.html">Daily Ledger</a><a href="nba-standings.html">Standings</a><a href="nba-players.html">Player Leaders</a><a href="nba-rankings.html">RETRO Rankings</a><a href="nba-predictions.html">Forecasts</a></nav></div>'+
   slateMarkup(s,meta)+'<div class="nfr-split">'+tablesMarkup(data,meta,records)+leadersMarkup(data,meta)+'</div></section>';
 }
 window.NBAFrontRegister={render};

@@ -13,6 +13,8 @@ on:
       - '.github/workflows/publish-newspaper.yml'
       - 'scripts/inject-team-crests.py'
       - 'scripts/stage_pages_artifact.py'
+      - 'scripts/build-nba-game-predictions.mjs'
+      - 'scripts/verify_nba_predictions_publication.py'
       - 'scripts/build_cbb_player_rankings.py'
       - 'scripts/build_cbb_game_impact.py'
       - 'scripts/build_cbb_retro_efficiency.py'
@@ -357,6 +359,10 @@ jobs:
             git restore -- data/nba-2026-27-current-provisional.json data/nba-elo-reconciliation.json data/nba-elo-shadow-2026-27.json data/nba-upcoming-schedule.json
             echo "::warning::NBA final-score source unavailable; retain last audited snapshot"
           fi
+      - name: Build the NBA reader forecast edition from verified publication inputs
+        run: |
+          node --test tests/nba-game-predictions.test.cjs
+          node scripts/build-nba-game-predictions.mjs
       - uses: actions/configure-pages@v5
       - name: Validate women's individual team-page publication inputs
         run: |
@@ -447,6 +453,8 @@ jobs:
         run: node --test tests/cbb-net-resume.test.cjs tests/cbb-conference-net.test.cjs
       - name: Stage reader-facing newspaper without unused development and research payloads
         run: python3 scripts/stage_pages_artifact.py
+      - name: Verify staged NBA forecast matches staged sources
+        run: node scripts/build-nba-game-predictions.mjs --check _pages_site
       - name: Check original-document index is included in the Pages artifact
         run: |
           python3 - <<'PYTHON'
@@ -487,6 +495,10 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
         run: python3 scripts/verify_congress_publication.py --root _pages_site --public-url "$PAGE_URL" --revision "$GITHUB_SHA"
+      - name: Verify NBA predictions and schedule reached public Pages together
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: python3 scripts/verify_nba_predictions_publication.py --root _pages_site --site "$PAGE_URL"
       - name: Verify both public RETRO efficiency snapshots
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}

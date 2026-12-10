@@ -12,6 +12,8 @@ on:
       - nba-live-feed.js
       - nba-newspaper.js
       - nba-retro-ledger-forecast.js
+      - nba-game-predictions.js
+      - scripts/verify_nba_predictions_publication.py
       - data/nba-game-predictions.json
       - .github/workflows/verify-public-nba.yml
 permissions:
@@ -21,11 +23,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
       - name: Verify published URLs and forecast visibility
         shell: bash
         run: |
           python3 - <<'PY'
           import json, time, urllib.request, urllib.error, pathlib, sys
+          sys.path.insert(0,"scripts")
+          from verify_nba_predictions_publication import verify
           base="https://jbryancoburn-netizen.github.io/sporting-life-times/"
           checks={
             "NBA homepage":"nba.html",
@@ -33,6 +38,8 @@ jobs:
             "NBA Predictions page":"nba-predictions.html",
             "Daily Ledger script":"nba-live-feed.js",
             "Shared forecast display":"nba-retro-ledger-forecast.js",
+            "Published NBA forecast reader":"nba-game-predictions.js",
+            "Published NBA predictions":"data/nba-game-predictions.json",
             "NBA published schedule":"data/nba-upcoming-schedule.json",
             "NBA Elo":"data/nba-elo-shadow-2026-27.json",
             "NBA possession inputs":"data/nba-possession-inputs.json",
@@ -65,20 +72,16 @@ jobs:
                   try: json.loads(contents[key])
                   except Exception as e: errors.append(f"{key}: invalid JSON: {e}")
           prediction="data/nba-game-predictions.json"
-          try:
-              req=urllib.request.Request(base+prediction+"?check="+str(int(time.time())),headers={"User-Agent":"SLT-Public-Verification/1.0"})
-              with urllib.request.urlopen(req,timeout=18) as resp:
-                  payload=json.loads(resp.read())
-                  expected=payload.get("coverage",{}).get("scheduled_upcoming")
-                  actual=payload.get("coverage",{}).get("projected_upcoming")
-                  if not isinstance(expected,int) or expected<1 or expected!=actual or len(payload.get("games",[]))!=expected:
-                      errors.append(f"Published forecast coverage mismatch: scheduled={expected}, projected={actual}, rows={len(payload.get('games',[]))}")
-                  elif any(round(float(g["spread_points"])*2)!=float(g["spread_points"])*2 for g in payload["games"]):
-                      errors.append("Published forecast includes a non-half-point spread")
-                  else:
-                      print(f"PASS forecast dataset: {actual}/{expected} upcoming games, 0.5-point spreads")
-          except Exception as e:
-              errors.append(f"Published prediction dataset unavailable: {type(e).__name__}: {e}")
+          schedule="data/nba-upcoming-schedule.json"
+          if prediction in contents and schedule in contents:
+              try:
+                  n=verify(json.loads(contents[prediction]),json.loads(contents[schedule]))
+                  print(f"PASS forecast dataset: {n} exact upcoming published fixtures, 0.5-point spreads")
+              except Exception as e:
+                  errors.append(f"Published prediction dataset invalid: {type(e).__name__}: {e}")
+          for page in ("nba.html","nba-predictions.html","nba-game-center.html"):
+              if page in contents and "nba-game-predictions.js" not in contents[page]:
+                  errors.append(page+" does not load the shared published forecast edition")
           report={"base_url":base,"checked_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"passed":not errors,"errors":errors,"checked_paths":list(contents)}
           pathlib.Path("public-nba-verification.json").write_text(json.dumps(report,indent=2))
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as f:
