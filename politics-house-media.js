@@ -41,7 +41,7 @@ function app(host,data){
  }
  if(mode==='district'&&!roster)add(label,document.createTextNode(' · '),link('House Clerk vacancy list','https://clerk.house.gov/Members#Vacancies'));
  const baseRows=(Array.isArray(data.appearances)?data.appearances:[]).filter(r=>
-  DISTRICT.test(r.district)&&safeURL(r.url)&&r.program&&r.name&&r.outlet&&r.summary&&formats[r.format]&&scopes[r.scope]&&
+  DISTRICT.test(r.district)&&safeURL(r.url)&&r.program&&r.name&&r.outlet&&formats[r.format]&&scopes[r.scope]&&
   (mode!=='district'||r.district===id));
  const tally=host.querySelector('[data-media-tallies]'), controls=host.querySelector('[data-media-controls]');
  const upcoming=host.querySelector('[data-media-upcoming]'),archive=host.querySelector('[data-media-archive]');
@@ -59,8 +59,7 @@ function app(host,data){
    const member=el('p',null,'onair-byline');const a=el('a',r.name+' · '+r.district);a.href=districtHref(r.district);
    add(member,a,(mode==='district'?el('span','Past officeholder'):null));add(item,member);
   }
-  add(item,meta,title,date,scheduled?el('span',' · '+localTime(r)+(r.time_basis==='program'?' (program start)':'') ,'onair-time'):null,
-   el('p',r.summary,'onair-summary'));
+  add(item,meta,title,date,scheduled?el('span',' · '+localTime(r)+(r.time_basis==='program'?' (program start)':'') ,'onair-time'):null);
   if(scheduled){
    add(links,link('Booking announcement ↗',r.url),link('Where to watch or listen ↗',r.watch_url));
   }else{
@@ -72,7 +71,7 @@ function app(host,data){
  function draw(){
   const query=String(search?.value||'').toLowerCase().trim();
   const filtered=baseRows.filter(r=>(!medium.value||medium.value===r.format)&&(!reach.value||reach.value===r.scope)&&
-   (!query||[r.name,r.district,r.program,r.summary,r.outlet].join(' ').toLowerCase().includes(query)));
+   (!query||[r.name,r.district,r.program,r.outlet].join(' ').toLowerCase().includes(query)));
   const {archive:all,coming:next}=groups(baseRows);
   const {archive:past,coming:future}=groups(filtered);
   tally.replaceChildren();
