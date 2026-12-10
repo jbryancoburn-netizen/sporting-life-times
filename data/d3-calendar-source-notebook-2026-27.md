@@ -296,7 +296,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Southern Virginia University (30164) | verified_university | [Exact verified URL](https://knightathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Southwestern University (Texas) (8746) | verified_university | [Exact verified URL](https://www.southwesternpirates.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | Spalding University (23260) | verified_university | [Exact verified URL](https://www.spaldingathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
-| Springfield College (673) | verified_university | [Exact verified URL](https://springfieldcollegepride.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
+| Springfield College (673) | verified_university | [Exact verified URL](https://springfieldcollegepride.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | St. John Fisher University (601) | verified_university | [Exact verified URL](https://www.sjfathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
 | St. Joseph's University NY (Brooklyn) (30072) | verified_university | [Exact verified URL](https://sjbkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | St. Joseph's University, New York L.I. (1340) | verified_university | [Exact verified URL](https://www.sjliathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 8 |
@@ -395,7 +395,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Waynesburg University (1434) | verified_university | [Exact verified URL](https://www.waynesburgsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Webster University (759) | verified_university | [Exact verified URL](https://websterathletics.com/sports/mens-basketball/schedule?grid=true) | 16 |
 | Wentworth Institute of Technology (762) | verified_conference | [Exact verified URL](https://cnesports.org/schedule.aspx?schedule=4111) | 22 |
-| Wesleyan University (Connecticut) (764) | verified_university | [Exact verified URL](https://athletics.wesleyan.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
+| Wesleyan University (Connecticut) (764) | verified_university | [Exact verified URL](https://athletics.wesleyan.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Western Connecticut State University (770) | verified_university | [Exact verified URL](https://www.westconnathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Western New England University (775) | verified_university | [Exact verified URL](https://www.wnegoldenbears.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Westfield State University (777) | verified_university | [Exact verified URL](https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical) | 8 |

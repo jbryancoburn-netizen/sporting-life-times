@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-12-10T00:07:28.609165+00:00",
+  "generated_utc": "2026-12-10T22:18:45.177286+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
@@ -739,10 +739,10 @@
     {
       "owner_org_id": 69,
       "source_url": "https://athletics.bowdoin.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 24,
+      "readable_rows": 25,
       "verified_member_opponents": 20,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 3,
+        "identity_not_d3_matched_but_posted": 4,
         "conditional_or_ambiguous_opponent": 1
       },
       "status": "parsed",
@@ -2144,12 +2144,11 @@
     {
       "owner_org_id": 271,
       "source_url": "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
-      "readable_rows": 26,
+      "readable_rows": 25,
       "verified_member_opponents": 18,
       "excluded_rows": {
         "identity_not_d3_matched_but_posted": 6,
-        "conditional_or_ambiguous_opponent": 1,
-        "preseason_or_exhibition": 1
+        "conditional_or_ambiguous_opponent": 1
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -4452,9 +4451,9 @@
       "owner_org_id": 673,
       "source_url": "https://springfieldcollegepride.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 19,
+      "verified_member_opponents": 18,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 5,
+        "identity_not_d3_matched_but_posted": 6,
         "conditional_or_ambiguous_opponent": 3
       },
       "status": "parsed",
@@ -4831,9 +4830,9 @@
       "owner_org_id": 764,
       "source_url": "https://athletics.wesleyan.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 19,
+      "verified_member_opponents": 18,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 3,
+        "identity_not_d3_matched_but_posted": 4,
         "conditional_or_ambiguous_opponent": 5
       },
       "status": "parsed",
@@ -6546,10 +6545,10 @@
     {
       "owner_org_id": 2694,
       "source_url": "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 27,
+      "readable_rows": 28,
       "verified_member_opponents": 21,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 6
+        "identity_not_d3_matched_but_posted": 7
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -7808,8 +7807,9 @@
       "readable_rows": 29,
       "verified_member_opponents": 9,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 18,
-        "conditional_or_ambiguous_opponent": 2
+        "identity_not_d3_matched_but_posted": 17,
+        "conditional_or_ambiguous_opponent": 2,
+        "preseason_or_exhibition": 1
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -8092,9 +8092,9 @@
       ]
     }
   ],
-  "fixture_count": 4545,
-  "reciprocal_fixtures": 2715,
-  "unresolved_opponent_fixture_count": 1680,
+  "fixture_count": 4546,
+  "reciprocal_fixtures": 2716,
+  "unresolved_opponent_fixture_count": 1681,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-men-2026-11-06-18-other-7e7a67cf3608",
@@ -9910,6 +9910,21 @@
       "source_url": "https://www.morriscougars.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "7:30 PM",
       "venue_location": "Moorhead, Minn. / Memorial Auditorium"
+    },
+    {
+      "id": "d3-men-2026-11-11-2694-other-4b1909fb4c5b",
+      "date": "2026-11-11",
+      "source_owner_org_id": 2694,
+      "external_opponent_label": "Bellarmine",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "7 PM",
+      "venue_location": "Louisville, Ky."
     },
     {
       "id": "d3-men-2026-11-11-2758-other-261f1e1f7790",
@@ -16137,21 +16152,6 @@
       "venue_location": "Cobleskill, NY / Iorio Gymnasium"
     },
     {
-      "id": "d3-men-2026-12-05-30170-other-211a89c5f8c1",
-      "date": "2026-12-05",
-      "source_owner_org_id": 30170,
-      "external_opponent_label": "Binghamton University",
-      "placement": "away",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://www.alfredstateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "3:30 pm",
-      "venue_location": "Vestal, NY"
-    },
-    {
       "id": "d3-men-2026-12-05-30190-other-ab1cffc43f98",
       "date": "2026-12-05",
       "source_owner_org_id": 30190,
@@ -17382,6 +17382,21 @@
       "venue_location": "St. Louis, MO / Grant Gymnasium"
     },
     {
+      "id": "d3-men-2026-12-12-764-other-d452b95d78d3",
+      "date": "2026-12-12",
+      "source_owner_org_id": 764,
+      "external_opponent_label": "No. 13 Western New England",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.wesleyan.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "3:00 PM",
+      "venue_location": "Springfield, MA"
+    },
+    {
       "id": "d3-men-2026-12-12-780-other-ea16165df7ff",
       "date": "2026-12-12",
       "source_owner_org_id": 780,
@@ -17663,7 +17678,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://owls.umpi.edu/sports/mens-basketball/schedule?grid=true",
-      "tipoff_as_posted": "2:00 PM",
+      "tipoff_as_posted": "4:30 PM",
       "venue_location": "Presque Isle, ME / Wieden Gymnasium"
     },
     {
@@ -22060,21 +22075,6 @@
       "source_url": "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "6 pm",
       "venue_location": "/ Memorial Gymnasium"
-    },
-    {
-      "id": "d3-men-2027-01-09-1451-other-47d470855f89",
-      "date": "2027-01-09",
-      "source_owner_org_id": 1451,
-      "external_opponent_label": "W&J * *",
-      "placement": "home",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://athletics.westminster.edu/sports/mens-basketball/schedule?grid=true",
-      "tipoff_as_posted": "3 p.m.",
-      "venue_location": "New Wilmington, Pa. / Ron Galbreath Court inside Buzz Ridl Gymnasium"
     },
     {
       "id": "d3-men-2027-01-09-2741-other-2c1aec5293fb",
@@ -29470,6 +29470,21 @@
       "source_url": "https://athletics.bethel.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "1 p.m.",
       "venue_location": "Arden Hills, Minn. / Robertson Center Gym"
+    },
+    {
+      "id": "d3-men-2027-02-20-69-other-537f0fcfac19",
+      "date": "2027-02-20",
+      "source_owner_org_id": 69,
+      "external_opponent_label": "NESCAC Quarterfinal",
+      "placement": "neutral",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://athletics.bowdoin.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "2:00 PM",
+      "venue_location": ""
     },
     {
       "id": "d3-men-2027-02-20-78-other-4f11e482a50c",
@@ -69303,7 +69318,7 @@
       "venue_location": "Bethany, WV",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 79-73",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -69503,7 +69518,7 @@
       "venue_location": "Mount Vernon, IA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 80-90",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -69579,7 +69594,7 @@
       "venue_location": "Middletown, PA (Capital Union Building)",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 50-58",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -69857,7 +69872,7 @@
       "venue_location": "Galesburg, IL",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 47-76",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -69985,7 +70000,7 @@
       "venue_location": "New Ulm, MN",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 89-86",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70515,7 +70530,7 @@
       "venue_location": "Wauwatosa, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 47-62",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70608,7 +70623,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "",
+      "tipoff_as_posted": "6:00 PM",
       "venue": "",
       "venue_location": "Johnson, VT",
       "network_as_posted": "",
@@ -73259,15 +73274,13 @@
       "status": "scheduled",
       "source_url": "https://ephsports.williams.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://ephsports.williams.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://springfieldcollegepride.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://ephsports.williams.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        673,
         789
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "2:00 PM",
       "venue": "Chandler Gymnasium",
       "venue_location": "Williamstown, Mass.",
@@ -73376,30 +73389,6 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "North Beach Plastic Surgery Winter Tournament",
-      "neutral_home_designation_unconfirmed": false
-    },
-    {
-      "id": "d3-men-2026-12-12-764-775",
-      "date": "2026-12-12",
-      "away_org_id": 764,
-      "home_org_id": 775,
-      "neutral": false,
-      "status": "scheduled",
-      "source_url": "https://athletics.wesleyan.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-      "official_schedule_sources": [
-        "https://athletics.wesleyan.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "verified_by_org_ids": [
-        764
-      ],
-      "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "3:00 PM",
-      "venue": "",
-      "venue_location": "Springfield, MA",
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -78262,7 +78251,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "3 p.m. (ET)",
+      "tipoff_as_posted": "5 p.m. (ET)",
       "venue": "Ocean Center",
       "venue_location": "Daytona Beach, Fla.",
       "network_as_posted": "",
@@ -78538,7 +78527,7 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "2 pm",
+      "tipoff_as_posted": "1 pm",
       "venue": "David V. Wise Center",
       "venue_location": "Meadville, PA",
       "network_as_posted": "",
@@ -78690,7 +78679,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "TBA",
+      "tipoff_as_posted": "5:00 PM",
       "venue": "",
       "venue_location": "Las Vegas, NV (Cox Pavilion)",
       "network_as_posted": "",
@@ -78764,7 +78753,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "5 p.m. (ET)",
+      "tipoff_as_posted": "7 p.m. (ET)",
       "venue": "Ocean Center",
       "venue_location": "Daytona Beach, Fla.",
       "network_as_posted": "",
@@ -87255,6 +87244,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-01-06-59-1451",
+      "date": "2027-01-06",
+      "away_org_id": 1451,
+      "home_org_id": 59,
+      "neutral": false,
+      "status": "scheduled",
+      "conference_game": true,
+      "source_url": "https://bethanybison.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://athletics.westminster.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://bethanybison.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://pacathletics.org/schedule.aspx?schedule=3165"
+      ],
+      "verified_by_org_ids": [
+        59,
+        1451
+      ],
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "7:30 PM ET",
+      "venue": "Joe Kurey Memorial Court at Hummel Fieldhouse",
+      "venue_location": "Bethany, WV",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-men-2027-01-06-60-376",
       "date": "2027-01-06",
       "away_org_id": 60,
@@ -93776,6 +93793,34 @@
       "tipoff_as_posted": "2 PM",
       "venue": "Ragan-Brown Field House",
       "venue_location": "Greensboro, N.C.",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-01-09-751-1451",
+      "date": "2027-01-09",
+      "away_org_id": 751,
+      "home_org_id": 1451,
+      "neutral": false,
+      "status": "scheduled",
+      "conference_game": true,
+      "source_url": "https://athletics.westminster.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://athletics.westminster.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://gopresidents.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://pacathletics.org/schedule.aspx?schedule=3165"
+      ],
+      "verified_by_org_ids": [
+        751,
+        1451
+      ],
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "3:00 PM ET",
+      "venue": "Ron Galbreath Court inside Buzz Ridl Gymnasium",
+      "venue_location": "New Wilmington, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
