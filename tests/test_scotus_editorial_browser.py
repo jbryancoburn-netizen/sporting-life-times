@@ -32,7 +32,7 @@ def verify(base, screenshots=None, proxy=None):
 
             def assert_layout():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-                assert page.locator('link[href*="v=20261210-court-editorial"]').count() >= 1
+                assert page.locator('link[href*="v=20261210-court-scout-cards"]').count() >= 1
                 assert page.locator('h1:visible').count() == 1
 
             def capture(name):
@@ -42,6 +42,10 @@ def verify(base, screenshots=None, proxy=None):
             page.goto(base + '/politics-supreme-court.html')
             page.locator('.case-row').first.wait_for()
             assert_layout()
+            totals = page.locator('#term-stats .term-stat strong').all_text_contents()
+            assert len(totals) == 4 and sum(map(int, totals[:2])) == page.locator('.case-row').count()
+            assert int(totals[2]) >= 1
+            assert page.locator('.case-row .case-card-facts').count() == page.locator('.case-row').count()
             asset = page.request.get(base + '/politics-court-portico.svg')
             assert asset.ok and asset.text().startswith('<svg')
             assert 'politics-court-portico.svg' in page.locator('.hero').evaluate(
@@ -64,6 +68,22 @@ def verify(base, screenshots=None, proxy=None):
             assert page.url.endswith('#case-citations')
             assert page.locator('#case-citations').is_visible()
             assert page.locator('#case-reading a').count() > 0
+            scout = page.locator('#case-scout')
+            assert '5 of 5 applicable source checks' in scout.inner_text()
+            assert 'does not count against this grade' in scout.inner_text()
+            scout.get_by_text('Take the record challenge').click()
+            question = scout.locator('fieldset').first
+            question.get_by_role('radio', name='The official docket').check()
+            question.get_by_role('button', name='Check answer').click()
+            assert 'Correct.' in question.locator('.scout-feedback').inner_text()
+            assert question.get_by_role('link', name='Read the official source', exact=False).get_attribute('href').endswith('/26-426.html')
+            assert scout.locator('.scout-score').inner_text() == '1 of 3 correct'
+            scout.get_by_text('Grade the arguments yourself').click()
+            scout.get_by_label('Petitioner').select_option('A')
+            page.reload()
+            scout.get_by_text('Grade the arguments yourself').click()
+            assert scout.get_by_label('Petitioner').input_value() == 'A'
+            assert scout.get_by_label('Respondent').input_value() == ''
 
             page.goto(base + '/politics-supreme-court.html?case=25-965#case-citations')
             page.locator('#case-citations select').first.wait_for()
@@ -78,6 +98,7 @@ def verify(base, screenshots=None, proxy=None):
             page.locator('#justice-vote-record .vote-row').first.wait_for()
             assert_layout()
             assert page.locator('.justice-card').count() == 9
+            assert page.locator('.justice-card-fact').count() == 18
             assert 'Sotomayor' in page.locator('.justice-card[aria-current="page"]').inner_text()
             capture('dossier-index')
             page.get_by_role('navigation', name='On this dossier').get_by_role('link', name='Historical opinions').click()
