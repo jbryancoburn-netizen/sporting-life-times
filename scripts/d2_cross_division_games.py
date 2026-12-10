@@ -9,12 +9,48 @@ SEASON = "2026-27"
 OPPONENT_ID = re.compile(r"outside-[a-z0-9]+(?:-[a-z0-9]+)*")
 CLOCK = re.compile(r"(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET")
 
+# Public NCAA provisional entry already has its own canonical school identity.
+# Authoritative conference policy identifies participating transition and
+# scheduling-guest schools who do not count as DII opponents for 2026–27.
+PROVISIONAL_2026_27 = {
+    "lackawanna-college": "https://psacsports.org/sports/2026/7/10/GEN_0710264525.aspx",
+    "texas-a-m-university-texarkana":
+        "https://lonestarconference.org/news/2026/7/13/general-texas-am-texarkana-to-join-lsc-membership-july-1-2027.aspx",
+}
+
+
 
 def https(value):
     if not isinstance(value, str):
         return False
     url = urlsplit(value)
     return bool(url.scheme == "https" and url.hostname and not url.username and not url.password)
+
+
+def active_dii(team):
+    return team.get("d2_confirmed") is True and not team.get("not_eligible_for_dii_elo")
+
+
+def reviewed_provisional_pair(teams, eligible_id, guest_id, source):
+    if (not isinstance(eligible_id, str) or not isinstance(guest_id, str)
+            or eligible_id == guest_id or PROVISIONAL_2026_27.get(guest_id) != source
+            or not https(source) or not active_dii(teams.get(eligible_id, {}))):
+        return False
+    guest = teams.get(guest_id, {})
+    return (guest.get("d2_confirmed") is False
+            and guest.get("not_eligible_for_dii_elo") is True
+            and guest.get("membership_source") == source)
+
+
+def canonical_outside_school_id(game, teams):
+    """Existing canonical guest, with a record allowed only for the active DII side."""
+    active, guest = game.get("overall_dii_team_id"), game.get("canonical_provisional_opponent")
+    source = game.get("canonical_provisional_membership_source")
+    if (game.get("nonmember_opponent") is True
+            and reviewed_provisional_pair(teams, active, guest, source)
+            and {active, guest} == {game.get("away"), game.get("home")}):
+        return active
+    return None
 
 
 def collect(teams, games, evidence, gender, today):
@@ -39,10 +75,15 @@ def collect(teams, games, evidence, gender, today):
     for row in edition.get("games", []):
         gid = row.get("id","")
         a,h = row.get("away"),row.get("home")
-        away_is_dii = a in teams and teams[a].get("d2_confirmed") is True
-        home_is_dii = h in teams and teams[h].get("d2_confirmed") is True
-        hosts = away_is_dii and h in opponents or home_is_dii and a in opponents
-        school = teams.get(a) if away_is_dii else teams.get(h)
+        away_is_dii, home_is_dii = active_dii(teams.get(a, {})), active_dii(teams.get(h, {}))
+        school_id, other_id = (a, h) if away_is_dii else (h, a)
+        school = teams.get(school_id, {})
+        provisional = row.get("canonical_provisional_opponent")
+        source = row.get("canonical_provisional_membership_source")
+        canonical_provisional = (provisional == other_id
+                                 and reviewed_provisional_pair(teams, school_id, provisional, source))
+        hosts = (away_is_dii != home_is_dii and (canonical_provisional if provisional is not None
+                                                 else other_id in opponents))
         # The calendar may prove a scheduled event before the school publishes
         # whether it is an exhibition. Such a row may never enter an overall
         # record without an explicit classification, even if later given a score.
@@ -85,6 +126,10 @@ def collect(teams, games, evidence, gender, today):
             source_url=row["official_url"],
             official_schedule_sources=[row["official_url"],row["corroboration_url"]],
         )
+        if canonical_provisional:
+            game.update(canonical_provisional_opponent=provisional,
+                        canonical_provisional_membership_source=source,
+                        overall_dii_team_id=school_id)
         if exhibition_unconfirmed:
             game["exhibition_status_note"] = row["status_note"]
             game["exhibition_status_source_url"] = row["classification_source_url"]

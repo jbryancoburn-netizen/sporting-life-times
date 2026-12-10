@@ -14,6 +14,8 @@ from scripts.d2_verified_site_orientation import (
 NOW = datetime(2026,12,10,1,tzinfo=timezone.utc)
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = json.loads((ROOT/"data/d2-exact-home-away-review-2026-27.json").read_text())
+# Keep this fixture suite scoped to its two original CIAA reviews.
+EVIDENCE["fixtures"] = {i:EVIDENCE["fixtures"][i] for i in (FINAL_ID,UPCOMING_ID)}
 VUU = "virginia-union"
 WSSU = "winston-salem-state"
 BOX_URL = next(url for url in FINAL_BOX_URLS if "vuusports" in url)

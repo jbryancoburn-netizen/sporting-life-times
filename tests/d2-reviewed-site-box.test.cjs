@@ -37,3 +37,27 @@ test('CIAA standings still count the exact same winner and loser once',()=>{
   assert.deepEqual(a.rows,b.rows);
   assert.equal(b.rows.find(r=>r.id===VUU).leagueWins,1);
 });
+
+test('Clayton–Anderson Gamefile remaps the authentic old-roles school archive without relabeling other games',()=>{
+ const id='d2schoolgrid-2026-men-anderson-2026-11-19-clayton-state';
+ const date='2026-11-19', away='anderson', home='clayton-state';
+ const g={id,date,away,home,away_score:81,home_score:82,gender:'men',
+  neutral:false,status:'final',verified:true,site_orientation_correction:{method:orientation}};
+ const b={id,date,home:away,away:home,home_score:81,away_score:82,
+  source_type:'school',official_url:'https://claytonstatesports.com/sports/mens-basketball/stats/2026-27/anderson-university-sc-/boxscore/7715',
+  home_stats:{points:81},away_stats:{points:82},
+  home_players:[{name:'Cedric Patterson',points:20}],away_players:[{name:'Clayton player',points:19}]};
+ const p={...payload,date,games:{[id]:b}};
+ const m={...g,siteOrientation:orientation,awayName:'Anderson',homeName:'Clayton State'};
+ const r=lookup(p,m);
+ assert.ok(r);
+ assert.equal(r.away_players[0].name,'Cedric Patterson');
+ assert.equal(b.home_players[0].name,'Cedric Patterson');
+ assert.equal(r.home_stats.points,82);
+ assert.equal(lookup(p,g),null);
+ assert.equal(lookup(p,{...m,date:'2026-11-23'}),null);
+ assert.equal(lookup(p,{...m,home_score:83}),null);
+ let html=require('../d2-boxscore.js').render(r,m);
+ assert.match(html,/team=anderson&amp;name=Cedric\+Patterson/);
+ assert.match(html,/team=clayton-state&amp;name=Clayton\+player/);
+});

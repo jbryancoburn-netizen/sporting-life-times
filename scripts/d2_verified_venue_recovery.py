@@ -418,7 +418,7 @@ def apply_verified_venue_batch(gender, games, evidence):
     return dict(applied)
 
 
-def apply_reviewed_site_roles(gender, games, evidence):
+def apply_reviewed_site_roles(gender, games, evidence, prior_games=()):
     """Change home advantage only after an exact, independently sourced adjudication."""
     if evidence.get("season") != "2026-27":
         return 0
@@ -443,11 +443,23 @@ def apply_reviewed_site_roles(gender, games, evidence):
             continue
         expected = place(row.get("venue"))
         actual = place(game.get("venue"))
+        if row.get("require_archived_pick_clear") is True:
+            # These retrospective corrections do not invalidate or silently
+            # regrade a frozen pick. None of the reviewed rows has one today.
+            def has_pick(candidate):
+                return (candidate.get("retro_mens_pick") is not None and
+                        candidate.get("date") == game["date"] and
+                        {candidate.get("away"),candidate.get("home")}=={game["away"],game["home"]})
+            if (not actual or not expected or has_pick(game) or any(map(has_pick,prior_games))):
+                continue
         if actual and expected and expected.casefold() != actual.casefold():
             continue
         fixed += int(not game.get("neutral"))
         game.update(neutral=True, site_designation="Neutral site confirmed by independent official sources",
                     neutral_source_url=row["independent_sources"][0], neutral_source_urls=row["independent_sources"])
+        if row.get("score_review_as_reviewed"):
+            game["site_review_score_dispute"] = {"status":"unresolved", "details":row["score_review_as_reviewed"],
+                                                "sources":row.get("score_discrepancy_sources",[])}
         # Do not guess the building even if the host/site role is confirmed.
         if not actual and not expected and row.get("venue_city"):
             game["venue_city"] = row["venue_city"]
