@@ -236,12 +236,21 @@
     const more=el('button','Show 18 more documents','button');more.type='button';more.hidden=true;
     body.append(el('p','Search the titles of original materials linked in the casefiles, not the text inside the files. This index covers the tracked casefiles, not the entire Court docket.','caption'),controls,stats,results,more);
     panel.append(body);
-    let started=false, docs=null, missing=0, limit=18, total=0;
+    let started=false, loading=true, docs=[], missing=0, limit=18, total=0;
+    function index(list) {
+      const unique=new Map();
+      for (const d of list) {
+        const key=d.id+'|'+d.url;
+        if(!unique.has(key))unique.set(key,{...d,search:simplify([d.id,d.caseTitle,d.title,d.name,sourceClassLabels[d.kind]].join(' '))});
+      }
+      docs=[...unique.values()].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))||a.title.localeCompare(b.title));
+      total=docs.length;render();
+    }
     function render() {
-      if(!docs)return;
       const words=simplify(input.value).split(' ').filter(Boolean);
       const matches=docs.filter(d=>(!type.value||d.kind===type.value)&&(!kind.value||d.docketKind===kind.value)&&words.every(w=>d.search.includes(w)));
       stats.textContent=String(matches.length)+' of '+total+' indexed official links'
+        +(loading?' · Loading additional docket filings…':'')
         +(missing ? ' · '+missing+(missing===1?' docket could':' dockets could')+' not load; official source links remain available.' : '');
       results.replaceChildren();
       for(const d of matches.slice(0,limit)) {
@@ -253,7 +262,7 @@
           makeLink(d.caseTitle+' · No. '+d.id,casePath(d.id)+(d.name?'#case-filings':'#case-hearing')));
         item.append(actions);results.append(item);
       }
-      if(!matches.length) results.append(el('li','No indexed links match. Try another title or source type.'));
+      if(!matches.length) results.append(el('li',loading?'Checking the remaining dockets…':'No indexed links match. Try another title or source type.'));
       more.hidden=matches.length<=limit;
     }
     function refilter(){limit=18;render();}
@@ -263,23 +272,25 @@
     more.addEventListener('click',()=>{limit+=18;render();});
     async function load() {
       if(started)return;started=true;
+      const headDocs=cases.flatMap(caseDocs);
+      index(headDocs);
       const parts=await Promise.allSettled(cases.map(async c=>{
         const detail=await detailLoader(c);
         if(detail?.id!==c.id||!Array.isArray(detail.filings))throw Error('Docket index not available');
         return filingDocs(c,detail.filings);
       }));
       missing=parts.filter(p=>p.status==='rejected').length;
-      const unique=new Map();
-      // Prefer more specific archive links over an identical URL found on a docket row.
-      for (const d of [...cases.flatMap(caseDocs),...parts.flatMap(p=>p.status==='fulfilled'?p.value:[])]) {
-        const key=d.id+'|'+d.url;
-        if(!unique.has(key))unique.set(key,{...d,search:simplify([d.id,d.caseTitle,d.title,d.name,sourceClassLabels[d.kind]].join(' '))});
-      }
-      docs=[...unique.values()].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))||a.title.localeCompare(b.title));
-      total=docs.length;render();
+      loading=false;
+      // Prefer explicitly typed originals over a duplicate link found on a docket row.
+      index([...headDocs,...parts.flatMap(p=>p.status==='fulfilled'?p.value:[])]);
     }
-    panel.addEventListener('toggle',()=>{if(panel.open)load().catch(()=>{stats.textContent='The document library did not load. Open a casefile or use the Court’s archive links below.';});});
-    if(location.hash==='#court-document-library'){panel.open=true;panel.scrollIntoView({block:'start'});}
+    function openLibrary(){
+      load().catch(()=>{stats.textContent='Some docket records did not load. The Court’s original links remain available.';});
+    }
+    index(cases.flatMap(caseDocs));
+    panel.querySelector('summary')?.addEventListener('click',openLibrary);
+    panel.addEventListener('toggle',()=>{if(panel.open)openLibrary();});
+    if(location.hash==='#court-document-library'){panel.open=true;openLibrary();panel.scrollIntoView({block:'start'});}
   }
   function casePath(id) { return deskURL + '?case=' + encodeURIComponent(id); }
   function showList(data, cases, guides) {
