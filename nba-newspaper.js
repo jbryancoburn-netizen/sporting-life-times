@@ -166,8 +166,8 @@ function home(){
  document.body.classList.add('chronicle-front-page');
  const reports=stories(null,true);
  const register=window.NBAFrontRegister?.render(data,meta,records)||'';
- const frontNews='<section class="chronicle-nameplate"><h1>The Hardwood Chronicle</h1><p>National Basketball Association</p></section>'+register+'<section class="cbb-front-edition" id="slt-nba-front-news" aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">The Leading Stories</h2>'+reports.status+'</div><div class="chronicle-news-content">'+reports.markup+'</div></section>';
- return frontNews+'<section class="chronicle-desks" aria-labelledby="chronicle-desks-title"><h2 id="chronicle-desks-title">Basketball Desks</h2><div class="chronicle-desk-grid"><section><h3>Games &amp; Teams</h3><a href="nba-game-center.html">Daily Ledger</a><a href="nba-standings.html">Standings</a><a href="nba-conference.html?conference=East">Conference Standings</a><a href="#teams">Team Directory</a></section><section><h3>RETRO &amp; Statistics</h3><a href="nba-rankings.html">RETRO Rankings</a><a href="nba-players.html">Player Leaders</a><a href="nba-matchups.html">Matchup Lab</a><a href="nba-predictions.html">RETRO Predictions</a></section><section><h3>Sources &amp; Records</h3><a href="nba-cup.html">NBA Cup</a><a href="nba-playoffs.html">Playoff Picture</a></section></div></section>'+directory();
+ const frontNews='<section class="nba-desk-hero" aria-labelledby="nba-home-title"><div><span class="nba-desk-eyebrow">NBA · 2026–27</span><h1 id="nba-home-title">NBA Basketball</h1><p>Today’s slate, box scores, standings, player numbers, and RETRO projections.</p></div><a class="nba-hero-link" href="nba-game-center.html">Daily Ledger <span aria-hidden="true">→</span></a></section>'+register+'<section class="cbb-front-edition" id="slt-nba-front-news" aria-labelledby="edition-news-title"><div class="cbb-front-title"><h2 id="edition-news-title">Around the NBA</h2>'+reports.status+'</div><div class="chronicle-news-content">'+reports.markup+'</div></section>';
+ return frontNews+'<section class="chronicle-desks" aria-labelledby="chronicle-desks-title"><h2 id="chronicle-desks-title">Explore the NBA</h2><div class="chronicle-desk-grid"><section><h3>Games &amp; Teams</h3><a href="nba-game-center.html">Daily Ledger</a><a href="nba-standings.html">Standings</a><a href="nba-conference.html?conference=East">Conference Standings</a><a href="#teams">Team Directory</a></section><section><h3>RETRO &amp; Statistics</h3><a href="nba-rankings.html">RETRO Rankings</a><a href="nba-players.html">Player Leaders</a><a href="nba-matchups.html">Matchup Lab</a><a href="nba-predictions.html">RETRO Predictions</a></section><section><h3>Sources &amp; Records</h3><a href="nba-cup.html">NBA Cup</a><a href="nba-playoffs.html">Playoff Picture</a></section></div></section>'+directory();
 }
 function table(headers,rows){return '<div class="nba-table-wrap conference-ledger-scroll"><table class="nba-table conference-ledger slt-edition-standings"><thead><tr>'+headers.map(h=>'<th class="'+(h[1]||'')+'">'+h[0]+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';}
 function dailyElo(t){const events=data.earned?.events||[];const latest=events.length?nyday(events.at(-1).date):null;const v=latest?events.filter(g=>nyday(g.date)===latest).reduce((sum,g)=>sum+(g.home===t?g.home_elo_change:g.away===t?-g.home_elo_change:0),0):null;if(!Number.isFinite(v))return '<span class="nba-power-change">—</span>';return '<span class="nba-power-change '+(v<0?'neg':'pos')+'">'+(v>0?'▲ +':v<0?'▼ -':'— ')+fmt(Math.abs(v),3)+'</span>';}
@@ -180,7 +180,7 @@ const standingHeads=[['#','num'],['Club'],['W','num'],['L','num'],['PCT','num'],
 function standings(){
  const blocs=['East','West'].map(conf=>'<section class="panel"><div class="eyebrow">Conference Table · 2026–27</div>'+section('Official divisions · independent ledger',conf+'ern Conference','nba-conference.html?conference='+conf,'Full conference →')+table(standingHeads,standingRows(stand(conf)))+'</section>').join('');
  const divisions=['Atlantic','Central','Southeast','Northwest','Pacific','Southwest'].map(d=>{const clubs=codes.filter(t=>meta[t][2]===d).sort((a,b)=>stand(meta[a][1]).indexOf(a)-stand(meta[b][1]).indexOf(b));return '<section class="panel nba-division-paper">'+section('Division register',d)+divisionRegisterRows(clubs)+'</section>';}).join('');
- return '<div class="eyebrow">The NBA · National standings register</div><h1>THE LEAGUE TABLE</h1><p class="nba-note">Records use verified final games; ties are ordered by independent RETRO rather than official NBA tiebreakers.</p>'+(eloAligned?'':'<p class="nba-note"><strong>RETRO ratings syncing:</strong> team W–L records follow the primary verified finals while the independent rating update catches up.</p>')+'<div class="nba-standings-conferences">'+blocs+'</div><h2 class="nba-section-band">The Six Divisions</h2><div class="nba-division-grid">'+divisions+'</div>';
+ return '<div class="eyebrow">2026–27 season</div><h1>NBA Standings</h1><p class="nba-note">Records use verified final games; ties are ordered by independent RETRO rather than official NBA tiebreakers.</p>'+(eloAligned?'':'<p class="nba-note"><strong>RETRO ratings syncing:</strong> team W–L records follow the primary verified finals while the independent rating update catches up.</p>')+'<div class="nba-standings-conferences">'+blocs+'</div><h2 class="nba-section-band">Division standings</h2><div class="nba-division-grid">'+divisions+'</div>';
 }
 function powerLog(t){
  return (data.current?.events||[]).filter(g=>(g.home===t||g.away===t)&&Number.isFinite(+g.home_score)&&Number.isFinite(+g.away_score)&&+g.home_score!==+g.away_score)
@@ -208,7 +208,7 @@ function rankings(){
   return {rank:i+1,name:name(t),href:tl(t),badge:'<span class="nba-standings-logo">'+logoImg(t)+'</span>',color:meta[t][3],
    rating:fmt(rates[t],1),record:rec(t),note:meta[t][1]+'ern Conference',extra};
  });
- return '<div class="eyebrow">RETRO · Independent national power table</div><h1>THE NBA RETRO 30</h1>'+
+ return '<div class="eyebrow">RETRO · Independent national power table</div><h1>RETRO Rankings</h1>'+
   '<p class="nba-note">All 30 clubs open at 1500. '+esc(data.earned?.games_played??'—')+' verified finals. Updated through '+
   (data.earned?.events?.length?date(data.earned.events.at(-1).date):'unavailable')+'.</p>'+
   (window.SLTBasketballDeskLayout?.rankingTable(rows)||blank('The RETRO register is unavailable.'));
@@ -239,8 +239,8 @@ function playoff(){
    group(teams.slice(6,10),'II. The Play-In Four','Two places remain to be earned','playin',6)+
    group(teams.slice(10),'III. Beyond the Cut','Currently outside the field','out',10)+'</section>';
  };
- return '<header class="nba-press-header"><div class="nba-press-kicker">Sporting Life & Times · NBA Postseason Bureau · 2026–27</div>'+
-  '<h1>The Playoff Picture</h1><p class="nba-press-subtitle">Thirty clubs. Two conferences. Six guaranteed places and a play-in race in each conference.</p>'+
+ return '<header class="nba-press-header"><div class="nba-press-kicker">NBA postseason · 2026–27</div>'+
+  '<h1>Playoff Picture</h1><p class="nba-press-subtitle">Thirty clubs. Two conferences. Six guaranteed places and a play-in race in each conference.</p>'+
   '<p class="nba-press-qualification"><strong>Current position, not an official bracket.</strong> Records come from the verified RETRO game ledger. Equal records are approximately ordered by RETRO, not the NBA’s official multi-team tiebreakers.</p></header>'+
   '<div class="nba-race-key" aria-label="The three postseason positions">'+
    '<div><b>01–06</b><strong>First-round berths</strong><small>Direct playoff places</small></div>'+
@@ -248,7 +248,7 @@ function playoff(){
    '<div><b>11–15</b><strong>Outside the cut</strong><small>Not currently in the field</small></div></div>'+
   '<nav class="nba-race-jump" aria-label="Jump to conference"><a href="#east">Eastern Conference ↓</a><a href="#west">Western Conference ↓</a></nav>'+
   '<div class="nba-race-conferences">'+conference('East')+conference('West')+'</div>'+
-  '<section class="panel nba-race-explainer"><div class="nba-race-kicker">The Rules of the Play-In</div><h2>A Short Guide to the Final Two Places</h2>'+
+  '<section class="panel nba-race-explainer"><div class="nba-race-kicker">The Rules of the Play-In</div><h2>How the play-in works</h2>'+
    '<div class="nba-race-steps"><div><b>I</b><strong>Seventh meets eighth</strong><p>No. 7 hosts No. 8. The winner takes the seventh playoff seed.</p></div>'+
    '<div><b>II</b><strong>Ninth meets tenth</strong><p>No. 9 hosts No. 10. The loser is eliminated.</p></div>'+
    '<div><b>III</b><strong>The eighth berth</strong><p>The 7–8 loser hosts the 9–10 winner. The winner earns the eighth seed.</p></div></div>'+
@@ -290,15 +290,15 @@ function players(){
  const all=(data.leaders?.season_totals||[]);
  const totals=all.filter(p=>(p.player+' '+p.team).toLowerCase().includes(playerFilter)).sort((a,b)=>b.ppg-a.ppg).slice(0,70);
  const games=esc(data.leaders?.coverage?.completed_boxscores??0),unique=esc(data.leaders?.coverage?.unique_players??0);
- return '<header class="nba-press-header"><div class="nba-press-kicker">Sporting Life & Times · NBA Statistical Bureau · 2026–27</div>'+
-  '<h1>The Players’ Register</h1><p class="nba-press-subtitle">The individual performances shaping the season, from scoring to shooting.</p>'+
+ return '<header class="nba-press-header"><div class="nba-press-kicker">NBA player stats · 2026–27</div>'+
+  '<h1>Player Leaders</h1><p class="nba-press-subtitle">The individual performances shaping the season, from scoring to shooting.</p>'+
   '<p class="nba-press-qualification"><strong>Captured-game sample.</strong> The figures below are not certified full-season NBA leaderboards; shooting percentages do not impose minimum attempts.</p></header>'+
   '<div class="nba-player-census" aria-label="Player statistics coverage"><div><b>'+games+'</b><span>Completed box scores</span></div>'+
   '<div><b>'+unique+'</b><span>Players recorded</span></div><div><b>8</b><span>Statistical categories</span></div></div>'+
   '<section class="nba-player-charts"><div class="nba-player-section-head"><div class="nba-press-kicker">The Leaders of the Day</div>'+
-  '<h2>Names Above the Fold</h2><p>Top performances and comparisons across the captured season.</p></div>'+
+  '<h2>Stat Leaders</h2><p>Top performances and comparisons across the captured season.</p></div>'+
   '<div class="nba-mini-grid">'+panels+'</div></section>'+
-  '<section class="panel nba-player-reference"><div class="nba-press-kicker">The Statistical Notebook</div><h2>Search the Player Register</h2>'+
+  '<section class="panel nba-player-reference"><div class="nba-press-kicker">Player stats</div><h2>Search Players</h2>'+
   '<p>Search by player or franchise. The index displays up to 70 matching player records, ordered by points per game.</p>'+
   '<div class="nba-filters"><label for="nba-player-search">Player or franchise</label><input id="nba-player-search" type="search" placeholder="Search names or clubs" value="'+esc(playerFilter)+'" autocomplete="off"></div>'+
   '<div id="nba-player-results">'+playerNotebookRows(totals)+'</div>'+
@@ -329,7 +329,7 @@ function matchupCard(g){
 function matchups(){
  const games=gamesFor(),upcoming=games.filter(g=>g.state==='pre'&&Date.parse(g.date)>Date.now()&&nyday(g.date)!==nyday(new Date())).slice(0,24);
  const recently=games.filter(g=>g.state==='post').sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,8);
- return '<div class="eyebrow">Forecast Desk · Independent Elo</div><h1>NBA MATCHUP LAB</h1><p class="nba-note">Pregame Elo probabilities use current published team ratings and a 40-point home advantage. They are an independent rating comparison, not a possession-based score projection. Do not recompute pregame forecasts for games already underway.</p><section class="panel teal"><div class="eyebrow">Rabby model · Next 72 hours</div><h2>Projected NBA Scores & Spreads</h2><p class="nba-note">Every projection is built from verified team possessions, opponent-adjusted offensive and defensive efficiency, sourced 2025–26 priors and frozen historical scoring calibration. Elo remains a separate win-probability model; these are pregame estimates, not live scores.</p><p id="nba-rabby-status" class="note">Connecting to the Rabby forecast engine…</p><div id="nba-rabby-games" class="nba-mini-grid">'+blank('Loading model projections…')+'</div></section><h2>Coming Up After Today</h2><div class="nba-mini-grid">'+(upcoming.map(matchupCard).join('')||blank('No upcoming games available in the published schedule feed.'))+'</div><h2>Recent Finals & Box Scores</h2><div class="nba-mini-grid">'+(recently.map(matchupCard).join('')||blank('No recorded finals in the current schedule window.'))+'</div>';}
+ return '<div class="eyebrow">Forecast Desk · Independent Elo</div><h1>Matchup Lab</h1><p class="nba-note">Pregame Elo probabilities use current published team ratings and a 40-point home advantage. They are an independent rating comparison, not a possession-based score projection. Do not recompute pregame forecasts for games already underway.</p><section class="panel teal"><div class="eyebrow">Rabby model · Next 72 hours</div><h2>Projected NBA Scores & Spreads</h2><p class="nba-note">Every projection is built from verified team possessions, opponent-adjusted offensive and defensive efficiency, sourced 2025–26 priors and frozen historical scoring calibration. Elo remains a separate win-probability model; these are pregame estimates, not live scores.</p><p id="nba-rabby-status" class="note">Connecting to the Rabby forecast engine…</p><div id="nba-rabby-games" class="nba-mini-grid">'+blank('Loading model projections…')+'</div></section><h2>Coming Up After Today</h2><div class="nba-mini-grid">'+(upcoming.map(matchupCard).join('')||blank('No upcoming games available in the published schedule feed.'))+'</div><h2>Recent Finals & Box Scores</h2><div class="nba-mini-grid">'+(recently.map(matchupCard).join('')||blank('No recorded finals in the current schedule window.'))+'</div>';}
 const franchiseLeaderStats=[['ppg','PTS','PPG'],['rpg','REB','RPG'],['apg','AST','APG'],['efg_pct','eFG%','eFG%'],['fg3_pct','3PT%','3PT%'],['fg_pct','FG%','FG%'],['ft_pct','FT%','FT%'],['ts_pct','TS%','TS%'],['spg','STL','SPG'],['bpg','BLK','BPG']];
 function franchiseLeaders(t,stat='ppg'){
  const list=(data.leaders?.season_totals||[]).filter(p=>p.team===t&&Number(p.gp)>0);

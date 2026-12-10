@@ -1,0 +1,206 @@
+/* Shared NBA operation pages. Archived logo galleries deliberately retain their own design. */
+body.nba-modern {
+  --nba-ink:#131b26;--nba-muted:#495869;--nba-canvas:#f4f6f8;--nba-surface:#fff;
+  --nba-rule:#d9e0e8;--nba-court:#1a2637;--nba-accent:#ab401d;--nba-on-dark:#f9fafb;
+  --nba-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --paper:var(--nba-canvas);--ink:var(--nba-ink);--line:var(--nba-rule);
+  --muted:var(--nba-muted);--teal:#254765;
+  background:var(--nba-canvas)!important;color:var(--nba-ink)!important;
+  font:400 15px/1.55 var(--nba-font);margin:0;
+}
+.nba-modern :is(h1,h2,h3,h4){font-family:var(--nba-font)!important;font-variant:normal;letter-spacing:-.035em}
+.nba-modern :is(button,input,select,summary){font-family:var(--nba-font)}
+.nba-modern :focus-visible{outline:3px solid #a4411e;outline-offset:3px}
+.nba-modern .nba-shell :focus-visible{outline-color:#ffb485}
+.nba-modern .nba-skip{
+  position:fixed;top:.5rem;left:.5rem;z-index:20;background:white;color:#172235;
+  border-radius:.4rem;padding:.5rem .75rem;transform:translateY(-200%);font-weight:700
+}
+.nba-modern .nba-skip:focus{transform:translateY(0)}
+.nba-modern :is(.wrap,.sl-shell){width:min(100%,1360px);padding-inline:clamp(.75rem,3vw,2rem);margin-inline:auto;min-width:0}
+.nba-modern[data-nba-view="game"]>.nba-shell,.nba-modern[data-nba-view="game"]>main{width:min(calc(100% - 1.5rem),1296px);margin-inline:auto}
+.nba-modern[data-nba-view="game"]>main{padding-inline:0}
+.nba-modern .nba-shell{
+  position:relative;isolation:isolate;z-index:5;text-align:left;display:grid;gap:.56rem;
+  padding:.8rem clamp(.7rem,2vw,1.4rem) .65rem;margin:clamp(.45rem,1.4vw,.95rem) 0 .65rem;
+  border:0!important;border-radius:.75rem;background:var(--nba-court)!important;color:var(--nba-on-dark)!important;
+  box-shadow:none;letter-spacing:normal;text-transform:none;overflow:visible;
+}
+.nba-shell .nba-shell-top{display:flex;justify-content:space-between;align-items:center;gap:.45rem .75rem;flex-wrap:wrap}
+.nba-shell .nba-shell-brand{
+  display:inline-flex;align-items:center;gap:.65rem;font-size:.83rem;font-weight:720;
+  padding:0;line-height:1.2;color:#fff!important;text-decoration:none!important
+}
+.nba-shell .nba-shell-brand-tag{
+  display:grid;min-height:1.77rem;place-items:center;padding:.2rem .5rem;
+  background:#f1a169;color:#231910;border-radius:.32rem;font-size:.8rem;font-weight:850;
+  letter-spacing:.035em;font-variant-numeric:tabular-nums;
+}
+.nba-shell .nba-shell-season{font-size:.74rem;font-weight:650;color:#d2dce7}
+.nba-modern .nba-shell-nav{
+  display:flex!important;min-width:0;flex-wrap:wrap;align-items:center;gap:.22rem .28rem;
+  padding:.5rem 0 0;margin:0;border:0;border-top:1px solid #405168;overflow:visible;
+  font:650 .81rem/1.22 var(--nba-font);letter-spacing:0;text-transform:none;text-align:left;white-space:normal;
+  background:none!important;text-decoration:none
+}
+.nba-shell .nba-shell-nav :is(a,summary){
+  display:flex;align-items:center;min-height:2.1rem;padding:.33rem .65rem;border-radius:.36rem;
+  color:#eef3f8!important;text-decoration:none!important;cursor:pointer;margin:0;border:0;
+}
+.nba-shell .nba-shell-nav :is(a:hover,summary:hover){background:#35465a;color:white}
+.nba-shell .nba-shell-nav a[aria-current="page"],.nba-shell nav details[data-active]>summary{
+  background:#ffe1c9;color:#371e14!important;text-decoration:none!important;font-weight:780
+}
+.nba-shell details{position:relative;min-width:0;flex:0 0 auto;margin:0}
+.nba-shell summary{list-style:none}
+.nba-shell summary::-webkit-details-marker{display:none}
+.nba-shell summary::after{content:"";width:.36rem;height:.36rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-.11rem) rotate(45deg);margin-left:.43rem}
+.nba-shell details[open] summary::after{transform:translateY(.10rem) rotate(225deg)}
+.nba-shell .nba-shell-menu{
+  position:absolute;inset-block-start:calc(100% + .25rem);inset-inline-end:0;min-width:12.3rem;
+  display:grid;gap:.15rem;padding:.38rem;background:#26354a;border:1px solid #536781;border-radius:.55rem;
+  box-shadow:0 12px 25px #161e3080;
+}
+.nba-modern :is(.stamp,.chronicle-source-dateline){
+  font:500 .73rem/1.5 var(--nba-font);color:var(--nba-muted);background:none!important;
+  padding:.25rem 0 .55rem;border:0;margin:0;gap:.45rem;text-transform:none;letter-spacing:0
+}
+.nba-modern .stamp #access-stamp{display:none}
+.nba-modern :is(.nba-desk-hero,.nba-department-hero,.nba-press-header,.cup-head){
+  display:grid;gap:.32rem;max-width:none;min-width:0;margin:.3rem 0 1rem;
+  border:1px solid var(--nba-rule)!important;border-left:4px solid var(--nba-accent)!important;
+  border-radius:.62rem;padding:clamp(.85rem,2.5vw,1.5rem);text-align:left;
+  color:var(--nba-ink)!important;background:var(--nba-surface)!important;box-shadow:none;
+  font-family:var(--nba-font);
+}
+.nba-modern .nba-desk-hero {
+  grid-template-columns:minmax(0,1fr) auto;align-items:center;
+}
+.nba-modern :is(.nba-desk-hero,.nba-department-hero,.nba-press-header,.cup-head) :is(h1,h2){
+  font:800 clamp(1.77rem,4.1vw,3rem)/1.07 var(--nba-font)!important;
+  text-transform:none;font-variant:normal;color:var(--nba-ink);margin:.13rem 0 .22rem;
+}
+.nba-modern :is(.nba-desk-hero,.nba-department-hero,.nba-press-header,.cup-head) p{
+  max-width:62ch;color:var(--nba-muted);font:450 clamp(.82rem,1.2vw,.98rem)/1.5 var(--nba-font);
+  margin:0;letter-spacing:normal;text-transform:none
+}
+.nba-modern :is(.nba-desk-eyebrow,.nba-press-kicker,.nba-race-kicker,.cup-eyebrow){
+  color:#82351b;font:780 .72rem/1.35 var(--nba-font);letter-spacing:.075em;text-transform:uppercase
+}
+.nba-modern .nba-desk-hero .nba-hero-link{
+  color:#fff!important;background:#283b55;border-radius:.42rem;padding:.55rem .85rem;
+  text-decoration:none;font-weight:730;font-size:.83rem;white-space:nowrap
+}
+.nba-modern .nba-hero-link:hover{background:#3b5477}
+.nba-modern main h1{
+  color:var(--nba-ink);font:800 clamp(1.7rem,3.8vw,2.7rem)/1.1 var(--nba-font);
+  margin:.22rem 0 .75rem;text-transform:none
+}
+.nba-modern .nba-front-register {
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  gap:.75rem;align-items:start;margin:.75rem 0 1.2rem;--nfr-line:var(--nba-rule);--nfr-ink:var(--nba-ink)
+}
+.nba-modern .nba-front-register .nfr-title{
+  grid-column:1/-1;background:none;color:var(--nba-ink);padding:0 .15rem;border:0;margin:0
+}
+.nba-modern .nba-front-register .nfr-title .nfr-kicker{color:var(--nba-muted)}
+.nba-modern .nba-front-register .nfr-title h2{font:770 clamp(1.2rem,2.4vw,1.6rem)/1.15 var(--nba-font);margin:0}
+.nba-modern .nba-front-register .nfr-split{grid-template-columns:minmax(0,1fr);gap:.75rem}
+.nba-modern .nba-front-register .nfr-panel{
+  background:var(--nba-surface);border:1px solid var(--nba-rule);padding:clamp(.6rem,1.5vw,1rem);
+  border-radius:.62rem;box-shadow:none;gap:.55rem
+}
+.nba-modern .nba-front-register .nfr-head h3{font:770 clamp(1.04rem,2.1vw,1.38rem)/1.2 var(--nba-font)}
+.nba-modern .nba-front-register .nfr-games{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.nba-modern .nba-front-register a.nfr-game{border-left:1px solid var(--nba-rule);background:#f6f8fa;padding:.52rem}
+.nba-modern .nba-front-register a.nfr-game:hover{border-color:#5c7b96;background:#edf3f8}
+.nba-modern .nba-front-register a.nfr-game[data-state="live"]{border-left:3px solid #187154}
+.nba-modern .nba-front-register .nfr-game-team{font-size:.78rem;font-variant-numeric:tabular-nums}
+.nba-modern .nba-front-register .nfr-game-team b{font-size:1.03rem}
+.nba-modern :is(.panel,.cup-card,.cup-game,.nba-projection,.leader-tile,.nba-game-card,.nba-team-tile,.nba-division-desk){
+  border:1px solid var(--nba-rule);border-radius:.62rem;background:var(--nba-surface);box-shadow:none;min-width:0
+}
+.nba-modern .nba-team-tile{border-top:3px solid var(--team-color,#334863)}
+.nba-modern .nba-team-identity{padding:.8rem;min-width:0;border:1px solid var(--nba-rule);border-left:4px solid var(--team-color,#334863);border-radius:.62rem;background:var(--nba-surface)}
+.nba-modern .nba-team-identity>div{min-width:0}
+.nba-modern .nba-team-identity h1{overflow-wrap:anywhere}
+.nba-modern .nba-note{background:#edf2f7;color:var(--nba-muted);border-left:3px solid #627a95;border-radius:.25rem .42rem .42rem .25rem}
+.nba-modern :is(.nba-power-table-intro,.nba-section-band,.cup-section h2,.cup-card h3,.panel-head){border-style:solid;border-width:0 0 1px;border-color:var(--nba-rule)}
+.nba-modern :is(.nba-table-wrap,.nba-power-table-wrap,.conference-ledger-scroll,#players .scroll){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.nba-modern :is(.nba-table,.nba-power-table,table,.score-num,.slt-scorebug-number){font-variant-numeric:tabular-nums}
+.nba-modern :is(.cbb-front-edition,.chronicle-desks){background:var(--nba-surface);padding:.85rem;border:1px solid var(--nba-rule);border-radius:.62rem;margin:.9rem 0}
+.nba-modern :is(.cbb-front-title,.chronicle-desks>h2,.cbb-front-edition .chronicle-news-content){border-block:0;box-shadow:none}
+.nba-modern .chronicle-desk-grid>section{border:1px solid var(--nba-rule);border-radius:.48rem;background:#f6f8fa}
+.nba-modern .chronicle-desk-grid>section>a{color:#28435e}
+.nba-modern :is(.footer,footer){font:500 .76rem/1.55 var(--nba-font);border:0;border-top:1px solid var(--nba-rule);color:var(--nba-muted);margin-top:1.15rem;padding-top:.75rem}
+.nba-modern[data-nba-view="ledger"] #slate-root{min-width:0}
+.nba-modern[data-nba-view="ledger"] .nba-date-navigator{border:1px solid var(--nba-rule);border-radius:.62rem;background:#fff;box-shadow:none;padding:.65rem}
+.nba-modern[data-nba-view="ledger"] .nba-ledger-coverage{border-left-color:#627a95;border-radius:.3rem}
+.nba-modern[data-nba-view="ledger"] .sl-filters :is(button,.is-active){border-radius:.38rem}
+.nba-modern[data-nba-view="ledger"] #nba-ledger-heading{font:760 clamp(1.25rem,2.6vw,1.85rem)/1.18 var(--nba-font)!important}
+.nba-modern[data-nba-view="predictions"] .tools{
+  display:grid;grid-template-columns:auto minmax(8rem,14rem) auto minmax(8rem,14rem);
+  justify-content:start;gap:.55rem .85rem;border:1px solid var(--nba-rule);border-radius:.57rem;background:#fff;padding:.7rem
+}
+.nba-modern[data-nba-view="predictions"] .tools select{width:100%;min-width:0;max-width:100%;border-radius:.35rem;border-color:#75869b}
+.nba-modern[data-nba-view="predictions"] .games{grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))}
+.nba-modern[data-nba-view="predictions"] .game{border:1px solid var(--nba-rule);border-radius:.62rem}
+.nba-modern[data-nba-view="predictions"] .projections{border:0;gap:.35rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nba-modern[data-nba-view="predictions"] .projections>div{background:#edf2f7;border-radius:.35rem;padding:.4rem .2rem;min-width:0}
+.nba-modern[data-nba-view="predictions"] .projections strong{font-variant-numeric:tabular-nums}
+.nba-modern[data-nba-view="predictions"] .meter{border-radius:1rem;overflow:hidden;border:0}
+.nba-modern[data-nba-view="game"] #score{border:1px solid var(--nba-rule);border-radius:.62rem}
+.nba-modern[data-nba-view="game"] .top,.nba-modern[data-nba-view="game"] .panel h3{border-color:var(--nba-rule);border-width:1px}
+.nba-modern[data-nba-view="game"] .team .name{min-width:0;overflow-wrap:anywhere}
+@media(max-width:65rem){
+  .nba-modern .nba-front-register .nfr-games{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:52rem){
+  .nba-modern .nba-front-register{grid-template-columns:minmax(0,1fr)}
+  .nba-modern .nba-front-register .nfr-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:37rem){
+  .nba-modern .nba-desk-hero{grid-template-columns:minmax(0,1fr)}
+  .nba-modern .nba-desk-hero .nba-hero-link{justify-self:start;padding:.36rem .65rem}
+  .nba-modern .nba-front-register .nfr-split{grid-template-columns:minmax(0,1fr)}
+  .nba-modern .nba-shell-nav{font-size:.76rem}
+  .nba-shell .nba-shell-nav :is(a,summary){padding-inline:.47rem;min-height:2.15rem}
+  .nba-shell details{position:static}
+  .nba-shell .nba-shell-menu{inset-block-start:calc(100% - .22rem);inset-inline-end:.58rem;max-width:calc(100% - 1.16rem)}
+  .nba-modern[data-nba-view="predictions"] .tools{grid-template-columns:4rem minmax(0,1fr)}
+}
+@media(max-width:22rem){
+  .nba-modern .nba-front-register .nfr-games{grid-template-columns:minmax(0,1fr)}
+  .nba-modern[data-nba-view="game"] #score .teams{grid-template-columns:minmax(0,1fr)}
+}
+.nba-shell-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nba-modern[data-nba-view="game"] .top h1{margin:.14rem 0;font-size:clamp(1.45rem,3vw,2.05rem)}
+
+/* A few old shared selectors outrank generic surfaces. Keep presentation scoped to this desk. */
+body.nba-modern header.nba-shell{background:#1a2637!important}
+body.nba-modern :is(.wrap,.sl-shell)>:is(.footer,footer){
+  border-top:1px solid var(--nba-rule)!important;font-family:var(--nba-font)!important;
+}
+body.nba-modern .wrap>.stamp{border-bottom:0!important}
+body.nba-modern #slt-nba-front-news{
+  background:var(--nba-surface);border:1px solid var(--nba-rule);border-radius:.62rem;
+  margin:.85rem 0;padding:.85rem;overflow-wrap:anywhere
+}
+body.nba-modern #slt-nba-front-news :is(.cbb-news-story.lead,.chronicle-secondary){
+  background:#f6f8fa;border:1px solid var(--nba-rule);border-radius:.5rem
+}
+body.nba-modern #slt-nba-front-news :is(.cbb-news-description,.chronicle-news-stamp,.chronicle-flag,.cbb-news-eyebrow,.chronicle-story-link){
+  font-family:var(--nba-font);font-style:normal
+}
+body.nba-modern .chronicle-desk-grid{border:0;gap:.65rem;background:transparent}
+body.nba-modern .chronicle-desk-grid>section:last-child{border:1px solid var(--nba-rule)}
+body.nba-modern.nba-newspaper :is(.panel-head,.nba-race-conference-head,.nba-player-section-head,.nba-retro-header){
+  border-block:0;border-bottom:1px solid var(--nba-rule)
+}
+body.nba-modern.nba-newspaper :is(.nba-race-key,.nba-race-conference,.nba-race-explainer,.nba-player-category,.nba-player-reference,.nba-player-notebook,.nba-retro-table,.nba-static-cover){
+  border:1px solid var(--nba-rule)!important;border-radius:.62rem;background:var(--nba-surface)
+}
+body.nba-modern.nba-newspaper .nba-retro-rank{border:0;outline:0;border-radius:.33rem}
+body.nba-modern.nba-newspaper :is(.nba-press-subtitle,.nba-press-footnote,.nba-race-numbers small,.nba-race-kicker,.nba-player-category .source){
+  font-family:var(--nba-font);font-style:normal
+}
