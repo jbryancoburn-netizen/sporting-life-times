@@ -8,41 +8,54 @@ const radioText=v=>typeof v==='string'?v.trim():'';
 const radioMetadata=f=>radioText(f.radio_as_posted)&&radioEvidenceUrl(f.radio_source_url||f.source_url)?
  {radio_as_posted:radioText(f.radio_as_posted),radio_source_url:radioEvidenceUrl(f.radio_source_url||f.source_url)}:{};
 function verifiedTeamRadio(entries,id){
- const valid=(Array.isArray(entries)?entries:[]).filter(e=>e&&e.division==='III'&&e.gender===gender&&
-   e.team_id===id&&['AM/FM','Digital audio'].includes(e.medium)&&radioText(e.label)&&radioText(e.scope)&&radioEvidenceUrl(e.source_url));
- const seen=new Set();
- return valid.filter(e=>{const k=[e.medium,e.label,e.scope,e.source_url].join('|');if(seen.has(k))return false;seen.add(k);return true;});
-}
-const radioAnchor=e=>'<a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a>';
-function gameRadioMarkup(g){
- const {radio_as_posted:label,radio_source_url:url}=radioMetadata(g);
- if(label&&url)return '<p class="ledger26-detail-note">Audio as posted: '+radioAnchor({label,source_url:url})+'</p>';
- const shown=new Set();
- const refs=[[g.away,g.home],[g.home,g.away]].flatMap(([team,opponent])=>{
-  if(!state.teams.has(team))return [];
-  return verifiedTeamRadio(state.radioEntries,team).filter(e=>
-    (!e.opponent_team_id||e.opponent_team_id===opponent)&&(!e.game_date||e.game_date===g.date))
-    .slice(0,2).flatMap(e=>{
-      const key=[e.label,e.source_url,e.scope].join('|');
-      // A single broadcast covering both schools should only appear once.
-      if(shown.has(key))return [];
-      shown.add(key);
-      return ['<li><strong>'+esc(e.opponent_team_id?'This matchup':state.teams.get(team).name)+'</strong> · '+
-        radioAnchor(e)+' ('+esc(e.medium+' · '+e.scope)+')</li>'];
-    });
+ const valid=(Array.isArray(entries)?entries:[]).filter(e=>{
+  if(!e||e.division!=='III'||e.gender!==gender||e.team_id!==id||
+    !['AM/FM','Digital audio'].includes(e.medium)||!radioText(e.label)||!radioText(e.scope)||!radioEvidenceUrl(e.source_url))return false;
+  const scoped=e.game_id!==undefined||e.game_date!==undefined||e.opponent_team_id!==undefined;
+  return !scoped||(/^202[67]-\d{2}-\d{2}$/.test(e.game_date||'')&&
+   /^[a-z0-9-]+$/i.test(e.game_id||'')&&/^[a-z0-9-]+$/i.test(e.opponent_team_id||'')&&e.opponent_team_id!==id);
  });
- return refs.length?'<details class="d3-calendar-status"><summary>Team radio &amp; audio</summary><ul>'+refs.join('')+
-   '</ul><p>Team listings do not confirm carriage unless they name this matchup.</p></details>':'';
+ const seen=new Set();
+ return valid.filter(e=>{const k=[e.medium,e.label,e.game_id,e.game_date,e.source_url].join('|');if(seen.has(k))return false;seen.add(k);return true;});
+}
+const sourceAnchor=(label,url)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+function radioAnchor(e){
+ const listen=radioEvidenceUrl(e.listen_url), source=radioEvidenceUrl(e.source_url);
+ if(!source)return '';
+ return sourceAnchor(e.label,listen||source)+(listen&&listen!==source?' · '+sourceAnchor('Source',source):'');
+}
+function gameRadioMarkup(g){
+ if(!/^(?:scheduled|live|final)$/.test(g.status||'')||/cancel|postpon|suspend/i.test(g.status_detail||''))return '';
+ const ids=new Set([g.id,g.official_radio_fixture_id].filter(Boolean).map(String));
+ const {radio_as_posted:label,radio_source_url:url}=radioMetadata(g);
+ const shown=new Set(),exact=[],teamRefs=[];
+ for(const [team,opponent] of [[g.away,g.home],[g.home,g.away]]){
+  if(!state.teams.has(team))continue;
+  for(const e of verifiedTeamRadio(state.radioEntries,team)){
+   if(e.game_id&&(!ids.has(e.game_id)||e.opponent_team_id!==opponent||e.game_date!==g.date))continue;
+   const key=[e.label,e.source_url,e.listen_url,e.game_id].join('|');
+   if(shown.has(key))continue;
+   shown.add(key);
+   const row='<li><strong>'+esc(e.game_id?'Confirmed for this game':state.teams.get(team).name)+'</strong> · '+
+      radioAnchor(e)+' ('+esc(e.medium+' · '+e.scope)+')</li>';
+   (e.game_id?exact:teamRefs).push(row);
+  }
+ }
+ const posted=!exact.length&&label&&url?'<p class="ledger26-detail-note">Audio as posted: '+radioAnchor({label,source_url:url})+'</p>':'';
+ if(!exact.length&&!teamRefs.length)return posted;
+ return '<details class="d3-calendar-status"><summary>Team radio &amp; audio</summary>'+posted+
+  '<ul>'+[...exact,...teamRefs.slice(0,4)].join('')+'</ul>'+
+  (teamRefs.length?'<p>Team listings do not confirm carriage unless they name this matchup.</p>':'')+'</details>';
 }
 function teamRadioMarkup(entries,id){
  const links=verifiedTeamRadio(entries,id);
  return links.length?'<details class="d3-calendar-status"><summary>Team radio &amp; audio</summary><ul>'+links.map(e=>
-  '<li><a href="'+esc(e.source_url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.label)+'</a> ('+esc(e.medium+' · '+e.scope)+')</li>').join('')+
+  '<li>'+radioAnchor(e)+' ('+esc(e.medium+' · '+e.scope)+')</li>').join('')+
   '</ul><p>Check individual games for confirmed stations.</p></details>':'';
 }
 let radioEntries;
 function loadRadioEntries(){
- return radioEntries??=fetch('data/cbb-radio-verified-2026-27.json?v=20261209',{cache:'no-cache'})
+ return radioEntries??=fetch('data/cbb-radio-verified-2026-27.json?v=lower-audio-20261210',{cache:'no-cache'})
   .then(response=>response.ok?response.json():null)
   .then(data=>data?.season==='2026-27'&&Array.isArray(data.entries)?data.entries:[]).catch(()=>{radioEntries=null;return [];});
 }
@@ -454,6 +467,7 @@ async function start(){
       if(!prior.tipoff_as_posted&&f.tipoff_as_posted)prior.tipoff_as_posted=f.tipoff_as_posted;
       prior.official_schedule_sources=f.official_schedule_sources;
       if(!radioMetadata(prior).radio_as_posted)Object.assign(prior,radioMetadata(f));
+      prior.official_radio_fixture_id=f.id;
       enhanced++;
     }else{
       merged.set(k,{...f,away:away.id,home:home.id,status:'scheduled',elo_eligible:false,
