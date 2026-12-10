@@ -150,6 +150,22 @@ function ledgerBroadcast(g,phase,liveTopline,interrupted,pick,compactFinalLabel=
    ((liveTopline||compactFinalLabel)&&g.start_time?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(g.start_time)+'</div>':'')+
    '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(venue||'Location not reported')+'</div>'+broadcast+radioForGame(g)+radioDirectory([g.away,g.home],g)+'</div></details>';
 }
+const easternTipDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'});
+const easternTipClock=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function displayedPickDeadline(g,pick){
+ const archived=Date.parse(pick.tipoff);
+ const corrected=tipMinute(g.start_time), previous=tipMinute(g.tipoff_corrected_from);
+ const oldEastern=easternTipClock.format(archived).split(':').map(Number);
+ if(!Array.isArray(g.tipoff_source_urls)||new Set(g.tipoff_source_urls).size<2||
+    corrected>=1440||previous>=1440||g.date!==easternTipDate.format(archived)||
+    previous!==oldEastern[0]*60+oldEastern[1])return archived;
+ const verified=archived+(corrected-previous)*60e3;
+ const newEastern=easternTipClock.format(verified).split(':').map(Number);
+ // Use the corrected time for display only, never for editing the receipt.
+ // Reject offset transitions or any receipt not captured before both times.
+ return g.date===easternTipDate.format(verified)&&corrected===newEastern[0]*60+newEastern[1]&&
+   Date.parse(pick.captured_at)<Math.min(archived,verified)?verified:archived;
+}
 function mensPick(g,away,home){
  if(gender!=='men'||g.elo_eligible!==true||g.exhibition||!['scheduled','live','final'].includes(g.status)||
     /cancel|postpon|suspend|delay|disput|conflict|review/i.test([g.status,g.status_detail].join(' ')))return null;
@@ -157,7 +173,7 @@ function mensPick(g,away,home){
  if(pick?.model!=='d2-men-retro-v1'||pick.away!==g.away||pick.home!==g.home||pick.neutral!==g.neutral||
     !Number.isFinite(pick.home_win_pct)||pick.home_win_pct<0||pick.home_win_pct>100||
     !(Date.parse(pick.captured_at)<Date.parse(pick.tipoff)))return null;
- if(g.status==='scheduled'&&Date.now()>=Date.parse(pick.tipoff))return null;
+ if(g.status==='scheduled'&&Date.now()>=displayedPickDeadline(g,pick))return null;
  const margin=Number.isFinite(pick.home_margin)?pick.home_margin:null;
  const side=pick.home_win_pct===50?'even':pick.home_win_pct>50?'home':'away';
  return {team:side==='even'?'Even':side==='home'?home.name:away.name,
