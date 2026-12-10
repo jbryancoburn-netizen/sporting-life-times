@@ -104,6 +104,13 @@
   function pkgLinks(pkg, choice) {
     if (!/^(?:BILLS-119[a-z]+[1-9]\d*[a-z][a-z0-9]*|PLAW-119(?:pub|pvt)l[1-9]\d*)$/.test(pkg))return [];
     const root=GPO+'/content/pkg/'+pkg;
+    if(choice && pkg.startsWith('PLAW-119')){
+      const law=pkg.slice('PLAW-119'.length);
+      return [['https://www.congress.gov/119/plaws/'+law+'/'+pkg+'.pdf','Read full law PDF',true],
+              [root+'/pdf/'+pkg+'.pdf','GovInfo PDF',false],
+              [root+'/html/'+pkg+'.htm','GovInfo full text',false],
+              [GPO+'/app/details/'+pkg,'GovInfo record',false]];
+    }
     return [[root+'/pdf/'+pkg+'.pdf',choice ? 'Read full law PDF' : 'PDF',choice],
             [root+'/html/'+pkg+'.htm',choice ? 'Read full law text' : 'Full text',false],
             [GPO+'/app/details/'+pkg,choice ? 'GovInfo record' : 'GovInfo',false]];

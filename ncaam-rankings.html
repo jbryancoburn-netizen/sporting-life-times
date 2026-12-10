@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="cbb-scorebug-efficiency.css?v=rank-value-pills-20261203">
 <link rel="stylesheet" href="cbb-retro-ranking-pills.css?v=conference-rating-gap-20261210">
 <style>
+#rank-status[data-net-freshness="last-verified"] { color:#76430b; }
 #rank-content .rank-table td[data-rank-label]::before { content: none !important; }
 .rank-cell-label { display:block; font:700 10px/1.3 Arial,sans-serif; text-transform:uppercase; }
 :is([data-poll-lead],[data-compare-lead])>.rank-cell-label { font-size:8px; }
@@ -182,7 +183,17 @@ if(k==='polls'){
   rankStatus.append(label,' '+(poll.date||'Date unavailable'));
  }
 }
-if(k==='compare'&&rows.length)rankStatus.textContent='NET through '+date+' · RETRO as of '+(overall?.as_of||'date unavailable');
+if((k==='net'||k==='compare')&&rows.length){
+ // NET is the NCAA's dated release, not a site-computed live rating.
+ const easternDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now());
+ const priorDay=new Date(easternDay+'T12:00:00Z');
+ priorDay.setUTCDate(priorDay.getUTCDate()-1);
+ const stale=/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<priorDay.toISOString().slice(0,10);
+ rankStatus.dataset.netFreshness=stale?'last-verified':'current';
+ rankStatus.textContent=(stale?'Last verified NCAA NET through ':'NCAA NET through ')+date+
+  (k==='compare'?' · RETRO as of '+(overall?.as_of||'date unavailable'):' · '+rows.length+' teams');
+ if(stale)rankStatus.append(' · Showing the last verified release.');
+}
 const logos=window.MBBLogos;
 const conferenceVectors=new Set(["big_south","big_12","big_ten","big_east","big_sky","atlantic_10","american","acc","sec","horizon","mountain_west","sun_belt"]);
 const conferenceLogo=team=>{
