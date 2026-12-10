@@ -1,24 +1,28 @@
 {
-  "updated_at": "2026-12-10T21:21:20.221889+00:00",
+  "updated_at": "2026-12-10T21:33:05.992242+00:00",
   "checked": {
     "indiana": {
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T20:16:44.460913+00:00",
-      "at": "2026-12-10T21:21:20.221889+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
+      "at": "2026-12-10T21:33:05.992242+00:00",
       "available": false,
-      "direct_failure": "publisher browser challenge"
+      "direct_failure": "publisher browser challenge",
+      "index_status": "matched",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "duke": {
-      "at": "2026-12-10T21:21:20.221889+00:00",
+      "at": "2026-12-10T21:33:05.992242+00:00",
       "available": false,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "direct_failure": "publisher browser challenge"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "direct_failure": "publisher browser challenge",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "kansas": {
       "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
-      "at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
+      "at": "2026-12-10T21:33:05.992242+00:00",
       "available": false,
       "direct_failure": "publisher browser challenge",
       "index_status": "matched"
@@ -31,7 +35,7 @@
     },
     "north-carolina": {
       "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_status": "matched"
     },
     "purdue": {
@@ -54,22 +58,28 @@
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "arizona": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "arkansas": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "tennessee": {
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched"
     },
@@ -80,17 +90,19 @@
       "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
     },
     "iowa": {
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "matched",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "lsu": {
       "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_status": "matched"
     },
     "ucla": {
       "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_status": "matched"
     },
     "creighton": {
@@ -104,59 +116,80 @@
     "villanova": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "alabama": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "appalachian-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "arizona-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "arkansas-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "auburn": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "baylor": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "boise-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "boston-college": {
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00",
-      "last_index_success_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "last_index_success_at": "2026-12-10T20:16:44.460913+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "byu": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "index_attempt_at": "2026-12-10T20:16:44.460913+00:00"
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "central-florida": {
       "at": "2026-12-02T14:00:13.144172+00:00",
@@ -198,7 +231,7 @@
       "index_checked_at": "2026-12-10T21:18:12.006996+00:00"
     },
     "east-carolina": {
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched",
       "index_checked_at": "2026-12-10T21:18:12.006996+00:00"
@@ -250,10 +283,10 @@
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00"
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "iowa-state": {
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched"
     },
@@ -311,7 +344,7 @@
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched",
       "index_checked_at": "2026-12-10T21:18:12.006996+00:00",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00"
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "mississippi-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
@@ -346,7 +379,7 @@
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00"
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "north-dakota-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
@@ -357,7 +390,7 @@
       "index_checked_at": "2026-12-10T21:21:20.221889+00:00"
     },
     "notre-dame": {
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
       "index_attempt_at": "2026-12-10T21:18:12.006996+00:00",
       "index_status": "matched"
     },
@@ -528,47 +561,85 @@
     "virginia": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "virginia-tech": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "matched",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "wake-forest": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "washington": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "matched",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "washington-state": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
-      "last_index_success_at": "2026-12-10T21:21:20.221889+00:00",
-      "index_status": "matched"
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "matched",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "west-virginia": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "wisconsin": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "no_match",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00"
     },
     "xavier": {
       "at": "2026-12-02T14:00:13.144172+00:00",
       "available": true,
-      "last_success_at": "2026-12-02T14:00:13.144172+00:00"
+      "last_success_at": "2026-12-02T14:00:13.144172+00:00",
+      "index_attempt_at": "2026-12-10T21:33:05.992242+00:00",
+      "index_status": "matched",
+      "index_checked_at": "2026-12-10T21:33:05.992242+00:00",
+      "last_index_success_at": "2026-12-10T21:33:05.992242+00:00"
     }
   },
   "articles": [
+    {
+      "id": 294222814,
+      "school": "Washington Huskies",
+      "slug": "washington",
+      "verified_school_origin": true,
+      "title": "Danny Sprinkle briefs the media ahead of Washington's game Sunday against UCLA",
+      "url": "https://247sports.com/college/washington/article/washington-huskies-uw-mens-basketball-head-coach-danny-sprinkle-ucla-bruins-nikola-dzepina-steele-venters-lejuan-watts-294222814/",
+      "published_at": "2026-12-10T13:13:00+00:00",
+      "gender": "men",
+      "collection_source": "bing_news",
+      "verification": "publisher_url_in_public_index"
+    },
     {
       "id": 294220259,
       "school": "Mississippi State Bulldogs",
@@ -647,6 +718,18 @@
       "published_at": "2026-12-10T09:25:00+00:00",
       "gender": "men",
       "collection_source": "bing_news"
+    },
+    {
+      "id": 294206914,
+      "school": "Virginia Tech Hokies",
+      "slug": "virginia-tech",
+      "verified_school_origin": true,
+      "title": "Game Preview: Virginia Tech hosts Maryland Eastern Shore",
+      "url": "https://247sports.com/college/virginia-tech/article/virginia-tech-maryland-eastern-shore-mens-basketball-preview-26-294206914/",
+      "published_at": "2026-12-10T08:44:00+00:00",
+      "gender": "men",
+      "collection_source": "bing_news",
+      "verification": "publisher_url_in_public_index"
     },
     {
       "id": 294206511,
@@ -752,6 +835,18 @@
       "verification": "publisher_url_in_public_index"
     },
     {
+      "id": 294193877,
+      "school": "Xavier Musketeers",
+      "slug": "xavier",
+      "verified_school_origin": true,
+      "title": "Richard Pitino provides injury update on Xavier freshman Kalek House",
+      "url": "https://247sports.com/college/xavier/article/xavier-basketball-kalek-house-groin-injury-update-richard-pitino-294193877/",
+      "published_at": "2026-12-09T21:26:00+00:00",
+      "gender": "men",
+      "collection_source": "bing_news",
+      "verification": "publisher_url_in_public_index"
+    },
+    {
       "id": 294185401,
       "school": "Minnesota Golden Gophers",
       "slug": "minnesota",
@@ -829,6 +924,18 @@
       "url": "https://247sports.com/college/illinois/article/fighting-illini-womens-basketball-notebook-missouri-cearah-parchment-injury-illinois-head-coach-shauna-green-gretchen-dolan-294177279/",
       "published_at": "2026-12-09T19:07:00+00:00",
       "gender": "women",
+      "collection_source": "bing_news",
+      "verification": "publisher_url_in_public_index"
+    },
+    {
+      "id": 294189095,
+      "school": "Xavier Musketeers",
+      "slug": "xavier",
+      "verified_school_origin": true,
+      "title": "Xavier pulls away in second half for 95-55 win over Purdue Fort Wayne",
+      "url": "https://247sports.com/college/xavier/article/xavier-basketball-purdue-fort-wayne-game-recap-takeaways-2026-294189095/",
+      "published_at": "2026-12-09T18:47:00+00:00",
+      "gender": "men",
       "collection_source": "bing_news",
       "verification": "publisher_url_in_public_index"
     },
@@ -951,24 +1058,24 @@
   ],
   "sources": {
     "publisher": {
-      "checked_at": "2026-12-10T21:21:20.221889+00:00",
+      "checked_at": "2026-12-10T21:33:05.992242+00:00",
       "last_success_at": "2026-12-02T14:00:13.144172+00:00",
       "status": "blocked",
       "successful_schools": 0,
       "matched_articles": 0
     },
     "public_index": {
-      "checked_at": "2026-12-10T21:21:20.221889+00:00",
-      "matched_articles": 22,
+      "checked_at": "2026-12-10T21:33:05.992242+00:00",
+      "matched_articles": 19,
       "successful_queries": 27,
       "failed_queries": 0,
-      "last_match_at": "2026-12-10T21:21:20.221889+00:00"
+      "last_match_at": "2026-12-10T21:33:05.992242+00:00"
     }
   },
-  "articles_changed_at": "2026-12-10T21:21:20.221889+00:00",
-  "new_articles": 10,
+  "articles_changed_at": "2026-12-10T21:33:05.992242+00:00",
+  "new_articles": 4,
   "newest_article_at": {
-    "men": "2026-12-10T11:40:00+00:00",
+    "men": "2026-12-10T13:13:00+00:00",
     "women": "2026-12-10T11:52:00+00:00"
   }
 }
