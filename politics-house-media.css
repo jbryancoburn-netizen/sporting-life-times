@@ -1,0 +1,46 @@
+.onair{
+ --onair-ink:#152639;--onair-muted:#425970;--onair-rule:#cfdce6;--onair-surface:#f5f8fb;
+ color:var(--onair-ink);background:#fff;border:1px solid var(--onair-rule);border-radius:1rem;
+ padding:clamp(1rem,3vw,1.75rem);margin:1.25rem 0;scroll-margin-top:1rem;min-width:0;
+ font:1rem/1.45 system-ui,sans-serif
+}
+.onair .onair-kicker{color:#f7d784;font:750 .74rem/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.onair .onair-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.45rem 1.2rem;background:linear-gradient(115deg,#172f45,#26394f 70%,#3a3853);padding:clamp(1rem,3vw,1.4rem);border-radius:.8rem;color:#fff}
+.onair .onair-header h2{margin:.2rem 0;color:#fff;font:700 clamp(1.5rem,4vw,2.25rem)/1.05 Georgia,serif}
+.onair .onair-header p{margin:.35rem 0 0;color:#eff7ff}
+.onair a{color:#123d67;text-decoration:underline;text-underline-offset:.16em}
+.onair .onair-header a{color:#ffe5a7}
+.onair :focus-visible{outline:2px solid #1869a4;outline-offset:3px}
+.onair .onair-counts,.onair .onair-controls,.onair .onair-columns{display:grid;gap:.65rem}
+.onair .onair-counts{grid-template-columns:repeat(3,minmax(0,1fr));margin:.8rem 0}
+.onair .onair-stat{background:var(--onair-surface);border:1px solid var(--onair-rule);border-radius:.6rem;padding:.6rem;overflow-wrap:break-word}
+.onair .onair-stat strong{display:block;color:var(--cue,#234963);font:800 clamp(1rem,3vw,1.55rem)/1.15 system-ui,sans-serif}
+.onair .onair-stat span{font-size:.78rem;color:var(--onair-muted)}
+.onair .onair-track{height:.25rem;margin-top:.4rem;border-radius:1rem;background:#dce5ee;overflow:hidden}
+.onair .onair-track span{display:block;height:100%;background:var(--cue)}
+.onair .onair-local{--cue:#136458;--tint:#e4f5ef}
+.onair .onair-state{--cue:#86520f;--tint:#fff1d6}
+.onair .onair-national{--cue:#624488;--tint:#f1e9fa}
+.onair .onair-controls{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));margin:1rem 0}
+.onair .onair-controls label{display:grid;align-content:end;gap:.2rem;font-size:.83rem;font-weight:700;color:#344d64;min-width:0}
+.onair :is(select,input,button){box-sizing:border-box;border:1px solid #a7bacd;border-radius:.4rem;padding:.5rem;color:#152b40;background:#fff;width:100%;min-width:0;font:inherit}
+.onair button{margin:.55rem 0;width:auto;font-weight:650;cursor:pointer}
+.onair .onair-columns{grid-template-columns:minmax(0,.88fr) minmax(0,1.35fr)}
+.onair .onair-column{min-width:0}
+.onair .onair-column h3{font:700 1.28rem/1.2 Georgia,serif;color:#17344f;margin:.2rem 0 .55rem}
+.onair .onair-list{padding:0;margin:0;list-style:none;display:grid;gap:.58rem}
+.onair .onair-card{border:1px solid var(--onair-rule);border-inline-start:.25rem solid var(--cue);border-radius:.6rem;background:#fff;padding:.78rem;min-width:0;overflow-wrap:anywhere}
+.onair .onair-card h4{font:700 1.13rem/1.23 Georgia,serif;letter-spacing:normal;text-transform:none;color:var(--onair-ink);margin:.35rem 0 .22rem}
+.onair .onair-badges,.onair .onair-links{display:flex;flex-wrap:wrap;gap:.3rem .58rem}
+.onair .onair-badges span{padding:.12rem .36rem;font-size:.72rem;font-weight:700;border-radius:.3rem;background:var(--onair-surface);color:#334e65}
+.onair .onair-badges .onair-scope{background:var(--tint);color:var(--cue)}
+.onair :is(.onair-date,.onair-time,.onair-byline){font-size:.82rem;color:var(--onair-muted)}
+.onair .onair-byline{margin:0 0 .36rem;font-weight:700;display:flex;gap:.45rem;flex-wrap:wrap}
+.onair .onair-summary{font-size:.93rem;margin:.4rem 0 .55rem;color:var(--onair-ink)}
+.onair .onair-links{font-size:.86rem;font-weight:700}
+.onair .onair-empty{color:#344d64;background:var(--onair-surface);border:1px dashed #a8bccd;padding:.85rem;border-radius:.6rem;font-size:.92rem}
+.onair .onair-audit{border-block-start:1px solid var(--onair-rule);padding:.75rem 0 0;margin:.9rem 0 0;color:var(--onair-muted);font-size:.82rem}
+.onair .onair-audit p{margin:.45rem 0}
+.onair .onair-audit ul{padding-inline-start:1.1rem}
+.onair .onair-audit summary{cursor:pointer;font-weight:700;color:#173955}
+@media(max-width:700px){.onair .onair-columns{grid-template-columns:minmax(0,1fr);gap:1.14rem}.onair .onair-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.onair .onair-search-control{grid-column:1/-1}}
