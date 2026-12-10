@@ -65,7 +65,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
-      - Refresh NCAA NET rankings
+      # NET dispatches this publisher only when its verified snapshot changes.
       - EPL verified results and independent Elo
       - NBA Elo verified final-game refresh
       - Official NBA game-center refresh
