@@ -14,7 +14,10 @@
   const officialHosts = new Set(['www.supremecourt.gov', 'supremecourt.gov']);
   const mediumNames = {
     'lower-court': 'Lower-court decisions and records',
-    reporting: 'Reporting',
+    'related-record': 'Related original documents',
+    'first-person': 'First-person accounts',
+    'agency-statement': 'Agency statements',
+    reporting: 'Independent reporting',
     analysis: 'Analysis and legal explainers',
     scholarship: 'Journals and scholarship'
   };
@@ -960,7 +963,7 @@
     }
     const prior = relatedRecord(c);
     prior.id='case-prior';
-    const reading = section('Related reading','Coverage and commentary are separate from the official court record.');
+    const reading = section('Related reading','Related original documents, reporting, and commentary are labeled separately from this case’s official record.');
     reading.id='case-reading';
     const loading = el('p','Loading source links…','caption'); reading.append(loading);
     if (guide?.key_briefs?.length) {
@@ -1013,7 +1016,10 @@
         const official = readingItems(prior,merged.filter(x => x.kind === 'lower-court'));
         if (!official && !c.procedural_record?.lowerCourtRecords?.some(row=>courtRecordURL(row.url))) prior.append(el('p','No direct lower-court document is indexed for this docket yet.','caption'));
         let count = 0;
-        for (const kind of ['reporting','analysis','scholarship']) count += readingItems(reading,merged.filter(x => x.kind === kind),mediumNames[kind]);
+        for (const kind of ['related-record','reporting','first-person','agency-statement','analysis','scholarship']) {
+          const items=merged.filter(x => x.kind === kind).sort((a,b)=>(b.date??'').localeCompare(a.date??''));
+          count += readingItems(reading,items,mediumNames[kind]);
+        }
         if (!count) reading.append(el('p','No verified outside reading is indexed for this case yet.','caption'));
       })
     ]);
