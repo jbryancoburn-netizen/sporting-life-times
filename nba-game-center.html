@@ -25,7 +25,7 @@
 <script defer src="nba-rabby-possession.js?v=20261109"></script>
 <script defer src="nba-game-center.js?v=ledger-card-parity-20261119"></script>
 <script defer src="site-access-clock.js?v=2"></script>
-<link rel="stylesheet" href="cbb-game-impact-card.css?v=modern-palette-20261202"><script defer src="cbb-game-impact.js?v=shared-box-impact-20261119"></script><script defer src="basketball-box-impact.js?v=20261119"></script></head>
+<link rel="stylesheet" href="cbb-game-impact-card.css?v=modern-palette-20261202"><script defer src="cbb-game-impact.js?v=shared-box-impact-20261119"></script><script defer src="basketball-box-impact.js?v=20261119"></script><link rel="stylesheet" href="nba-front-register.css?v=20261210-register"></head>
 <body class="sl-ledger-page nba-ledger-page">
 <a class="sl-skip" href="#slate-root">Skip to games</a>
 <div class="sl-shell">
@@ -42,7 +42,7 @@
 <section class="slt-department-band" aria-label="The Daily Ledger">
   <div class="slt-department-kicker"><span>NATIONAL BASKETBALL ASSOCIATION</span><span>2026–27 EDITION</span></div>
   <h1>THE DAILY LEDGER</h1>
-  <p>Scores and fixtures. Open a game for quarter scoring, team and player statistics, and RETRO forecasts.</p>
+  <p>Live scores, completed box scores and the NBA calendar. Open a game for quarter scoring, team and player statistics, and RETRO forecasts.</p>
 </section>
 <main id="slate-root">
   <nav class="nba-date-navigator" aria-label="Browse NBA games by date">
@@ -66,6 +66,7 @@
   <section class="sl-content" aria-labelledby="nba-ledger-heading">
     <div class="sl-content-head"><div><span class="sl-eyebrow">THE NBA SLATE</span><h2 id="nba-ledger-heading">Fixtures &amp; Results</h2></div><div class="sl-count-wrap"><strong id="nba-game-count" role="status"></strong></div></div>
     <p id="nba-live-status" role="status">Connecting to NBA scoring sources…</p>
+    <div class="nba-ledger-coverage"><span>All tipoffs and game dates use Eastern Time.</span><a href="#nba-archive-section">Find a completed box score</a><a href="nba-players.html">Season player leaders</a></div>
     <div id="nba-live-feed" class="sl-games"><p class="sl-empty">Loading NBA games…</p></div>
     <p id="nba-filter-empty" class="sl-empty" hidden>No games match these filters.</p>
     <details id="nba-selected-game" class="game-edition" hidden>
@@ -93,6 +94,7 @@
   const requested=initialUrl.searchParams.get('game')?.replace(/^espn-nba-/,'');
   const gameId=/^\d{7,12}$/.test(requested||'')?requested:'';
   let filter='all',openedGame=false;
+  const openBox=initialUrl.hash==='#nba-selected-game';
   function updateLedger(){
     const current=new URL(location.href),activeGame=current.searchParams.get('game')?.replace(/^espn-nba-/,'');
     const selectedDay=current.searchParams.get('date')===initialUrl.searchParams.get('date');
@@ -107,7 +109,7 @@
       const frame=card.closest('[data-nba-card]')||card;
       frame.hidden=(filter!=='all'&&phase!==filter)||!words.includes(query);
       if(!frame.hidden)visible++;
-      if(!openedGame&&selectedDay&&gameId&&gameId===activeGame&&card.dataset.nbaGame===gameId){
+      if(!openBox&&!openedGame&&selectedDay&&gameId&&gameId===activeGame&&card.dataset.nbaGame===gameId){
         card.open=true;openedGame=true;
         requestAnimationFrame(()=>card.scrollIntoView({block:'nearest'}));
       }
@@ -116,7 +118,13 @@
     count.textContent=cards.length?visible+' of '+cards.length+' games':'';
     empty.hidden=!cards.length||visible!==0;
     archive.hidden=!gameId||gameId!==activeGame||!selectedDay;
-    if(!archive.hidden&&!openedGame&&!feed.querySelector('.sl-empty')&&cards.length)archive.open=true;
+    if(!archive.hidden&&(openBox||(!openedGame&&!feed.querySelector('.sl-empty')&&cards.length))){
+      archive.open=true;
+      if(openBox&&!openedGame){
+        openedGame=true;
+        requestAnimationFrame(()=>archive.scrollIntoView({block:'start'}));
+      }
+    }
   }
   filters.addEventListener('click',event=>{
     const selected=event.target.closest('[data-filter]');if(!selected)return;
@@ -144,7 +152,7 @@
     }
     updateLedger();
     const script=document.createElement('script');
-    script.src='nba-live-feed.js?v=ledger-card-parity-20261119';
+    script.src='nba-live-feed.js?v=front-register-20261210';
     document.body.append(script);
   }
   document.addEventListener('DOMContentLoaded',begin,{once:true});
