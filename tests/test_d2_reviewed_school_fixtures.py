@@ -13,7 +13,10 @@ from scripts.d2_verified_schedule_recovery import apply_reviewed_school_fixtures
 
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-EVIDENCE = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
+ALL_EVIDENCE = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
+EVIDENCE = {g: {**ALL_EVIDENCE[g], "school_upcoming": [
+    r for r in ALL_EVIDENCE[g]["school_upcoming"] if "conference_game" not in r]}
+    for g in ("men", "women")}
 OUTSIDE = json.loads((DATA / "d2-cross-division-2026-27.json").read_text())
 TODAY = date(2026, 12, 9)
 
@@ -155,3 +158,65 @@ class ReviewedSchoolFixtureTests(TestCase):
                 publish_overall_records(clubs, [], outside)
                 self.assertEqual(clubs[club]["w"], 0)
                 self.assertEqual(clubs[club]["overall_w"], expected_wins)
+
+
+class NationalCensusRecoveredGamesTests(TestCase):
+    def test_two_future_dii_fixtures_preserve_unsettled_league_and_clock_fields(self):
+        for gender, away, home, date_as_text, neutral, clock, conference, leagues in (
+            ("men", "cal-state-stanislaus", "fresno-pacific", "2027-02-06", False, "6:00 PM ET",
+             None, ("CCAA", "CCAA")),
+            ("women", "university-of-minnesota-crookston", "rockhurst-university", "2026-12-18",
+             True, None, False, ("Northern Sun Intercollegiate Conference", "Great Lakes Valley Conference")),
+        ):
+            with self.subTest(gender=gender):
+                row = next(r for r in ALL_EVIDENCE[gender]["school_upcoming"]
+                           if r["away"] == away and r["home"] == home and r["date"] == date_as_text)
+                teams = {a:dict(id=a, d2_confirmed=True, conference=l) for a,l in zip((away,home),leagues)}
+                result = {}
+                self.assertEqual(apply_reviewed_school_fixtures(result, teams, {"school_upcoming":[row]}, TODAY)["added"], 1)
+                game = result[row["id"]]
+                self.assertIs(game["neutral"], neutral)
+                self.assertIs(game.get("conference_game"), conference)
+                self.assertEqual(game.get("start_time"), clock)
+                self.assertTrue(game["elo_eligible"])
+                if neutral:
+                    self.assertIn("Afook-Chinen Civic Auditorium", game["venue"])
+                    self.assertIn("hiloathletics.com", game["neutral_source_url"])
+                    self.assertIn("Tipoff disputed", game["tipoff_status_note"])
+                    self.assertEqual(game["tournament"], "Big Island Holiday Classic")
+                    wrong = {**row, "neutral_site_source_url": "https://not-a-source.example"}
+                    self.assertEqual(apply_reviewed_school_fixtures({}, teams, {"school_upcoming":[wrong]}, TODAY)["held"],1)
+                else:
+                    self.assertIn("CCAA schedules disagree", game["conference_status_note"])
+
+    def test_caldwell_men_outside_final_and_womens_exhibition_not_rated(self):
+        for g, club, away_score, home_score, exhibition, expected_wins in (
+            ("men", "caldwell",75,72,False,1),("women","caldwell-university",78,76,True,0)
+        ):
+            with self.subTest(gender=g):
+                t = {club:{"id":club,"d2_confirmed":True,"w":0,"l":0}}
+                games = collect(t,{},OUTSIDE,g,TODAY)[1]
+                match = next(x for x in games if x["id"]==f"d2outside-2026-{g}-caldwell-monroe-1202")
+                self.assertEqual((match["away_score"],match["home_score"]),(away_score,home_score))
+                self.assertEqual(match["date"],"2026-12-02")
+                self.assertIs(match["elo_eligible"],False)
+                self.assertIs(match["exhibition"],exhibition)
+                self.assertIn("monroeumustangs.com",match["official_box_url"])
+                publish_overall_records(t,[],games)
+                self.assertEqual(t[club]["w"],0)
+                self.assertEqual(t[club]["overall_w"],expected_wins)
+
+    def test_cedarville_conflicting_tipoff_and_evergreen_remain_unrated(self):
+        ids=["cedarville","central-washington","post"]
+        t={i:{"id":i,"d2_confirmed":True,"w":0,"l":0} for i in ids}
+        outside = {g["id"]:g for g in collect(t,{},OUTSIDE,"men",TODAY)[1]}
+        evergreen = outside["d2outside-2026-men-evergreen-state-central-washington-1212"]
+        cedarville = outside["d2outside-2027-men-miami-middletown-cedarville-0105"]
+        post = outside["d2outside-2027-men-monroe-post-0105"]
+        self.assertTrue(evergreen["exhibition"])
+        self.assertEqual(evergreen["start_time"],"7:00 PM ET")
+        self.assertNotIn("start_time",cedarville)
+        self.assertFalse(post["conference_game"])
+        for r in (evergreen, cedarville, post):
+            self.assertFalse(r["elo_eligible"])
+            self.assertNotIn("retro_mens_pick",r)
