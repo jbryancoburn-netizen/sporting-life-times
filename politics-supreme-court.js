@@ -602,6 +602,15 @@
     const filings = section('Public docket and filings','Petitions, briefs, clerk-posted letters, orders and other public docket entries, as available.');
     filings.id='case-filings';
     const skeleton = el('p','Loading the public docket…','caption'); filings.append(skeleton);
+    const isFilmCase=c.id==='26-426';
+    const film=isFilmCase?el('section','','case-film-feature'):null;
+    const questionTracker=isFilmCase?el('section','','case-film-feature'):null;
+    const precedentMap=isFilmCase?el('section','','case-film-feature'):null;
+    if(film){
+      film.id='case-film-room';questionTracker.id='case-question-tracker';precedentMap.id='case-precedent-map';
+      film.hidden=questionTracker.hidden=precedentMap.hidden=true;
+      recordStrip.append(film,questionTracker,precedentMap);
+    }
     recordStrip.append(hearing);
     const scout=makeCaseScout(c);
     layout.querySelector('.case-column:last-child').append(scout);
@@ -619,7 +628,16 @@
       precedents.id='case-precedents';left.append(precedents);
       precedentLoad=Promise.all([
         json('data/scotus-'+study.key+'-official-decisions.json').catch(()=>null).then(record=>showPrecedents(precedents,record)),
-        json('data/scotus-'+study.key+'-transcript-references.json').catch(()=>null).then(record=>showTranscriptCitations(citations,record))
+        json('data/scotus-'+study.key+'-transcript-references.json').catch(()=>null).then(async record=>{
+          showTranscriptCitations(citations,record);
+          if(!film||record?.docketId!==c.id)return;
+          const [cues,writings]=await Promise.all([
+            json('data/scotus-dvd-audio-cues.json').catch(()=>null),
+            officialDoc(c,'opinion')?json('data/scotus-justice-current-term-2026.json').catch(()=>null):null
+          ]);
+          if(window.SLTCourtFilmRoom?.mount(film,{c,guide,refs:record,cues,writings}))film.hidden=false;
+          if(window.SLTCourtPrecedentMap?.mount(precedentMap,record))precedentMap.hidden=false;
+        })
       ]);
     }
     if (guide?.related?.length) {
@@ -667,15 +685,22 @@
     const jump = el('nav','','case-jumps');
     jump.setAttribute('aria-label','On this case page');
     for (const [key,label] of [
+      ['case-film-room','Film room'], ['case-question-tracker','Question tracker'], ['case-precedent-map','Precedent map'],
       ['case-hearing','Audio & transcript'], ['case-scout','Scout the case'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
-    ]) if (key === 'case-hearing' || layout.querySelector('#'+key)) jump.append(makeLink(label,'#'+key));
+    ]) if (recordStrip.querySelector('#'+key) || layout.querySelector('#'+key)) {
+      const anchor=makeLink(label,'#'+key);
+      if(key==='case-film-room'||key==='case-question-tracker'||key==='case-precedent-map')anchor.hidden=true;
+      jump.append(anchor);
+    }
     const strip = el('div','','case-breadcrumb');
     strip.append(makeLink('← Back to cases this term',deskURL,'back'),el('span','U.S. Supreme Court · '+byId('term-mark').textContent,'breadcrumb-term'));
     caseView.append(strip,head,jump,recordStrip,layout);
 
     await Promise.all([
       precedentLoad,
+      questionTracker?Promise.resolve(window.SLTCourtQuestionTracker?.mount(questionTracker,c))
+        .then(ready=>{if(ready)questionTracker.hidden=false;}).catch(()=>{}):null,
       loadCaseDetail(c).then(x => x.id === c.id && Array.isArray(x.filings) ? x.filings : []).catch(() => [])
         .then(rows => { skeleton.remove(); appendFilings(filings,c,rows); }),
       json(readingURL).catch(() => null).then(source => {
@@ -693,6 +718,9 @@
         if (!count) reading.append(el('p','No verified outside reading is indexed for this case yet.','caption'));
       })
     ]);
+    for(const part of [film,questionTracker,precedentMap]){
+      if(part&&!part.hidden)jump.querySelector('[href="#'+part.id+'"]').hidden=false;
+    }
   }
   async function start() {
     const update = byId('source-update');

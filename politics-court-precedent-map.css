@@ -1,0 +1,43 @@
+/* Scoped to the on-page D.V.D. precedent explorer. */
+.court-pm{--pm-bg:#fdfcf7;--pm-ink:#192b3e;--pm-muted:#536273;--pm-rule:#d5dce0;--pm-wash:#eaf0f4;--pm-active:#174f72;background:var(--pm-bg);color:var(--pm-ink);border:1px solid var(--pm-rule);border-top:3px solid #87602b;min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.court-pm h2,.court-pm h3,.court-pm p{margin:0}
+.court-pm-header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:1rem;background:#15283b;color:#f7f1e5;padding:clamp(1rem,3vw,2rem)}
+.court-pm-kicker{color:#f3cf96;font-weight:760;font-size:.72rem;letter-spacing:.105em;text-transform:uppercase}
+.court-pm-header h2{font:600 clamp(1.8rem,4.5vw,2.8rem)/1.08 var(--serif,Georgia,serif);margin:.2rem 0 .48rem;color:#fffdf8}
+.court-pm-deck{max-width:40ch;font-size:.9rem}
+.court-pm-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.5rem}
+.court-pm-metric{display:flex;flex-direction:column;justify-content:start;align-items:center;text-align:center;padding:.45rem .23rem;border-left:1px solid #546475;font-size:.72rem;line-height:1.2}
+.court-pm-metric strong{display:block;color:#f9dbad;font:650 clamp(1.75rem,4vw,2.5rem)/1.1 var(--serif,Georgia,serif)}
+.court-pm > .court-pm-caption,.court-pm-controls,.court-pm-matrix,.court-pm-exchanges{margin-inline:clamp(.8rem,3vw,1.65rem)}
+.court-pm > .court-pm-caption{margin-top:.75rem}
+.court-pm-caption{color:var(--pm-muted);font-size:.81rem;text-align:left}
+.court-pm-controls{display:grid;grid-template-columns:minmax(0,1.57fr) minmax(0,1fr);gap:.75rem;margin-block:.9rem}
+.court-pm-filter{display:grid;gap:.24rem;color:var(--pm-ink);font-size:.82rem;font-weight:760;min-width:0}
+.court-pm-filter select{width:100%;max-width:100%;min-width:0;border:1px solid #8e9eaa;background:white;color:#233a4f;padding:.38rem .5rem;min-height:2.7rem;border-radius:.3rem;font:500 .91rem/1.2 system-ui,sans-serif;text-overflow:ellipsis}
+.court-pm-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.79rem;font-variant-numeric:tabular-nums}
+.court-pm-table caption{padding-bottom:.36rem}
+.court-pm-table th,.court-pm-table td{padding:.2rem .015rem;text-align:center;border-top:1px solid var(--pm-rule)}
+.court-pm-table th:first-child{width:24%;padding-left:.35rem;text-align:left}
+.court-pm-table thead{background:var(--pm-wash);color:#21394d}
+.court-pm-case-name{font-weight:720}
+.court-pm-dash{color:#5f6d7a;font-size:.7rem}
+.court-pm-cell,.court-pm-chip{border:1px solid #8da0ae;background:#e7eff3;color:#163650;min-height:2.65rem;border-radius:.28rem;font:760 .83rem/1 system-ui,sans-serif;cursor:pointer}
+.court-pm-cell{width:min(100%,2.72rem);min-height:2.55rem}
+.court-pm-cell:hover,.court-pm-chip:hover{border-color:#4b6577;background:#d4e3eb}
+.court-pm-cell-selected,.court-pm-cell-selected:hover,.court-pm-chip[aria-pressed="true"],.court-pm-chip[aria-pressed="true"]:hover{background:var(--pm-active);color:#fff;border-color:var(--pm-active)}
+.court-pm :is(a,button,select,[tabindex]):focus-visible{outline:3px solid #925510;outline-offset:2px}
+.court-pm-exchanges{margin-block:1rem 1.2rem;border:1px solid var(--pm-rule);padding:clamp(.65rem,2vw,1.12rem);background:#f6f8f8;min-width:0}
+.court-pm-active{font:600 clamp(1.1rem,3.3vw,1.48rem)/1.16 var(--serif,Georgia,serif)}
+.court-pm-status{font-size:.8rem;color:var(--pm-muted);padding:.32rem 0}
+.court-pm-relations{display:flex;flex-wrap:wrap;gap:.34rem;margin:.46rem 0 .6rem}
+.court-pm-chip{padding:.42rem .6rem}
+.court-pm-exchange-list a{font-weight:710;color:#174f72;text-decoration:underline;text-underline-offset:.15em}
+.court-pm-opinion{display:inline-block;margin:.12rem 0 .44rem}
+.court-pm-citations{list-style:none;padding:0;margin:0}
+.court-pm .court-pm-exchange{border-top:1px solid var(--pm-rule);padding:.6rem 0;font-size:.86rem}
+.court-pm-exchange strong{margin-right:.5rem}
+.court-pm-topic{color:var(--pm-muted);font-size:.79rem}
+.court-pm-source-links{display:flex;flex-wrap:wrap;gap:.2rem .85rem;line-height:1.55}
+.court-pm-no-match{font-size:.86rem;padding:.35rem 0}
+@media(max-width:48rem){.court-pm-header{grid-template-columns:minmax(0,1fr);gap:.55rem}.court-pm-metrics{max-width:26rem}.court-pm-metric:first-child{border-left:0}.court-pm-table th:first-child{width:23%}}
+@media(max-width:37rem){.court-pm-matrix{display:none}.court-pm-controls{grid-template-columns:minmax(0,1fr);gap:.5rem}.court-pm-deck{font-size:.84rem}}
