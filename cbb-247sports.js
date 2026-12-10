@@ -24,19 +24,19 @@
       if (refreshing) return;
       refreshing = true;
       try {
-        const local = await read('data/cbb-247sports-headlines.json').catch(()=>null);
-        // The separate news collector may commit before the full Pages deployment.
-        // Prefer its authenticated repository snapshot only when it is newer.
-        const upstream = await read('https://raw.githubusercontent.com/jbryancoburn-netizen/sporting-life-times/main/data/cbb-247sports-headlines.json?ts='+Date.now()).catch(()=>null);
-        const next = Array.isArray(upstream?.articles) && Date.parse(upstream.updated_at)>Date.parse(local?.updated_at||0)
-          ? upstream : local;
-        if(!next)throw Error('School news source unavailable');
-        if (Array.isArray(next?.articles) && next.updated_at !== wire?.updated_at) {
-          wire = next;
-          render();
-        }
+        // A verified repository snapshot can be newer than the deployed Pages
+        // artifact. Fetch both concurrently and keep the newer sound snapshot.
+        const [local,upstream] = await Promise.all([
+          read('data/cbb-247sports-headlines.json').catch(()=>null),
+          read('https://raw.githubusercontent.com/jbryancoburn-netizen/sporting-life-times/main/data/cbb-247sports-headlines.json?ts='+Date.now()).catch(()=>null)
+        ]);
+        const candidates=[local,upstream,wire].filter(x=>Array.isArray(x?.articles) &&
+          Number.isFinite(Date.parse(x.updated_at)) && Date.parse(x.updated_at)<=Date.now()+300000);
+        candidates.sort((a,b)=>Date.parse(b.updated_at)-Date.parse(a.updated_at));
+        if(candidates[0])wire=candidates[0];
+        render();
       } catch {
-        if (!wire) render();
+        render();
       } finally {
         refreshing = false;
       }
@@ -63,9 +63,9 @@
       const slug = teamDesk ? teamSlug : schools.value;
       if (teamDesk && !slug) return;
       const school = publishers.get(slug);
-      link.hidden = !school;
-      if (school) link.href = 'https://247sports.com/college/' + slug + '/news/?sport=basketball';
-      else link.removeAttribute('href');
+      link.hidden = false;
+      link.href = 'https://247sports.com' + (school ? '/college/' + slug : '') + '/news/?sport=basketball';
+      link.textContent = school ? 'Open the 247Sports school desk ↗' : 'Open 247Sports basketball ↗';
       headlines.replaceChildren();
       if (!wire) {
         status.textContent = '247Sports headlines are unavailable. The school links remain available.';
@@ -75,6 +75,7 @@
       const stories = wire.articles.filter(article => {
         if (!article.verified_school_origin || !publishers.has(article.slug) || article.gender !== gender || (school && slug !== article.slug) ||
             !publisherURL(article) || !Number.isFinite(Date.parse(article.published_at)) ||
+            Date.parse(article.published_at) - Date.now() > 300000 ||
             Date.now() - Date.parse(article.published_at) > 5 * 86400000) return false;
         if (!school && seen.has(article.slug)) return false;
         seen.add(article.slug);
@@ -82,34 +83,60 @@
       }).slice(0, school ? 8 : 10);
       const edition = gender === 'women' ? 'women’s' : 'men’s';
       const check = school ? wire.checked?.[slug] : null;
-      const lastSuccess = check?.last_success_at || (check?.available ? check.at : null);
+      const publisher = wire.sources?.publisher;
+      const index = wire.sources?.public_index;
+      const directAt = check?.source === 'bing_news' ? null :
+        check?.last_success_at || (check?.available ? check.at : null);
+      const indexAt = check?.last_index_success_at ||
+        (check?.source === 'bing_news' ? check.last_success_at || check.at : null);
       const formatTime = value => value && Number.isFinite(Date.parse(value))
         ? clock.format(new Date(value)) + ' ET' : '';
-      const lastUpdated = formatTime(lastSuccess);
-      const lastAttempt = formatTime(check?.at);
-      if (!school) {
-        const collected = formatTime(wire.updated_at);
-        status.textContent = Date.now() - Date.parse(wire.updated_at) > 60 * 60 * 1000 && collected
-          ? '247Sports collection delayed. Showing last verified headlines from ' + collected + '. Open the publisher for current reporting.'
-          : stories.length ? '' : 'No recent ' + edition + ' basketball headlines from 247Sports.';
-      } else if (stories.length) {
-        status.textContent = !check?.available || Date.now() - Date.parse(lastSuccess) > 60 * 60 * 1000
-          ? 'Showing saved headlines.' + (lastUpdated ? ' Last collected ' + lastUpdated + '.' : '')
-          : '';
-      } else if (check?.available) {
-        status.textContent = 'No recent ' + edition + ' basketball headlines from 247Sports for ' + school + '.';
+      const isRecent = value => Boolean(formatTime(value)) && Date.now() - Date.parse(value) <= 60 * 60 * 1000;
+      const hasIndex = stories.some(x=>x.collection_source === 'bing_news');
+      const latest = stories.map(x=>x.published_at).sort().at(-1);
+      const schoolBlocked = ['publisher browser challenge','HTTP 403','HTTP 429'].includes(check?.direct_failure);
+      const publisherDelayed = publisher
+        ? (['blocked','unavailable'].includes(publisher.status) || (school && !isRecent(directAt)))
+        : !isRecent(school ? directAt : wire.updated_at) || hasIndex;
+      const lines = [];
+      if (publisherDelayed)
+        lines.push(publisher?.status === 'blocked' || schoolBlocked
+          ? 'Direct 247Sports collection is blocked.' : 'Direct 247Sports collection is delayed.');
+      if (hasIndex)
+        lines.push((stories.every(x=>x.collection_source==='bing_news') ? 'These links come' : 'Some links come') +
+          ' from a public news index; it can miss publisher headlines.');
+      if (stories.length) {
+        lines.push('Newest listed headline: ' + formatTime(latest) + '.');
+      } else if (school) {
+        if (check?.available && isRecent(directAt) && !publisherDelayed)
+          lines.push('No recent ' + edition + ' basketball headlines matched on the publisher’s school desk.');
+        else if (check?.index_status === 'no_match' && isRecent(check.index_checked_at))
+          lines.push('No recent ' + edition + ' basketball headline matched in the public index for ' + school + '.');
+        else
+          lines.push('No recently verified ' + edition + ' basketball headline is available here for ' + school + '.');
       } else {
-        status.textContent = check
-          ? 'Couldn’t refresh this school’s headlines.' + (lastAttempt ? ' Last attempt ' + lastAttempt + '.' : '')
-          : 'This school is awaiting its first 247Sports check.';
+        lines.push('No recently verified ' + edition + ' 247Sports headline is available here.');
       }
+      if (school && formatTime(indexAt) && hasIndex)
+        lines.push('Index last matched ' + formatTime(indexAt) + '.');
+      if (school && !stories.length && formatTime(check?.index_attempt_at))
+        lines.push('Last index attempt: ' + formatTime(check.index_attempt_at) + '.');
+      const lastDirect = school ? directAt : publisher?.last_success_at;
+      if (publisherDelayed && formatTime(lastDirect))
+        lines.push('Last direct verification: ' + formatTime(lastDirect) + '.');
+      if (!school && !isRecent(wire.updated_at) && formatTime(wire.updated_at))
+        lines.push('Saved list checked ' + formatTime(wire.updated_at) + '.');
+      if (!school && publisherDelayed && index?.matched_articles && formatTime(index.checked_at))
+        lines.push('Index last checked ' + formatTime(index.checked_at) + '.');
+      if (publisherDelayed || !stories.length) lines.push('Open 247Sports for the latest reporting.');
+      status.textContent = lines.join(' ');
       for (const story of stories) {
         const article = document.createElement('article');
         article.className = 'cbb-news-story';
         const meta = document.createElement('p');
         meta.className = 'cbb-news-eyebrow';
         meta.textContent = story.school + ' · 247Sports · ' + clock.format(new Date(story.published_at)) +
-          ' ET' + (story.vip ? ' · VIP' : '') + (story.collection_source === 'bing_news' ? ' · via Bing News' : '');
+          ' ET' + (story.vip ? ' · VIP' : '') + (story.collection_source === 'bing_news' ? ' · indexed by Bing News' : '');
         const heading = document.createElement('h4');
         const original = document.createElement('a');
         original.href = publisherURL(story);
