@@ -1,0 +1,194 @@
+/* Current-representation layouts for the House's local pages only. */
+body.dpe-profile[data-house-page]{
+  --dpe-bg:#edf3f7;--dpe-panel:#fff;--dpe-ink:#132b40;--dpe-nav:#112940;--dpe-teal:#46d2c7;
+  --dpe-border:#cbd9e3;--dpe-quiet:#50667a;--dpe-wash:#f5f9fc;--dpe-cobalt:#1a5477;--dpe-link:#174b72;
+  --paper:var(--dpe-bg);--ink:var(--dpe-ink);--panel:var(--dpe-panel);--white:var(--dpe-panel);
+  --muted:var(--dpe-quiet);--line:var(--dpe-border);--teal:#146760;
+  --ledger-paper:var(--dpe-bg);--ledger-paper-deep:#f5f9fc;--ledger-ink:var(--dpe-ink);
+  --ledger-muted:var(--dpe-quiet);--ledger-accent:#186d69;--ledger-rule:var(--dpe-border);
+  --ledger-serif:system-ui,-apple-system,"Segoe UI",sans-serif;--ledger-display:Georgia,serif;--ledger-sans:system-ui,sans-serif;
+  margin:0;background:var(--dpe-bg)!important;color:var(--dpe-ink)!important;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+body.dpe-profile[data-house-page] .paper{
+  width:min(100% - 2rem,1250px);max-width:none;padding:1rem 0 1.9rem;margin:0 auto;
+  background:transparent!important;color:var(--dpe-ink)!important;box-shadow:none!important;border:0!important;
+}
+.dpe-profile .paper > *{min-width:0}
+.dpe-profile a{color:var(--dpe-link);text-underline-offset:.2em}
+.dpe-profile :where(a,button,input,select,summary):focus-visible{outline:3px solid #cb7500;outline-offset:3px}
+.dpe-profile [hidden]{display:none!important}
+.dpe-profile [id]{scroll-margin-top:.8rem}
+.dpe-profile .dpe-mastline{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:.3rem .8rem;margin-bottom:.6rem;line-height:1.25;
+}
+.dpe-profile .dpe-brand{font:700 1.44rem/1.14 Georgia,serif;letter-spacing:-.028em;text-decoration:none;color:var(--dpe-ink)}
+.dpe-profile .dpe-brand span{color:#147b73}
+.dpe-profile .dpe-mastline div{display:flex;flex-wrap:wrap;gap:.2rem}
+.dpe-profile .dpe-mastline div a{display:inline-flex;align-items:center;min-height:38px;padding:.3rem .65rem;font-size:.86rem;font-weight:690;text-decoration:none}
+.dpe-profile .dpe-mastline div a:first-child{background:#dbe9f1;border-radius:6px}
+.dpe-profile .dpe-mastline a:hover{text-decoration:underline}
+body.dpe-profile[data-house-page] .mast.dpe-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:block;margin:0;padding:clamp(1rem,4vw,2.6rem)!important;
+  text-align:left;border:1px solid #274a61!important;border-radius:14px;background:linear-gradient(115deg,#112940 12%,#1c485d)!important;
+  color:#f6fbff;
+}
+.dpe-profile .dpe-hero::before{
+  content:"";position:absolute;inset:0 0 0 36%;z-index:-1;opacity:.35;transform:skewY(-9deg);
+  background:repeating-linear-gradient(0deg,transparent 0 19px,#518c94 20px 21px,transparent 22px 38px);
+  mask-image:radial-gradient(ellipse at center,#000 4%,transparent 73%);pointer-events:none;
+}
+.dpe-profile .dpe-hero-art{position:absolute;z-index:-1;inset:6% 3% 5% auto;width:34%;pointer-events:none;opacity:.23}
+.dpe-profile .dpe-hero-art svg{width:100%;height:100%;display:block;overflow:visible}
+.dpe-profile .dpe-hero-art path{fill:#89dcce;stroke:#d9fff6;stroke-width:1}
+body.dpe-profile[data-house-page] .mast.dpe-hero h1{
+  max-width:min(20ch,90%);margin:.22rem 0 .53rem;color:#fff!important;
+  font:700 clamp(2.08rem,5.6vw,4.8rem)/1.01 Georgia,"Times New Roman",serif!important;
+  letter-spacing:-.04em!important;text-wrap:balance;overflow-wrap:anywhere;
+}
+body.dpe-profile[data-house-page] .dpe-kicker,
+body.dpe-profile[data-house-page] :is(.dpe-current,#district-member-records,#state-senate-records) .member-kicker{
+  display:block;margin:0 0 .46rem;color:#176e65;font:750 .73rem/1.4 system-ui,sans-serif;
+  letter-spacing:.105em;text-transform:uppercase;
+}
+body.dpe-profile[data-house-page] .mast.dpe-hero .dpe-kicker{color:#a4ebdf}
+body.dpe-profile[data-house-page] .mast.dpe-hero .dpe-deck{
+  max-width:54ch;margin:.4rem 0 0;color:#e0eef5;
+  font:430 clamp(.96rem,2vw,1.12rem)/1.42 system-ui,sans-serif;text-transform:none;letter-spacing:normal;
+}
+.dpe-profile .dpe-hero-links{margin-top:.56rem}
+.dpe-profile .dpe-hero a{color:#b6f1e7;font-size:.9rem;font-weight:710}
+.dpe-profile .dpe-jumps{
+  position:relative;z-index:15;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.28rem;
+  margin:.6rem 0 .76rem;padding:.3rem;border:1px solid var(--dpe-border);border-radius:9px;background:#f8fbfe;
+}
+.dpe-profile .dpe-jumps >a,.dpe-profile .dpe-jump-more >summary{
+  display:inline-flex;align-items:center;min-height:37px;padding:.33rem .64rem;border-radius:6px;
+  color:#174769;font-size:.89rem;font-weight:690;text-decoration:none;background:transparent;
+}
+.dpe-profile .dpe-jumps >a:first-child{background:#dcefe9;color:#174e48}
+.dpe-profile .dpe-jumps >a:hover,.dpe-profile .dpe-jump-more >summary:hover{background:#e7f0f6}
+.dpe-profile .dpe-jump-more{position:relative;margin:0;border:0;background:none}
+.dpe-profile .dpe-jump-more summary{cursor:pointer;list-style:none}
+.dpe-profile .dpe-jump-more summary::-webkit-details-marker,.dpe-profile .dpe-archive summary::-webkit-details-marker{display:none}
+.dpe-profile .dpe-jump-more summary::after{content:"+";margin-left:.42rem}
+.dpe-profile .dpe-jump-more[open] summary::after{content:"−"}
+.dpe-profile .dpe-jump-more >div{
+  position:absolute;top:100%;right:0;max-width:calc(100vw - 3rem);min-width:15rem;
+  border:1px solid #a7c2d2;padding:.28rem;border-radius:8px;background:#fff;box-shadow:0 9px 21px #11294023;
+}
+.dpe-profile .dpe-jump-more >div a{display:block;padding:.32rem .46rem;font-weight:600}
+.dpe-profile .dpe-representation{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:.7rem;align-items:start}
+body.dpe-profile[data-house-page] :is(.dpe-current,#district-member-records,#state-senate-records){
+  display:block;box-sizing:border-box;padding:clamp(.75rem,2.3vw,1.12rem);
+  min-width:0;margin:0 0 .8rem;scroll-margin-top:1rem;border:1px solid var(--dpe-border);
+  border-radius:12px;border-top:4px solid #279d92;background:var(--dpe-panel);box-shadow:none;color:var(--dpe-ink);
+}
+body.dpe-profile[data-house-page] #state-senate-records{border-top-color:#4082ad}
+.dpe-profile :is(.dpe-current,#district-member-records,#state-senate-records) h2{
+  margin:0 0 .38rem;color:var(--dpe-ink);font:700 clamp(1.3rem,3vw,1.84rem)/1.12 Georgia,serif;
+  letter-spacing:-.026em;
+}
+.dpe-profile #district-member-records .member-embed-copy{margin:.15rem 0 .5rem;font-size:.99rem}
+.dpe-profile #district-member-records .member-person{font-weight:780;font-size:1.16rem}
+.dpe-profile #district-member-records small,.dpe-profile #state-senate-records small,.dpe-profile .dpe-current-source{
+  display:block;margin:.5rem 0 0;font-size:.77rem;color:#4f687a;
+}
+.dpe-profile :is(.dpe-current,#district-member-records,#state-senate-records) .member-actions{display:flex;flex-wrap:wrap;margin:.28rem 0 .15rem;gap:.4rem}
+.dpe-profile .dpe-btn,body.dpe-profile[data-house-page] #view-content [data-member-record-embed] a.member-button{
+  display:inline-flex;align-items:center;min-height:39px;padding:.31rem .64rem;color:#fff;background:#1d5d69;border:1px solid #1d5d69;border-radius:7px;
+  font:680 .87rem/1.3 system-ui,sans-serif;text-decoration:none;
+}
+.dpe-profile .dpe-btn:hover,body.dpe-profile[data-house-page] #view-content [data-member-record-embed] a.member-button:hover{background:#163f57;text-decoration:underline}
+.dpe-profile .dpe-seat-summary{display:flex;flex-wrap:wrap;gap:.3rem .43rem;align-items:center;margin:.22rem 0 .48rem}
+.dpe-profile .dpe-party{display:inline-flex;align-items:center;background:#e8eef5;color:#38576c;border:1px solid #d3e2e9;border-radius:999px;padding:.05rem .37rem;font-size:.7rem;font-weight:700;line-height:1.4}
+.dpe-profile .dpe-p-d{background:#e7f3fe;color:#21517c;border-color:#c6dff1}
+.dpe-profile .dpe-p-r{background:#fdf0ef;color:#873d36;border-color:#efcac6}
+.dpe-profile .dpe-p-i{background:#eaf7f0;color:#275b47;border-color:#c0e1d4}
+.dpe-profile .dpe-p-vacant{background:#fff3dc;color:#6c4604;border-color:#e9d4a5}
+.dpe-profile .dpe-roster{list-style:none;padding:0;margin:.45rem 0 .65rem}
+.dpe-profile .dpe-roster-row{
+  display:grid;grid-template-columns:3.5rem minmax(0,1fr) max-content;align-items:center;gap:.38rem;
+  border-top:1px solid #e0eaf1;padding:.3rem 0;
+}
+.dpe-profile .dpe-seat{font-weight:770;font-size:.79rem}
+.dpe-profile .dpe-person{line-height:1.16;font-weight:680;overflow-wrap:anywhere}
+.dpe-profile .dpe-seat-disclosure{border:0;background:none;margin:.25rem 0 .45rem}
+.dpe-profile .dpe-seat-disclosure summary{padding:.2rem 0;font-weight:700;color:var(--dpe-link);cursor:pointer}
+body.dpe-profile[data-house-page] #view-content :is(#district-overview,#district-geography,#district-on-air,.district-lower-edition,.race-wire){
+  margin:0 0 .85rem!important;border:1px solid var(--dpe-border)!important;border-radius:12px;
+  padding:clamp(.7rem,2.4vw,1.2rem)!important;background:var(--dpe-panel)!important;box-shadow:none!important;
+}
+body.dpe-profile[data-house-page] #view-content :is(.district-overview-head,.district-lower-heading,.onair-header,.race-wire-heading,.section-heading){
+  border-color:var(--dpe-border)!important;
+}
+body.dpe-profile[data-house-page] #view-content :is(.district-overview-intro,.dossier-map-panel,.dossier-people,.district-overview-bottom,.onair-column,.map-base-legend,.dossier-local,.dossier-history){
+  background:var(--dpe-wash)!important;border-color:var(--dpe-border)!important;border-radius:8px;box-shadow:none!important;
+}
+body.dpe-profile[data-house-page] #view-content :is(.district-overview h2,.district-lower-heading h2,.dossier-edition-head h2,.onair-header h2,.section-heading h3,.race-wire-heading h2){
+  color:var(--dpe-ink)!important;font-family:Georgia,serif!important;font-weight:700!important;letter-spacing:-.025em!important;
+}
+body.dpe-profile[data-house-page] .district-lower-edition{
+  --press-ink:var(--dpe-ink);--press-line:var(--dpe-border);--press-muted:var(--dpe-quiet);--press-paper:#f7fafe;
+  font:inherit!important;
+}
+body.dpe-profile[data-house-page] #district-local-orientation{
+  margin:.7rem 0 .85rem;padding:clamp(.75rem,2.6vw,1.4rem);
+  border:1px solid var(--dpe-border)!important;border-radius:11px;background:#f9fbfd!important;color:var(--dpe-ink)!important
+}
+body.dpe-profile[data-house-page] #district-local-orientation .orientation-heading{text-align:left;margin-left:0}
+body.dpe-profile[data-house-page] #district-local-orientation :is(.orientation-kicker,.orientation-map-link){color:#186d69}
+body.dpe-profile[data-house-page] #district-local-orientation :is(.orientation-heading h2,.orientation-national-edition>h2){font-family:Georgia,serif!important;color:var(--dpe-ink)}
+body.dpe-profile[data-house-page] #district-local-orientation :is(.orientation-columns,.orientation-places,.orientation-source,.orientation-facts article+article){border-color:var(--dpe-border)}
+body.dpe-profile[data-house-page] .district-lower-heading{border-top:0!important;border-bottom:1px solid var(--dpe-border)!important}
+body.dpe-profile[data-house-page] .district-lower-heading span{color:#186d69!important}
+body.dpe-profile[data-house-page] .district-lower-edition :is(.desk-frame,.dossier-edition-head){
+  padding:.62rem .75rem;background:#e7f3f6!important;color:var(--dpe-ink)!important;border-color:#c8dce4!important;border-radius:8px;
+}
+body.dpe-profile[data-house-page] .district-lower-edition :is(.desk-frame,.dossier-edition-head) :is(h2,span,p){
+  color:var(--dpe-ink)!important
+}
+body.dpe-profile[data-house-page] .district-lower-edition .desk-switcher button[aria-pressed="true"]{
+  background:#155366!important;color:#fff!important
+}
+body.dpe-profile[data-house-page] #view-content .dpe-archive{
+  min-width:0;padding:0;margin:.7rem 0 .85rem;border:1px solid #d6cbb6;border-radius:10px;
+  background:#fcf9f0;color:var(--dpe-ink);
+}
+body.dpe-profile[data-house-page] .dpe-archive >summary{
+  display:flex;justify-content:space-between;align-items:center;gap:.55rem;list-style:none;
+  cursor:pointer;padding:.79rem clamp(.65rem,2vw,.95rem);min-height:56px;
+}
+body.dpe-profile[data-house-page] .dpe-archive >summary >span:first-child{display:grid;gap:.16rem}
+.dpe-profile .dpe-archive summary small{font:765 .7rem/1.3 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7b5323}
+.dpe-profile .dpe-archive summary strong{font:700 clamp(1.17rem,2.5vw,1.5rem)/1.15 Georgia,serif}
+.dpe-profile .dpe-archive-hint,.dpe-profile .dpe-archive-vintage{font-size:.83rem;color:#52667a}
+.dpe-profile .dpe-archive-icon{font-size:1.5rem;line-height:1;text-align:center;background:#f5edde;border-radius:50%;width:26px;height:26px;color:#755326;flex:0 0 auto}
+.dpe-profile .dpe-archive[open] .dpe-archive-icon{transform:rotate(45deg)}
+.dpe-profile .dpe-archive-body{padding:.22rem clamp(.65rem,2vw,.95rem) .62rem;border-top:1px solid #e4dac7;min-width:0}
+.dpe-profile .dpe-archive-body >*{min-width:0;max-width:100%;}
+body.dpe-profile[data-house-page] .dpe-archive-body #house-returns{
+  margin:.65rem 0;border-radius:8px;background:#fff;border:1px solid #d4dee6!important;box-shadow:none
+}
+.dpe-profile #district-geography .geo-district-map,.dpe-profile #dossier-map{min-width:0;max-width:100%}
+.dpe-profile .paper footer{border-color:var(--dpe-border)!important;color:var(--dpe-quiet)}
+@media(max-width:720px){
+ body.dpe-profile[data-house-page] .paper{width:calc(100% - 1rem);padding:.65rem 0 1.4rem}
+ .dpe-profile .dpe-mastline >div{width:100%;gap:.1rem}
+ .dpe-profile .dpe-mastline div a{font-size:.8rem;min-height:34px;padding:.27rem .45rem}
+ .dpe-profile .dpe-hero-art{width:45%;right:0;opacity:.18}
+ .dpe-profile .dpe-representation{grid-template-columns:1fr;gap:0}
+ .dpe-profile .dpe-jumps >a,.dpe-profile .dpe-jump-more >summary{padding:.22rem .4rem;font-size:.78rem}
+ .dpe-profile .dpe-jump-more >div{position:relative}
+ body.dpe-profile[data-house-page] #view-content :is(.dossier-place-grid,.district-overview-head){grid-template-columns:minmax(0,1fr)!important}
+ body.dpe-profile[data-house-page] #view-content .desk-switcher{display:flex;flex-wrap:wrap}
+ body.dpe-profile[data-house-page] #view-content .desk-switcher button{flex:1 1 auto;font-size:.68rem!important;min-width:0}
+}
+@media(max-width:374px){
+ body.dpe-profile[data-house-page] .mast.dpe-hero{padding:.9rem!important}
+ body.dpe-profile[data-house-page] .mast.dpe-hero h1{font-size:2rem!important;max-width:100%}
+ .dpe-profile .dpe-roster-row{grid-template-columns:3rem minmax(0,1fr) max-content;font-size:.87rem}
+}
+@media(prefers-reduced-motion:reduce){html:has(body.dpe-profile){scroll-behavior:auto}}

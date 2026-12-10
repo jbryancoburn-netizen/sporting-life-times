@@ -77,6 +77,14 @@
       || (seatNumber(a)-seatNumber(b)) || compareName(a,b);
   }
 
+  function markChamber(chamber) {
+    if(surface.dataset.memberRecordEmbed)return;
+    const nav=document.querySelector(".pol-mast nav");
+    if(!nav)return;
+    nav.querySelectorAll('a[aria-current="page"]').forEach(a=>a.removeAttribute("aria-current"));
+    const href=chamber==="senate" ? 'politics-members.html?chamber=senate' : chamber==="house" ? 'politics-house.html' : "";
+    if(href)nav.querySelector('a[href="'+href+'"]')?.setAttribute("aria-current","page");
+  }
   function index(d) {
     const people = Object.values(d.members).filter(validPerson);
     const houses = people.filter(p=>p.chamber==="house");
@@ -85,6 +93,7 @@
     const vacancies = Object.values(d.house_offices).filter(o=>!o.member);
     const chamber = ["house","senate"].includes(params.get("chamber")) ? params.get("chamber") : "";
     const state = Object.hasOwn(d.states,params.get("state")) ? params.get("state") : "";
+    markChamber(chamber);
     const requestedSort = params.get("sort");
     const chosenSort = chamber === "senate" ? "last-name" :
       ["last-name","district"].includes(requestedSort) ? requestedSort :
@@ -138,6 +147,7 @@
     }
     function change() {
       limit=48;
+      markChamber(chambers.value);
       sort.querySelector('option[value="district"]').disabled = chambers.value === "senate";
       if (chambers.value === "senate") sort.value = "last-name";
       const target = memberIndex(chambers.value,states.value,sort.value);
@@ -153,6 +163,7 @@
   }
 
   function profile(d,m) {
+    markChamber(m.chamber);
     const chamberName = fmtChamber(m.chamber);
     const rollArchive = m.chamber === "house" ? "https://clerk.house.gov/evslegacy/" + d.vote_year + "/index.asp" :
         `https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_${d.congress}_${d.session}.htm`;
