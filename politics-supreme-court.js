@@ -20,7 +20,7 @@
   };
   const documentNames = {
     questions: 'Questions presented', audio: 'Argument recording', transcript: 'Argument transcript',
-    audio_mp3: 'Download audio (MP3)', opinion: 'Merits opinion', order: 'Court order', clarification: 'Clarification, concurrence and dissent', calendar: 'Argument calendar', live_audio: 'Court live audio'
+    audio_mp3: 'Download audio (MP3)', opinion: 'Full opinion', order_opinion: 'Opinion relating to an order', order: 'Court order', clarification: 'Clarification, concurrence and dissent', calendar: 'Argument calendar', live_audio: 'Court live audio'
   };
   const dateFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   const stampFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
@@ -48,8 +48,10 @@
       else if(c.status==='Argued')pending='A merits decision isn’t indexed yet and does not count against this grade.';
       else if(/dismissed/i.test(c.status||''))pending='Dismissed before argument. Argument materials and a merits opinion are not counted.';
       else if(c.status==='Argument scheduled'||!c.argument_date)pending='Argument materials and a merits decision don’t count before they are due.';
+    }else if(c.kind==='certiorari'){
+      steps.push(['Opinion relating to the order',officialDoc(c,'order_opinion')]);
     }else{
-      const order=officialDoc(c,'order')||officialDoc(c,'clarification');
+      const order=officialDoc(c,'order')||officialDoc(c,'clarification')||officialDoc(c,'opinion');
       if(order||/granted|denied|dismissed|disposed|resolved/i.test(c.status||''))steps.push(['Linked Court order',order]);
       else pending='A pending emergency application is not a merits ruling.';
     }
@@ -80,20 +82,30 @@
   }
   function sortCases(cases, today) {
     function bucket(c) {
-      if (c.kind === 'emergency') return 3;
+      if (c.kind !== 'merits') return 3;
       if (!c.argument_date) return 2;
       return c.argument_date >= today ? 0 : 1;
     }
     return [...cases].sort((a,b) => {
       const b1 = bucket(a), b2 = bucket(b);
       if (b1 !== b2) return b1 - b2;
-      const left = a.argument_date || a.granted_date || a.updated_date || '';
-      const right = b.argument_date || b.granted_date || b.updated_date || '';
+      const left = a.argument_date || a.opinion_date || a.granted_date || a.updated_date || '';
+      const right = b.argument_date || b.opinion_date || b.granted_date || b.updated_date || '';
       return (b1 === 0 ? left.localeCompare(right) : right.localeCompare(left)) || a.title.localeCompare(b.title);
     });
   }
+  const sourceClassLabels = {
+    'merits-opinion':'Merits opinion', 'order-writing':'Opinion relating to an order',
+    'court-order':'Court order', 'transcript':'Argument transcript', 'audio':'Argument audio',
+    'question':'Questions presented', 'brief':'Brief', 'petition':'Petition or application',
+    'record':'Record or appendix', 'filing':'Other docket filing'
+  };
+  const documentKeys = {
+    questions:'question', audio:'audio', audio_mp3:'audio', transcript:'transcript',
+    order:'court-order', clarification:'court-order'
+  };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ID, safeURL, readDate, matches, sortCases, officialDoc, recordScout };
+    module.exports = { ID, safeURL, readDate, matches, sortCases, officialDoc, recordScout, filingKind, filingDocs, caseDocs, certCase };
     return;
   }
   const el = (name, value, cls) => {
@@ -111,7 +123,7 @@
     }
     return a;
   };
-  const badge = kind => el('span', kind === 'emergency' ? 'Emergency' : 'Merits', 'badge' + (kind === 'emergency' ? ' emergency' : ''));
+  const badge = kind => el('span', kind === 'emergency' ? 'Emergency' : kind === 'certiorari' ? 'Certiorari order' : 'Merits', 'badge' + (kind !== 'merits' ? ' '+kind : ''));
   function dateEl(date) {
     const dateText = readDate(date);
     const node = el('time', dateText);
@@ -127,18 +139,162 @@
     const bytes=Uint8Array.from(atob(data.payload),c=>c.charCodeAt(0));
     return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
   }
-  async function loadCaseDetail(c){
-    if(!ID.test(c.id||''))return {filings:[]};
-    if(/^data\/scotus-term-packs\/2026-[0-7]\.json$/.test(c.detail_pack??'')){
-      const bundle=await json(c.detail_pack);
-      if(bundle.term!==2026||bundle.cases?.[c.id]?.id!==c.id)throw Error('Mismatched docket pack');
-      return bundle.cases[c.id];
+
+  function createDetailLoader() {
+    const packs = new Map();
+    return async c => {
+      if(!ID.test(c.id||''))return {id:c.id,filings:[]};
+      if(/^data\/scotus-term-packs\/2026-[0-7]\.json$/.test(c.detail_pack??'')){
+        if(!packs.has(c.detail_pack))packs.set(c.detail_pack,json(c.detail_pack));
+        const bundle=await packs.get(c.detail_pack);
+        if(bundle.term!==2026||bundle.cases?.[c.id]?.id!==c.id)throw Error('Mismatched docket pack');
+        return bundle.cases[c.id];
+      }
+      if(c.detail_path)return json('data/scotus-cases/'+c.id+'.json');
+      return {id:c.id,filings:c.filings??[]};
+    };
+  }
+  const loadCaseDetail = createDetailLoader();
+
+  function filingKind(item) {
+    const title = simplify(item.title);
+    if (/\bproof of service\b|\bcertificate\b/.test(title)) return 'filing';
+    if (/\bbrief\b/.test(title)) return 'brief';
+    if (/\bappendix\b|\bjoint record\b/.test(title)) return 'record';
+    if (/^(petition|application)\b.*\b(filed|submitted)\b/.test(title)) return 'petition';
+    if (/^(order|judgment|mandate)\b/.test(title)) return 'court-order';
+    return 'filing';
+  }
+  function filingDocs(c, filings) {
+    return filings.flatMap(row => (row.links ?? []).map(link => {
+      const url = safeURL(link,true);
+      const name = link?.title;
+      if (!url || !name || !row.title) return null;
+      const kind = /^(?:appendix|joint appendix)\b/i.test(name) ? 'record'
+        : /\b(?:certificate|proof of service)\b/i.test(name) ? 'filing' : filingKind(row);
+      return { id:c.id, caseTitle:c.title, docketKind:c.kind, date:row.date, kind, title:row.title, name, url };
+    }).filter(Boolean));
+  }
+  function caseDocs(c) {
+    const docs = [];
+    for (const [key,value] of Object.entries(c.links ?? {})) {
+      const kind = key === 'opinion' ? c.kind === 'merits' ? 'merits-opinion' : 'order-writing'
+        : key === 'order_opinion' ? 'order-writing' : documentKeys[key];
+      if (!kind) continue;
+      for (const link of Array.isArray(value) ? value : [value]) {
+        const url = safeURL(link,true);
+        if (!url) continue;
+        const name = link?.title || documentNames[key] || sourceClassLabels[kind];
+        const date = key === 'opinion' || key === 'order_opinion' ? c.opinion_date
+          : ['audio','audio_mp3','transcript'].includes(key) ? c.argument_date : null;
+        docs.push({id:c.id,caseTitle:c.title,docketKind:c.kind,date,kind,title:name,url});
+      }
     }
-    if(c.detail_path)return json('data/scotus-cases/'+c.id+'.json');
-    return {id:c.id,filings:c.filings??[]};
+    return docs;
+  }
+  function certCase(record, pack) {
+    const id=record?.docketId;
+    if (!ID.test(id || '') || record.classification !== 'certiorari-order' ||
+      !record.title || !safeURL(record.docketUrl,true) || !safeURL(record.opinionUrl,true)) return null;
+    const detail = pack?.cases?.[id];
+    const linked = {
+      order_opinion:{url:record.opinionUrl,title:'Full opinion relating to the order (PDF)'}
+    };
+    if(safeURL(record.revisionComparisonUrl,true)) linked.order_opinion = [
+      linked.order_opinion,{url:record.revisionComparisonUrl,title:'Official revision comparison (PDF)'}
+    ];
+    return {
+      id,title:record.title,kind:'certiorari',status:record.outcome || 'Order issued',docket_url:record.docketUrl,
+      opinion_date:record.date, links:linked,
+      ...(detail?.id===id && Array.isArray(detail.filings) ? {filings:detail.filings,filing_count:detail.filings.length} : {})
+    };
+  }
+  function selectLabel(title, options, cls) {
+    const label = el('label',title,cls);
+    const select = el('select');
+    for (const [value,text] of options) {
+      const option=el('option',text);option.value=value;select.append(option);
+    }
+    label.append(select);
+    return [label,select];
+  }
+  function mountDocumentLibrary(cases, detailLoader) {
+    const panel=byId('court-document-library');
+    if(!panel)return;
+    const body=el('div','','document-library-body');
+    const controls=el('div','','filters document-library-filters');
+    const searchTitle=el('label','Find an official document','search');
+    const input=el('input');input.type='search';
+    input.placeholder='Case name, docket number, or filing title';
+    input.autocomplete='off';searchTitle.append(input);
+    const [typeLabel,type]=selectLabel('Source type',[['','All source types'],...Object.entries(sourceClassLabels)]);
+    const [kindLabel,kind]=selectLabel('Docket type',[['','All tracked dockets'],['merits','Merits cases'],['emergency','Emergency applications'],['certiorari','Certiorari orders']]);
+    controls.append(searchTitle,typeLabel,kindLabel);
+    const stats=el('p','Loading the official document index…','caption');stats.setAttribute('role','status');
+    const results=el('ul','','document-library-results');
+    results.setAttribute('aria-label','Matching official records');
+    const more=el('button','Show 18 more documents','button');more.type='button';more.hidden=true;
+    body.append(el('p','Search the titles of original materials linked in the casefiles, not the text inside the files. This index covers the tracked casefiles, not the entire Court docket.','caption'),controls,stats,results,more);
+    panel.append(body);
+    let started=false, loading=true, docs=[], missing=0, limit=18, total=0;
+    function index(list) {
+      const unique=new Map();
+      for (const d of list) {
+        const key=d.id+'|'+d.url;
+        if(!unique.has(key))unique.set(key,{...d,search:simplify([d.id,d.caseTitle,d.title,d.name,sourceClassLabels[d.kind]].join(' '))});
+      }
+      docs=[...unique.values()].sort((a,b)=>String(b.date??'').localeCompare(String(a.date??''))||a.title.localeCompare(b.title));
+      total=docs.length;render();
+    }
+    function render() {
+      const words=simplify(input.value).split(' ').filter(Boolean);
+      const matches=docs.filter(d=>(!type.value||d.kind===type.value)&&(!kind.value||d.docketKind===kind.value)&&words.every(w=>d.search.includes(w)));
+      stats.textContent=String(matches.length)+' of '+total+' indexed official links'
+        +(loading?' · Loading additional docket filings…':'')
+        +(missing ? ' · '+missing+(missing===1?' docket could':' dockets could')+' not load; official source links remain available.' : '');
+      results.replaceChildren();
+      for(const d of matches.slice(0,limit)) {
+        const item=el('li');item.dataset.sourceKind=d.kind;
+        item.append(el('small',[sourceClassLabels[d.kind],readDate(d.date)].filter(Boolean).join(' · '),'document-source-kind'),
+          el('span',d.title,'record-title'));
+        const actions=el('div','','filing-links');
+        actions.append(makeLink(d.name ? 'Open original: '+d.name+' ↗' : 'Open official source ↗',d.url),
+          makeLink(d.caseTitle+' · No. '+d.id,casePath(d.id)+(d.name?'#case-filings':'#case-hearing')));
+        item.append(actions);results.append(item);
+      }
+      if(!matches.length) results.append(el('li',loading?'Checking the remaining dockets…':'No indexed links match. Try another title or source type.'));
+      more.hidden=matches.length<=limit;
+    }
+    function refilter(){limit=18;render();}
+    input.addEventListener('input',refilter);
+    type.addEventListener('change',refilter);
+    kind.addEventListener('change',refilter);
+    more.addEventListener('click',()=>{limit+=18;render();});
+    async function load() {
+      if(started)return;started=true;
+      const headDocs=cases.flatMap(caseDocs);
+      index(headDocs);
+      const parts=await Promise.allSettled(cases.map(async c=>{
+        const detail=await detailLoader(c);
+        if(detail?.id!==c.id||!Array.isArray(detail.filings))throw Error('Docket index not available');
+        return filingDocs(c,detail.filings);
+      }));
+      missing=parts.filter(p=>p.status==='rejected').length;
+      loading=false;
+      // Prefer explicitly typed originals over a duplicate link found on a docket row.
+      index([...headDocs,...parts.flatMap(p=>p.status==='fulfilled'?p.value:[])]);
+    }
+    function openLibrary(){
+      load().catch(()=>{stats.textContent='Some docket records did not load. The Court’s original links remain available.';});
+    }
+    index(cases.flatMap(caseDocs));
+    panel.querySelector('summary')?.addEventListener('click',openLibrary);
+    panel.addEventListener('toggle',()=>{if(panel.open)openLibrary();});
+    if(location.hash==='#court-document-library'){panel.open=true;openLibrary();panel.scrollIntoView({block:'start'});}
   }
   function casePath(id) { return deskURL + '?case=' + encodeURIComponent(id); }
   function showList(data, cases, guides) {
+    mountDocumentLibrary(cases,loadCaseDetail);
     const leadCase = cases.find(c => c.id === guides?.featured);
     if (leadCase) {
       const lead = el('aside','','feature-call');
@@ -161,7 +317,8 @@
       ['merits',cases.filter(c=>c.kind==='merits').length,'Merits cases tracked'],
       ['emergency',cases.filter(c=>c.kind==='emergency').length,'Emergency applications tracked'],
       ['argument',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'transcript')).length,'Casefiles with transcripts'],
-      ['opinion',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'opinion')).length,'Merits opinions linked']
+      ['opinion',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'opinion')).length,'Merits opinions linked'],
+      ['certiorari',cases.filter(c=>c.kind==='certiorari').length,'Certiorari writings']
     ]){
       const stat=el('div','','term-stat stat-'+type);
       stat.append(el('strong',String(value)),el('span',label));stats.append(stat);
@@ -174,7 +331,7 @@
     values.forEach(value => { const option = el('option', value); option.value = value; session.append(option); });
     const params = new URLSearchParams(location.search);
     if (params.has('q')) search.value = params.get('q').slice(0,120);
-    if (params.get('view') === 'emergency') kind.value = 'emergency';
+    if (['emergency','certiorari'].includes(params.get('view'))) kind.value = params.get('view');
     function render() {
       const filtered = sortCases(cases.filter(c => matches(c, {query: search.value, kind: kind.value, session: session.value})), etToday());
       byId('match-count').textContent = filtered.length + ' of ' + cases.length + ' tracked cases';
@@ -187,15 +344,17 @@
         cardTop.append(badge(c.kind),el('small','No. '+c.id,'case-card-docket'));
         const detail = el('span', '', 'details');
         detail.append(el('strong',c.title));
-        const date=readDate(c.argument_date);
+        const displayDate=c.argument_date||c.opinion_date;
+        const date=readDate(displayDate);
         const status=el('span','','case-card-status');
         status.append(el('span',c.status||'Status not listed','row-status'));
-        if(date)status.append(dateEl(c.argument_date));
+        if(date)status.append(dateEl(displayDate));
         const facts = el('span','','case-card-facts');
         if(Number.isInteger(c.filing_count))facts.append(el('span',c.filing_count+' docket entries'));
         if(officialDoc(c,'transcript'))facts.append(el('span','Transcript'));
         if(c.kind==='merits'&&officialDoc(c,'opinion'))facts.append(el('span','Opinion'));
         if(c.kind==='emergency'&&officialDoc(c,'order'))facts.append(el('span','Court order'));
+        if(c.kind==='certiorari'&&officialDoc(c,'order_opinion'))facts.append(el('span','Full separate writing'));
         const footer=el('span','','case-card-footer');
         footer.append(el('span','Open casefile'),el('span','→','row-arrow'));
         footer.setAttribute('aria-hidden','true');
@@ -205,13 +364,14 @@
       if (!filtered.length) list.append(el('p','No cases match. Try another name or clear a filter.','notice'));
     }
     search.addEventListener('input',render);
-    kind.addEventListener('change', () => { if (kind.value === 'emergency') session.value = ''; render(); });
+    kind.addEventListener('change', () => { if (['emergency','certiorari'].includes(kind.value)) session.value = ''; render(); });
     session.addEventListener('change',render);
     const scope = byId('scope');
     const coverage = data.coverage ?? {};
     scope.textContent = [
       typeof coverage.merits === 'string' ? coverage.merits : 'Merits cases are drawn from the Court’s published term materials.',
-      typeof coverage.emergency === 'string' ? coverage.emergency : 'The emergency view lists tracked applications, not every emergency or administrative filing.'
+      typeof coverage.emergency === 'string' ? coverage.emergency : 'The emergency view lists tracked applications, not every emergency or administrative filing.',
+      'The certiorari view lists denials with separate writings indexed in the Court’s opinions relating to orders archive, not every denial.'
     ].join(' ');
     scope.hidden = false;
     render();
@@ -311,12 +471,33 @@
     }
     if (official) box.append(makeLink('Open the full official docket ↗',official,'button'));
     if (!sorted.length) { box.append(el('p','No filing rows were loaded here. Use the official docket for the current record.','notice')); return; }
-    box.append(el('h3','Latest public docket entries'),buildList(sorted.slice(0,10)));
-    if (sorted.length > 10) {
-      const more = el('details');
-      more.append(el('summary','Show ' + (sorted.length - 10) + ' more public docket entries'),buildList(sorted.slice(10)));
-      box.append(more);
+    const controls=el('div','','filing-tools');
+    const searchLabel=el('label','Find in this docket');
+    const search=el('input');search.type='search';search.placeholder='Filing title or document label';searchLabel.append(search);
+    const docOnlyLabel=el('label','','filing-doc-switch');
+    const docOnly=el('input');docOnly.type='checkbox';docOnlyLabel.append(docOnly,el('span','Only entries with documents'));
+    controls.append(searchLabel,docOnlyLabel);
+    const list=el('div');
+    const status=el('p','','caption');status.setAttribute('role','status');
+    box.append(controls,status,list);
+    function draw() {
+      const words=simplify(search.value).split(' ').filter(Boolean);
+      const rows=sorted.filter(row=>{
+        const officialLinks=(row.links??[]).filter(link=>safeURL(link,true));
+        return (!docOnly.checked||officialLinks.length>0)
+          && (!words.length||words.every(word=>simplify([row.title,...officialLinks.map(link=>link.title)].join(' ')).includes(word)));
+      });
+      status.textContent=rows.length+' of '+sorted.length+' indexed docket entries';
+      list.replaceChildren();
+      if(!rows.length){list.append(el('p','No indexed docket entries match.','notice'));return;}
+      list.append(el('h3',words.length||docOnly.checked?'Matching docket entries':'Latest public docket entries'),buildList(rows.slice(0,10)));
+      if(rows.length>10) {
+        const more=el('details');
+        more.append(el('summary','Show '+(rows.length-10)+' more public docket entries'),buildList(rows.slice(10)));
+        list.append(more);
+      }
     }
+    search.addEventListener('input',draw);docOnly.addEventListener('change',draw);draw();
   }
   function courtRecordURL(source) {
     const url=safeURL(source);
@@ -555,13 +736,13 @@
     caseView.hidden = false;
     document.body.classList.add('is-detail');
     const head = el('header','','case-head');
-    const caseKind = el('p',c.kind === 'emergency' ? 'Emergency docket' : 'Merits docket','kicker');
+    const caseKind = el('p',c.kind === 'emergency' ? 'Emergency docket' : c.kind === 'certiorari' ? 'Certiorari order' : 'Merits docket','kicker');
     head.append(caseKind);
     head.dataset.kind=c.kind;
     const title = el('h1',c.title); title.id='case-title';
     head.append(title);
     document.title = c.title + ' | Supreme Court Desk';
-    const meta = ['No. ' + c.id,c.status,readDate(c.argument_date),guide?.argument_reported_time || (c.argument_time ? 'Court convenes ' + c.argument_time : ''),c.session].filter(Boolean);
+    const meta = ['No. ' + c.id,c.status,readDate(c.argument_date || c.opinion_date),guide?.argument_reported_time || (c.argument_time ? 'Court convenes ' + c.argument_time : ''),c.session].filter(Boolean);
     head.append(el('p',meta.join(' · '),'meta'));
     if (aliases(c).filter(a => a !== c.title).length) head.append(el('p','Also listed as: ' + aliases(c).filter(a => a !== c.title).join('; '),'caption'));
     const actions = el('div','','actions');
@@ -574,12 +755,12 @@
       if (url) actions.append(makeLink(link.title + ' ↗',url,'button'));
     }
     head.append(actions);
-    if (guide?.summary) head.append(el('p',guide.summary,'case-deck'));
     const layout = el('div','','case-layout');
     const recordStrip = el('div','','case-record-strip');
     const left = el('div','','case-column'), right = el('div','','case-column');
     layout.append(left,right);
-    const hearing = section(c.kind === 'emergency' ? 'Orders and case status' : 'Oral argument and decision',
+    const hearing = section(c.kind === 'certiorari' ? 'Orders and separate writings' : c.kind === 'emergency' ? 'Orders and case status' : 'Oral argument and decision',
+      c.kind === 'certiorari' ? 'An opinion accompanying a denial of review is not a merits ruling. These links go to full official PDFs.' :
       c.kind === 'emergency' ? 'Emergency applications do not normally have a scheduled argument.' :
       c.argument_date ? 'Recorded audio and transcripts appear here when the Court has posted them.' : 'The official docket lists scheduling changes and other case actions.');
     hearing.id='case-hearing';
@@ -686,7 +867,7 @@
     jump.setAttribute('aria-label','On this case page');
     for (const [key,label] of [
       ['case-film-room','Film room'], ['case-question-tracker','Question tracker'], ['case-precedent-map','Precedent map'],
-      ['case-hearing','Audio & transcript'], ['case-scout','Scout the case'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
+      ['case-hearing',c.kind==='merits'?'Audio & transcript':'Orders & writings'], ['case-scout','Scout the case'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
     ]) if (recordStrip.querySelector('#'+key) || layout.querySelector('#'+key)) {
       const anchor=makeLink(label,'#'+key);
@@ -725,19 +906,36 @@
   async function start() {
     const update = byId('source-update');
     try {
-      const [data,guides] = await Promise.all([json(termURL),json(guideURL).catch(() => null)]);
+      const [data,guides,writings,rawSupplement] = await Promise.all([
+        json(termURL),json(guideURL).catch(() => null),
+        json('data/scotus-justice-current-term-2026.json').catch(() => null),
+        json('data/scotus-source-files-2026.json').catch(() => null)
+      ]);
+      const supplement=rawSupplement?.term===2026 ? rawSupplement : null;
       if (data.term !== 2026 || !Array.isArray(data.cases)) throw new Error('Invalid term index');
       const cases = data.cases.filter(c => c && ID.test(c.id) && c.title && (c.kind === 'merits' || c.kind === 'emergency'));
       if (!cases.length) throw new Error('Empty term index');
+      if(supplement) {
+        // This case’s latest Court-sourced snapshot supersedes its stale packed docket.
+        const active = cases.find(c=>c.id==='25-7026');
+        const newer = supplement.cases?.['25-7026'];
+        if(active && newer?.id===active.id && Array.isArray(newer.filings) && newer.filings.length > active.filing_count) {
+          const i=cases.indexOf(active);
+          cases[i]={...active,detail_pack:null,detail_path:null,filings:newer.filings,filing_count:newer.filings.length};
+        }
+      }
+      if(writings?.term===2026 && Array.isArray(writings.cases)) {
+        cases.push(...writings.cases.map(record=>certCase(record,supplement)).filter(c=>c&&!cases.some(x=>x.id===c.id)));
+      }
       byId('term-mark').textContent = 'October Term ' + data.term;
       const updated = new Date(data.fetched_at);
       if (Number.isNaN(updated.getTime())) update.textContent = 'Court sources linked below.';
-      else update.textContent = 'Sources checked ' + stampFormat.format(updated) + ' ET';
+      else update.textContent = 'Term index checked ' + stampFormat.format(updated) + ' ET';
       const requested = new URLSearchParams(location.search).get('case')?.toUpperCase();
       if (!requested) { showList(data,cases,guides); return; }
       const item = ID.test(requested) ? cases.find(c => c.id === requested) : null;
       if (item) {
-        await showCase(item,data,guides?.cases?.[item.id]);
+        await showCase(item,{...data,cases},guides?.cases?.[item.id]);
         if (/^#case-[a-z-]+$/.test(location.hash)) byId(location.hash.slice(1))?.scrollIntoView({block:'start'});
         return;
       }
