@@ -84,6 +84,65 @@ class Sports247OutageTests(unittest.TestCase):
         self.assertEqual(self.run_collector(lambda url: page if '/college/indiana/' in url
                                             else b'<title>Client Challenge</title>'), (None, 6, False))
 
+    def test_index_fallback_never_claims_direct_success_and_preserves_urls(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import MagicMock, patch
+        from email.utils import format_datetime
+        import refresh_cbb_247sports as collector
+
+        now = datetime.now(timezone.utc)
+        rss = (f'<rss><channel><item><title>Indiana women’s basketball</title>'
+               f'<link>https://247sports.com/college/indiana/article/indiana-womens-basketball-123/</link>'
+               f'<pubDate>{format_datetime(now)}</pubDate></item></channel></rss>').encode()
+        def respond(request, timeout):
+            out = MagicMock()
+            if "247sports.com/" in request.full_url.split("?")[0]:
+                body = b"<title>Client Challenge</title>"
+            elif "%2Fcollege%2Fduke" in request.full_url:
+                body = b"<rss><channel/></rss>"
+            else:
+                body = rss
+            out.__enter__.return_value.read.return_value = body
+            return out
+        with TemporaryDirectory() as td:
+            directory = Path(td) / "directory.json"
+            wire = Path(td) / "wire.json"
+            directory.write_text(json.dumps({"indiana":"Indiana","duke":"Duke","kansas":"Kansas"}))
+            wire.write_text(json.dumps({"updated_at":"2026-12-02T14:00:00+00:00","articles":[],
+                "checked":{"duke":{"at":"2026-12-02T14:00:00+00:00","available":True}}}))
+            with patch.object(collector,"DIRECTORY",directory), patch.object(collector,"OUTPUT",wire), \
+                 patch.object(collector,"urlopen",side_effect=respond) as get, \
+                 patch("sys.argv",["collector","--indexed-fallback"]):
+                self.assertIsNone(collector.main())
+                initial = json.loads(wire.read_bytes())
+                first_article = initial["articles"][0]
+                self.assertIsNone(collector.main())
+                second = json.loads(wire.read_bytes())
+            self.assertEqual(initial["sources"]["publisher"]["status"], "blocked")
+            self.assertEqual(initial["sources"]["publisher"]["successful_schools"], 0)
+            self.assertEqual(initial["checked"]["duke"]["last_success_at"], "2026-12-02T14:00:00+00:00")
+            self.assertFalse(initial["checked"]["duke"]["available"])
+            self.assertEqual(initial["checked"]["duke"]["index_status"],"no_match")
+            self.assertEqual(initial["new_articles"],1)
+            self.assertEqual(second["new_articles"],0)
+            self.assertEqual(second["articles"][0]["published_at"],first_article["published_at"])
+            self.assertEqual(second["articles"][0]["url"],"https://247sports.com/college/indiana/article/indiana-womens-basketball-123/")
+            self.assertIn("women",initial["newest_article_at"])
+            self.assertTrue(any("women%27s+basketball" in args.args[0].full_url for args in get.call_args_list))
+
+    def test_priority_does_not_starve_other_school_checks(self):
+        import refresh_cbb_247sports as collector
+        now = datetime.now(timezone.utc)
+        queue = [f"other{i:02}" for i in range(30)]+["indiana","duke"]
+        checked = {"indiana":{"index_attempt_at":now.isoformat()}}
+        targets = collector.index_targets(queue,["indiana","duke"],checked,now)
+        self.assertIn(("duke","basketball"),targets)
+        self.assertNotIn(("indiana","basketball"),targets)
+        self.assertIn((None,'"women\'s basketball"'),targets)
+        self.assertEqual(len(targets),27)
+
     def test_legitimate_article_mentions_do_not_trigger_block_detection(self):
         from refresh_cbb_247sports import is_client_challenge
         self.assertFalse(is_client_challenge("<title>Indiana hoops</title><p>Client Challenge</p>"))

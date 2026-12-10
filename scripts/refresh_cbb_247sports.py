@@ -23,6 +23,10 @@ OTHER_SPORT = re.compile(r"\bfootball\b|\bNFL\b|\bquarterback\b", re.I)
 
 
 BLOCKED_RESPONSES = {"publisher browser challenge", "HTTP 403", "HTTP 429"}
+AGE_LIMIT = timedelta(days=5)
+PRIORITY = ("indiana", "duke", "kansas", "kentucky", "north-carolina", "purdue",
+            "michigan-state", "michigan", "florida", "south-carolina", "iowa",
+            "lsu", "ucla", "notre-dame", "north-carolina-state", "tennessee")
 
 
 def is_client_challenge(html):
@@ -69,6 +73,7 @@ def headlines(html, schools, now, expected_school=None):
             "id": item["key"], "school": schools[slug], "slug": slug,
             "verified_school_origin": True, "title": title, "url": "https://247sports.com" + url.path,
             "published_at": published.isoformat(), "gender": edition, "vip": item.get("vip") is True,
+            "collection_source": "publisher",
         }
     return list(stories.values())
 
@@ -112,44 +117,75 @@ def indexed_headlines(payload, schools, now, expected_school=None):
             "url": "https://247sports.com" + link.path,
             "published_at": published.isoformat(),
             "gender": "women" if WOMEN.search(evidence) or INDEX_WOMEN.search(evidence) else "men",
-            "collection_source": "bing_news",
+            "collection_source": "bing_news", "verification": "publisher_url_in_public_index",
         }
     return stories
 
 
-def refresh_from_index(schools, rotation, now, checked, articles):
-    def collect(slug):
+def index_targets(rotation, priorities, checked, now):
+    """Cover both editions nationally and rotate distinct school searches.
+
+    A successful empty RSS response still moves a school back in the queue;
+    otherwise the same low-yield programs monopolize every scheduled refresh.
+    """
+    priority = [slug for slug in priorities if slug in rotation and
+                not checked.get(slug, {}).get("index_attempt_at", "").startswith(now.date().isoformat())][:8]
+    chosen = list(dict.fromkeys(priority + list(rotation)))[:24]
+    return [(None, "basketball"), (None, '"women\'s basketball"'), (None, '"men\'s basketball"'),
+            *((slug, "basketball") for slug in chosen)]
+
+
+def refresh_from_index(schools, rotation, now, checked, articles, priorities=PRIORITY):
+    def collect(target):
+        slug, term = target
         scope = "/college/" + slug if slug else "/college"
-        query = urlencode({"q": f"site:247sports.com{scope} basketball",
+        query = urlencode({"q": f"site:247sports.com{scope} {term}",
                            "format": "rss", "qft": 'interval="7"'})
         try:
             request = Request("https://www.bing.com/news/search?" + query,
-                              headers={"User-Agent": "Sporting Life & Times news collector"})
+                              headers={"User-Agent": "Sporting Life & Times public news index"})
             with urlopen(request, timeout=10) as response:
-                return indexed_headlines(response.read(2_000_000), schools, now, slug)
+                payload = response.read(2_000_001)
+            if len(payload) > 2_000_000 or ElementTree.fromstring(payload).find("channel") is None:
+                raise ValueError("expected bounded public RSS feed")
+            return slug, indexed_headlines(payload, schools, now, slug), None
         except (OSError, ElementTree.ParseError, ValueError) as error:
-            print(f"247Sports index unavailable for {slug or 'national'}: {error}")
-            return {}
+            print(f"247Sports index unavailable for {slug or term}: {error}")
+            return slug, {}, type(error).__name__
 
-    targets = rotation[:24]
+    targets = index_targets(rotation, priorities, checked, now)
     indexed = {}
+    successful_queries, failed_queries = 0, 0
     with ThreadPoolExecutor(max_workers=5) as pool:
-        for batch in pool.map(collect, [None, *targets]):
-            indexed.update(batch)
-    if not indexed:
-        print("No verified 247Sports article links from the news index. Kept the saved wire.")
-        return False
+        for slug, hits, error in pool.map(collect, targets):
+            if slug:
+                saved = checked.setdefault(slug, {})
+                saved.update(index_attempt_at=now.isoformat(),
+                             index_status="unavailable" if error else "no_match" if not hits else "matched")
+                if not error:
+                    saved["index_checked_at"] = now.isoformat()
+            if error:
+                failed_queries += 1
+                continue
+            successful_queries += 1
+            indexed.update(hits)
 
-    for slug in targets:
-        checked.setdefault(slug, {})["index_attempt_at"] = now.isoformat()
     for slug in {story["slug"] for story in indexed.values()}:
-        checked.setdefault(slug, {}).update(at=now.isoformat(), available=True,
-                                            last_success_at=now.isoformat(), source="bing_news")
+        saved = checked.setdefault(slug, {})
+        # A national index can find a team headline without querying that team's
+        # desk, so do not conflate listing discovery and school-specific checks.
+        saved["last_index_success_at"] = now.isoformat()
+        saved["index_status"] = "matched"
     for key, story in indexed.items():
-        if key not in articles or articles[key].get("collection_source") == "bing_news":
+        # Preserve authoritative gender, timestamp, and VIP metadata when known.
+        if key not in articles:
             articles[key] = story
-    print(f"247Sports news index: {len(indexed)} eligible direct article links.")
-    return True
+        # Do not silently rewrite a saved article's timestamp when the index
+        # re-crawls it, or call rediscovery a newly published story.
+    print(f"247Sports public news index: {len(indexed)} eligible links across {successful_queries} successful queries.")
+    return {"checked_at": now.isoformat(), "matched_articles": len(indexed),
+            "successful_queries": successful_queries, "failed_queries": failed_queries,
+            "last_match_at": now.isoformat() if indexed else None}
 
 
 def main():
@@ -159,14 +195,17 @@ def main():
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     prior = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
-    checked = prior.get("checked", {})
     schools = dict(json.loads(DIRECTORY.read_text()))
+    checked = {slug:dict(value) for slug,value in prior.get("checked",{}).items() if slug in schools and isinstance(value,dict)}
+    for value in checked.values():
+        if value.pop("source", None) == "bing_news":
+            value["last_index_success_at"] = value.pop("last_success_at", None) or value.pop("at", None)
+            value.pop("at", None)
+            value.pop("available", None)
     # Start with a national feed, then rotate through the publisher's school sites.
     # Prefer the earliest unchecked sites, including sites with sparse coverage.
     rotation = sorted(schools, key=lambda slug: (checked.get(slug, {}).get("at", ""), slug))
-    priority = ["indiana", "duke", "uconn", "kansas", "kentucky", "north-carolina",
-                "purdue", "michigan-state", "michigan", "florida", "south-carolina", "iowa",
-                "lsu", "ucla"]
+    priority = PRIORITY
     rotation = list(dict.fromkeys([slug for slug in priority if slug in schools] + rotation))
 
     def collect(slug):
@@ -198,47 +237,76 @@ def main():
                 failures.append(type(error).__name__)
         return slug, None, " / ".join(failures)
 
-    articles = {item["id"]: item for item in prior.get("articles", [])
-                if item.get("verified_school_origin") and item["slug"] in schools
-                and now - datetime.fromisoformat(item["published_at"]) <= timedelta(days=5)}
-    successful_schools = 0
+    articles = {}
+    for item in prior.get("articles", []):
+        try:
+            when = datetime.fromisoformat(item["published_at"].replace("Z","+00:00"))
+            if item.get("verified_school_origin") and item["slug"] in schools and now-AGE_LIMIT <= when <= now+timedelta(minutes=5):
+                articles[int(item["id"])] = item
+        except (KeyError, TypeError, ValueError):
+            continue
+    saved_ids = set(articles)
+    successful_schools, direct_matches = 0, 0
     blocked = False
     failures = Counter()
     with ThreadPoolExecutor(max_workers=10) as pool:
-        targets = [None, *rotation[:max(0, args.schools)]]
+        targets = [None, *rotation[:min(100,max(0,args.schools))]]
         probes = list(pool.map(collect, targets[:4]))
-        if len(probes) >= 2 and all(reason in BLOCKED_RESPONSES for _, _, reason in probes):
-            print(f"247Sports restricted automated access on all {len(probes)} probes.")
+        if (any(reason == "HTTP 429" for _, _, reason in probes) or
+                (len(probes) >= 2 and all(reason in BLOCKED_RESPONSES for _, _, reason in probes))):
+            print("247Sports direct access blocked or rate limited; no more publisher requests in this run.")
             blocked = True
-        results = () if blocked else chain(probes, pool.map(collect, targets[4:]))
+        results = probes if blocked else chain(probes, pool.map(collect, targets[4:]))
         for slug, stories, failure in results:
             if slug:
-                previous = checked.get(slug, {})
-                checked[slug] = {
-                    "index_attempt_at": previous.get("index_attempt_at", ""),
-                    "at": now.isoformat(), "available": stories is not None,
-                    "last_success_at": now.isoformat() if stories is not None
-                    else previous.get("last_success_at") or (previous.get("at") if previous.get("available") else None),
-                }
+                saved = checked.setdefault(slug, {})
+                if not saved.get("last_success_at") and saved.get("available"):
+                    saved["last_success_at"] = saved.get("at")
+                saved.update(at=now.isoformat(), available=stories is not None, direct_failure=failure)
+                if stories is not None:
+                    saved["last_success_at"] = now.isoformat()
             if stories is None:
                 failures[failure] += 1
                 continue
             successful_schools += bool(slug)
+            direct_matches += len(stories)
             articles.update((story["id"], story) for story in stories)
     if failures:
         print(f"247Sports incomplete checks: {dict(failures)}")
-    if not successful_schools or not articles:
+    direct_ok = bool(successful_schools and articles)
+    index = None
+    if args.indexed_fallback and (not direct_ok or failures):
         fallback_rotation = sorted(schools, key=lambda slug: (
             checked.get(slug, {}).get("index_attempt_at", ""), slug))
-        # Keep the national query and major school desks in every fallback run.
-        index_targets = list(dict.fromkeys([slug for slug in priority if slug in schools] + fallback_rotation))
-        if not args.indexed_fallback or not refresh_from_index(schools, index_targets, now, checked, articles):
-            print("No usable 247Sports school collection. Retained the last verified wire.")
-            return 3 if blocked else 1
-    ordered = sorted(articles.values(), key=lambda item: item["published_at"], reverse=True)
-    OUTPUT.write_text(json.dumps({"updated_at": now.isoformat(), "checked": checked,
-                                  "articles": ordered}, ensure_ascii=False, indent=2) + "\n")
-    print(f"247Sports wire: {len(ordered)} headlines from {len({a['slug'] for a in ordered})} schools")
+        index = refresh_from_index(schools, fallback_rotation, now, checked, articles)
+    if not direct_ok and not (index and index["matched_articles"]):
+        print("No usable 247Sports school collection. Retained the last verified wire without changing its freshness.")
+        return 3 if blocked else 1
+    ordered = sorted(articles.values(), key=lambda item: (item["published_at"],item["id"]), reverse=True)
+    meta_prior = prior.get("sources", {})
+    prior_direct = meta_prior.get("publisher", {}).get("last_success_at")
+    if not prior_direct:
+        prior_direct = max((v.get("last_success_at") or "" for v in checked.values()),default="") or None
+    if index and not index["last_match_at"]:
+        index["last_match_at"] = meta_prior.get("public_index", {}).get("last_match_at")
+    clock = now.isoformat()
+    sources = {
+        "publisher": {"checked_at": clock, "last_success_at": clock if successful_schools else prior_direct,
+                      "status": "blocked" if blocked else "partial" if successful_schools and failures else
+                                "reachable" if successful_schools else "unavailable",
+                      "successful_schools": successful_schools, "matched_articles": direct_matches},
+        "public_index": index or meta_prior.get("public_index"),
+    }
+    added = len(set(articles)-saved_ids)
+    result = {"updated_at": clock, "checked": checked, "articles": ordered, "sources": sources,
+              "articles_changed_at": clock if added else prior.get("articles_changed_at"),
+              "new_articles": added,
+              "newest_article_at": {gender: next((a["published_at"] for a in ordered if a.get("gender")==gender),None)
+                                    for gender in ("men","women")}}
+    tmp = OUTPUT.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    tmp.replace(OUTPUT)
+    print(f"247Sports wire: {len(ordered)} headlines from {len({a['slug'] for a in ordered})} schools; {added} new original links.")
 
 
 if __name__ == "__main__":

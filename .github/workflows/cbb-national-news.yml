@@ -15,6 +15,8 @@ on:
       - 'cbb-shared-navigation.js'
       - 'tests/cbb-chronicle-editorial.test.cjs'
       - 'ncaam.html'
+      - 'ncaam-team.html'
+      - 'ncaaw-team.html'
       - '.github/workflows/cbb-national-news.yml'
   push:
     branches: [main]
@@ -31,6 +33,8 @@ on:
       - 'cbb-shared-navigation.js'
       - 'tests/cbb-chronicle-editorial.test.cjs'
       - 'ncaam.html'
+      - 'ncaam-team.html'
+      - 'ncaaw-team.html'
       - '.github/workflows/cbb-national-news.yml'
   workflow_dispatch:
   # GitHub schedule triggers are best-effort under heavy Actions load.
@@ -97,10 +101,10 @@ jobs:
         id: national-check
         continue-on-error: true
         run: python scripts/verify_cbb_news.py
-      - name: Refresh 247Sports school headlines
+      - name: Refresh 247Sports school headlines or use the public headline index
         id: school
         continue-on-error: true
-        run: python scripts/refresh_cbb_247sports.py
+        run: python scripts/refresh_cbb_247sports.py --indexed-fallback
       - name: Verify fresh 247Sports collection and usable headlines
         if: steps.school.outcome == 'success'
         id: school-check
@@ -108,6 +112,7 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          from collections import Counter
           from datetime import datetime, timezone
           from pathlib import Path
           data = json.loads(Path('data/cbb-247sports-headlines.json').read_text())
@@ -119,7 +124,14 @@ jobs:
           articles = data.get('articles', [])
           if not isinstance(articles, list) or not articles:
               raise SystemExit('247Sports collection has no usable headlines')
-          print(f'247Sports collection verified: {len(articles)} articles, age {age:.1f} min')
+          sources = data.get('sources', {})
+          direct = sources.get('publisher') or {}
+          index = sources.get('public_index') or {}
+          if not direct.get('successful_schools') and not index.get('matched_articles'):
+              raise SystemExit('No successful direct school check or matched indexed publisher article')
+          source_counts = Counter(a.get('collection_source') or 'legacy publisher' for a in articles)
+          print(f'247Sports snapshot: {len(articles)} usable articles, {data.get("new_articles", 0)} added, {age:.1f} min; {source_counts}')
+          print(f'Publisher status: {direct.get("status", "unknown")}; public index matches: {index.get("matched_articles", 0)}')
           PY
       - name: Refresh On3 and Rivals basketball desks
         id: on3
