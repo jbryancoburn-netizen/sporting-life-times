@@ -136,3 +136,50 @@ class OutsideDivisionTests(unittest.TestCase):
         langara_team = next(o for o in ambiguous["men"]["opponents"] if o["id"] == "outside-langara-college")
         langara_team["division"] = "CCAA"
         self.assertNotIn("outside-langara-college", collect(teams, {}, ambiguous, "men", self.today)[0])
+
+    def test_algoma_scheduled_usports_visits_lake_superior_state_not_rated(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "d2-cross-division-2026-27.json"
+        evidence = json.loads(path.read_text())
+        evidence["men"]["games"] = [g for g in evidence["men"]["games"] if g["id"] == "6678988"]
+        teams = {"lake-superior-state": {"d2_confirmed": True}}
+        today = date(2026, 12, 10)
+        opponents, results = collect(teams, {}, evidence, "men", today)
+        self.assertEqual(opponents["outside-algoma"]["division"], "U SPORTS (Canada)")
+        game, = results
+        self.assertEqual((game["id"], game["date"], game["away"], game["home"]),
+                         ("6678988", "2026-12-12", "outside-algoma", "lake-superior-state"))
+        self.assertEqual((game["start_time"], game["venue"]), ("11:00 AM ET", "Bud Cooper Gymnasium"))
+        self.assertTrue(game["verified"])
+        self.assertTrue(game["nonmember_opponent"])
+        self.assertFalse(game["neutral"])
+        self.assertFalse(game["elo_eligible"])
+        self.assertFalse(game["conference_game"])
+        self.assertFalse(game["counts_overall"])
+        self.assertIsNone(game["exhibition"])
+        self.assertEqual(collect(teams, {"official-id-alias": {"ncaa_id": game["id"]}},
+                                 evidence, "men", today), ({}, []))
+        self.assertEqual(collect(teams, {"existing-date-pair": game}, evidence, "men", today), ({}, []))
+        self.assertEqual(collect(teams, {}, evidence, "women", today), ({}, []))
+        row, = evidence["men"]["games"]
+        row.update(status="final", away_score=55, home_score=70, box_url="https://school.example/box")
+        self.assertEqual(collect(teams, {}, evidence, "men", date(2026, 12, 13)), ({}, []))
+
+    def test_algoma_womens_final_updates_only_lake_superior_state_overall(self):
+        path = Path(__file__).resolve().parents[1] / "data" / "d2-cross-division-2026-27.json"
+        evidence = json.loads(path.read_text())
+        evidence["women"]["games"] = [g for g in evidence["women"]["games"] if g["id"] == "6663711"]
+        lid = "lake-superior-state-university"
+        teams = {lid: {"d2_confirmed": True, "w": 3, "l": 3, "elo": 1530.0}}
+        opponents, results = collect(teams, {}, evidence, "women", date(2026, 12, 10))
+        self.assertEqual(opponents["outside-algoma"]["division"], "U SPORTS (Canada)")
+        game, = results
+        self.assertEqual((game["id"], game["date"], game["away"], game["home"]),
+                         ("6663711", "2026-11-09", "outside-algoma", lid))
+        self.assertEqual((game["away_score"], game["home_score"]), (52, 88))
+        self.assertEqual((game["start_time"], game["venue"]), ("5:30 PM ET", "Bud Cooper Gymnasium"))
+        self.assertTrue(game["official_box_url"].endswith("/4901"))
+        self.assertTrue(game["counts_overall"])
+        self.assertFalse(game["elo_eligible"])
+        self.assertFalse(game["conference_game"])
+        self.assertFalse(game["exhibition"])
+        self.assertEqual(record_results(teams, [], results), ({lid: 1}, {}))
