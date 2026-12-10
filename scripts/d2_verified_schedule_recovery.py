@@ -308,8 +308,20 @@ def reconcile_verified_gaps(games, evidence):
 def apply_verified_league_labels(games, teams, evidence):
     """Set league flags from specific official marked fixtures, never team names alone."""
     changed = 0
+    by_ncaa_id = {}
+    for game in games.values():
+        ident = str(game.get("ncaa_id") or game.get("id") or "")
+        if re.fullmatch(r"[1-9][0-9]{6}", ident):
+            by_ncaa_id.setdefault(ident, []).append(game)
     for row in (evidence.get("conference_labels", []) + evidence.get("nonconference_labels", [])):
         game = games.get(row["id"])
+        if row.get("ncaa_id"):
+            # A final may be published under a school-calendar key or the
+            # permanent NCAA key. Never pick arbitrarily when both survive.
+            candidates = by_ncaa_id.get(row["ncaa_id"], [])
+            if len(candidates) != 1 or (game is not None and game is not candidates[0]):
+                continue
+            game = candidates[0]
         sources = row.get("evidence", [])
         label = row.get("conference_game", True)
         if (not game or (label is True and game.get("conference_game") is not None)

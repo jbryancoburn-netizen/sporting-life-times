@@ -119,16 +119,17 @@
  const load = path => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
  let verifiedRequest;
  function verifiedRadio() {
-  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=20261209').then(data=>{
+  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=20261210-exact').then(data=>{
    const index=new Map();
    if(data?.season!=='2026-27'||!Array.isArray(data.entries))return index;
    for(const e of data.entries){
     if(e?.division!=='I'||!['men','women'].includes(e.gender)||!/^\d+$/.test(e.team_id)||
       !['AM/FM','Digital audio'].includes(e.medium)||typeof e.label!=='string'||typeof e.scope!=='string'||
       !/^https:\/\/[^\s"'<>]+$/i.test(e.source_url||''))continue;
-    if ((e.game_date!==undefined||e.opponent_team_id!==undefined)&&
+    if ((e.game_date!==undefined||e.opponent_team_id!==undefined||e.game_id!==undefined)&&
         (!/^202[67]-[0-9]{2}-[0-9]{2}$/.test(e.game_date||'')||
-         !/^\d+$/.test(e.opponent_team_id||'')||e.opponent_team_id===e.team_id))continue;
+         !/^\d+$/.test(e.opponent_team_id||'')||e.opponent_team_id===e.team_id||
+         (e.game_id!==undefined&&!/^\d+$/.test(e.game_id))))continue;
     const key=e.gender+'|'+e.team_id;
     if(!index.has(key))index.set(key,[]);
     index.get(key).push(e);
@@ -161,13 +162,16 @@
    const scheduled=matches.length===1?matches[0][1]:[];
    const note=gameNotes[[gender,game.day,id,other.id].join('|')];
    const records=verified.get(gender+'|'+id)||[];
-   const directRecords=records.filter(e=>e.game_date===game.day&&e.opponent_team_id===String(other.id));
-   const direct=directRecords.map(e=>[e.label,e.source_url]);
+   const gameIds=new Set([game.id,game.espnId].map(s=>String(s||'').replace(/^espn:/,'')));
+   const directRecords=records.filter(e=>e.game_date===game.day&&e.opponent_team_id===String(other.id)&&
+     (!e.game_id||gameIds.has(e.game_id))&&!/cancel|postpon|suspend/i.test([game.phase,game.status].join(' ')));
+   const direct=directRecords.map(e=>[e.label,e.listen_url||e.source_url,e.listen_url?e.source_url:null]);
    const exact=[];
    for(const row of [...direct,...(note?[note]:[]),...scheduled]){
     if(!exact.some(([label])=>norm(label)===norm(row[0])))exact.push(row);
    }
-   const info=exact.map(([label,url])=>anchor(label,url||team?.source,'ledger26-network'));
+   const info=exact.map(([label,url,source])=>anchor(label,url||team?.source,'ledger26-network')+
+    (source?' '+anchor('Source',source,'ledger26-network'):''));
    if (affiliate&&!exact.some(([label])=>norm(label)===norm(affiliate[0])))
       info.push(anchor(affiliate[0]+' (season affiliate)',affiliate[1],'ledger26-network'));
    const extras=records.filter(e=>!e.game_date&&

@@ -100,14 +100,33 @@ function indexRadio(registry){
   if(row?.division!=='II'||row.gender!==gender||!state.teams.has(row.team_id)||
     typeof row.label!=='string'||!row.label.trim()||typeof row.scope!=='string'||!row.scope.trim()||
     !['AM/FM','Digital audio'].includes(row.medium)||!webUrl(row.source_url))continue;
+  const scoped=row.game_date!==undefined||row.opponent_team_id!==undefined||row.game_id!==undefined;
+  if(scoped&&(!/^202[67]-[0-9]{2}-[0-9]{2}$/.test(row.game_date||'')||
+     !/^[a-z0-9-]+$/i.test(row.opponent_team_id||'')||row.opponent_team_id===row.team_id||
+     !/^[a-z0-9-]+$/i.test(row.game_id||'')))continue;
   const entries=radioByTeam.get(row.team_id)||[];
   entries.push(row);radioByTeam.set(row.team_id,entries);
  }
 }
-function radioDirectory(ids){
- const rows=[...new Set(ids.map(String))].flatMap(id=>(radioByTeam.get(id)||[]).map(r=>
-  '<li>'+esc(school(id).name)+' · '+esc(r.medium)+' · <a href="'+webUrl(r.source_url)+'" target="_blank" rel="noopener noreferrer">'+
-  esc(r.label)+'</a> <small>('+esc(r.scope)+')</small></li>')).join('');
+function radioLink(label,url){
+ const href=webUrl(url);
+ return href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label);
+}
+function scopedRadio(g){
+ if(!g||!/^(?:scheduled|live|final)$/.test(g.status||'')||/cancel|postpon|suspend/i.test(g.status_detail||''))return [];
+ const id=String(g.id||''), day=g.date, sides=[String(g.away),String(g.home)];
+ return sides.flatMap((team,i)=>(radioByTeam.get(team)||[]).filter(r=>r.game_id===id&&r.game_date===day&&r.opponent_team_id===sides[1-i]));
+}
+function radioForGame(g){
+ const rows=scopedRadio(g).map(r=>'<div class="sl-tv-row d2-confirmed-radio"><span>'+
+  (r.medium==='AM/FM'?'Radio':'Audio')+'</span><div class="sl-tv-links"><strong>'+esc(school(r.team_id).name)+'</strong> · '+
+  radioLink(r.label,webUrl(r.listen_url)?r.listen_url:r.source_url)+(webUrl(r.listen_url)?' · '+radioLink('Source',r.source_url):'')+'</div></div>');
+ return rows.length?'<div class="d2-game-radio" aria-label="Confirmed game radio and audio">'+rows.join('')+'</div>':'';
+}
+function radioDirectory(ids,game=null){
+ const rows=[...new Set(ids.map(String))].flatMap(id=>(radioByTeam.get(id)||[]).filter(r=>!game||!r.game_id).map(r=>
+  '<li>'+esc(school(id).name)+' · '+esc(r.medium)+' · '+radioLink(r.label,r.source_url)+
+  ' <small>('+esc(r.scope)+')</small></li>')).join('');
  return rows?'<details class="d2-radio-directory"><summary>Team radio &amp; audio</summary><ul>'+rows+
   '</ul><p>Check individual games for confirmed stations.</p></details>':'';
 }
@@ -129,7 +148,7 @@ function ledgerBroadcast(g,phase,liveTopline,interrupted,pick,compactFinalLabel=
    (stream?'<a href="'+stream+'" rel="noopener noreferrer" target="_blank">'+esc(network||'Watch stream')+'</a>':esc(network))+'</div></div>':'';
  return '<details class="sl-broadcast">'+summary+'<div class="sl-broadcast-body">'+
    ((liveTopline||compactFinalLabel)&&g.start_time?'<div class="sl-broadcast-venue"><span>Tipoff</span> '+esc(g.start_time)+'</div>':'')+
-   '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(venue||'Location not reported')+'</div>'+broadcast+radioDirectory([g.away,g.home])+'</div></details>';
+   '<div class="sl-broadcast-venue"><span>Venue</span> '+esc(venue||'Location not reported')+'</div>'+broadcast+radioForGame(g)+radioDirectory([g.away,g.home],g)+'</div></details>';
 }
 function mensPick(g,away,home){
  if(gender!=='men'||g.elo_eligible!==true||g.exhibition||!['scheduled','live','final'].includes(g.status)||
@@ -836,14 +855,14 @@ function renderGame(d){
  el.innerHTML='<header class="d2gf-matchhead"><p class="d2gf-kicker">Gamefile <span aria-hidden="true">/</span> DII '+esc(edition)+'</p>'+
    '<h1>'+matchup+'</h1><div class="d2gf-meta" aria-label="Game information">'+chips+'</div></header>'+
    '<div class="d2gf-score sl-ledger-page" data-gamefile-panel="summary"><article class="ledger26-card" data-game-phase="'+phase+'">'+
-    gamefileScore(g,away,home,phase)+'</article></div>'+radioDirectory([g.away,g.home])+
+    gamefileScore(g,away,home,phase)+'</article></div>'+radioForGame(g)+radioDirectory([g.away,g.home],g)+
    '<div class="d2gf-sections"><div class="d2gf-tabs" role="tablist" aria-label="Gamefile sections">'+tabs.map(([key,label])=>
     '<button type="button" role="tab" id="'+tabId(key)+'-tab" data-d2gf-tab aria-controls="'+tabId(key)+'">'+esc(label)+'</button>').join('')+'</div>'+
     tabs.map(([key,label,content])=>'<section class="d2gf-panel" id="'+tabId(key)+'" role="tabpanel" aria-labelledby="'+tabId(key)+'-tab">'+content+'</section>').join('')+'</div>';
  gamefileTabs(el);
 }
 async function init(){try{const [res,logoRepairs,radioRegistry]=await Promise.all([fetch('data/d2-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
-    .then(response=>response.ok?response.json():null).catch(()=>null),fetch('data/cbb-radio-verified-2026-27.json?v=20261209',{cache:'no-cache'})
+    .then(response=>response.ok?response.json():null).catch(()=>null),fetch('data/cbb-radio-verified-2026-27.json?v=20261210-exact',{cache:'no-cache'})
     .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');state.watermarks.clear();for(const school of d.teams||[]){
  const repair=logoRepairs?.d2?.[school.id];
  if((repair?.school===school.name||repair?.aliases?.includes(school.name))&&/^https:\/\//.test(repair.url||'')){
