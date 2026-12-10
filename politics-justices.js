@@ -175,10 +175,13 @@
     const head=el('header','','profile-head');head.append(el('p',j.role??'U.S. Supreme Court','kicker'));
     const title=el('h2',j.name);title.id='profile-title';head.append(title);
     head.append(el('p','Took the judicial oath '+(date(j.appointed)||'on record')+' · Historical data through October Term 2025','caption'));
+    const jumps=el('nav','','dossier-jumps');jumps.setAttribute('aria-label','On this dossier');
+    jumps.append(a('Current-term writings','#justice-current-record'),a('Historical opinions','#justice-vote-record'),a('Sources','#justice-source-heading'));
+    head.append(jumps);
     panel.append(head,el('p','Loading this justice’s historical record…','notice'));
     document.title=j.name+' | Justice Dossiers';
     const court=heading('Published current-term writings','Only positions or writing roles stated in the Court’s published record are included. Emergency and certiorari orders are not merits votes.');
-    court.classList.add('current-record');
+    court.classList.add('current-record');court.id='justice-current-record';
     currentTerm(court,current,j);
     let cases;
     try{cases=await justiceRows(j);}catch(_){panel.append(court);panel.querySelector('.notice').textContent='The historical record is temporarily unavailable.';return;}
@@ -186,7 +189,7 @@
     panel.querySelector('.notice').remove();
     panel.append(court);
     const record=heading('Voting record and full opinions','Select a case name to read the full official decision, including separately published concurrences and dissents. No opinion summaries.');
-    record.classList.add('vote-record');
+    record.classList.add('vote-record');record.id='justice-vote-record';
     const search=el('input');search.type='search';search.placeholder='Case, docket, citation or term';
     const issue=el('select');issue.append(option('','All issue areas'));
     Object.entries(labels).forEach(([id,title])=>issue.append(option(id,title)));
@@ -249,6 +252,7 @@
         card.append(crest,text);by('justice-cards').append(card);
       }
       await show(index,picked,links,current,issueLabels(index.issueAreas));
+      if (/^#justice-(?:current-record|vote-record)$/.test(location.hash)) by(location.hash.slice(1))?.scrollIntoView({block:'start'});
     }catch(_){
       by('justice-status').textContent='Dossiers unavailable. The official source links below still work.';
     }
