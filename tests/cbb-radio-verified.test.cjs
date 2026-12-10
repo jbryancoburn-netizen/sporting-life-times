@@ -133,3 +133,52 @@ test('DIII Ledger reveals sourced team audio, and rivalry-only audio never appea
  assert.equal(u.gameRadioMarkup({...game,home:'other-opponent'}),'');
  assert.match(u.gameRadioMarkup({...game,radio_as_posted:'Game listing',source_url:url}),/Game listing/);
 });
+test('D-II confirmed radio requires exact game identity and never becomes another team’s listing',()=>{
+ const accepted=registry.entries.filter(e=>e.division==='II' && e.game_id);
+ assert.ok(accepted.some(row=>row.game_id==='6656891' && row.label==='KCJC 102.3 FM'));
+ assert.ok(accepted.some(row=>row.game_id==='6656736' && row.label.includes('99.9 FM')));
+ for(const gender of ['men','women']){
+  const ctx={window:{},document:{documentElement:{dataset:{}},body:{dataset:{gender}}},URLSearchParams,location:{search:''}};
+  const raw=read('d2-basketball.js'),cut=raw.lastIndexOf('\nmount();');
+  vm.runInNewContext(raw.slice(0,cut)+`\nwindow.unit={indexRadio,radioForGame,scopedRadio,radioDirectory,ledgerBroadcast,state};})();`,ctx);
+  const u=ctx.window.unit, own=accepted.filter(e=>e.gender===gender);
+  for(const row of accepted)u.state.teams.set(row.team_id,{name:row.team});
+  u.indexRadio(registry);
+  for(const row of own){
+   const exact={id:row.game_id,date:row.game_date,away:row.team_id,home:row.opponent_team_id,status:'scheduled',network:'TV unaffected'};
+   const resolved=u.scopedRadio(exact);
+   assert.ok(resolved.some(m=>m.team_id===row.team_id && m.label===row.label),row.game_id);
+   const html=u.ledgerBroadcast(exact,'scheduled','','',null);
+   assert.match(html,/Confirmed game radio and audio/);
+   assert.match(html,/TV unaffected/);
+   assert.ok(html.includes(row.label));
+   assert.doesNotMatch(u.radioDirectory([row.team_id],exact),new RegExp(row.game_id));
+   if(row.listen_url){
+    assert.ok(u.radioForGame(exact).includes(row.listen_url));
+    assert.match(u.radioForGame(exact),/>Source</);
+   }
+   for(const invalid of [
+    {...exact,id:'same-pair-wrong-id'}, {...exact,date:'2026-12-11'},
+    {...exact,home:'wrong-school'}, {...exact,status:'postponed'},
+    {...exact,status_detail:'Cancelled'}]) assert.equal(u.radioForGame(invalid),'');
+  }
+  const other=accepted.find(r=>r.gender!==gender);
+  assert.equal(u.radioForGame({id:other.game_id,date:other.game_date,away:other.team_id,home:other.opponent_team_id,status:'scheduled'}),'');
+ }
+});
+test('High Point Dec. 12 game audio uses the verified player without inferring an AM/FM station',async()=>{
+ const data={season:'2026-27',entries:registry.entries.filter(r=>r.team_id==='2272')};
+ const ctx={window:{},document:{querySelectorAll:()=>[]},URLSearchParams,location:{search:''},
+  fetch:async k=>({ok:true,json:async()=>k.includes('verified-2026-27')?data:{season:'2026-27',teams:{}}})};
+ vm.runInNewContext(read('cbb-radio-calendar.js'),ctx);
+ const node=domNode(), g={id:'401911052',day:'2026-12-12',phase:'upcoming',
+   away:{name:'Miami (Ohio)',id:'193'},home:{name:'High Point',id:'2272'}};
+ await ctx.window.SLTRadioCalendar.mountGame(node,g,'men');
+ assert.match(node.innerHTML,/triadtalknetwork\.com\/hpu/);
+ assert.match(node.innerHTML,/Source ↗/);
+ assert.doesNotMatch(node.innerHTML,/WSJS|AM\/FM/);
+ for(const x of [{...g,id:'duplicate-not-verified'},{...g,phase:'postponed'},{...g,day:'2026-12-11'}]){
+   await ctx.window.SLTRadioCalendar.mountGame(node,x,'men');
+   assert.doesNotMatch(node.innerHTML,/triadtalknetwork\.com\/hpu/);
+ }
+});

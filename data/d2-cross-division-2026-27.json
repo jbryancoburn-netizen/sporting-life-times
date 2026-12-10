@@ -94,6 +94,41 @@
         "division": "NJCAA",
         "official_url": "https://www.monroeumustangs.com/",
         "division_source": "https://www.njcaa.org/sports/teams/413922050940339273/schedule?division=div1&season=2026-27&sport=mbkb&tenant=405079646426629559"
+      },
+      {
+        "id": "outside-paine",
+        "name": "Paine",
+        "division": "NCCAA",
+        "official_url": "https://paineathletics.com/",
+        "division_source": "https://thenccaa.org/sports/2021/6/24/Paine_College.aspx"
+      },
+      {
+        "id": "outside-ohio-christian",
+        "name": "Ohio Christian",
+        "division": "NCCAA",
+        "official_url": "https://ocutrailblazers.com/",
+        "division_source": "https://thenccaa.org/sports/2017/6/14/Member_School_Regions_17-18.aspx"
+      },
+      {
+        "id": "outside-franklin",
+        "name": "Franklin (IN)",
+        "division": "DIII",
+        "official_url": "https://franklingrizzlies.com/",
+        "division_source": "https://web3.ncaa.org/directory/orgDetail?id=2694"
+      },
+      {
+        "id": "outside-clinton",
+        "name": "Clinton College",
+        "division": "NCCAA",
+        "official_url": "https://www.clintoncollege.edu/athletics/",
+        "division_source": "https://thenccaa.org/sports/2022/6/30/Clinton_College.aspx"
+      },
+      {
+        "id": "outside-oregon",
+        "name": "Oregon",
+        "division": "DI",
+        "official_url": "https://goducks.com/",
+        "division_source": "https://web3.ncaa.org/directory/orgDetail?id=529"
       }
     ],
     "games": [
@@ -140,10 +175,14 @@
         "neutral": false,
         "exhibition": true,
         "official_url": "https://gobarrybucs.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "corroboration_url": "https://fausports.com/news/2026/9/17/mens-basketball-announces-non-conference-portion-of-2026-27-schedule",
+        "corroboration_url": "https://fausports.com/news/2026/12/9/owls-move-to-7-3-with-win-over-barry",
         "venue_source_url": "https://gobarrybucs.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "status": "scheduled",
-        "start_time": "7:00 PM ET"
+        "status": "final",
+        "start_time": "7:00 PM ET",
+        "away_score": 61,
+        "home_score": 88,
+        "box_url": "https://fausports.com/sports/mens-basketball/stats/2026-27/barry/boxscore/24769",
+        "review_note": "FAU's box confirms 88–61; retain Barry's separately verified exhibition classification. This result does not change Barry's overall record or DII RETRO."
       },
       {
         "date": "2026-12-30",
@@ -583,6 +622,91 @@
         "box_url": "https://rollinssports.com/sports/mens-basketball/stats/2026-27/beacon-college/boxscore/13393",
         "venue_source_url": "https://rollinssports.com/sports/mens-basketball/stats/2026-27/beacon-college/boxscore/13393",
         "review_note": "Exact game appears in Rollins cumulative; host recap and box both show its record improved to 5–0 after this game. Beacon is USCAA and is never DII RETRO eligible."
+      },
+      {
+        "id": "6675819",
+        "date": "2026-12-09",
+        "away": "outside-paine",
+        "home": "usc-aiken",
+        "away_score": 43,
+        "home_score": 80,
+        "status": "final",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://pacersports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://www.ncaa.com/game/6675819",
+        "box_url": "https://pacersports.com/sports/mens-basketball/stats/2026-27/paine/boxscore/14288",
+        "venue": "The Convocation Center · Graniteville, SC",
+        "venue_source_url": "https://www.ncaa.com/game/6675819",
+        "start_time": "1:00 PM ET"
+      },
+      {
+        "id": "6676328",
+        "date": "2026-12-09",
+        "away": "outside-ohio-christian",
+        "home": "wayne-state-mi",
+        "away_score": 59,
+        "home_score": 106,
+        "status": "final",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://ocutrailblazers.com/sports/mens-basketball/schedule",
+        "corroboration_url": "https://www.ncaa.com/game/6676328",
+        "box_url": "https://wsuathletics.com/boxscore.aspx?path=mbball&id=11801",
+        "venue": "Wayne State Fieldhouse · Detroit, MI",
+        "venue_source_url": "https://wsuathletics.com/boxscore.aspx?path=mbball&id=11801",
+        "start_time": "6:00 PM ET"
+      },
+      {
+        "id": "6671411",
+        "date": "2026-12-09",
+        "away": "outside-franklin",
+        "home": "indianapolis",
+        "away_score": 94,
+        "home_score": 85,
+        "status": "final",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://franklingrizzlies.com/sports/mens-basketball/stats/2026-27/indianapolis/boxscore/7664",
+        "corroboration_url": "https://www.ncaa.com/game/6671411",
+        "box_url": "https://athletics.uindy.edu/sports/mens-basketball/stats/2026-27/franklin/boxscore/15058",
+        "venue": "Nicoson Hall · Indianapolis, IN",
+        "venue_source_url": "https://athletics.uindy.edu/sports/mens-basketball/stats/2026-27/franklin/boxscore/15058",
+        "start_time": "7:00 PM ET"
+      },
+      {
+        "id": "6675715",
+        "date": "2026-12-09",
+        "away": "outside-clinton",
+        "home": "southern-wesleyan",
+        "away_score": 92,
+        "home_score": 95,
+        "status": "final",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://swuathletics.com/news/2026/12/9/mens-basketball-five-post-double-digits-as-warriors-take-down-golden-bears-in-non-conference-action.aspx",
+        "corroboration_url": "https://www.ncaa.com/game/6675715",
+        "box_url": "https://swuathletics.com/boxscore.aspx?path=mbball&id=6932",
+        "venue": "Tysinger Gymnasium · Central, SC",
+        "venue_source_url": "https://swuathletics.com/boxscore.aspx?path=mbball&id=6932",
+        "start_time": "7:00 PM ET"
+      },
+      {
+        "id": "6679643",
+        "date": "2026-12-09",
+        "away": "western-oregon",
+        "home": "outside-oregon",
+        "away_score": 59,
+        "home_score": 92,
+        "status": "final",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://goducks.com/sports/mens-basketball/stats/2026-27/western-oregon/boxscore/24841",
+        "corroboration_url": "https://www.ncaa.com/game/6679643",
+        "box_url": "https://wouwolves.com/sports/mens-basketball/stats/2026-27/university-of-oregon/boxscore/7401",
+        "venue": "Matthew Knight Arena · Eugene, OR",
+        "venue_source_url": "https://wouwolves.com/sports/mens-basketball/stats/2026-27/university-of-oregon/boxscore/7401",
+        "start_time": "9:00 PM ET"
       }
     ]
   },
@@ -650,6 +774,13 @@
         "division": "Other",
         "official_url": "https://www.monroeumustangs.com/",
         "division_source": "https://www.monroeumustangs.com/sports/2026/5/26/monroe-university-new-rochelle-announces-pursuit-of-ncaa-division-ii-membership.aspx"
+      },
+      {
+        "id": "outside-ohio-state",
+        "name": "Ohio State",
+        "division": "DI",
+        "official_url": "https://ohiostatebuckeyes.com/",
+        "division_source": "https://web3.ncaa.org/directory/orgDetail?id=518"
       }
     ],
     "games": [
@@ -730,10 +861,14 @@
         "neutral": false,
         "exhibition": false,
         "official_url": "https://gobarrybucs.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "corroboration_url": "https://www.ncaa.com/game/6657194",
-        "venue_source_url": "https://gobarrybucs.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "status": "scheduled",
-        "start_time": "6:30 PM ET"
+        "corroboration_url": "https://gobarrybucs.com/news/2026/12/9/womens-basketball-stuffs-seahawks.aspx",
+        "venue_source_url": "https://gobarrybucs.com/sports/womens-basketball/stats/2026-27/keiser/boxscore/15235",
+        "status": "final",
+        "start_time": "6:30 PM ET",
+        "away_score": 50,
+        "home_score": 68,
+        "box_url": "https://gobarrybucs.com/sports/womens-basketball/stats/2026-27/keiser/boxscore/15235",
+        "review_note": "Barry's original box and Dec. 9 recap confirm Keiser, 68–50 and Health & Sports Center. The NCAA scoreboard uses Keiser’s former institutional name, Northwood (FL). This was a regular-season cross-division game, not an eligible DII rating result."
       },
       {
         "date": "2026-12-18",
@@ -1078,6 +1213,22 @@
         "box_url": "https://www.cheyneyathletics.com/sports/womens-basketball/stats/2026-27/lincoln-university-pa-/boxscore/1687",
         "venue_source_url": "https://lulions.com/news/2026/11/10/lincoln-womens-basketball-opens-2026-27-season-against-cheyney-in-historic-battle-of-the-firsts.aspx",
         "review_note": "Lincoln and Cheyney both identify this Nov. 11 76–66 regular-season final. Lincoln’s recap and preview name Chase Fieldhouse at 5:30 ET; both teams’ result histories classify this women’s edition as neutral. Do not use the stale location on one old schedule grid; no CIAA contest."
+      },
+      {
+        "id": "6646108",
+        "date": "2026-12-09",
+        "away": "grand-valley-state-university",
+        "home": "outside-ohio-state",
+        "away_score": 57,
+        "home_score": 93,
+        "status": "final",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://ohiostatebuckeyes.com/sports/womens-basketball/stats/2026-27/grand-valley-state/boxscore/22890",
+        "corroboration_url": "https://www.ncaa.com/game/6646108",
+        "box_url": "https://gvsulakers.com/boxscore.aspx?path=wbball&id=14868",
+        "venue": "Schottenstein Center · Columbus, OH",
+        "venue_source_url": "https://gvsulakers.com/boxscore.aspx?path=wbball&id=14868"
       }
     ]
   }
