@@ -1,6 +1,12 @@
 name: DII basketball — independent men and women editions
 on:
   workflow_dispatch:
+    inputs:
+      refresh_scope:
+        description: Daily newsroom reserve uses the bounded recent-game refresh
+        type: choice
+        options: [standard, reserve]
+        default: standard
   push:
     branches: [main]
     paths:
@@ -43,6 +49,8 @@ on:
       - 'data/d2-verified-schedule-recovery-2026-27.json'
       - '.github/workflows/d2-basketball.yml'
       - 'scripts/commit_d2_publication.sh'
+      - 'scripts/d2_refresh_watchdog.py'
+      - 'tests/test_d2_refresh_watchdog.py'
       - 'tests/test_d2_score_delivery.py'
       - 'scripts/d2_verified_boxscores.py'
       - 'scripts/build_d2_player_pages.py'
@@ -159,10 +167,12 @@ jobs:
           python -m py_compile scripts/build_d2_basketball.py
           python -m unittest discover -s tests -p 'test_d2_*.py' -v
       - name: Bootstrap entire 2026-27 schedule or refresh recent NCAA games
+        env:
+          REFRESH_SCOPE: ${{ inputs.refresh_scope }}
         run: |
           if ! test -s data/d2-men-2026-27.json || ! python -c "import json; d=json.load(open('data/d2-men-2026-27.json')); assert d.get('quality',{}).get('full_season_scan',{}).get('completed')"; then
             python scripts/build_d2_basketball.py --bootstrap --scores-only
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] ||
+          elif { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$REFRESH_SCOPE" != "reserve" ]; } ||
                { [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "11 7 * * *" ]; }; then
             python scripts/build_d2_basketball.py --scores-only
           else

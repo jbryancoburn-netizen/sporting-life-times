@@ -53,6 +53,36 @@ concurrency:
   group: cbb-national-news-refresh
   cancel-in-progress: false
 jobs:
+  # A separate, already-active clock checks DII after a cron delivery gap.
+  # This job is intentionally independent of newsroom collector/quality status.
+  d2-reserve:
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/d2_refresh_watchdog.py
+            data/d2-men-2026-27.json
+            data/d2-women-2026-27.json
+            data/d2-boxscores
+          sparse-checkout-cone-mode: false
+      - name: Check DII score and box-score receipts
+        id: d2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/d2_refresh_watchdog.py
+      - name: Request a bounded DII source refresh if a scheduled check was missed
+        if: steps.d2.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run d2-basketball.yml --ref main -f refresh_scope=reserve
   quality:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
