@@ -12737,6 +12737,18 @@
       "owner_org_id": 611
     },
     {
+      "date": "2026-12-09",
+      "away_org_id": 611,
+      "home_org_id": 8968,
+      "away_score": 60,
+      "home_score": 49,
+      "neutral": false,
+      "venue": "",
+      "venue_location": "St. Davids, PA",
+      "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 611
+    },
+    {
       "date": "2026-11-18",
       "away_org_id": 612,
       "home_org_id": 30038,
@@ -48495,6 +48507,7 @@
       "independent_school_count": 1
     },
     {
+      "gender": "women",
       "date": "2026-12-09",
       "away_org_id": 238,
       "home_org_id": 163,
@@ -48503,10 +48516,41 @@
       "neutral": false,
       "venue": "Luce Field House",
       "venue_location": "New London, CT",
-      "source_url": "https://camelathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "owner_org_id": 163,
+      "source_type": "official_box_score",
+      "source_url": "https://camelathletics.com/sports/womens-basketball/stats/2026-27/framingham-state-university/boxscore/8291",
+      "corroborating_urls": [
+        "https://www.fsurams.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://nescac.com/schedule.aspx?schedule=5045&verify=20261210",
+        "https://camelathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672972"
+      ],
+      "review_note": "Connecticut College box score, Framingham State varsity iCal and NESCAC team schedule agree on Connecticut College 66, Framingham State 49. The Eastern-local Dec. 9 game started 7:00 PM (Dec. 10 00:00 UTC). Venue is from the host box score. Fill only the exact existing unscored NCAA card.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "allow_exact_unscored_ncaa_card": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6672972",
+          "away_id": "framingham-state-university",
+          "home_id": "connecticut-college",
+          "away_org_id": 238,
+          "home_org_id": 163
+        },
+        {
+          "game_id": "women-6672972",
+          "away_id": "framingham-st",
+          "home_id": "connecticut-col",
+          "away_org_id": 238,
+          "home_org_id": 163
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
       "sources": [
-        "https://camelathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://camelathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://camelathletics.com/sports/womens-basketball/stats/2026-27/framingham-state-university/boxscore/8291",
+        "https://nescac.com/schedule.aspx?schedule=5045&verify=20261210",
+        "https://www.fsurams.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://www.ncaa.com/game/6672972"
       ],
       "independent_school_count": 1
     },
@@ -48560,6 +48604,7 @@
       "independent_school_count": 2
     },
     {
+      "gender": "women",
       "date": "2026-12-09",
       "away_org_id": 1099,
       "home_org_id": 227,
@@ -48567,11 +48612,40 @@
       "home_score": 67,
       "neutral": false,
       "venue": "",
-      "venue_location": "Fitchburg, Mass.",
-      "source_url": "https://athletics.gordon.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
-      "owner_org_id": 1099,
+      "venue_location": "Fitchburg, MA",
+      "source_type": "official_box_score",
+      "source_url": "https://athletics.gordon.edu/sports/womens-basketball/stats/2026-2027/fitchburg-state/boxscore/11166",
+      "corroborating_urls": [
+        "https://www.fitchburgfalcons.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://athletics.gordon.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ncaa.com/game/6669461"
+      ],
+      "review_note": "Fitchburg State varsity iCal confirms a 67\u201364 home win over Gordon in Fitchburg. Gordon\u2019s official box score and away schedule agree. The Eastern-local Dec. 9 game started 7:00 PM (Dec. 10 00:00 UTC). No arena named in these sources. Fill only the exact existing unscored NCAA card.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "allow_exact_unscored_ncaa_card": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6669461",
+          "away_id": "gordon-college",
+          "home_id": "fitchburg-state-university",
+          "away_org_id": 1099,
+          "home_org_id": 227
+        },
+        {
+          "game_id": "women-6669461",
+          "away_id": "gordon",
+          "home_id": "fitchburg-st",
+          "away_org_id": 1099,
+          "home_org_id": 227
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
       "sources": [
-        "https://athletics.gordon.edu/sports/womens-basketball/schedule/2026-2027?grid=true"
+        "https://athletics.gordon.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://athletics.gordon.edu/sports/womens-basketball/stats/2026-2027/fitchburg-state/boxscore/11166",
+        "https://www.fitchburgfalcons.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://www.ncaa.com/game/6669461"
       ],
       "independent_school_count": 1
     },
@@ -48993,13 +49067,14 @@
       "home_score": 49,
       "neutral": false,
       "venue": "",
-      "venue_location": "St. Davids, Pa.",
-      "source_url": "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "owner_org_id": 8968,
+      "venue_location": "St. Davids, PA",
+      "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 611,
       "sources": [
-        "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.goeasterneagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
-      "independent_school_count": 1
+      "independent_school_count": 2
     },
     {
       "date": "2026-12-09",
@@ -50288,7 +50363,7 @@
     },
     {
       "org_id": 611,
-      "new_results": 4,
+      "new_results": 5,
       "error": null
     },
     {
