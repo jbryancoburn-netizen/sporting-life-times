@@ -307,7 +307,9 @@ def reconcile_verified_gaps(games, evidence):
             continue
         game.update(start_time=new_tip, tipoff_source_url=sources[0], tipoff_source_urls=sources)
         counts["reviewed_tipoff_corrections_applied"] += 1
-    counts["official_tipoffs"] = apply_verified_tipoff_clocks(games, evidence.get("verified_tipoffs", []))
+    changed_tipoffs = apply_verified_tipoff_clocks(games, evidence.get("verified_tipoffs", []))
+    if changed_tipoffs:
+        counts["official_tipoffs"] = changed_tipoffs
     return dict(counts)
 
 
