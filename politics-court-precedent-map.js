@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const docket = '26-426';
-  const transcriptPath = '/oral_arguments/argument_transcripts/2026/26-426_g2bh.pdf';
+  const transcriptPath = '/oral_arguments/argument_transcripts/2026/26-426_j42k.pdf';
   const court = new Set(['www.supremecourt.gov', 'supremecourt.gov']);
   const records = new Set([...court, 'tile.loc.gov', 'www.loc.gov', 'www.govinfo.gov', 'govinfo.gov']);
   const shortCases = {

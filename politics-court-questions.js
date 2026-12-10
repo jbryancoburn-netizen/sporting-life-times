@@ -3,7 +3,7 @@
  const DOCKET='26-426';
  const COURT='https://www.supremecourt.gov';
  const QUESTIONS=COURT+'/docket/docketfiles/html/qp/26-00426qp.pdf';
- const TRANSCRIPT=COURT+'/oral_arguments/argument_transcripts/2026/26-426_g2bh.pdf';
+ const TRANSCRIPT=COURT+'/oral_arguments/argument_transcripts/2026/26-426_j42k.pdf';
  const BRIEFS={
   government:COURT+'/DocketPDF/26/26-426/430567/20261023180105613_26-426ts_DHS_v_DVD_file.pdf',
   respondents:COURT+'/DocketPDF/26/26-426/432892/20261116164637968_26-426%20Brief.pdf',
@@ -17,10 +17,10 @@
    argument:[[5,'14–16','Thomas · Judicial review'],[7,'3–10','Sotomayor · Earlier judicial review case'],[38,'13–18','Sotomayor · Which claims arise from removal?']]},
   {id:'relief',name:'Classwide relief',topic:'Could it issue classwide declarations and set aside the guidance under the APA?',
    briefs:[['government',25,35],['respondents',47,65],['reply',10,16]],
-   argument:[[35,'11–18','Alito · Scope of relief'],[80,'1–17','Gorsuch · Remedy and jurisdiction']]},
+   argument:[[35,'11–18','Alito · Scope of relief'],[80,'5–21','Gorsuch · Remedy and jurisdiction']]},
   {id:'policy',name:'Removal guidance',topic:'Does the guidance violate immigration law, due process, or protections against torture?',
    briefs:[['government',30,40],['respondents',30,48],['reply',12,18]],
-   argument:[[76,'4–16','Alito and Adams · Authority to select a third country'],[21,'18–25','Sotomayor · Notice and review'],[40,'13–18','Sotomayor · Diplomatic assurances']],
+   argument:[[76,'7–19','Alito and Adams · Authority to select a third country'],[21,'18–25','Sotomayor · Notice and review'],[40,'13–18','Sotomayor · Diplomatic assurances']],
    subtopics:[
     ['8 U.S.C. §1231(b)',[['government',31,41],['respondents',30,48],['reply',13,19]]],
     ['Convention Against Torture / FARRA',[['government',35,45],['respondents',37,55],['reply',17,23]]],
@@ -64,7 +64,7 @@
   heading.append(number,copy);
   const list=elem('ol','court-qt-stops');
   list.setAttribute('aria-label',row.name+' from review to ruling');
-  const arg=row.argument.map(([p,lines,title])=>link(title,pin(TRANSCRIPT,p+1),'Tr. '+p+':'+lines));
+  const arg=row.argument.map(([p,lines,title])=>link(title,pin(TRANSCRIPT,p+1),'Tr. '+(lines.includes(':')?lines:p+':'+lines)));
   list.append(stage(0,[link('Court’s questions presented',QUESTIONS,'Question '+(i+1))]),
       stage(1,row.briefs.map(brief)),stage(2,arg),
       stage(3,opinion?[link('Official opinion',opinion),elem('p','court-qt-wait','Question-level disposition not yet verified.')]:

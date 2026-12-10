@@ -26,7 +26,7 @@ if not base:
 base=base.rstrip('/')
 if args.screenshots:
     args.screenshots.mkdir(parents=True,exist_ok=True)
-official='https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/26-426_g2bh.pdf'
+official='https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/26-426_j42k.pdf'
 mp3='https://www.supremecourt.gov/media/audio/mp3files/26-426.mp3'
 with sync_playwright() as pw:
     proxy=os.environ.get('HTTPS_PROXY') if args.url else None
@@ -67,6 +67,10 @@ with sync_playwright() as pw:
         film.locator('button[data-justice="thomas"]').click()
         assert film.get_by_role('link',name='Open transcript passage').get_attribute('href')==official+'#page=6'
         assert film.get_by_role('link',name='8 U.S.C.',exact=False).get_attribute('href').endswith('/s1252/#g')
+        respondent=film.get_by_role('link',name='Question to the respondents',exact=False)
+        assert respondent.get_attribute('href')==official+'#page=72'
+        assert 'lines 4–5' in respondent.inner_text()
+        assert page.locator('a[href*="26-426_g2bh.pdf"]').count()==0
         assert film.locator('[data-stage=pending]').count()==1
         assert film.locator('[data-stage=stay]').count()==3
         assert film.locator('[data-stage=argument]').count()==1
@@ -76,6 +80,9 @@ with sync_playwright() as pw:
         precedent.locator('.court-pm-justice-select').select_option('sotomayor')
         assert precedent.locator('a.court-pm-transcript').first.get_attribute('href')==official+'#page=8'
         assert precedent.locator('a.court-pm-pinpoint').first.get_attribute('href').endswith('#page=21')
+        precedent.locator('.court-pm-case-select').select_option('munaf')
+        precedent.locator('.court-pm-justice-select').select_option('kavanaugh')
+        assert precedent.locator('a.court-pm-transcript[href$="#page=52"]').count()==1
         if not args.replay_only:
             tracker=page.locator('#case-question-tracker')
             tracker.wait_for()
