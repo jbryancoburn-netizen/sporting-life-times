@@ -6,38 +6,32 @@
 <title>Political Life and Times | Political News</title>
 <link rel="stylesheet" href="politics-edition.css?v=20261210-record-updates">
 <script src="politics-edition.js?v=20261210-freshness" defer></script>
-<script src="politics-record-updates.js?v=20261210-law-copies" defer></script>
+<script src="politics-record-updates.js?v=20261210-desk-totals" defer></script>
+<link rel="stylesheet" href="politics-desk-system.css?v=20261210-edition">
 </head>
-<body>
-<header class="masthead">
-<p class="edition-date" id="edition-date"></p>
-<h1><a href="politics.html">Political Life and Times</a></h1>
-<nav aria-label="Politics sections">
-<a href="politics.html">Top Stories</a>
-<a href="politics-results.html">Election Results</a>
-<a href="politics-house.html">States &amp; Districts</a>
-<a href="politics-house-media.html">House on Air</a>
-<a href="politics-election-archive.html">Election Archive</a>
-<a href="politics-members.html?chamber=house">House Records</a>
-<a href="politics-members.html?chamber=senate">Senate Records</a>
-<a href="politics-legislation.html">Bills &amp; Laws</a>
-<a href="politics-supreme-court.html">Supreme Court</a>
-<a href="index.html">Sports</a>
-</nav>
-</header>
+<body data-politics-desk="front">
+<header class="pol-mast"><div class="pol-mast-inner"><a class="pol-brand" href="politics.html"><span class="pol-brand-mark" aria-hidden="true"><b></b><b></b><b></b></span><span>Political Life <i>&amp;</i> Times</span></a><nav aria-label="Political Life and Times desks"><a href="politics.html" aria-current="page">Front page</a> <a href="politics-house.html">House</a> <a href="politics-members.html?chamber=senate">Senate</a> <a href="politics-legislation.html">Bills &amp; laws</a> <a href="politics-supreme-court.html">Supreme Court</a> <a href="politics-results.html">Elections</a> <a href="politics-house-media.html">House on Air</a></nav></div></header>
 <main>
 <section class="public-record" aria-labelledby="political-records-title">
-<p class="public-record-kicker">Congress &amp; the Courts</p>
-<h2 id="political-records-title">The Public Record</h2>
-<p>Read the originals: recorded votes, bill text, enacted laws, and Supreme Court documents.</p>
+<div class="pol-front-hero">
+  <div>
+    <p class="public-record-kicker">Washington · Congress · The Courts</p>
+    <h1 id="political-records-title">The Public Record</h1>
+    <p>Follow a bill from introduction to law, see how your representatives voted, and read the filings behind a Supreme Court case.</p>
+    <div class="pol-hero-links"><a href="#recent-official-records">Recent official records <span aria-hidden="true">↓</span></a><a href="#top-stories">Today’s headlines <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <div class="pol-front-date"><p>Political Life &amp; Times</p><p id="edition-date"></p><span>News, votes and original documents</span></div>
+</div>
 <nav aria-label="Browse original public documents" class="public-record-nav">
-<a href="politics-members.html?chamber=house">House Member Files</a>
-<a href="politics-members.html?chamber=senate">Senate Member Files</a>
-<a href="politics-legislation.html">Bill &amp; Law Files</a>
-<a href="politics-supreme-court.html">Supreme Court Case Files</a>
+<a href="politics-house.html" class="pol-entry house"><span class="pol-entry-kicker">Congress · House</span><strong>House Desk</strong><span>Districts, members and roll calls</span><span class="pol-entry-fact" data-pol-count="house">Browse districts</span></a>
+<a href="politics-members.html?chamber=senate" class="pol-entry senate"><span class="pol-entry-kicker">Congress · Senate</span><strong>Senate Desk</strong><span>Senators, committees and roll calls</span><span class="pol-entry-fact" data-pol-count="senate">Browse senators</span></a>
+<a href="politics-legislation.html" class="pol-entry law"><span class="pol-entry-kicker">Legislation</span><strong>Bills &amp; Laws</strong><span>Text versions, votes and enacted laws</span><span class="pol-entry-fact" data-pol-count="laws">Search documents</span></a>
+<a href="politics-supreme-court.html" class="pol-entry court"><span class="pol-entry-kicker">The bench</span><strong>Supreme Court</strong><span>Case files, opinions and arguments</span><span class="pol-entry-fact" data-pol-count="court">Open the term docket</span></a>
 </nav>
-<h3>Recent official records</h3>
-<p id="public-record-updates-status" class="public-update-muted" role="status">Loading official record updates…</p>
+<div class="pol-section-heading">
+  <div><p class="public-record-kicker">Official sources</p><h2 id="recent-official-records">Recent official records</h2></div>
+  <p id="public-record-updates-status" class="public-update-muted" role="status">Loading official record updates…</p>
+</div>
 <div class="public-record-updates" id="public-record-updates">
 <section id="public-house-updates" class="public-update house"><h3>House votes</h3><ul></ul><p class="public-update-muted"></p><a href="https://clerk.house.gov/Votes">House Clerk vote archive</a></section>
 <section id="public-senate-updates" class="public-update senate"><h3>Senate votes</h3><ul></ul><p class="public-update-muted"></p><a href="https://www.senate.gov/legislative/votes_new.htm">Senate roll-call archive</a></section>
@@ -46,19 +40,21 @@
 </div>
 </section>
 
-<section id="top-stories" aria-labelledby="top-title">
-<div class="section-heading"><h2 id="top-title">Top Stories</h2><p id="news-status" role="status">Loading publisher headlines…</p></div>
+<section id="top-stories" class="pol-news" aria-labelledby="top-title">
+<div class="section-heading"><div><p class="public-record-kicker">Publisher reporting</p><h2 id="top-title">Top stories</h2></div><p id="news-status" role="status">Loading publisher headlines…</p></div>
 <div id="news-front" class="front-grid"></div>
 </section>
-<aside class="atlas-note"><h2>States &amp; Districts</h2>
-<p>Find local reporting, district maps, candidates and election history in the House atlas.</p>
-<a href="politics-house.html">Browse all 50 states and 435 districts</a></aside>
-<section id="briefing" aria-labelledby="latest-title">
+<aside class="pol-news-routes" aria-label="More coverage">
+<a href="politics-house.html"><strong>States &amp; districts</strong><span>See who serves in every voting district</span></a>
+<a href="politics-house-media.html"><strong>House on Air</strong><span>Original interviews and upcoming appearances</span></a>
+<a href="politics-election-archive.html"><strong>Election archive</strong><span>Results and dated election records</span></a>
+</aside>
+<section id="briefing" class="pol-news" aria-labelledby="latest-title">
 <div class="section-heading"><h2 id="latest-title">Latest Headlines</h2><label>Publisher <select id="publisher"><option value="">All publishers</option></select></label></div>
 <div id="news-wire" class="wire-grid"></div>
 <button type="button" id="news-more" hidden>More headlines</button>
 </section>
 </main>
-<footer><a href="politics.html">Political Life and Times</a> <a href="politics-ballots.html#evidence">Official election records</a> <a href="POLITICS_DATA_POLICY.md">Data policy</a></footer>
+<footer><a href="politics.html">Political Life and Times</a> <a href="politics-ballots.html#evidence">Official election records</a> <a href="POLITICS_DATA_POLICY.md">Data policy</a> <a href="index.html">Sports Desks</a></footer>
 </body>
 </html>

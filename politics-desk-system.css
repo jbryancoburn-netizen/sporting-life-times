@@ -1,0 +1,273 @@
+/* Shared Political Life & Times visual system. Individual desks retain their data and controls. */
+[data-politics-desk] {
+  --pol-paper:#edf3f7;
+  --pol-card:#fff;
+  --pol-ink:#132b40;
+  --pol-muted:#485e70;
+  --pol-navy:#112940;
+  --pol-teal:#46d2c7;
+  --pol-link:#0d625b;
+  --pol-rule:#cad9e3;
+  --pol-display:Georgia,"Times New Roman",serif;
+  --pol-text:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --pol-max:1232px;
+  --pol-gutter:clamp(.65rem,2.35vw,1.65rem);
+  min-height:100vh;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  color:var(--pol-ink);
+  background:var(--pol-paper);
+}
+[data-politics-desk] * {box-sizing:border-box}
+[data-politics-desk] :focus-visible {outline:3px solid #247e99;outline-offset:3px}
+.pol-mast {background:var(--pol-navy);border-bottom:3px solid var(--pol-teal);color:#fff}
+.pol-mast-inner {
+  width:min(var(--pol-max),100%);
+  margin:auto;
+  min-height:4.1rem;
+  padding:.66rem var(--pol-gutter);
+  display:flex;
+  gap:.55rem 1.3rem;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+}
+[data-politics-desk] .pol-mast a {color:#e6f0f8;text-decoration:none}
+[data-politics-desk] .pol-mast a:hover {color:#fff;background:rgba(132,226,218,.12)}
+[data-politics-desk] .pol-mast a:focus-visible {outline-color:#62ebdd}
+.pol-brand {
+  border-radius:.4rem;
+  display:inline-flex;
+  gap:.58rem;
+  align-items:center;
+  font:700 clamp(1.03rem,2.1vw,1.45rem)/1.1 var(--pol-display);
+  white-space:nowrap;
+  min-height:2rem;
+}
+.pol-brand i {color:var(--pol-teal);font-weight:400}
+.pol-brand-mark {
+  width:1.66rem;height:1.66rem;flex:none;
+  padding:.35rem .29rem .26rem;
+  display:flex;align-items:end;gap:.14rem;justify-content:center;
+  color:var(--pol-teal);border:1px solid rgba(130,227,219,.65);border-radius:.45rem;
+  background:linear-gradient(148deg,#28615b,#173246);
+}
+.pol-brand-mark b {height:.63rem;width:.15rem;border-radius:.09rem;background:currentColor}
+.pol-brand-mark b:nth-child(2){height:.94rem}
+.pol-mast nav {display:flex;flex-wrap:wrap;align-items:center;gap:.12rem .24rem;min-width:0}
+.pol-mast nav a {
+  display:inline-flex;align-items:center;min-height:2.05rem;
+  border-radius:2rem;padding:.29rem .57rem;font:680 .78rem/1.24 var(--pol-text);
+}
+[data-politics-desk] .pol-mast nav a[aria-current="page"] {
+  background:#244957;color:#e5fffc;box-shadow:inset 0 0 0 1px #43817e;
+}
+[data-politics-desk="front"] > main,[data-politics-desk="air"] > main,[data-politics-desk="elections"] > main,
+[data-politics-desk="front"] > footer,[data-politics-desk="air"] > footer,[data-politics-desk="elections"] > footer {
+  width:min(var(--pol-max),100%);padding-inline:var(--pol-gutter);margin-inline:auto;
+}
+[data-politics-desk="front"] > main,[data-politics-desk="air"] > main,[data-politics-desk="elections"] > main{
+  margin-block:clamp(.8rem,3vw,2.15rem) 2rem;
+}
+[data-politics-desk="front"] > footer,[data-politics-desk="air"] > footer,[data-politics-desk="elections"] > footer {
+  color:var(--pol-muted);border-top:1px solid var(--pol-rule);padding-top:1rem;
+}
+[data-politics-desk="front"] :is(.pol-news,.public-record) {font:400 1rem/1.52 var(--pol-text)}
+[data-politics-desk="front"] .public-record {
+  border:0;border-radius:0;background:transparent;margin:0 0 1.35rem;padding:0;
+}
+.pol-front-hero {
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,.34fr);
+  align-items:end;gap:1rem 1.6rem;
+  background:linear-gradient(128deg,#142b43 30%,#183d55 62%,#0b655e);
+  color:#fff;
+  border:1px solid #2f5269;border-top:4px solid var(--pol-teal);
+  border-radius:1.04rem;
+  padding:clamp(1rem,3.45vw,2.55rem);
+}
+.pol-front-hero::before {
+  content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:52%;pointer-events:none;
+  background:repeating-linear-gradient(124deg,transparent 0 36px,#b7fcf225 37px 38px,transparent 39px 68px);
+  opacity:.55;mask-image:linear-gradient(to right,transparent 5%,#000 80%);
+}
+[data-politics-desk="front"] .pol-front-hero .public-record-kicker {color:#9ae9df;margin:.1rem 0 .65rem}
+.pol-front-hero h1 {
+  margin:0;font:700 clamp(2.75rem,7vw,5.65rem)/.97 var(--pol-display);
+  letter-spacing:-.055em;scroll-margin-top:.8rem;
+}
+.pol-front-hero p:not(.public-record-kicker) {margin:.68rem 0 .85rem;max-width:61ch;color:#e0eff8}
+.pol-front-date {justify-self:stretch;border:1px solid #85c8c453;border-radius:.72rem;background:#102b41a8;padding:.72rem .88rem}
+.pol-front-date p:first-child {font-size:.7rem;text-transform:uppercase;font-weight:730;letter-spacing:.095em;margin:0}
+.pol-front-date p#edition-date {color:#fff;font-size:1rem;font-weight:750;line-height:1.3;margin:.25rem 0}
+.pol-front-date span {font-size:.79rem;color:#d0e8ea}
+.pol-hero-links {display:flex;flex-wrap:wrap;gap:.4rem .55rem}
+.pol-hero-links a {
+  display:inline-flex;gap:.35rem;align-items:center;border:1px solid #a6ded798;border-radius:2rem;
+  color:#ecfffc;padding:.38rem .74rem;font-size:.84rem;font-weight:700;text-decoration:none
+}
+.pol-hero-links a:first-child {color:#123d44;background:#c0f5ed;border-color:#c0f5ed}
+.pol-hero-links a:hover {color:#092d36;background:white}
+[data-politics-desk="front"] .public-record-nav{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin:.65rem 0 1.4rem
+}
+.pol-entry.house,.public-update.house {--pol-desk-accent:#097870;--pol-desk-tint:#dff1eb}
+.pol-entry.senate,.public-update.senate {--pol-desk-accent:#4956b2;--pol-desk-tint:#e9edff}
+.pol-entry.law,.public-update.law {--pol-desk-accent:#8b5616;--pol-desk-tint:#f8ecd9}
+.pol-entry.court,.public-update.court {--pol-desk-accent:#91436f;--pol-desk-tint:#f7e7f1}
+[data-politics-desk="front"] .public-record-nav .pol-entry {
+  min-width:0;min-height:8.1rem;display:flex;flex-direction:column;align-items:start;gap:.2rem;
+  border:1px solid var(--pol-rule);border-top:3px solid var(--pol-desk-accent);
+  border-radius:.78rem;background:#fff;padding:.73rem .86rem;
+  font:400 .84rem/1.3 var(--pol-text);color:var(--pol-muted);
+}
+[data-politics-desk="front"] .public-record-nav .pol-entry:hover {background:var(--pol-desk-tint);border-color:var(--pol-desk-accent)}
+.pol-entry-kicker {text-transform:uppercase;letter-spacing:.075em;font-size:.66rem;font-weight:780;color:var(--pol-desk-accent)}
+.pol-entry strong {font:700 clamp(1.12rem,2.3vw,1.57rem)/1.14 var(--pol-display);color:var(--pol-ink)}
+.pol-entry-fact {margin-top:auto;padding:.2rem .47rem;border-radius:2rem;background:var(--pol-desk-tint);font-weight:730;font-size:.71rem;color:var(--pol-ink)}
+.pol-section-heading {display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;margin-bottom:.57rem}
+[data-politics-desk="front"] .pol-section-heading h2,
+[data-politics-desk="front"] .pol-news h2 {margin:0;color:var(--pol-ink);font:700 clamp(1.56rem,3.65vw,2.28rem)/1.12 var(--pol-display)}
+[data-politics-desk="front"] .public-record-kicker {color:#0c675f;margin:0 0 .2rem}
+[data-politics-desk="front"] .public-record-updates {grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+[data-politics-desk="front"] .public-update {
+  border:1px solid var(--pol-rule);border-top:3px solid var(--pol-desk-accent);border-radius:.72rem;
+  padding:.68rem .76rem;background:linear-gradient(180deg,var(--pol-desk-tint),#fff 4.5rem);
+}
+[data-politics-desk="front"] .public-update h3 {color:var(--pol-ink);font:700 1.14rem/1.14 var(--pol-display);margin:0 0 .62rem}
+[data-politics-desk="front"] .public-update h4 {font:700 1rem/1.25 var(--pol-display)}
+[data-politics-desk="front"] .public-update h4 a {color:var(--pol-ink);text-decoration:none}
+[data-politics-desk="front"] .public-update h4 a:hover {text-decoration:underline}
+[data-politics-desk="front"] .public-update li {border-color:var(--pol-rule)}
+[data-politics-desk="front"] .public-update-meta {font-size:.73rem}
+[data-politics-desk="front"] .pol-news {
+  padding:clamp(.78rem,2.15vw,1.5rem);border:1px solid var(--pol-rule);border-radius:1rem;background:#fff;
+  margin:0 0 1rem;scroll-margin-top:1rem;
+}
+[data-politics-desk="front"] .pol-news .section-heading {border-color:var(--pol-rule);margin-bottom:.85rem;align-items:end}
+[data-politics-desk="front"] .pol-news .section-heading .public-record-kicker {font-size:.72rem}
+[data-politics-desk="front"] .front-grid {grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:.72rem}
+[data-politics-desk="front"] .front-grid > div {
+  border-left:0;padding:.77rem;background:#f3f7fa;border-radius:.63rem;border-top:3px solid #84a2b8;
+}
+[data-politics-desk="front"] .front-grid .lead-col {background:#e2f1f5;border-top-color:#15827c}
+[data-politics-desk="front"] .front-grid h3 {color:var(--pol-ink);font:700 1.18rem/1.24 var(--pol-display)}
+[data-politics-desk="front"] .lead-col .story:first-child h3 {font-size:clamp(1.4rem,3vw,2.45rem);line-height:1.12}
+[data-politics-desk="front"] .wire-grid h3 {font:700 1.22rem/1.22 var(--pol-display)}
+.pol-news-routes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:0 0 1rem}
+.pol-news-routes a {
+  padding:.63rem .77rem;background:#e5edf5;border:1px solid var(--pol-rule);border-radius:.65rem;
+  text-decoration:none;color:var(--pol-ink);min-width:0;overflow-wrap:anywhere;
+}
+.pol-news-routes a:is(:hover,:focus-visible) {background:#d8eae9}
+.pol-news-routes strong {display:block;font:700 1.03rem/1.22 var(--pol-display)}
+.pol-news-routes span {font:400 .77rem/1.36 var(--pol-text);color:var(--pol-muted)}
+/* Apply the same editorial rhythm to native desks without changing their record widgets. */
+[data-politics-desk="house"] .hd-frame {margin-top:clamp(.75rem,2.5vw,1.8rem)}
+[data-politics-desk="members"] .member-frame {width:min(100% - 2 * var(--pol-gutter),1179px);margin-top:clamp(.75rem,2.5vw,1.75rem);gap:.65rem}
+[data-politics-desk="members"] .member-hero,
+[data-politics-desk="bills"] .record-hero,
+[data-politics-desk="court"] .hero,[data-politics-desk="justices"] .hero,
+[data-politics-desk="air"] .onair-header {
+  border-radius:1rem;border-top:4px solid #48c9c2;
+}
+[data-politics-desk="members"] .member-hero {background:linear-gradient(122deg,#122e46,#18455b 73%,#0a6257)}
+[data-politics-desk="members"] .member-totals div {background:#fff;border-color:var(--pol-rule);border-top-color:#218782}
+[data-politics-desk="members"] .member-totals div:nth-child(2) {border-top-color:#5b62aa}
+[data-politics-desk="members"] .member-totals div:nth-child(3) {border-top-color:#527d98}
+[data-politics-desk="members"] .member-totals div:nth-child(4) {border-top-color:#b47a36}
+[data-politics-desk="members"] .member-section,
+[data-politics-desk="members"] .member-grid li {background:#fff;border-color:var(--pol-rule)}
+[data-politics-desk="members"] .member-grid li {border-left:3px solid #87a7b8;border-radius:.74rem}
+[data-politics-desk="members"] .member-grid li:has(.member-party-d) {border-left-color:#5986ba}
+[data-politics-desk="members"] .member-grid li:has(.member-party-r) {border-left-color:#bb675a}
+[data-politics-desk="members"] .member-grid li:has(.member-vacant) {border-left-color:#9f742c}
+[data-politics-desk="members"] .member-person {font:700 1.12rem/1.23 var(--pol-display);overflow-wrap:anywhere}
+[data-politics-desk="members"] .member-record-lead {background:#e1f1f0;border-left-color:#35918a}
+[data-politics-desk="bills"] .record-hero {background:linear-gradient(117deg,#112d46,#154760 70%,#14766d)}
+[data-politics-desk="bills"] .record-controls,
+[data-politics-desk="members"] .member-filters {background:#edf4f7;border:1px solid #d0dee6;border-radius:.75rem;padding:.66rem}
+[data-politics-desk="court"] .frame,[data-politics-desk="justices"] .frame {padding-top:clamp(.65rem,2vw,1.25rem)}
+[data-politics-desk="court"] .hero, [data-politics-desk="justices"] .hero {border-top-color:#ae9ede}
+[data-politics-desk] .pol-desk-crosslink {font:700 .82rem/1.42 var(--pol-text);display:inline-block;margin-top:.55rem;color:#e7f7fb;overflow-wrap:anywhere}
+[data-politics-desk="court"] .document-library {border-left:4px solid #7866a7}
+[data-politics-desk="air"] .onair {margin:0;border-radius:1rem}
+[data-politics-desk="air"] .onair-header h1 {font:700 clamp(2rem,6vw,4rem)/1.02 var(--pol-display);margin:.3rem 0;color:#fff}
+[data-politics-desk="air"] .onair-header {background:linear-gradient(118deg,#122c44,#284560 70%,#594a76);border-top-color:#8ed5da}
+[data-politics-desk="elections"] .election-ledger {border-top:4px solid #bf9655;border-radius:.9rem;box-shadow:0 1px 2px #14314a13}
+[data-politics-desk="elections"] .election-ledger h1 {font:700 clamp(2rem,6vw,4.2rem)/1.05 var(--pol-display);margin:.35rem 0}
+[data-politics-desk="elections"] .pol-election-links {display:flex;flex-wrap:wrap;gap:.45rem 1rem}
+[data-politics-desk="elections"] .pol-election-links a {color:var(--pol-link);font-weight:680}
+@media (max-width:980px){
+  [data-politics-desk="front"] .public-record-updates{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:740px){
+  .pol-mast-inner{justify-content:start;gap:.28rem .8rem}
+  .pol-mast nav{width:100%;gap:.03rem .14rem}
+  .pol-mast nav a{padding:.22rem .43rem;font-size:.77rem}
+  .pol-front-hero{grid-template-columns:minmax(0,1fr);gap:.8rem}
+  .pol-front-date{justify-self:start;padding:.48rem .68rem}
+  .pol-front-date p:first-child,.pol-front-date span{display:none}
+  .pol-front-date p#edition-date{margin:0;font-size:.86rem}
+  [data-politics-desk="front"] .public-record-nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:1rem}
+  [data-politics-desk="front"] .public-record-nav .pol-entry{min-height:7.6rem;padding:.61rem}
+  [data-politics-desk="front"] .front-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-politics-desk="front"] .front-grid > .lead-col{margin-bottom:0}
+}
+@media (max-width:455px){
+  [data-politics-desk="front"] .front-grid,[data-politics-desk="front"] .public-record-updates,.pol-news-routes {grid-template-columns:minmax(0,1fr)}
+  [data-politics-desk="front"] .pol-section-heading{gap:.15rem}
+  [data-politics-desk="front"] .front-grid > div + div{padding-inline:.7rem}
+  [data-politics-desk="front"] .public-record-nav .pol-entry{min-height:7.35rem;font-size:.76rem}
+  .pol-entry strong{font-size:1.07rem}
+  .pol-entry-fact{font-size:.65rem}
+}
+
+.pol-subnav {display:flex;flex-wrap:wrap;gap:.25rem .55rem;align-items:center;
+  max-width:var(--pol-max);padding:.6rem var(--pol-gutter) 0;margin:auto;}
+[data-politics-desk] .pol-subnav a {font:700 .81rem/1.3 var(--pol-text);color:#335969;
+  text-decoration:none;padding:.37rem .65rem;border-radius:2rem;border:1px solid var(--pol-rule);background:#fafcff}
+[data-politics-desk] .pol-subnav a[aria-current="page"] {background:#dce6f5;border-color:#98a9cb;color:#263e68}
+[data-politics-desk] .pol-subnav a:hover {color:#14365c;background:#e0edf8}
+[data-politics-desk] .pol-mast-inner {max-width:var(--pol-max)}
+[data-politics-desk] .pol-mast a[aria-current="page"],
+[data-politics-desk] .pol-mast .pol-brand {color:#f1fbff!important}
+[data-politics-desk] .pol-mast nav a {color:#e6f0f8!important}
+[data-politics-desk="state"] .pol-mast, [data-politics-desk="district"] .pol-mast {margin:0;width:100%}
+[data-politics-desk="court"] .case-head,[data-politics-desk="justices"] .profile-head {
+  border-radius:.9rem .9rem 0 0;border-top:3px solid #ae9ede;
+}
+[data-politics-desk="court"] .case-head .button,[data-politics-desk="court"] .hero .button {
+  background:#213d57;border-color:#7293ae;border-radius:.61rem;color:#f0f9ff;
+}
+[data-politics-desk="court"] .case-head .button.primary,[data-politics-desk="court"] .hero .button.primary {
+  background:#d8efec;border-color:#d8efec;color:#173f48;
+}
+[data-politics-desk="court"] .case-head .button:hover,[data-politics-desk="court"] .hero .button:hover {background:#f0fcfd;color:#193b4e}
+[data-politics-desk="court"] .case-jumps,[data-politics-desk="justices"] .dossier-jumps {
+  background:#e0eaf2;border:1px solid #c8dae8;border-radius:0 0 .85rem .85rem;padding:.57rem .68rem;gap:.25rem .36rem;
+}
+[data-politics-desk="court"] .case-jumps a,[data-politics-desk="justices"] .dossier-jumps a {
+  padding:.2rem .43rem;border-radius:2rem;background:#f5f9fc;border:1px solid #c6d7e2;text-decoration:none;
+}
+[data-politics-desk="court"] .case-jumps a:hover,[data-politics-desk="justices"] .dossier-jumps a:hover {background:#d4efea}
+[data-politics-desk="court"] .case-status-panel {
+  display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));margin:.65rem 0;
+}
+[data-politics-desk="court"] .case-status-item {
+  display:grid;gap:.25rem;align-content:start;padding:.65rem .8rem;
+  border:1px solid var(--pol-rule);border-radius:.75rem;background:#fff;color:var(--pol-ink);
+}
+[data-politics-desk="court"] .case-status-item p {margin:0;font:400 .85rem/1.4 var(--pol-text)}
+[data-politics-desk="court"] .case-status-badge {
+  justify-self:start;padding:.24rem .56rem;border-radius:2rem;
+  font:750 .77rem/1.28 var(--pol-text);color:#334b64;background:#e8eef5;border:1px solid #b9cbdb;
+}
+[data-politics-desk="court"] .case-status-badge[data-state="granted"] {color:#135641;background:#daf1e5;border-color:#94cdb7}
+[data-politics-desk="court"] .case-status-badge:is([data-state="denied"],[data-state="cert-denied"]) {color:#7a3042;background:#f7e6ed;border-color:#e8bac9}
+[data-politics-desk="court"] .case-status-badge:is([data-state="partial"],[data-state="pending"]) {color:#704217;background:#f7ecd9;border-color:#dcc397}
+[data-politics-desk="court"] .case-status-badge:is([data-state="decided"],[data-state="dismissed"],[data-state="withdrawn"]) {color:#413f7e;background:#e5e9fa;border-color:#bcc4e7}
+[data-politics-desk="court"] .case-status-context {color:var(--pol-muted)}
+[data-politics-desk="court"] .case-status-source {font:680 .78rem/1.35 var(--pol-text);color:var(--pol-link)}
+@media(min-width:860px){[data-politics-desk="court"] .filters:has(.case-status-filter){grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))}}

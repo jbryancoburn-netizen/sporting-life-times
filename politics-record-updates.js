@@ -98,6 +98,24 @@
   const roll=load("data/politics-member-records.json");
   const courtTerm=load("data/scotus-term-2026.json");
   const legislation=load("data/politics-legislation/119/index.json");
+  const compact=new Intl.NumberFormat("en-US");
+  function setCount(kind,value){
+    const node=document.querySelector('[data-pol-count="'+kind+'"]');
+    if(node&&value)node.textContent=value;
+  }
+  roll.then(d=>{
+    const seats=Object.values(d.house_offices||{}).filter(o=>o.role==="Representative").length;
+    const senators=Object.values(d.members||{}).filter(m=>m.chamber==="senate").length;
+    if(seats)setCount("house",compact.format(seats)+" voting seats");
+    if(senators)setCount("senate",compact.format(senators)+" senators");
+  }).catch(()=>{});
+  courtTerm.then(d=>{
+    if(/^20\d{2}$/.test(d.term))setCount("court","October Term "+d.term);
+  }).catch(()=>{});
+  legislation.then(d=>{
+    if(Number.isInteger(d.measures)&&d.measures>0)setCount("laws",compact.format(d.measures)+" measures");
+  }).catch(()=>{});
+
   const batches=[
     [roll,"public-house-updates",data=>votes(data,"house")],
     [roll,"public-senate-updates",data=>votes(data,"senate")],
