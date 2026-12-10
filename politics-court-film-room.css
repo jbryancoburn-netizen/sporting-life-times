@@ -1,0 +1,87 @@
+/* Courtroom studio, source navigator and seated bench. Scoped to the casefile. */
+#case-film-room,#case-precedent-map,#case-question-tracker{min-width:0;scroll-margin-top:1rem;margin:0 0 1.05rem}
+#case-film-room{--film-ink:#17273c;--film-gold:#eed8a6;--film-teal:#c6ece6;--film-trim:#b59155;background:#fbf8f0;border:1px solid #d4c9b4;color:var(--film-ink)}
+.court-film-head{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1rem,3.8vw,2rem);color:#fff8e7;
+ background:linear-gradient(112deg,#142a40,#1c403f);border-bottom:3px solid #bb9559}
+.court-film-head::after{content:"";position:absolute;inset:0 0 0 48%;z-index:-1;opacity:.51;
+ background:url('politics-court-portico.svg') no-repeat right bottom / min(95%,30rem) auto;pointer-events:none}
+.court-film-head h2{font:500 clamp(2rem,5vw,3.65rem)/1.02 var(--serif);letter-spacing:-.035em;margin:.36rem 0 .45rem}
+.court-film-head p:not(.court-film-kicker){max-width:42rem;color:#e3e9ed;font-size:.93rem}
+.court-film-kicker{font-size:.71rem;line-height:1.36;letter-spacing:.12em;font-weight:800;text-transform:uppercase;color:#336b6a}
+.court-film-head .court-film-kicker{color:#eed8a6}
+.court-film-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:.72rem;padding:.9rem .9rem .72rem}
+.court-film-panel{min-width:0;border:1px solid #d7cebc;background:#fffdf8;padding:.8rem;border-top:3px solid #6a8596}
+.court-film-reading{border-top-color:#427d72;background:#f0f6f2}
+.court-film-studio h3,.court-film-bench h3,.court-film-trail h3{font:500 clamp(1.3rem,2.7vw,1.86rem)/1.14 var(--serif);margin:.17rem 0 .5rem}
+.court-film-recording audio{display:block;width:100%;max-width:100%;height:2.72rem;margin:.45rem 0}
+.court-film-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.32rem .68rem;margin:.38rem 0 .54rem;font-size:.82rem}
+.court-film-subhead{font-size:.79rem;font-weight:750;margin-top:.55rem}
+.court-film-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem;margin-top:.27rem}
+.court-film-chapter,.court-film-preview-toggle,.court-film-cue,.court-film-seat,.court-film-turn-cue{
+ cursor:pointer;min-width:0;overflow-wrap:anywhere;font:680 .79rem/1.25 var(--sans);border:1px solid #a8b7bd;background:#f2f6f6;
+ color:#23465e;border-radius:.2rem;padding:.33rem .46rem}
+.court-film-chapter{min-height:3rem;text-align:left}
+.court-film-chapter small{display:block;font-size:.68rem;color:#536577;margin-top:.12rem}
+.court-film-chapter:hover,.court-film-preview-toggle:hover,.court-film-seat:hover,.court-film-turn-cue:hover{background:#e2edea}
+.court-film-chapter[aria-pressed="true"]{color:#fff;background:#275968;border-color:#275968}
+.court-film-chapter[aria-pressed="true"] small{color:#e5efed}
+.court-film-selected{font-weight:740;color:#203e5b;overflow-wrap:anywhere;font-size:.94rem}
+.court-film-source,.court-film-cue{display:inline-flex;align-items:center;min-height:2.25rem;background:#235b55;color:#fff;text-decoration:none;padding:.38rem .54rem;border-radius:.2rem;border:1px solid #235b55;font-size:.82rem;font-weight:740}
+.court-film-source:hover,.court-film-cue:hover{background:#194940}
+.court-film-preview-toggle{min-height:2.25rem}
+.court-film-muted{color:#505d67;font-size:.82rem;line-height:1.43;margin:.28rem 0}
+.court-film-preview iframe{display:block;width:100%;height:min(48vh,30rem);border:1px solid #99a9ab;background:#fff}
+.court-film-bench,.court-film-trail{margin:.15rem .9rem .9rem;padding:.95rem;border:1px solid #d7cebc;background:#fffdf8}
+.court-film-seating{font-size:.77rem}
+.court-film-seats{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.37rem;
+ margin:.64rem 0;background:linear-gradient(#273848,#1e2e3c);border-bottom:5px solid #b58f57;padding:.55rem .5rem .47rem;border-radius:.5rem .5rem .1rem .1rem}
+.court-film-seat{background:#e8ded0;color:#233446;border-color:#c3aa87;min-height:2.72rem;padding:.35rem .2rem;font-size:clamp(.7rem,1.3vw,.86rem)}
+.court-film-seat[data-chief]{background:#eddbaf}
+.court-film-seat[aria-pressed="true"]{background:#d3eee5;color:#143f37;outline:2px solid #6ac4b0;outline-offset:1px}
+.court-film-seat:focus-visible{outline:2px solid #ffdea8;outline-offset:2px}
+.court-film-inquiry{min-width:0}
+.court-film-inquiry-heading{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem .7rem;flex-wrap:wrap;margin:.64rem 0 .45rem}
+.court-film-inquiry-heading h4{font:600 1.34rem var(--serif);margin:0}
+.court-film-inquiry-heading a{font-size:.8rem}
+.court-film-turns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.38rem}
+.court-film-turn{min-width:0;border:1px solid #d6dad6;border-left:2px solid #5b8d83;background:#f0f5f2;padding:.44rem .54rem}
+.court-film-turn h5{margin:0 0 .2rem;color:#234258;font:700 .9rem/1.24 var(--serif);overflow-wrap:anywhere}
+.court-film-turn a{display:block;font-size:.76rem;margin-top:.2rem;overflow-wrap:anywhere}
+.court-film-turn-cue{padding:.2rem .34rem;font-size:.72rem}
+.court-film-decision{margin-top:.54rem;padding:.48rem .56rem;background:#f3ead7;border-left:3px solid #ac824c;font-size:.79rem;line-height:1.42}
+.court-film-decision strong{display:block}
+.court-film-steps{list-style:none;padding:0;margin:.62rem 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.court-film-step{--step:#2a5474;--step-bg:#e8eff4;border-top:3px solid var(--step);background:var(--step-bg);padding:.57rem .62rem;min-width:0;position:relative}
+.court-film-step[data-stage="emergency"]{--step:#823d52;--step-bg:#f3e7eb}
+.court-film-step[data-stage="argument"]{--step:#22675b;--step-bg:#e6f0e9}
+.court-film-step[data-stage="pending"]{--step:#71634e;--step-bg:#f3eee3;border-top-style:dashed}
+.court-film-step[data-stage="decision"]{--step:#884d19;--step-bg:#f5ecd7}
+.court-film-step .court-film-kicker{color:var(--step);font-size:.65rem}
+.court-film-step h4{font:700 1.02rem/1.2 var(--serif);margin:.27rem 0 .17rem;overflow-wrap:anywhere}
+.court-film-step time,.court-film-step a{display:block;font-size:.75rem;overflow-wrap:anywhere}
+.court-film-step a{margin-top:.14rem}
+@media(max-width:48rem){.court-film-seats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:38rem){
+ .court-film-studio{grid-template-columns:1fr;padding:.64rem .57rem .52rem}
+ .court-film-bench,.court-film-trail{margin:0 .57rem .57rem;padding:.7rem}
+ .court-film-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .court-film-preview iframe{height:19rem}
+}
+@media(max-width:23rem){.court-film-steps{grid-template-columns:1fr}}
+.court-film-replay>h3,.court-film-replay>.court-film-kicker{margin-left:.94rem}
+.court-film-replay>.court-film-kicker{margin-top:.85rem}
+.court-film-replay>h3{font:500 1.7rem/1.13 var(--serif);margin-top:.12rem;margin-bottom:0}
+.court-film-studio{padding-top:.58rem}
+.court-film-panel h4{margin:0 0 .28rem;font:650 1.12rem/1.22 var(--serif)}
+.court-film-panel>a,.court-film-panel .court-film-reference-list a,.court-film-extra>a{font-size:.81rem;overflow-wrap:anywhere}
+.court-film-action{display:inline-flex;align-items:center;min-height:2.15rem;border:1px solid #91aaa6;background:#eff6f2;border-radius:.2rem;color:#254c59;font:710 .78rem/1.2 var(--sans);padding:.28rem .55rem;text-decoration:none;cursor:pointer;margin:.18rem .28rem .18rem 0}
+.court-film-action:hover{background:#d9eae4}
+.court-film-action.court-film-cue{background:#235b55;color:#fff}
+.court-film-panel iframe{width:100%;height:min(51vh,29rem);border:1px solid #b9caca;background:white;margin-top:.28rem}
+.court-film-reference-list{list-style:none;padding:0;margin:.18rem 0 .48rem}
+.court-film-reference-list li{border-top:1px solid #d7e3df;padding:.29rem 0;color:#395760;font-size:.79rem}
+.court-film-selection strong{color:#29445a}
+.court-film-seat-mark{display:grid;place-items:center;margin:0 auto .25rem;font:600 1.05rem/1 var(--serif);background:#f7eedc;border:1px solid #b59e72;border-radius:50%;width:1.52rem;aspect-ratio:1}
+.court-film-seat-name{display:block}
+.court-film-step[data-stage="stay"]{--step:#823d52;--step-bg:#f3e7eb}
+.court-film-step p:not(.court-film-kicker){font-size:.78rem}
