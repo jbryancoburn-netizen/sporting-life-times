@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-09T23:54:57.904Z",
+  "as_of": "2026-12-10T00:00:19.531Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -12,11 +12,11 @@
     "status": "Provisional parameters; no DIII historical calibration claimed"
   },
   "coverage": {
-    "discovered_teams": 768,
+    "discovered_teams": 764,
     "confirmed_d3_teams": 406,
     "published_games": 2520,
     "valid_fixtures": 2520,
-    "eligible_finals": 1344,
+    "eligible_finals": 1345,
     "duplicate_scorecards_collapsed": 545,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
@@ -26,12 +26,12 @@
     "failed_days": [],
     "historical_scoreboard_replays": [],
     "reconciled_scoreboard_aliases": 367,
-    "unreferenced_alias_rows_removed": 0,
+    "unreferenced_alias_rows_removed": 4,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
     "verified_logo_slugs": 325,
-    "unmatched_logo_slugs": 443,
+    "unmatched_logo_slugs": 439,
     "official_directory_count": 406,
     "ncaa_projected_programs": 407,
     "official_vs_projection_gap": 1,
@@ -497,7 +497,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1479.5,
+      "elo": 1479.7,
       "w": 3,
       "l": 5,
       "games_rated": 8,
@@ -2090,18 +2090,6 @@
       "id": "columbia",
       "name": "Columbia",
       "slug": "columbia",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
-      "id": "concordia-tx",
-      "name": "Concordia (TX)",
-      "slug": "concordia-tx",
       "conference": "",
       "d3_confirmed": false,
       "identity_source": "NCAA game scoreboard",
@@ -4134,18 +4122,6 @@
       "games_rated": 0
     },
     {
-      "id": "ill-wesleyan",
-      "name": "Ill. Wesleyan",
-      "slug": "ill-wesleyan",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
       "id": "illinois-college",
       "name": "Illinois College",
       "slug": "illinois-col",
@@ -4179,10 +4155,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1522.1,
-      "w": 2,
+      "elo": 1529.3,
+      "w": 3,
       "l": 0,
-      "games_rated": 2
+      "games_rated": 3
     },
     {
       "id": "illinois-st",
@@ -4799,10 +4775,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1430.2,
+      "elo": 1423,
       "w": 0,
-      "l": 6,
-      "games_rated": 6
+      "l": 7,
+      "games_rated": 7
     },
     {
       "id": "lamar",
@@ -6474,18 +6450,6 @@
       "w": 1,
       "l": 3,
       "games_rated": 4
-    },
-    {
-      "id": "north-central-il",
-      "name": "North Central (IL)",
-      "slug": "north-central-il",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
     },
     {
       "id": "north-central-mn",
@@ -12200,7 +12164,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1543.9,
+      "elo": 1543.6,
       "w": 5,
       "l": 1,
       "games_rated": 6,
@@ -12350,18 +12314,6 @@
       "id": "york-ny",
       "name": "York (NY)",
       "slug": "york-ny",
-      "conference": "",
-      "d3_confirmed": false,
-      "identity_source": "NCAA game scoreboard",
-      "elo": 1500,
-      "w": 0,
-      "l": 0,
-      "games_rated": 0
-    },
-    {
-      "id": "york-pa",
-      "name": "York (PA)",
-      "slug": "york-pa",
       "conference": "",
       "d3_confirmed": false,
       "identity_source": "NCAA game scoreboard",
@@ -69413,7 +69365,7 @@
       "id": "men-6671902",
       "date": "2026-12-02",
       "away": "lakeland-university",
-      "home": "iit",
+      "home": "illinois-institute-of-technology",
       "status": "final",
       "away_score": 89,
       "home_score": 90,
@@ -69422,14 +69374,30 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "legacy_scoreboard_identity_review": {
         "register": "d3-reviewed-legacy-scoreboard-aliases-2026-27.json",
         "reviewed_at": "2026-12-09",
         "school_index_url": "https://www.ncaa.com/json/schools",
         "school_result_url": "https://www.illinoistechathletics.com/sports/mens-basketball/schedule?grid=true",
         "school_result_org_id": 30172
-      }
+      },
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "iit",
+          "source_slug": "iit",
+          "ncaa_org_id": 30172,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Keating Sports Center",
+      "venue_location": "Chicago, IL",
+      "venue_source_urls": [
+        "https://www.illinoistechathletics.com/sports/mens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1513.1,
+      "pregame_elo_away": 1441.3,
+      "pred_home_pct": 68.7
     },
     {
       "id": "men-6671940",
@@ -74025,9 +73993,9 @@
       "venue_source_urls": [
         "https://www.illinoistechathletics.com/sports/mens-basketball/schedule?grid=true"
       ],
-      "pregame_elo_home": 1513.1,
+      "pregame_elo_home": 1520.6,
       "pregame_elo_away": 1488.5,
-      "pred_home_pct": 62.6
+      "pred_home_pct": 63.6
     },
     {
       "id": "men-6667089",
@@ -77647,9 +77615,9 @@
         "https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.wlcsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
-      "pregame_elo_home": 1441.3,
+      "pregame_elo_home": 1433.8,
       "pregame_elo_away": 1532.8,
-      "pred_home_pct": 46.2
+      "pred_home_pct": 45.1
     },
     {
       "id": "men-6671949",
@@ -83620,7 +83588,7 @@
       "away": "concordia-college-moorhead",
       "home": "st-olaf-college",
       "status": "live",
-      "away_score": 30,
+      "away_score": 32,
       "home_score": 40,
       "start_time": "6:15 PM ET",
       "source_url": "https://www.ncaa.com/game/6660388",
@@ -83714,8 +83682,8 @@
       "away": "wesleyan-university-connecticut",
       "home": "manhattanville-university",
       "status": "live",
-      "away_score": 44,
-      "home_score": 37,
+      "away_score": 51,
+      "home_score": 44,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6663945",
       "source_provider": "NCAA GraphQL",
@@ -83792,7 +83760,7 @@
       "away": "springfield-college",
       "home": "u-s-coast-guard-academy",
       "status": "live",
-      "away_score": 47,
+      "away_score": 49,
       "home_score": 32,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6665046",
@@ -83926,8 +83894,8 @@
       "away": "st-marys-mn",
       "home": "gustavus-adolphus-college",
       "status": "live",
-      "away_score": 3,
-      "home_score": 4,
+      "away_score": 5,
+      "home_score": 11,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6668090",
       "source_provider": "NCAA GraphQL",
@@ -84974,8 +84942,8 @@
       "away": "st-josephs-li",
       "home": "hunter-college",
       "status": "live",
-      "away_score": 21,
-      "home_score": 25,
+      "away_score": 25,
+      "home_score": 27,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672932",
       "source_provider": "NCAA GraphQL",
@@ -85442,8 +85410,8 @@
       "away": "misericordia-university",
       "home": "arcadia-university",
       "status": "live",
-      "away_score": 33,
-      "home_score": 30,
+      "away_score": 37,
+      "home_score": 36,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679684",
       "source_provider": "NCAA GraphQL",
@@ -93439,10 +93407,18 @@
       "home_score": null,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6649674",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "immaculata",
+          "source_slug": "immaculata",
+          "ncaa_org_id": 303,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6654393",
@@ -93454,7 +93430,7 @@
       "home_score": null,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6654393",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": false
@@ -93469,7 +93445,7 @@
       "home_score": null,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6654766",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": false
@@ -93484,7 +93460,7 @@
       "home_score": null,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6662066",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93513,7 +93489,7 @@
       "home_score": null,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6662129",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93522,6 +93498,12 @@
           "source_id": "trinity-tx",
           "source_slug": "trinity-tx",
           "ncaa_org_id": 715,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "centre",
+          "source_slug": "centre",
+          "ncaa_org_id": 132,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
@@ -93541,10 +93523,18 @@
       "home_score": null,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6662810",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "blackburn",
+          "source_slug": "blackburn",
+          "ncaa_org_id": 64,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6664246",
@@ -93556,7 +93546,7 @@
       "home_score": null,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664246",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93566,6 +93556,20 @@
         "home_org_id": 1115,
         "neutral": true,
         "source_url": "https://www.cuwfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      },
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "hanover",
+          "source_slug": "hanover",
+          "ncaa_org_id": 1115,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "concordia-wi",
+          "source_slug": "concordia-wi",
+          "ncaa_org_id": 1036,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
       }
     },
     {
@@ -93578,7 +93582,7 @@
       "home_score": null,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664283",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93587,6 +93591,12 @@
           "source_id": "monmouth-il",
           "source_slug": "monmouth-il",
           "ncaa_org_id": 438,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "millikin",
+          "source_slug": "millikin",
+          "ncaa_org_id": 424,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
@@ -93599,16 +93609,24 @@
       "id": "men-6664447",
       "date": "2026-12-18",
       "away": "washington-st-louis",
-      "home": "ill-wesleyan",
+      "home": "illinois-wesleyan-university",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664447",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "ill-wesleyan",
+          "source_slug": "ill-wesleyan",
+          "ncaa_org_id": 300,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6664597",
@@ -93620,11 +93638,17 @@
       "home_score": null,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664597",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "gettysburg",
+          "source_slug": "gettysburg",
+          "ncaa_org_id": 258,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "augustana-il",
           "source_slug": "augustana-il",
@@ -93650,7 +93674,7 @@
       "home_score": null,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664659",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93658,7 +93682,21 @@
       "venue_location": "Galesburg, IL",
       "venue_source_urls": [
         "https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "greenville",
+          "source_slug": "greenville",
+          "ncaa_org_id": 1111,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "knox",
+          "source_slug": "knox",
+          "ncaa_org_id": 337,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6664896",
@@ -93670,11 +93708,17 @@
       "home_score": null,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6664896",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "roanoke",
+          "source_slug": "roanoke",
+          "ncaa_org_id": 578,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "marymount-va",
           "source_slug": "marymount-va",
@@ -93694,16 +93738,24 @@
       "id": "men-6667216",
       "date": "2026-12-18",
       "away": "sunyit",
-      "home": "york-pa",
+      "home": "york-college-pennsylvania",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667216",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "york-pa",
+          "source_slug": "york-pa",
+          "ncaa_org_id": 815,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6667909",
@@ -93715,10 +93767,18 @@
       "home_score": null,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667909",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "salve-regina",
+          "source_slug": "salve-regina",
+          "ncaa_org_id": 623,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6668219",
@@ -93730,7 +93790,7 @@
       "home_score": null,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6668219",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93739,22 +93799,44 @@
       "venue_source_urls": [
         "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "randolph",
+          "source_slug": "randolph",
+          "ncaa_org_id": 566,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "gallaudet",
+          "source_slug": "gallaudet",
+          "ncaa_org_id": 245,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6669216",
       "date": "2026-12-18",
       "away": "washington-col",
-      "home": "notre-dame-md",
+      "home": "notre-dame-of-maryland-university",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669216",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "notre-dame-md",
+          "source_slug": "notre-dame-md",
+          "ncaa_org_id": 8600,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6670598",
@@ -93766,7 +93848,7 @@
       "home_score": null,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670598",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93775,7 +93857,21 @@
       "venue_source_urls": [
         "https://www.berryvikings.com/sports/mens-basketball/schedule/2026-2027?grid=true",
         "https://www.rhodeslynx.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "rhodes",
+          "source_slug": "rhodes",
+          "ncaa_org_id": 573,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "berry",
+          "source_slug": "berry",
+          "ncaa_org_id": 973,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6670784",
@@ -93787,7 +93883,7 @@
       "home_score": null,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670784",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93795,7 +93891,21 @@
       "venue_source_urls": [
         "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
         "https://nwcsports.com/schedule.aspx?schedule=2501"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "hardin-simmons",
+          "source_slug": "hardin-simmons",
+          "ncaa_org_id": 271,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "lewis-clark",
+          "source_slug": "lewis-clark",
+          "ncaa_org_id": 22235,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6670894",
@@ -93807,11 +93917,17 @@
       "home_score": null,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6670894",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "letourneau",
+          "source_slug": "letourneau",
+          "ncaa_org_id": 8490,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "colorado-col",
           "source_slug": "colorado-col",
@@ -93836,7 +93952,7 @@
       "home_score": null,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671146",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93871,11 +93987,17 @@
       "home_score": null,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671827",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "marywood",
+          "source_slug": "marywood",
+          "ncaa_org_id": 397,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "merchant-marine",
           "source_slug": "merchant-marine",
@@ -93901,7 +94023,7 @@
       "home_score": null,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671921",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93928,7 +94050,7 @@
       "home_score": null,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672232",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -93937,6 +94059,12 @@
           "source_id": "dominican-il",
           "source_slug": "dominican-il",
           "ncaa_org_id": 1332,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "beloit",
+          "source_slug": "beloit",
+          "ncaa_org_id": 53,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
@@ -93948,17 +94076,25 @@
     {
       "id": "men-6672393",
       "date": "2026-12-18",
-      "away": "centenary-la",
+      "away": "centenary-college-louisiana",
       "home": "st-thomas-tx",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6672393",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "centenary-la",
+          "source_slug": "centenary-la",
+          "ncaa_org_id": 125,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6673736",
@@ -93970,10 +94106,18 @@
       "home_score": null,
       "start_time": "9:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673736",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "millsaps",
+          "source_slug": "millsaps",
+          "ncaa_org_id": 426,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6674173",
@@ -93985,14 +94129,28 @@
       "home_score": null,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674173",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
       "venue_location": "Sherman, TX",
       "venue_source_urls": [
         "https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "dallas",
+          "source_slug": "dallas",
+          "ncaa_org_id": 1044,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "austin",
+          "source_slug": "austin",
+          "ncaa_org_id": 953,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6674198",
@@ -94004,7 +94162,7 @@
       "home_score": null,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674198",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -94013,6 +94171,12 @@
           "source_id": "westminster-mo",
           "source_slug": "westminster-mo",
           "ncaa_org_id": 1450,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "loras",
+          "source_slug": "loras",
+          "ncaa_org_id": 364,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
@@ -94031,7 +94195,7 @@
       "home_score": null,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674203",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -94039,7 +94203,21 @@
       "venue_source_urls": [
         "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.hendrixwarriors.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "hendrix",
+          "source_slug": "hendrix",
+          "ncaa_org_id": 1124,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "texas-lutheran",
+          "source_slug": "texas-lutheran",
+          "ncaa_org_id": 1400,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6674746",
@@ -94051,7 +94229,7 @@
       "home_score": null,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674746",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
       "elo_eligible": true,
@@ -94060,37 +94238,67 @@
       "venue_source_urls": [
         "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "kalamazoo",
+          "source_slug": "kalamazoo",
+          "ncaa_org_id": 326,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "manchester",
+          "source_slug": "manchester",
+          "ncaa_org_id": 1192,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6675000",
       "date": "2026-12-18",
       "away": "ozarks-ar",
-      "home": "concordia-tx",
+      "home": "concordia-university-texas",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6675000",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "concordia-tx",
+          "source_slug": "concordia-tx",
+          "ncaa_org_id": 24400,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6675956",
       "date": "2026-12-18",
       "away": "davenport",
-      "home": "north-central-il",
+      "home": "north-central-college",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6675956",
-      "source_provider": "NCAA scoreboard mirror",
+      "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "north-central-il",
+          "source_slug": "north-central-il",
+          "ncaa_org_id": 492,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6649696",
