@@ -7,7 +7,7 @@ const nbaPrimaryIds={"ATL":1610612737,"BOS":1610612738,"BKN":1610612751,"CHA":16
 const canonicalCode=c=>({NY:'NYK',SA:'SAS',GS:'GSW',NO:'NOP',WSH:'WAS',UTAH:'UTA'}[String(c||'').toUpperCase()]||String(c||'').toUpperCase());
 const logo=c=>'assets/nba-logos/'+canonicalCode(c)+'.png';
 let lastOK=0;let fallbackRecords={};
-let eloRatings={},forecastModel=null,completedEvents=[];
+let eloRatings={},publishedPredictions=null,completedEvents=[];
 // RETRO is a published team rating, not an output of the Rabby possession model.
 // Always load the earned 1500-reset ratings independently of forecast availability.
 let retroRanks={},verifiedForm=null;
@@ -32,33 +32,24 @@ async function loadPregameElo(){
  }catch(error){
   console.warn('NBA RETRO: retaining last validated earned rating snapshot:',error.message);
  }
- // This optional forecast layer is separate and can fail without hiding Elo.
- if(!window.RabbyPossessionModel){forecastModel=null;return;}
- try{
-  const [statResponse,priorResponse]=await Promise.all([
-   fetch('data/nba-possession-inputs.json',{cache:'no-store'}),
-   fetch('data/nba-2025-26-team-advanced.json',{cache:'no-store'})
-  ]);
-  if(!statResponse.ok||!priorResponse.ok)throw Error('possession-model inputs unavailable');
-  const [stats,priors]=await Promise.all([statResponse.json(),priorResponse.json()]);
-  const model=window.RabbyPossessionModel.build(stats,4,priors);
-  if(!model||model.coverage?.teams!==30)throw Error('incomplete possession-model coverage');
-  forecastModel=model;
- }catch(error){
-  forecastModel=null;
-  console.warn('NBA forecast unavailable; RETRO ratings remain visible:',error.message);
- }
+ // Published forecasts and earned RETRO are independent: one can be
+ // withheld without removing scores, team ratings or verified form.
+ try{publishedPredictions=await window.NBAPublishedPredictions.load();}
+ catch(error){publishedPredictions=null;console.warn('NBA forecast unavailable; scores and RETRO ratings remain visible:',error.message);}
 }
 function projectNumbers(g){
- if(!forecastModel||!window.RabbyPossessionModel)return null;
- const hc=canonicalCode(g.home.code),ac=canonicalCode(g.away.code);
- const result=window.RabbyPossessionModel.project(hc,ac,forecastModel,eloRatings);
- return result?{...result,awayElo:eloRatings[ac],homeElo:eloRatings[hc]}:null;
+ const row=publishedPredictions?.match(g);
+ if(!row)return null;
+ const source=publishedPredictions.payload.source;
+ return {awayScore:row.away_score,homeScore:row.home_score,margin:row.home_margin,spread:Math.abs(row.spread_points),
+  homeWin:row.home_win_probability,total:row.total_points,possessions:row.possessions,
+  awayEfficiency:row.away_efficiency,homeEfficiency:row.home_efficiency,awayGames:row.away_sample_games,homeGames:row.home_sample_games,
+  coverage:{games:publishedPredictions.payload.coverage.settled_boxscores,updatedAt:source.boxscores_updated_at}};
 }
-function projected(g){
- const x=projectNumbers(g);if(!x)return '';
+function projected(g,x){
+ if(!x)return '<p class="nba-pregame">No verified published forecast for this exact game and tipoff yet. <a href="nba-predictions.html">Forecast desk</a></p>';
  const away=g.away.code,home=g.home.code,spread=x.margin>=0?home:away;
- const roundedMargin=Math.round(Math.abs(x.margin)*2)/2;
+ const roundedMargin=x.spread;
  const spreadText=roundedMargin===0?'EVEN':spread+' −'+roundedMargin.toFixed(1);
  const d=Date.parse(x.coverage.updatedAt||'');
  const asOf=Number.isFinite(d)?new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(d))+' ET':'latest verified box scores';
@@ -69,7 +60,7 @@ function projected(g){
   '<div class="nba-pregame-breakdown"><span>Projected total <b>'+x.total.toFixed(1)+'</b></span><span>Expected margin <b>'+esc(spreadText)+'</b></span><span>Tempo <b>'+x.possessions.toFixed(1)+' poss.</b></span></div>'+
   '<div class="nba-pregame-ratings">Offense vs opponent defense · '+esc(away)+' '+x.awayEfficiency.toFixed(1)+' · '+esc(home)+' '+x.homeEfficiency.toFixed(1)+' pts/100</div>'+
   '<div class="nba-pregame-source">'+x.coverage.games+' verified box scores · '+esc(away)+' '+x.awayGames+' GP / '+esc(home)+' '+x.homeGames+' GP · updated '+esc(asOf)+'</div>'+ 
-  '<div class="nba-pregame-rest">'+esc(away)+': '+esc(window.RabbyPossessionModel.restDisplay(window.RabbyPossessionModel.scheduleContext(away,g.date,completedEvents)))+' · '+esc(home)+': '+esc(window.RabbyPossessionModel.restDisplay(window.RabbyPossessionModel.scheduleContext(home,g.date,completedEvents)))+' <small>Completed fixtures only; no fatigue points assumed.</small></div>'+
+  '<div class="nba-pregame-rest">'+esc(away)+': '+esc((window.RabbyPossessionModel?.restDisplay(window.RabbyPossessionModel.scheduleContext(away,g.date,completedEvents))||'Rest unavailable'))+' · '+esc(home)+': '+esc((window.RabbyPossessionModel?.restDisplay(window.RabbyPossessionModel.scheduleContext(home,g.date,completedEvents))||'Rest unavailable'))+' <small>Completed fixtures only; no fatigue points assumed.</small></div>'+
   '<div data-nba-availability-away="'+esc(away)+'" data-nba-availability-home="'+esc(home)+'"></div>'+
   '</div>';
 }
@@ -160,7 +151,7 @@ function render(payload){
   const scorebug=shared.render({phase,periodFormat:'quarters',compactFinal:true,suppressPress:true,suppressMonogram:true,suppressTipoffFallback:true,
    away:side(g.away),home:side(g.home),status:final?(g.label||'FINAL'):g.label,
    forecast:prediction?{team:fav.code,probability:prediction.margin>=0?prediction.homeWin:1-prediction.homeWin,
-    margin:Math.abs(prediction.margin),projectedAwayScore:prediction.awayScore,projectedHomeScore:prediction.homeScore}:null});
+    margin:prediction.spread,projectedAwayScore:prediction.awayScore,projectedHomeScore:prediction.homeScore}:null});
   const gameHref=encodeURIComponent(g.id);
   const stamp=fullDay(etDay(Date.parse(g.date)));
   return '<article class="sl-game ledger26-card" data-nba-card>'+
@@ -168,7 +159,7 @@ function render(payload){
    '<details class="ledger26-expand sl-game-expansion" data-nba-game="'+esc(g.id)+'" data-nba-home="'+esc(g.home.code)+'" data-nba-away="'+esc(g.away.code)+'" data-nba-phase="'+phase+'" data-nba-away-score="'+esc(g.away.score)+'" data-nba-home-score="'+esc(g.home.score)+'"'+(previouslyOpen.has(String(g.id))?' open':'')+'>'+
    '<summary class="ledger26-summary" aria-label="Expand '+esc(g.away.name)+' at '+esc(g.home.name)+' game details">'+scorebug+
    '<span class="ledger26-instruction">OPEN GAME DETAILS <span aria-hidden="true">+</span></span></summary>'+
-   '<div class="ledger26-expanded">'+(pregameSafe?projected(g):'<div class="nba-live-stat-content" aria-live="polite">Opening game statistics…</div>')+
+   '<div class="ledger26-expanded">'+(pregameSafe?projected(g,prediction):'<div class="nba-live-stat-content" aria-live="polite">Opening game statistics…</div>')+
    '<div class="ledger26-links"><a class="nba-live-game-link" href="nba-live-game.html?game='+gameHref+'">Full Gamefile ↗</a>'+
    (final?'<a class="nba-live-game-link" href="nba-game-center.html?game='+gameHref+'&amp;date='+stamp+'#nba-selected-game">Box-score archive ↗</a>':'')+
    (playing?'<a class="nba-live-game-link" href="live-game.html?league=nba&game='+gameHref+'">Live Dispatch ↗</a>':'')+'</div></div></details></article>';
