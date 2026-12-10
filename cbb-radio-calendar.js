@@ -119,7 +119,7 @@
  const load = path => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
  let verifiedRequest;
  function verifiedRadio() {
-  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=20261210-exact').then(data=>{
+  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=di-audio-20261210').then(data=>{
    const index=new Map();
    if(data?.season!=='2026-27'||!Array.isArray(data.entries))return index;
    for(const e of data.entries){
@@ -140,7 +140,7 @@
  }
  function calendar(gender) {
   if (!requests.has(gender)) {
-   requests.set(gender, load('data/cbb-radio-calendar-'+gender+'.json').then(data =>
+   requests.set(gender, load('data/cbb-radio-calendar-'+gender+'.json?v=di-audio-20261210').then(data =>
     data?.season==='2026-27' ? data.teams : {}));
   }
   return requests.get(gender);
@@ -176,11 +176,32 @@
       info.push(anchor(affiliate[0]+' (season affiliate)',affiliate[1],'ledger26-network'));
    const extras=records.filter(e=>!e.game_date&&
      ![affiliate?.[0],...exact.map(([label])=>label)].some(label=>norm(label)===norm(e.label)));
-   const station=extras.find(e=>e.medium==='AM/FM')||(!info.length?extras[0]:null);
-   if (station&&!directRecords.some(e=>e.medium==='AM/FM'))info.push(anchor(station.label+' (team '+(station.medium==='Digital audio'?'audio':'radio')+'; check this game)',station.source_url,'ledger26-network'));
+   const station=extras.find(e=>e.medium==='AM/FM')||(!exact.length?extras.find(e=>e.listen_url)||(!info.length?extras[0]:null):null);
+   if (station&&!directRecords.some(e=>e.medium==='AM/FM')){
+    const listener=/^https:\/\/[^\s"'<>]+$/i.test(station.listen_url||'')?station.listen_url:station.source_url;
+    info.push(anchor(station.label+' (team '+(station.medium==='Digital audio'?'audio':'radio')+'; check this game)',listener,'ledger26-network')+
+      (listener!==station.source_url?' '+anchor('Source',station.source_url,'ledger26-network'):''));
+   }
    return '<small class="sl-radio-side"><strong>'+esc(self.name)+'</strong> '+(info.length?info.join(' · '):'Radio unconfirmed')+'</small>';
   }).join('')+'</span>';
   node.hidden=false;
+ }
+ function seasonAudio(team, today){
+  const results=[];
+  for(const day of Object.keys(team?.games||{}).sort()){
+    if(!/^202[67]-\d{2}-\d{2}$/.test(day)||day<today)continue;
+    for(const [opponent,list] of Object.entries(team.games[day]||{})){
+      if(!Array.isArray(list)||!opponent)continue;
+      const links=[];
+      for(const entry of list){
+        if(!Array.isArray(entry)||!entry[0]||!/^https:\/\/[^\s"'<>]+$/i.test(entry[1]||'')||
+          entry[1]===team.source||links.some(row=>row[1]===entry[1]))continue;
+        links.push(entry);
+      }
+      if(links.length)results.push({day,opponent,links});
+    }
+  }
+  return results.slice(0,6);
  }
  async function mountTeam(node) {
   const gender=node.dataset.teamRadio, params=new URLSearchParams(location.search);
@@ -202,9 +223,23 @@
   if (team?.source) details.push(anchor('Official schedule and game audio',team.source));
   node.innerHTML='<strong>Basketball radio</strong> · '+(details.length?details.join(' · '):
    sourced.length?'See verified listings below.':'An official radio listing is still unconfirmed.');
+  const today=new Intl.DateTimeFormat('en-CA',{
+   year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'
+  }).format(new Date());
+  const upcoming=seasonAudio(team,today);
+  if(upcoming.length){
+   node.insertAdjacentHTML('beforeend','<details class="sl-team-radio-sources"><summary>Upcoming game audio ('+upcoming.length+')</summary><ul>'+
+    upcoming.map(row=>'<li><time datetime="'+esc(row.day)+'">'+esc(row.day)+'</time> · '+esc(row.opponent)+' · '+
+     row.links.map(([label,url])=>anchor(label,url)).join(' · ')+'</li>').join('')+
+    '</ul><small>Links are listed by the school for these games.</small></details>');
+  }
   if(sourced.length){
    node.insertAdjacentHTML('beforeend','<details class="sl-team-radio-sources"><summary>Verified station and audio listings</summary><ul>'+
-    sourced.map(e=>'<li>'+anchor(e.label,e.source_url)+' · '+esc(e.medium)+' · '+esc(e.scope)+'</li>').join('')+'</ul></details>');
+    sourced.map(e=>{
+     const listener=/^https:\/\/[^\s"'<>]+$/i.test(e.listen_url||'')?e.listen_url:e.source_url;
+     return '<li>'+anchor(e.label,listener)+' · '+esc(e.medium)+' · '+esc(e.scope)+
+      (listener!==e.source_url?' · '+anchor('Source',e.source_url):'')+'</li>';
+    }).join('')+'</ul></details>');
   }
   node.hidden=false;
  }
