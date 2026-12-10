@@ -9,6 +9,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {applyReviewedExternalD3Results,EXTERNAL_RESULT_RESOLUTION} from './d3_reviewed_external_results.mjs';
+import {applyReviewedD3Postponements} from './d3_reviewed_postponements.mjs';
 
 const ROOT=process.cwd(), DATA=path.join(ROOT,'data');
 const SEASON='2026-27', START='2026-10-15', END='2027-04-15';
@@ -855,7 +856,35 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
           // This review can repair a verified NCAA card, never create one or
           // silently merge unrelated/competing cards when its ID is missing.
           if(exact.length!==1||matches.length!==1)continue;
-          reinstateReviewedFinal(list,exact,f,g,gender);
+          const prior=exact[0];
+          const witnessed=f.contest_aliases.find(alias=>alias.game_id===prior.id&&
+            alias.away_id===prior.away&&alias.home_id===prior.home);
+          const corrected=reinstateReviewedFinal(list,exact,f,g,gender);
+          // Keep the literal NCAA team keys for subsequent primary-source
+          // reads. For neutral sites, store each key by school, not by slot.
+          if(witnessed){
+            const aliases={...corrected.scoreboard_team_aliases};
+            for(const side of ['away','home']){
+              const orgId=f[side+'_org_id'];
+              const oldSide=witnessed.away_org_id===orgId?'away':'home';
+              const rawId=witnessed[oldSide+'_id'];
+              if(rawId!==corrected[side]&&!aliases[side])aliases[side]={
+                source_id:rawId,source_slug:teams.get(rawId)?.slug||rawId,
+                ncaa_org_id:orgId,source_url:f.source_url
+              };
+            }
+            if(Object.keys(aliases).length)corrected.scoreboard_team_aliases=aliases;
+          }
+          const duplicate=f.duplicate_school_calendar_fixture;
+          delete corrected.reviewed_legacy_duplicate_fixture;
+          if(duplicate?.date===g.date&&[f.away_org_id,f.home_org_id].includes(duplicate.source_owner_org_id)&&
+             typeof duplicate.id==='string'&&new RegExp('^d3-'+gender+'-'+g.date+'-'+duplicate.source_owner_org_id+
+               '-other-[a-z0-9]+$').test(duplicate.id)&&
+             duplicate.placement===(f.neutral?'neutral':duplicate.source_owner_org_id===f.away_org_id?'away':'home')&&
+             typeof duplicate.external_opponent_label==='string'&&duplicate.external_opponent_label.trim()&&
+             (f.sources||[]).includes(duplicate.source_url)&&officialSourceHosts([duplicate.source_url]).size===1){
+            corrected.reviewed_legacy_duplicate_fixture={...duplicate};
+          }
         }else reinstateReviewedFinal(list,matches,f,g,gender);
         quarantine.delete(key(g));continue;
       }
@@ -932,6 +961,9 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
   const externalReviewPath=path.join(DATA,'d3-reviewed-external-results-2026-27.json');
   const reviewedExternalFinals=fs.existsSync(externalReviewPath)?
     applyReviewedExternalD3Results(gender,list,teams,JSON.parse(fs.readFileSync(externalReviewPath,'utf8'))):0;
+  const postponedReviewPath=path.join(DATA,'d3-reviewed-postponements-2026-27.json');
+  const reviewedPostponements=fs.existsSync(postponedReviewPath)?
+    applyReviewedD3Postponements(gender,list,teams,JSON.parse(fs.readFileSync(postponedReviewPath,'utf8'))):0;
   // Retain referenced raw identities for future evidence validation, but omit
   // fully reconciled, unreferenced alias rows from the published team directory.
   const referenced=new Set(list.flatMap(g=>[g.away,g.home]));
@@ -962,6 +994,7 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
     coverage:{discovered_teams:teams.size,confirmed_d3_teams:[...teams.values()].filter(t=>t.d3_confirmed).length,
       published_games:list.length,valid_fixtures:validFixtures,eligible_finals:rated,
       reviewed_external_finals:reviewedExternalFinals,
+      reviewed_postponements:reviewedPostponements,
       duplicate_scorecards_collapsed:collapsed.duplicates,competing_same_day_results:collapsed.conflicts,
       scoreboard_identity_review_required:list.filter(g=>g.identity_review_required).length,
       neutral_site_scorecard_disputes_resolved:neutralSiteScorecardDisputesResolved,
