@@ -1,0 +1,33 @@
+name: Verify DII publishing regression (read only)
+on:
+  push:
+    branches: [dii-november-publishing-verification-dec10]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install public directory HTML parser
+        run: python -m pip install --quiet beautifulsoup4
+      - name: Verify new papers and separate 1500 Elo systems
+        run: |
+          node --check d2-basketball.js
+          node --check d2-boxscore.js
+          node --check d2-players.js
+          node --test tests/d2-players.test.cjs
+          node --test tests/d2-boxscore.test.cjs
+          node --test tests/d2-reviewed-site-box.test.cjs
+          node --test tests/d2-basketball.test.cjs
+          python -m py_compile scripts/build_d2_basketball.py
+          python -m unittest discover -s tests -p 'test_d2_*.py' -v

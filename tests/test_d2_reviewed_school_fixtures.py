@@ -155,7 +155,9 @@ class ReviewedSchoolFixtureTests(TestCase):
                 self.assertIs(game["conference_game"], False)
                 self.assertNotIn("pred_home_pct", game)
                 self.assertNotIn("retro_mens_pick", game)
-                publish_overall_records(clubs, [], outside)
+                # Scope the record check to this example. Other verified
+                # nonmember finals may also count in the club's overall record.
+                publish_overall_records(clubs, [], [game])
                 self.assertEqual(clubs[club]["w"], 0)
                 self.assertEqual(clubs[club]["overall_w"], expected_wins)
 
