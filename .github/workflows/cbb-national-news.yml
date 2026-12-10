@@ -17,6 +17,8 @@ on:
       - 'ncaam.html'
       - 'ncaam-team.html'
       - 'ncaaw-team.html'
+      - 'scripts/d3_refresh_watchdog.py'
+      - 'tests/test_d3_refresh_watchdog.py'
       - '.github/workflows/cbb-national-news.yml'
   push:
     branches: [main]
@@ -35,6 +37,8 @@ on:
       - 'ncaam.html'
       - 'ncaam-team.html'
       - 'ncaaw-team.html'
+      - 'scripts/d3_refresh_watchdog.py'
+      - 'tests/test_d3_refresh_watchdog.py'
       - '.github/workflows/cbb-national-news.yml'
   workflow_dispatch:
   # GitHub schedule triggers are best-effort under heavy Actions load.
@@ -83,6 +87,37 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run d2-basketball.yml --ref main -f refresh_scope=reserve
+  # DIII uses an independent reserve check without claiming schedule completeness.
+  d3-reserve:
+    if: github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/d2_refresh_watchdog.py
+            scripts/d3_refresh_watchdog.py
+            data/d3-men-2026-27.json
+            data/d3-women-2026-27.json
+            data/d3-men-official-fixtures-2026-27.json
+            data/d3-women-official-fixtures-2026-27.json
+          sparse-checkout-cone-mode: false
+      - name: Check both DIII game refresh receipts
+        id: d3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/d3_refresh_watchdog.py
+      - name: Request a DIII source refresh if its scheduled check was missed
+        if: steps.d3.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run d3-basketball.yml --ref main
   quality:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
@@ -101,6 +136,8 @@ jobs:
           node --check cbb-shared-navigation.js
       - name: Test newsroom classification and editorial selection
         run: python -m unittest discover -s scripts -p 'test_cbb_news_quality.py' -v
+      - name: Test DIII reserve scope, receipts, and schedule cutoffs
+        run: python -m unittest discover -s tests -p 'test_d3_refresh_watchdog.py' -v
       - name: Preserve tested independent news fallback on the live editions
         run: node tests/cbb-front-news.test.cjs
       - name: Test Chronicle editorial layout, native identities, and RETRO isolation
