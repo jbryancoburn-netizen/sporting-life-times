@@ -76,6 +76,8 @@ on:
       - MBB Exhibition Scores
       - College basketball national news refresh
       - Independent politics source refresh
+      - Refresh congressional bill and law files
+      - Refresh congressional member records
       - College Soccer RETRO Daily Selection
       - NCAA college soccer Elo final-score newspaper refresh
     types: [completed]
@@ -441,6 +443,22 @@ jobs:
         run: node --test tests/cbb-net-resume.test.cjs tests/cbb-conference-net.test.cjs
       - name: Stage reader-facing newspaper without unused development and research payloads
         run: python3 scripts/stage_pages_artifact.py
+      - name: Check original-document index is included in the Pages artifact
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          site = Path("_pages_site")
+          if (site / "politics-legislation.html").is_file():
+              root = site / "data/politics-legislation/119"
+              index = json.loads((root / "index.json").read_text())
+              assert index["schema"] == 1 and index["congress"] == 119 and index["measures"] > 18000
+              a = json.loads((root / "house.json").read_text())
+              b = json.loads((root / "senate.json").read_text())
+              assert len(a) + len(b) == index["measures"]
+              assert json.loads((root / "bill-hr-0.json").read_text())["119-hr-1"]["versions"]
+              assert index["laws"]["119-120"][0] == "119-s-766"
+          PYTHON
       - id: upload-pages
         uses: actions/upload-pages-artifact@v4
         with:
