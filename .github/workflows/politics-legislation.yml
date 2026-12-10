@@ -1,0 +1,58 @@
+name: Refresh congressional bill and law files
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/politics-legislation.yml'
+      - 'scripts/build_politics_legislation.py'
+  schedule:
+    - cron: '41 10,22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: congressional-record-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test official document identity checks
+        run: python -m unittest discover -s tests -p test_politics_legislation.py
+      - name: Build all 119th Congress bill and law files from GovInfo
+        run: python scripts/build_politics_legislation.py --out "$RUNNER_TEMP/congress-records"
+      - name: Publish verified records on the next Pages cycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=data/politics-legislation/119
+          candidate=$RUNNER_TEMP/congress-records
+          if [ -f "$target/index.json" ]; then
+            python -c 'import json,sys; old,new=(json.load(open(x)) for x in sys.argv[1:]); assert new["measures"] >= old["measures"]*.995 and new["lawPublished"] >= old["lawPublished"], "Unexpected drop; retaining the last index"' \
+              "$target/index.json" "$candidate/index.json"
+          fi
+          mkdir -p "$target"
+          rsync -a --delete "$candidate/" "$target/"
+          git add "$target"
+          if git diff --cached --quiet; then
+            echo 'The official document index has not changed.'
+            exit 0
+          fi
+          git config user.name 'Congressional Records Updater'
+          git config user.email 'congressional-records@users.noreply.github.com'
+          git commit -m 'Refresh official congressional bill and law files'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 3
+          done
+          echo 'A concurrent change prevented a safe update. The next run will retry.'
+          exit 1

@@ -1,0 +1,38 @@
+name: Refresh congressional member records
+on:
+  schedule:
+    - cron: '43 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: politics-member-records
+  cancel-in-progress: false
+jobs:
+  sources:
+    timeout-minutes: 9
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read official rosters and recent roll-call records
+        run: python scripts/refresh_member_records.py
+      - name: Validate roster and roll-call coverage
+        run: python -m unittest discover -s tests -p test_member_records.py
+      - name: Update the records for the next Pages cycle
+        run: |
+          set -euo pipefail
+          git add data/politics-member-records.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'Congressional Records Updater'
+          git config user.email 'congressional-records@users.noreply.github.com'
+          git commit -m 'Refresh official congressional member records'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then exit 0; fi
+            git rebase --abort || true
+            sleep 2
+          done
+          exit 1

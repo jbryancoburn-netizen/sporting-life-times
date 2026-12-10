@@ -1,0 +1,299 @@
+(() => {
+  'use strict';
+  const main = document.querySelector('#records');
+  const qs = new URLSearchParams(location.search);
+  const BASE = 'data/politics-legislation/119/';
+  const GPO = 'https://www.govinfo.gov';
+  const kinds = {hr:'H.R.',s:'S.',hjres:'H.J.Res.',sjres:'S.J.Res.',hconres:'H.Con.Res.',sconres:'S.Con.Res.',hres:'H.Res.',sres:'S.Res.'};
+  const patterns = {hr:'house-bill',s:'senate-bill',hjres:'house-joint-resolution',sjres:'senate-joint-resolution',hconres:'house-concurrent-resolution',sconres:'senate-concurrent-resolution',hres:'house-resolution',sres:'senate-resolution'};
+  const get = async name => {
+    const response = await fetch(BASE+name+'.json', {cache:'no-cache'});
+    if (!response.ok) throw Error('Record index unavailable');
+    return response.json();
+  };
+  const validBill = key => /^119-(?:hr|s|hjres|sjres|hconres|sconres|hres|sres)-[1-9]\d{0,5}$/.test(key);
+  const validLaw = key => /^119-(?:private-)?[1-9]\d{0,4}$/.test(key);
+  const validMember = key => /^[A-Z][0-9]{6}$/.test(key);
+  const validExt = raw => {
+    try {
+      const u = new URL(raw);
+      return u.protocol==='https:' && !u.username && !u.password && !u.port &&
+        ['www.govinfo.gov','www.congress.gov','clerk.house.gov','www.senate.gov','senate.gov','www.cbo.gov',
+        'cbo.gov','www.archives.gov','bioguide.congress.gov'].includes(u.hostname) ? u.href : '';
+    } catch { return ''; }
+  };
+  const clean = s => String(s ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const numberKey = s => String(s).toLowerCase().replace(/[.\s-]+/g,'');
+  const chamber = key => key.split('-')[1]?.startsWith('h') ? 'House' : 'Senate';
+  const caption = key => {
+    const [, k, n] = key.split('-');
+    return (kinds[k] || '')+' '+n;
+  };
+  const lawCaption = key => key.includes('private') ? 'Private Law '+key.replace('-private-','-') : 'Public Law '+key;
+  const billHref = key => 'politics-legislation.html?bill='+encodeURIComponent(key);
+  const lawHref = key => 'politics-legislation.html?law='+encodeURIComponent(key);
+  const memberHref = key => 'politics-members.html?member='+encodeURIComponent(key);
+  const externalBill = key => {
+    const [,k,n] = key.split('-');
+    return 'https://www.congress.gov/bill/119th-congress/'+patterns[k]+'/'+n;
+  };
+  const niceDate = raw => /^\d{4}-\d\d-\d\d$/.test(raw || '') ? new Intl.DateTimeFormat('en-US',{
+    month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(raw+'T12:00:00Z')) : '';
+  const nfmt = n => new Intl.NumberFormat('en-US').format(n||0);
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className=cls;
+    if (text!=null) node.textContent=text;
+    return node;
+  }
+  function link(href,label,cls='') {
+    const node=el('a',cls,label);
+    if (/^https:/i.test(href)) {
+      const safe=validExt(href);
+      if(!safe) return el('span',cls,label);
+      node.href=safe; node.target='_blank'; node.rel='noopener noreferrer';
+    } else if (/^(?:politics(?:-[a-z-]+)?\.html|#)[?a-z0-9_=&%-]*$/i.test(href)) {
+      node.href=href;
+    } else {
+      return el('span',cls,label);
+    }
+    return node;
+  }
+  function add(hero,heading,desc,badges=[]) {
+    const box=el('section','record-hero');
+    box.append(el('p','kicker',hero),el('h1','',heading));
+    if(desc) box.append(el('p','',desc));
+    if (badges.length) {
+      const metrics=el('div','metrics');
+      badges.forEach(x=>metrics.append(el('span','',x)));
+      box.append(metrics);
+    }
+    main.append(box);
+    document.title=heading+' | Political Life and Times';
+    return box;
+  }
+  function bread(){
+    const line=el('p','path');
+    line.append(link('politics-legislation.html','← Bills & Laws'));
+    main.append(line);
+  }
+  function section(id, title, note='') {
+    const box=el('section','record-section');
+    box.id=id;
+    box.append(el('h2','',title));
+    if(note)box.append(el('p','muted',note));
+    main.append(box);
+    return box;
+  }
+  function jump(items) {
+    const nav=el('nav','jump');nav.setAttribute('aria-label','Jump to documents');
+    items.forEach(([id,label])=>nav.append(link('#'+id,label,'record-button')));
+    return nav;
+  }
+  function sourceButtons(box, items) {
+    const area=el('div','record-links');
+    items.forEach(([href,label,primary])=>area.append(link(href,label,'record-button'+(primary?' primary':''))));
+    box.append(area);
+  }
+  function group(box, items, render) {
+    const ul=el('ul','record-list');
+    for(const item of items) {const li=el('li');render(li,item);ul.append(li);}
+    box.append(ul);
+    return ul;
+  }
+  function pkgLinks(pkg, choice) {
+    if (!/^(?:BILLS-119[a-z]+[1-9]\d*[a-z][a-z0-9]*|PLAW-119(?:pub|pvt)l[1-9]\d*)$/.test(pkg))return [];
+    const root=GPO+'/content/pkg/'+pkg;
+    return [[root+'/pdf/'+pkg+'.pdf',choice ? 'Read full law PDF' : 'PDF',choice],
+            [root+'/html/'+pkg+'.htm',choice ? 'Read full law text' : 'Full text',false],
+            [GPO+'/app/details/'+pkg,choice ? 'GovInfo record' : 'GovInfo',false]];
+  }
+  const memberLink=(id,name)=>{
+    const group=el('span');
+    if(!validMember(id)){group.textContent=name;return group;}
+    group.append(link(memberHref(id),name||id),document.createTextNode(' · '),
+      link('https://bioguide.congress.gov/search/bio/'+id,'Official biography','doc-meta'));
+    return group;
+  };
+  const displayAction=row=>row?.[0] ? (niceDate(row[0]) || row[0]) : '';
+  async function billFile(key,index) {
+    if(!validBill(key)) throw Error('Unrecognized bill number');
+    const [,kind,num]=key.split('-');
+    let data;
+    try{data=(await get('bill-'+kind+'-'+Math.floor((Number(num)-1)/(index?.block||250))))[key];}
+    catch{throw Error('Bill not in the downloaded index', {cause:key});}
+    if(!data) throw Error('Bill not in the downloaded index', {cause:key});
+    bread();
+    add(caption(key)+' · 119th Congress',data.aliases[0]||data.title,
+      data.aliases[0] ? data.title : '',[chamber(key)+' origin',data.introduced?'Introduced '+niceDate(data.introduced):'Introduction date not indexed',
+        data.laws.length?'Enactment recorded':'Bill or resolution',nfmt(data.versions.length)+' published text versions']);
+    const jumps = [['texts','Full text'],['actions','Actions & votes'],['sponsors','Sponsorship']];
+    if(data.amendments.length||data.reports.length||data.estimates.length||data.related.length) jumps.push(['supporting','Supporting documents']);
+    main.append(jump(jumps));
+    const docs=section('texts','Published text versions','Each link opens the complete government-issued document. An enrolled bill is not the same document as the signed law.');
+    for(const [law] of data.laws) if(validLaw(law)){
+      const row=index.laws[law];
+      sourceButtons(docs,[[lawHref(law),row?.[0]===key?'Open '+lawCaption(law):'Verify '+lawCaption(law),true]]);
+    }
+    if(data.versions.length) group(docs,data.versions,(li,[pkg,label,date])=>{
+      li.append(el('h3','',label||pkg));
+      if(date)li.append(el('span','doc-meta',niceDate(date)));
+      sourceButtons(li,pkgLinks(pkg).concat([[GPO+'/content/pkg/'+pkg+'/xml/'+pkg+'.xml','XML as published']]));
+    }); else docs.append(el('p','muted','No full text version in the GovInfo snapshot. Check the bill’s official text list below.'));
+    sourceButtons(docs,[[externalBill(key)+'/text','Official Congress.gov text list'],[data.url,'Official bill record']]);
+    const actions=section('actions','Official actions & roll calls',
+      'Action wording comes from the official bill record. Roll-call links open the chamber’s original vote record.');
+    const list=group(actions,data.actions,(li,[date,title,votes])=>{
+      li.append(el('span','doc-meta',niceDate(date)),el('p','',title));
+      if(votes.length) sourceButtons(li,votes.map(([ch,no,url])=>[url,ch+' roll call '+no]));
+    });
+    list.classList.add('timeline');
+    if (!data.actions.length) actions.append(el('p','muted','No actions in this snapshot.'));
+    sourceButtons(actions,[[externalBill(key)+'/all-actions','Congress.gov: all actions']]);
+    const people=section('sponsors','Sponsors & cosponsors');
+    group(people,data.sponsor,(li,[id,name])=>li.append(el('span','tag','Sponsor'),document.createTextNode(' '),memberLink(id,name)));
+    if(data.cosponsors.length) {
+      const folds=el('details');folds.append(el('summary','',nfmt(data.cosponsors.length)+' recorded cosponsor entries'));
+      group(folds,data.cosponsors,(li,[id,name,date,withdrawal])=>{
+        li.append(memberLink(id,name),el('span','doc-meta',(date?' · Joined '+niceDate(date):'')+(withdrawal?' · Withdrawn '+niceDate(withdrawal):'')));
+      });
+      people.append(folds);
+    }
+    if(data.committees.length)people.append(el('p','muted','Committees in the official record: '+data.committees.join(' · ')));
+    sourceButtons(people,[[externalBill(key)+'/cosponsors','Official cosponsor history'],[externalBill(key)+'/committees','Official committee record']]);
+    if(data.amendments.length||data.reports.length||data.estimates.length||data.related.length){
+      const refs=section('supporting','Supporting documents');
+      if(data.reports.length) group(refs,data.reports,(li,[title,url])=>li.append(link(url,title+' · full report')));
+      if(data.estimates.length) group(refs,data.estimates,(li,[title,url,date])=>li.append(link(url,title||'Congressional Budget Office document'),el('span','doc-meta',date?' · '+niceDate(date):'')));
+      if(data.amendments.length){
+        const folds=el('details');folds.append(el('summary','',nfmt(data.amendments.length)+' recorded amendments'));
+        group(folds,data.amendments,(li,[type,n,title,date])=>{
+          const senate=type==='SAMDT';const label=(senate?'S.Amdt. ':'H.Amdt. ')+n;
+          if(/^\d+$/.test(n)) li.append(link('https://www.congress.gov/amendment/119th-congress/'+(senate?'senate':'house')+'-amendment/'+n+'/text',label+' · full text'));
+          if(title) li.append(el('p','',title));
+          if(date) li.append(el('span','doc-meta',niceDate(date)));
+        });
+        refs.append(folds);
+      }
+      if(data.related.length){
+        const folds=el('details');folds.append(el('summary','',nfmt(data.related.length)+' officially linked measures'));
+        group(folds,data.related,(li,[id,title,reln])=>{
+          if(validBill(id))li.append(link(billHref(id),caption(id)+(title?' · '+title:'')),el('p','doc-meta',reln));
+        });
+        refs.append(folds);
+      }
+    }
+  }
+  function lawFile(key,index) {
+    if(!validLaw(key)||!Object.hasOwn(index.laws,key))throw Error('Law not in the downloaded index');
+    const [measure,title,date,pkg,category]=index.laws[key];
+    bread();
+    add(lawCaption(key)+' · 119th Congress',title||lawCaption(key),
+      date?'Enacted '+niceDate(date):'', [category==='priv'?'Private law':'Public law',pkg?'Published slip law':'Slip law not verified in GovInfo']);
+    const doc=section('law-text','Read the enacted law',
+      'This is the published law as enacted, not a proposed bill or a consolidated edition of the U.S. Code.');
+    if(pkg)sourceButtons(doc,pkgLinks(pkg,true));
+    else {
+      doc.append(el('p','muted','Congress lists an enactment, but the GovInfo slip law was not in the checked publication index. The bill file still links its official legislative documents.'));
+      sourceButtons(doc,[['https://www.archives.gov/federal-register/laws/current.html','Official laws register']]);
+    }
+    const trace=section('law-history','Legislative record');
+    if(validBill(measure)){
+      trace.append(el('p','',caption(measure)+' is identified as the originating measure.'));
+      sourceButtons(trace,[[billHref(measure),'Open bill file, actions & votes',true],[externalBill(measure)+'/text','Congress.gov versions'],[externalBill(measure)+'/all-actions','Congress.gov actions']]);
+    } else trace.append(el('p','muted','The slip law is verified. No originating bill is linked in this snapshot.'));
+  }
+  async function directory(index) {
+    const member=validMember(qs.get('member')||'')?qs.get('member'):'';
+    const requested=qs.get('view');
+    const idx=await Promise.all([get('house'),get('senate'),member?get('member-'+member[0]).catch(()=>({})):null]);
+    const memberRows=member ? (idx[2][member]||{}) : null;
+    const all=idx[0].concat(idx[1]);
+    const rows=member ? all.filter(x=>Object.hasOwn(memberRows,x[0])) : all;
+    const lawEntries=Object.entries(index.laws).filter(([,v])=>!member || (v[0]&&memberRows[v[0]]));
+    add(member?'Congressional member file · '+member:'Congressional records · 119th Congress',
+       member?'Bills & resolutions for this member':'Bills & Laws',
+       member?'Official sponsorship and current cosponsorship for this member in the indexed Congress.':'Find a measure by number or title. Open the full text, follow the roll calls, and read the published law.',
+       [nfmt(rows.length)+' bills and resolutions',nfmt(lawEntries.filter(([,v])=>v[3]).length)+' published slip laws',
+        index.asOfAction?'Latest indexed action '+niceDate(index.asOfAction):'119th Congress']);
+    if(member)sourceButtons(main,[[memberHref(member),'← All records for this member']]);
+    const ctl=el('div','record-controls');
+    function control(label,control){const wrapper=el('label','',label);wrapper.append(control);ctl.append(wrapper);return control;}
+    function select(label,options){
+      const input=el('select');
+      options.forEach(([value,name])=>{const x=el('option','',name);x.value=value;input.append(x);});
+      return control(label,input);
+    }
+    const input=control('Search by bill, law number, or title',el('input'));
+    input.type='search';input.placeholder='H.R. 1, 119-21, or a title';input.value=qs.get('q')||'';
+    const view=select('Record type',[['all','Bills & resolutions'],['laws','Public & private laws']]);
+    if(requested==='laws')view.value='laws';
+    const side=select('Chamber',[['all','Both chambers'],['House','House only'],['Senate','Senate only']]);
+    const affiliation=member ? select('Member’s role',[['all','Sponsor or cosponsor'],['1','Sponsor only'],['2','Cosponsor only']]) : null;
+    main.append(ctl);
+    const status=el('p','muted');status.setAttribute('role','status');
+    const stack=el('div','record-stack');const nav=el('nav','pager');nav.setAttribute('aria-label','Results pages');
+    main.append(status,stack,nav);
+    let page=0;
+    const limit=28;
+    const render=()=>{
+      const typed=input.value.trim(),tokens=clean(typed).split(/\s+/).filter(Boolean);let showLaw=view.value==='laws';
+      const directLaw=typed.match(/^(?:(?:p\.?l\.?|public law)\s*)?(119)\s*[-–]\s*([1-9]\d*)$/i);
+      if(view.value==='all' && (directLaw || /^(?:public|private) law\s+/i.test(typed)))showLaw=true;
+      const which=showLaw ? lawEntries.map(([id,[measure,title,date,pkg,category]])=>({id,measure,title,date,pkg,category})) : rows.map(([id,title,date,enactment])=>({id,title,date,enactment,measure:id}));
+      const found=which.filter(x=>{
+        if(side.value!=='all' && (!x.measure||chamber(x.measure)!==side.value))return false;
+        if(affiliation && affiliation.value!=='all' && String(memberRows[x.measure])!==affiliation.value)return false;
+        const tag=showLaw?lawCaption(x.id):caption(x.id);
+        if(showLaw && directLaw)return x.id===directLaw[1]+'-'+directLaw[2];
+        if(!typed)return true;
+        if (numberKey(tag)===numberKey(typed)||numberKey(x.id)===numberKey(typed))return true;
+        const content=clean([tag,x.id,x.title].join(' '));
+        return tokens.every(t=>content.includes(t));
+      });
+      const exact=x=>[x.id,showLaw?lawCaption(x.id):caption(x.id)].some(y=>numberKey(y)===numberKey(typed)) ? 1:0;
+      found.sort((a,b)=>exact(b)-exact(a)||b.date.localeCompare(a.date)||b.id.localeCompare(a.id,'en',{numeric:true}));
+      const last=Math.max(0,Math.ceil(found.length/limit)-1);page=Math.min(page,last);
+      stack.replaceChildren();nav.replaceChildren();
+      status.textContent=found.length?'Showing '+nfmt(page*limit+1)+'–'+nfmt(Math.min((page+1)*limit,found.length))+' of '+nfmt(found.length)+(showLaw?' laws.':' bills and resolutions.'):
+        'No indexed records match. Check the number, title, or filters.';
+      for(const x of found.slice(page*limit,(page+1)*limit)){
+        const card=el('article','record-card');const group=el('div');
+        const badge=el('div','tags');const tag=showLaw?lawCaption(x.id):caption(x.id);
+        badge.append(el('span','tag '+(showLaw?'law':chamber(x.id).toLowerCase()),tag));
+        if(x.enactment)badge.append(el('span','tag law','Enactment recorded'));
+        if(member)badge.append(el('span','tag',memberRows[x.measure]===1?'Sponsor':'Cosponsor'));
+        group.append(badge);
+        const h=el('h3');h.append(link(showLaw?lawHref(x.id):billHref(x.id),x.title||tag));group.append(h);
+        if(x.date)group.append(el('span','doc-meta',(showLaw?'Enacted ':'Latest action ')+niceDate(x.date)));
+        card.append(group,link(showLaw?lawHref(x.id):billHref(x.id),showLaw?'Law file':'Bill file','record-button'));
+        stack.append(card);
+      }
+      if(last>0) for(const [label,delta] of [['Previous page',-1],['Next page',1]]){
+        const b=el('button','',label);b.type='button';b.disabled=(delta<0&&page===0)||(delta>0&&page===last);
+        b.addEventListener('click',()=>{page+=delta;render();status.scrollIntoView({block:'start'});(nav.querySelector('button:not([disabled])')||input).focus({preventScroll:true});});nav.append(b);
+      }
+    };
+    const refresh=()=>{page=0;render();};
+    input.addEventListener('input',refresh);[view,side,affiliation].filter(Boolean).forEach(node=>node.addEventListener('change',refresh));
+    render();
+  }
+  (async()=>{
+    try{
+      const index=await get('index');
+      if(index.schema!==1)throw Error('Record index format failed verification');
+      main.replaceChildren();
+      if(qs.has('bill'))await billFile(qs.get('bill'),index);
+      else if(qs.has('law'))lawFile(qs.get('law'),index);
+      else await directory(index);
+    }catch(e){
+      main.replaceChildren();
+      add('Congressional records','This record couldn’t be loaded','Check the record number or open the official sources below.');
+      const box=section('official-sources','Official documents');
+      const key=qs.get('bill')||'';
+      sourceButtons(box,[[ 'politics-legislation.html','← Bills & Laws'],
+        [validBill(key)?externalBill(key):GPO+'/bulkdata/BILLSTATUS/119','Official bill record'],
+        ['https://www.archives.gov/federal-register/laws/current.html','Official public laws register']]);
+    }finally{main.setAttribute('aria-busy','false');}
+  })();
+})();
