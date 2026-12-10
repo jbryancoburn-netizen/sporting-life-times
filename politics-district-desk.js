@@ -18,35 +18,96 @@ function localClock(){
 }
 const isoLocal=()=>localClock().day;
 const electionClosed=()=>{const t=localClock();return t.day>"2026-11-03"||(t.day==="2026-11-03"&&t.hour>=21)};
+const newsScopes={local:"Local",state:"Statewide",national:"National",official:"Official release",unclassified:"Reach not classified"};
+const matchLabels={named_2026_district:"District named in headline",state_at_large_seat:"At-large seat named in headline",
+ verified_current_house_member:"Current House member named in headline",
+ verified_2026_ballot_candidate:"State-listed candidate named in headline",official_house_release:"Official House release",editor_verified_house_member:"Member’s district connection verified"};
+const checkClock=x=>{const v=dt(x);return v?v.toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}):"not recorded"};
 function news(d,host,phase){
- const articles=Array.isArray(d?.articles)?d.articles.filter(x=>x&&good(x.url)&&x.title&&x.source&&dt(x.published_at)): [];
+ const maxDays=35*24*60*60*1000;
+ const articles=Array.isArray(d?.articles)?d.articles.filter(x=>x&&good(x.url)&&x.title&&x.source&&dt(x.published_at)&&
+  Date.now()-Number(dt(x.published_at))<=maxDays&&Number(dt(x.published_at))-Date.now()<=2*3600000):[];
  articles.sort((a,b)=>new Date(b.published_at)-new Date(a.published_at));
  host.replaceChildren();
  host.classList.toggle("desk-has-no-news",articles.length===0);
  const serviceHost=$("district-service-desk");
  if(serviceHost)serviceHost.classList.toggle("district-news-empty",articles.length===0);
  const intro=E("div",null,"desk-intro");
- intro.append(E("span",phase==="campaign"?"THE DISTRICT / ON THE CAMPAIGN TRAIL":"THE DISTRICT / CONTINUING COVERAGE","desk-kicker"),
- E("h3",phase==="campaign"?"Reporting from this district":"What's happening in the district"),
- E("p","Stories must directly concern the district, its communities, or its elected official. Publisher headlines link to the original reporting—not republished articles."));
- host.append(intro);
- if(articles.length){
-  const lead=articles[0],figure=E("article",null,"desk-lead-story");
-  figure.append(E("span",lead.topic||"DISTRICT NEWS","desk-overline"),A(lead.title,lead.url),E("p",lead.source+" · "+format(lead.published_at)));
-  if(lead.match_reason)figure.append(E("small",lead.match_reason==="verified_2026_ballot_candidate"?"SOURCE MATCH: state-verified ballot candidate":"SOURCE MATCH: explicitly named congressional district","desk-match-reason"));
-  host.append(figure);
-  const list=E("div",null,"desk-news-list");
-  for(const item of articles.slice(1,9)){
-   const row=E("article",null,"desk-news-row");
-   const over=E("span",(item.topic||"REPORT")+" · "+item.source+" · "+format(item.published_at),"desk-overline");
-   row.append(over,A(item.title,item.url));list.append(row);
-  }host.append(list);
- }else { const empty=E("p","No verified district-specific headlines have been collected yet. We will publish linked local reporting here when its relevance is confirmed.","desk-empty");host.append(empty); const guide=E("a","Explore local geography and communities →","desk-local-guide-link");guide.href="#district-dossier";host.append(guide); }
- const foot=E("p",null,"desk-attribution");
- foot.textContent="District feed last collected: "+(d?.news_updated_at?format(d.news_updated_at):"not yet checked")+". ";
- const checked=d?.news_checked_at;if(checked)foot.textContent+="Source check: "+format(checked)+". ";
- if(d?.district_id==="IA-01")foot.append(A("Iowa Public Radio district reporting ↗","https://www.iowapublicradio.org/iowa-politics"));
- host.append(foot);
+ intro.append(E("span",phase==="campaign"?"DISTRICT DESK / CAMPAIGN EDITION":"DISTRICT DESK / CONTINUING COVERAGE","desk-kicker"),
+  E("h3","What's happening in the district"),
+  E("p","Original headlines and source links. National coverage appears here only when the headline is directly tied to this seat."));
+ const toAir=E("a","TV, radio and podcasts ↓","desk-local-guide-link");
+ toAir.href="#district-on-air";intro.append(toAir);host.append(intro);
+ const reachOf=row=>Object.hasOwn(newsScopes,row.scope)?row.scope:"unclassified";
+ const controls=E("div",null,"desk-wire-controls");
+ const reach=E("select");reach.setAttribute("aria-label","Filter publisher reach");
+ const headOption=E("option","All coverage");headOption.value="";reach.append(headOption);
+ for(const [scope,label] of Object.entries(newsScopes)){
+  const count=articles.filter(x=>reachOf(x)===scope).length;
+  const option=E("option",label+" ("+count+")");option.value=scope;reach.append(option);
+ }
+ const reachLabel=E("label","Publisher reach");reachLabel.append(reach);
+ const search=E("input");search.type="search";search.placeholder="Headline or outlet";
+ search.setAttribute("aria-label","Search this district's headlines");
+ const query=E("label","Search");query.append(search);
+ controls.append(reachLabel,query);
+ const found=E("p",null,"desk-attribution");found.setAttribute("role","status");
+ const shelf=E("div",null,"desk-wire-stories");
+ const more=E("button","Show more headlines ↓","desk-wire-more");more.type="button";
+ host.append(controls,found,shelf,more);
+ const source=d?.publisher_sources_checked_at;
+ const checked=d?.news_checked_at;
+ const recentError=Boolean(d?.last_attempt_error);
+ const stale=checked&&Date.now()-Number(dt(checked))>30*3600000;
+ const footer=E("details",null,"desk-wire-sources");
+ footer.append(E("summary","Source coverage and update times"),
+  E("p","District search last succeeded: "+checkClock(checked)+". Direct publisher feeds last reached: "+checkClock(source)+
+  (source&&d.publisher_feeds_checked?" ("+d.publisher_feeds_checked+" eligible feeds)":"")+"."));
+ if(d?.news_attempted_at&&recentError)footer.append(E("p","The latest district-search attempt, "+checkClock(d.news_attempted_at)+", failed. Previously sourced links remain available."));
+ footer.append(E("p","Direct publisher links are preferred. Some attributed headlines use a Google News link to the publisher. The desk retains recent results and does not infer coverage from the publisher’s location alone."));
+ const available=Object.entries(d?.publisher_feed_health||{}).filter(([,x])=>x.state===d?.district_id?.slice(0,2)&&x.name);
+ if(available.length){
+  footer.append(E("p","Direct state and local feeds monitored for this seat:"));
+  const list=E("ul");
+  for(const [url,feed] of available){
+   if(!good(url))continue;
+   const li=E("li");li.append(A(feed.name+" · RSS feed ↗",url));list.append(li);
+  }footer.append(list);
+ }
+ if(d?.district_id==="IA-01")footer.append(A("Iowa Public Radio · Iowa politics ↗","https://www.iowapublicradio.org/iowa-politics"));
+ if(recentError||stale||d?.feed_unavailable)host.append(E("p",d?.feed_unavailable?
+  "The latest district news file could not be loaded. This is not evidence that nothing happened.":
+  "The last district search may be stale. Displaying the most recent links on file.","desk-wire-stale"));
+ host.append(footer);
+ let cap=8;
+ function render(){
+  const term=search.value.toLowerCase().trim();
+  const visible=articles.filter(x=>(!reach.value||reachOf(x)===reach.value)&&(!term||[x.title,x.source].join(" ").toLowerCase().includes(term)));
+  found.textContent=visible.length+" recent "+(visible.length===1?"headline":"headlines");
+  shelf.replaceChildren();
+  if(!visible.length){
+   shelf.append(E("p",articles.length?"No headlines match these filters.":d?.feed_unavailable?
+    "District-specific articles are unavailable while the news file reconnects.":
+    "No verified headlines were found in the recent sources checked. This does not mean there was no district news.","desk-empty"));
+   more.hidden=true;return;
+  }
+  for(const [i,row] of visible.slice(0,cap).entries()){
+   const story=E("article",null,i===0?"desk-lead-story":"desk-news-row");
+   const reachKey=reachOf(row);
+   const meta=E("div",null,"desk-wire-meta");
+   meta.append(E("span",newsScopes[reachKey],"desk-wire-scope desk-wire-"+reachKey),E("span",row.source+" · "+format(row.published_at)));
+   const external=A(row.title,row.url);
+   const match=matchLabels[row.match_reason]||"District community source";
+   const direct=row.source_kind==="publisher"||(row.source_kind!=="discovery"&&!row.url.includes("news.google.com/"));
+   story.append(meta,external,E("small",match+" · "+(direct?"Publisher link":"Publisher via Google News"),"desk-match-reason"));
+   shelf.append(story);
+  }
+  more.hidden=visible.length<=cap;
+ }
+ controls.addEventListener("input",()=>{cap=8;render()});
+ more.addEventListener("click",()=>{cap+=8;render()});
+ controls.hidden=!articles.length;
+ render();
 }
 function polls(d,atlas,host,phase){
  host.replaceChildren();
@@ -164,8 +225,10 @@ async function init(){
     if(key&&!seen.has(key)){seen.add(key);unique.push(story);}
   }
   const newsEntry={...(d||{}),district_id:id,articles:unique.slice(0,20),
-    news_checked_at:latest?.news_checked_at||d?.news_checked_at,
-    news_updated_at:latest?.news_checked_at||d?.news_updated_at};
+    news_checked_at:latest?.news_checked_at||d?.news_checked_at||d?.news_updated_at,
+    news_attempted_at:latest?.news_attempted_at,last_attempt_error:latest?.last_attempt_error,
+    publisher_sources_checked_at:latest?.publisher_sources_checked_at,publisher_feeds_checked:latest?.publisher_feeds_checked,publisher_feed_health:fresh?.publisher_feed_health,
+    feed_unavailable:fresh===null};
   const state=(d?.election?.certified&&d.election.winner)?"certified":electionClosed()?"after":"campaign";
   document.body.dataset.districtEdition=state;
   if(note)note.textContent=state==="campaign"?"ELECTION 2026 / CAMPAIGN & SOURCED EVIDENCE":
@@ -190,7 +253,7 @@ async function init(){
    for(const [name,panel] of Object.entries(panels))if(panel)panel.hidden=name!==which;
   }
   for(const button of selectors)button.addEventListener("click",()=>choose(button.dataset.deskView));
-  choose(unique.length?"news":state==="campaign"?"news":"record");
+  choose(location.hash==="#desk-local-record"?"record":location.hash==="#desk-local-polls"?"polls":"news");
   // Once Iowa polls close, the district and governing record supersede the
   // campaign landing page. Make the campaign material explicitly archival.
   const archive=$("desk-campaign-archive-toggle");

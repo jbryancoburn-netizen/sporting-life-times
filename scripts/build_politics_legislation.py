@@ -6,6 +6,7 @@ from datetime import datetime
 from collections import defaultdict
 import json
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
@@ -57,6 +58,60 @@ def id_for(b):
     if kind in KINDS and re.fullmatch(r'[1-9]\d*', number) and field(b, 'congress') == CONGRESS:
         return f'{CONGRESS}-{kind}-{number}'
     return None
+
+
+class SummaryText(HTMLParser):
+    """Preserve official wording without emitting publisher HTML into our page."""
+    block = {"p", "div", "ul", "ol", "li", "h1", "h2", "h3", "h4", "br", "blockquote", "tr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.pieces = []
+        self.hidden = 0
+
+    def handle_starttag(self, tag, _attrs):
+        if tag in {"script", "style", "template", "iframe", "object"}:
+            self.hidden += 1
+        if not self.hidden and tag in self.block:
+            self.pieces.append("\n")
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style", "template", "iframe", "object"} and self.hidden:
+            self.hidden -= 1
+        if not self.hidden and tag in self.block:
+            self.pieces.append("\n")
+
+    def handle_data(self, text):
+        if not self.hidden:
+            self.pieces.append(re.sub(r"\s+", " ", text))
+
+    def paragraphs(self):
+        return [p for line in "".join(self.pieces).splitlines() if (p := " ".join(line.split()))]
+
+
+def official_summary(bill):
+    rows = []
+    for entry in bill.findall("summaries/summary") + bill.findall("summaries/item"):
+        date, stage = field(entry, "actionDate")[:10], field(entry, "actionDesc")
+        version = field(entry, "versionCode")
+        if not (date and stage and field(entry, "text")):
+            continue
+        reader = SummaryText()
+        reader.feed(field(entry, "text"))
+        reader.close()
+        paragraphs = reader.paragraphs()
+        if paragraphs:
+            rows.append((date, version, {"date":date, "stage":stage, "paragraphs":paragraphs}))
+    # Order by the legislative stage date, not by an editor's later publication timestamp.
+    # Prefer the enacted law summary over an earlier version with the same date.
+    return max(rows, key=lambda r:(r[0],r[1]=="49",r[1]))[2] if rows else None
+
+
+def has_final_passage(bill):
+    # Identified legislative outcome codes from Congress.gov BILLSTATUS, not
+    # inferred from debate, cloture, passage of a special rule, or amendments.
+    return any(field(item, "actionCode") in {"8000", "17000"}
+               for item in bill.findall("actions/item"))
 
 
 def parse(raw):
@@ -117,7 +172,7 @@ def parse(raw):
                                 if (t:=field(x,'title')) and t!=title and 'Short Title' in field(x,'titleType')))
     committees = list(dict.fromkeys(field(x,'name') for x in b.findall('committees/item') if field(x,'name')))
     latest = b.find('latestAction')
-    return key, dict(title=title, aliases=aliases, url=url, sponsor=sponsors,
+    return key, dict(title=title, aliases=aliases, url=url, sponsor=sponsors, summary=official_summary(b), passed=has_final_passage(b),
                      cosponsors=cosponsors, laws=laws, versions=list(versions.values()),
                      actions=actions, related=related, reports=reports, amendments=amendments,
                      estimates=estimates, committees=committees, introduced=field(b,'introducedDate'),
@@ -317,7 +372,7 @@ def build(root, out, allow_partial=False):
             laws[law]=[key,b['aliases'][0] if b['aliases'] else b['title'],enacted,'',category]
         b['laws']=safe_laws
         shards[f'{kind}-{(int(num)-1)//BLOCK}'][key]=b
-        catalog.append([key,b['aliases'][0] if b['aliases'] else b['title'],
+        catalog.append([key,b['title'],
                         b['latest'][0] or b['introduced'],int(bool(b['laws'])),sponsors])
     for law, row in laws.items():
         measure,_,_,pkg,category=row
@@ -329,6 +384,7 @@ def build(root, out, allow_partial=False):
     known_enacted={r[0] for r in laws.values() if r[0]}
     for row in catalog:
         row[3]=int(row[0] in known_enacted)
+        row.append(int(row[3] or items[row[0]]["passed"]))
     published=sum(bool(v[3]) for v in laws.values())
     linked_published=sum(bool(v[0]) and bool(v[3]) for v in laws.values())
     if not allow_partial and (len(items)<18000 or published<100 or linked_published < published*.95):
@@ -343,6 +399,8 @@ def build(root, out, allow_partial=False):
     save(out/'index.json',dict(schema=1,congress=119,block=BLOCK,asOfAction=day,
                                byType=count_index,measures=len(items),sourceDates=source_dates,
                                currentFiles=len(announced),lawPublished=published,lawLinked=linked_published,
+                               officialSummaryCount=sum(bool(b.get("summary")) for b in items.values()),
+                               majorMeasureCount=sum(r[4] for r in catalog),
                                participantIds=len(members),publicationDisputes=seen_disputes,laws=laws))
     print(f'{len(items):,} bills & resolutions; {linked_published}/{published} published laws connected; {len(members)} member IDs; {len(announced)} per-item checks')
 

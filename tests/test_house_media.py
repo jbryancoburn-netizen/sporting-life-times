@@ -1,9 +1,11 @@
 import datetime as dt
 import importlib.util
 from pathlib import Path
+import sys
 import unittest
 
 p=Path(__file__).resolve().parents[1]/"scripts/refresh_house_media.py"
+sys.path.insert(0,str(p.parent))
 spec=importlib.util.spec_from_file_location("media",p)
 media=importlib.util.module_from_spec(spec);spec.loader.exec_module(media)
 PEOPLE={"WI-06":{"member":{"name":"Glenn Grothman","bioguide":"G000576","last":"Grothman"}},

@@ -78,6 +78,10 @@ on:
       - Independent politics source refresh
       - Refresh congressional bill and law files
       - Refresh congressional member records
+      - Refresh official congressional vote history
+      - District news — verified source refresh across 435 seats
+      - Refresh House media desk
+      - Refresh congressional transition dossiers
       - College Soccer RETRO Daily Selection
       - NCAA college soccer Elo final-score newspaper refresh
     types: [completed]
@@ -459,6 +463,8 @@ jobs:
               assert json.loads((root / "bill-hr-0.json").read_text())["119-hr-1"]["versions"]
               assert index["laws"]["119-120"][0] == "119-s-766"
           PYTHON
+      - name: Verify congressional dossiers and district news are in the Pages bundle
+        run: python3 scripts/verify_congress_publication.py --root _pages_site
       - id: upload-pages
         uses: actions/upload-pages-artifact@v4
         with:
@@ -476,6 +482,11 @@ jobs:
         with:
           artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
           timeout: 1200000
+      - name: Verify the public congressional dossiers and district feeds
+        continue-on-error: true
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: python3 scripts/verify_congress_publication.py --root _pages_site --public-url "$PAGE_URL" --revision "$GITHUB_SHA"
       - name: Verify both public RETRO efficiency snapshots
         env:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}

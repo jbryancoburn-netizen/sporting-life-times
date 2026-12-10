@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "asOf": "2026-12-10",
+  "supplementalOrders": [
+    {
+      "docketId": "26A701",
+      "title": "We The Patriots USA, Inc. v. Makin",
+      "date": "2026-12-03",
+      "classification": "emergency-order",
+      "outcome": "Emergency injunction denied",
+      "opinionUrl": "https://www.supremecourt.gov/orders/courtorders/120326zr_bqm1.pdf#page=1",
+      "docketUrl": "https://www.supremecourt.gov/docket/docketfiles/html/public/26A701.html",
+      "opinions": [],
+      "positions": [
+        {
+          "justice": "alito",
+          "position": "would-grant-in-part",
+          "scope": "James Childs only"
+        },
+        {
+          "justice": "gorsuch",
+          "position": "would-grant-in-part",
+          "scope": "James Childs only"
+        }
+      ],
+      "alignment": "partial-disclosure",
+      "recordNote": "Justice Jackson referred the request to the Court. Referral is not a disclosed vote."
+    },
+    {
+      "docketId": "26A416",
+      "title": "Trump v. Kingdom",
+      "date": "2026-10-21",
+      "classification": "emergency-order",
+      "outcome": "Application for stay denied",
+      "opinionUrl": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a416.html",
+      "docketUrl": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a416.html",
+      "opinions": [],
+      "positions": [
+        {
+          "justice": "thomas",
+          "position": "would-grant-stay"
+        },
+        {
+          "justice": "alito",
+          "position": "would-grant-stay"
+        }
+      ],
+      "alignment": "partial-disclosure"
+    }
+  ],
+  "excerpts": {
+    "25-459": [
+      {
+        "justice": "gorsuch",
+        "role": "Opinion of the Court",
+        "text": "a limited, if consequential, dispute about who can qualify as a consumer",
+        "pin": "Opinion p. 12",
+        "url": "https://www.supremecourt.gov/opinions/26pdf/25-459_2d83.pdf#page=15"
+      },
+      {
+        "justice": "barrett",
+        "role": "Concurrence",
+        "text": "an intrusion akin to that inflicted by listening devices or wiretaps",
+        "pin": "Concurrence p. 6",
+        "url": "https://www.supremecourt.gov/opinions/26pdf/25-459_2d83.pdf#page=21"
+      }
+    ],
+    "25-1342": [
+      {
+        "justice": "gorsuch",
+        "role": "Statement respecting denial of review",
+        "text": "The only question cases like this one pose is who may prosecute the offense.",
+        "pin": "Statement p. 8",
+        "url": "https://www.supremecourt.gov/opinions/26pdf/25-1342_jbo2.pdf#page=8"
+      }
+    ],
+    "26A701": [
+      {
+        "name": "Order of the Court",
+        "role": "Disclosed positions",
+        "text": "Justice Alito and Justice Gorsuch would grant the application as to applicant James Childs.",
+        "pin": "Dec. 3 order, p. 1",
+        "url": "https://www.supremecourt.gov/orders/courtorders/120326zr_bqm1.pdf#page=1"
+      }
+    ],
+    "26-426": [
+      {
+        "justice": "thomas",
+        "role": "Question at oral argument, not a vote",
+        "text": "Is there any aspect of the removal decision that's reviewable in your opinion?",
+        "pin": "Transcript p. 5, lines 14–16",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/26-426_j42k.pdf#page=6"
+      }
+    ]
+  },
+  "historicalComparison": {
+    "26-426": {
+      "href": "politics-justices.html?issue=immigration",
+      "label": "Compare recorded immigration opinions and votes"
+    }
+  },
+  "forecasts": {
+    "26-426": {
+      "asOf": "2026-12-10",
+      "question": "Can the classwide declaration and APA vacatur stand?",
+      "lean": "Lean DHS: the Court narrows or sets aside the district court’s relief",
+      "confidence": "Moderate on the remedy; low on the ultimate legality of the guidance",
+      "scenarios": [
+        [
+          "Relief set aside",
+          "More likely",
+          "The classwide declaration and APA vacatur are both set aside. The Court can remand or dismiss on jurisdiction or remedies without deciding every challenge to the guidance."
+        ],
+        [
+          "Mixed result",
+          "Plausible",
+          "One of the two classwide remedies survives, while the other is set aside or narrowed. A declaration and APA vacatur are legally distinct."
+        ],
+        [
+          "Broad affirmance",
+          "Less likely",
+          "Both forms of classwide relief are largely left in place. The earlier stay weighs against this outcome but did not decide the merits."
+        ]
+      ],
+      "justiceSignals": [
+        {
+          "label": "Alito, Thomas and Gorsuch",
+          "lean": "More likely to narrow classwide relief",
+          "evidence": "Alito wrote Garland v. Aleman Gonzalez; Thomas and Gorsuch joined. It involved a classwide injunction, not the declaration or APA vacatur now at issue.",
+          "url": "https://www.supremecourt.gov/opinions/21pdf/20-322_new_986b.pdf#page=3"
+        },
+        {
+          "label": "Sotomayor, Kagan and Jackson",
+          "lean": "More likely to preserve a path to relief",
+          "evidence": "All three opposed the June 2025 stay in this litigation; Sotomayor wrote the dissent. That was an emergency application, not a merits vote.",
+          "url": "https://www.supremecourt.gov/opinions/24pdf/24a1153_l5gm.pdf#page=1"
+        },
+        {
+          "label": "Roberts, Kavanaugh and Barrett",
+          "lean": "Uncertain on the remedy now requested",
+          "evidence": "All joined Aleman Gonzalez; Roberts wrote Biden v. Texas and Kavanaugh joined. Biden distinguished authority to grant relief from authority to hear the claims and expressly left declaratory relief and APA vacatur open.",
+          "url": "https://www.supremecourt.gov/opinions/21pdf/21-954_7l48.pdf#page=17"
+        }
+      ],
+      "questionsUrl": "https://www.supremecourt.gov/docket/docketfiles/html/qp/26-00426qp.pdf",
+      "currentStayUrl": "https://www.supremecourt.gov/orders/courtorders/092926zr2_1a7d.pdf#page=1"
+    }
+  }
+}

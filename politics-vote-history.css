@@ -1,0 +1,54 @@
+/* Congressional dossier voting history: sober color, readable public records. */
+.pl-vote-history { min-width: 0; max-width: 100%; --vote-rule: #d7dfec; --vote-ink: #192c46; --vote-muted: #43566f; }
+.pl-vote-history [hidden] { display: none !important; }
+.pl-vote-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .65rem; margin: .55rem 0 .9rem; }
+.pl-vote-field { display: grid; gap: .2rem; color: var(--vote-muted); font-size: .78rem; font-weight: 700; min-width: 0; }
+.pl-vote-field select, .pl-vote-field input { box-sizing: border-box; min-width: 0; width: 100%; border: 1px solid #a3b4ca; background: #fff; color: var(--vote-ink); border-radius: .45rem; padding: .5rem; min-height: 2.6rem; font: inherit; font-size: .88rem; }
+.pl-vote-coverage, .pl-vote-note, .pl-vote-status { margin: .55rem 0; color: var(--vote-muted); font-size: .84rem; }
+.pl-vote-rolls { padding: 0; margin: .65rem 0; display: grid; gap: .45rem; list-style: none; }
+.pl-vote-roll { display: grid; grid-template-columns: minmax(5.6rem, 1fr) minmax(0,6fr); align-items: start; gap: .6rem; border: 1px solid var(--vote-rule); border-radius: .65rem; padding: .65rem; background: #f8faff; color: var(--vote-ink); }
+.pl-vote-pos { background: #e6ebf5; color: #304466; border-radius: .35rem; align-self: start; padding: .24rem .45rem; text-align: center; font-weight: 800; font-size: .83rem; overflow-wrap: anywhere; }
+.pl-vote-pos[data-kind="yes"] { color: #154634; background: #d9efdf; }
+.pl-vote-pos[data-kind="no"] { color: #7b2536; background: #f8dee4; }
+.pl-vote-context { min-width: 0; overflow-wrap: anywhere; }
+.pl-vote-context h4 { color: var(--vote-ink); margin: .16rem 0; font-size: .95rem; }
+.pl-vote-context p { margin: .15rem 0; }
+.pl-vote-meta, .pl-vote-result, .pl-vote-question { color: var(--vote-muted); font-size: .82rem; }
+.pl-vote-links { display: flex; flex-wrap: wrap; column-gap: .8rem; row-gap: .12rem; }
+.pl-vote-link { color: #123d78; font-size: .82rem; font-weight: 750; padding: .12rem 0; text-decoration: underline; text-underline-offset: .15em; }
+.pl-vote-more { cursor: pointer; border: 1px solid #7795ba; border-radius: .42rem; background: #e9f1fb; color: #193958; padding: .5rem .8rem; min-height: 2.6rem; font-weight: 750; }
+@media (max-width: 435px) {
+  .pl-vote-roll { grid-template-columns: minmax(0,1fr); gap: .25rem; }
+  .pl-vote-pos { justify-self: start; text-align: start; }
+}
+@media (prefers-color-scheme: dark) {
+  .pl-vote-history { --vote-rule: #40536e; --vote-ink: #edf3ff; --vote-muted: #bbcade; }
+  .pl-vote-roll, .pl-vote-field select, .pl-vote-field input { background: #17273d; }
+  .pl-vote-link { color: #a9ceff; }
+}
+.pl-roll-page { margin: 0; font: 1rem/1.4 system-ui, -apple-system, sans-serif; color: #192c46; background: #eef2f8; }
+.pl-roll-page :is(main,.pl-roll-intro) { box-sizing: border-box; max-width: 100%; }
+.pl-roll-page main { width: min(100%,68rem); padding: clamp(.7rem,3vw,2.5rem); margin: 0 auto; }
+.pl-roll-nav, .pl-roll-footer { display: flex; flex-wrap: wrap; gap: .35rem .95rem; font-size: .88rem; font-weight: 700; }
+.pl-roll-nav a, .pl-roll-footer a { color: #224573; }
+.pl-roll-intro { position: relative; margin: 1rem 0; padding: clamp(1rem,4vw,2rem); background: #19365f; color: #fff; border-radius: .9rem; overflow-wrap: anywhere; border-bottom: .25rem solid #f0ae63; }
+.pl-roll-intro h1 { margin: .08em 0 .25em; font: 800 clamp(2rem,6vw,3.25rem)/1.06 Georgia,serif; }
+.pl-roll-intro p { max-width: 54ch; margin: .2rem 0 .45rem; }
+.pl-roll-intro a { display: inline-block; color: #fff2c9; font-size: .9rem; margin-top: .45rem; }
+.pl-roll-intro a[hidden] { display: none; }
+.pl-roll-kicker { color: #ffce8c; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .075em; }
+.pl-roll-chooser { margin-bottom: 1.25rem; padding: .7rem; border: 1px solid #c4d0e0; border-radius: .55rem; background: #fff; }
+.pl-roll-chooser form { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,1fr) auto; gap: .6rem; align-items: end; }
+.pl-roll-chooser p:empty { display: none; }
+.pl-roll-chooser p { margin: .4rem 0 0; font-size: .9rem; }
+.pl-roll-footer { padding: 1rem 0; margin-top: 1rem; border-top: 1px solid #aab9ce; }
+@media (max-width: 540px) {
+  .pl-roll-chooser form { grid-template-columns: minmax(0,1fr); }
+  .pl-roll-chooser button { justify-self: start; }
+}
+@media (prefers-color-scheme: dark) {
+  .pl-roll-page { color: #edf3ff; background: #101a29; }
+  .pl-roll-nav a, .pl-roll-footer a { color: #a9ceff; }
+  .pl-roll-chooser { background: #17273d; border-color: #40536e; }
+  .pl-roll-chooser .pl-vote-field { color: #bbcade; }
+}

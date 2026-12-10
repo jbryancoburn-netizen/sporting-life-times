@@ -1,0 +1,55 @@
+name: Refresh congressional transition dossiers
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build-politics-congress-dossiers.py'
+      - 'data/politics-congress-dossier-evidence.json'
+      - '.github/workflows/politics-congress-dossiers.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: politics-congress-dossiers
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate election and district links
+        run: |
+          python -m py_compile scripts/build-politics-congress-dossiers.py
+          python -m unittest discover -s tests -p test_congress_dossier_navigation.py
+      - name: Refresh the 119th to 120th transition from named sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$(TZ=America/New_York date +%F)" > "2027-01-02" ]]; then
+            echo "Transition edition frozen pending official opening rolls for both chambers."
+            exit 0
+          fi
+          git config user.name 'Congressional Dossier Desk'
+          git config user.email 'congressional-dossiers@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            if [[ "$attempt" != 1 ]]; then
+              git fetch origin main
+              git reset --hard origin/main
+            fi
+            python scripts/build-politics-congress-dossiers.py --refresh
+            git add -- data/politics-congress-dossiers.json
+            if git diff --cached --quiet; then echo 'No changes in verified source coverage'; exit 0; fi
+            git commit -m 'Refresh congressional transition dossiers from original records'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          echo 'Concurrent edits prevented safe publication; prior edition preserved.'
+          exit 1

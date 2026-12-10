@@ -54,3 +54,70 @@
 .member-embed-copy{font-size:1.06rem;}
 @media(max-width:600px){.member-filters{grid-template-columns:repeat(2,minmax(0,1fr));}.member-filters label:first-child{grid-column:1/-1;}}
 @media(max-width:365px){.member-frame{width:calc(100% - 1rem);}.member-filters{grid-template-columns:minmax(0,1fr);}}
+
+/* Congressional dossier desk: separate roster vintages and sourced profile records. */
+.member-frame [hidden]{display:none!important}
+.member-editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.78rem 0}
+.member-editions a{display:flex;flex-direction:column;align-items:flex-start;gap:.14rem;text-decoration:none;background:#f4f8f7;border:1px solid #bdcfcd;border-radius:10px;padding:.72rem 1rem;color:#224552;min-width:0}
+.member-editions a span,.member-metrics span{color:#476371;font-size:.78rem;font-weight:750;letter-spacing:.035em}
+.member-editions a strong{font:700 clamp(1.01rem,3vw,1.34rem)/1.2 Georgia,serif}
+.member-editions a[aria-current="page"]{background:#1e4d5a;color:#fff;border-color:#1e4d5a}
+.member-editions a[aria-current="page"] span{color:#d7efea}
+.member-grid .member-card{display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:start;gap:.65rem;background:#fcfefd;border-color:#d1e0dd;padding:.7rem}
+.member-card[data-member-status="elect"]{border-left:4px solid #268377}
+.member-card[data-member-status="projected"],.member-card[data-member-status="runoff"],.member-card[data-member-status="unresolved"]{border-left:4px solid #b96619}
+.member-card p a{overflow-wrap:anywhere}
+.member-card small,.member-fineprint{font-size:.78rem;color:#465e69}
+.member-card small{display:block;margin-top:.14rem;}
+.member-card .member-chip{font-size:.73rem}
+.member-office-status{background:#e5f4ee;color:#174d42;border-color:#bfdbce}
+.member-portrait,.member-empty-art{width:3rem;aspect-ratio:1;background:#e4efed;border:1px solid #a7c2bf;border-radius:9px;margin:0;position:relative;overflow:hidden;display:grid;place-items:center;color:#2b5a5c}
+.member-portrait img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:50% 23%}
+.member-portrait span,.member-empty-art{font:700 .85rem Georgia,serif}
+.member-dossier-hero{display:grid;grid-template-columns:minmax(5rem,8.5rem) minmax(0,1fr);align-items:center;gap:clamp(.65rem,3.2vw,1.8rem)}
+.member-dossier-hero h1{overflow-wrap:anywhere}
+.member-portrait-large{width:100%;aspect-ratio:4/5;border-radius:13px;min-width:0}
+.member-portrait-large span{font-size:clamp(1.2rem,3.2vw,2.7rem)}
+.member-portrait-large figcaption{background:#123646;color:white;position:absolute;bottom:0;text-align:center;padding:.26rem .16rem;font-size:.58rem;line-height:1.14;width:100%;z-index:1}
+.member-portrait-large figcaption a{color:white}
+.member-profile-badges{display:flex;flex-wrap:wrap;gap:.3rem .22rem;margin:.5rem 0}
+.member-profile-editions{margin:.75rem 0}
+.member-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr));gap:.55rem;margin:.75rem 0}
+.member-metrics div{display:flex;flex-direction:column;justify-content:center;gap:.18rem;background:#f0f8f6;padding:.65rem .72rem;border:1px solid #d6e9e3;border-radius:9px}
+.member-metrics strong{font-family:Georgia,serif;color:#153d47;font-size:clamp(1.05rem,3vw,1.45rem);line-height:1.12}
+.member-service-list{list-style:none;margin:.65rem 0;padding:0;border-left:2px solid #a3c4c4}
+.member-service-list li{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;padding:.4rem .68rem;border-bottom:1px solid #edf0ed}
+.member-service-list span{color:#4d6570}
+.member-election-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;color:#274c50;background:#edf6f3;border-left:4px solid #398e7a;padding:.55rem .68rem;border-radius:4px}
+.member-election-table{width:100%;text-align:left;border-collapse:collapse;font-size:.9rem;margin:.7rem 0}
+.member-election-table caption{text-align:left;font-size:.8rem;color:#4d6570}
+.member-election-table :is(td,th){padding:.38rem .38rem;border-bottom:1px solid #e1ebea;font-variant-numeric:tabular-nums}
+.member-election-table th[scope="row"]{overflow-wrap:anywhere}
+.member-election-table :is(td,th):not(:first-child){text-align:right;white-space:nowrap}
+.member-election-table tr[data-result-winner]{background:#e5f5ed;color:#184d3f}
+.member-election-table small,.member-election-table span{font-weight:500;font-size:.73rem}
+.member-prior-election{margin:.75rem 0;background:#f3f6f1;border:1px solid #d9e3da;border-radius:6px;padding:.55rem .68rem}
+.member-prior-election summary{cursor:pointer;font-weight:750}
+.member-unavailable{padding:.75rem;background:#fff4df;border-left:3px solid #925425}
+@media(max-width:480px){
+ .member-editions a{padding:.62rem .62rem}
+ .member-dossier-hero{grid-template-columns:4.4rem minmax(0,1fr);align-items:start}
+ .member-dossier-hero h1{font-size:clamp(1.42rem,6.9vw,2.32rem)}
+ .member-dossier-hero .member-kicker,.member-dossier-hero .member-chip{font-size:.67rem}
+ .member-dossier-hero .member-portrait-large figcaption{font-size:.50rem}
+}
+.member-office-contact{background:#f1f7f5;border:1px solid #c8dcdb;border-radius:10px;padding:.7rem .85rem;margin:.65rem 0;color:#29525a}
+.member-office-contact p.member-kicker{margin:0 0 .38rem;}
+.member-measure-metrics a{display:flex;flex-direction:column;padding:.65rem .72rem;border:1px solid #c8dbd6;border-radius:10px;background:#eef6f2;text-decoration:none;color:#1a5360;gap:.3rem}
+.member-measure-metrics a:hover{background:#deeef0}
+.member-measure-metrics a:nth-child(2n){background:#edf1fb;border-color:#cbd7ec;}
+.member-measure-metrics a:nth-child(3){background:#fff3de;border-color:#e6d4a7;}
+.member-enacted-list{list-style:none;margin:.7rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.55rem}
+.member-enacted-list li{background:#f0f7f5;border-radius:8px;border:1px solid #d2e1db;border-left:4px solid #3d8268;padding:.65rem;}
+.member-enacted-list h4{margin:.3rem 0;line-height:1.3;font-family:Georgia,serif;overflow-wrap:anywhere}
+.member-totals button[data-roster-metric]{display:flex;text-align:left;flex-direction:column;justify-content:flex-start;background:#f4fbfa;color:#1c4655;border:1px solid #c4dcdb;border-top:4px solid #428a83;border-radius:8px;padding:.6rem .8rem;cursor:pointer;font:inherit;min-width:0}
+.member-totals button[data-roster-metric]:nth-child(2){background:#eef2fc;border-top-color:#5381b4}
+.member-totals button[data-roster-metric]:nth-child(3){background:#f4eff9;border-top-color:#8d62a1}
+.member-totals button[data-roster-metric]:nth-child(4){background:#fff7e7;border-top-color:#b57727}
+.member-totals button[data-roster-metric][aria-pressed="true"]{outline:2px solid #245b66;outline-offset:-2px}
+.member-totals button[data-roster-metric]:hover{box-shadow:0 2px 6px #2248562e}
