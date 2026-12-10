@@ -49,3 +49,17 @@ button.button[disabled]{cursor:wait;opacity:.7}
   .vote-row{grid-template-columns:1fr}
   .vote-row .role-col{text-align:left}
 }
+
+.roster-scope{margin:.2rem 0 .65rem}
+.justice-cards{gap:.65rem;border:0}
+.justice-card{display:flex;align-items:stretch;flex-direction:column;gap:.58rem;border:1px solid var(--rule);border-top:3px solid #347288;border-radius:.37rem;background:linear-gradient(135deg,#e7f0f2,var(--panel) 64%)}
+.justice-card[aria-current]{background:linear-gradient(135deg,#dce9f1,var(--panel));border-top-color:#234d6c}
+.justice-card-heading{display:flex;align-items:center;gap:.56rem;min-width:0}
+.justice-card-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.28rem;border-top:1px solid var(--rule);padding-top:.44rem;margin-top:auto}
+.justice-card-fact b{display:block;color:#254d64;font:700 1.15rem/1.05 var(--serif);font-variant-numeric:tabular-nums}
+.justice-card-fact span{display:block;color:var(--muted);font-size:.67rem;line-height:1.2;margin-top:.13rem}
+.vote-counters>div[data-stat="majority"]{background:#e4efe8;border-color:#43806f}
+.vote-counters>div[data-stat="dissent"]{background:#f1e5e9;border-color:#a46273}
+.vote-counters>div[data-stat="authored"]{background:#e6edf4;border-color:#527f9f}
+.vote-counters>div[data-stat="joined"]{background:#f3ebd8;border-color:#aa8f56}
+@media(max-width:31rem){.justice-cards{gap:.44rem}.justice-card-heading{gap:.35rem}.justice-card-facts{gap:.2rem}}

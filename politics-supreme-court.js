@@ -31,6 +31,32 @@
       return url.href;
     } catch (_) { return null; }
   }
+  function officialDoc(c,key) {
+    const links = c.links?.[key];
+    return (Array.isArray(links) ? links : [links]).map(link=>safeURL(link,true)).find(Boolean) || null;
+  }
+  function recordScout(c) {
+    const docket=safeURL(c.docket_url,true);
+    const steps=[['Official docket',docket],['Indexed docket entries',Number.isInteger(c.filing_count)&&c.filing_count>0?'#case-filings':null]];
+    let pending='';
+    if(c.kind==='merits'){
+      steps.push(['Questions presented',officialDoc(c,'questions')]);
+      const audio=officialDoc(c,'audio')||officialDoc(c,'audio_mp3'),transcript=officialDoc(c,'transcript');
+      if(c.status==='Argued'||c.status==='Decided'||audio||transcript)steps.push(['Argument audio',audio],['Argument transcript',transcript]);
+      const opinion=officialDoc(c,'opinion');
+      if(c.opinion_date||c.status==='Decided'||opinion)steps.push(['Merits opinion',opinion]);
+      else if(c.status==='Argued')pending='A merits decision isn’t indexed yet and does not count against this grade.';
+      else if(/dismissed/i.test(c.status||''))pending='Dismissed before argument. Argument materials and a merits opinion are not counted.';
+      else if(c.status==='Argument scheduled'||!c.argument_date)pending='Argument materials and a merits decision don’t count before they are due.';
+    }else{
+      const order=officialDoc(c,'order')||officialDoc(c,'clarification');
+      if(order||/granted|denied|dismissed|disposed|resolved/i.test(c.status||''))steps.push(['Linked Court order',order]);
+      else pending='A pending emergency application is not a merits ruling.';
+    }
+    const linked=steps.filter(([,url])=>url).length;
+    const ratio=linked/steps.length;
+    return {steps,linked,grade:ratio>=.9?'A':ratio>=.8?'B':ratio>=.7?'C':ratio>=.6?'D':'F',pending};
+  }
   function readDate(value) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value ?? '')) return '';
     const dt = new Date(value + 'T12:00:00Z');
@@ -67,7 +93,7 @@
     });
   }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { ID, safeURL, readDate, matches, sortCases };
+    module.exports = { ID, safeURL, readDate, matches, sortCases, officialDoc, recordScout };
     return;
   }
   const el = (name, value, cls) => {
@@ -130,6 +156,17 @@
       lead.append(header,meta);
       byId('term-view').prepend(lead);
     }
+    const stats=byId('term-stats');
+    for(const [type,value,label] of [
+      ['merits',cases.filter(c=>c.kind==='merits').length,'Merits cases tracked'],
+      ['emergency',cases.filter(c=>c.kind==='emergency').length,'Emergency applications tracked'],
+      ['argument',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'transcript')).length,'Casefiles with transcripts'],
+      ['opinion',cases.filter(c=>c.kind==='merits'&&officialDoc(c,'opinion')).length,'Merits opinions linked']
+    ]){
+      const stat=el('div','','term-stat stat-'+type);
+      stat.append(el('strong',String(value)),el('span',label));stats.append(stat);
+    }
+    stats.hidden=false;
     const search = byId('case-search');
     const session = byId('case-session');
     const kind = byId('case-kind');
@@ -145,12 +182,24 @@
       list.replaceChildren();
       filtered.forEach(c => {
         const a = makeLink('', casePath(c.id), 'case-row');
+        a.dataset.kind=c.kind;
+        const cardTop=el('span','','case-card-top');
+        cardTop.append(badge(c.kind),el('small','No. '+c.id,'case-card-docket'));
         const detail = el('span', '', 'details');
-        detail.append(el('strong',c.title), el('small',[c.id,c.session].filter(Boolean).join(' · ')));
-        const aside = el('span','','row-aside');
-        aside.append(el('span',readDate(c.argument_date) || c.status || 'No argument date', 'row-status'));
-        const arrow = el('span','→','row-arrow'); arrow.setAttribute('aria-hidden','true'); aside.append(arrow);
-        a.append(badge(c.kind),detail,aside);
+        detail.append(el('strong',c.title));
+        const date=readDate(c.argument_date);
+        const status=el('span','','case-card-status');
+        status.append(el('span',c.status||'Status not listed','row-status'));
+        if(date)status.append(dateEl(c.argument_date));
+        const facts = el('span','','case-card-facts');
+        if(Number.isInteger(c.filing_count))facts.append(el('span',c.filing_count+' docket entries'));
+        if(officialDoc(c,'transcript'))facts.append(el('span','Transcript'));
+        if(c.kind==='merits'&&officialDoc(c,'opinion'))facts.append(el('span','Opinion'));
+        if(c.kind==='emergency'&&officialDoc(c,'order'))facts.append(el('span','Court order'));
+        const footer=el('span','','case-card-footer');
+        footer.append(el('span','Open casefile'),el('span','→','row-arrow'));
+        footer.setAttribute('aria-hidden','true');
+        a.append(cardTop,detail,status,facts,footer);
         list.append(a);
       });
       if (!filtered.length) list.append(el('p','No cases match. Try another name or clear a filter.','notice'));
@@ -410,6 +459,96 @@
       if(cited.childElementCount){separate.append(cited);box.append(separate);}
     }
   }
+  function makeCaseScout(c) {
+    const data=recordScout(c);
+    const box=section('Scout the case','The grade measures how much of the official record is indexed here. It does not grade the arguments, the justices, or the likely outcome.');
+    box.id='case-scout';
+    box.dataset.kind=c.kind;
+    const result=el('div','','scout-grade');
+    result.append(el('strong',data.grade,'scout-letter'),el('span',data.linked+' of '+data.steps.length+' applicable source checks linked'));
+    box.append(result);
+    const list=el('ul','','scout-checks');
+    for(const [name,url] of data.steps){
+      const item=el('li','','scout-check');
+      item.append(url?makeLink(name,url):el('span',name),el('small',url?'Linked':'Not indexed'));
+      list.append(item);
+    }
+    box.append(list);
+    if(data.pending)box.append(el('p',data.pending,'caption'));
+    const scale=el('details','','scout-challenge');
+    scale.append(el('summary','How the research grade works'),el('p','Each applicable source check counts equally. A starts at 90%, B at 80%, C at 70%, and D at 60%. Below 60% is F. A missing link means it is not indexed here, not necessarily that it was never published.','caption'));
+    box.append(scale);
+    const study=el('details','','scout-challenge');
+    study.append(el('summary','Take the record challenge'));
+    study.append(el('p','Find the answer in the official source, then check your work.','caption'));
+    const docket=safeURL(c.docket_url,true),transcript=officialDoc(c,'transcript');
+    const scenarios=[];
+    if(docket)scenarios.push({
+      prompt:'Which document shows the sequence of filings and Court actions?',
+      choices:['The oral argument transcript','The official docket','The questions presented'],correct:1,source:docket,
+      explanation:'The docket lists the filings and procedural actions for this case.'});
+    if(transcript)scenarios.push({
+      prompt:'Where can you read the exact words spoken at argument?',
+      choices:['The Court’s calendar','The docket’s case title','The official transcript'],correct:2,source:transcript,
+      explanation:'The transcript identifies speakers and records what was said.'});
+    if(c.kind==='emergency'&&officialDoc(c,'order'))scenarios.push({
+      prompt:'Does an emergency order automatically decide the underlying merits?',
+      choices:['No. Read the order to see what the Court actually decided.','Yes. An emergency order always resolves the merits.'],correct:0,source:officialDoc(c,'order'),
+      explanation:'The order’s own text controls. Do not assume the Court ruled on the underlying merits.'});
+    if(c.kind==='merits'&&officialDoc(c,'questions'))scenarios.push({
+      prompt:'Which document states the legal questions the Court was asked to address?',
+      choices:['The questions presented','The hearing calendar','The argument audio archive'],correct:0,source:officialDoc(c,'questions'),
+      explanation:'The questions-presented document lists the legal questions submitted for review.'});
+    const report=el('details','','scout-challenge');
+    report.append(el('summary','Grade the arguments yourself'));
+    report.append(el('p','Read the filings. How clearly does each side answer the question presented and support its argument with evidence or precedent? These are your grades, not a prediction.','caption'));
+    const grades=el('div','','scout-grade-fields');
+    let saved={};
+    const storageKey='slt-court-argument-grades:'+c.id;
+    try{saved=JSON.parse(localStorage.getItem(storageKey))||{};}catch(_){}
+    for(const [side,label] of [['first',c.kind==='emergency'?'Applicant':'Petitioner'],['second','Respondent']]){
+      const field=el('label',label);
+      const select=el('select');
+      for(const value of ['','A','B','C','D','F']){
+        const option=el('option',value||'Not graded');option.value=value;select.append(option);
+      }
+      select.value=['A','B','C','D','F'].includes(saved[side])?saved[side]:'';
+      select.addEventListener('change',()=>{
+        saved={...saved,[side]:select.value};
+        try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(_){}
+      });
+      field.append(select);grades.append(field);
+    }
+    report.append(grades,el('p','Grades are kept only in this browser when local storage is available.','caption'));
+    if(!scenarios.length){box.append(report);return box;}
+    const resultLine=el('p','0 of '+scenarios.length+' correct','scout-score');
+    resultLine.setAttribute('role','status');
+    const answers=new Map();
+    for(const [i,q] of scenarios.entries()){
+      const field=el('fieldset','','scout-question');
+      field.append(el('legend',(i+1)+'. '+q.prompt));
+      for(const [j,choice] of q.choices.entries()){
+        const option=el('label','','scout-choice');
+        const control=el('input');control.type='radio';control.name='scout-q-'+i;control.value=String(j);
+        option.append(control,el('span',choice));field.append(option);
+      }
+      const check=el('button','Check answer','button');check.type='button';
+      const feedback=el('p','','scout-feedback'); feedback.setAttribute('role','status');
+      field.append(check,feedback);
+      check.addEventListener('click',()=>{
+        const chosen=field.querySelector('input:checked');
+        if(!chosen){feedback.textContent='Choose an answer first.';return;}
+        const correct=Number(chosen.value)===q.correct;
+        answers.set(i,correct);
+        feedback.textContent=(correct?'Correct. ':'Not quite. ')+q.explanation+' ';
+        feedback.append(makeLink('Read the official source ↗',q.source));
+        resultLine.textContent=[...answers.values()].filter(Boolean).length+' of '+scenarios.length+' correct';
+      });
+      study.append(field);
+    }
+    study.append(resultLine);box.append(study,report);
+    return box;
+  }
   async function showCase(c, data, guide) {
     const caseView = byId('case-view');
     byId('term-view').hidden = true;
@@ -418,6 +557,7 @@
     const head = el('header','','case-head');
     const caseKind = el('p',c.kind === 'emergency' ? 'Emergency docket' : 'Merits docket','kicker');
     head.append(caseKind);
+    head.dataset.kind=c.kind;
     const title = el('h1',c.title); title.id='case-title';
     head.append(title);
     document.title = c.title + ' | Supreme Court Desk';
@@ -463,6 +603,8 @@
     filings.id='case-filings';
     const skeleton = el('p','Loading the public docket…','caption'); filings.append(skeleton);
     recordStrip.append(hearing);
+    const scout=makeCaseScout(c);
+    layout.querySelector('.case-column:last-child').append(scout);
     left.append(filings);
     if (guide?.timeline?.length) left.append(guideTimeline(guide));
     let precedentLoad=null;
@@ -471,7 +613,7 @@
       const date=readDate(c.argument_date);
       const citations=section('Cases cited by the justices',
        (date?date+' oral argument. ':'')+'Each entry links its transcript page and the full official opinion. Quoted but unnamed cases are included only when the source can be verified.');
-      citations.id='case-citations';right.prepend(citations);
+      citations.id='case-citations';right.append(citations);
       if(study.justiceLink)citations.append(makeLink(study.justiceLabel+' ↗',study.justiceLink,'button'));
       const precedents=section('Earlier decisions','Full official court opinions and related orders. Where indexed, links point to the filing that cites the case.');
       precedents.id='case-precedents';left.append(precedents);
@@ -525,7 +667,7 @@
     const jump = el('nav','','case-jumps');
     jump.setAttribute('aria-label','On this case page');
     for (const [key,label] of [
-      ['case-hearing','Audio & transcript'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
+      ['case-hearing','Audio & transcript'], ['case-scout','Scout the case'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
     ]) if (key === 'case-hearing' || layout.querySelector('#'+key)) jump.append(makeLink(label,'#'+key));
     const strip = el('div','','case-breadcrumb');

@@ -160,3 +160,51 @@ footer.frame{border-top:1px solid var(--rule);margin-top:.65rem;padding:1rem 0 1
   .frame{width:calc(100% - 1.2rem)}
   .hero-side{grid-template-columns:1fr}
 }
+
+/* The Court's equivalent of a player card: a case type, verified stats and a route to the source. */
+.term-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1rem 0 .1rem}
+.term-stat{--tone:#23577a;--wash:#e8f0f5;background:var(--wash);border-top:3px solid var(--tone);padding:.64rem .76rem;min-width:0}
+.term-stat strong{display:block;color:var(--tone);font:600 clamp(1.6rem,3.5vw,2.6rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.term-stat span{display:block;color:var(--ink);font-size:.76rem;font-weight:680;margin-top:.25rem;line-height:1.22}
+.stat-emergency{--tone:#8a374b;--wash:#f3e7eb}
+.stat-argument{--tone:#126152;--wash:#e4efe8}
+.stat-opinion{--tone:#78601f;--wash:#f5edcf}
+.case-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.72rem;border:0}
+.case-list>.notice{grid-column:1/-1}
+.case-row{
+  --tone:#245a80;--wash:#e7eff5;display:flex;align-items:stretch;flex-direction:column;
+  gap:.53rem;padding:.77rem .85rem .66rem;border:1px solid var(--rule);border-top:4px solid var(--tone);
+  border-radius:.42rem;background:linear-gradient(160deg,var(--wash),var(--panel) 66%);min-height:10.3rem;
+}
+.case-row[data-kind="emergency"],#case-scout[data-kind="emergency"]{--tone:#8a374b;--wash:#f3e7eb}
+.case-row:hover{background:linear-gradient(160deg,var(--wash),var(--panel) 100%);border-bottom-color:var(--tone)}
+.case-row:hover .case-card-footer>span:first-child{text-decoration:underline}
+.case-card-top,.case-card-status,.case-card-footer{display:flex;align-items:center;justify-content:space-between;gap:.25rem .55rem;flex-wrap:wrap}
+.case-card-top .badge{background:var(--tone);color:#fff}
+.case-card-docket{font-variant-numeric:tabular-nums;font-weight:720}
+.case-row strong{font-size:1.21rem}
+.case-card-status{justify-content:flex-start;color:var(--muted);font-size:.76rem}
+.case-card-status .row-status{color:var(--tone);text-align:left}
+.case-card-facts{display:flex;flex-wrap:wrap;gap:.28rem;margin:.06rem 0}
+.case-card-facts span{padding:.14rem .36rem;border:1px solid #c7ced3;background:#fbfaf6;border-radius:.16rem;font-size:.72rem;line-height:1.25;color:#3b4e5c}
+.case-card-footer{margin-top:auto;border-top:1px solid var(--rule);padding-top:.37rem;color:var(--tone);font-size:.76rem;font-weight:750}
+.case-head[data-kind="emergency"]{background-image:linear-gradient(110deg,#3a2535,#261724);border-bottom-color:#ae7280}
+#case-scout{--tone:#245a80;--wash:#e7eff5;border-top-color:var(--tone);background:linear-gradient(150deg,var(--wash),var(--panel) 72%)}
+.scout-grade{display:flex;align-items:center;gap:.7rem;font-size:.85rem;margin:.68rem 0 .55rem;font-weight:730}
+.scout-letter{flex:none;background:var(--tone);color:white;padding:.3rem .68rem;border-radius:.25rem;font:600 1.7rem/1 var(--serif)}
+.scout-check{display:flex;justify-content:space-between;align-items:baseline;gap:.45rem .85rem;font-size:.83rem}
+.scout-check small{flex:none}
+.scout-challenge{border-top:1px solid var(--rule)}
+.scout-question{min-width:0;margin:.65rem 0 0;border:1px solid var(--rule);padding:.55rem .6rem;background:var(--panel)}
+.scout-question legend{font-size:.84rem;font-weight:740;padding:0 .28rem}
+.scout-choice{display:flex;align-items:start;gap:.42rem;padding:.23rem 0;font-size:.86rem;cursor:pointer}
+.scout-choice input{appearance:auto;width:1rem;height:1rem;min-height:0;flex:none;margin:.21rem 0 0;padding:0;accent-color:var(--tone)}
+.scout-choice span{min-width:0}
+.scout-question button{cursor:pointer;min-height:2.2rem;margin-top:.35rem}
+.scout-feedback,.scout-score{font-size:.8rem;color:var(--muted);margin-top:.48rem}
+.scout-feedback:empty{display:none}
+.scout-score{font-weight:740;color:var(--tone)}
+@media(max-width:57rem){.case-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:38rem){.case-list{grid-template-columns:1fr;gap:.52rem}.case-row{min-height:auto}.term-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scout-grade-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.52rem}
+.scout-grade-fields label{display:grid;gap:.2rem;font-size:.83rem;font-weight:720}

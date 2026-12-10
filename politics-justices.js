@@ -211,7 +211,8 @@
       const subset=filtered(cases,{query:search.value,issue:issue.value,role:role.value});
       const t=totals(subset);counters.replaceChildren();
       for(const [n,k] of [[t.majority,'Majority votes'],[t.dissent,'Dissent votes'],[t.authored,'Cases with coded authorship'],[t.joins,'Cases with a coded joinder']]){
-        const card=el('div');card.append(el('strong',fmt.format(n)),el('small',k));counters.append(card);
+        const card=el('div');card.dataset.stat=k.startsWith('Majority')?'majority':k.startsWith('Dissent')?'dissent':k.includes('authorship')?'authored':'joined';
+        card.append(el('strong',fmt.format(n)),el('small',k));counters.append(card);
       }
       const linked=subset.filter(c=>recordLink(c,links)).length;
       stats.textContent=fmt.format(Math.min(subset.length,limit))+' shown · '+fmt.format(subset.length)+' matching coded cases · '+fmt.format(linked)+' verified full-opinion links';
@@ -249,7 +250,15 @@
         const initials=j.name.split(/\s+/).filter(n=>/^[a-z]/i.test(n)).slice(0,3).map(n=>n[0]).join('');
         const crest=el('span',initials,'justice-monogram');crest.setAttribute('aria-hidden','true');const text=el('span');
         text.append(el('strong',j.name),el('small','On the Court since '+String(j.appointed??'').slice(0,4)));
-        card.append(crest,text);by('justice-cards').append(card);
+        const header=el('span','','justice-card-heading');header.append(crest,text);
+        const counts=el('span','','justice-card-facts');
+        for(const [value,label] of [[j.counts?.decisions,'Coded cases'],[j.counts?.authoredCases,'Cases with authored opinions']]){
+          if(!Number.isInteger(value))continue;
+          const fact=el('span','','justice-card-fact');
+          fact.append(el('b',fmt.format(value)),el('span',label));
+          counts.append(fact);
+        }
+        card.append(header,counts);by('justice-cards').append(card);
       }
       await show(index,picked,links,current,issueLabels(index.issueAreas));
       if (/^#justice-(?:current-record|vote-record)$/.test(location.hash)) by(location.hash.slice(1))?.scrollIntoView({block:'start'});
