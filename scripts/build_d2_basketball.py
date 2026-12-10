@@ -2033,11 +2033,12 @@ def update(gender, bootstrap=False, live=False):
     enforce_dii_elo_member_gate(games, teams)
     from d2_verified_schedule_recovery import (
         apply_confirmed_schedule_fixtures, apply_verified_league_labels,
-        recover_conference_flags, reconcile_verified_gaps,
+        recover_conference_flags, reconcile_verified_gaps, apply_reviewed_school_fixtures,
     )
     evidence = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
     recovered_gaps = reconcile_verified_gaps(games, evidence[gender])
     recovered_gaps["verified_upcoming"] = apply_confirmed_schedule_fixtures(games, teams, evidence[gender], today)
+    recovered_gaps["reviewed_school_upcoming"] = apply_reviewed_school_fixtures(games, teams, evidence[gender], today)
     recovered_gaps["explicit_league_flags"] = apply_verified_league_labels(games, teams, evidence[gender])
     recovered_flags = recover_conference_flags(games, teams)
     recovered_gaps["verified_puerto_rico_mens_teams"]=pr_teams

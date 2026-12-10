@@ -1712,6 +1712,34 @@
     ],
     "reviewed_tipoff_correction_ids": [
       "6662134"
+    ],
+    "school_upcoming": [
+      {
+        "id": "d2schoolgrid-2026-men-ohio-dominican-2027-01-16-northwood",
+        "date": "2027-01-16",
+        "away": "ohio-dominican",
+        "home": "northwood",
+        "league": "G-MAC",
+        "start_time": "3:00 PM ET",
+        "evidence": [
+          "https://ohiodominicanpanthers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://greatmidwestsports.com/schedule.aspx?schedule=4091"
+        ]
+      },
+      {
+        "id": "d2schoolgrid-2026-men-northwood-2027-02-20-ohio-dominican",
+        "date": "2027-02-20",
+        "away": "northwood",
+        "home": "ohio-dominican",
+        "league": "G-MAC",
+        "start_time": "3:00 PM ET",
+        "evidence": [
+          "https://ohiodominicanpanthers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://greatmidwestsports.com/schedule.aspx?schedule=4091"
+        ],
+        "venue": "Alumni Hall · Columbus, OH",
+        "venue_source_url": "https://ohiodominicanpanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      }
     ]
   },
   "women": {
@@ -4235,6 +4263,43 @@
     ],
     "reviewed_tipoff_correction_ids": [
       "6656556"
+    ],
+    "school_upcoming": [
+      {
+        "id": "d2schoolgrid-2026-women-bowie-state-university-2026-12-12-bluefield-state-university",
+        "date": "2026-12-12",
+        "away": "bowie-state-university",
+        "home": "bluefield-state-university",
+        "league": "Central Intercollegiate Athletic Association",
+        "start_time": "2:00 PM ET",
+        "evidence": [
+          "https://gobstate.com/sports/womens-basketball/schedule",
+          "https://bsubulldogs.com/news/2026/11/3/bowie-state-womens-basketball-announces-2026-27-schedule.aspx",
+          "https://theciaa.com/schedule.aspx?schedule=2260"
+        ]
+      },
+      {
+        "id": "d2schoolgrid-2026-women-sul-ross-state-university-2027-01-28-texas-a-m-university-kingsville",
+        "date": "2027-01-28",
+        "away": "sul-ross-state-university",
+        "home": "texas-a-m-university-kingsville",
+        "league": "Lone Star Conference",
+        "start_time": "6:30 PM ET",
+        "evidence": [
+          "https://javelinaathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://srlobos.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://lonestarconference.org/schedule.aspx?schedule=4726",
+          "https://godustdevils.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+        ],
+        "venue": "Gil E. Steinke Physical Education Center · Kingsville, TX",
+        "venue_source_url": "https://javelinaathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "reject_wrong_opponent": {
+          "id": "6660159",
+          "rejected_home": "texas-a-m-international-university",
+          "true_fixture_id": "6659634",
+          "true_fixture_date": "2027-01-30"
+        }
+      }
     ]
   }
 }
