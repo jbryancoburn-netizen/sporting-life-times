@@ -1,0 +1,46 @@
+name: Refresh House media desk
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: politics-house-media
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify roster, source requirements, and booking dates
+        run: |
+          python -m unittest discover -s tests -p test_house_media.py
+          python scripts/refresh_house_media.py --verify-only
+      - name: Refresh official roster and first-party broadcaster feeds
+        run: python scripts/refresh_house_media.py
+      - name: Publish source evidence on the next Pages cycle
+        run: |
+          set -euo pipefail
+          git add data/politics-house-media.json
+          if git diff --cached --quiet; then
+            echo 'No updated House media records'
+            exit 0
+          fi
+          git config user.name 'House Media Source Updater'
+          git config user.email 'house-media-desk@users.noreply.github.com'
+          git commit -m 'Refresh verified House media records'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 2
+          done
+          echo 'Concurrent changes prevented an unambiguous publish; next run will retry.'
+          exit 1
