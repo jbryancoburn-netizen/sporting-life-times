@@ -40,6 +40,13 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+      - name: Flag revised oral-argument transcripts for pinpoint review
+        continue-on-error: true
+        run: |
+          if [[ "$(date -u +%F)" > 2027-10-03 ]]; then
+            exit 0
+          fi
+          python3 scripts/check_scotus_transcript_pins.py --check-pdf-hashes --github-warnings
       - name: Flag new or changed official opinions for dossier review
         if: always()
         continue-on-error: true
