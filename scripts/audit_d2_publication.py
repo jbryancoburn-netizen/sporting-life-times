@@ -509,21 +509,30 @@ def audit_one(gender: str, data_dir: Path) -> tuple[dict, list[str]]:
 
     try:
         from scripts.d2_verified_records import record_results
+        from scripts.d2_cross_division_games import canonical_outside_school_id
     except ModuleNotFoundError:
         from d2_verified_records import record_results
+        from d2_cross_division_games import canonical_outside_school_id
     if any("overall_w" in t or "overall_l" in t for t in teams):
         outside = (data.get("outside_dii") or {}).get("games", [])
         outside_teams = {(x.get("id")) for x in (data.get("outside_dii") or {}).get("teams", [])}
         seen_outside = set()
+        known_program_ids = set(by_team) | outside_teams
+        seen_fixture_pairs = {(g.get("date"), frozenset((g.get("away"), g.get("home")))) for g in games}
         for g in outside:
-            ident = g.get("id")
+            ident, away, home = g.get("id"), g.get("away"), g.get("home")
+            pair = (g.get("date"), frozenset((away, home)))
+            has_provisional_marker = g.get("canonical_provisional_opponent") is not None
+            canonical = canonical_outside_school_id(g, by_team) if has_provisional_marker else None
+            valid_participants = (canonical is not None if has_provisional_marker else
+                                  (away in by_team) != (home in by_team))
             if (not ident or ident in game_ids or ident in seen_outside
                     or g.get("elo_eligible") is not False or g.get("conference_game") is not False
-                    or g.get("verified") is not True
-                    or {g.get("away"),g.get("home")} - set(by_team) - outside_teams
-                    or (g.get("away") in by_team) == (g.get("home") in by_team)):
+                    or g.get("verified") is not True or {away, home} - known_program_ids
+                    or not valid_participants or (canonical and pair in seen_fixture_pairs)):
                 errors.append(f"{ident}: invalid outside-DII fixture")
             seen_outside.add(ident)
+            seen_fixture_pairs.add(pair)
         overall_w, overall_l = record_results(by_team, games, outside)
         for ident, team in by_team.items():
             if (team.get("overall_w"), team.get("overall_l")) != (overall_w[ident], overall_l[ident]):

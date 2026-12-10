@@ -24,14 +24,22 @@
   'https://vuusports.com/sports/mens-basketball/stats/2026-27/winston-salem-state-university/boxscore/5339',
   'https://wssurams.com/boxscore.aspx?id=5319&path=mbball'
  ]);
+ const reviewedOrientations=new Map([
+  ['6664847',['2026-11-21','virginia-union','winston-salem-state',65,36,reviewedBoxUrls]],
+  ['d2schoolgrid-2026-men-anderson-2026-11-19-clayton-state',
+   ['2026-11-19','anderson','clayton-state',81,82,new Set(['https://claytonstatesports.com/sports/mens-basketball/stats/2026-27/anderson-university-sc-/boxscore/7715'])]]
+ ]);
  function scoresFirstBox(g,match){
-  // The score file can deploy before the independently published box archive.
-  // For the one reviewed result, move both teams' existing box groups together.
-  if(match.siteOrientation!==orientationTag||match.gender!=='men'||match.id!=='6664847'||
-    match.date!=='2026-11-21'||match.away!=='virginia-union'||match.home!=='winston-salem-state'||
-    match.away_score!==65||match.home_score!==36||g?.source_type!=='school'||
-    !reviewedBoxUrls.has(g.official_url)||g.away!=='winston-salem-state'||g.home!=='virginia-union'||
-    g.away_score!==36||g.home_score!==65)return g;
+  // A score release can precede the box archive. Keep the approved older
+  // archive bound to each team; never reverse an unreviewed box source.
+  if(match.siteOrientation!==orientationTag||match.gender!=='men')return g;
+  const review=reviewedOrientations.get(match.id);
+  if(!review)return g;
+  const [date,away,home,awayScore,homeScore,urls]=review;
+  if(match.date!==date||match.away!==away||match.home!==home||
+    match.away_score!==awayScore||match.home_score!==homeScore||g?.source_type!=='school'||
+    !urls.has(g.official_url)||g.away!==home||g.home!==away||
+    g.away_score!==homeScore||g.home_score!==awayScore)return g;
   return {...g,away:g.home,home:g.away,away_score:g.home_score,home_score:g.away_score,
     away_stats:g.home_stats,home_stats:g.away_stats,away_players:g.home_players,home_players:g.away_players};
  }

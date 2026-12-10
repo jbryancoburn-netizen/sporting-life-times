@@ -1,6 +1,11 @@
 """Keep a record of verified results separate from the DII-only Elo pool."""
 from collections import Counter
 
+try:
+    from scripts.d2_cross_division_games import canonical_outside_school_id
+except ModuleNotFoundError:
+    from d2_cross_division_games import canonical_outside_school_id
+
 LACKAWANNA = "lackawanna-college"
 
 
@@ -39,7 +44,15 @@ def record_results(teams, games, outside=()):
     for g in outside:
         a,h=g.get("away"),g.get("home")
         sa,sh=g.get("away_score"),g.get("home_score")
-        if ((a in teams)==(h in teams) or g.get("counts_overall") is not True
+        if g.get("canonical_provisional_opponent") is not None:
+            eligible_id = canonical_outside_school_id(g, teams)
+            if eligible_id is None:
+                continue
+        elif (a in teams) != (h in teams):
+            eligible_id = a if a in teams else h
+        else:
+            continue
+        if (g.get("counts_overall") is not True
                 or g.get("elo_eligible") is not False or g.get("conference_game") is not False
                 or g.get("verified") is not True or g.get("status")!="final" or g.get("exhibition")
                 or type(sa) is not int or type(sh) is not int or min(sa,sh)<0 or sa==sh):
@@ -49,9 +62,9 @@ def record_results(teams, games, outside=()):
             continue
         counted.add(key)
         winner,loser=(a,h) if sa>sh else (h,a)
-        if winner in teams:
+        if winner == eligible_id:
             wins[winner]+=1
-        if loser in teams:
+        if loser == eligible_id:
             losses[loser]+=1
     return wins, losses
 
