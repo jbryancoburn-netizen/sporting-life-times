@@ -10,24 +10,18 @@ try{
  if(!ready)throw Error('NBA test server did not start');
  browser=await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHROME_CHANNEL||undefined});
  mkdirSync('test-artifacts',{recursive:true});
- for(const width of [375,390,430,768,1280]){
+ for(const width of [320,375,390,430,768,1280]){
   const page=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1,isMobile:width<500,hasTouch:width<500});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8765/nba.html',{waitUntil:'domcontentloaded'});
   await page.waitForSelector('#app h1',{timeout:15000});
-  await page.waitForSelector('.slt-mark',{timeout:15000});
-  const crestGeometry=await page.evaluate(()=>[...document.querySelectorAll('.slt-mark')].slice(0,15).map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,hasImg:!!el.querySelector('img')})));
-  if(!crestGeometry.length||crestGeometry.some(x=>x.width>90||x.width<15||x.height!==x.width||!x.hasImg))throw Error('Shared college soccer crest sizing is broken: '+JSON.stringify(crestGeometry));
-  const ringAudit=await page.evaluate(()=>{
-    const marks=[...document.querySelectorAll('.slt-mark')],results=[];
-    for(const el of marks){
-      const img=el.querySelector('img'),source=img?.getAttribute('src')||'';
-      const match=/\/nba\/(?:\d+\/)?(bos|lal|chi|ny|nyk|gs|gsw)\.(?:png|svg|webp)/i.exec(source);
-      if(match)results.push({team:match[1],color:getComputedStyle(el).borderTopColor,width:getComputedStyle(el).borderTopWidth,source:el.dataset.sltColorSource});
-    }
-    return results;
-  });
-  if(ringAudit.some(x=>x.width!=='3px'||x.source!=='brand'))throw Error('Known NBA crests do not carry their actual 3px team-color ring: '+JSON.stringify(ringAudit));
+  await page.waitForSelector('#app img.slt-dual-image[data-slt-dual-team]',{timeout:15000});
+  const crestGeometry=await page.evaluate(()=>[...document.querySelectorAll('#teams img.slt-dual-image[data-slt-dual-team]')].slice(0,15).map(el=>({
+    width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,
+    team:el.dataset.sltDualTeam,primary:el.style.getPropertyValue('--slt-dual-primary'),
+    secondary:el.style.getPropertyValue('--slt-dual-secondary')
+  })));
+  if(!crestGeometry.length||crestGeometry.some(x=>x.width>105||x.width<15||Math.abs(x.height-x.width)>1||!x.team||!x.primary||!x.secondary||x.primary===x.secondary))throw Error('NBA home team crests are missing square geometry or sourced brand colors: '+JSON.stringify(crestGeometry));
   // Assert actual primary colors, not neutral framing, across distinct sports.
   await page.evaluate(()=>{
     const host=document.createElement('div');host.id='brand-test';document.body.append(host);
@@ -59,40 +53,38 @@ try{
 
 
 
-  // A long headline must wrap properly even if the live news feed is unavailable.
-  await page.evaluate(()=>{
-   const panel=document.querySelector('#app .column .panel.orange');
-   if(!panel)throw Error('NBA editorial news column missing');
-   if(!panel.querySelector('.nba-story'))panel.insertAdjacentHTML('beforeend','<article class="nba-story lead"><div class="byline">WRAPPING TEST</div><h3><a href="#">NBA trade deadline market moves and a remarkably long basketball headline that should naturally wrap across a small mobile screen</a></h3><p>Realistic feature text tests mobile line wrapping.</p></article>');
-  });
+  // The NBA desk is data-first; verify the actual front sections, not a retired feature template.
+  await page.waitForSelector('#nba-home-title',{timeout:15000});
+  await page.waitForSelector('#nba-at-a-glance .nfr-slate',{timeout:15000});
+  await page.waitForSelector('#slt-nba-front-news',{timeout:15000});
   const info=await page.evaluate(()=>{
-   const root=document.documentElement;
-   const layout=document.querySelector('#app .grid');
-   const story=document.querySelector('#app .column .nba-story');
-   const news=document.querySelector('#app .column .panel.orange');
-   const title=story?.querySelector('h3');
-   const hero=document.querySelector('#app .hero');
-   return {viewport:innerWidth,scrollWidth:root.scrollWidth,bodyScrollWidth:document.body.scrollWidth,
-    layoutWidth:layout?.getBoundingClientRect().width||0,newsWidth:news?.getBoundingClientRect().width||0,
-    storyWidth:story?.getBoundingClientRect().width||0,
-    headingWidth:title?.getBoundingClientRect().width||0,
-    headingHeight:title?.getBoundingClientRect().height||0,
-    headingFont:title?parseFloat(getComputedStyle(title).fontSize):0,
-    heroWidth:hero?.getBoundingClientRect().width||0,
-    navPresent:!!document.querySelector('.nav[aria-label="NBA newspaper navigation"]'),
-    pageTurner:!!document.querySelector('#nba-page-turner,.edition-page-turner')
-   };
+    const box=s=>document.querySelector(s)?.getBoundingClientRect();
+    const first=box('.nfr-slate'),next=box('.nfr-split'),news=box('#slt-nba-front-news'),hero=box('.nba-desk-hero');
+    return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body.scrollWidth,
+      heroWidth:hero?.width,newsWidth:news?.width,mainWidth:box('#nba-at-a-glance')?.width,
+      slateRight:first?.right,slateLeft:first?.left,slateBottom:first?.bottom,formLeft:next?.left,formTop:next?.top,
+      titleFont:getComputedStyle(document.querySelector('#nba-home-title')).fontFamily,
+      navPresent:!!document.querySelector('.nba-shell-nav[aria-label="NBA navigation"]'),
+      pageTurner:!!document.querySelector('#nba-page-turner,.edition-page-turner')};
   });
   await page.screenshot({path:'test-artifacts/nba-'+width+'.png',fullPage:false});
   console.log(width,JSON.stringify(info),errors.slice(0,3));
   if(info.scrollWidth>width+3||info.bodyScrollWidth>width+3)throw Error('Horizontal overflow at '+width+'px');
-  if(!info.layoutWidth||info.layoutWidth<width*.72)throw Error('Editorial grid collapsed at '+width+'px');
-  if(!info.heroWidth||info.heroWidth<width*.72)throw Error('NBA hero collapsed at '+width+'px');
-  if(width<500&&info.newsWidth<width*.7)throw Error('News panel crushed at '+width+'px');
-  if(width<500&&info.storyWidth<width*.7)throw Error('One-character-width article at '+width+'px');
-  if(width<500&&info.headingWidth<width*.65)throw Error('Narrow news headline at '+width+'px');
-  if(info.headingHeight>info.headingFont*20)throw Error('News headline wraps one character per line');
+  if(!info.heroWidth||info.heroWidth<Math.min(width,1360)*.8||info.newsWidth<Math.min(width,1360)*.8||info.mainWidth<Math.min(width,1360)*.8)throw Error('NBA desk shrank at '+width+'px');
+  if(!info.titleFont||/Georgia|Times New Roman|Schoolbook|Caslon/.test(info.titleFont))throw Error('NBA title still uses the retired newspaper font: '+info.titleFont);
+  if(width<=768&&(!(info.formTop>info.slateBottom)||Math.abs(info.formLeft-info.slateLeft)>2))throw Error('Mobile form and slate should be stacked: '+JSON.stringify(info));
+  if(width>=1280&&!(info.slateRight<info.formLeft))throw Error('Desktop form belongs to the right of the slate: '+JSON.stringify(info));
   if(info.pageTurner||!info.navPresent)throw Error('NBA must have permanent navigation with no page turner');
+  const more=page.locator('.nba-shell summary');
+  await more.focus();
+  await more.press('Enter');
+  const menu=page.locator('.nba-shell-menu');
+  if(!await menu.isVisible())throw Error('More did not open with keyboard');
+  const menuBox=await menu.boundingBox();
+  if(!menuBox||menuBox.x<0||menuBox.x+menuBox.width>width+2)throw Error('NBA section menu overflows at '+width+'px: '+JSON.stringify(menuBox));
+  if(!await menu.getByRole('link',{name:'Player Leaders'}).isVisible())throw Error('Player Leaders link missing');
+  await more.press('Enter');
+  if(await menu.isVisible())throw Error('More did not close with keyboard');
   if(errors.some(e=>/SyntaxError|ReferenceError|TypeError/.test(e)))throw Error('NBA browser error: '+errors.join('; '));
   await page.close();
  }
@@ -216,5 +208,5 @@ try{
   await page.screenshot({path:'test-artifacts/euroleague-crests-'+width+'.png',fullPage:false});
  }
  await page.close();
- console.log('PASS: NBA phone/tablet/desktop newspaper, permanent navigation, 30-team Elo, team deep links and player search');
+ console.log('PASS: NBA phone/tablet/desktop data desk, permanent accessible navigation, 30-team Elo, team deep links and player search');
 }finally{if(browser)await browser.close();server.kill();}
