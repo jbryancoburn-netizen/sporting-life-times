@@ -7,6 +7,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {applyReviewedExternalD3Results,EXTERNAL_RESULT_RESOLUTION} from './d3_reviewed_external_results.mjs';
 
 const ROOT=process.cwd(), DATA=path.join(ROOT,'data');
 const SEASON='2026-27', START='2026-10-15', END='2027-04-15';
@@ -321,6 +323,7 @@ function applyReviewedLegacyBinding(game,proof){
 
 const FARMINGDALE_REPLAY_RESOLUTION='reviewed official host game replay';
 const isReviewedOfficialResult=g=>g.result_resolution==='reviewed official box score or conference result'||
+  (g.result_resolution===EXTERNAL_RESULT_RESOLUTION&&g.elo_eligible===false&&g.reviewed_external_result)||
   (g.id==='women-6669399'&&g.result_resolution===FARMINGDALE_REPLAY_RESOLUTION&&g.official_replay_review);
 
 function bindPersistedScoreboardGame(game,teams,binding,gender,reviewedLegacy=()=>null){
@@ -703,7 +706,7 @@ function reinstateReviewedFinal(list,matches,review,game,gender){
   return corrected;
 }
 
-function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOfficialLogoCrosswalk(),legacyAliases=readReviewedLegacyAliases()){
+export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOfficialLogoCrosswalk(),legacyAliases=readReviewedLegacyAliases()){
   const teams=new Map((previous.teams||[]).filter(x=>x.d3_confirmed||!/ESPN Division III basketball group 52/.test(x.identity_source||'')).map(x=>[x.id,{...x}]));
   // Only the NCAA's year-specific sponsorship roster may establish a team as
   // an officially verified current DIII program.
@@ -924,6 +927,11 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
       if(typeof f.conference_game==='boolean'&&typeof g.conference_game!=='boolean')g.conference_game=f.conference_game;
     }
   }
+  // Official cross-division finals update only one exact existing NCAA card.
+  // Apply after school/scoreboard reconciliation and before the rating replay.
+  const externalReviewPath=path.join(DATA,'d3-reviewed-external-results-2026-27.json');
+  const reviewedExternalFinals=fs.existsSync(externalReviewPath)?
+    applyReviewedExternalD3Results(gender,list,teams,JSON.parse(fs.readFileSync(externalReviewPath,'utf8'))):0;
   // Retain referenced raw identities for future evidence validation, but omit
   // fully reconciled, unreferenced alias rows from the published team directory.
   const referenced=new Set(list.flatMap(g=>[g.away,g.home]));
@@ -953,6 +961,7 @@ function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOf
     model:{k:K,home_elo_edge:HOME,status:'Provisional parameters; no DIII historical calibration claimed'},
     coverage:{discovered_teams:teams.size,confirmed_d3_teams:[...teams.values()].filter(t=>t.d3_confirmed).length,
       published_games:list.length,valid_fixtures:validFixtures,eligible_finals:rated,
+      reviewed_external_finals:reviewedExternalFinals,
       duplicate_scorecards_collapsed:collapsed.duplicates,competing_same_day_results:collapsed.conflicts,
       scoreboard_identity_review_required:list.filter(g=>g.identity_review_required).length,
       neutral_site_scorecard_disputes_resolved:neutralSiteScorecardDisputesResolved,
@@ -1436,5 +1445,7 @@ function selftest(){
   assert.equal(retainedReview.scoreboard_disagreements[0].away_score,78);
   console.log('DIII NCAA season-start, source conflict, Elo and reviewed reconciliation tests passed');
 }
-if(process.argv.includes('--test'))selftest();
-else for(const gender of ['men','women'])await run(gender,process.argv.includes('--deep'));
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  if(process.argv.includes('--test'))selftest();
+  else for(const gender of ['men','women'])await run(gender,process.argv.includes('--deep'));
+}

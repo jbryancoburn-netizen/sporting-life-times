@@ -8,11 +8,14 @@ on:
       - 'd3-basketball.js'
       - 'd3-basketball.css'
       - 'scripts/build_d3_basketball.mjs'
+      - 'scripts/d3_reviewed_external_results.mjs'
       - 'data/d3-women-scoreboard-recovery-2026-27.json'
       - 'scripts/recover_d3_first_party_finals.py'
       - 'data/d3-reviewed-result-corrections-2026-27.json'
+      - 'data/d3-reviewed-external-results-2026-27.json'
       - 'data/d3-reviewed-legacy-scoreboard-aliases-2026-27.json'
       - 'tests/test_d3_reviewed_results.py'
+      - 'tests/d3-reviewed-external-results.test.mjs'
       - 'scripts/recover_d3_logo_slugs.py'
       - '.github/workflows/d3-basketball.yml'
   schedule:
@@ -41,6 +44,7 @@ jobs:
           node --check scripts/build_d3_basketball.mjs
           node --check d3-basketball.js
           node scripts/build_d3_basketball.mjs --test
+          node --test tests/d3-reviewed-external-results.test.mjs
       - name: Recover first-party school results
         run: |
           python3 -m pip install beautifulsoup4
