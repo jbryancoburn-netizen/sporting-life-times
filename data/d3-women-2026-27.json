@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-10T21:59:13.665Z",
+  "as_of": "2026-12-10T22:04:14.062Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -17,7 +17,7 @@
     "published_games": 2482,
     "valid_fixtures": 2482,
     "eligible_finals": 1532,
-    "reviewed_external_finals": 4,
+    "reviewed_external_finals": 5,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
     "duplicate_scorecards_collapsed": 582,
@@ -42,7 +42,7 @@
       }
     ],
     "reconciled_scoreboard_aliases": 387,
-    "unreferenced_alias_rows_removed": 2,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -87253,9 +87253,9 @@
       "date": "2026-12-09",
       "away": "pacific-lutheran-university",
       "home": "corban",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 43,
+      "home_score": 90,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6667127",
       "source_provider": "NCAA GraphQL",
@@ -87268,6 +87268,31 @@
           "source_slug": "pacific-lutheran",
           "ncaa_org_id": 1297,
           "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "conference_game": false,
+      "venue": "C.E. Jeffers Sports Center",
+      "venue_location": "Salem, OR",
+      "result_resolution": "reviewed official result against outside-DIII opponent",
+      "reviewed_external_result": {
+        "source_url": "https://corbanwarriors.com/sports/womens-basketball/stats/2026-27/pacific-lutheran-university-wash-/boxscore/7282",
+        "source_type": "official_box_score",
+        "verified_at": "2026-12-10",
+        "official_result_sources": [
+          "https://corbanwarriors.com/sports/womens-basketball/stats/2026-27/pacific-lutheran-university-wash-/boxscore/7282",
+          "https://golutes.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://corbanwarriors.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.golutes.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.ncaa.com/game/6667127"
+        ],
+        "review_note": "Both programs show Corban defeating Pacific Lutheran 90–43 on local Dec. 9; host box binds score and venue. Keep the original link and distinct non-DIII status.",
+        "duplicate_school_calendar_fixture": {
+          "id": "d3-women-2026-12-09-1297-other-0322de0f9d8a",
+          "date": "2026-12-09",
+          "source_owner_org_id": 1297,
+          "external_opponent_label": "Corban University (Ore.)",
+          "placement": "away",
+          "source_url": "https://www.golutes.com/sports/womens-basketball/schedule/2026-27?grid=true"
         }
       }
     },

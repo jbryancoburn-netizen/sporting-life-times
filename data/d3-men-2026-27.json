@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-10T21:59:05.909Z",
+  "as_of": "2026-12-10T22:04:06.117Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -17,7 +17,7 @@
     "published_games": 2521,
     "valid_fixtures": 2521,
     "eligible_finals": 1503,
-    "reviewed_external_finals": 2,
+    "reviewed_external_finals": 4,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
     "duplicate_scorecards_collapsed": 569,
@@ -29,7 +29,7 @@
     "failed_days": [],
     "historical_scoreboard_replays": [],
     "reconciled_scoreboard_aliases": 379,
-    "unreferenced_alias_rows_removed": 3,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -87833,9 +87833,9 @@
       "date": "2026-12-09",
       "away": "greenville-university",
       "home": "spurgeon",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 152,
+      "home_score": 142,
       "start_time": "5:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6664658",
       "source_provider": "NCAA GraphQL",
@@ -87848,6 +87848,30 @@
           "source_slug": "greenville",
           "ncaa_org_id": 1111,
           "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "conference_game": false,
+      "venue": "Mathena Student Center",
+      "venue_location": "Kansas City, MO",
+      "result_resolution": "reviewed official result against outside-DIII opponent",
+      "reviewed_external_result": {
+        "source_url": "https://thenccaa.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPn2mkwkojzbYsBOFQYgo0fXYmWn8qtAwIzG5BCLKjlxdGWh4rsqrFJlxb5hqVOLRhCPsNhBXZLmBrK4GxCTr0irkooNY8wqY9OV9piVp9uaewvX9yolUIwtxd1XMfBosgkTKXDEpBKvUspPys5GfcIQ%3D%3D&path=mbball",
+        "source_type": "official_box_score",
+        "verified_at": "2026-12-10",
+        "official_result_sources": [
+          "https://thenccaa.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPn2mkwkojzbYsBOFQYgo0fXYmWn8qtAwIzG5BCLKjlxdGWh4rsqrFJlxb5hqVOLRhCPsNhBXZLmBrK4GxCTr0irkooNY8wqY9OV9piVp9uaewvX9yolUIwtxd1XMfBosgkTKXDEpBKvUspPys5GfcIQ%3D%3D&path=mbball",
+          "https://spurgeonknights.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://greenvillepanthers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.ncaa.com/game/6664658"
+        ],
+        "review_note": "NCCAA final box confirms Greenville 152, Spurgeon 142 at the Mathena Student Center. Both athletics calendars confirm site roles. Keep the original link and distinct non-DIII status.",
+        "duplicate_school_calendar_fixture": {
+          "id": "d3-men-2026-12-09-1111-other-5d2fb08c45a9",
+          "date": "2026-12-09",
+          "source_owner_org_id": 1111,
+          "external_opponent_label": "Spurgeon College",
+          "placement": "away",
+          "source_url": "https://greenvillepanthers.com/sports/mens-basketball/schedule/2026-27?grid=true"
         }
       }
     },
@@ -88915,15 +88939,39 @@
       "date": "2026-12-09",
       "away": "piedmont-university",
       "home": "toccoa-falls",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 78,
+      "home_score": 64,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671052",
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "conference_game": false,
+      "venue": "",
+      "venue_location": "Toccoa Falls, GA",
+      "result_resolution": "reviewed official result against outside-DIII opponent",
+      "reviewed_external_result": {
+        "source_url": "https://piedmontlions.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "source_type": "official_school_result",
+        "verified_at": "2026-12-10",
+        "official_result_sources": [
+          "https://piedmontlions.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://utfathletics.com/sports/mens-basketball/schedule/2026-27",
+          "https://www.piedmontlions.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.ncaa.com/game/6671052"
+        ],
+        "review_note": "Both official athletic calendars now show Piedmont winning 78–64 as visitor on the local Dec. 9. No signed box or named gym was published on their dated fixture rows. Keep the original link and distinct non-DIII status.",
+        "duplicate_school_calendar_fixture": {
+          "id": "d3-men-2026-12-09-21830-other-0f38f9ffed3a",
+          "date": "2026-12-09",
+          "source_owner_org_id": 21830,
+          "external_opponent_label": "Toccoa Falls College",
+          "placement": "away",
+          "source_url": "https://www.piedmontlions.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        }
+      }
     },
     {
       "id": "men-6671059",
