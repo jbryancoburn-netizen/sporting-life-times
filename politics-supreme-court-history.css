@@ -1,0 +1,26 @@
+.archive-frame .hero-side a { display: grid; gap: .25rem; }
+.archive-frame .hero-side span { font-size: .9em; }
+.archive-case, .archive-panel { scroll-margin-top: 1rem; }
+.archive-case .archive-case-header { border-left: .35rem solid #246f72; }
+.archive-case-header h2, .archive-panel h2 { margin: .2rem 0 .65rem; }
+.archive-case-header h2 { font-size: clamp(1.7rem, 5vw, 2.9rem); }
+.archive-citation { font-variant-numeric: tabular-nums; }
+.archive-status { display: inline-block; padding: .38rem .65rem; border-radius: .45rem; background: #dceff0; color: #103e43; font-weight: 700; }
+.archive-facts, .archive-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin: .9rem 0; }
+.archive-facts div, .archive-sources li { min-width: 0; padding: .75rem; border: 1px solid #cbdbe2; border-radius: .65rem; background: #f4f8fa; overflow-wrap: anywhere; }
+.archive-facts dt { font: 700 .83rem/1.25 system-ui, sans-serif; color: #31586a; text-transform: uppercase; }
+.archive-facts dd { margin: .25rem 0 0; }
+.archive-jump, .archive-link-row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem .85rem; }
+.archive-jump { margin: .8rem 0; padding: .85rem 0; border-block: 1px solid #b8cdd8; font: 700 .92rem/1.35 system-ui, sans-serif; }
+ul.archive-link-row, .archive-sources, .archive-chronology { list-style: none; padding: 0; }
+.archive-pin { border-top: 1px solid #cadce2; padding-top: .75rem; }
+.archive-pin h3, .archive-sources h3, .archive-chronology h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.archive-sources p { margin: .2rem 0 .5rem; }
+.archive-sources a { font-weight: 700; }
+.archive-chronology { display: grid; gap: .35rem; }
+.archive-chronology li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .45rem 1rem; padding: .55rem .65rem; border-left: 3px solid #60a0a9; background: #f4f8fa; }
+.archive-chronology time { font: 700 .86rem/1.4 system-ui, sans-serif; color: #31586a; }
+.archive-gaps { padding-left: 1.25rem; }
+.archive-gaps li { margin: .45rem 0; }
+@media (max-width: 780px) { .archive-facts, .archive-sources { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 500px) { .archive-facts, .archive-sources, .archive-chronology li { grid-template-columns: minmax(0, 1fr); } }
