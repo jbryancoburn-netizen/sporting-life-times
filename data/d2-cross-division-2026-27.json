@@ -64,6 +64,22 @@
         "division": "CCAA (Canada)",
         "official_url": "https://langara.ca/langara-falcons/langara-falcons/sports/mens-basketball",
         "division_source": "https://langara.ca/sites/default/files/migrated/files/2022-summer-calendar.pdf#page=21"
+      },
+      {
+        "id": "outside-south-florida-bible",
+        "name": "South Florida Bible College",
+        "division": "Other",
+        "official_url": "https://athletics.sfbc.edu/",
+        "division_source": "https://s3.amazonaws.com/nccaa.sidearmsports.com/documents/2026/2/18/DII_MBB_Power_Ratings_2_18_26.pdf#page=2",
+        "classification_note": "Official NCCAA Division II power ratings code South Florida Bible as Other. It is not listed as an NCCAA member in the current 2026–27 directory. This does not classify its affiliation more narrowly.",
+        "current_membership_crosscheck": "https://thenccaa.org/sports/2017/6/14/Member_Schools_Division_17-18.aspx"
+      },
+      {
+        "id": "outside-trinity-college-of-florida",
+        "name": "Trinity College of Florida",
+        "division": "USCAA",
+        "official_url": "https://www.trinitycollege.edu/tcf-athletics/mens-basketball/",
+        "division_source": "https://www.trinitycollege.edu/tcf-athletics/"
       }
     ],
     "games": [
@@ -268,6 +284,95 @@
         "venue_source_url": "https://athletics.apu.edu/sports/mens-basketball/stats/2026-27/simon-fraser/boxscore/21536",
         "overall_count_source_url": "https://gnacsports.com/schedule.aspx?schedule=1918",
         "overall_count_note": "Both institutions’ event boxes credit the final to their overall records. APU formally entered NCAA DIII reclassification September 1, 2026, and the November box identifies it as DIII Independent. The game was at Westmont, not APU. Tip withheld: Azusa Pacific's schedule/box give 5:30 PM local; Simon Fraser's schedule gives 6:00 PM local."
+      },
+      {
+        "id": "d2outside-2026-men-barry-south-florida-bible-1215",
+        "date": "2026-12-15",
+        "away": "outside-south-florida-bible",
+        "home": "barry",
+        "status": "scheduled",
+        "neutral": false,
+        "exhibition": false,
+        "official_url": "https://gobarrybucs.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://athletics.sfbc.edu/",
+        "additional_conference_source": "https://sunshinestateconference.com/schedule.aspx?schedule=4702",
+        "start_time": "6:00 PM ET",
+        "venue": "Health & Sports Center · Miami Shores, FL",
+        "venue_source_url": "https://gobarrybucs.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "review_note": "The two official school calendars and SSC agree on date, matchup and 6 PM local. Barry names the arena; SFBC labels this varsity entry SFBC Rams Basketball distinct from its JV entries. Neither current school fixture calls it an exhibition. No RETRO, score, or official W–L classification asserted; the production scheduled row is not counted."
+      },
+      {
+        "id": "d2outside-2026-men-eckerd-trinity-fl-1216",
+        "date": "2026-12-16",
+        "away": "outside-trinity-college-of-florida",
+        "home": "eckerd",
+        "neutral": false,
+        "status": "scheduled",
+        "exhibition": false,
+        "official_url": "https://eckerdtritons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://www.trinitycollege.edu/tcf-athletics/mens-basketball/",
+        "start_time": "7:30 PM ET",
+        "venue": "McArthur Center · St. Petersburg, FL",
+        "venue_source_url": "https://eckerdtritons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "review_note": "The exact two team calendars agree on date and Eastern tip. The game-specific host listing names the venue. No source labels it exhibition. No assumption as to whether a final counts in either school's official W–L."
+      },
+      {
+        "id": "d2outside-2026-men-pba-trinity-fl-1218",
+        "date": "2026-12-18",
+        "away": "palm-beach-atlantic",
+        "home": "outside-trinity-college-of-florida",
+        "neutral": true,
+        "status": "scheduled",
+        "exhibition": false,
+        "official_url": "https://pbasailfish.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://www.trinitycollege.edu/tcf-athletics/mens-basketball/",
+        "start_time": "3:00 PM ET",
+        "venue": "Marion Bowman Activities Center · Saint Leo, FL",
+        "venue_source_url": "https://saintleolions.com/sports/mens-basketball/schedule",
+        "review_note": "The two team calendars agree on opponent/date/time and the Saint Leo tournament. Use Palm Beach Atlantic's neutral designation and the host's exact Saint Leo game location; Trinity’s away listing attaches a generic opponent-campus map pin, not a named exact court. This is not claimed to be Trinity's home court."
+      },
+      {
+        "id": "d2outside-2026-men-saint-leo-trinity-fl-1219",
+        "date": "2026-12-19",
+        "away": "outside-trinity-college-of-florida",
+        "home": "saint-leo",
+        "neutral": false,
+        "status": "scheduled",
+        "exhibition": false,
+        "official_url": "https://saintleolions.com/sports/mens-basketball/schedule",
+        "corroboration_url": "https://www.trinitycollege.edu/tcf-athletics/mens-basketball/",
+        "start_time": "5:00 PM ET",
+        "venue": "Marion Bowman Activities Center · Saint Leo, FL",
+        "venue_source_url": "https://saintleolions.com/sports/mens-basketball/schedule",
+        "review_note": "The exact two team calendars agree on date and Eastern tip. The game-specific host listing names the venue. No source labels it exhibition. No assumption as to whether a final counts in either school's official W–L."
+      },
+      {
+        "away": "outside-south-florida-bible",
+        "status": "scheduled",
+        "neutral": false,
+        "exhibition": false,
+        "corroboration_url": "https://athletics.sfbc.edu/",
+        "date": "2026-12-30",
+        "id": "d2outside-2026-men-pba-south-florida-bible-1230",
+        "home": "palm-beach-atlantic",
+        "venue": "Rubin Arena · West Palm Beach, FL",
+        "venue_source_url": "https://pbasailfish.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "official_url": "https://pbasailfish.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "review_note": "Both schedules agree that the SFBC varsity game is away at Palm Beach Atlantic on Dec. 30. PBA specifies Rubin Arena and lists the start as TBA. Both schools show a scheduled fixture and neither marks it exhibition. No claim about official W/L on completion."
+      },
+      {
+        "away": "outside-south-florida-bible",
+        "status": "scheduled",
+        "neutral": false,
+        "exhibition": false,
+        "corroboration_url": "https://athletics.sfbc.edu/",
+        "date": "2027-01-09",
+        "id": "d2outside-2026-men-flagler-south-florida-bible-0109",
+        "home": "flagler",
+        "venue": "Flagler Gymnasium & Clark Family Court · St. Augustine, FL",
+        "venue_source_url": "https://flaglerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "official_url": "https://flaglerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "review_note": "Both schedules agree that the SFBC varsity game is away at Flagler on Jan. 9. Flagler posts 3:30 PM ET; SFBC posts 2:00 PM ET. Omit tip while unresolved. Both schools show a scheduled fixture and neither marks it exhibition. No claim about official W/L on completion."
       }
     ]
   },
@@ -314,6 +419,13 @@
         "division": "NCCAA",
         "official_url": "https://uftlathletics.com/",
         "division_source": "https://thenccaa.org/sports/2021/6/10/MEMBERSHIP_0610213003.aspx"
+      },
+      {
+        "id": "outside-liberty",
+        "name": "Liberty",
+        "division": "DI",
+        "official_url": "https://libertyflames.com/sports/womens-basketball",
+        "division_source": "https://web3.ncaa.org/directory/orgDetail?id=355"
       }
     ],
     "games": [
@@ -412,6 +524,51 @@
         "venue_source_url": "https://gobarrybucs.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "status": "scheduled",
         "start_time": "4:00 PM ET"
+      },
+      {
+        "date": "2026-12-15",
+        "id": "d2outside-2026-women-lynn-fort-lauderdale-1215",
+        "away": "outside-fort-lauderdale",
+        "home": "lynn-university",
+        "status": "scheduled",
+        "exhibition": false,
+        "neutral": false,
+        "official_url": "https://lynnfightingknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://uftlathletics.com/sports/womens-basketball/schedule/26-27-season?grid=true",
+        "venue": "de Hoernle Sports Center · Boca Raton, FL",
+        "venue_source_url": "https://lynnfightingknights.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "review_note": "The two current team schedules agree on date and opponent. Host posts 5:00 PM ET; visitor posts 5:30 PM ET. Leave start_time omitted pending confirmation. The older SSC copy listed Atlantis and is not corroboration. Neither school currently labels this contest exhibition; no precedent for whether a final will count in official W–L, and no rating/overall change while scheduled."
+      },
+      {
+        "date": "2026-12-19",
+        "id": "d2outside-2026-women-tamuk-fort-lauderdale-1219",
+        "away": "texas-a-m-university-kingsville",
+        "home": "outside-fort-lauderdale",
+        "status": "scheduled",
+        "exhibition": false,
+        "neutral": true,
+        "official_url": "https://javelinaathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://uftlathletics.com/sports/womens-basketball/schedule/26-27-season?grid=true",
+        "venue": "Health & Sports Center · Miami Shores, FL",
+        "venue_source_url": "https://uftlathletics.com/sports/womens-basketball/schedule/26-27-season?grid=true",
+        "start_time": "2:00 PM ET",
+        "explicit_tip_timezone_source": "https://calendar.tamuk.edu/event/javelinas-womens-basketball-vs-university-of-fort-lauderdale",
+        "review_note": "Texas A&M-Kingsville explicitly lists neutral, and Fort Lauderdale lists nominal home in a third school's arena. Separate official TAMUK event JSON shows 13:00:00-06:00, which is the same 2:00 PM Miami time as Fort Lauderdale's exact fixture. Neither lists an exhibition; no assumption about whether a final will enter official W–L."
+      },
+      {
+        "id": "d2outside-2026-women-king-liberty-1216",
+        "date": "2026-12-16",
+        "away": "king-university",
+        "home": "outside-liberty",
+        "status": "scheduled",
+        "neutral": false,
+        "exhibition": true,
+        "official_url": "https://libertyflames.com/game-center/15519",
+        "corroboration_url": "https://kingtornado.com/sports/womens-basketball/schedule/2026-27",
+        "venue": "Liberty Arena · Lynchburg, VA",
+        "venue_source_url": "https://libertyflames.com/game-center/15519",
+        "start_time": "7:00 PM ET",
+        "review_note": "King explicitly considers this a road exhibition; Liberty's exact game center confirms the court, tip and event but does not label it an exhibition on its side. The DII record stays untouched."
       }
     ]
   }
