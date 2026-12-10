@@ -32,7 +32,7 @@ def verify(base, screenshots=None, proxy=None):
 
             def assert_layout():
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), width
-                assert page.locator('link[href*="v=20261210-court-scout-cards"]').count() >= 1
+                assert page.locator('link[href*="v=20261210-court-scout-cards"], link[href*="v=20261210-source-files"]').count() >= 1
                 assert page.locator('h1:visible').count() == 1
 
             def capture(name):
@@ -43,7 +43,7 @@ def verify(base, screenshots=None, proxy=None):
             page.locator('.case-row').first.wait_for()
             assert_layout()
             totals = page.locator('#term-stats .term-stat strong').all_text_contents()
-            assert len(totals) == 4 and sum(map(int, totals[:2])) == page.locator('.case-row').count()
+            assert len(totals) == 5 and sum(int(totals[i]) for i in (0, 1, 4)) == page.locator('.case-row').count()
             assert int(totals[2]) >= 1
             assert page.locator('.case-row .case-card-facts').count() == page.locator('.case-row').count()
             asset = page.request.get(base + '/politics-court-portico.svg')
@@ -52,6 +52,27 @@ def verify(base, screenshots=None, proxy=None):
                 '(el) => getComputedStyle(el, "::before").backgroundImage'
             )
             capture('term-index')
+            library = page.locator('#court-document-library')
+            library.locator('summary').click()
+            library.get_by_label('Find an official document').fill('26-426')
+            library.get_by_label('Source type').select_option('transcript')
+            original = library.get_by_role('link', name='Open official source')
+            assert original.get_attribute('href').endswith('/26-426_g2bh.pdf')
+            library.get_by_label('Find an official document').fill('25-1342')
+            library.get_by_label('Source type').select_option('order-writing')
+            assert original.get_attribute('href').endswith('/25-1342_jbo2.pdf')
+            library.get_by_role('link', name='Brown v. United States · No. 25-1342').click()
+            assert page.locator('#case-hearing').get_by_role('link', name='Full opinion relating to the order (PDF)').get_attribute('href').endswith('/25-1342_jbo2.pdf')
+            assert_layout()
+            filings = page.locator('#case-filings')
+            filings.get_by_label('Find in this docket').fill('amicus curiae')
+            filings.get_by_label('Only entries with documents').check()
+            assert filings.locator('li a').count() >= 1
+            page.goto(base + '/politics-supreme-court.html')
+            page.locator('.case-row').first.wait_for()
+            page.get_by_label('Docket view').select_option('certiorari')
+            assert page.locator('.case-row').count() >= 7
+            assert page.locator('.case-row:not([data-kind="certiorari"])').count() == 0
             page.get_by_label('Docket view').select_option('emergency')
             assert page.locator('.case-row').count() > 0
             assert page.locator('.case-row').count() == page.locator('.case-row .badge.emergency').count()

@@ -208,3 +208,22 @@ footer.frame{border-top:1px solid var(--rule);margin-top:.65rem;padding:1rem 0 1
 @media(max-width:38rem){.case-list{grid-template-columns:1fr;gap:.52rem}.case-row{min-height:auto}.term-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scout-grade-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.52rem}
 .scout-grade-fields label{display:grid;gap:.2rem;font-size:.83rem;font-weight:720}
+
+/* Source-first docket and document index */
+.document-library{margin:.85rem 0 1rem;border-top-color:#356a72;background:#edf5f4}
+.document-library>summary{font:600 1.3rem/1.2 var(--serif);color:#1d545a;overflow-wrap:anywhere}
+.document-library-body{padding-top:.3rem}
+.document-library-filters{background:var(--panel);margin-bottom:.45rem}
+.document-library-results .document-source-kind{display:block;color:#235c64;font-weight:760}
+.document-library-results .filing-links{margin:.2rem 0 .06rem}
+.document-library-results+.button{margin-top:.65rem}
+.filing-tools{display:grid;gap:.35rem;margin:.65rem 0 .35rem;font-size:.85rem}
+.filing-tools label{font-weight:700;min-width:0}
+.filing-tools input[type=search]{display:block;width:100%;margin-top:.2rem}
+.filing-doc-switch{display:flex;align-items:center;gap:.4rem}
+.filing-doc-switch input{accent-color:#23636b;width:1.08rem;height:1.08rem;margin:0}
+.term-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.stat-certiorari,.case-row[data-kind="certiorari"],#case-scout[data-kind="certiorari"]{--tone:#235c64;--wash:#e1f1ef}
+.badge.certiorari{color:#1d545a;background:#e1f1ef}
+.case-head[data-kind="certiorari"]{background-image:linear-gradient(110deg,#264b52,#142d32);border-bottom-color:#5e9298}
+@media(max-width:38rem){.term-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
