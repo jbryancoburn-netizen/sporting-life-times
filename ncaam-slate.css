@@ -575,3 +575,39 @@ body.sl-ledger-page #sl-games>.ledger26-card[data-game-phase]:not([data-exhibiti
  font-size:.72rem;font-weight:750;line-height:1.2;
  white-space:normal;overflow-wrap:normal;word-break:normal;text-transform:none;
 }
+
+/* Scorebug badges are controls, not a second heading line. Give the school
+   name the only flexible width; keep conference, record, NET and spread legible. */
+@media(max-width:620px){
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):has(>.ledger26-conference-link):not(:has(>.ledger26-poll)){
+  flex-wrap:nowrap;column-gap:4px;
+ }
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-conference-link):not(:has(>.ledger26-poll))>.ledger26-team-link{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ }
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):not(:has(>.ledger26-poll))>.ledger26-conference-link{
+  width:36px;height:28px;margin-inline-start:0;
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+ }
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-conference-link):not(:has(>.ledger26-poll))>.cbb-net-game{
+  margin-inline-start:0;padding-inline:4px;
+ }
+}
+@media(max-width:420px){
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):has(>.ledger26-conference-link):not(:has(>.ledger26-poll)){
+  column-gap:3px;
+ }
+}
+@media(max-width:380px){
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):not(:has(>.ledger26-poll))>.ledger26-conference-link{
+  width:33px;
+ }
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-conference-link):not(:has(>.ledger26-poll))>.ledger26-favorite-spread{
+  padding-inline:4px;
+ }
+}
+@media(max-width:355px){
+ .sl-ledger-page #sl-games .ledger26-three-states .ledger26-name:has(>.ledger26-team-link):not(:has(>.ledger26-poll))>.ledger26-conference-link{
+  width:32px;height:24px;
+ }
+}
