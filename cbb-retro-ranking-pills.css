@@ -216,3 +216,27 @@
  }
  #rank-content .re-card{border-radius:12px}
 }
+
+/* RETRO ranking game slips: keep matchup and NET quadrants on separate rows. */
+.rank-scoreline .cbb-ranking-game:has(> .cbb-ranking-game__quadrants:not(:empty)){
+ row-gap:2px;
+}
+.rank-scoreline .cbb-ranking-game > .cbb-ranking-game__quadrants{
+ display:flex;align-items:center;flex-wrap:nowrap;gap:4px;
+ grid-area:2 / 1 / 3 / -1;min-width:0;
+}
+.rank-scoreline .cbb-ranking-game > .cbb-ranking-game__quadrants:empty{display:none}
+.rank-scoreline .cbb-ranking-game > .cbb-ranking-game__quadrants > .cbb-net-game{
+ flex:0 1 auto;min-width:0;margin:0;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.rank-scoreline .cbb-ranking-game:has(> .cbb-ranking-game__quadrants:not(:empty)) > .cbb-ranking-game__opponent{
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+@media(max-width:380px){
+ .rank-scoreline .cbb-ranking-game:has(> .cbb-ranking-game__quadrants:not(:empty)){
+  grid-template-columns:max-content minmax(0,1fr) max-content;
+ }
+ .rank-scoreline .cbb-ranking-game > .cbb-ranking-game__quadrants > .cbb-net-game{padding-inline:4px;font-size:9px}
+ .rank-scoreline .cbb-ranking-game:has(> .cbb-ranking-game__quadrants:not(:empty)) > .cbb-ranking-game__detail{font-size:9px}
+}

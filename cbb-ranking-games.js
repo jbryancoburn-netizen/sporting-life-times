@@ -113,7 +113,7 @@ function paintQuadrants(group, game, snapshot) {
  group.replaceChildren(...labels.map(([name, q]) =>
   element('span', 'cbb-net-game cbb-net-q' + q, 'Q' + q + ' for ' + name)));
 }
-function gameSlips(last, next, snapshot, quadrantGroups) {
+function gameSlips(last, next, snapshot, quadrantGroups, stableQuadrantRows = false) {
  const slips = element('span', 'cbb-ranking-games', '');
  for (const [title, game, empty] of [
   ['Last game', last, 'No final available'],
@@ -133,11 +133,14 @@ function gameSlips(last, next, snapshot, quadrantGroups) {
     rank.title = 'Current RETRO rank';
     opponent.append(rank);
    }
+   let quadrantRow;
+   if (stableQuadrantRows) opponent.title = opponent.textContent;
    if (quadrantGroups) {
     const group = element('span', 'cbb-ranking-game__quadrants', '');
     paintQuadrants(group, game, snapshot);
     quadrantGroups.set(group, game);
-    opponent.append(group);
+    if (stableQuadrantRows) quadrantRow = group;
+    else opponent.append(group);
    }
    slip.append(opponent);
    const detail = element('span', 'cbb-ranking-game__detail', '');
@@ -148,6 +151,7 @@ function gameSlips(last, next, snapshot, quadrantGroups) {
    if (game.tipoff) detail.append(element('span', 'cbb-ranking-game__tip', game.tipoff));
    if (game.ledgerOnly) detail.append(element('span', 'cbb-ranking-game__tip', 'Daily Ledger'));
    slip.append(detail);
+   if (quadrantRow) slip.append(quadrantRow);
   } else {
    slip.append(element('span', 'cbb-ranking-game__empty', empty));
   }
@@ -338,7 +342,8 @@ function attach(root, gender, retro, directory) {
   if (!jobs.has(id)) jobs.set(id, summarize(id, node.hasAttribute('data-ranking-form')));
   const [[last, next, recent], snapshot] = await Promise.all([jobs.get(id), netSnapshot]);
   if (!node.isConnected) return;
-  node.replaceChildren(gameSlips(last, next, currentSnapshot || snapshot, net ? quadrantGroups : null));
+  node.replaceChildren(gameSlips(last, next, currentSnapshot || snapshot, net ? quadrantGroups : null,
+   node.classList.contains('rank-scoreline-games')));
   const form = recent && node.closest('tr')?.querySelector('[data-recent-results]');
   if (form) form.replaceChildren(formLights(recent));
  };
