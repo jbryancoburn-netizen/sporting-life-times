@@ -52,3 +52,106 @@ class LegislationTests(unittest.TestCase):
         self.assertTrue(build.LAW.fullmatch('/app/details/PLAW-119publ21'))
         self.assertFalse(build.LAW.fullmatch('/app/details/PLAW-118publ21'))
         self.assertFalse(build.LAW.fullmatch('/app/details/PLAW-119privl2'))
+
+
+class LegislationDownloadTests(unittest.TestCase):
+    URL = 'https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119-hr.zip'
+
+    def setUp(self):
+        import subprocess
+        from unittest.mock import patch
+        self.subprocess = subprocess
+        self.patch = patch
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.target = Path(self.temp.name)/'hr.zip'
+        self.target.write_bytes(b'previous official file')
+
+    def replies(self, *responses):
+        iterator = iter(responses)
+        def curl(argv, **kwargs):
+            status, target, returncode, body = next(iterator)
+            self.assertEqual(argv[:2], ['curl', '-q'])
+            self.assertIn('--http1.1', argv)
+            self.assertIn('--retry-all-errors', argv)
+            self.assertIn('--retry-max-time', argv)
+            self.assertNotIn('--location', argv)
+            self.assertTrue(kwargs['capture_output'])
+            self.assertTrue(kwargs['text'])
+            if body is not None:
+                Path(argv[argv.index('--output') + 1]).write_bytes(body)
+            return self.subprocess.CompletedProcess(argv, returncode, f'{status}\n{target}',
+                                                    'stream failed' if returncode else '')
+        return self.patch.object(build.subprocess, 'run', side_effect=curl)
+
+    def test_normal_and_same_agency_canonical_redirect(self):
+        canonical = self.URL.replace('www.govinfo.gov', 'govinfo.gov')
+        with self.replies(('302', canonical, 0, b'redirect'), ('200', '', 0, b'new archive')) as mock:
+            self.assertEqual(self.target, build.download(self.URL, self.target))
+            self.assertEqual([self.URL, canonical], [c.args[0][-1] for c in mock.call_args_list])
+        self.assertEqual(self.target.read_bytes(), b'new archive')
+        self.assertEqual(list(self.target.parent.iterdir()), [self.target])
+
+    def test_never_requests_unverified_redirect(self):
+        for other in ['https://evil.invalid/new', 'http://www.govinfo.gov/new',
+                      'https://www.govinfo.gov@evil.invalid/new', 'https://www.archives.gov/new']:
+            with self.subTest(other=other):
+                with self.replies(('302', other, 0, b'error page')) as mock:
+                    with self.assertRaisesRegex(ValueError, 'unverified redirect'):
+                        build.download(self.URL, self.target)
+                    self.assertEqual(mock.call_count, 1)
+                self.assertEqual(self.target.read_bytes(), b'previous official file')
+
+    def test_keeps_previous_file_on_transfer_or_http_failure(self):
+        for status, ret, detail in [('000', 92, 'stream failed'), ('503', 0, 'HTTP 503'), ('206', 0, 'HTTP 206')]:
+            with self.subTest(status=status):
+                with self.replies((status, '', ret, b'truncated file')):
+                    with self.assertRaisesRegex(self.subprocess.CalledProcessError, detail):
+                        build.download(self.URL, self.target)
+                self.assertEqual(self.target.read_bytes(), b'previous official file')
+
+    def test_ignores_empty_success_and_rejects_unverified_start_url(self):
+        with self.replies(('200', '', 0, b'')) as mock:
+            with self.assertRaisesRegex(self.subprocess.CalledProcessError, 'no data'):
+                build.download(self.URL, self.target)
+            with self.assertRaisesRegex(ValueError, 'non-official download URL'):
+                build.download('https://www.govinfo.gov.invalid/hr.zip', self.target)
+            self.assertEqual(mock.call_count, 1)
+        self.assertEqual(self.target.read_bytes(), b'previous official file')
+
+    def test_limits_same_agency_redirect_loops(self):
+        replies = [('307', self.URL, 0, b'redirect')]*5
+        with self.replies(*replies) as mock:
+            with self.assertRaisesRegex(self.subprocess.CalledProcessError, 'too many redirects'):
+                build.download(self.URL, self.target)
+            self.assertEqual(mock.call_count, 5)
+        self.assertEqual(self.target.read_bytes(), b'previous official file')
+
+
+class LegislationIndexBuildTests(unittest.TestCase):
+    def test_major_measure_total_counts_passage_flags_not_sponsor_lists(self):
+        import json
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp)/'sources'
+            output = Path(tmp)/'out'
+            source.mkdir()
+            for kind in build.KINDS:
+                with ZipFile(source/f'{kind}.zip', 'w') as archive:
+                    for number in (1, 2) if kind == 'hr' else (1,):
+                        action = '<actions><item><actionCode>17000</actionCode></item></actions>' if number == 2 else ''
+                        archive.writestr(f'BILLSTATUS-119{kind}{number}.xml', f'''
+                            <billStatus><bill><number>{number}</number><type>{kind.upper()}</type>
+                            <congress>119</congress><title>Example {kind} {number}</title>
+                            <introducedDate>2026-01-02</introducedDate>
+                            <sponsors><item><bioguideId>A000001</bioguideId>
+                            <fullName>Example Sponsor</fullName></item></sponsors>{action}</bill></billStatus>''')
+            for year in (2025, 2026):
+                (source/f'laws-{year}.xml').write_text('<urlset/>')
+            build.build(source, output, allow_partial=True)
+            index=json.loads((output/'index.json').read_text())
+            house=dict((r[0],r) for r in json.loads((output/'house.json').read_text()))
+            self.assertEqual(index['measures'], len(build.KINDS) + 1)
+            self.assertEqual(index['majorMeasureCount'], 1)
+            self.assertEqual(house['119-hr-1'][4:], [['A000001'], 0])
+            self.assertEqual(house['119-hr-2'][4:], [['A000001'], 1])
