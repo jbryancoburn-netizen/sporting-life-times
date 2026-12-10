@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The Supreme Court case desk: oral arguments, public dockets, emergency orders and reporting, organized by term and case.">
 <title>Supreme Court Desk | Political Life and Times</title>
-<link rel="stylesheet" href="politics-supreme-court.css?v=20261209-precedents">
-<script src="politics-supreme-court.js?v=20261209-grand" defer></script>
+<link rel="stylesheet" href="politics-supreme-court.css?v=20261210-court-editorial">
+<script src="politics-supreme-court.js?v=20261210-court-editorial" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to cases</a>
@@ -19,29 +19,30 @@
 <main class="frame" id="main">
   <section class="hero" aria-labelledby="desk-title">
     <div>
-      <p class="kicker">The courts <span> / </span> Public record</p>
+      <p class="kicker">The Courts <span> / </span> Washington, D.C.</p>
       <h1 id="desk-title">Supreme Court Desk</h1>
       <p>Open a casefile for official filings, lower-court rulings, and hearing audio and transcripts. Related reporting, commentary, and scholarship appear separately.</p>
     </div>
     <div class="hero-side">
       <p class="kicker" id="term-mark">U.S. Supreme Court</p>
-      <a class="button primary" href="https://www.supremecourt.gov/oral_arguments/live.aspx">Official live audio <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href="https://www.supremecourt.gov/oral_arguments/live.aspx">Official live audio <span class="out-mark" aria-hidden="true"></span></a>
       <p id="source-update" role="status">Loading the case index…</p>
     </div>
   </section>
   <noscript><p class="notice">Enable JavaScript for case search and detail pages. The Court's source links below work without it.</p></noscript>
-  <section id="term-view" aria-label="Cases by term">
+  <section id="term-view" aria-labelledby="term-index-title">
+    <div class="list-heading term-heading"><div><p class="kicker">Term index</p><h2 id="term-index-title">Cases this term</h2></div><p id="match-count" aria-live="polite"></p></div>
     <div class="filters">
       <label class="search">Find a case<input id="case-search" type="search" placeholder="Case name, party, or docket number" autocomplete="off"></label>
       <label>Calendar session<select id="case-session"><option value="">All sessions</option></select></label>
       <label>Docket view<select id="case-kind"><option value="">All tracked cases</option><option value="merits">Merits cases</option><option value="emergency">Emergency applications</option></select></label>
     </div>
-    <div class="list-heading"><h2>Cases this term</h2><p id="match-count" aria-live="polite"></p></div>
     <div id="case-list" class="case-list"></div>
     <p class="notice" id="scope" hidden></p>
   </section>
   <article id="case-view" hidden aria-labelledby="case-title"></article>
   <section class="sources" aria-labelledby="sources-title">
+    <p class="kicker">Primary sources</p>
     <h2 id="sources-title">The Court’s official sources</h2>
     <div class="link-list">
       <a href="https://www.supremecourt.gov/docket/docket.aspx">Search the full docket</a>

@@ -1,34 +1,51 @@
-.justice-roster{margin-top:1.1rem}
-.justice-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
-.justice-card{display:flex;gap:.65rem;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:.57rem;padding:.62rem min(2vw,.82rem);min-width:0}
-.justice-card:hover,.justice-card[aria-current]{border-color:var(--accent);background:var(--accent-light)}
+.justice-roster{margin-top:1.5rem}
+.justice-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #a6a39b;border-left:1px solid var(--rule)}
+.justice-card{display:flex;gap:.72rem;align-items:center;text-decoration:none;color:var(--ink);background:var(--panel);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.85rem .8rem;min-width:0}
+.justice-card:hover,.justice-card[aria-current]{background:var(--accent-light)}
+.justice-card:focus-visible{outline-offset:-3px}
 .justice-card[aria-current]{box-shadow:inset 3px 0 0 var(--accent)}
-.justice-card strong{display:block;font:700 1.16rem/1.15 var(--serif);overflow-wrap:anywhere}
-.justice-card small{color:var(--muted);font-size:.74rem}
-.justice-monogram{display:grid;place-items:center;flex:none;min-width:2.35rem;aspect-ratio:1;border-radius:50%;background:var(--accent-light);color:var(--accent);font-weight:800;font-size:.76rem;border:1px solid #bacac0}
-.profile-head{margin:1.45rem 0 .78rem;padding:.75rem 0 .7rem;border-top:3px double var(--ink);border-bottom:1px solid var(--rule)}
-.profile-head h2{font:700 clamp(1.8rem,6vw,3.3rem)/1.08 var(--serif);letter-spacing:-.022em;margin:.25rem 0 .32rem}
+.justice-card strong{display:block;font:600 1.15rem/1.14 var(--serif);overflow-wrap:anywhere}
+.justice-card small{color:var(--muted);font-size:.73rem}
+.justice-monogram{display:grid;place-items:center;flex:none;width:2.7rem;aspect-ratio:1;background:#ebe3d2;color:#684b24;font:600 .95rem/1 var(--serif);border:1px solid #d4c5a5}
+.justice-card[aria-current] .justice-monogram{background:var(--navy);color:#fff4dd;border-color:var(--navy)}
+.profile-head{margin:1.45rem 0 1rem;padding:1.15rem var(--hero-pad) 0}
+.profile-head h2{font:500 clamp(1.95rem,6vw,3.65rem)/1.05 var(--serif);letter-spacing:-.032em;margin:.27rem 0 .38rem}
 .profile-head .caption{display:block}
+.dossier-jumps{margin:.75rem 0 0;padding:.45rem 0;background:none;border:0;border-top:1px solid #746955}
+.dossier-jumps a{color:#f1d9a8}
 .vote-counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.48rem;margin:.7rem 0 1rem}
-.vote-counters>div{background:#edf1e9;border:1px solid var(--rule);border-radius:.5rem;padding:.48rem .56rem;min-width:0}
-.vote-counters strong{display:block;font-size:1.32rem;color:var(--accent);font-variant-numeric:tabular-nums}
-.vote-counters small{color:var(--muted);font-size:.76rem;line-height:1.2;display:block}
-.profile-controls{grid-template-columns:1.15fr 1fr 1fr;margin:.7rem 0}
+.vote-counters>div{background:#f0ede5;border-top:2px solid #a48a60;padding:.5rem .58rem;min-width:0}
+.vote-counters strong{display:block;font:600 1.56rem/1.15 var(--serif);color:#243d57;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.vote-counters small{color:var(--muted);font-size:.76rem;line-height:1.3;display:block;margin-top:.18rem}
+.profile-controls{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);margin:.7rem 0}
 .vote-list{display:grid;gap:0}
-.vote-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(6.5rem,1fr);gap:.36rem .7rem;border-top:1px solid var(--rule);padding:.5rem .12rem;min-width:0}
+.vote-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(6.5rem,1fr);gap:.34rem .7rem;border-top:1px solid var(--rule);padding:.64rem .12rem;min-width:0}
 .vote-row strong{display:block;font:700 1rem/1.25 var(--serif);overflow-wrap:anywhere}
-.vote-row .meta-text,.vote-row .role-text{color:var(--muted);font-size:.75rem}
+.vote-row .meta-text,.vote-row .role-text{color:var(--muted);font-size:.77rem;overflow-wrap:anywhere}
 .vote-row .role-col{text-align:right;min-width:0}
 .vote-row .role-col .role-text{display:block}
-.vote-row .role-col .badge{font-size:.70rem;margin-bottom:.13rem}
+.vote-row .role-col .badge{font-size:.72rem;margin-bottom:.14rem}
 .vote-row .role-col .split{color:var(--alert);background:var(--alert-light)}
 .justice-buttons{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}
-button.button{cursor:pointer;color:var(--accent);font-family:inherit}
+button.button{cursor:pointer}
 button.button[disabled]{cursor:wait;opacity:.7}
-.vote-record,.current-record{margin:0 0 .85rem}
+.vote-record,.current-record{margin:0 0 .9rem}
+.current-record{border-top-color:var(--brass)}
 .comparison-panel{margin-top:1.1rem}
-.comparison-row{display:grid;grid-template-columns:minmax(5.65rem,1fr) minmax(3.3rem,2fr) minmax(0,1.3fr);align-items:center;gap:.5rem;padding:.45rem 0;border-top:1px solid var(--rule);font-size:.77rem}
+.comparison-row{display:grid;grid-template-columns:minmax(5.65rem,1fr) minmax(2.7rem,2fr) minmax(0,1.3fr);align-items:center;gap:.5rem;padding:.5rem 0;border-top:1px solid var(--rule);font-size:.79rem}
 .comparison-row progress{width:100%;height:.58rem;accent-color:var(--accent)}
-.comparison-row>.compare-text{font-variant-numeric:tabular-nums;line-height:1.25}
-@media(max-width:43rem){.justice-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.vote-counters{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-controls label:first-child{grid-column:1/-1}}
-@media(max-width:24rem){.justice-card strong{font-size:1rem}.justice-card{gap:.36rem;padding:.41rem}.justice-monogram{min-width:1.6rem;font-size:.62rem}.vote-row{grid-template-columns:1fr}.vote-row .role-col{text-align:left}}
+.comparison-row>.compare-text{font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:47rem){
+  .justice-cards,.vote-counters,.profile-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-controls label:first-child{grid-column:1/-1}
+}
+@media(max-width:31rem){
+  .justice-card{gap:.39rem;padding:.55rem}
+  .justice-card strong{font-size:1rem}
+  .justice-monogram{width:1.9rem;font-size:.68rem}
+  .dossier-jumps{font-size:.76rem}
+}
+@media(max-width:23rem){
+  .vote-row{grid-template-columns:1fr}
+  .vote-row .role-col{text-align:left}
+}

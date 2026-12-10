@@ -78,7 +78,12 @@
   };
   const byId = id => document.getElementById(id);
   const makeLink = (label, url, cls) => {
-    const a = el('a', label, cls); a.href = url; return a;
+    const externalMark = label.endsWith(' ↗');
+    const a = el('a',externalMark ? label.slice(0,-2) : label,cls); a.href = url;
+    if (externalMark) {
+      const mark = el('span','','out-mark'); mark.setAttribute('aria-hidden','true'); a.append(mark);
+    }
+    return a;
   };
   const badge = kind => el('span', kind === 'emergency' ? 'Emergency' : 'Merits', 'badge' + (kind === 'emergency' ? ' emergency' : ''));
   function dateEl(date) {
@@ -111,7 +116,18 @@
     const leadCase = cases.find(c => c.id === guides?.featured);
     if (leadCase) {
       const lead = el('aside','','feature-call');
-      lead.append(el('p','Featured case','kicker'),makeLink(guides.cases[leadCase.id]?.label || leadCase.title,casePath(leadCase.id)),el('p',leadCase.title + ' · Timeline, oral argument, filings and reporting.','caption'));
+      const header = el('div','','feature-heading');
+      const label = guides.cases[leadCase.id]?.label || leadCase.title;
+      const title = el('h2');
+      const titleLink = makeLink(label,casePath(leadCase.id));
+      titleLink.append(el('span','','out-mark feature-arrow'));
+      titleLink.lastChild.setAttribute('aria-hidden','true');
+      title.append(titleLink);
+      header.append(el('p','Featured case','kicker'),title);
+      if (label !== leadCase.title) header.append(el('p',leadCase.title,'feature-subtitle'));
+      const meta = el('div','','feature-meta');
+      meta.append(el('p','No. '+leadCase.id,'kicker'),el('p','Oral argument, filings and the case timeline.','caption'));
+      lead.append(header,meta);
       byId('term-view').prepend(lead);
     }
     const search = byId('case-search');
@@ -131,7 +147,10 @@
         const a = makeLink('', casePath(c.id), 'case-row');
         const detail = el('span', '', 'details');
         detail.append(el('strong',c.title), el('small',[c.id,c.session].filter(Boolean).join(' · ')));
-        a.append(badge(c.kind),detail,el('span',readDate(c.argument_date) || c.status || 'No argument date', 'row-status'));
+        const aside = el('span','','row-aside');
+        aside.append(el('span',readDate(c.argument_date) || c.status || 'No argument date', 'row-status'));
+        const arrow = el('span','→','row-arrow'); arrow.setAttribute('aria-hidden','true'); aside.append(arrow);
+        a.append(badge(c.kind),detail,aside);
         list.append(a);
       });
       if (!filtered.length) list.append(el('p','No cases match. Try another name or clear a filter.','notice'));
@@ -397,14 +416,14 @@
     caseView.hidden = false;
     document.body.classList.add('is-detail');
     const head = el('header','','case-head');
-    head.append(badge(c.kind));
-    const title = el('h2',c.title); title.id='case-title';
+    const caseKind = el('p',c.kind === 'emergency' ? 'Emergency docket' : 'Merits docket','kicker');
+    head.append(caseKind);
+    const title = el('h1',c.title); title.id='case-title';
     head.append(title);
     document.title = c.title + ' | Supreme Court Desk';
     const meta = ['No. ' + c.id,c.status,readDate(c.argument_date),guide?.argument_reported_time || (c.argument_time ? 'Court convenes ' + c.argument_time : ''),c.session].filter(Boolean);
     head.append(el('p',meta.join(' · '),'meta'));
     if (aliases(c).filter(a => a !== c.title).length) head.append(el('p','Also listed as: ' + aliases(c).filter(a => a !== c.title).join('; '),'caption'));
-    if (guide?.summary) head.append(el('p',guide.summary,'case-deck'));
     const actions = el('div','','actions');
     const docket = safeURL(c.docket_url,true);
     if (docket) actions.append(makeLink('Official docket ↗',docket,'button primary'));
@@ -415,7 +434,9 @@
       if (url) actions.append(makeLink(link.title + ' ↗',url,'button'));
     }
     head.append(actions);
+    if (guide?.summary) head.append(el('p',guide.summary,'case-deck'));
     const layout = el('div','','case-layout');
+    const recordStrip = el('div','','case-record-strip');
     const left = el('div','','case-column'), right = el('div','','case-column');
     layout.append(left,right);
     const hearing = section(c.kind === 'emergency' ? 'Orders and case status' : 'Oral argument and decision',
@@ -441,7 +462,8 @@
     const filings = section('Public docket and filings','Petitions, briefs, clerk-posted letters, orders and other public docket entries, as available.');
     filings.id='case-filings';
     const skeleton = el('p','Loading the public docket…','caption'); filings.append(skeleton);
-    left.append(hearing);
+    recordStrip.append(hearing);
+    left.append(filings);
     if (guide?.timeline?.length) left.append(guideTimeline(guide));
     let precedentLoad=null;
     const study=caseStudies[c.id];
@@ -458,7 +480,6 @@
         json('data/scotus-'+study.key+'-transcript-references.json').catch(()=>null).then(record=>showTranscriptCitations(citations,record))
       ]);
     }
-    left.append(filings);
     if (guide?.related?.length) {
       const emergencies = section('Emergency proceedings','These stays and orders are separate from the merits decision. Earlier proceedings are included for context.');
       emergencies.id='case-emergencies';
@@ -506,9 +527,10 @@
     for (const [key,label] of [
       ['case-hearing','Audio & transcript'], ['case-timeline','Timeline'], ['case-citations','Justices’ citations'], ['case-precedents','Earlier decisions'], ['case-briefs','Main briefs'], ['case-record','Key record pages'], ['case-filings','Public docket'],
       ['case-emergencies','Emergency orders'], ['case-prior','Lower courts'], ['case-reading','Reporting']
-    ]) if (layout.querySelector('#'+key)) jump.append(makeLink(label,'#'+key));
-    head.append(jump);
-    caseView.append(makeLink('← Back to cases this term',deskURL,'back'),head,layout);
+    ]) if (key === 'case-hearing' || layout.querySelector('#'+key)) jump.append(makeLink(label,'#'+key));
+    const strip = el('div','','case-breadcrumb');
+    strip.append(makeLink('← Back to cases this term',deskURL,'back'),el('span','U.S. Supreme Court · '+byId('term-mark').textContent,'breadcrumb-term'));
+    caseView.append(strip,head,jump,recordStrip,layout);
 
     await Promise.all([
       precedentLoad,
