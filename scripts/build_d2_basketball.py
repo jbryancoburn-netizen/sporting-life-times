@@ -2088,6 +2088,12 @@ def update(gender, bootstrap=False, live=False):
     corrections_file=DATA/"d2-boxscore-sources-2026-27.json"
     if corrections_file.exists():
         reconcile_verified_scores(games,json.loads(corrections_file.read_text()),gender)
+    from d2_verified_site_orientation import apply_orientation
+    orientation_path=DATA/"d2-exact-home-away-review-2026-27.json"
+    if orientation_path.exists():
+        school_venue_coverage["verified_home_away_orientation"]=apply_orientation(
+            gender,games,prior.get("games",[]),json.loads(orientation_path.read_text()),
+            dt.datetime.now(dt.timezone.utc))
 
     # Accept fitted parameters ONLY after a real, season-isolated NCAA
     # historical backtest with disjoint validation and unseen test segments.

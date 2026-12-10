@@ -791,6 +791,8 @@ function renderGame(d){
   if(!safe||seen.has(url))return;
   seen.add(url);src.push('<a href="'+safe+'" target="_blank" rel="noopener noreferrer">'+esc(txt)+' ↗</a>');
  }
+ for(const u of (Array.isArray(g.site_orientation_correction?.sources)?g.site_orientation_correction.sources:[]))
+  add(u,'Home/away verification');
  add(g.source_url,'Game result or fixture');
  add(g.official_box_url,'Official box score');
  for(const u of (Array.isArray(g.official_schedule_sources)?g.official_schedule_sources:[]))add(u,

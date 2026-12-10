@@ -19,10 +19,26 @@
  const teamFields=[['Points','points'],['Field goals',r=>shot(r,'fgm','fga')],['3-pointers',r=>shot(r,'tpm','tpa')],['Free throws',r=>shot(r,'ftm','fta')],
   ['Offensive rebounds','orb'],['Total rebounds','reb'],['Assists','ast'],['Steals','stl'],['Blocks','blk'],['Turnovers','to'],['Personal fouls','pf']];
  const empty='This final does not have a verified archived box score yet.';
+ const orientationTag='d2-two-school-site-orientation-v1';
+ const reviewedBoxUrls=new Set([
+  'https://vuusports.com/sports/mens-basketball/stats/2026-27/winston-salem-state-university/boxscore/5339',
+  'https://wssurams.com/boxscore.aspx?id=5319&path=mbball'
+ ]);
+ function scoresFirstBox(g,match){
+  // The score file can deploy before the independently published box archive.
+  // For the one reviewed result, move both teams' existing box groups together.
+  if(match.siteOrientation!==orientationTag||match.gender!=='men'||match.id!=='6664847'||
+    match.date!=='2026-11-21'||match.away!=='virginia-union'||match.home!=='winston-salem-state'||
+    match.away_score!==65||match.home_score!==36||g?.source_type!=='school'||
+    !reviewedBoxUrls.has(g.official_url)||g.away!=='winston-salem-state'||g.home!=='virginia-union'||
+    g.away_score!==36||g.home_score!==65)return g;
+  return {...g,away:g.home,home:g.away,away_score:g.home_score,home_score:g.away_score,
+    away_stats:g.home_stats,home_stats:g.away_stats,away_players:g.home_players,home_players:g.away_players};
+ }
  function lookup(payload,match){
   if(payload?.schema!==1||payload.season!==season||payload.division!=='II'||payload.gender!==match.gender||payload.date!==match.date)return null;
   if(!payload.games||!Object.hasOwn(payload.games,String(match.id)))return null;
-  const g=payload.games[String(match.id)];
+  const g=scoresFirstBox(payload.games[String(match.id)],match);
   if(!g||String(g.id)!==String(match.id)||g.date!==match.date||
     g.away!==match.away||g.home!==match.home||g.away_score!==match.away_score||g.home_score!==match.home_score||
     g.away_stats?.points!==match.away_score||g.home_stats?.points!==match.home_score)return null;
@@ -34,6 +50,7 @@
   const request={id:String(g.id),date:g.date,away:g.away,home:g.home,
     away_score:g.away_score,home_score:g.home_score,gender,awayName:away.name,homeName:home.name,
     awaySlug:away.slug,homeSlug:home.slug,source_url:source(g.source_url)};
+  if(g.site_orientation_correction?.method===orientationTag)request.siteOrientation=orientationTag;
   return '<section class="d2-boxscore" aria-label="Verified box score" data-d2-boxscore="'+esc(JSON.stringify(request))+'"><h3>Box Score</h3><p role="status">Waiting for verified box score…</p></section>';
  }
  function playerRows(rows){

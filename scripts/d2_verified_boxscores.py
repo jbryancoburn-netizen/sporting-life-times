@@ -21,6 +21,10 @@ except ModuleNotFoundError:
         MODEL, SPORT, MIN_GAMES, MIN_TEAM_SHARE, NATIONAL_GAMES_SHARE, NATIONAL_TEAMS_SHARE,
         contest_id, final_games, fit, get_box, identity, integer, ranks,
     )
+try:
+    from .d2_verified_site_orientation import reorient_archived_box, reviewed_school_box_source
+except ImportError:
+    from d2_verified_site_orientation import reorient_archived_box, reviewed_school_box_source
 
 SCHEMA = 1
 SEASON = "2026-27"
@@ -270,11 +274,11 @@ def collect(payload, crosswalk, old, today, *, fetch=get_box, budget=100, durati
     def priority(g):
         # Use the request budget on missing team boxes before retrying a
         # verified box that only lacks some player rows.
-        have_team_box=archive_matches(old.get(g["id"]),g,contest_id(g))
+        have_team_box=archive_matches(reorient_archived_box(g,old.get(g["id"])),g,contest_id(g))
         return (not have_team_box,g["id"] in school_sources,g["date"],g["id"])
     for g in sorted(finals,key=priority,reverse=True):
         gid,cid=g["id"],contest_id(g)
-        prior=old.get(gid)
+        prior=reorient_archived_box(g,old.get(gid))
         if archive_matches(prior,g,cid):
             boxes[gid]=prior
             if full_players(prior):
@@ -285,6 +289,7 @@ def collect(payload, crosswalk, old, today, *, fetch=get_box, budget=100, durati
         # candidate is used after an NCAA source miss, not instead of an
         # already verified canonical result.
         source=school_sources.get(gid) or (conference_sources.get(gid) if not cid or gid in old_attempts else None)
+        source=reviewed_school_box_source(g,source)
         if source and attempts<budget and time.monotonic()<deadline:
             try:
                 attempts+=1
