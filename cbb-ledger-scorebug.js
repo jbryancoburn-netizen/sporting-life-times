@@ -309,12 +309,21 @@
   const winner=margin>0?g.home?.name:margin<0?g.away?.name:'';
   return winner?winner+' by '+Math.abs(margin):'';
  }
+ // Keep the ending period in both final-score layouts, not in the live clock.
+ function finalLabel(g){
+  const status=String(g.status||'').trim();
+  const count=g.overtimePeriods;
+  const legacy=status.match(/^final\s*(?:\/\s*|\(\s*|\s+)([1-9]\d?)?\s*OT\s*\)?$/i);
+  const overtime=Number.isSafeInteger(count)&&count>=0?count:legacy?Number(legacy[1]||1):0;
+  if(overtime>0)return 'FINAL ('+(overtime===1?'':overtime)+'OT)';
+  return /^FINAL\s+AFTER\s+EXTRA\s+TIME$/i.test(status)?status:(g.fullTimeLabel||'FINAL');
+ }
  function pulseShell(g,phase,label){
   if(phase==='final'){
    if(g.compactFinal)return '';
    const result=finalResult(g);
-   return '<div class="ledger26-pulse ledger26-pulse--final-line" role="status" aria-label="Final score">'+
-    '<span class="ledger26-final-line-label">FINAL</span>'+
+   return '<div class="ledger26-pulse ledger26-pulse--final-line" role="status">'+
+    '<span class="ledger26-final-line-label">'+esc(label)+'</span>'+
     (result?'<span class="ledger26-final-line-margin">'+esc(result)+'</span>':'')+
     '</div>';
   }
@@ -764,8 +773,7 @@
  }
  function render(input){
   const g=input||{},phase=['live','final','upcoming'].includes(g.phase)?g.phase:'upcoming';
-  const label=(phase==='final'?
-    (/^FINAL(?:\s*\/\s*OT|\s*\(OT\)|\s+AFTER\s+EXTRA\s+TIME)?$/i.test(String(g.status||''))?g.status:(g.fullTimeLabel||'FINAL')):
+  const label=(phase==='final'?finalLabel(g):
     phase==='upcoming'?([g.tipoff||g.time,g.network||g.tv].filter(Boolean).join(' · ')):g.status||'LIVE');
   const prior=pregameHomeProbability(g);
   const upsetResult=g.leanLedger&&disputedForecast(g)?null:judgeUpset(phase,g.away?.score,g.home?.score,prior);
