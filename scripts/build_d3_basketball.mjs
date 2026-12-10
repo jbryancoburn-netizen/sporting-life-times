@@ -666,6 +666,29 @@ function matchesReviewedContestAlias(candidate,review,game,org,teams,gender){
   });
 }
 
+function matchesReviewedExactExistingFinal(candidate,review,game,org,teams,gender){
+  if(candidate.date!==game.date||candidate.result_disputed||candidate.site_review_required||
+     candidate.identity_review_required||!Array.isArray(review.contest_aliases))return false;
+  return review.contest_aliases.some(alias=>{
+    if(!matchesReviewedContestAlias(candidate,{...review,contest_aliases:[alias]},game,org,teams,gender))return false;
+    const away=org.get(alias.away_org_id),home=org.get(alias.home_org_id);
+    if(candidate.status==='final'){
+      return validScore(candidate.away_score)&&validScore(candidate.home_score)&&
+        JSON.stringify([[away.id,Number(candidate.away_score)],[home.id,Number(candidate.home_score)]]
+          .sort((a,b)=>a[0].localeCompare(b[0])))===scoresBySchool(game);
+    }
+    // An explicit host box score plus an independent official source may fill
+    // the exact existing, entirely unscored NCAA card. Never replace a live
+    // score, an existing conflicting final, a reversed fixture or an absent ID.
+    const hosts=[...officialSourceHosts([review.source_url,...(review.sources||[])])]
+      .filter(host=>!/(^|\.)ncaa\.(com|org)$/.test(host));
+    return review.allow_exact_unscored_ncaa_card===true&&review.source_type==='official_box_score'&&
+      hosts.length>=2&&candidate.status==='scheduled'&&candidate.away_score===null&&candidate.home_score===null&&
+      candidate.source_url==='https://www.ncaa.com/game/'+candidate.id.split('-')[1]&&
+      candidate.neutral===false&&game.neutral===false&&away.id===game.away&&home.id===game.home;
+  });
+}
+
 function reinstateReviewedFinal(list,matches,review,game,gender){
   // Prefer the existing verified NCAA contest ID to a synthetic review ID,
   // so game links survive when a previously unbound row becomes canonical.
@@ -845,19 +868,18 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
       const matches=list.filter(x=>key(x)===key(g)||(reviewed&&matchesReviewedContestAlias(x,f,g,org,teams,gender)));
       if(reviewed){
         if(f.exact_existing_ncaa_game_only===true){
-          const exact=matches.filter(x=>x.date===g.date&&x.status==='final'&&
-            !x.result_disputed&&!x.site_review_required&&!x.identity_review_required&&
-            validScore(x.away_score)&&validScore(x.home_score)&&
-            Array.isArray(f.contest_aliases)&&f.contest_aliases.some(alias=>{
-              if(!matchesReviewedContestAlias(x,{...f,contest_aliases:[alias]},g,org,teams,gender))return false;
-              const a=org.get(alias.away_org_id),h=org.get(alias.home_org_id);
-              return JSON.stringify([[a.id,Number(x.away_score)],[h.id,Number(x.home_score)]]
-                .sort((a,b)=>a[0].localeCompare(b[0])))===scoresBySchool(g);
-            }));
+          const exact=matches.filter(x=>matchesReviewedExactExistingFinal(x,f,g,org,teams,gender));
           // This review can repair a verified NCAA card, never create one or
           // silently merge unrelated/competing cards when its ID is missing.
           if(exact.length!==1||matches.length!==1)continue;
           const prior=exact[0];
+          if(f.allow_exact_unscored_ncaa_card===true&&list.some(other=>other!==prior&&other.date===g.date&&
+             f.contest_aliases.some(alias=>{
+               const away=[alias.away_id,org.get(alias.away_org_id)?.id];
+               const home=[alias.home_id,org.get(alias.home_org_id)?.id];
+               return (away.includes(other.away)&&home.includes(other.home))||
+                 (away.includes(other.home)&&home.includes(other.away));
+             })))continue;
           const witnessed=f.contest_aliases.find(alias=>alias.game_id===prior.id&&
             alias.away_id===prior.away&&alias.home_id===prior.home);
           const corrected=reinstateReviewedFinal(list,exact,f,g,gender);
@@ -1248,6 +1270,27 @@ function selftestReviewedCompletedScoreHold(){
 function selftest(){
   selftestReviewedCompletedScoreHold();
   selftestReviewedLegacyAliases();
+  const scopedAway={id:'reviewed-away',ncaa_org_id:701};
+  const scopedHome={id:'reviewed-home',ncaa_org_id:702};
+  const scopedOrg=new Map([[701,scopedAway],[702,scopedHome]]),scopedTeams=new Map([
+    [scopedAway.id,scopedAway],[scopedHome.id,scopedHome],['literal-home',{id:'literal-home'}]]);
+  const grade={id:'women-990007',date:'2026-12-09',away:scopedAway.id,home:scopedHome.id,
+    status:'final',away_score:54,home_score:62,neutral:false};
+  const pending={...grade,home:'literal-home',status:'scheduled',away_score:null,home_score:null,
+    source_url:'https://www.ncaa.com/game/990007',source_provider:'NCAA GraphQL'};
+  const box={source_type:'official_box_score',source_url:'https://host.edu/boxscore',allow_exact_unscored_ncaa_card:true,
+    sources:['https://host.edu/boxscore','https://away.edu/recap'],
+    contest_aliases:[{game_id:pending.id,away_id:pending.away,home_id:pending.home,away_org_id:701,home_org_id:702}]};
+  const won=(row,proof=box)=>matchesReviewedExactExistingFinal(row,proof,grade,scopedOrg,scopedTeams,'women');
+  assert.equal(won(pending),true);
+  for(const change of [{id:'women-990008'},{date:'2026-12-10'},{status:'live'},{away_score:41},{neutral:true},
+    {source_url:'https://www.ncaa.com/game/990008'},{away:pending.home,home:pending.away},{result_disputed:true},
+    {status:'final',away_score:53,home_score:62}]){
+    assert.equal(won({...pending,...change}),false);
+  }
+  assert.equal(won(pending,{...box,allow_exact_unscored_ncaa_card:false}),false);
+  assert.equal(won(pending,{...box,sources:['https://ncaa.com/game/990007','https://web3.ncaa.org/directory']}),false);
+  assert.equal(won({...pending,status:'final',away_score:54,home_score:62}),true);
   const t=(id)=>({id,name:id,d3_confirmed:true});
   const game={id:'a',date:'2026-11-10',away:'a',home:'b',status:'final',away_score:75,home_score:70,elo_eligible:true};
   const d=rebuild('men',{teams:[],games:[]},[{date:game.date,items:[{game,teams:[t('a'),t('b')]}]}]);

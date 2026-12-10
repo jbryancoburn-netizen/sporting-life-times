@@ -1867,6 +1867,91 @@
         "placement": "away",
         "source_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
       }
+    },
+    {
+      "gender": "women",
+      "date": "2026-12-09",
+      "away_org_id": 449,
+      "home_org_id": 467,
+      "away_score": 46,
+      "home_score": 73,
+      "neutral": false,
+      "venue": "Bridges Gym",
+      "venue_location": "Henniker, NH",
+      "source_type": "official_box_score",
+      "source_url": "https://athletics.nec.edu/sports/womens-basketball/stats/2026-27/mount-holyoke-college/boxscore/17837",
+      "corroborating_urls": [
+        "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://newmacsports.com/schedule.aspx?schedule=3965",
+        "https://www.ncaa.com/game/6668034"
+      ],
+      "review_note": "The host box score and the visiting team's official NEWMAC schedule agree on New England College 73, Mount Holyoke 46, on Dec. 9. New England College hosted at Bridges Gym. Only the exact NCAA card may be updated.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "allow_exact_unscored_ncaa_card": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6668034",
+          "away_id": "mount-holyoke-college",
+          "home_id": "new-england-college",
+          "away_org_id": 449,
+          "home_org_id": 467
+        },
+        {
+          "game_id": "women-6668034",
+          "away_id": "mount-holyoke",
+          "home_id": "new-england-col",
+          "away_org_id": 449,
+          "home_org_id": 467
+        }
+      ]
+    },
+    {
+      "gender": "women",
+      "date": "2026-12-09",
+      "away_org_id": 44,
+      "home_org_id": 30245,
+      "away_score": 74,
+      "home_score": 79,
+      "neutral": false,
+      "venue": "JWU Wildcat Center",
+      "venue_location": "Charlotte, NC",
+      "source_type": "official_box_score",
+      "source_url": "https://charlotte.jwuathletics.com/sports/womens-basketball/stats/2026-27/averett/boxscore/2704",
+      "corroborating_urls": [
+        "https://averettcougars.com/sports/womens-basketball/stats/2026-27/johnson-wales-n-c-/boxscore/11396",
+        "https://charlotte.jwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.averettcougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6674416"
+      ],
+      "review_note": "Both universities' box scores agree on Johnson & Wales Charlotte 79 and Averett 74, at the JWU Wildcat Center. Charlotte is not the Providence program. Only update the exact NCAA card and suppress its exact duplicate school entry.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "allow_exact_unscored_ncaa_card": true,
+      "contest_aliases": [
+        {
+          "game_id": "women-6674416",
+          "away_id": "averett-university",
+          "home_id": "johnson-wales-charlotte",
+          "away_org_id": 44,
+          "home_org_id": 30245
+        },
+        {
+          "game_id": "women-6674416",
+          "away_id": "averett",
+          "home_id": "johnson-wales-charlotte",
+          "away_org_id": 44,
+          "home_org_id": 30245
+        }
+      ],
+      "duplicate_school_calendar_fixture": {
+        "id": "d3-women-2026-12-09-44-other-f8626804e295",
+        "date": "2026-12-09",
+        "source_owner_org_id": 44,
+        "external_opponent_label": "Johnson & Wales (N.C.)",
+        "placement": "away",
+        "source_url": "https://www.averettcougars.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      }
     }
   ]
 }
