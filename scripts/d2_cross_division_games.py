@@ -43,11 +43,19 @@ def collect(teams, games, evidence, gender, today):
         home_is_dii = h in teams and teams[h].get("d2_confirmed") is True
         hosts = away_is_dii and h in opponents or home_is_dii and a in opponents
         school = teams.get(a) if away_is_dii else teams.get(h)
+        # The calendar may prove a scheduled event before the school publishes
+        # whether it is an exhibition. Such a row may never enter an overall
+        # record without an explicit classification, even if later given a score.
+        exhibition = row.get("exhibition")
+        exhibition_unconfirmed = ("exhibition" in row and exhibition is None
+                                  and row.get("status") == "scheduled"
+                                  and https(row.get("classification_source_url"))
+                                  and bool(row.get("status_note")))
         if (not gid or gid in used or not hosts or school.get("not_eligible_for_dii_elo")
                 or not https(row.get("official_url")) or not https(row.get("corroboration_url"))
                 or row["official_url"]==row["corroboration_url"]
                 or row.get("status") not in ("final","scheduled")
-                or type(row.get("exhibition")) is not bool
+                or (type(exhibition) is not bool and not exhibition_unconfirmed)
                 or type(row.get("neutral")) is not bool):
             continue
         try:
@@ -77,6 +85,9 @@ def collect(teams, games, evidence, gender, today):
             source_url=row["official_url"],
             official_schedule_sources=[row["official_url"],row["corroboration_url"]],
         )
+        if exhibition_unconfirmed:
+            game["exhibition_status_note"] = row["status_note"]
+            game["exhibition_status_source_url"] = row["classification_source_url"]
         if row["status"]=="scheduled" and day < today:
             game["score_pending"]=True
         if https(row.get("box_url")): game["official_box_url"] = row["box_url"]
