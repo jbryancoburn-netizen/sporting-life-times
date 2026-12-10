@@ -48,8 +48,8 @@
       '<div><h3>First four out</h3>'+teamRows(field.bubble.slice(0,4))+'</div></div></section>'+
       '<section class="panel" id="method"><h2>Projection methodology</h2>'+
       '<p>Conference representatives and at-large selections use women’s RETRO and verified results. The bracket shows projected campus hosts. The NCAA awards hosting after reviewing bids. Philadelphia’s Xfinity Mobile Arena and Las Vegas’s T-Mobile Arena are the announced regional venues. Regional assignments, full overall-record eligibility, APR clearance, and future rematches remain subject to verification.</p>'+
-      '<details><summary>Bracket checks</summary><ul>'+field.audit.map(a=>'<li>'+esc(a.label)+' · '+(a.pass?'Pass':'Review')+'</li>').join('')+'</ul>'+
-      (field.violations.length?'<p>'+esc(field.violations.join(' '))+'</p>':'')+'</details>'+
+      '<details id="bracket-audit"'+(field.violations.length?' open':'')+'><summary>Bracket checks</summary><ul>'+field.audit.map(a=>'<li>'+esc(a.label)+' · <strong>'+(a.pass?'Pass':'Review')+'</strong></li>').join('')+'</ul>'+
+      ((field.meetingIssues||[]).length?'<div class="note"><strong>Matchups to review</strong><ul>'+field.meetingIssues.map(issue=>'<li>'+esc(issue)+'</li>').join('')+'</ul></div>':'<p class="note">No conference-placement or known early rematch conflicts found in the current projection.</p>')+'</details>'+
       '<p><a href="https://ncaaorg.s3.amazonaws.com/championships/sports/basketball/d1/women/2026-27D1WBB_BasketballSelectionPrinciplesProcedures.pdf">NCAA selection and bracketing principles</a></p></section>';
     window.SLTBracketWatch.bind(root);
     document.getElementById('data-stamp').textContent = 'Women’s RETRO · ' + ratings.as_of;
