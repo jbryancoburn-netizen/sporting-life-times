@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-10T00:33:50.550Z",
+  "as_of": "2026-12-10T00:46:29.462Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,10 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2480,
     "valid_fixtures": 2480,
-    "eligible_finals": 1402,
+    "eligible_finals": 1404,
     "reviewed_external_finals": 4,
     "reviewed_postponements": 3,
-    "duplicate_scorecards_collapsed": 560,
+    "reviewed_fixture_duplicates": 7,
+    "duplicate_scorecards_collapsed": 562,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -871,10 +872,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1482.2,
-      "w": 3,
+      "elo": 1492.3,
+      "w": 4,
       "l": 4,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2283,10 +2284,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1492.7,
+      "elo": 1482.5,
       "w": 2,
-      "l": 2,
-      "games_rated": 4,
+      "l": 3,
+      "games_rated": 5,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9986,10 +9987,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1467.2,
+      "elo": 1453.5,
       "w": 2,
-      "l": 6,
-      "games_rated": 8,
+      "l": 7,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10065,10 +10066,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1483.6,
-      "w": 3,
+      "elo": 1497.2,
+      "w": 4,
       "l": 4,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -81641,6 +81642,20 @@
           "ncaa_org_id": 14795,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-07-14795-other-e4f081a5da6e",
+          "date": "2026-12-07",
+          "source_owner_org_id": 14795,
+          "placement": "away",
+          "external_opponent_label": "Penn State Schuylkill",
+          "source_url": "https://www.cedarcrestathletics.com/sports/womens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "cedar-crest-college",
+        "source_url": "https://cedarcrestathletics.com/sports/womens-basketball/stats/2026-27/penn-state-schuylkill/boxscore/3373",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -81942,7 +81957,21 @@
       ],
       "pregame_elo_home": 1504.6,
       "pregame_elo_away": 1453.4,
-      "pred_home_pct": 66.1
+      "pred_home_pct": 66.1,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-07-1203-other-6f2021780be0",
+          "date": "2026-12-07",
+          "source_owner_org_id": 1203,
+          "placement": "away",
+          "external_opponent_label": "University of St. Thomas (TX)",
+          "source_url": "https://cruathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+        },
+        "owner_team_id": "university-of-mary-hardin-baylor",
+        "source_url": "https://cruathletics.com/sports/womens-basketball/stats/2026-2027/university-of-st-thomas-tx-/boxscore/8896",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "women-6674504",
@@ -82097,6 +82126,20 @@
           "ncaa_org_id": 707,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-07-707-other-4d6813cb1b3a",
+          "date": "2026-12-07",
+          "source_owner_org_id": 707,
+          "placement": "away",
+          "external_opponent_label": "Penn State Beaver",
+          "source_url": "https://www.thielathletics.com/sports/womens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "thiel-college",
+        "source_url": "https://thielathletics.com/sports/womens-basketball/stats/2026-27/penn-state-beaver/boxscore/14676",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -82120,6 +82163,20 @@
           "ncaa_org_id": 685,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-08-685-other-d12560abf23b",
+          "date": "2026-12-08",
+          "source_owner_org_id": 685,
+          "placement": "away",
+          "external_opponent_label": "Bucknell University",
+          "source_url": "https://suriverhawks.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "susquehanna-university",
+        "source_url": "https://suriverhawks.com/sports/womens-basketball/stats/2026-27/bucknell-university/boxscore/14032",
+        "verified_at": "2026-12-10",
+        "exhibition": true
       }
     },
     {
@@ -83328,7 +83385,21 @@
       ],
       "pregame_elo_home": 1549.7,
       "pregame_elo_away": 1460.7,
-      "pred_home_pct": 70.8
+      "pred_home_pct": 70.8,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-08-30163-other-c0222520bbb3",
+          "date": "2026-12-08",
+          "source_owner_org_id": 30163,
+          "placement": "away",
+          "external_opponent_label": "St. Joseph's (L.I.) * *",
+          "source_url": "https://www.gogryphons.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "sarah-lawrence-college",
+        "source_url": "https://gogryphons.com/sports/womens-basketball/stats/2026-27/st-josephs-l-i-/boxscore/5799",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "women-6671691",
@@ -83637,7 +83708,21 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-08-242-other-4610af66ebd0",
+          "date": "2026-12-08",
+          "source_owner_org_id": 242,
+          "placement": "away",
+          "external_opponent_label": "Penn State Greater Allegheny",
+          "source_url": "https://www.fredoniabluedevils.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "the-state-university-of-new-york-at-fredonia",
+        "source_url": "https://fredoniabluedevils.com/sports/womens-basketball/stats/2026-27/penn-state-greater-allegheny/boxscore/9515",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "women-6674849",
@@ -83868,7 +83953,21 @@
       ],
       "pregame_elo_home": 1469.5,
       "pregame_elo_away": 1499.6,
-      "pred_home_pct": 55
+      "pred_home_pct": 55,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-08-814-other-57ba8f55e581",
+          "date": "2026-12-08",
+          "source_owner_org_id": 814,
+          "placement": "home",
+          "external_opponent_label": "Mount Saint Mary College (NY) * *",
+          "source_url": "https://www.yumacs.com/sports/womens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "yeshiva-university",
+        "source_url": "https://yumacs.com/sports/womens-basketball/stats/2026-27/mount-saint-mary-college-ny-/boxscore/6534",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "women-6678276",
@@ -84003,8 +84102,8 @@
       "away": "wis-stout",
       "home": "green-bay",
       "status": "live",
-      "away_score": 0,
-      "home_score": 0,
+      "away_score": 3,
+      "home_score": 19,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6648212",
       "source_provider": "NCAA GraphQL",
@@ -84089,8 +84188,8 @@
       "away": "westfield-state-university",
       "home": "colby-sawyer-college",
       "status": "live",
-      "away_score": 60,
-      "home_score": 50,
+      "away_score": 69,
+      "home_score": 60,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6660905",
       "source_provider": "NCAA GraphQL",
@@ -84124,8 +84223,8 @@
       "away": "smith-college",
       "home": "williams-college",
       "status": "live",
-      "away_score": 19,
-      "home_score": 16,
+      "away_score": 28,
+      "home_score": 28,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661459",
       "source_provider": "NCAA GraphQL",
@@ -84159,8 +84258,8 @@
       "away": "anderson-university-indiana",
       "home": "rose-hulman-institute-of-technology",
       "status": "live",
-      "away_score": 15,
-      "home_score": 23,
+      "away_score": 24,
+      "home_score": 37,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661888",
       "source_provider": "NCAA GraphQL",
@@ -84187,9 +84286,9 @@
       "date": "2026-12-09",
       "away": "suny-potsdam",
       "home": "sunyit",
-      "status": "live",
-      "away_score": 42,
-      "home_score": 71,
+      "status": "final",
+      "away_score": 46,
+      "home_score": 72,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6662356",
       "source_provider": "NCAA GraphQL",
@@ -84203,8 +84302,8 @@
       "away": "monmouth-college-illinois",
       "home": "cornell-college",
       "status": "live",
-      "away_score": 20,
-      "home_score": 34,
+      "away_score": 24,
+      "home_score": 40,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6662886",
       "source_provider": "NCAA GraphQL",
@@ -84230,8 +84329,8 @@
       "away": "johnson-wales-ri",
       "home": "umass-dartmouth",
       "status": "live",
-      "away_score": 76,
-      "home_score": 42,
+      "away_score": 86,
+      "home_score": 49,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6663435",
       "source_provider": "NCAA GraphQL",
@@ -84305,8 +84404,8 @@
       "date": "2026-12-09",
       "away": "the-college-of-new-jersey",
       "home": "rutgers-camden",
-      "status": "live",
-      "away_score": 71,
+      "status": "final",
+      "away_score": 74,
       "home_score": 45,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664306",
@@ -84383,7 +84482,7 @@
       "home": "york-college-pennsylvania",
       "status": "live",
       "away_score": 78,
-      "home_score": 62,
+      "home_score": 64,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667186",
       "source_provider": "NCAA GraphQL",
@@ -84417,8 +84516,8 @@
       "away": "illinois-college",
       "home": "knox-college",
       "status": "live",
-      "away_score": 32,
-      "home_score": 34,
+      "away_score": 40,
+      "home_score": 38,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6667265",
       "source_provider": "NCAA GraphQL",
@@ -84542,37 +84641,6 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
-    },
-    {
-      "id": "women-6668020",
-      "date": "2026-12-09",
-      "away": "wentworth-institute-of-technology",
-      "home": "fisher",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6668020",
-      "source_provider": "NCAA GraphQL",
-      "network": "",
-      "neutral": false,
-      "elo_eligible": false,
-      "scoreboard_team_aliases": {
-        "away": {
-          "source_id": "wentworth",
-          "source_slug": "wentworth",
-          "ncaa_org_id": 762,
-          "source_url": "https://www.ncaa.com/json/schools"
-        }
-      },
-      "result_source_game_ids": [
-        "women-6668020",
-        "women-6679764"
-      ],
-      "result_source_urls": [
-        "https://www.ncaa.com/game/6668020",
-        "https://www.ncaa.com/game/6679764"
-      ]
     },
     {
       "id": "women-6668034",
@@ -84704,8 +84772,8 @@
       "away": "st-marys-md",
       "home": "eastern-university",
       "status": "live",
-      "away_score": 19,
-      "home_score": 17,
+      "away_score": 23,
+      "home_score": 22,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669472",
       "source_provider": "NCAA GraphQL",
@@ -84802,8 +84870,8 @@
       "away": "muhlenberg-college",
       "home": "lancaster-bible-college",
       "status": "live",
-      "away_score": 28,
-      "home_score": 13,
+      "away_score": 30,
+      "home_score": 15,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670101",
       "source_provider": "NCAA GraphQL",
@@ -84837,8 +84905,8 @@
       "away": "desales-university",
       "home": "fdu-florham",
       "status": "live",
-      "away_score": 29,
-      "home_score": 18,
+      "away_score": 35,
+      "home_score": 24,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670188",
       "source_provider": "NCAA GraphQL",
@@ -84952,8 +85020,8 @@
       "away": "kalamazoo-college",
       "home": "hope-college",
       "status": "live",
-      "away_score": 21,
-      "home_score": 35,
+      "away_score": 31,
+      "home_score": 53,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670406",
       "source_provider": "NCAA GraphQL",
@@ -85017,7 +85085,35 @@
       },
       "pregame_elo_home": 1528.3,
       "pregame_elo_away": 1530.5,
-      "pred_home_pct": 58.9
+      "pred_home_pct": 58.9,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-09-622-637",
+          "date": "2026-12-09",
+          "away": "salisbury-university",
+          "home": "shenandoah-university",
+          "away_score": 59,
+          "home_score": 71,
+          "neutral": false,
+          "source_url": "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.suhornets.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670457",
+        "women-official-2026-12-09-622-637"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6670457",
+        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.suhornets.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.suseagulls.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6670469",
@@ -85098,8 +85194,8 @@
       "away": "husson-university",
       "home": "colby-college",
       "status": "live",
-      "away_score": 15,
-      "home_score": 35,
+      "away_score": 20,
+      "home_score": 43,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670917",
       "source_provider": "NCAA GraphQL",
@@ -85167,8 +85263,8 @@
       "away": "penn-st-abington",
       "home": "haverford-college",
       "status": "live",
-      "away_score": 54,
-      "home_score": 48,
+      "away_score": 62,
+      "home_score": 58,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671199",
       "source_provider": "NCAA GraphQL",
@@ -85190,8 +85286,8 @@
       "away": "university-of-wisconsin-superior",
       "home": "north-central-university",
       "status": "live",
-      "away_score": 45,
-      "home_score": 56,
+      "away_score": 54,
+      "home_score": 71,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671556",
       "source_provider": "NCAA GraphQL",
@@ -85293,8 +85389,8 @@
       "date": "2026-12-09",
       "away": "crown-college-minnesota",
       "home": "bethany-lutheran-college",
-      "status": "live",
-      "away_score": 71,
+      "status": "final",
+      "away_score": 73,
       "home_score": 85,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671866",
@@ -85320,7 +85416,10 @@
       "venue_location": "Mankato, MN",
       "venue_source_urls": [
         "https://athletics.crown.edu/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1482.2,
+      "pregame_elo_away": 1492.7,
+      "pred_home_pct": 57.8
     },
     {
       "id": "women-6671996",
@@ -85329,7 +85428,7 @@
       "home": "luther-college",
       "status": "live",
       "away_score": 43,
-      "home_score": 21,
+      "home_score": 29,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6671996",
       "source_provider": "NCAA GraphQL",
@@ -85363,8 +85462,8 @@
       "away": "lake-forest-college",
       "home": "ripon-college",
       "status": "live",
-      "away_score": 35,
-      "home_score": 42,
+      "away_score": 47,
+      "home_score": 52,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6672153",
       "source_provider": "NCAA GraphQL",
@@ -85397,7 +85496,7 @@
       "date": "2026-12-09",
       "away": "university-of-northwestern-st-paul",
       "home": "university-of-minnesota-morris",
-      "status": "live",
+      "status": "final",
       "away_score": 68,
       "home_score": 60,
       "start_time": "6:00 PM ET",
@@ -85424,7 +85523,10 @@
       "venue_location": "Morris, Minn.",
       "venue_source_urls": [
         "https://unweagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1467.2,
+      "pregame_elo_away": 1483.6,
+      "pred_home_pct": 56.9
     },
     {
       "id": "women-6672831",
@@ -85432,8 +85534,8 @@
       "away": "babson-college",
       "home": "trinity-college-connecticut",
       "status": "live",
-      "away_score": 35,
-      "home_score": 16,
+      "away_score": 38,
+      "home_score": 24,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672831",
       "source_provider": "NCAA GraphQL",
@@ -85466,8 +85568,8 @@
       "away": "suffolk-university",
       "home": "salve-regina-university",
       "status": "live",
-      "away_score": 23,
-      "home_score": 10,
+      "away_score": 32,
+      "home_score": 20,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672926",
       "source_provider": "NCAA GraphQL",
@@ -85536,7 +85638,7 @@
       "home": "john-carroll-university",
       "status": "live",
       "away_score": 24,
-      "home_score": 53,
+      "home_score": 58,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673012",
       "source_provider": "NCAA GraphQL",
@@ -85580,7 +85682,7 @@
       "home": "messiah-university",
       "status": "live",
       "away_score": 21,
-      "home_score": 33,
+      "home_score": 44,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673361",
       "source_provider": "NCAA GraphQL",
@@ -85638,7 +85740,35 @@
       },
       "pregame_elo_home": 1515.1,
       "pregame_elo_away": 1489.9,
-      "pred_home_pct": 62.7
+      "pred_home_pct": 62.7,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-09-329-564",
+          "date": "2026-12-09",
+          "away": "kean-university",
+          "home": "ramapo-college",
+          "away_score": 53,
+          "home_score": 41,
+          "neutral": false,
+          "source_url": "https://www.keanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.keanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.ramapoathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6673366",
+        "women-official-2026-12-09-329-564"
+      ],
+      "result_source_urls": [
+        "https://www.keanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673366"
+      ],
+      "official_result_sources": [
+        "https://www.keanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ramapoathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      ]
     },
     {
       "id": "women-6673474",
@@ -85682,8 +85812,8 @@
       "away": "warren-wilson-college",
       "home": "salem",
       "status": "live",
-      "away_score": 9,
-      "home_score": 22,
+      "away_score": 16,
+      "home_score": 27,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673587",
       "source_provider": "NCAA GraphQL",
@@ -85720,8 +85850,8 @@
       "away": "alverno-college",
       "home": "university-of-wisconsin-eau-claire",
       "status": "live",
-      "away_score": 17,
-      "home_score": 68,
+      "away_score": 19,
+      "home_score": 88,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674051",
       "source_provider": "NCAA GraphQL",
@@ -85755,8 +85885,8 @@
       "away": "wilmington-college-ohio",
       "home": "ohio-northern-university",
       "status": "live",
-      "away_score": 25,
-      "home_score": 29,
+      "away_score": 31,
+      "home_score": 31,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674060",
       "source_provider": "NCAA GraphQL",
@@ -85788,8 +85918,8 @@
       "away": "endicott-college",
       "home": "mit",
       "status": "live",
-      "away_score": 33,
-      "home_score": 26,
+      "away_score": 35,
+      "home_score": 28,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674400",
       "source_provider": "NCAA GraphQL",
@@ -85834,8 +85964,8 @@
       "away": "delaware-valley-university",
       "home": "stevens-institute-of-technology",
       "status": "live",
-      "away_score": 33,
-      "home_score": 60,
+      "away_score": 43,
+      "home_score": 66,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674528",
       "source_provider": "NCAA GraphQL",
@@ -85899,8 +86029,8 @@
       "away": "penn-st-schuylkill",
       "home": "penn-state-berks-college",
       "status": "live",
-      "away_score": 30,
-      "home_score": 91,
+      "away_score": 34,
+      "home_score": 95,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6675034",
       "source_provider": "NCAA GraphQL",
@@ -85945,8 +86075,8 @@
       "away": "arcadia-university",
       "home": "misericordia-university",
       "status": "live",
-      "away_score": 53,
-      "home_score": 53,
+      "away_score": 63,
+      "home_score": 63,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6677611",
       "source_provider": "NCAA GraphQL",
@@ -85980,8 +86110,8 @@
       "away": "bridgewater-state-university",
       "home": "amherst-college",
       "status": "live",
-      "away_score": 24,
-      "home_score": 32,
+      "away_score": 26,
+      "home_score": 37,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6678125",
       "source_provider": "NCAA GraphQL",
@@ -86014,9 +86144,9 @@
       "date": "2026-12-09",
       "away": "hamilton-college",
       "home": "brockport",
-      "status": "live",
-      "away_score": 66,
-      "home_score": 39,
+      "status": "final",
+      "away_score": 73,
+      "home_score": 45,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6678175",
       "source_provider": "NCAA GraphQL",
@@ -86038,8 +86168,8 @@
       "away": "concordia-university-wisconsin",
       "home": "edgewood-university",
       "status": "live",
-      "away_score": 41,
-      "home_score": 42,
+      "away_score": 56,
+      "home_score": 56,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6678270",
       "source_provider": "NCAA GraphQL",
@@ -86067,8 +86197,8 @@
       "away": "vassar-college",
       "home": "skidmore-college",
       "status": "live",
-      "away_score": 54,
-      "home_score": 56,
+      "away_score": 59,
+      "home_score": 64,
       "start_time": "5:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6678280",
       "source_provider": "NCAA GraphQL",
@@ -86117,8 +86247,8 @@
       "away": "eureka-college",
       "home": "rockford-university",
       "status": "live",
-      "away_score": 53,
-      "home_score": 52,
+      "away_score": 56,
+      "home_score": 54,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679743",
       "source_provider": "NCAA GraphQL",
@@ -86145,6 +86275,37 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "women-6679764",
+      "date": "2026-12-09",
+      "away": "fisher",
+      "home": "wentworth-institute-of-technology",
+      "status": "final",
+      "away_score": 32,
+      "home_score": 67,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679764",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "wentworth",
+          "source_slug": "wentworth",
+          "ncaa_org_id": 762,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "result_source_game_ids": [
+        "women-6668020",
+        "women-6679764"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6668020",
+        "https://www.ncaa.com/game/6679764"
+      ]
     },
     {
       "id": "women-6679766",

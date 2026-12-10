@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-10T00:33:44.448Z",
+  "as_of": "2026-12-10T00:46:23.157Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,9 +16,10 @@
     "confirmed_d3_teams": 406,
     "published_games": 2520,
     "valid_fixtures": 2520,
-    "eligible_finals": 1353,
+    "eligible_finals": 1354,
     "reviewed_external_finals": 2,
     "reviewed_postponements": 0,
+    "reviewed_fixture_duplicates": 10,
     "duplicate_scorecards_collapsed": 545,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
@@ -28,7 +29,7 @@
     "failed_days": [],
     "historical_scoreboard_replays": [],
     "reconciled_scoreboard_aliases": 370,
-    "unreferenced_alias_rows_removed": 1,
+    "unreferenced_alias_rows_removed": 0,
     "full_school_calendar_audit": false,
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
@@ -9031,10 +9032,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1456,
-      "w": 1,
+      "elo": 1467.3,
+      "w": 2,
       "l": 5,
-      "games_rated": 6
+      "games_rated": 7
     },
     {
       "id": "state-university-of-new-york-at-cortland",
@@ -11064,10 +11065,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1502.7,
+      "elo": 1491.3,
       "w": 3,
-      "l": 2,
-      "games_rated": 5
+      "l": 3,
+      "games_rated": 6
     },
     {
       "id": "vermont-state-university-lyndon",
@@ -53077,6 +53078,12 @@
           "source_url": "https://stoutbluedevils.com/sports/mens-basketball/stats/2026-27/concordia-college-minn-/boxscore/16381"
         }
       },
+      "venue_source_urls": [
+        "https://miacathletics.com/schedule.aspx?schedule=3665"
+      ],
+      "pregame_elo_home": 1512.5,
+      "pregame_elo_away": 1533.8,
+      "pred_home_pct": 46.9,
       "reviewed_legacy_duplicate_fixture": {
         "id": "d3-men-2026-11-21-803-other-9054ee5fc773",
         "date": "2026-11-21",
@@ -53084,13 +53091,7 @@
         "external_opponent_label": "Concordia College (Minn.)",
         "placement": "neutral",
         "source_url": "https://stoutbluedevils.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      },
-      "venue_source_urls": [
-        "https://miacathletics.com/schedule.aspx?schedule=3665"
-      ],
-      "pregame_elo_home": 1512.5,
-      "pregame_elo_away": 1533.8,
-      "pred_home_pct": 46.9
+      }
     },
     {
       "id": "men-6674224",
@@ -81810,6 +81811,20 @@
           "ncaa_org_id": 30164,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-07-30164-other-bf7c46b99395",
+          "date": "2026-12-07",
+          "source_owner_org_id": 30164,
+          "placement": "away",
+          "external_opponent_label": "Western Carolina",
+          "source_url": "https://knightathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "southern-virginia-university",
+        "source_url": "https://catamountsports.com/sports/mens-basketball/stats/2026-27/southern-virginia/boxscore/16122",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -81825,7 +81840,21 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": false,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-07-30236-other-6ba41fc4aef7",
+          "date": "2026-12-07",
+          "source_owner_org_id": 30236,
+          "placement": "away",
+          "external_opponent_label": "Charleston Southern University",
+          "source_url": "https://warrenwilsonowls.com/sports/mens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "warren-wilson-college",
+        "source_url": "https://warrenwilsonowls.com/sports/mens-basketball/stats/2026-27/charleston-southern-university/boxscore/2890",
+        "verified_at": "2026-12-10",
+        "exhibition": true
+      }
     },
     {
       "id": "men-6654342",
@@ -81848,6 +81877,20 @@
           "ncaa_org_id": 2730,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-07-2730-other-62a5e4351d18",
+          "date": "2026-12-07",
+          "source_owner_org_id": 2730,
+          "placement": "away",
+          "external_opponent_label": "Army",
+          "source_url": "https://www.yorkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "york-college-new-york",
+        "source_url": "https://yorkathletics.com/sports/mens-basketball/stats/2026-27/army/boxscore/7451",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -81910,6 +81953,20 @@
           "ncaa_org_id": 1254,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-07-1254-other-3a31355c6357",
+          "date": "2026-12-07",
+          "source_owner_org_id": 1254,
+          "placement": "home",
+          "external_opponent_label": "Penn State Schuylkill",
+          "source_url": "https://www.neumannathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        },
+        "owner_team_id": "neumann-university",
+        "source_url": "https://www.neumannathletics.com/sports/mens-basketball/stats/2026-2027/penn-state-schuylkill/boxscore/13141",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -82011,7 +82068,21 @@
       ],
       "pregame_elo_home": 1533.6,
       "pregame_elo_away": 1484.2,
-      "pred_home_pct": 65.9
+      "pred_home_pct": 65.9,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-07-30085-other-94c752585369",
+          "date": "2026-12-07",
+          "source_owner_org_id": 30085,
+          "placement": "home",
+          "external_opponent_label": "Centenary (N.J.)",
+          "source_url": "https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "lancaster-bible-college",
+        "source_url": "https://lbcchargers.com/sports/mens-basketball/stats/2026-27/centenary-n-j-/boxscore/9240",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "men-6673640",
@@ -82070,6 +82141,20 @@
           "ncaa_org_id": 555,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-07-555-other-043f3b443a1d",
+          "date": "2026-12-07",
+          "source_owner_org_id": 555,
+          "placement": "away",
+          "external_opponent_label": "Missouri S&T",
+          "source_url": "https://www.principiaathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        },
+        "owner_team_id": "principia-college",
+        "source_url": "https://athletics.principiacollege.edu/sports/mens-basketball/stats/2026-2027/missouris-t/boxscore/8975",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -82316,7 +82401,21 @@
       ],
       "pregame_elo_home": 1425.7,
       "pregame_elo_away": 1465.9,
-      "pred_home_pct": 53.6
+      "pred_home_pct": 53.6,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-08-1305-other-e2e7fc058dc0",
+          "date": "2026-12-08",
+          "source_owner_org_id": 1305,
+          "placement": "home",
+          "external_opponent_label": "Mount Saint Mary College (NY)",
+          "source_url": "https://www.cairnhighlanders.com/sports/mens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "cairn-university",
+        "source_url": "https://www.cairnhighlanders.com/sports/mens-basketball/stats/2026-2027/mount-saint-mary-college-ny-/boxscore/8349",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "men-6664210",
@@ -82495,7 +82594,21 @@
       ],
       "pregame_elo_home": 1520.9,
       "pregame_elo_away": 1434.2,
-      "pred_home_pct": 70.5
+      "pred_home_pct": 70.5,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-08-322-other-1df1bbf7c6c4",
+          "date": "2026-12-08",
+          "source_owner_org_id": 322,
+          "placement": "home",
+          "external_opponent_label": "Notre Dame (MD)",
+          "source_url": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "johns-hopkins-university",
+        "source_url": "https://hopkinssports.com/sports/mens-basketball/stats/2026-27/notre-dame-md-/boxscore/25401",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "men-6667721",
@@ -82917,7 +83030,21 @@
       ],
       "pregame_elo_home": 1500,
       "pregame_elo_away": 1487.5,
-      "pred_home_pct": 61
+      "pred_home_pct": 61,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-08-30114-other-83b6ed9f8fc2",
+          "date": "2026-12-08",
+          "source_owner_org_id": 30114,
+          "placement": "away",
+          "external_opponent_label": "St. Joseph's University Brooklyn",
+          "source_url": "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "penn-state-university-abington",
+        "source_url": "https://abingtonsports.com/news/2026/12/8/mens-basketball-abington-falls-to-st-josephs-brooklyn-73-70.aspx",
+        "verified_at": "2026-12-10",
+        "exhibition": false
+      }
     },
     {
       "id": "men-6670801",
@@ -83115,6 +83242,20 @@
           "ncaa_org_id": 30197,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-men-2026-12-08-30197-other-d79c8e235f2e",
+          "date": "2026-12-08",
+          "source_owner_org_id": 30197,
+          "placement": "away",
+          "external_opponent_label": "Mississippi Christian",
+          "source_url": "https://blazers.belhaven.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+        },
+        "owner_team_id": "belhaven-university",
+        "source_url": "https://www.gochoctaws.com/sports/mens-basketball/stats/2026-27/belhaven/boxscore/13762",
+        "verified_at": "2026-12-10",
+        "exhibition": false
       }
     },
     {
@@ -83505,17 +83646,79 @@
     {
       "id": "men-6673644",
       "date": "2026-12-08",
-      "away": "castleton",
-      "home": "cobleskill-st",
+      "away": "vermont-state-university-castleton",
+      "home": "state-university-of-new-york-at-cobleskill",
       "status": "final",
       "away_score": 83,
       "home_score": 90,
       "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6673644",
+      "source_url": "https://fightingtigers.cobleskill.edu/sports/mens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/8516",
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false
+      "elo_eligible": true,
+      "venue": "Iorio Gymnasium",
+      "venue_location": "Cobleskill, NY",
+      "official_result_sources": [
+        "https://castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://castletonsports.com/sports/mens-basketball/stats/2026-27/suny-cobleskill/boxscore/12995",
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule?grid=true",
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/8516",
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673644"
+      ],
+      "result_disputed": false,
+      "result_resolution": "reviewed official box score or conference result",
+      "result_review_note": "Both official schools agree SUNY Cobleskill won at home 90–83. Keep the original NCAA contest ID, bind only the exact legacy identities, and suppress its matching duplicate schedule row.",
+      "result_verified_at": "2026-12-10",
+      "result_source_game_ids": [
+        "men-6673644"
+      ],
+      "result_source_urls": [
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/8516",
+        "https://www.ncaa.com/game/6673644"
+      ],
+      "superseded_results": [
+        {
+          "id": "men-6673644",
+          "date": "2026-12-08",
+          "away": "castleton",
+          "home": "cobleskill-st",
+          "away_score": 83,
+          "home_score": 90,
+          "neutral": false,
+          "source_url": "https://www.ncaa.com/game/6673644"
+        }
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "castleton",
+          "source_slug": "castleton",
+          "ncaa_org_id": 123,
+          "source_url": "https://fightingtigers.cobleskill.edu/sports/mens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/8516"
+        },
+        "home": {
+          "source_id": "cobleskill-st",
+          "source_slug": "cobleskill-st",
+          "ncaa_org_id": 30083,
+          "source_url": "https://fightingtigers.cobleskill.edu/sports/mens-basketball/stats/2026-27/vermont-state-university-castleton/boxscore/8516"
+        }
+      },
+      "reviewed_legacy_duplicate_fixture": {
+        "id": "d3-men-2026-12-08-123-other-c28a58b71653",
+        "date": "2026-12-08",
+        "source_owner_org_id": 123,
+        "external_opponent_label": "SUNY Cobleskill",
+        "placement": "away",
+        "source_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      },
+      "venue_source_urls": [
+        "https://fightingtigers.cobleskill.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1456,
+      "pregame_elo_away": 1502.7,
+      "pred_home_pct": 52.6
     },
     {
       "id": "men-6674379",
@@ -84032,7 +84235,7 @@
       "home": "yale",
       "status": "live",
       "away_score": 12,
-      "home_score": 25,
+      "home_score": 33,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6649692",
       "source_provider": "NCAA GraphQL",
@@ -84054,8 +84257,8 @@
       "away": "wheaton-college-massachusetts",
       "home": "brown",
       "status": "live",
-      "away_score": 49,
-      "home_score": 75,
+      "away_score": 57,
+      "home_score": 88,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6652596",
       "source_provider": "NCAA GraphQL",
@@ -84100,8 +84303,8 @@
       "away": "concordia-college-moorhead",
       "home": "st-olaf-college",
       "status": "live",
-      "away_score": 38,
-      "home_score": 57,
+      "away_score": 52,
+      "home_score": 63,
       "start_time": "6:15 PM ET",
       "source_url": "https://www.ncaa.com/game/6660388",
       "source_provider": "NCAA GraphQL",
@@ -84194,8 +84397,8 @@
       "away": "wesleyan-university-connecticut",
       "home": "manhattanville-university",
       "status": "live",
-      "away_score": 83,
-      "home_score": 75,
+      "away_score": 89,
+      "home_score": 81,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6663945",
       "source_provider": "NCAA GraphQL",
@@ -84273,7 +84476,7 @@
       "home": "u-s-coast-guard-academy",
       "status": "live",
       "away_score": 84,
-      "home_score": 67,
+      "home_score": 72,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6665046",
       "source_provider": "NCAA GraphQL",
@@ -84307,8 +84510,8 @@
       "away": "framingham-state-university",
       "home": "mitchell-college",
       "status": "live",
-      "away_score": 14,
-      "home_score": 12,
+      "away_score": 30,
+      "home_score": 21,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6665138",
       "source_provider": "NCAA GraphQL",
@@ -84407,7 +84610,7 @@
       "home": "gustavus-adolphus-college",
       "status": "live",
       "away_score": 28,
-      "home_score": 43,
+      "home_score": 49,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6668090",
       "source_provider": "NCAA GraphQL",
@@ -84429,8 +84632,8 @@
       "away": "fdu-florham",
       "home": "desales-university",
       "status": "live",
-      "away_score": 17,
-      "home_score": 14,
+      "away_score": 25,
+      "home_score": 21,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6668305",
       "source_provider": "NCAA GraphQL",
@@ -84452,8 +84655,8 @@
       "away": "messiah-university",
       "home": "neumann-university",
       "status": "live",
-      "away_score": 68,
-      "home_score": 61,
+      "away_score": 76,
+      "home_score": 70,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6668343",
       "source_provider": "NCAA GraphQL",
@@ -84481,8 +84684,8 @@
       "away": "connecticut-college",
       "home": "farmingdale-state-college",
       "status": "live",
-      "away_score": 29,
-      "home_score": 37,
+      "away_score": 38,
+      "home_score": 40,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6668735",
       "source_provider": "NCAA GraphQL",
@@ -84587,9 +84790,9 @@
       "date": "2026-12-09",
       "away": "rowan-university",
       "home": "stockton-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 2,
+      "home_score": 2,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6669094",
       "source_provider": "NCAA GraphQL",
@@ -84623,8 +84826,8 @@
       "away": "ursinus-college",
       "home": "penn-st-brandywine",
       "status": "live",
-      "away_score": 37,
-      "home_score": 29,
+      "away_score": 48,
+      "home_score": 33,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669119",
       "source_provider": "NCAA GraphQL",
@@ -84645,9 +84848,9 @@
       "date": "2026-12-09",
       "away": "swarthmore-college",
       "home": "yeshiva-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 10,
+      "home_score": 11,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6669139",
       "source_provider": "NCAA GraphQL",
@@ -84826,8 +85029,8 @@
       "away": "u-s-merchant-marine-academy",
       "home": "bard-college",
       "status": "live",
-      "away_score": 27,
-      "home_score": 26,
+      "away_score": 32,
+      "home_score": 41,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670862",
       "source_provider": "NCAA GraphQL",
@@ -84936,8 +85139,8 @@
       "away": "suny-new-paltz",
       "home": "wm-paterson",
       "status": "live",
-      "away_score": 5,
-      "home_score": 0,
+      "away_score": 27,
+      "home_score": 11,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6671184",
       "source_provider": "NCAA GraphQL",
@@ -84951,8 +85154,8 @@
       "away": "rivier-university",
       "home": "norwich-university",
       "status": "live",
-      "away_score": 26,
-      "home_score": 31,
+      "away_score": 34,
+      "home_score": 36,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671192",
       "source_provider": "NCAA GraphQL",
@@ -85019,8 +85222,8 @@
       "away": "rose-hulman-institute-of-technology",
       "home": "anderson-university-indiana",
       "status": "live",
-      "away_score": 32,
-      "home_score": 29,
+      "away_score": 40,
+      "home_score": 40,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671346",
       "source_provider": "NCAA GraphQL",
@@ -85082,8 +85285,8 @@
       "away": "franklin-college",
       "home": "indianapolis",
       "status": "live",
-      "away_score": 34,
-      "home_score": 37,
+      "away_score": 42,
+      "home_score": 51,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671411",
       "source_provider": "NCAA GraphQL",
@@ -85208,8 +85411,8 @@
       "away": "centenary-university-new-jersey",
       "home": "lehman-college",
       "status": "live",
-      "away_score": 29,
-      "home_score": 23,
+      "away_score": 34,
+      "home_score": 30,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671797",
       "source_provider": "NCAA GraphQL",
@@ -85243,7 +85446,7 @@
       "away": "stevens-institute-of-technology",
       "home": "delaware-valley-university",
       "status": "live",
-      "away_score": 45,
+      "away_score": 46,
       "home_score": 24,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672002",
@@ -85269,9 +85472,9 @@
       "date": "2026-12-09",
       "away": "suny-maritime",
       "home": "john-jay-college-of-criminal-justice",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 13,
+      "home_score": 14,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6672043",
       "source_provider": "NCAA GraphQL",
@@ -85363,8 +85566,8 @@
       "away": "rutgers-newark",
       "home": "montclair-state-university",
       "status": "live",
-      "away_score": 0,
-      "home_score": 3,
+      "away_score": 8,
+      "home_score": 15,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6672435",
       "source_provider": "NCAA GraphQL",
@@ -85454,8 +85657,8 @@
       "away": "st-josephs-li",
       "home": "hunter-college",
       "status": "live",
-      "away_score": 48,
-      "home_score": 47,
+      "away_score": 59,
+      "home_score": 55,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672932",
       "source_provider": "NCAA GraphQL",
@@ -85576,8 +85779,8 @@
       "away": "pfeiffer-university",
       "home": "averett-university",
       "status": "live",
-      "away_score": 54,
-      "home_score": 50,
+      "away_score": 64,
+      "home_score": 61,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674641",
       "source_provider": "NCAA GraphQL",
@@ -85611,8 +85814,8 @@
       "away": "ohio-northern-university",
       "home": "wilmington-college-ohio",
       "status": "live",
-      "away_score": 21,
-      "home_score": 27,
+      "away_score": 23,
+      "home_score": 32,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674691",
       "source_provider": "NCAA GraphQL",
@@ -85679,8 +85882,8 @@
       "away": "kalamazoo-college",
       "home": "earlham-college",
       "status": "live",
-      "away_score": 24,
-      "home_score": 35,
+      "away_score": 32,
+      "home_score": 43,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674747",
       "source_provider": "NCAA GraphQL",
@@ -85748,9 +85951,9 @@
       "date": "2026-12-09",
       "away": "saint-vincent-college",
       "home": "bethany-college-west-virginia",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 11,
+      "home_score": 3,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674990",
       "source_provider": "NCAA GraphQL",
@@ -85783,8 +85986,8 @@
       "away": "mit",
       "home": "tufts-university",
       "status": "live",
-      "away_score": 17,
-      "home_score": 29,
+      "away_score": 27,
+      "home_score": 39,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6677631",
       "source_provider": "NCAA GraphQL",
@@ -85835,8 +86038,8 @@
       "away": "ohio-wesleyan-university",
       "home": "denison-university",
       "status": "live",
-      "away_score": 26,
-      "home_score": 22,
+      "away_score": 31,
+      "home_score": 26,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6678290",
       "source_provider": "NCAA GraphQL",
@@ -85922,8 +86125,8 @@
       "away": "misericordia-university",
       "home": "arcadia-university",
       "status": "live",
-      "away_score": 62,
-      "home_score": 54,
+      "away_score": 67,
+      "home_score": 64,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679684",
       "source_provider": "NCAA GraphQL",
