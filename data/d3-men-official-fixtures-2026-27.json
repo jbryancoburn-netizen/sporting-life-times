@@ -3,18 +3,18 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-12-10T00:00:17.565787+00:00",
+  "generated_utc": "2026-12-10T00:02:38.796290+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
-  "verified_source_calendars": 376,
-  "official_conference_calendar_fallbacks": 30,
+  "verified_source_calendars": 377,
+  "official_conference_calendar_fallbacks": 29,
   "school_calendars_checked": 406,
-  "school_calendars_missing": 30,
+  "school_calendars_missing": 29,
   "school_calendars_unresolved": 0,
   "source_status_counts": {
-    "parsed": 376,
-    "parsed_conference": 30
+    "parsed": 377,
+    "parsed_conference": 29
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
@@ -122,6 +122,7 @@
     "321": "https://www.johnjayathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
     "322": "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
     "324": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
+    "325": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
     "326": "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true",
     "329": "https://www.keanathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
     "330": "https://www.keeneowls.com/sports/mens-basketball/schedule/2026-2027?grid=true",
@@ -787,96 +788,15 @@
       "calendar_origin": "official_school_prestosports_ical",
       "discovery_method": "verified_official_school_ical_fallback",
       "readable_rows": 23,
-      "verified_member_opponents": 11,
+      "verified_member_opponents": 19,
       "calendar_matched_member_pairs": 19,
-      "site_unverified_rows": [
-        {
-          "date": "2026-11-11",
-          "member_org_ids": [
-            76,
-            18422
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "kmurwihct8d45wdl@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2026-12-08",
-          "member_org_ids": [
-            76,
-            484
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "aqz5ejfl409rakqy@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-01-06",
-          "member_org_ids": [
-            76,
-            227
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "ays8zhhrfjo5skvx@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-01-23",
-          "member_org_ids": [
-            76,
-            238
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "azf1j0u3hu2wda4j@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-02-03",
-          "member_org_ids": [
-            76,
-            621
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "dlnm28vfs8ms81z4@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-02-10",
-          "member_org_ids": [
-            76,
-            486
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "avtemdz880k48aum@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-02-13",
-          "member_org_ids": [
-            76,
-            777
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "j5t1dfrh43sylagf@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-02-20",
-          "member_org_ids": [
-            76,
-            809
-          ],
-          "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "69hgkigcup6cypgs@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        }
-      ],
+      "site_unverified_rows": [],
       "excluded_rows": {
         "both_teams_verified_site_unknown": 8,
         "identity_or_conditional_opponent_unresolved": 4,
         "unverified_local_date": 1
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 8,
       "candidate_urls_tried": 1
     },
     {
@@ -1116,96 +1036,15 @@
       "calendar_origin": "official_school_prestosports_ical",
       "discovery_method": "verified_official_school_ical_fallback",
       "readable_rows": 25,
-      "verified_member_opponents": 8,
+      "verified_member_opponents": 16,
       "calendar_matched_member_pairs": 16,
-      "site_unverified_rows": [
-        {
-          "date": "2026-11-25",
-          "member_org_ids": [
-            125,
-            426
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "rc2f10dz1iicgm41@prestosports.com",
-          "tipoff_as_posted": "3:00 PM ET"
-        },
-        {
-          "date": "2026-12-05",
-          "member_org_ids": [
-            125,
-            30197
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "u5eojavhwbyysdg2@prestosports.com",
-          "tipoff_as_posted": "5:00 PM ET"
-        },
-        {
-          "date": "2026-12-11",
-          "member_org_ids": [
-            125,
-            8490
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "963zjcot53k7d80z@prestosports.com",
-          "tipoff_as_posted": "8:30 PM ET"
-        },
-        {
-          "date": "2027-01-01",
-          "member_org_ids": [
-            125,
-            1400
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "znvmfan24ncnama5@prestosports.com",
-          "tipoff_as_posted": "7:00 PM ET"
-        },
-        {
-          "date": "2027-01-02",
-          "member_org_ids": [
-            125,
-            24400
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "8mv9prijsmgx23rg@prestosports.com",
-          "tipoff_as_posted": "7:00 PM ET"
-        },
-        {
-          "date": "2027-01-16",
-          "member_org_ids": [
-            125,
-            1124
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "yq6hb9lzkmstz1ax@prestosports.com",
-          "tipoff_as_posted": "7:00 PM ET"
-        },
-        {
-          "date": "2027-02-05",
-          "member_org_ids": [
-            125,
-            1044
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "hz0ok7aggmdvqrf7@prestosports.com",
-          "tipoff_as_posted": "8:30 PM ET"
-        },
-        {
-          "date": "2027-02-06",
-          "member_org_ids": [
-            125,
-            953
-          ],
-          "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "qavpkre3f0ivdqh9@prestosports.com",
-          "tipoff_as_posted": "8:00 PM ET"
-        }
-      ],
+      "site_unverified_rows": [],
       "excluded_rows": {
         "preseason_or_cancelled": 2,
         "identity_or_conditional_opponent_unresolved": 9,
         "both_teams_verified_site_unknown": 8
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 8,
       "candidate_urls_tried": 1
     },
     {
@@ -1726,115 +1565,14 @@
       "calendar_origin": "official_school_prestosports_ical",
       "discovery_method": "verified_official_school_ical_fallback",
       "readable_rows": 25,
-      "verified_member_opponents": 11,
+      "verified_member_opponents": 21,
       "calendar_matched_member_pairs": 21,
-      "site_unverified_rows": [
-        {
-          "date": "2026-11-11",
-          "member_org_ids": [
-            227,
-            1099
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "rxkbgfn7nrre3j99@prestosports.com",
-          "tipoff_as_posted": "5:00 PM ET"
-        },
-        {
-          "date": "2026-11-22",
-          "member_org_ids": [
-            227,
-            8687
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "zb801vb7xsfig49j@prestosports.com",
-          "tipoff_as_posted": "1:00 PM ET"
-        },
-        {
-          "date": "2026-12-09",
-          "member_org_ids": [
-            227,
-            762
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "gmwf90lsy9wsrhf1@prestosports.com",
-          "tipoff_as_posted": "5:00 PM ET"
-        },
-        {
-          "date": "2026-12-12",
-          "member_org_ids": [
-            227,
-            8486
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "jdtapsfnivhp185b@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-01-13",
-          "member_org_ids": [
-            227,
-            809
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "1v1cfiwbuc5no7mx@prestosports.com",
-          "tipoff_as_posted": "5:00 PM ET"
-        },
-        {
-          "date": "2027-01-23",
-          "member_org_ids": [
-            227,
-            486
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "gzgckz9yqo2v2p1p@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-01-30",
-          "member_org_ids": [
-            76,
-            227
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "ggy3tf95sswh7bwv@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-02-03",
-          "member_org_ids": [
-            227,
-            238
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "eyqjxz00g1c5c3f4@prestosports.com",
-          "tipoff_as_posted": "5:00 PM ET"
-        },
-        {
-          "date": "2027-02-10",
-          "member_org_ids": [
-            227,
-            621
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "slks0l1dke9yrxob@prestosports.com",
-          "tipoff_as_posted": "5:00 PM ET"
-        },
-        {
-          "date": "2027-02-20",
-          "member_org_ids": [
-            227,
-            777
-          ],
-          "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "ucht2uh2e8bt131j@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        }
-      ],
+      "site_unverified_rows": [],
       "excluded_rows": {
         "identity_or_conditional_opponent_unresolved": 4,
         "both_teams_verified_site_unknown": 10
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 10,
       "candidate_urls_tried": 1
     },
     {
@@ -1845,105 +1583,14 @@
       "calendar_origin": "official_school_prestosports_ical",
       "discovery_method": "verified_official_school_ical_fallback",
       "readable_rows": 25,
-      "verified_member_opponents": 12,
+      "verified_member_opponents": 21,
       "calendar_matched_member_pairs": 21,
-      "site_unverified_rows": [
-        {
-          "date": "2026-11-13",
-          "member_org_ids": [
-            238,
-            1133
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "98w0xhd1emwg4v1w@prestosports.com",
-          "tipoff_as_posted": "7:30 PM ET"
-        },
-        {
-          "date": "2026-11-21",
-          "member_org_ids": [
-            238,
-            532
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "yivre2vlhg8r5en5@prestosports.com",
-          "tipoff_as_posted": "2:00 PM ET"
-        },
-        {
-          "date": "2026-12-12",
-          "member_org_ids": [
-            214,
-            238
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "lespa5rl8la5ciq9@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-01-09",
-          "member_org_ids": [
-            227,
-            238
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "f1l2cwm7z0dlepsi@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-01-13",
-          "member_org_ids": [
-            238,
-            621
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "o7g127bxib06uunw@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-01-20",
-          "member_org_ids": [
-            238,
-            486
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "9g1k8kjofc1shqow@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-01-30",
-          "member_org_ids": [
-            238,
-            777
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "wz4rb6k8yzjqw5wd@prestosports.com",
-          "tipoff_as_posted": "12:00 PM ET"
-        },
-        {
-          "date": "2027-02-10",
-          "member_org_ids": [
-            238,
-            809
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "lehry9q51wc9i336@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        },
-        {
-          "date": "2027-02-17",
-          "member_org_ids": [
-            76,
-            238
-          ],
-          "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "vknv4w3uovifoo5l@prestosports.com",
-          "tipoff_as_posted": "5:30 PM ET"
-        }
-      ],
+      "site_unverified_rows": [],
       "excluded_rows": {
         "identity_or_conditional_opponent_unresolved": 4,
         "both_teams_verified_site_unknown": 9
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 9,
       "candidate_urls_tried": 1
     },
     {
@@ -2417,99 +2064,34 @@
       "calendar_origin": "official_school_prestosports_ical",
       "discovery_method": "verified_official_school_ical_fallback",
       "readable_rows": 24,
-      "verified_member_opponents": 5,
+      "verified_member_opponents": 12,
       "calendar_matched_member_pairs": 12,
-      "site_unverified_rows": [
-        {
-          "date": "2026-11-07",
-          "member_org_ids": [
-            152,
-            324
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "cl5ap2egicjfhkxx@prestosports.com",
-          "tipoff_as_posted": "1:00 PM ET"
-        },
-        {
-          "date": "2026-12-10",
-          "member_org_ids": [
-            152,
-            324
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "6cf42rrw95zhzoez@prestosports.com",
-          "tipoff_as_posted": "6:00 PM ET"
-        },
-        {
-          "date": "2026-12-12",
-          "member_org_ids": [
-            324,
-            486
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "oecckecnxufk0ln0@prestosports.com",
-          "tipoff_as_posted": "2:00 PM ET"
-        },
-        {
-          "date": "2027-01-30",
-          "member_org_ids": [
-            324,
-            1133
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "ctsk4wf6gunc7tk2@prestosports.com",
-          "tipoff_as_posted": "3:00 PM ET"
-        },
-        {
-          "date": "2027-02-06",
-          "member_org_ids": [
-            324,
-            24317
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "4wi22eleoe65y6o7@prestosports.com",
-          "tipoff_as_posted": "3:00 PM ET"
-        },
-        {
-          "date": "2027-02-09",
-          "member_org_ids": [
-            324,
-            420
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "inxg5bm6qni2hgtw@prestosports.com",
-          "tipoff_as_posted": "6:00 PM ET"
-        },
-        {
-          "date": "2027-02-20",
-          "member_org_ids": [
-            324,
-            30065
-          ],
-          "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
-          "source_event_uid": "gnqzastj9rvao0lt@prestosports.com",
-          "tipoff_as_posted": "3:00 PM ET"
-        }
-      ],
+      "site_unverified_rows": [],
       "excluded_rows": {
         "identity_or_conditional_opponent_unresolved": 12,
         "both_teams_verified_site_unknown": 7
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 7,
       "candidate_urls_tried": 1
     },
     {
+      "status": "parsed",
       "owner_org_id": 325,
-      "status": "parsed_conference",
-      "source_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-      "verified_direct_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-      "calendar_origin": "approved_landmark_league_only_not_full_school_calendar",
-      "readable_rows": 18,
-      "verified_member_opponents": 18,
-      "excluded_rows": {},
-      "approved_at": "2024-10-08",
-      "university_source_failure": "Official school iCal: Reviewed school iCal/print replay does not preserve full calendar evidence | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error ",
-      "university_source_status": "failed"
+      "source_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
+      "verified_direct_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
+      "calendar_origin": "official_school_prestosports_ical",
+      "discovery_method": "verified_official_school_ical_fallback",
+      "readable_rows": 24,
+      "verified_member_opponents": 22,
+      "calendar_matched_member_pairs": 22,
+      "site_unverified_rows": [],
+      "excluded_rows": {
+        "identity_or_conditional_opponent_unresolved": 2,
+        "both_teams_verified_site_unknown": 11,
+        "unverified_local_date": 1
+      },
+      "site_rows_correlated_by_exact_presto_uid": 11,
+      "candidate_urls_tried": 1
     },
     {
       "owner_org_id": 326,
@@ -8175,30 +7757,6 @@
       ]
     },
     {
-      "date": "2027-01-02",
-      "members": [
-        46,
-        987
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://heartlandconf.org/schedule.aspx?schedule=4398",
-        "https://www.bwyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
-      "date": "2027-01-09",
-      "members": [
-        987,
-        28749
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://heartlandconf.org/schedule.aspx?schedule=4398",
-        "https://www.transysports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
       "date": "2027-01-10",
       "members": [
         139,
@@ -8223,30 +7781,6 @@
       ]
     },
     {
-      "date": "2027-01-13",
-      "members": [
-        987,
-        1192
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://heartlandconf.org/schedule.aspx?schedule=4398",
-        "https://www.muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
-    },
-    {
-      "date": "2027-01-14",
-      "members": [
-        1203,
-        1355
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://ascsports.org/schedule.aspx?schedule=6196",
-        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
-    },
-    {
       "date": "2027-01-16",
       "members": [
         1062,
@@ -8257,95 +7791,11 @@
         "https://ascsports.org/schedule.aspx?schedule=6196",
         "https://www.goetbutigers.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ]
-    },
-    {
-      "date": "2027-01-23",
-      "members": [
-        452,
-        517
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://oac.org/schedule.aspx?schedule=2382"
-      ]
-    },
-    {
-      "date": "2027-01-30",
-      "members": [
-        1355,
-        2741
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://ascsports.org/schedule.aspx?schedule=6196",
-        "https://www.hpusports.com/sports/mens-basketball/schedule?grid=true"
-      ]
-    },
-    {
-      "date": "2027-02-06",
-      "members": [
-        987,
-        2694
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://heartlandconf.org/schedule.aspx?schedule=4398"
-      ]
-    },
-    {
-      "date": "2027-02-11",
-      "members": [
-        271,
-        1355
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://ascsports.org/schedule.aspx?schedule=6196",
-        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true"
-      ]
-    },
-    {
-      "date": "2027-02-13",
-      "members": [
-        1355,
-        8530
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://ascsports.org/schedule.aspx?schedule=6196",
-        "https://www.mcmurrysports.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
-    },
-    {
-      "date": "2027-02-17",
-      "members": [
-        987,
-        1115
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://athletics.hanover.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://heartlandconf.org/schedule.aspx?schedule=4398"
-      ]
-    },
-    {
-      "date": "2027-02-20",
-      "members": [
-        987,
-        30171
-      ],
-      "problem": "home/away or neutral-site source disagreement",
-      "source_urls": [
-        "https://heartlandconf.org/schedule.aspx?schedule=4398",
-        "https://www.bereaathletics.com/sports/mens-basketball/schedule?grid=true"
-      ]
     }
   ],
-  "fixture_count": 4524,
-  "reciprocal_fixtures": 2715,
-  "unresolved_opponent_fixture_count": 1680,
+  "fixture_count": 4543,
+  "reciprocal_fixtures": 2757,
+  "unresolved_opponent_fixture_count": 1679,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-men-2026-11-06-18-other-7e7a67cf3608",
@@ -10191,21 +9641,6 @@
       "source_url": "https://www.centenarycyclones.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "7PM",
       "venue_location": "Hackettstown, N.J. / John M. Reeves Student Recreation Center"
-    },
-    {
-      "id": "d3-men-2026-11-11-18422-other-f90059cb75da",
-      "date": "2026-11-11",
-      "source_owner_org_id": 18422,
-      "external_opponent_label": "Bridgewater St.",
-      "placement": "away",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://www.rivierathletics.com/sports/mens-basketball/schedule?grid=true",
-      "tipoff_as_posted": "5:30 PM",
-      "venue_location": "Bridgewater, Mass. / Adrian Tinsley Center"
     },
     {
       "id": "d3-men-2026-11-11-22626-other-96696f870d2b",
@@ -36336,21 +35771,24 @@
       "home_org_id": 324,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        152
+        152,
+        324
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "1:00 PM",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "1:00 PM ET",
       "venue": "",
-      "venue_location": "Lyndonville, VT.",
+      "venue_location": "George W. Stannard Gymnasium, Lyndonville, VT",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "W, 103-70",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -38916,13 +38354,15 @@
       "status": "scheduled",
       "source_url": "https://www.mountieathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.mountieathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        325,
         30036
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "Athletic, Convocation, and Wellness Center",
       "venue_location": "Cresson, Pa.",
@@ -39836,6 +39276,31 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2026-11-11-76-18422",
+      "date": "2026-11-11",
+      "away_org_id": 18422,
+      "home_org_id": 76,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        76
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "5:30 PM ET",
+      "venue": "",
+      "venue_location": "",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-men-2026-11-11-79-1340",
       "date": "2026-11-11",
       "away_org_id": 79,
@@ -40426,13 +39891,16 @@
       "status": "scheduled",
       "source_url": "https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true"
+        "https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         1099
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 p.m.",
       "venue": "",
       "venue_location": "Fitchburg, Mass.",
@@ -42200,13 +41668,16 @@
       "status": "scheduled",
       "source_url": "https://www.hussoneagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.hussoneagles.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        238,
         1133
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "7:30 p.m.",
       "venue": "",
       "venue_location": "Worcester, MA",
@@ -49302,14 +48773,15 @@
       "status": "scheduled",
       "source_url": "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         685
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "",
@@ -52160,14 +51632,14 @@
       "status": "scheduled",
       "source_url": "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         190,
         325
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "4:00 PM",
       "venue": "",
@@ -52375,6 +51847,31 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "Keene State Invitational presented by the Elm City Hotel",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2026-11-21-238-532",
+      "date": "2026-11-21",
+      "away_org_id": 532,
+      "home_org_id": 238,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        238
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "2:00 PM ET",
+      "venue": "",
+      "venue_location": "",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -54970,6 +54467,31 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2026-11-22-227-8687",
+      "date": "2026-11-22",
+      "away_org_id": 227,
+      "home_org_id": 8687,
+      "neutral": true,
+      "status": "scheduled",
+      "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        227
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "1:00 PM ET",
+      "venue": "",
+      "venue_location": "",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": true
+    },
+    {
       "id": "d3-men-2026-11-22-269-652",
       "date": "2026-11-22",
       "away_org_id": 652,
@@ -57092,13 +56614,16 @@
       "status": "scheduled",
       "source_url": "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
-        245
+        245,
+        325
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "4:00 PM",
       "venue": "",
       "venue_location": "Huntingdon, PA",
@@ -58660,6 +58185,31 @@
       "tipoff_as_posted": "7 PM",
       "venue": "Luce Center Gym",
       "venue_location": "Wilmore, Ky.",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2026-11-25-125-426",
+      "date": "2026-11-25",
+      "away_org_id": 426,
+      "home_org_id": 125,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        125
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "3:00 PM ET",
+      "venue": "",
+      "venue_location": "",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -61922,14 +61472,14 @@
       "status": "scheduled",
       "source_url": "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         124,
         325
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "Franny Murray Court",
@@ -65366,6 +64916,31 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2026-12-05-125-30197",
+      "date": "2026-12-05",
+      "away_org_id": 30197,
+      "home_org_id": 125,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        125
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "5:00 PM ET",
+      "venue": "",
+      "venue_location": "",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-men-2026-12-05-139-30164",
       "date": "2026-12-05",
       "away_org_id": 30164,
@@ -68704,13 +68279,16 @@
       "status": "scheduled",
       "source_url": "https://www.nicholsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.nicholsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        76,
         484
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM",
       "venue": "Adrian Tinsley Center",
       "venue_location": "Bridgewater, Mass.",
@@ -69724,16 +69302,19 @@
       "home_org_id": 227,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://cnesports.org/schedule.aspx?schedule=4111",
+      "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://cnesports.org/schedule.aspx?schedule=4111"
+        "https://cnesports.org/schedule.aspx?schedule=4111",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         762
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "5:00 P.M.",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "5:00 PM ET",
       "venue": "",
       "venue_location": "",
       "network_as_posted": "",
@@ -70684,13 +70265,16 @@
       "status": "scheduled",
       "source_url": "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.colby-sawyerathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        152
+        152,
+        324
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "",
       "venue": "",
       "venue_location": "Johnson, VT",
@@ -70994,6 +70578,31 @@
       "tipoff_as_posted": "7:00 PM",
       "venue": "Horsburgh Gymnasium",
       "venue_location": "Cleveland, OH",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2026-12-11-125-8490",
+      "date": "2026-12-11",
+      "away_org_id": 8490,
+      "home_org_id": 125,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        125
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "8:30 PM ET",
+      "venue": "",
+      "venue_location": "",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -72198,13 +71807,16 @@
       "status": "scheduled",
       "source_url": "https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
-        214
+        214,
+        238
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "Noon",
       "venue": "Logan Gymnasium",
       "venue_location": "Framingham, Mass.",
@@ -72258,6 +71870,31 @@
       "tipoff_as_posted": "3 PM",
       "venue": "FERGUSON RECREATION CENTER",
       "venue_location": "Madison, N.J.",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2026-12-12-227-8486",
+      "date": "2026-12-12",
+      "away_org_id": 8486,
+      "home_org_id": 227,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        227
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "12:00 PM ET",
+      "venue": "",
+      "venue_location": "",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -72552,15 +72189,18 @@
       "home_org_id": 324,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical"
+        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        324,
         486
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "2:00 PM ET",
       "venue": "",
       "venue_location": "",
@@ -80262,13 +79902,16 @@
       "status": "scheduled",
       "source_url": "https://www.gomightymacs.com/sports/mbball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://www.gomightymacs.com/sports/mbball/schedule?grid=true"
+        "https://www.gomightymacs.com/sports/mbball/schedule?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
-        303
+        303,
+        325
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "",
       "venue_location": "Huntingdon, Pa.",
@@ -83020,13 +82663,16 @@
       "status": "scheduled",
       "source_url": "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        125,
         1400
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "6 pm",
       "venue": "",
       "venue_location": "Shreveport, LA",
@@ -83232,6 +82878,34 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-01-02-46-987",
+      "date": "2027-01-02",
+      "away_org_id": 987,
+      "home_org_id": 46,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Ursprung Gymnasium",
+      "venue_location": "Berea, OH",
+      "tipoff_as_posted": "1:00 PM ET",
+      "source_url": "https://bwyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://bwyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://bwyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ]
     },
     {
       "id": "d3-men-2027-01-02-60-118",
@@ -83444,13 +83118,16 @@
       "status": "scheduled",
       "source_url": "https://athletics.concordia.edu/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
-        "https://athletics.concordia.edu/sports/mens-basketball/schedule?grid=true"
+        "https://athletics.concordia.edu/sports/mens-basketball/schedule?grid=true",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        125,
         24400
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "6 PM",
       "venue": "",
       "venue_location": "Shreveport, LA",
@@ -84124,13 +83801,15 @@
       "status": "scheduled",
       "source_url": "https://www.alfredstateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://www.alfredstateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.alfredstateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        325,
         30170
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "3 pm",
       "venue": "Orvis Gym",
       "venue_location": "Alfred, NY",
@@ -87280,13 +86959,16 @@
       "status": "scheduled",
       "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        76,
         227
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "Bridgewater, MA",
@@ -88324,14 +88006,15 @@
       "status": "scheduled",
       "source_url": "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         784
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 p.m.",
       "venue": "",
@@ -92008,13 +91691,16 @@
       "status": "scheduled",
       "source_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
-        227
+        227,
+        238
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "Fitchburg, MA",
@@ -92486,19 +92172,20 @@
       "home_org_id": 1467,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+      "source_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         1467
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "2:00 PM ET",
       "venue": "",
-      "venue_location": "",
+      "venue_location": "Decker Sports & Recreation Center",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -94103,6 +93790,34 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-01-09-987-28749",
+      "date": "2027-01-09",
+      "away_org_id": 987,
+      "home_org_id": 28749,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Clive M. Beck Center",
+      "venue_location": "Lexington, KY",
+      "tipoff_as_posted": "4:00 PM ET",
+      "source_url": "https://www.transysports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://www.transysports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://www.transysports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ]
     },
     {
       "id": "d3-men-2027-01-09-1036-8911",
@@ -96575,14 +96290,14 @@
       "status": "scheduled",
       "source_url": "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         211,
         325
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "Thompson Gymnasium",
@@ -96653,13 +96368,16 @@
       "status": "scheduled",
       "source_url": "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         809
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 PM ET",
       "venue": "",
       "venue_location": "Recreation Center, Fitchburg, MA",
@@ -96675,15 +96393,18 @@
       "home_org_id": 238,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        238,
         621
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "",
@@ -98212,6 +97933,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-01-13-987-1192",
+      "date": "2027-01-13",
+      "away_org_id": 987,
+      "home_org_id": 1192,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Stauffer-Wolfe Arena",
+      "venue_location": "North Manchester, IN",
+      "tipoff_as_posted": "7:00 PM ET",
+      "source_url": "https://muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ]
+    },
+    {
       "id": "d3-men-2027-01-13-1066-20220",
       "date": "2027-01-13",
       "away_org_id": 20220,
@@ -98790,6 +98539,34 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-01-14-1203-1355",
+      "date": "2027-01-14",
+      "away_org_id": 1355,
+      "home_org_id": 1203,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Mayborn Campus Center",
+      "venue_location": "Belton, TX",
+      "tipoff_as_posted": "8:30 PM ET",
+      "source_url": "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ]
     },
     {
       "id": "d3-men-2027-01-14-22989-23260",
@@ -100584,13 +100361,16 @@
       "status": "scheduled",
       "source_url": "https://www.hendrixwarriors.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.hendrixwarriors.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        125,
         1124
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "",
       "venue_location": "Shreveport, La.",
@@ -101670,17 +101450,19 @@
       "home_org_id": 325,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+      "source_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         443
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM ET",
       "venue": "",
       "venue_location": "",
       "network_as_posted": "",
@@ -106041,15 +105823,18 @@
       "home_org_id": 238,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical"
+        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        238,
         486
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "",
@@ -106474,13 +106259,14 @@
       "source_url": "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         373
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "",
@@ -109305,15 +109091,18 @@
       "home_org_id": 76,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        76,
         238
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "",
@@ -109859,14 +109648,15 @@
       "status": "scheduled",
       "source_url": "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         190,
         325
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "4:00 PM",
       "venue": "",
@@ -110111,13 +109901,16 @@
       "status": "scheduled",
       "source_url": "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical"
+        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         486
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "Fitchburg, MA",
@@ -111139,6 +110932,34 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-01-23-452-517",
+      "date": "2027-01-23",
+      "away_org_id": 517,
+      "home_org_id": 452,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Timken Gymnasium",
+      "venue_location": "Alliance, OH",
+      "tipoff_as_posted": "3:00 PM ET",
+      "source_url": "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://oac.org/schedule.aspx?schedule=2382"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://oac.org/schedule.aspx?schedule=2382"
+      ]
     },
     {
       "id": "d3-men-2027-01-23-467-532",
@@ -115157,14 +114978,14 @@
       "status": "scheduled",
       "source_url": "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         685
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "Orlando W. Houts Gymnasium",
@@ -118179,13 +118000,16 @@
       "status": "scheduled",
       "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical"
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
-        76
+        76,
+        227
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "Fitchburg, MA",
@@ -118963,15 +118787,18 @@
       "home_org_id": 238,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        238,
         777
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "",
@@ -119493,13 +119320,16 @@
       "status": "scheduled",
       "source_url": "https://www.hussoneagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.hussoneagles.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        324,
         1133
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "3 p.m.",
       "venue": "",
       "venue_location": "Johnson, Vt.",
@@ -119518,13 +119348,14 @@
       "source_url": "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         633
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "4:00 PM",
       "venue": "",
@@ -121283,6 +121114,34 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-01-30-1355-2741",
+      "date": "2027-01-30",
+      "away_org_id": 1355,
+      "home_org_id": 2741,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Brownwood Coliseum",
+      "venue_location": "Brownwood, TX",
+      "tipoff_as_posted": "4:00 PM ET",
+      "source_url": "https://hpusports.com/sports/mens-basketball/schedule?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://hpusports.com/sports/mens-basketball/schedule?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://hpusports.com/sports/mens-basketball/schedule?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ]
     },
     {
       "id": "d3-men-2027-01-30-1400-8490",
@@ -123141,15 +123000,18 @@
       "home_org_id": 76,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        76,
         621
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "",
@@ -123293,14 +123155,15 @@
       "status": "scheduled",
       "source_url": "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-        "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         124,
         325
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7:00 PM",
       "venue": "Memorial Gymnasium",
@@ -123773,13 +123636,16 @@
       "status": "scheduled",
       "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         238
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 PM ET",
       "venue": "",
       "venue_location": "Fitchburg, MA",
@@ -126003,13 +125869,16 @@
       "status": "scheduled",
       "source_url": "https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
+        125,
         1044
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "7:30PM",
       "venue": "",
       "venue_location": "Shreveport, LA",
@@ -127308,15 +127177,18 @@
       "home_org_id": 125,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical"
+        "https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        125,
         953
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "8:00 PM ET",
       "venue": "",
       "venue_location": "",
@@ -128423,15 +128295,39 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-02-06-324-24317",
+      "date": "2027-02-06",
+      "away_org_id": 24317,
+      "home_org_id": 324,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
+      "official_schedule_sources": [
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "verified_by_org_ids": [
+        324
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "3:00 PM ET",
+      "venue": "",
+      "venue_location": "",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-men-2027-02-06-325-784",
       "date": "2027-02-06",
       "away_org_id": 325,
       "home_org_id": 784,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://gowilkesu.com/sports/mens-basketball/schedule",
+      "source_url": "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://gowilkesu.com/sports/mens-basketball/schedule",
         "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
         "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
@@ -128441,9 +128337,9 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "4:00 PM ET",
-      "venue": "Marts Center",
-      "venue_location": "Wilkes-Barre, PA",
+      "tipoff_as_posted": "4:00 p.m.",
+      "venue": "",
+      "venue_location": "/ Marts Center",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -130022,6 +129918,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-02-06-987-2694",
+      "date": "2027-02-06",
+      "away_org_id": 987,
+      "home_org_id": 2694,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Spurlock Center",
+      "venue_location": "Franklin, IN",
+      "tipoff_as_posted": "4:00 PM ET",
+      "source_url": "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ]
+    },
+    {
       "id": "d3-men-2027-02-06-1044-8490",
       "date": "2027-02-06",
       "away_org_id": 1044,
@@ -131112,13 +131036,16 @@
       "status": "scheduled",
       "source_url": "https://athletics.middlebury.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://athletics.middlebury.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+        "https://athletics.middlebury.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        324,
         420
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "6:00 PM",
       "venue": "",
       "venue_location": "Johnson, VT",
@@ -131740,15 +131667,18 @@
       "home_org_id": 76,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical"
+        "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        76,
         486
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "",
@@ -132330,9 +132260,8 @@
       "home_org_id": 325,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://etownbluejays.com/sports/mens-basketball/schedule",
+      "source_url": "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://etownbluejays.com/sports/mens-basketball/schedule",
         "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
         "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
         "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
@@ -132343,9 +132272,9 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "7:00 PM ET",
+      "tipoff_as_posted": "7 p.m.",
       "venue": "",
-      "venue_location": "Huntingdon, PA",
+      "venue_location": "Huntingdon, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -132412,13 +132341,16 @@
       "status": "scheduled",
       "source_url": "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         621
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:00 PM ET",
       "venue": "",
       "venue_location": "Fitchburg, MA",
@@ -132436,13 +132368,16 @@
       "status": "scheduled",
       "source_url": "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        238,
         809
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "Richard Logan Gymnasium, Framingham, MA",
@@ -134277,6 +134212,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-02-11-271-1355",
+      "date": "2027-02-11",
+      "away_org_id": 1355,
+      "home_org_id": 271,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Mabee Complex",
+      "venue_location": "Abilene, TX",
+      "tipoff_as_posted": "8:30 PM ET",
+      "source_url": "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ]
+    },
+    {
       "id": "d3-men-2027-02-11-2741-8530",
       "date": "2027-02-11",
       "away_org_id": 2741,
@@ -135741,15 +135704,18 @@
       "home_org_id": 76,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        76,
         777
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "",
@@ -137171,17 +137137,19 @@
       "home_org_id": 325,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+      "source_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         1467
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM ET",
       "venue": "",
       "venue_location": "",
       "network_as_posted": "",
@@ -138992,6 +138960,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-02-13-1355-8530",
+      "date": "2027-02-13",
+      "away_org_id": 1355,
+      "home_org_id": 8530,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Kimbrell Arena",
+      "venue_location": "Abilene, TX",
+      "tipoff_as_posted": "4:00 PM ET",
+      "source_url": "https://mcmurrysports.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://mcmurrysports.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://mcmurrysports.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://ascsports.org/schedule.aspx?schedule=6196"
+      ]
+    },
+    {
       "id": "d3-men-2027-02-13-1434-10972",
       "date": "2027-02-13",
       "away_org_id": 1434,
@@ -140690,15 +140686,18 @@
       "home_org_id": 238,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
+      "source_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical"
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
-        76
+        76,
+        238
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM ET",
       "venue": "",
       "venue_location": "",
@@ -141595,13 +141594,13 @@
       "source_url": "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         373
       ],
-      "source_kind": "official_conference_and_school",
+      "source_kind": "official_school",
       "source_verification": "reciprocal",
       "tipoff_as_posted": "7 p.m.",
       "venue": "Lamade Gym",
@@ -142718,6 +142717,34 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-men-2027-02-17-987-1115",
+      "date": "2027-02-17",
+      "away_org_id": 987,
+      "home_org_id": 1115,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Collier Arena",
+      "venue_location": "Hanover, IN",
+      "tipoff_as_posted": "7:00 PM ET",
+      "source_url": "https://athletics.hanover.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://athletics.hanover.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://athletics.hanover.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ]
     },
     {
       "id": "d3-men-2027-02-17-1036-1196",
@@ -144062,13 +144089,16 @@
       "status": "scheduled",
       "source_url": "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        76,
         809
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "Adrian Tinsley Center, Bridgewater, MA",
@@ -144826,13 +144856,16 @@
       "status": "scheduled",
       "source_url": "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
+        227,
         777
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "12:00 PM ET",
       "venue": "",
       "venue_location": "Fitchburg, MA",
@@ -145254,13 +145287,16 @@
       "status": "scheduled",
       "source_url": "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true",
       "official_schedule_sources": [
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=1",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
         "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true"
       ],
       "verified_by_org_ids": [
+        324,
         30065
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "3:00 PM",
       "venue": "",
       "venue_location": "Johnson, VT",
@@ -145276,19 +145312,20 @@
       "home_org_id": 443,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+      "source_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
       "official_schedule_sources": [
-        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf"
+        "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+        "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
       ],
       "verified_by_org_ids": [
         325,
         443
       ],
-      "source_kind": "official_conference",
-      "source_verification": "single_official_conference",
-      "tipoff_as_posted": "",
+      "source_kind": "official_conference_and_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM ET",
       "venue": "",
-      "venue_location": "",
+      "venue_location": "Johnston Hall",
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
@@ -146687,6 +146724,34 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-men-2027-02-20-987-30171",
+      "date": "2027-02-20",
+      "away_org_id": 987,
+      "home_org_id": 30171,
+      "status": "scheduled",
+      "neutral": false,
+      "venue": "Roland Wierwille Court",
+      "venue_location": "Berea, KY",
+      "tipoff_as_posted": "3:00 PM ET",
+      "source_url": "https://bereaathletics.com/sports/mens-basketball/schedule?grid=true",
+      "source_kind": "official_school",
+      "source_verification": "reviewed_exact_site",
+      "official_schedule_sources": [
+        "https://bereaathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ],
+      "verified_by_org_ids": [],
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false,
+      "reviewed_site_game_id": null,
+      "reviewed_site_sources": [
+        "https://bereaathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://heartlandconf.org/schedule.aspx?schedule=4398"
+      ]
+    },
+    {
       "id": "d3-men-2027-02-20-1044-1400",
       "date": "2027-02-20",
       "away_org_id": 1044,
@@ -147645,5 +147710,5 @@
       "neutral_home_designation_unconfirmed": false
     }
   ],
-  "reviewed_sites_version": "362f26b80bcb7d37"
+  "reviewed_sites_version": "729082f7a1fa113e"
 }
