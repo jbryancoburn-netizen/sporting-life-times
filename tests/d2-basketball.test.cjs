@@ -507,3 +507,24 @@ test('DII RETRO cards use the verified conference badge and responsive game trac
   assert.match(fs.readFileSync(page,'utf8'),/d2-retro-ranking-card\.css\?v=clear-game-slips/);
  }
 });
+
+test('proved tip correction controls whether the archived pregame pick is still shown',()=>{
+const vm=require('node:vm'), source=fs.readFileSync('d2-basketball.js','utf8');
+const clock=source.slice(source.indexOf('const tipMinute='),source.indexOf('const chronological='));
+const pickLogic=source.slice(source.indexOf('const easternTipDate='),source.indexOf('function mensPickLine('));
+const at='2026-12-10T22:00:00Z';
+const display=(asOf,g)=>vm.runInNewContext(clock+pickLogic+'; mensPick(game,{name:"Albany State"},{name:"Savannah State"});',
+ {game:g,gender:'men',Date:class extends Date {static now(){return Date.parse(asOf);}}});
+const g={status:'scheduled',away:'albany-state',home:'savannah-state',date:'2026-12-10',neutral:false,elo_eligible:true,
+ start_time:'7:30 PM ET',tipoff_corrected_from:'7:30 AM ET',tipoff_source_urls:['https://ssuathletics.com','https://asugoldenrams.com'],
+ retro_mens_pick:{away:'albany-state',home:'savannah-state',neutral:false,tipoff:'2026-12-10T12:30:00+00:00',
+ home_win_pct:55.8,home_margin:2.5,model:'d2-men-retro-v1',captured_at:'2026-12-10T00:51:55.291119+00:00'}};
+const original=JSON.stringify(g.retro_mens_pick);
+assert.equal(display(at,g).homePct,55.8);
+assert.equal(display('2026-12-11T00:30:00Z',g),null);
+assert.equal(display(at,{...g,tipoff_source_urls:[g.tipoff_source_urls[0]]}),null);
+assert.equal(display(at,{...g,date:'2026-12-11'}),null);
+assert.equal(display(at,{...g,tipoff_corrected_from:'7:31 AM ET'}),null);
+assert.equal(display(at,{...g,status:'final'}).homePct,55.8);
+assert.equal(JSON.stringify(g.retro_mens_pick),original);
+});
