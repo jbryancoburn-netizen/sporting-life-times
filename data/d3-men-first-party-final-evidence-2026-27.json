@@ -2,7 +2,7 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "observations": [
     {
       "date": "2026-11-06",
@@ -25829,6 +25829,43 @@
     {
       "gender": "men",
       "date": "2026-11-07",
+      "away_org_id": 530,
+      "home_org_id": 122,
+      "away_score": 85,
+      "home_score": 84,
+      "neutral": false,
+      "venue": "Horsburgh Gymnasium (Veale Center)",
+      "venue_location": "Cleveland, OH",
+      "source_type": "official_box_score",
+      "source_url": "https://athletics.case.edu/sports/mens-basketball/stats/2026-27/oswego-state/boxscore/9914",
+      "corroborating_urls": [
+        "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://oswegolakers.com/sports/mens-basketball/stats/2026-27/case-western-reserve-university/boxscore/23530"
+      ],
+      "review_note": "Exact existing NCAA scorecard; Case Western was home at its own court during the Bill Sudeck Tournament. Both official box scores agree on teams, overtime score, date and court.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "contest_aliases": [
+        {
+          "game_id": "men-6665020",
+          "away_id": "oswego-st",
+          "home_id": "case",
+          "away_org_id": 530,
+          "home_org_id": 122
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
+      "sources": [
+        "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.case.edu/sports/mens-basketball/stats/2026-27/oswego-state/boxscore/9914",
+        "https://oswegolakers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://oswegolakers.com/sports/mens-basketball/stats/2026-27/case-western-reserve-university/boxscore/23530"
+      ],
+      "independent_school_count": 2
+    },
+    {
+      "gender": "men",
+      "date": "2026-11-07",
       "away_org_id": 124,
       "home_org_id": 730,
       "away_score": 75,
@@ -30513,6 +30550,51 @@
       "sources": [
         "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "independent_school_count": 2
+    },
+    {
+      "gender": "men",
+      "date": "2026-11-14",
+      "away_org_id": 123,
+      "home_org_id": 2758,
+      "away_score": 105,
+      "home_score": 96,
+      "neutral": true,
+      "venue": "Andrews Hall",
+      "venue_location": "Northfield, VT",
+      "source_type": "official_box_score",
+      "source_url": "https://athletics.thomas.edu/sports/mens-basketball/stats/2026-2027/vermont-state-university-castleton/boxscore/9283",
+      "corroborating_urls": [
+        "https://castletonsports.com/news/2026/11/14/mens-basketball-mens-basketball-opens-season-with-105-96-win-over-thomas-me.aspx",
+        "https://nacathletics.com/stats.aspx?path=mbball&year=2026"
+      ],
+      "review_note": "Exact existing NCAA scorecard; Norwich hosted both Thomas and Vermont State Castleton at its Cadet Classic. The schools agree on their assigned scores. Administrative home designation does not give Castleton home court.",
+      "verified_at": "2026-12-10",
+      "exact_existing_ncaa_game_only": true,
+      "contest_aliases": [
+        {
+          "game_id": "men-6672118",
+          "away_id": "thomas-me",
+          "home_id": "castleton",
+          "away_org_id": 2758,
+          "home_org_id": 123
+        },
+        {
+          "game_id": "men-6672118",
+          "away_id": "castleton",
+          "home_id": "thomas-me",
+          "away_org_id": 123,
+          "home_org_id": 2758
+        }
+      ],
+      "resolution": "reviewed official box score or conference result",
+      "sources": [
+        "https://athletics.thomas.edu/sports/mens-basketball/stats/2026-2027/vermont-state-university-castleton/boxscore/9283",
+        "https://castletonsports.com/news/2026/11/14/mens-basketball-mens-basketball-opens-season-with-105-96-win-over-thomas-me.aspx",
+        "https://nacathletics.com/stats.aspx?path=mbball&year=2026",
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
       ],
       "independent_school_count": 2
     },
@@ -46449,76 +46531,7 @@
       "independent_school_count": 1
     }
   ],
-  "conflicts": [
-    {
-      "key": [
-        "2026-11-07",
-        122,
-        530
-      ],
-      "evidence": [
-        {
-          "date": "2026-11-07",
-          "away_org_id": 530,
-          "home_org_id": 122,
-          "away_score": 85,
-          "home_score": 84,
-          "neutral": false,
-          "venue": "Horsburgh Gymnasium",
-          "venue_location": "Cleveland, OH",
-          "source_url": "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "owner_org_id": 122
-        },
-        {
-          "date": "2026-11-07",
-          "away_org_id": 122,
-          "home_org_id": 530,
-          "away_score": 84,
-          "home_score": 85,
-          "neutral": true,
-          "venue": "Horsburgh Gymnasium",
-          "venue_location": "Cleveland, OH",
-          "source_url": "https://oswegolakers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "owner_org_id": 530
-        }
-      ],
-      "reason": "site evidence insufficient or contradictory"
-    },
-    {
-      "key": [
-        "2026-11-14",
-        123,
-        2758
-      ],
-      "evidence": [
-        {
-          "date": "2026-11-14",
-          "away_org_id": 123,
-          "home_org_id": 2758,
-          "away_score": 105,
-          "home_score": 96,
-          "neutral": true,
-          "venue": "",
-          "venue_location": "Northfield, VT",
-          "source_url": "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "owner_org_id": 123
-        },
-        {
-          "date": "2026-11-14",
-          "away_org_id": 2758,
-          "home_org_id": 123,
-          "away_score": 96,
-          "home_score": 105,
-          "neutral": false,
-          "venue": "Norwich University",
-          "venue_location": "Northfield, VT",
-          "source_url": "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "owner_org_id": 2758
-        }
-      ],
-      "reason": "site evidence insufficient or contradictory"
-    }
-  ],
+  "conflicts": [],
   "program_audit": [
     {
       "org_id": 4,
@@ -47073,7 +47086,7 @@
     {
       "org_id": 325,
       "new_results": 0,
-      "error": "No independently verified university grid"
+      "error": "No 2026\u201327 season in the actual page title/heading"
     },
     {
       "org_id": 326,
