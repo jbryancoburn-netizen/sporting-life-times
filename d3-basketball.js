@@ -47,7 +47,7 @@ function loadRadioEntries(){
   .then(data=>data?.season==='2026-27'&&Array.isArray(data.entries)?data.entries:[]).catch(()=>{radioEntries=null;return [];});
 }
 
-const source=g=>/^https:\/\//.test(g.source_url||'')?'<a href="'+esc(g.source_url)+'" target="_blank" rel="noopener noreferrer">'+(g.schedule_only?(g.source_kind==='official_conference'?'OFFICIAL CONFERENCE SCHEDULE ↗':g.source_kind==='official_conference_and_school'?'UNIVERSITY / CONFERENCE SOURCE ↗':'OFFICIAL UNIVERSITY SCHEDULE ↗'):g.result_resolution==='reviewed official box score or conference result'?'OFFICIAL GAME RESULT ↗':'NCAA SCOREBOARD SOURCE ↗')+'</a>':'Source link unavailable';
+const source=g=>/^https:\/\//.test(g.source_url||'')?'<a href="'+esc(g.source_url)+'" target="_blank" rel="noopener noreferrer">'+(g.schedule_only?(g.source_kind==='official_conference'?'OFFICIAL CONFERENCE SCHEDULE ↗':g.source_kind==='official_conference_and_school'?'UNIVERSITY / CONFERENCE SOURCE ↗':'OFFICIAL UNIVERSITY SCHEDULE ↗'):g.result_resolution==='reviewed official box score or conference result'||g.reviewed_school_fixture_final?'OFFICIAL GAME RESULT ↗':'NCAA SCOREBOARD SOURCE ↗')+'</a>':'Source link unavailable';
 // Reuse the verified NCAA schools index, keyed by the NCAA organization ID.
 // Never derive a logo slug from a school name or substitute another team's mark.
 async function loadLogoOverlay(){
@@ -131,6 +131,7 @@ const reviewedExternalFinal=g=>g.status==='final'&&g.elo_eligible===false&&
  g.result_resolution==='reviewed official result against outside-DIII opponent'?g.reviewed_external_result:null;
 const row=(t,i)=>'<div class="board-row"><span>'+esc(i==null?'':i+1)+'</span>'+emblem(t)+'<a class="school-link" href="'+teamLink(t)+'">'+esc(t.name)+'</a><span>'+esc(t.w||0)+'–'+esc(t.l||0)+'</span><span>'+pct(t)+'%</span><span class="elo">'+(state.certified?Math.round(t.elo||1500):'—')+'</span></div>';
 function card(g){
+ const schoolResult=g.status==='final'&&g.elo_eligible===false?g.reviewed_school_fixture_final:null;
  const unresolved=Boolean(g.home_away_unresolved),reviewing=isCompletedScoreReview(g),replay=reviewedReplay(g),
   reviewedExternal=reviewedExternalFinal(g),postponed=g.status==='postponed'?g.reviewed_postponement:null;
  const a=g.away_external_label?outsideOpponent(g.away_external_label):team(g.away);
@@ -156,6 +157,7 @@ function card(g){
   postponed?'The original game was postponed. No score is counted for this date.'+
     (postponed.rescheduled_date?' Official replacement date: '+postponed.rescheduled_date+'.':''):
   final&&g.reviewed_schedule_duplicate?.exhibition===true?'Exhibition. Shown for reference; excluded from DIII RETRO and conference standings.':
+  schoolResult?'Final verified by both schools. '+schoolResult.opponent_affiliation+' opponent; excluded from DIII RETRO and conference standings.':
   reviewedExternal?'Final verified from official results. Opponent is outside NCAA DIII; this game is excluded from DIII RETRO and conference standings.':
   g.schedule_only?'No final result reported':
   g.elo_eligible?'NCAA-verified DIII result':'Opponent eligibility unverified; excluded from Elo';
@@ -192,6 +194,8 @@ function card(g){
   '<p class="ledger26-detail-note">'+esc(eligibility)+'</p>'+
   (g.venue_location?'<p class="ledger26-detail-note">Location: '+esc(g.venue_location)+'</p>':'')+
   gameRadioMarkup(g)+'<p>'+links+'</p><p>'+source(g)+(citations?' · '+citations:'')+
+  (radioEvidenceUrl(schoolResult?.opponent_source_url)?' · <a href="'+esc(schoolResult.opponent_source_url)+
+    '" target="_blank" rel="noopener noreferrer">OPPONENT’S OFFICIAL RESULT ↗</a>':'')+
   (postponementSources?' · '+postponementSources:'')+
   (radioEvidenceUrl(reviewedExternal?.source_url)?' · <a href="'+esc(reviewedExternal.source_url)+
   '" target="_blank" rel="noopener noreferrer">OFFICIAL GAME RESULT ↗</a>':'')+'</p>'+
@@ -367,8 +371,10 @@ function renderHome(d){
 }
 async function start(){
  try{
-  const [r,logoRepairs,currentRadio]=await Promise.all([fetch('data/d3-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
-    .then(response=>response.ok?response.json():null).catch(()=>null),loadRadioEntries()]);
+  const [r,logoRepairs,currentRadio,schoolEvidence]=await Promise.all([fetch('data/d3-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
+    .then(response=>response.ok?response.json():null).catch(()=>null),loadRadioEntries(),
+    fetch('data/d3-reviewed-school-fixture-finals-2026-27.json',{cache:'no-cache'})
+      .then(response=>response.ok?response.json():null).catch(()=>null)]);
   if(!r.ok)throw Error('DIII game publisher has not delivered a dataset.');
   const d=await r.json();
   state.radioEntries=currentRadio;
@@ -472,7 +478,9 @@ async function start(){
     return g.status==='final'&&!g.result_disputed&&!g.identity_review_required&&!g.site_review_required&&detail?.fixture?.id?
       [[detail.fixture.id,{gameKey,g,detail}]]:[];
   }));
-  let unresolvedOpponentGames=0;
+  const reviewedSchoolModule=window.SLTD3ReviewedSchoolFinals;
+  const reviewedSchool=reviewedSchoolModule?.index(schoolEvidence,gender);
+  let unresolvedOpponentGames=0,schoolResults=0;
   for(const f of fixtureData?.unresolved_opponent_fixtures||[]){
     const proof=reviewedDuplicateFixtures.get(f.id);
     if(proof&&['date','source_owner_org_id','placement','external_opponent_label','source_url'].every(k=>proof[k]===f[k]))continue;
@@ -500,7 +508,10 @@ async function start(){
       away_external_label:f.placement==='away'?null:other,
       home_external_label:f.placement==='away'?other:null,
       status:'scheduled',schedule_only:true,elo_eligible:false,start_time:''};
-    merged.set('unresolved|'+f.id,fixture);unresolvedOpponentGames++;
+    const recovery=reviewedSchoolModule?.match(f,school,d.games,reviewedSchool);
+    if(recovery){Object.assign(fixture,recovery,{opponent_d3_identity_unverified:false});schoolResults++;}
+    else unresolvedOpponentGames++;
+    merged.set('unresolved|'+f.id,fixture);
   }
   // Date/team matchup exists in two official schedules despite incompatible
   // site designations. Keep these conflicts out of the verified fixture
@@ -523,6 +534,7 @@ async function start(){
   }
   d.games=[...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
   d.coverage.unresolved_opponent_fixture_count=unresolvedOpponentGames;
+  d.coverage.reviewed_school_fixture_finals=schoolResults;
   d.coverage.official_fixture_count=added;
   d.coverage.official_fixture_overlaps=enhanced;
   d.coverage.school_calendars_verified=fixtureData?.verified_source_calendars??0;
