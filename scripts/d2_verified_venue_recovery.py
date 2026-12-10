@@ -206,6 +206,59 @@ def exact(game, row, gender):
                             and dated_schedule(secure_url(row.get("school_schedule_url")),gender))
         if not (dated_schedule(url, gender) or college_calendar):
             return None
+    elif kind == "reviewed_king_named_calendar":
+        womens = gender == "women"
+        king = "king-university" if womens else "king"
+        fixtures = ({
+            "2026-12-19": ("emmanuel-university-georgia", "2:00 PM ET"),
+            "2027-01-02": ("bluefield-state-university", "2:00 PM ET"),
+            "2027-01-16": ("erskine-college", "2:00 PM ET"),
+            "2027-02-06": ("barton-college", "2:00 PM ET"),
+            "2027-02-09": ("converse-university", "5:30 PM ET"),
+        } if womens else {
+            "2026-12-19": ("emmanuel", "4:00 PM ET"),
+            "2027-01-16": ("erskine", "4:00 PM ET"),
+        })
+        approved_sport = "womens-basketball" if womens else "mens-basketball-jv"
+        event = ("/event/king-university-womens-basketball-home-game" if womens else
+                 "/event/king-university-mens-basketball")
+        if (not url or url.hostname != "events.explorebristol.com" or url.path != event
+                or url.query or url.fragment or row.get("source_role") != "home"
+                or row.get("source_school") != king or row.get("date_as_posted") != game["date"]
+                or fixtures.get(game["date"]) != (game["away"], row.get("time_as_posted"))
+                or row.get("listed_site") != "King University, SCC"
+                or row.get("school_schedule_url") != f"https://kingtornado.com/sports/{approved_sport}/schedule/2026-27?grid=true"
+                or row.get("conference_fixture_url") != ("https://conferencecarolinas.com/schedule.aspx?schedule="
+                                                        + ("4681" if womens else "4667"))
+                or row.get("facility_verification_url") != "https://kingtornado.com/facilities/student-center-complex/9"
+                or arena != "Student Center Complex" or city != "Bristol, TN"):
+            return None
+    elif kind == "reviewed_single_site_tournament":
+        if gender != "men" or row.get("date_as_posted") != game["date"]:
+            return None
+        # Exact reviewed editions only. One participant calendar and the
+        # host's actual tournament/fixture evidence must both be retained.
+        case = (game["id"], game["date"], game["away"], game["home"], row.get("source_role"))
+        if case == ("6667838", "2026-12-19", "alaska-anchorage", "westmont", "home"):
+            if (row.get("tournament") != "46th Tom Byron Classic"
+                    or row.get("source_url") != "https://athletics.biola.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+                    or row.get("school_schedule_url") != "https://athletics.westmont.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+                    or row.get("organizer_url") != "https://westmont.ticketspice.com/copy-westmont-basketball-home-games"
+                    or row.get("second_participant_venue_url") != "https://alaskananooks.com/sports/mens-basketball/schedule"
+                    or row.get("facility_verification_url") != "https://athletics.westmont.edu/sports/2017/6/8/facilities.aspx"
+                    or arena != "Murchison Gymnasium" or city != "Santa Barbara, CA"):
+                return None
+        elif case == ("6675653", "2026-12-20", "clayton-state", "southern-wesleyan", "neutral"):
+            if (row.get("tournament") != "Ross Morkem Memorial / North Georgia Classic / Conference Crossover"
+                    or row.get("source_url") != "https://ungathletics.com/news/2026/9/3/mens-basketball-north-georgia-mens-basketball-unveils-2026-27-schedule.aspx"
+                    or row.get("school_schedule_url") != "https://claytonstatesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+                    or row.get("visitor_schedule_url") != "https://swuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+                    or row.get("organizer_url") != "https://ungathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+                    or row.get("facility_verification_url") != "https://ungathletics.com/facilities/?id=16"
+                    or arena != "Lynn Cottrell Arena at the UNG Convocation Center" or city != "Dahlonega, GA"):
+                return None
+        else:
+            return None
     elif kind == "official_dominican_doubleheader":
         expected = (("jefferson-thomas-jefferson", "dominican-ny") if gender=="men"
                     else ("thomas-jefferson-university", "dominican-university-new-york"))
@@ -354,6 +407,8 @@ def exact(game, row, gender):
             "official_dated_schedule": "Named venue on exact official school fixture",
             "official_utd_calendar_event": "Named venue on official UT Dallas varsity event calendar",
             "official_merced_doubleheader": "Named venue on dated UC Merced Athletics doubleheader ticket",
+            "reviewed_king_named_calendar": "Exact posted varsity event in the named King Student Center Complex",
+            "reviewed_single_site_tournament": "Official same-edition tournament fixtures and named venue",
             "official_dominican_doubleheader": "Named court on exact Dominican University varsity doubleheader",
             "official_winona_campus_event": "Named court on official Winona State varsity event calendar",
             "official_tampa_athletics_calendar": "Named court on dated University of Tampa Athletics event calendar",
