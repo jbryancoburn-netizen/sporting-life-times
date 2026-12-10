@@ -90,6 +90,57 @@ def exact(game, row, gender):
         return None
     url = secure_url(row.get("source_url"))
     kind = row.get("kind")
+    if kind == "official_upcoming_clasico_broadcast_card":
+        # The organizer's general schedule and one product slug were stale.
+        # Review the exact printed title card against NCAA/school date and participants.
+        approved = {'6664167': {'date': '2026-12-18',
+                     'away': 'ashland',
+                     'home': 'pr-bayamon',
+                     'venue': 'Coliseo Guillermo Angulo · Carolina, PR',
+                     'venue_city': 'Carolina, PR',
+                     'source_url': 'https://puertoricocollegesportstours.vhx.tv/products/ashland-men-vs-upr-bayamon',
+                     'organizer_product_title': 'Ashland Men vs UPR Bayamon - Puerto Rico College Sports Tours',
+                     'corroborating_source_url': 'https://vhx.imgix.net/puertoricocollegesportsto/assets/126533a9-fe07-4396-8bd3-c8d5750872f2.png?auto=format%2Ccompress&fit=crop&h=720&w=1280',
+                     'title_card_date': '2026-12-18',
+                     'title_card_away': 'ashland',
+                     'title_card_home': 'pr-bayamon',
+                     'title_card_venue_as_printed': 'Guillermo Angulo Stadium',
+                     'title_card_tip_as_printed': '1:00 PM AST',
+                     'title_card_season_as_printed': 2026,
+                     'title_card_sha256': '5f8468dbb55582cd4a48e7e8973519667918e277f638365301f9e3d5e963fd47',
+                     'school_schedule_url': 'https://goashlandeagles.com/sports/mens-basketball/schedule/2026-27?grid=true',
+                     'official_fixture_url': 'https://www.ncaa.com/game/6664167',
+                     'status_as_reviewed': 'scheduled',
+                     'source_role': 'neutral',
+                     'source_school': 'ashland',
+                     'date_as_posted': '2026-12-18'},
+         '6664166': {'date': '2026-12-19',
+                     'away': 'ashland',
+                     'home': 'pr-rio-piedras',
+                     'venue': 'Coliseo Roger Luis Mendoza · Caguas, PR',
+                     'venue_city': 'Caguas, PR',
+                     'source_url': 'https://puertoricocollegesportstours.vhx.tv/products/ashland-vs-upr-bayamon-men',
+                     'organizer_product_title': 'Ashland vs UPR Rio Piedras (Men) - Puerto Rico College Sports Tours',
+                     'corroborating_source_url': 'https://vhx.imgix.net/puertoricocollegesportsto/assets/377173a4-013b-4433-8f5f-2b1fdd9141bc.png?auto=format%2Ccompress&fit=crop&h=720&w=1280',
+                     'title_card_date': '2026-12-19',
+                     'title_card_away': 'ashland',
+                     'title_card_home': 'pr-rio-piedras',
+                     'title_card_venue_as_printed': 'Roger Mendoza Stadium',
+                     'title_card_tip_as_printed': '4:00 PM AST',
+                     'title_card_season_as_printed': 2026,
+                     'title_card_sha256': '3dc36c90d3b4d41430deae6362448ab1d91b986f3254ce38c09c2556ab83d398',
+                     'school_schedule_url': 'https://goashlandeagles.com/sports/mens-basketball/schedule/2026-27?grid=true',
+                     'official_fixture_url': 'https://www.ncaa.com/game/6664166',
+                     'status_as_reviewed': 'scheduled',
+                     'source_role': 'neutral',
+                     'source_school': 'ashland',
+                     'date_as_posted': '2026-12-19'}}
+        record = approved.get(game.get("id"))
+        if (gender != "men" or not record or game.get("status") not in {"scheduled","live","final"} or
+                game.get("neutral") is not True or game.get("source_url") != record["official_fixture_url"] or
+                any(row.get(k) != expected for k, expected in record.items())):
+            return None
+        return "Named court on exact official Clásico broadcast card"
     if kind == "official_final_clasico_broadcast_card":
         # Reviewed event-specific cards show the exact teams, date, and venue.
         # Their scheduled times must not overwrite the published game state.
