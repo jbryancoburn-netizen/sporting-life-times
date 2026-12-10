@@ -18,6 +18,10 @@ from zipfile import ZipFile
 CONGRESS = '119'
 GPO = 'https://www.govinfo.gov'
 LOC = 'https://www.congress.gov'
+DOWNLOAD_HOSTS = (
+    frozenset({'www.govinfo.gov', 'govinfo.gov'}),
+    frozenset({'www.archives.gov', 'archives.gov'}),
+)
 BULK = f'{GPO}/bulkdata/BILLSTATUS/{CONGRESS}'
 KINDS = dict(hr='house-bill', s='senate-bill', hjres='house-joint-resolution',
              sjres='senate-joint-resolution', hconres='house-concurrent-resolution',
@@ -184,10 +188,51 @@ def save(path, data):
     path.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 
 
+class DownloadError(subprocess.CalledProcessError):
+    """A source failed; keep the existing caller's independently verified fallback."""
+
+    def __init__(self, code, url, detail):
+        super().__init__(code, ['curl', url], stderr=detail)
+        self.url = url
+
+    def __str__(self):
+        return f'Official download failed for {self.url} (curl {self.returncode}): {self.stderr}'
+
+
 def download(url, target):
-    subprocess.run(['curl','-fLsS','--proto','=https','--proto-redir','=https','--retry','3',
-                    '--retry-delay','2','--max-time','100','--output',str(target),url],check=True)
-    return target
+    allowed = next((hosts for hosts in DOWNLOAD_HOSTS if safe_url(url, hosts)), None)
+    if allowed is None:
+        raise ValueError(f'Refusing non-official download URL: {url}')
+    # A GovInfo CDN HTTP/2 stream reset can interrupt a large status ZIP, and curl's
+    # default retry set does not retry every transfer failure. Use HTTP/1.1 and a
+    # bounded general retry budget for these idempotent, public source downloads.
+    # Do not permit curl to follow redirects: inspect the destination before requesting it.
+    with tempfile.TemporaryDirectory(dir=target.parent, prefix='.leg-source-') as temp:
+        partial = Path(temp) / 'response'
+        for _ in range(5):
+            partial.unlink(missing_ok=True)
+            result = subprocess.run(
+                ['curl', '-q', '--silent', '--show-error', '--http1.1', '--proto', '=https',
+                 '--retry', '3', '--retry-all-errors', '--retry-delay', '2', '--retry-max-time', '220',
+                 '--connect-timeout', '20', '--max-time', '120', '--output', str(partial),
+                 '--write-out', '%{http_code}\n%{redirect_url}', '--', url],
+                capture_output=True, text=True,
+            )
+            if result.returncode:
+                raise DownloadError(result.returncode, url, result.stderr.strip() or 'transfer did not complete')
+            status, _, redirect = result.stdout.partition('\n')
+            if status in {'301', '302', '303', '307', '308'}:
+                if not safe_url(redirect, allowed):
+                    raise ValueError(f'Refusing unverified redirect from official source: {url}')
+                url = redirect
+                continue
+            if status != '200':
+                raise DownloadError(22, url, f'HTTP {status or "unknown"}')
+            if not partial.is_file() or not partial.stat().st_size:
+                raise DownloadError(18, url, 'successful response had no data')
+            partial.replace(target)
+            return target
+    raise DownloadError(47, url, 'too many redirects within the official source domain')
 
 
 def get_sources(input_, snapshots=True):
@@ -400,7 +445,7 @@ def build(root, out, allow_partial=False):
                                byType=count_index,measures=len(items),sourceDates=source_dates,
                                currentFiles=len(announced),lawPublished=published,lawLinked=linked_published,
                                officialSummaryCount=sum(bool(b.get("summary")) for b in items.values()),
-                               majorMeasureCount=sum(r[4] for r in catalog),
+                               majorMeasureCount=sum(r[5] for r in catalog),
                                participantIds=len(members),publicationDisputes=seen_disputes,laws=laws))
     print(f'{len(items):,} bills & resolutions; {linked_published}/{published} published laws connected; {len(members)} member IDs; {len(announced)} per-item checks')
 
