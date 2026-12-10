@@ -64,6 +64,7 @@ try{
       heroWidth:hero?.width,newsWidth:news?.width,mainWidth:box('#nba-at-a-glance')?.width,
       slateRight:first?.right,slateLeft:first?.left,slateBottom:first?.bottom,formLeft:next?.left,formTop:next?.top,
       titleFont:getComputedStyle(document.querySelector('#nba-home-title')).fontFamily,
+      barColor:getComputedStyle(document.querySelector('.nba-shell')).backgroundColor,
       navPresent:!!document.querySelector('.nba-shell-nav[aria-label="NBA navigation"]'),
       pageTurner:!!document.querySelector('#nba-page-turner,.edition-page-turner')};
   });
@@ -74,6 +75,7 @@ try{
   if(!info.titleFont||/Georgia|Times New Roman|Schoolbook|Caslon/.test(info.titleFont))throw Error('NBA title still uses the retired newspaper font: '+info.titleFont);
   if(width<=768&&(!(info.formTop>info.slateBottom)||Math.abs(info.formLeft-info.slateLeft)>2))throw Error('Mobile form and slate should be stacked: '+JSON.stringify(info));
   if(width>=1280&&!(info.slateRight<info.formLeft))throw Error('Desktop form belongs to the right of the slate: '+JSON.stringify(info));
+  if(info.barColor!=='rgb(26, 38, 55)')throw Error('NBA navigation has lost its dark backdrop: '+info.barColor);
   if(info.pageTurner||!info.navPresent)throw Error('NBA must have permanent navigation with no page turner');
   const more=page.locator('.nba-shell summary');
   await more.focus();

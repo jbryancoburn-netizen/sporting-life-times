@@ -175,3 +175,32 @@ body.nba-modern {
 }
 .nba-shell-visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .nba-modern[data-nba-view="game"] .top h1{margin:.14rem 0;font-size:clamp(1.45rem,3vw,2.05rem)}
+
+/* A few old shared selectors outrank generic surfaces. Keep presentation scoped to this desk. */
+body.nba-modern header.nba-shell{background:#1a2637!important}
+body.nba-modern :is(.wrap,.sl-shell)>:is(.footer,footer){
+  border-top:1px solid var(--nba-rule)!important;font-family:var(--nba-font)!important;
+}
+body.nba-modern .wrap>.stamp{border-bottom:0!important}
+body.nba-modern #slt-nba-front-news{
+  background:var(--nba-surface);border:1px solid var(--nba-rule);border-radius:.62rem;
+  margin:.85rem 0;padding:.85rem;overflow-wrap:anywhere
+}
+body.nba-modern #slt-nba-front-news :is(.cbb-news-story.lead,.chronicle-secondary){
+  background:#f6f8fa;border:1px solid var(--nba-rule);border-radius:.5rem
+}
+body.nba-modern #slt-nba-front-news :is(.cbb-news-description,.chronicle-news-stamp,.chronicle-flag,.cbb-news-eyebrow,.chronicle-story-link){
+  font-family:var(--nba-font);font-style:normal
+}
+body.nba-modern .chronicle-desk-grid{border:0;gap:.65rem;background:transparent}
+body.nba-modern .chronicle-desk-grid>section:last-child{border:1px solid var(--nba-rule)}
+body.nba-modern.nba-newspaper :is(.panel-head,.nba-race-conference-head,.nba-player-section-head,.nba-retro-header){
+  border-block:0;border-bottom:1px solid var(--nba-rule)
+}
+body.nba-modern.nba-newspaper :is(.nba-race-key,.nba-race-conference,.nba-race-explainer,.nba-player-category,.nba-player-reference,.nba-player-notebook,.nba-retro-table,.nba-static-cover){
+  border:1px solid var(--nba-rule)!important;border-radius:.62rem;background:var(--nba-surface)
+}
+body.nba-modern.nba-newspaper .nba-retro-rank{border:0;outline:0;border-radius:.33rem}
+body.nba-modern.nba-newspaper :is(.nba-press-subtitle,.nba-press-footnote,.nba-race-numbers small,.nba-race-kicker,.nba-player-category .source){
+  font-family:var(--nba-font);font-style:normal
+}
