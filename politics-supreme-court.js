@@ -8,7 +8,8 @@
   const caseStudies = {
     '26-426': {key:'dvd', justiceLink:'politics-justices.html?issue=immigration',
       justiceLabel:'Compare historical immigration and deportation votes'},
-    '25-246': {key:'jouppi'}
+    '25-246': {key:'jouppi'},
+    '25-965': {key:'grand'}
   };
   const officialHosts = new Set(['www.supremecourt.gov', 'supremecourt.gov']);
   const mediumNames = {
@@ -251,7 +252,7 @@
   }
   function courtRecordURL(source) {
     const url=safeURL(source);
-    return url && ['www.supremecourt.gov','supremecourt.gov','www.govinfo.gov','www.loc.gov','tile.loc.gov','uscode.house.gov'].includes(new URL(url).hostname) ? url : null;
+    return url && ['www.supremecourt.gov','supremecourt.gov','www.govinfo.gov','www.loc.gov','tile.loc.gov','uscode.house.gov','www.opn.ca6.uscourts.gov','media.ca1.uscourts.gov'].includes(new URL(url).hostname) ? url : null;
   }
   function showPrecedents(box,source) {
     const groups=new Map();
@@ -316,9 +317,9 @@
     function draw(){
       list.replaceChildren();
       const entries=root.filter(x=>!filter.value||x.justice===filter.value);
+      const justice=readers.find(j=>j.name===filter.value);
       stats.textContent=entries.length===1?'1 verified reference':entries.length+' verified references';
       if(!entries.length) {
-        const justice=readers.find(j=>j.name===filter.value);
         const li=el('li',justice?.note||'No case reference was identified for this justice in the transcript.');
         const questions=el('div','','filing-links');
         for(const q of justice?.questionLinks??[]) {
@@ -355,8 +356,40 @@
         if(links.childElementCount)row.append(links);
         list.append(row);
       }
+      if(entries.length && justice?.questionLinks?.length){
+        const row=el('li');
+        row.append(el('small','Other questions from this justice'));
+        const links=el('div','','filing-links');
+        for(const q of justice.questionLinks){
+          const url=courtRecordURL(q.url);
+          if(url)links.append(makeLink(q.title+' ↗',url));
+        }
+        if(links.childElementCount){row.append(links);list.append(row);}
+      }
     }
     filter.addEventListener('change',draw);draw();
+    if(source?.counselAuthorities?.length){
+      const separate=el('details');
+      separate.append(el('summary','Additional cases cited by counsel'));
+      separate.append(el('p','These links are to the lawyers’ arguments, not the justices’ own citations.','caption'));
+      const cited=el('ul');
+      for(const record of source.counselAuthorities){
+        const url=courtRecordURL(record.opinionUrl);
+        if(!url)continue;
+        const row=el('li');
+        row.append(el('small',record.citation),makeLink(record.title+' ↗',url,'record-title'));
+        const links=el('div','','filing-links');
+        const pinpoint=courtRecordURL(record.pinpointOfficialUrl);
+        if(pinpoint)links.append(makeLink(record.pinpointLabel||'Referenced passage',pinpoint));
+        for(const q of [...(record.otherOpinionLinks??[]),...(record.transcriptLinks??[])]){
+          const qurl=courtRecordURL(q.url);
+          if(qurl)links.append(makeLink(q.title+' ↗',qurl));
+        }
+        if(links.childElementCount)row.append(links);
+        cited.append(row);
+      }
+      if(cited.childElementCount){separate.append(cited);box.append(separate);}
+    }
   }
   async function showCase(c, data, guide) {
     const caseView = byId('case-view');
