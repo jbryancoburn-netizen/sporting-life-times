@@ -863,14 +863,21 @@
 
    const href=/^ncaam-team\.html\?team=ncaa%3A\d+$|^ncaaw-team\.html\?team=\d+$|^d2-team\.html\?gender=(?:men|women)&team=[a-z0-9-]+$|^d3-(?:mens|womens)-basketball\.html\?team=[a-z0-9-]+$|^epl-club\.html\?club=\d+$|^nba-team-desk\.html\?team=[a-z]{3}$|^euroleague\.html\?view=desks&club=[a-z]{3}$/i.test(String(x.teamHref||''))?x.teamHref:'';
    const label=esc(x.name||'School');
+   const singleLine=g.singleLineTeamHeading===true;
+   const narrow=singleLine&&String(x.name||'').length>12&&/^[A-Z][A-Z0-9.&-]{1,6}$/.test(x.abbreviation||'')?x.abbreviation:'';
    const visibleName=x.compactName&&x.compactName!==x.name?
-    '<span class="ledger26-team-full">'+label+'</span><span class="ledger26-team-short" aria-hidden="true">'+esc(x.compactName)+'</span>':label;
-   const linkedName=href?'<a class="ledger26-team-link" href="'+esc(href)+'" aria-label="Open '+label+' team page">'+visibleName+'</a>':visibleName;
+    '<span class="ledger26-team-full">'+label+'</span><span class="ledger26-team-short" aria-hidden="true">'+esc(x.compactName)+'</span>':
+    narrow?'<span class="ledger26-school-full">'+label+'</span><span class="ledger26-school-compact" aria-hidden="true">'+esc(narrow)+'</span>':label;
+   const linkedName=href?'<a class="ledger26-team-link" href="'+esc(href)+'" aria-label="Open '+label+' team page">'+visibleName+'</a>':
+    singleLine?'<span class="ledger26-team-label" title="'+label+'">'+visibleName+'</span>':visibleName;
+   const leagueLine=singleLine&&g.showThreeRetroRanks&&x.record&&x.record!=='Record unavailable'&&x.conferenceRecord?'<span class="ledger26-small-league-record" title="Conference record">League '+esc(x.conferenceRecord)+'</span>':'';
+   const smallPoll=singleLine&&badge?'<span class="ledger26-small-polls">'+badge+'</span>':'';
+   const scoutAndPoll=smallPoll||leagueLine?'<span class="ledger26-form-and-poll">'+smallPoll+leagueLine+scout+'</span>':scout;
    const net=x.netQuadrant;
    const netBadge=[1,2,3,4].includes(net?.quad)?'<span class="cbb-net-game cbb-net-q'+net.quad+
     '" title="Q'+net.quad+' for '+esc(other?.name||'opponent')+' against '+esc(x.name)+' · NET #'+esc(net.rank)+
     ' · NCAA NET through '+esc(net.asOf)+'">Q'+net.quad+'</span>':'';
-   const nameRecord=g.showThreeRetroRanks&&x.record&&x.record!=='Record unavailable'?'<span class="ledger26-name-record" title="Overall record'+(x.conferenceRecord?' and conference record':'')+'" aria-label="Overall '+esc(x.record)+(x.conferenceRecord?', conference '+esc(x.conferenceRecord):'')+'">('+esc(x.record)+(x.conferenceRecord?' <span class="ledger26-record-divider">/</span> '+esc(x.conferenceRecord):'')+')</span>':'';
+   const nameRecord=g.showThreeRetroRanks&&x.record&&x.record!=='Record unavailable'?'<span class="ledger26-name-record" title="Overall record'+(x.conferenceRecord?' and conference record':'')+'" aria-label="Overall '+esc(x.record)+(x.conferenceRecord?', conference '+esc(x.conferenceRecord):'')+'">('+esc(x.record)+(x.conferenceRecord?(singleLine?'<span class="ledger26-inline-league-record">':'')+' <span class="ledger26-record-divider">/</span> '+esc(x.conferenceRecord)+(singleLine?'</span>':''):'')+')</span>':'';
    const crest=x.crest||'';
    const crestMarkup=href&&crest?
     '<a class="ledger26-crest ledger26-team-link" href="'+esc(href)+'" aria-label="Open '+label+' team page from logo">'+crest+'</a>':
@@ -896,13 +903,13 @@
    const darkFill=ink==='#fffaf0'||ink==='#ffffff';
    return '<div class="ledger26-team ledger26-team--'+outcome+(darkFill?' ledger26-team--dark-fill':' ledger26-team--light-fill')+'" style="--ledger26-school:'+primary+';--ledger26-readable-ink:'+ink+secondary+'">'+watermark+
     crestMarkup+
-    '<span class="ledger26-identity"><strong class="ledger26-name">'+badge+linkedName+nameRecord+netBadge+spreadChip+pickEmChip+(phase==='upcoming'?'':conference)+'</strong>'+
+    '<span class="ledger26-identity"><strong class="ledger26-name'+(singleLine?' ledger26-single-line-heading':'')+'">'+badge+linkedName+nameRecord+netBadge+spreadChip+pickEmChip+(phase==='upcoming'?'':conference)+'</strong>'+
     '<small class="ledger26-record">'+esc(context)+
     ((phase==='upcoming'||g.leanLedger)&&side==='home'&&g.rivalry&&g.rivalry.name?
       '<span class="ledger26-rivalry" title="'+esc(g.rivalry.name)+'"><span aria-hidden="true"> ◆</span><span class="ledger26-rivalry-text"> '+esc(g.rivalry.name)+
       (g.rivalry.seasonH2H&&Number.isInteger(g.rivalry.seasonH2H.away)&&Number.isInteger(g.rivalry.seasonH2H.home)?
        ' · 2026–27 H2H '+g.rivalry.seasonH2H.away+'–'+g.rivalry.seasonH2H.home:'')+'</span></span>':'')+
-    '</small>'+(g.showThreeRetroRanks?affiliationBadge:'')+efficiency+finalDelta+scout+timeouts+possession+momentum+
+    '</small>'+(g.showThreeRetroRanks?affiliationBadge:'')+efficiency+finalDelta+scoutAndPoll+timeouts+possession+momentum+
     (teamLeads?'<span class="ledger26-team-leads" data-lead-side="'+side+'">'+liveLeadBadges(stats[side])+'</span>':'')+'</span>'+
     '<b class="ledger26-points'+scoreClass+'"'+(upset?' title="'+esc(upsetTitle(phase,upsetResult))+'"':'')+'>'+(phase==='upcoming'&&conference?conference:esc(scored))+'</b></div>';
   };

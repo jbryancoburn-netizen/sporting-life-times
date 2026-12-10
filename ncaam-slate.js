@@ -1446,7 +1446,7 @@ const ledgerScorebug=(g,captureDetails,captureLiveTopline)=>{
   gameId:String(g.id),phase:g.phase,gender:women?'women':'men',status:g.status||'LIVE',momentum:g.momentum||null,possession:g.possession||null,
   retroLivePlay:g.retroLivePlay,liveTimeout:g.liveTimeout===true,
   // Restore the original compact status/lead rail while leaving the full flow chart to the color Gamefile.
-  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, captureDetails,captureLiveTopline,
+  pulseCompactOnly:true, compactFinal:true, showRetroDesk:true, showThreeRetroRanks:true, explainRetroMovement:true, leanLedger:true, singleLineTeamHeading:true, captureDetails,captureLiveTopline,
   date:g.day,tipoff:formatClock(g),venue:g.venue||'',network:g.broadcast||'',suppressPress:true,
   suppressMonogram:true,suppressTipoffFallback:true,
   historicalForecast:matchedHistoricalForecast,
