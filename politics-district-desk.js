@@ -229,7 +229,12 @@ async function init(){
     news_attempted_at:latest?.news_attempted_at,last_attempt_error:latest?.last_attempt_error,
     publisher_sources_checked_at:latest?.publisher_sources_checked_at,publisher_feeds_checked:latest?.publisher_feeds_checked,publisher_feed_health:fresh?.publisher_feed_health,
     feed_unavailable:fresh===null};
-  const state=(d?.election?.certified&&d.election.winner)?"certified":electionClosed()?"after":"campaign";
+  // Optional regional profiles reuse this snapshot and don't reload the
+ // nationwide wire. The stored value also covers the delayed-profile case.
+ const districtFeed={seat:id,articles:latest?.articles||[],checked:latest?.publisher_sources_checked_at};
+ window.PoliticsDistrictNewsSnapshot=districtFeed;
+ window.dispatchEvent(new CustomEvent("politics:district-news", {detail:districtFeed}));
+ const state=(d?.election?.certified&&d.election.winner)?"certified":electionClosed()?"after":"campaign";
   document.body.dataset.districtEdition=state;
   if(note)note.textContent=state==="campaign"?"ELECTION 2026 / CAMPAIGN & SOURCED EVIDENCE":
    state==="certified"?"CERTIFIED ELECTION / REPRESENTATION & ACCOUNTABILITY":
