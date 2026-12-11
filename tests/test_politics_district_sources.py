@@ -50,6 +50,29 @@ class DistrictSourceTests(unittest.TestCase):
         self.assertEqual(hit["url"],"https://www.npr.org/2026/12/news")
         for fake in ("https://example.org/segment","https://www.npr.org@example.org/segment","http://www.npr.org/segment"):
             self.assertFalse(sources.feed_items(fixture("Rep. Glenn Grothman on an issue",url=fake),NPR[0]))
+    def test_in03_news_geography_is_source_and_district_specific(self):
+        local=collector.IN03_LOCAL_FEEDS[0]
+        in03={"id":"IN-03"}
+        record={"title":"City Council approves road plan","metadata":"FORT WAYNE, Ind. — City officials voted on a road plan."}
+        self.assertEqual(collector.district_geography(record,in03,"local",local[0]),"Fort Wayne")
+        self.assertIsNone(collector.district_geography(record,{"id":"IN-02"},"local",local[0]))
+        self.assertIsNone(collector.district_geography(record,in03,"local","https://example.org/feed"))
+        self.assertIsNone(collector.district_geography(record,in03,"national",NPR[0]))
+        self.assertEqual(collector.district_geography({"title":"A hospital in Fort Wayne to expand"},in03,"national",NPR[0]),"Fort Wayne")
+        self.assertIsNone(collector.district_geography({"title":"Auburn hires new coach"},in03,"state","https://indianacapitalchronicle.com/feed/"))
+        self.assertIsNone(collector.district_geography({"title":"Indiana legislature votes on bill"},in03,"state","https://indianacapitalchronicle.com/feed/"))
+    def test_in03_scope_balance_and_url_deduplication(self):
+        def story(name,scope,days,**fields):
+            return {**collector.item(name,"Publisher","https://example.org/"+name.replace(" ","-"),SAMPLE_TIME-dt.timedelta(days=days),
+                                     "IN-03","verified_district_geography","publisher",scope,"https://example.org/feed"),**fields}
+        local=[story("Local story "+str(i),"local",0) for i in range(14)]
+        national=story("An older national original","national",3)
+        state=story("A statewide story","state",2)
+        with patch.object(collector,"NOW",SAMPLE_TIME):
+            result=collector.combine([*local,state,national,{**national,"title":"Duplicate national original"}],[],balance_scopes=True)
+        self.assertEqual(len(result),12)
+        self.assertEqual({r["scope"] for r in result},{"local","state","national"})
+        self.assertEqual(sum(r["scope"]=="national" for r in result),1)
     def test_radio_needs_explicit_participation_and_right_seat(self):
         title="Rep. Glenn Grothman on an issue"
         desc="Morning Edition speaks with Rep. Glenn Grothman about the bill."

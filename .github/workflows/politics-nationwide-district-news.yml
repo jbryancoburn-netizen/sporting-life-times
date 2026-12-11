@@ -2,10 +2,11 @@ name: District news — verified source refresh across 435 seats
 on:
   schedule:
     # Fifty to seventy-five exact-district searches per batch; bounded free RSS usage.
-    - cron: '17 */2 * * *'
+    - cron: '17 * * * *'
   push:
     paths:
       - 'scripts/collect-politics-district-news.py'
+      - 'scripts/politics_district_sources.py'
       - '.github/workflows/politics-nationwide-district-news.yml'
   workflow_dispatch:
 permissions:
@@ -53,7 +54,9 @@ jobs:
                   assert article['district_id']==did
                   assert article['url'].startswith('https://')
                   assert article['source'] and article['title'] and article['published_at']
-                  assert article['match_reason'] in ('named_2026_district','state_at_large_seat','verified_2026_ballot_candidate','verified_current_house_member','editor_verified_house_member','official_house_release')
+                  assert article['match_reason'] in ('named_2026_district','state_at_large_seat','verified_2026_ballot_candidate','verified_current_house_member','editor_verified_house_member','official_house_release','verified_district_geography')
+                  if article['match_reason']=='verified_district_geography':
+                      assert did=='IN-03' and article['source_kind']=='publisher' and article['geography']
           print('PASS',doc['districts_checked_total'],'ever checked /',doc['districts_with_articles'],'with verified articles')
           PY
       - name: Commit only approved source-linked news evidence

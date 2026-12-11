@@ -27,6 +27,21 @@ OUT=ROOT/"data/politics-district-news.json"
 BASE="https://news.google.com/rss/search?"
 BATCH=int(os.environ.get("DISTRICT_NEWS_BATCH","75"))
 MAX_ARTICLES=12
+# Pilot vetted first-party coverage. State/national publishers rely on the
+# shared registry. Adding a district requires explicit, reviewed geography
+# and original outlets, never copying every state headline to every seat.
+IN03_LOCAL_FEEDS=(
+    ("https://www.wane.com/news/local-news/feed/", "WANE 15", "local", "IN", None),
+    ("https://www.21alivenews.com/arc/outboundfeeds/rss/?outputType=xml", "21Alive", "local", "IN", None),
+    ("https://www.wboi.org/news.rss", "WBOI", "local", "IN", None),
+)
+IN03_LOCAL_URLS={f[0] for f in IN03_LOCAL_FEEDS}
+IN03_ANCHORS=(
+    ("Fort Wayne", r"\bfort wayne\b"),
+    ("Northeast Indiana", r"\b(?:northeast|northeastern) indiana\b"),
+    ("Indiana city", r"\b(?:angola|auburn|columbia city|decatur|huntington|kendallville|lagrange|new haven|warsaw) indiana\b"),
+    ("Indiana county", r"\b(?:adams|allen|dekalb|huntington|lagrange|noble|steuben|wells|whitley) county indiana\b"),
+)
 MAX_AGE=dt.timedelta(days=35)
 NOW=dt.datetime.now(dt.timezone.utc)
 POLITICS=re.compile(r"\b(?:congress(?:ional)?|house|representative|rep\.?|election|campaign|ballot|legislat[a-z]*|district|vote|voting|democrat[a-z]*|republican[a-z]*|politic[a-z]*|primary)\b",re.I)
@@ -128,6 +143,25 @@ def search(row,state_name,index,member,get=pull):
     except (ET.ParseError,TimeoutError,OSError,ValueError) as err:
         return row["id"],[],type(err).__name__
 
+def district_geography(entry, row, scope, feed):
+    if row["id"]!="IN-03" or scope not in {"local","state","national"}:
+        return None
+    if scope=="local" and feed not in IN03_LOCAL_URLS:
+        return None
+    # For national stories, only a geographic identifier in the headline
+    # qualifies; a publisher location/dateline is not a local connection.
+    # Locally vetted publishers can also match their own article description.
+    title=textkey(entry["title"])
+    candidates=[title]
+    if scope!="national":
+        candidates.append(textkey((entry.get("metadata") or "")[:420]))
+    for candidate in candidates:
+        for label,pattern in IN03_ANCHORS:
+            if match:=re.search(pattern,candidate):
+                return label if label in ("Fort Wayne","Northeast Indiana") else match.group(0).title()
+    return None
+
+
 def collect_original(rows,states,index,get=pull):
     def one(spec):
         feed,publisher,scope,state,_=spec
@@ -137,7 +171,7 @@ def collect_original(rows,states,index,get=pull):
             return feed,publisher,scope,state,[],type(err).__name__
     articles={};health={};available={}
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        for feed,publisher,scope,state,entries,error in pool.map(one,FEEDS):
+        for feed,publisher,scope,state,entries,error in pool.map(one,(*FEEDS,*IN03_LOCAL_FEEDS)):
             health[feed]={"name":publisher,"scope":scope,"state":state,"status":error or "reachable"}
             if error:continue
             checked=iso(NOW)
@@ -150,11 +184,17 @@ def collect_original(rows,states,index,get=pull):
                     if state and row["state"]!=state:continue
                     why=explicit_district(r["title"],row,states[row["state"]])
                     if not why and row["id"] in matches:why="verified_current_house_member"
+                    place=None if why else district_geography(r,row,scope,feed)
+                    if place:
+                        why="verified_district_geography"
                     if why:
-                        articles.setdefault(row["id"],[]).append(item(r["title"],publisher,r["url"],r["published_at"],row["id"],why,"publisher",scope,feed))
+                        record=item(r["title"],publisher,r["url"],r["published_at"],row["id"],why,"publisher",scope,feed)
+                        if place:
+                            record.update(geography=place, topic="REGIONAL REPORTING")
+                        articles.setdefault(row["id"],[]).append(record)
     return articles,health,available
 
-def combine(incoming,old):
+def combine(incoming,old,*,balance_scopes=False):
     # Prefer the publisher's URL to a discovery redirect for a duplicate,
     # retain dates and metadata from the selected source, never overwrite other districts.
     seen={}
@@ -170,7 +210,26 @@ def combine(incoming,old):
         incumbent=seen.get(k)
         if not incumbent or (r["source_kind"]=="publisher",r["published_at"])>(incumbent["source_kind"]=="publisher",incumbent["published_at"]):
             seen[k]=r
-    return sorted(seen.values(),key=lambda r:(r["published_at"],r["source_kind"]=="publisher",r["title"]),reverse=True)[:MAX_ARTICLES]
+    ranked=sorted(seen.values(),key=lambda r:(r["published_at"],r["source_kind"]=="publisher",r["title"]),reverse=True)
+    urls=set()
+    unique=[]
+    for r in ranked:
+        if r["url"] not in urls:
+            urls.add(r["url"])
+            unique.append(r)
+    if balance_scopes:
+        # A busy local news day must not erase the separate statewide and
+        # national choices. Reserve space only when a source has a match.
+        reserved=set()
+        for scope in ("local","state","national"):
+            indices=[i for i,r in enumerate(unique) if r["scope"]==scope and r["source_kind"]=="publisher"]
+            reserved.update(indices[:MAX_ARTICLES//3])
+        for i in range(len(unique)):
+            if len(reserved)>=MAX_ARTICLES:
+                break
+            reserved.add(i)
+        return [unique[i] for i in sorted(reserved)]
+    return unique[:MAX_ARTICLES]
 
 def build(atlas, roster, obj, batch=BATCH, get=pull):
     rows=atlas["districts"]
@@ -207,7 +266,7 @@ def build(atlas, roster, obj, batch=BATCH, get=pull):
         sources=available.get(None,0)+available.get(did[:2],0)
         if sources:
             entry.update(publisher_sources_checked_at=iso(NOW),publisher_feeds_checked=sources)
-        entry["articles"]=combine(direct.get(did,[])+discovered.get(did,[]),entry.get("articles",[]))
+        entry["articles"]=combine(direct.get(did,[])+discovered.get(did,[]),entry.get("articles",[]),balance_scopes=did=="IN-03")
     if batch and cursor+batch>=435:
         # A traversal is not a guarantee that every request worked.
         obj["last_completed_cycle"]=iso(NOW)
