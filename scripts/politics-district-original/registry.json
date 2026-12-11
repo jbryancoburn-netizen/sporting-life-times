@@ -307,8 +307,12 @@
       "kind": "rss",
       "url": "https://capcity.news/feed/",
       "state": "WY",
-      "articlePattern": "^/(?:latest-news/)?\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
-      "excludeAuthorPattern": "(?i)\\bWyoFile\\b"
+      "articlePattern": "^/(?:latest-news/|community/city/|local-2/)?\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "excludeAuthorPattern": "(?i)\\bWyoFile\\b",
+      "singletons": [
+        "https://capcity.news/community/city/2026/12/08/cheyenne-finance-committee-backs-10m-transfer-to-stormwater-management-account/",
+        "https://capcity.news/community/city/2026/12/08/advancing-cheyenne-ordinance-recommends-creating-city-data-center-tech-advisory-group/"
+      ]
     },
     {
       "id": "wyoming-public-media",
@@ -317,6 +321,325 @@
       "url": "https://www.wyomingpublicmedia.org/news.rss",
       "state": "WY",
       "articlePattern": "^/(?!npr-news/)(?:[^/]+/)?\\d{4}-\\d{2}-\\d{2}/[^/]+/?$"
+    },
+    {
+      "id": "alaska-public",
+      "name": "Alaska Public Media",
+      "state": "AK",
+      "kind": "section",
+      "url": "https://alaskapublic.org/news/anchorage",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,3}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://alaskapublic.org/news/"
+        }
+      ],
+      "singletons": [
+        "https://alaskapublic.org/news/anchorage/2026-12-10/not-enough-to-go-around-alcohol-tax-debate-previews-hard-choices-ahead-for-anchorages-budget",
+        "https://alaskapublic.org/news/education/2026-12-08/anchorage-school-district-agrees-to-90-000-settlement-as-clare-fulp-withdraws-as-interim-superintendent",
+        "https://alaskapublic.org/news/anchorage/2026-12-09/filing-period-opens-to-replace-zac-johnson-on-anchorage-assembly",
+        "https://alaskapublic.org/news/anchorage/2026-11-24/anchorage-sees-decade-high-surge-in-permits-for-new-housing"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:KTOO|Alaska Beacon|Anchorage Daily News|NPR)\\b"
+    },
+    {
+      "id": "ktoo",
+      "name": "KTOO",
+      "state": "AK",
+      "kind": "rss",
+      "url": "https://www.ktoo.org/news/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.ktoo.org/news/"
+        }
+      ],
+      "singletons": [
+        "https://www.ktoo.org/2026/12/01/juneau-assembly-inches-toward-buyout-for-glacial-outburst-flood-ravaged-view-drive/"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Alaska Beacon|Alaska Public Media|Associated Press|Alaska Daily News|KCAW|KBBI|KRBD|KYUK|KMXT|NPR)\\b"
+    },
+    {
+      "id": "alaska-beacon",
+      "name": "Alaska Beacon",
+      "state": "AK",
+      "kind": "rss",
+      "url": "https://alaskabeacon.com/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://alaskabeacon.com/news/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]"
+    },
+    {
+      "id": "ktuu",
+      "name": "Alaska’s News Source",
+      "state": "AK",
+      "kind": "rss",
+      "url": "https://www.alaskasnewssource.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.alaskasnewssource.com/news/local/"
+        }
+      ],
+      "brands": [
+        "KTUU",
+        "KTUU/KYES",
+        "KTVF",
+        "Alaska’s News Source",
+        "Alaska's News Source"
+      ]
+    },
+    {
+      "id": "spotlight-de",
+      "name": "Spotlight Delaware",
+      "state": "DE",
+      "kind": "rss",
+      "url": "https://spotlightdelaware.org/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://spotlightdelaware.org/government/"
+        }
+      ],
+      "singletons": [
+        "https://spotlightdelaware.org/2026/12/07/get-involved-new-castle-county-special-election-housing-moratorium-and-new-money-for-ud/"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]"
+    },
+    {
+      "id": "delaware-public",
+      "name": "Delaware Public Media",
+      "state": "DE",
+      "kind": "rss",
+      "url": "https://www.delawarepublic.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,3}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.delawarepublic.org/politics-government"
+        }
+      ],
+      "singletons": [
+        "https://www.delawarepublic.org/politics-government/2026-12-10/new-affordable-homes-are-coming-to-wilmingtons-southbridge-neighborhood",
+        "https://www.delawarepublic.org/politics-government/2026-11-23/dover-to-provide-lodging-at-local-hotels-for-unhoused-individuals-this-winter",
+        "https://www.delawarepublic.org/culture-lifestyle-sports/2026-12-09/conflicting-perspectives-on-biden-center-site-selection-from-wilmington-biden-foundation-and-library-leaders",
+        "https://www.delawarepublic.org/politics-government/2026-12-08/hynson-wins-new-castle-county-council-special-election-in-10th-district"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|WHYY|Spotlight Delaware)\\b"
+    },
+    {
+      "id": "delaware-online",
+      "name": "The News Journal / Delaware Online",
+      "state": "DE",
+      "kind": "section",
+      "url": "https://www.delawareonline.com/news/",
+      "articlePattern": "^/story/news/(?:[a-z0-9-]+/){1,4}\\d{4}/\\d{2}/\\d{2}/[^/]+/\\d+/?$",
+      "excludeAuthorPattern": "(?i)\\bUSA TODAY\\b"
+    },
+    {
+      "id": "vtdigger",
+      "name": "VTDigger",
+      "state": "VT",
+      "kind": "rss",
+      "url": "https://vtdigger.org/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://vtdigger.org/housing/"
+        }
+      ],
+      "singletons": [
+        "https://vtdigger.org/2026/12/10/burlington-shelter-pods-will-close-next-summer/"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Valley News|Addison Independent|Rutland Herald|Seven Days|Brattleboro Reformer|NPR)\\b"
+    },
+    {
+      "id": "vermont-public",
+      "name": "Vermont Public",
+      "state": "VT",
+      "kind": "rss",
+      "url": "https://www.vermontpublic.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,3}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.vermontpublic.org/local-news"
+        }
+      ],
+      "singletons": [
+        "https://www.vermontpublic.org/local-news/2026-12-01/burlington-mayor-names-location-vermont-first-overdose-prevention-center",
+        "https://www.vermontpublic.org/local-news/2026-11-25/appeals-delay-affordable-housing-for-flood-recovery-in-montpelier"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Valley News|Addison Independent)\\b"
+    },
+    {
+      "id": "wcax",
+      "name": "WCAX Channel 3",
+      "state": "VT",
+      "kind": "rss",
+      "url": "https://www.wcax.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wcax.com/news/"
+        }
+      ],
+      "brand": "WCAX"
+    },
+    {
+      "id": "maine-monitor",
+      "name": "The Maine Monitor",
+      "state": "ME",
+      "kind": "rss",
+      "url": "https://themainemonitor.org/feed/",
+      "articlePattern": "^/[a-z0-9][a-z0-9-]{12,}/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://themainemonitor.org/central-local/"
+        },
+        {
+          "kind": "section",
+          "url": "https://themainemonitor.org/downeast-local/"
+        }
+      ],
+      "singletons": [
+        "https://themainemonitor.org/norway-rejects-recall-unenforceable/",
+        "https://themainemonitor.org/machias-reviews-expanding-ambulance-service-area/",
+        "https://themainemonitor.org/waldo-budget-committee-advances-budget-proposal/"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Portland Press Herald|Maine Public|Sun Journal)\\b"
+    },
+    {
+      "id": "bangor-daily-news",
+      "name": "Bangor Daily News",
+      "state": "ME",
+      "kind": "rss",
+      "url": "https://www.bangordailynews.com/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/(?:[^/]+/){0,2}[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.bangordailynews.com/news/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Maine Public|Maine Monitor)\\b",
+      "singletons": [
+        "https://www.bangordailynews.com/2026/11/25/bangor/bangor-shelter-save-homeless-housing-program-joam40zk0w/"
+      ]
+    },
+    {
+      "id": "press-herald",
+      "name": "Portland Press Herald",
+      "state": "ME",
+      "kind": "rss",
+      "url": "https://www.pressherald.com/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.pressherald.com/news/localstate/"
+        },
+        {
+          "kind": "section",
+          "url": "https://www.pressherald.com/community/South-Portland/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Maine Public|Maine Monitor)\\b",
+      "singletons": [
+        "https://www.pressherald.com/2026/12/09/voters-rejected-south-portlands-public-safety-referendum-the-city-may-try-again/"
+      ]
+    },
+    {
+      "id": "maine-public",
+      "name": "Maine Public",
+      "state": "ME",
+      "kind": "rss",
+      "url": "https://www.mainepublic.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,3}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.mainepublic.org/maine"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Maine Monitor|Bangor Daily News)\\b"
+    },
+    {
+      "id": "ri-current",
+      "name": "Rhode Island Current",
+      "state": "RI",
+      "kind": "rss",
+      "url": "https://rhodeislandcurrent.com/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://rhodeislandcurrent.com/news/"
+        }
+      ],
+      "singletons": [
+        "https://rhodeislandcurrent.com/2026/12/09/cranston-gop-leader-fined-1000-for-failing-to-identify-donors/"
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]"
+    },
+    {
+      "id": "wpri",
+      "name": "WPRI 12",
+      "state": "RI",
+      "kind": "rss",
+      "url": "https://www.wpri.com/feed/",
+      "articlePattern": "^/news/local-news/(?:[a-z0-9-]+/){1,4}[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wpri.com/news/local-news/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" article-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "brands": [
+        "WPRI",
+        "WPRI-TV"
+      ]
+    },
+    {
+      "id": "whatsupnewp",
+      "name": "What's Up Newp",
+      "state": "RI",
+      "kind": "rss",
+      "url": "https://whatsupnewp.com/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://whatsupnewp.com/category/news/city-government/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "singletons": [
+        "https://whatsupnewp.com/2026/12/holder-reelected-mayor-as-new-newport-city-council-and-school-committee-take-office/",
+        "https://whatsupnewp.com/2026/11/newport-city-council-backs-6-million-letter-of-intent-for-north-end-property/"
+      ]
     }
   ]
 }

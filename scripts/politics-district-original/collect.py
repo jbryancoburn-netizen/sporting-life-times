@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from lxml import html
 EXTERNAL=re.compile(r'\b(?:associated press|reuters|bloomberg|cnn newsource|cbs newspath|nbc news|ap staff|ap news|the national desk|gray news staff|gray dc|national desk|the new york times)\b|\(ap\)',re.I)
 REJECT_HEAD=re.compile(r'\b(?:sponsored|advertorial|paid content|obituar\w+|horoscope|gift guide|opinion|editorial|letter[s]? to the editor|album review|game recap|first alert forecast)\b',re.I)
-SUBJECT=re.compile(r'\b(?:airports?|annex\w*|public safety|workforce|plann\w*|construction|grant|zoning|traffic|budget|commission|council(?:l?ors?)?|approve[ds]?|ordinance|health|school[s]?|deport\w*|utilities|treatment|election|housing|homele\w*|tax\w*|library|transit|community|traffic|street[s]?|road[s]?|railroad|fire|contract|data cent(?:er|re)\w*|public|permit|development|reserve|clinic|water|park[s]?)\b',re.I)
+SUBJECT=re.compile(r'\b(?:shelters?|overdose|settlement|ambulance|pedestrian|stormwater|donors?|fined|assembly|airports?|annex\w*|public safety|workforce|plann\w*|construction|grant|zoning|traffic|budget|commission|council(?:l?ors?)?|approve[ds]?|ordinance|health|school[s]?|deport\w*|utilities|treatment|election|housing|homele\w*|tax\w*|library|transit|community|traffic|street[s]?|road[s]?|railroad|fire|contract|data cent(?:er|re)\w*|public|permit|development|reserve|clinic|water|park[s]?)\b',re.I)
 def norm(v):
  return ' '.join(unescape(str(v or '')).split())
 def low(v): return unicodedata.normalize('NFKC',norm(v)).casefold()

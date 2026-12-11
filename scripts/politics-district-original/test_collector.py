@@ -28,14 +28,23 @@ class CollectorTests(unittest.TestCase):
   cls.outlets,cls.g,cls.metadata,cls.sha,cls.protected=c.load_configuration(REGISTRY,GEO,SHA)
 
  def test_pinned_geometry_and_strict_split_detection(self):
-  self.assertLess(GEO.stat().st_size,80_000)
-  self.assertEqual(len(self.metadata['source_sha256']),17)
-  self.assertEqual(sum(len(g) for g in self.g.values()),179)
-  self.assertEqual(sum(x['entire'] for g in self.g.values() for x in g.values()),169)
+  self.assertLess(GEO.stat().st_size,140_000)
+  self.assertEqual(len(self.metadata['source_sha256']),27)
+  self.assertEqual(sum(len(g) for g in self.g.values()),341)
+  self.assertEqual(sum(x['entire'] for g in self.g.values() for x in g.values()),328)
   self.assertEqual(c.match({'state':'IA'},self.g,'West Des Moines council votes on city utilities')[1],'split_or_unresolved_place')
   self.assertEqual(c.match({'state':'IA'},self.g,'Sioux County approves a new permit near Hull')[0]['districts'],['IA-04'])
   self.assertEqual(c.match({'state':'WY'},self.g,'Casper schools convene public hearing')[0]['districts'],['WY-00'])
   self.assertIn('MN-08',self.metadata['states']['MN']['districts'])
+  for st in ('AK','DE','ND','SD','VT','WY'):
+   self.assertEqual(self.metadata['states'][st]['districts'],[st+'-00'])
+  self.assertEqual(c.match({'state':'RI'},self.g,'Providence council votes on its budget')[1],'split_or_unresolved_place')
+  self.assertEqual(c.match({'state':'RI'},self.g,'Cranston City Council approves sidewalk contract')[0]['districts'],['RI-02'])
+  self.assertEqual(c.match({'state':'RI'},self.g,'Pawtucket City Council approves school contract')[0]['districts'],['RI-01'])
+  self.assertEqual(c.match({'state':'ME'},self.g,'Kennebec County approves new budget')[1],'split_or_unresolved_place')
+  self.assertEqual(c.match({'state':'ME'},self.g,'Waldo County budget discussion starts')[0]['districts'],['ME-02'])
+  self.assertEqual(c.match({'state':'ME'},self.g,'Portland public road project enters construction')[0]['districts'],['ME-01'])
+  self.assertTrue(c.match({'state':'ME'},self.g,'Portland public road project enters construction')[0]['state_required'])
 
  def test_sha_mismatch_and_wrong_congress(self):
   with tempfile.TemporaryDirectory() as p:
