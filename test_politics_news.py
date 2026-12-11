@@ -45,5 +45,23 @@ class PoliticsNewsTests(unittest.TestCase):
         self.assertTrue(report["articles"][0]["retained"])
         self.assertEqual(report["articles"][0]["published_at"], original[0]["published_at"])
 
+    def test_reviewed_links_keep_publisher_dates_and_do_not_mask_feed_age(self):
+        now = dt.datetime(2026, 12, 11, 14, tzinfo=dt.timezone.utc)
+        date = "2026-12-11T13:00:00+00:00"
+        row = {"title": "Publisher headline", "source": "Reuters",
+               "url": "https://www.reuters.com/verified/", "published_at": date}
+        report = {"updated_at": "2026-12-10T20:00:00+00:00", "articles": [], "article_count": 0}
+        supplement = {"checked_at": now.isoformat(), "articles": [
+            row, row, dict(row, source="AP News"),
+            dict(row, url="https://www.reuters.com/not-yet/", published_at="2026-12-11T15:00:00+00:00"),
+            dict(row, url="https://www.reuters.com/expired/", published_at="2026-12-07T15:00:00+00:00"),
+        ]}
+        res = news.merge_reviewed_links(report, supplement, now)
+        self.assertEqual(res["article_count"], 1)
+        self.assertEqual(res["updated_at"], report["updated_at"])
+        self.assertEqual(res["reviewed_at"], now.isoformat(timespec="seconds"))
+        self.assertEqual(res["articles"][0], dict(row, reviewed=True))
+        self.assertEqual(news.merge_reviewed_links(report, supplement, now + dt.timedelta(days=4)), report)
+
 if __name__ == "__main__":
     unittest.main()
