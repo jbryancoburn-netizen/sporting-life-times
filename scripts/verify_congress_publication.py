@@ -104,6 +104,74 @@ def check_district_desks(base, known):
     return public_checks
 
 
+def check_national_district_desks(base, known):
+    relative = "data/politics-district-national/index.json"
+    if not (base / relative).is_file():
+        return {}
+    index = read_json(base, relative)
+    districts = index.get("districts")
+    require(index.get("schema")==1 and isinstance(districts,list) and
+            set(districts)==set(known) and len(districts)==435 and is_day(index.get("checked")),
+            "National local desk index does not match all 435 canonical seats")
+    expected = {}
+    for seat in districts:
+        require(isinstance(seat,str) and DISTRICT_ID.fullmatch(seat), "Bad national district seat")
+        expected.setdefault(seat[:2],set()).add(seat)
+    require(len(expected)==50,"National local desk index must have 50 state shards")
+    coverage = dict.fromkeys(("campusDirectories","datedCampus","governmentDirectories","datedDecisions","documentedTimelines","verifiedLocalPortals","agendaOrMinutes","localTimelines"),0)
+    verification={relative:index}
+    for code, seats in sorted(expected.items()):
+        path=f"data/politics-district-national/{code.lower()}.json"
+        shard=read_json(base,path)
+        data=shard.get("districts",{})
+        gov=shard.get("governmentSources",{})
+        require(shard.get("schema")==1 and shard.get("state")==code and set(data)==seats and isinstance(gov,dict),
+                f"National local desk shard must match its state seats: {code}")
+        for source_id, source in gov.items():
+            require(isinstance(source,dict) and all(isinstance(source.get(k),str) and source[k].strip()
+                    for k in ("jurisdiction","name","type")) and is_source_url(source.get("href"))
+                    and source.get("coverageLevel") in {"official-agenda","official-minutes","official-homepage","registered-domain"},
+                    f"Unverified local source {source_id} in {path}")
+        for seat, entry in data.items():
+            require(isinstance(entry.get("boundaryLabel"),str) and entry["boundaryLabel"].strip(),
+                    f"Unlabeled Census boundary: {seat}")
+            campus=entry.get("campus",{})
+            public=entry.get("decisions",{})
+            outlets=campus.get("outlets",[])
+            records=public.get("rows",[])
+            refs=public.get("sourceIds",[])
+            timelines=entry.get("timelines",[])
+            coverage["campusDirectories"]+=bool(outlets)
+            coverage["datedCampus"]+=bool(campus.get("rows"))
+            coverage["governmentDirectories"]+=bool(refs)
+            coverage["datedDecisions"]+=bool(records)
+            coverage["documentedTimelines"]+=bool(timelines)
+            levels={gov.get(r.get("id"),{}).get("coverageLevel") for r in refs}
+            coverage["verifiedLocalPortals"]+=bool(levels & {"official-agenda","official-minutes","official-homepage"})
+            coverage["agendaOrMinutes"]+=bool(levels & {"official-agenda","official-minutes"})
+            coverage["localTimelines"]+=any(not t.get("congress") for t in timelines)
+            require(all(isinstance(o,dict) and isinstance(o.get("name"),str) and is_source_url(o.get("href")) for o in outlets),
+                    f"Invalid campus source on {seat}")
+            require(all(isinstance(o,dict) and is_day(o.get("date")) and is_source_url(o.get("href"))
+                    for o in campus.get("rows",[])),f"Invalid dated campus story on {seat}")
+            require(all(isinstance(o,dict) and o.get("id") in gov for o in refs),f"Missing jurisdiction source on {seat}")
+            require(all(isinstance(o,dict) and is_day(o.get("date")) and is_source_url(o.get("href")) and
+                    o.get("state") in {"scheduled","decided","discussion","cancelled","postponed"} for o in records),
+                    f"Invalid dated local decision or agenda on {seat}")
+            for t in timelines:
+                rows=t.get("rows",[])
+                require(len(rows)>=2 and len({r.get("href") for r in rows})==len(rows) and all(
+                        is_day(r.get("date")) and is_source_url(r.get("href")) for r in rows),
+                        f"Timeline lacks independent original records on {seat}")
+        # Check all 50 before publishing. Verify representative public deposits
+        # in the already time-limited HTTP check, including the largest states.
+        if code in {"AK","CA","FL","IN","NY","TX"}:
+            verification[path]=shard
+    require(index.get("coverage")==coverage,"Published national desk coverage counts differ from the state shards")
+    return verification
+
+
+
 def verify_local(base):
     for path in SITE_FILES + FEEDS:
         require((base / path).is_file(), f"Missing required Congress Pages asset: {path}")
@@ -144,6 +212,7 @@ def verify_local(base):
         path, current = sessions[key]
         output[path] = current
     output.update(check_district_desks(base,set(media['districts'])))
+    output.update(check_national_district_desks(base,set(media['districts'])))
     return output
 
 
