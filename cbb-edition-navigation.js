@@ -230,8 +230,10 @@
     back.className = 'cbb-site-return';
     header.append(back);
   }
+  const deskSwitch = document.body.querySelector(':scope > [data-slt-desk-switch]');
   const skip = document.body.querySelector(':scope > a[href^="#"]');
-  if (skip) skip.after(header);
+  if (deskSwitch) deskSwitch.after(header);
+  else if (skip) skip.after(header);
   else document.body.prepend(header);
 
   const footer = element('footer', '', 'cbb-site-index');
