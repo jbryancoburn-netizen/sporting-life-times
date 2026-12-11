@@ -161,3 +161,27 @@ body.dpe-profile[data-house-page][data-district-newsroom] .mast.dpe-hero .dpe-he
  [data-district-newsroom] .region-news-lead{padding:.88rem 1.1rem}
 }
 #district-regional-edition .dpe-jumps a:first-child{background:#236767;color:#fff;border-color:#236767}
+.region-issues.region-records{border:1px solid #cbdae6;border-radius:1rem;background:#fff;padding:clamp(.75rem,2.3vw,1.35rem);margin:1rem 0}
+.region-issues :is(.region-issue-file,.region-issue-head,.region-issue-card){min-width:0}
+.region-issues :is(.region-issue-file,.region-issue-head) {scroll-margin-top:1rem}
+.region-issues .region-issue-file + .region-issue-file{margin-top:.95rem}
+.region-issues .region-issue-head{border:1px solid #b8d7e2;border-left:.3rem solid #268273;border-radius:.68rem;background:#edf7f6;padding:.78rem .85rem}
+.region-issues .region-issue-head h3{font:740 clamp(1.37rem,2.8vw,2.04rem)/1.11 Georgia,serif;letter-spacing:-.024em;color:#173b4d;text-transform:none;margin:.42rem 0}
+.region-issues .region-issue-meta{display:flex;gap:.35rem .52rem;flex-wrap:wrap;font-size:.73rem;font-weight:735}
+.region-issues .region-issue-reference{background:#dceeea;border-radius:.32rem;color:#216358;padding:.2rem .48rem}
+.region-issues .region-issue-status{background:#faebd6;border-radius:.32rem;color:#754715;padding:.2rem .48rem}
+.region-issues :is(.region-issue-deck,.region-issue-action){font-size:.82rem;line-height:1.42}
+.region-issues .region-issue-action{color:#45647a;margin-top:.3rem;font-size:.75rem}
+.region-issues .region-issue-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem;margin-top:.65rem}
+.region-issues .region-issue-card{border:1px solid #cddee8;border-top:.18rem solid #319181;border-radius:.62rem;background:#f7fafc;padding:.66rem .78rem}
+.region-issues .region-issue-card:nth-child(2n){border-top-color:#507ca1}
+.region-issues .region-issue-card h4{font:760 .92rem/1.34 system-ui,sans-serif;color:#15364a;text-transform:none;letter-spacing:normal;margin-bottom:.38rem}
+.region-issues .region-issue-card p{font-size:.82rem;line-height:1.48}
+.region-issues .region-issue-quote{margin:0 0 .45rem!important;border-left:.18rem solid #89b7b0;padding:.09rem .48rem}
+.region-issues .region-issue-quote blockquote{font:710 .94rem/1.38 Georgia,serif;margin:0;color:#284860}
+.region-issues .region-issue-quote figcaption{font:620 .71rem/1.3 system-ui,sans-serif;color:#486777;margin:.2rem 0 0;text-align:left;text-transform:none;letter-spacing:normal}
+.region-issues .region-issue-sources{margin:.36rem 0 0!important;padding:0;list-style:none;display:flex;gap:.32rem .61rem;flex-wrap:wrap;font-size:.73rem}
+.region-issues .region-issue-sources li{min-width:0;display:flex;gap:.25rem .45rem;flex-wrap:wrap;max-width:100%}
+.region-issues .region-issue-sources a{font-weight:730}
+.region-issues .region-issue-sources time{color:#496577}
+@media(min-width:660px){.region-issues .region-issue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -356,6 +356,7 @@
       render();
     }
     const links=E("div","","region-news-links");
+    if(Array.isArray(d.issues) && d.issues.length) links.append(A("Local issue files ↓","#region-issue-files"));
     links.append(A("TV, radio & podcasts ↓","#district-on-air"),A("Published polls & voting records ↓","#district-service-desk"));
     box.append(filters);
     if (lead) box.append(lead);
@@ -385,10 +386,72 @@
     box.append(primary,drawer);
     root.append(box);
   }
+  function issueFiles(d) {
+    const rows = (Array.isArray(d.issues) ? d.issues : []).filter(x =>
+      x.id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x.id) && x.title && x.reference && Array.isArray(x.items));
+    const member = document.getElementById("district-member-records");
+    if (!rows.length || !member) return;
+    const box = section("region-issue-files","District public records","Local issue files",
+      "Read the original records alongside what they establish about this district.");
+    box.classList.add("region-records","region-issues");
+    const sourceLinks = (links) => {
+      const verified=(Array.isArray(links)?links:[]).filter(item=>item?.label && safe(item.href));
+      if (!verified.length) return null;
+      const list=E("ul","","region-issue-sources");
+      for(const link of verified) {
+        const entry=E("li");entry.append(A(link.label,safe(link.href)));
+        if(date(link.date)) {
+          const when=E("time",date(link.date));when.dateTime=link.date;
+          entry.append(when);
+        }
+        list.append(entry);
+      }
+      return list;
+    };
+    for (const issue of rows) {
+      const file=E("article","","region-issue-file");file.id=issue.id;
+      file.setAttribute("aria-labelledby",issue.id+"-title");
+      const head=E("header","","region-issue-head");
+      const line=E("p","","region-issue-meta");
+      line.append(E("span",issue.reference,"region-issue-reference"));
+      if (issue.status) line.append(E("span",issue.status,"region-issue-status"));
+      const name=E("h3",issue.title);name.id=issue.id+"-title";
+      head.append(line,name);
+      if(issue.deck)head.append(E("p",issue.deck,"region-issue-deck"));
+      if(issue.action && date(issue.date)) {
+        const stamp=E("p","","region-issue-action");
+        const when=E("time",date(issue.date));when.dateTime=issue.date;
+        stamp.append(when,document.createTextNode(" · "+issue.action));
+        head.append(stamp);
+      }
+      const introLinks=sourceLinks(issue.sourceLinks);
+      if(introLinks)head.append(introLinks);
+      file.append(head);
+      const grid=E("div","","region-issue-grid");
+      for (const item of issue.items) {
+        const links=sourceLinks(item.links);
+        if(!item.title || !item.text || !links)continue;
+        const card=E("section","","region-issue-card");
+        card.append(E("h4",item.title));
+        if(item.quote?.text && item.quote?.attribution) {
+          const quotation=E("figure","","region-issue-quote");
+          const excerpt=E("blockquote","“"+item.quote.text+"”");
+          if(safe(item.quote.href))excerpt.cite=safe(item.quote.href);
+          quotation.append(excerpt,E("figcaption",item.quote.attribution));card.append(quotation);
+        }
+        card.append(E("p",item.text),links);grid.append(card);
+      }
+      if(!grid.children.length) continue;
+      file.append(grid);
+      box.append(file);
+    }
+    if(box.children.length>1) member.after(box);
+  }
+
   function newsroomLayout(d) {
     const order=[
       ["District news","#region-reporting"],["Local papers","#region-publishers"],["District data","#region-data"],
-      ["Map & photos","#district-overview"],["Member & votes","#district-member-records"],
+      ["Map & photos","#district-overview"],["Member & votes","#district-member-records"],["Issue files","#region-issue-files"],
       ["Election records","#district-election-archive"],["On air","#district-on-air"]
     ];
     if (nav) {
@@ -481,9 +544,12 @@
       data(d);
       metrics(d);
       gallery(d);
+      issueFiles(d);
       if(d.newsroom)newsroomLayout(d);
       root.hidden = !root.children.length;
-      if (/^#region-(reporting|publishers|data|places)$/.test(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      const anchor=location.hash.slice(1);
+      if (/^region-(reporting|publishers|data|places|issue-files)$/.test(anchor)
+        || (Array.isArray(d.issues) && d.issues.some(x=>x.id===anchor))) document.getElementById(anchor)?.scrollIntoView();
     }).catch(error=>console.warn("Regional district edition:",error));
 })();
 
