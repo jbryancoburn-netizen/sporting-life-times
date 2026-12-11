@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-11T10:08:39+00:00",
+  "updated_at_utc": "2026-12-11T20:47:11+00:00",
   "archived_predictions": 1179,
-  "pending_finals": 148,
+  "pending_finals": 147,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -26,11 +26,11 @@
     "espn:401921688"
   ],
   "summary": {
-    "games": 1013,
+    "games": 1014,
     "correct_winners": 711,
-    "winner_accuracy": 0.70188,
-    "margin_mae": 12.0118,
-    "brier": 0.194883
+    "winner_accuracy": 0.70118,
+    "margin_mae": 12.0197,
+    "brier": 0.195275
   },
   "by_date": {
     "2026-11-06": {
@@ -228,6 +228,13 @@
       "winner_accuracy": 0.73333,
       "margin_mae": 9.9,
       "brier": 0.201876
+    },
+    "2026-12-11": {
+      "games": 1,
+      "correct_winners": 0,
+      "winner_accuracy": 0.0,
+      "margin_mae": 20.0,
+      "brier": 0.593182
     }
   },
   "coverage_by_date": {
@@ -468,6 +475,12 @@
     "2026-12-10": {
       "verified_finals": 15,
       "scored": 15,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "2026-12-11": {
+      "verified_finals": 1,
+      "scored": 1,
       "missing": 0,
       "coverage": 1.0
     }
@@ -18705,6 +18718,24 @@
       "ratings_as_of": "2026-12-06",
       "venue_verification": "verified_home",
       "venue_arena": "Burr Gymnasium",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-11",
+      "id": "espn:401926231",
+      "home_id": "ncaa:609496",
+      "away_id": "ncaa:609717",
+      "predicted_home_margin": 12.0,
+      "actual_home_margin": -8,
+      "absolute_margin_error": 20.0,
+      "predicted_home_win_probability": 0.770183,
+      "winner_correct": false,
+      "brier": 0.59318185,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-08T08:38:33.969117+00:00",
+      "ratings_as_of": "2026-12-07",
+      "venue_verification": "verified_home",
+      "venue_arena": "Convocation Center",
       "home_court_elo_applied": 100
     }
   ]
