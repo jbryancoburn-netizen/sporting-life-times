@@ -386,6 +386,219 @@
     box.append(primary,drawer);
     root.append(box);
   }
+  const fixedDeskTypes = ["campus","decisions"];
+  const storyAnchor = href => typeof href === "string" && /^#onair-[a-f0-9]{20}$/.test(href) ? href : "";
+  const linkKey = href => {
+    if (!href || href.startsWith("#")) return href;
+    const u=new URL(href);
+    for(const key of [...u.searchParams.keys()]) if(key.startsWith("utm_")) u.searchParams.delete(key);
+    return u.href.replace(/\/$/,"");
+  };
+  const simpleLinks = (rows, used = new Set()) => {
+    const ul=E("ul","","region-desk-source-links");
+    for(const row of Array.isArray(rows)?rows:[]) {
+      const href=safe(row?.href);
+      if(!href || !row.label || used.has(linkKey(href)))continue;
+      used.add(linkKey(href));
+      const li=E("li");li.append(A(row.label,href));ul.append(li);
+    }
+    return ul.children.length?ul:null;
+  };
+  const rowDate = iso => {
+    const t=E("time",date(iso));t.dateTime=iso;return t;
+  };
+  function campusDesk(d) {
+    const rows=Array.isArray(d.rows)?d.rows.filter(r=>r.campus&&r.title&&r.source&&date(r.date)&&safe(r.href)).sort((a,b)=>b.date.localeCompare(a.date)):[];
+    const outlets=Array.isArray(d.outlets)?d.outlets.filter(o=>o?.name&&o.city&&safe(o.href)):[];
+    if(!rows.length && !outlets.length)return null;
+    const box=section("region-campus","Higher education","Campus desk","District campus reporting, institutional announcements and original records. Source types are labeled.");
+    box.classList.add("region-extra-desk","region-campus-desk");
+    const seen=new Set();
+    const list=E("ul","","region-desk-grid");
+    const rendered=[];
+    for(const r of rows) {
+      const href=safe(r.href);
+      if(seen.has(linkKey(href)))continue;
+      seen.add(linkKey(href));
+      const item=E("li","","region-desk-item");
+      item.dataset.track=String(r.track || "");
+      const meta=E("p","","region-desk-meta");
+      meta.append(E("strong",r.campus),document.createTextNode((r.city?" · "+r.city:"")+" · "),rowDate(r.date));
+      const name=E("h3");name.append(A(r.title,href));item.append(meta,name);
+      const origin=E("p",r.source,"region-desk-origin");
+      if (r.track) {
+        const kind=E("span",r.track,"region-campus-kind");
+        kind.dataset.kind=r.track==="Student reporting"?"student":r.track==="Official record"?"official":"campus";
+        origin.append(kind);
+      }
+      item.append(origin);
+      if(r.context)item.append(E("p",r.context,"region-desk-context"));
+      if(r.status){
+        const past=date(r.eventDate) && Date.parse(r.eventDate+"T23:59:59-05:00")<Date.now();
+        item.append(E("p",past ? "Past scheduled date · "+date(r.eventDate) : r.status,"region-desk-status"));
+      }
+      const related=simpleLinks(r.related,new Set([linkKey(href)]));
+      if(related)item.append(E("p","Original records","region-desk-provenance"),related);
+      rendered.push(item);
+    }
+    const recentCount=8;
+    if(rendered.length>0){
+      list.append(...rendered.slice(0,recentCount));box.append(list);
+      if(rendered.length>recentCount){
+        const past=E("details","","region-desk-drawer");
+        const archive=E("ul","","region-desk-grid");archive.append(...rendered.slice(recentCount));
+        past.append(E("summary","More campus coverage"),archive);box.append(past);
+      }
+    }
+    if(outlets.length){
+      const directory=E("details","","region-desk-drawer");
+      const list=E("ul","","region-outlet-list");
+      for(const o of outlets){
+        const item=E("li");
+        item.append(A(o.name,safe(o.href)),E("span",o.city+(o.type?" · "+o.type:"")));
+        const student=safe(o.studentHref);
+        if(student&&student!==safe(o.href))item.append(A(o.studentLabel || "Student newsroom",student));
+        list.append(item);
+      }
+      directory.append(E("summary","Campus source directory"),list);box.append(directory);
+    }
+    if(date(d.checked))box.append(E("p","Sources checked "+date(d.checked)+".","region-source"));
+    return box;
+  }
+  function decisionsDesk(d) {
+    const rows=(Array.isArray(d.rows)?d.rows:[]).filter(r=>r.title && r.body && date(r.date) && r.source
+      && (safe(r.href)||safe(r.agendaHref)||safe(r.decisionHref)));
+    if(!rows.length)return null;
+    const box=section("region-decisions","Official local records","What’s being decided","City, county and school-board records. Scheduled agenda items are not votes; results appear only with a verified record.");
+    box.classList.add("region-extra-desk","region-decision-desk");
+    const parts=new Intl.DateTimeFormat("en",{timeZone:"America/Indiana/Indianapolis",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    const part=k=>parts.find(p=>p.type===k)?.value;
+    const today=part("year")+"-"+part("month")+"-"+part("day");
+    const classify=r=>{
+      if (r.state==="cancelled"||r.state==="postponed")return "changed";
+      if((r.state==="decided"||r.state==="discussion")&&safe(r.decisionHref||r.href)&&r.date<=today)return "recorded";
+      if(r.date<today)return "unverified";
+      return "scheduled";
+    };
+    const used=new Map();
+    const headerLabels={scheduled:"Upcoming meetings",recorded:"Verified decisions & proceedings",unverified:"Past agendas awaiting a verified outcome",changed:"Cancellations & postponements"};
+    for(const group of Object.keys(headerLabels)){
+      const entries=rows.filter(r=>classify(r)===group).sort((a,b)=>group==="scheduled"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+      if(!entries.length)continue;
+      const lane=E("div","","region-decision-lane");
+      const heading=E("h3",headerLabels[group]);lane.append(heading);
+      const list=E("ul","","region-desk-grid");
+      for(const r of entries){
+        const item=E("li","","region-desk-item");
+        const label=group==="unverified" ? "Outcome not verified" : group==="recorded" ? (r.status || "Official record") : group==="changed" ? (r.status || (r.state==="cancelled"?"Canceled":"Postponed")) : (r.status || "Scheduled");
+        const tag=E("p",label,"region-desk-status");tag.dataset.stage=group;
+        const meta=E("p","","region-desk-meta");
+        meta.append(E("strong",r.body),document.createTextNode(" · "),rowDate(r.date));
+        if(r.time)meta.append(document.createTextNode(" · "+r.time));
+        item.append(tag,E("h4",r.title),meta);
+        const place=r.jurisdiction || r.place;
+        if(place || r.context)item.append(E("p",[place,r.context].filter(Boolean).join(" · "),"region-desk-context"));
+        const source=E("p",r.source,"region-desk-origin");item.append(source);
+        const links = [];
+        if (safe(r.agendaHref)) links.push({href:r.agendaHref,label:r.agendaLabel || "Agenda / public notice"});
+        if (group==="recorded" && safe(r.decisionHref||r.href)) links.push({href:r.decisionHref||r.href,label:r.decisionLabel || "Official record of action"});
+        if (group!=="recorded" && safe(r.href) && safe(r.href)!==safe(r.agendaHref)) links.push({href:r.href,label:r.recordLabel || "Meeting record"});
+        const ul=E("ul","","region-desk-source-links");
+        for(const l of links) {
+          const href=safe(l.href),key=linkKey(href);
+          if(ul.querySelector('[data-source-key]') && [...ul.querySelectorAll('[data-source-key]')].some(a=>a.dataset.sourceKey===key))continue;
+          const li=E("li");
+          if(used.has(key))li.append(A(l.label+" (shared above)","#"+used.get(key)));
+          else {
+            const a=A(l.label,href);a.dataset.sourceKey=key;
+            a.id=box.id+"-source-"+(used.size+1);used.set(key,a.id);li.append(a);
+          }
+          ul.append(li);
+        }
+        if(ul.children.length)item.append(ul);
+        list.append(item);
+      }
+      const cap=group==="scheduled"?4:3;
+      const remaining=[...list.children].slice(cap);
+      lane.append(list);
+      if(remaining.length) {
+        const more=E("details","","region-desk-drawer");
+        const extra=E("ul","","region-desk-grid");
+        extra.append(...remaining);
+        more.append(E("summary",group==="scheduled"?"More upcoming meetings":"More "+(group==="recorded"?"verified records":group==="changed"?"cancellations & postponements":"past agendas")),extra);
+        lane.append(more);
+      }
+      box.append(lane);
+    }
+    if(date(d.checked))box.append(E("p","Sources checked "+date(d.checked)+". Initial coverage, not a list of all district meetings. An unavailable outcome does not establish a cancellation.","region-source"));
+    return box;
+  }
+  function scrollRegionalAnchor() {
+    const anchor=location.hash.slice(1);
+    if(!/^[a-z0-9-]+$/.test(anchor))return;
+    const target=document.getElementById(anchor);
+    if(!target)return;
+    const timeline=target.closest(".region-story-timeline");
+    const deskDrawer=target.closest(".region-desk-drawer");
+    if(timeline)timeline.open=true;
+    if(deskDrawer)deskDrawer.open=true;
+    if(timeline || /^(region-(reporting|publishers|data|places|issue-files|campus|decisions)(-source-\d+)?)$/.test(anchor)
+       || target.classList.contains("region-issue-file")) requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
+  }
+  function addLocalDeskJumps() {
+    const mast=document.querySelector("#region-reporting .region-section-head"), timeline=document.querySelector(".region-story-timeline");
+    if(!mast)return;
+    const items=[["Campus desk","region-campus"],["What’s being decided","region-decisions"],["Follow the story",timeline?.id]];
+    const links=E("nav","","region-local-jumps");
+    links.setAttribute("aria-label","District reporting desks");
+    for(const [label,id] of items) if(id&&document.getElementById(id)) links.append(A(label,"#"+id));
+    mast.querySelector(".region-local-jumps")?.remove();
+    if(links.children.length)mast.append(links);
+  }
+  async function localDesks(d) {
+    const types=fixedDeskTypes.filter(k=>Array.isArray(d.desks)&&d.desks.includes(k));
+    if(!types.length)return;
+    const profiles=await Promise.all(types.map(async k=>{
+      try{
+        const r=await fetch("data/politics-district-desks/"+seat.toLowerCase()+"-"+k+".json",{cache:"no-cache"});
+        const payload=r.ok?await r.json():null;
+        return payload?.schema===1 && payload.district===seat ? (k==="campus"?campusDesk(payload):decisionsDesk(payload)):null;
+      } catch{return null;}
+    }));
+    const axes=profiles.filter(Boolean);
+    if(!axes.length)return;
+    const publisher=document.getElementById("region-publishers");
+    if(publisher)publisher.before(...axes);else root.prepend(...axes);
+    addLocalDeskJumps();
+    scrollRegionalAnchor();
+  }
+  function issueTimeline(issue) {
+    const timeline=issue.timeline;
+    if(!timeline?.id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(timeline.id) || !Array.isArray(timeline.rows))return null;
+    const records=timeline.rows.map(r=>({...r,href:safe(r?.href)||storyAnchor(r?.href)})).filter(r=>r.href&&r.title&&r.source&&r.type&&date(r.date));
+    if(!records.length)return null;
+    const details=E("details","","region-story-timeline");details.id=timeline.id;
+    const summary=E("summary");
+    summary.append(E("strong","Follow the story"),E("span",timeline.title || issue.title));
+    details.append(summary);
+    const list=E("ol");
+    const refs=new Map();
+    for(const r of records.sort((a,b)=>a.date.localeCompare(b.date))){
+      const key=linkKey(r.href);
+      if(refs.has(key))continue;
+      const item=E("li");
+      item.id=timeline.id+"-"+(refs.size+1);refs.set(key,item.id);
+      const label=E("div","","region-timeline-date");label.append(rowDate(r.date),E("span",r.type,"region-timeline-kind"));
+      const content=E("div","","region-timeline-content");
+      content.append(E("h4",r.title));
+      if(r.context)content.append(E("p",r.context));
+      content.append(A(r.source,r.href));
+      item.append(label,content);list.append(item);
+    }
+    details.append(list);
+    return {details,refs};
+  }
+
   function issueFiles(d) {
     const rows = (Array.isArray(d.issues) ? d.issues : []).filter(x =>
       x.id && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x.id) && x.title && x.reference && Array.isArray(x.items));
@@ -394,15 +607,16 @@
     const box = section("region-issue-files","District public records","Local issue files",
       "Read the original records alongside what they establish about this district.");
     box.classList.add("region-records","region-issues");
-    const sourceLinks = (links) => {
-      const onAirAnchor=/^#onair-[a-f0-9]{20}$/;
+    const sourceLinks = (links, timelineRefs) => {
       const verified=(Array.isArray(links)?links:[]).filter(item=>item?.label)
-        .map(item=>({...item,href:safe(item.href) || (typeof item.href==="string" && onAirAnchor.test(item.href) ? item.href : "")}))
+        .map(item=>({...item,href:safe(item.href) || storyAnchor(item.href)}))
         .filter(item=>item.href);
       if (!verified.length) return null;
       const list=E("ul","","region-issue-sources");
       for(const link of verified) {
-        const entry=E("li");entry.append(A(link.label,link.href));
+        const entry=E("li");
+        const id=storyAnchor(link.href) ? null : timelineRefs?.get(linkKey(link.href));
+        entry.append(A(id ? link.label+" in timeline" : link.label,id?"#"+id:link.href));
         if(date(link.date)) {
           const when=E("time",date(link.date));when.dateTime=link.date;
           entry.append(when);
@@ -412,6 +626,7 @@
       return list;
     };
     for (const issue of rows) {
+      const timeline=issueTimeline(issue);
       const file=E("article","","region-issue-file");file.id=issue.id;
       file.setAttribute("aria-labelledby",issue.id+"-title");
       const head=E("header","","region-issue-head");
@@ -427,12 +642,12 @@
         stamp.append(when,document.createTextNode(" · "+issue.action));
         head.append(stamp);
       }
-      const introLinks=sourceLinks(issue.sourceLinks);
+      const introLinks=sourceLinks(issue.sourceLinks,timeline?.refs);
       if(introLinks)head.append(introLinks);
       file.append(head);
       const grid=E("div","","region-issue-grid");
       for (const item of issue.items) {
-        const links=sourceLinks(item.links);
+        const links=sourceLinks(item.links,timeline?.refs);
         if(!item.title || !item.text || !links)continue;
         const card=E("section","","region-issue-card");
         card.append(E("h4",item.title));
@@ -445,6 +660,7 @@
         card.append(E("p",item.text),links);grid.append(card);
       }
       if(!grid.children.length) continue;
+      if(timeline) file.append(timeline.details);
       file.append(grid);
       box.append(file);
     }
@@ -550,9 +766,10 @@
       issueFiles(d);
       if(d.newsroom)newsroomLayout(d);
       root.hidden = !root.children.length;
-      const anchor=location.hash.slice(1);
-      if (/^region-(reporting|publishers|data|places|issue-files)$/.test(anchor)
-        || (Array.isArray(d.issues) && d.issues.some(x=>x.id===anchor))) document.getElementById(anchor)?.scrollIntoView();
+      addLocalDeskJumps();
+      window.addEventListener("hashchange",scrollRegionalAnchor);
+      scrollRegionalAnchor();
+      localDesks(d);
     }).catch(error=>console.warn("Regional district edition:",error));
 })();
 
