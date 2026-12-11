@@ -474,10 +474,13 @@
     const parts=new Intl.DateTimeFormat("en",{timeZone:"America/Indiana/Indianapolis",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
     const part=k=>parts.find(p=>p.type===k)?.value;
     const today=part("year")+"-"+part("month")+"-"+part("day");
+    // A date-only record outside the pilot can be marked past only after
+    // the date has elapsed in all fifty states; don't invent local tip times.
+    const nationalPast=iso=>Date.now()>Date.parse(iso+"T23:59:59-10:00");
     const classify=r=>{
       if (r.state==="cancelled"||r.state==="postponed")return "changed";
       if((r.state==="decided"||r.state==="discussion")&&safe(r.decisionHref||r.href)&&r.date<=today)return "recorded";
-      if(r.date<today)return "unverified";
+      if(d.nationwide ? nationalPast(r.date) : r.date<today)return "unverified";
       return "scheduled";
     };
     const used=new Map();
@@ -494,7 +497,13 @@
         const tag=E("p",label,"region-desk-status");tag.dataset.stage=group;
         const meta=E("p","","region-desk-meta");
         meta.append(E("strong",r.body),document.createTextNode(" · "),rowDate(r.date));
-        if(r.time)meta.append(document.createTextNode(" · "+r.time));
+        if(r.time) {
+          const zone=typeof r.timeZone==="string" && /^(ET|CT|MT|PT|AKT|HT|[ECMP][SD]T|AK[SD]T|HST)$/.test(r.timeZone) ? r.timeZone : "";
+          if(!d.nationwide || zone || /\b(ET|CT|MT|PT|[ECMP][SD]T|AK[SD]T|HST)\b/.test(r.time)) {
+            const clock=zone && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(r.time) ? (()=>{const [h,m]=r.time.split(":");return ((+h)%12||12)+":"+m+(+h<12?" a.m. ":" p.m. ")+zone;})() : r.time+(zone&&!r.time.includes(zone)?" "+zone:"");
+            meta.append(document.createTextNode(" · "+clock));
+          }
+        }
         item.append(tag,E("h4",r.title),meta);
         const place=r.jurisdiction || r.place;
         if(place || r.context)item.append(E("p",[place,r.context].filter(Boolean).join(" · "),"region-desk-context"));
@@ -542,7 +551,7 @@
     const deskDrawer=target.closest(".region-desk-drawer");
     if(timeline)timeline.open=true;
     if(deskDrawer)deskDrawer.open=true;
-    if(timeline || /^(region-(reporting|publishers|data|places|issue-files|campus|decisions)(-source-\d+)?)$/.test(anchor)
+    if(timeline || /^(region-(reporting|publishers|data|places|issue-files|campus|decisions|story-timelines|district-source-audit)(-(directory-)?source-\d+)?)$/.test(anchor)
        || target.classList.contains("region-issue-file")) requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));
   }
   function addLocalDeskJumps() {
@@ -597,6 +606,174 @@
     }
     details.append(list);
     return {details,refs};
+  }
+
+  function nationalDeskHrefList(rows, requiredClass = "") {
+    const keys = new Map();
+    const list=E("ul","","region-national-outlets");
+    for (const row of Array.isArray(rows) ? rows : []) {
+      const href=safe(row?.href), title=row?.name;
+      if(!href || !title) continue;
+      const item=E("li","","region-national-source");
+      const key=linkKey(href);
+      item.append(E("strong",title));
+      const details=[row.city,row.type,row.overlap].filter(Boolean);
+      if(details.length)item.append(E("span",details.join(" · ")));
+      if(row.description)item.append(E("span",row.description));
+      if(!keys.has(key)){
+        const a=A(row.label || "Open original source",href);
+        a.id=requiredClass+"-directory-source-"+(keys.size+1);
+        keys.set(key,a.id);
+        item.append(a);
+      } else item.append(A("Same official source","#"+keys.get(key)));
+      const refs=(Array.isArray(row.related)?row.related:[]).filter(r=>safe(r.href)&&linkKey(safe(r.href))!==key);
+      const related=simpleLinks(refs);
+      if(related)item.append(related);
+      list.append(item);
+    }
+    return list;
+  }
+  function nationalStateLabel(section, text, tone) {
+    const label=E("p",text,"region-national-state");
+    label.dataset.level=tone;
+    section.querySelector("header")?.append(label);
+  }
+  function nationalDirectory(section, title, sources, summary, id) {
+    const list=nationalDeskHrefList(sources,id);
+    if(!list.children.length)return false;
+    const directory=E("details","","region-desk-drawer region-national-directory");
+    directory.append(E("summary",title),E("p",summary,"region-source"),list);
+    section.append(directory);
+    return true;
+  }
+  function nationalCampus(d) {
+    const rows=Array.isArray(d?.rows)?d.rows:[];
+    const outlets=Array.isArray(d?.outlets)?d.outlets:[];
+    const box=(rows.length && campusDesk({rows,checked:d?.checked})) || section("region-campus","Higher education","Campus desk","Original campus and student news, when a district connection can be verified.");
+    box.classList.add("region-extra-desk","region-campus-desk");
+    const directory=nationalDirectory(box,"Campus source directory",outlets,
+      "These are NCES/IPEDS reporting locations matched to an official congressional outline. A reporting location is not an inventory of every site or campus program.","region-campus");
+    if(box.querySelector(".region-desk-item")) nationalStateLabel(box,"Dated campus reporting","published");
+    else if(directory)nationalStateLabel(box,"Source directory · no verified campus article published here yet","directory");
+    else nationalStateLabel(box,"No verified campus reporting location or article on file","empty");
+    return box;
+  }
+  function nationalDecisions(d, governmentSources) {
+    const rows=Array.isArray(d?.rows)?d.rows:[];
+    const box=(rows.length && decisionsDesk({rows,checked:d?.checked,nationwide:true})) || section("region-decisions","Official local records","What’s being decided","Local council, county and school-board records. A source listing or agenda does not establish that a proposal passed.");
+    box.classList.add("region-extra-desk","region-decision-desk");
+    const src = Array.isArray(d?.sourceIds)?d.sourceIds.flatMap(ref=>{
+      const id=typeof ref==="string"?ref:ref?.id, source=id&&Object.hasOwn(governmentSources||{},id)?governmentSources[id]:null;
+      if(!source?.name||!safe(source.href))return [];
+      const overlap=typeof ref==="object" && ref ? ref.overlap : source.overlap;
+      const registry=source.coverageLevel==="registered-domain";
+      const meeting=date(source.meetingDate);
+      const coverage=source.coverageLevel==="official-agenda" ?
+        (source.linkOnly ? "Official agenda document"+(meeting?" · "+meeting:"") : "Official agenda or records index") :
+        source.coverageLevel==="official-minutes" ?
+        (source.linkOnly ? "Official minutes document"+(meeting?" · "+meeting:"") : "Official minutes or recorded proceedings") :
+        registry ? "Registered .gov domain · site not checked" : "Official government homepage · agenda not verified";
+      return [{name:source.name,city:source.jurisdiction,type:source.type,registry,
+        overlap:overlap==="whole"?"Entire jurisdiction in district":overlap==="partial"?"Part of jurisdiction in district":overlap==="reference-point"?"Representative point in district; jurisdiction may cross district lines":typeof overlap==="string"?overlap:"",
+        href:source.href,label:coverage}];
+    }):[];
+    const directory=nationalDirectory(box,"Verified local public-record sources",src.filter(s=>!s.registry),
+      "Jurisdiction overlap identifies relevant public offices, not a complete list of city councils, school boards or meetings. A homepage is not a verified live agenda feed.","region-decisions");
+    const registry=nationalDirectory(box,"Government domains from the registry",src.filter(s=>s.registry),
+      "CISA lists these domains as government-owned. Site availability, agency coverage and live agendas are not verified by this listing.","region-government-registry");
+    if(box.querySelector(".region-desk-item")) nationalStateLabel(box,"Dated local records · check each item’s status","published");
+    else if(directory)nationalStateLabel(box,"Source directory · no dated agenda or decision published here yet","directory");
+    else if(registry)nationalStateLabel(box,"Registry directory only · no verified agency agenda or dated record published here yet","directory");
+    else nationalStateLabel(box,"No local government source or dated record verified here yet","empty");
+    return box;
+  }
+  function nationalTimelines(timelines, office) {
+    const box=section("region-story-timelines","Original records, in order","Follow the story","Timelines connect verified documents, public actions or recorded votes. A federal vote is not evidence of a district-level outcome.");
+    box.classList.add("region-extra-desk","region-timeline-desk","region-records");
+    if(office?.status==="former; seat vacant" && office.name && date(office.serviceEnded) && safe(office.vacancySource)){
+      const vacancy=E("p",office.name+" left office "+date(office.serviceEnded)+". These records are historical. ","region-source");
+      vacancy.append(A("House Clerk vacancy record",safe(office.vacancySource)));
+      box.append(vacancy);
+    }
+    const names=new Set();
+    for(const t of Array.isArray(timelines)?timelines:[]) {
+      if(!t?.id || !t.title || names.has(t.id))continue;
+      const story=issueTimeline({title:t.title,timeline:t});
+      if(!story || story.refs.size<2)continue;
+      names.add(t.id);
+      if(t.scope || t.member) {
+        const labels=[t.congress===119?"119th Congress":null,t.scope,t.member,t.status].filter(Boolean).join(" · ");
+        story.details.querySelector("summary").append(E("small",labels,"region-timeline-scope"));
+      }
+      const links = simpleLinks(t.references,new Set(story.refs.keys()));
+      if(links)story.details.append(links);
+      box.append(story.details);
+    }
+    nationalStateLabel(box,names.size?"Documented timelines":"No documentary timeline published for this district yet",names.size?"published":"empty");
+    return box;
+  }
+  function nationalCoverage(host, info, state, d, missing) {
+    const audit=E("details","","region-desk-drawer region-national-audit");
+    audit.id="region-district-source-audit";
+    audit.append(E("summary","Coverage and sources"));
+    const copy=E("p","","region-source");
+    const boundary=d?.boundaryLabel || state?.boundaryLabel || info.boundaryLabel;
+    const notes=[];
+    if(boundary) notes.push(boundary);
+    if(date(info.checked))notes.push("National inventory checked "+date(info.checked));
+    if(missing)notes.push("The current district source file did not load. This is not proof no public records exist.");
+    else notes.push("This is a starting inventory, not full coverage of the district.");
+    copy.textContent=notes.join(" · ");audit.append(copy);
+    const count=info.coverage||{};
+    const titles=[
+      ["campusDirectories","districts with at least one campus reporting location"],
+      ["datedCampus","districts with initial dated campus reporting in the national inventory"],
+      ["governmentDirectories","districts with at least one government source or registry domain"],
+      ["verifiedLocalPortals","districts with an independently verified government homepage or record source"],
+      ["agendaOrMinutes","districts with a verified agenda or minutes source"],
+      ["datedDecisions","districts with dated decisions desk records"],
+      ["documentedTimelines","districts with at least one documented timeline"],
+      ["localTimelines","districts with a local-action timeline in this national starter"],
+    ];
+    const census=E("ul","","region-national-coverage-list");
+    for(const [k,label] of titles) if(Number.isSafeInteger(count[k]) && count[k]>=0 && count[k]<=info.districts.length)
+      census.append(E("li",number(count[k])+" of "+number(info.districts.length)+" "+label));
+    if(census.children.length) audit.append(census);
+    const manifest=simpleLinks(info.provenance);
+    if(manifest)audit.append(manifest);
+    host.append(audit);
+  }
+  async function nationalDistrictDesks() {
+    let info;
+    try {
+      const response=await fetch("data/politics-district-national/index.json",{cache:"no-cache"});
+      info=response.ok?await response.json():null;
+    } catch{return;}
+    if(info?.schema!==1 || !Array.isArray(info.districts) || !info.districts.includes(seat))return;
+    let state;
+    try {
+      const response=await fetch("data/politics-district-national/"+seat.slice(0,2).toLowerCase()+".json",{cache:"no-cache"});
+      state=response.ok?await response.json():null;
+    } catch{}
+    const d=state?.schema===1 && state.state===seat.slice(0,2) && Object.hasOwn(state.districts || {},seat) ? state.districts[seat] : null;
+    const head=section("region-national-desks","District reporting files","Explore this district’s sources",
+      d?"Campuses, local public records and evidence timelines for "+seat+".":"The latest district source file is unavailable. Existing election, member and news records remain on this page.");
+    head.classList.add("region-extra-desk","region-national-desk");
+    const nav=E("nav","","region-local-jumps");
+    nav.setAttribute("aria-label","District reporting files");
+    for(const [label,id] of [["Campus desk","region-campus"],["What’s being decided","region-decisions"],["Follow the story","region-story-timelines"],["Coverage & sources","region-district-source-audit"]]){
+      if(d || id==="region-district-source-audit")nav.append(A(label,"#"+id));
+    }
+    head.append(nav);
+    nationalCoverage(head,info,state,d,!d);
+    root.append(head);
+    if(d){
+      root.append(nationalCampus(d.campus),nationalDecisions(d.decisions,state.governmentSources),nationalTimelines(d.timelines,d.timelineOffice));
+    }
+    root.hidden=false;
+    document.body.dataset.regionalEdition="true";
+    window.addEventListener("hashchange",scrollRegionalAnchor);
+    scrollRegionalAnchor();
   }
 
   function issueFiles(d) {
@@ -749,7 +926,10 @@
   fetch("data/politics-district-profiles.json", {cache:"no-cache"})
     .then(r => r.ok ? r.json() : null)
     .then(index => {
-      if (index?.schema !== 1 || !Array.isArray(index.districts) || !index.districts.includes(seat)) return null;
+      if (index?.schema !== 1 || !Array.isArray(index.districts) || !index.districts.includes(seat)) {
+        nationalDistrictDesks();
+        return null;
+      }
       return fetch("data/politics-district-profiles/" + seat.toLowerCase() + ".json",{cache:"no-cache"})
         .then(r=>r.ok?r.json():null);
     })
