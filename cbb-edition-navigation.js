@@ -160,11 +160,11 @@
 
   const nav = element('nav', '', 'cbb-site-nav');
   nav.setAttribute('aria-label', 'College basketball');
-  for (const label of Object.keys(sections).slice(0, 8)) {
+  for (const label of Object.keys(sections)) {
     if (!current[label]) continue;
     const item = link(displayLabel(label), current[label]);
     if (section === label) item.setAttribute('aria-current', 'location');
-    if (['Scores', 'Teams', 'Rankings'].includes(label) || (isLedger && label === 'Conferences')) item.classList.add('cbb-site-mobile-link');
+    if (['Scores', 'Teams', 'Rankings'].includes(label) || label === 'Conferences') item.classList.add('cbb-site-mobile-link');
     nav.append(item);
   }
   if (current['Peegs Champions League']) {
@@ -175,7 +175,7 @@
   }
   const indexLink = link('All CBB Pages', '#cbb-site-index');
   indexLink.addEventListener('click', () => footer.focus({ preventScroll: true }));
-  nav.append(indexLink);
+  nav.append(link('All Sports', 'sports.html'), indexLink);
   header.append(mast, nav);
   if (division === 1) {
     const labels = ['Teams', 'Conferences', 'Rankings', 'NCAA NET', 'Brackets', 'Players',
