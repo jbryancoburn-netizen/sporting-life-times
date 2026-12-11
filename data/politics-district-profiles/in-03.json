@@ -1,0 +1,598 @@
+{
+  "schema": 1,
+  "id": "IN-03",
+  "state": "Indiana",
+  "kicker": "Northeast Indiana",
+  "description": "From Fort Wayne to Auburn and the Lake James shoreline: regional reporting, Census comparisons and the original records for Indiana’s 3rd Congressional District.",
+  "hero": {
+    "src": "assets/politics/districts/in-03/ft.webp",
+    "alt": "The Fort Wayne skyline rising behind the trees near the St. Marys River",
+    "caption": "Downtown Fort Wayne from the Old Fort, Allen County",
+    "credit": "Momoneymoproblemz",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Downtown_Fort_Wayne,_Indiana_Skyline_from_Old_Fort,_May_2014.jpg",
+    "width": 1180,
+    "height": 535,
+    "focalPoint": "63% 50%",
+    "formatNote": "Resized and converted to WebP; framed to fit on this page.",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "places": [
+    {
+      "src": "assets/politics/districts/in-03/auburn.webp",
+      "alt": "The limestone DeKalb County Courthouse illuminated at night",
+      "caption": "DeKalb County Courthouse in Auburn",
+      "credit": "Derek Jensen (Tysto)",
+      "license": "Public domain (creator dedication)",
+      "source": "https://commons.wikimedia.org/wiki/File:Auburn-indiana-courthouse-night.jpg",
+      "width": 870,
+      "height": 490,
+      "focalPoint": "50% 50%",
+      "formatNote": "Resized and converted to WebP; framed to fit on this page."
+    },
+    {
+      "src": "assets/politics/districts/in-03/lake.webp",
+      "alt": "Sunset over Lake James, framed by trees and flowers at the Potawatomi Inn",
+      "caption": "Lake James from Pokagon State Park’s Potawatomi Inn, Steuben County",
+      "credit": "Chris Light",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lake_James.jpg",
+      "width": 1080,
+      "height": 428,
+      "focalPoint": "54% 48%",
+      "formatNote": "Resized and converted to WebP; framed to fit on this page.",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "newsChecked": "2026-12-11",
+  "scopeLabels": {
+    "local": "Northeast Indiana",
+    "state": "Indiana statewide",
+    "national": "National · IN-03 connection"
+  },
+  "sources": {
+    "B01003": {
+      "label": "2025 ACS · B01003",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B01003?g=040XX00US18,500XX00US1803"
+    },
+    "B19013": {
+      "label": "2025 ACS · B19013",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B19013?g=040XX00US18,500XX00US1803"
+    },
+    "B25077": {
+      "label": "2025 ACS · B25077",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B25077?g=040XX00US18,500XX00US1803"
+    },
+    "C24030": {
+      "label": "2025 ACS · C24030",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.C24030?g=040XX00US18,500XX00US1803"
+    },
+    "B25003": {
+      "label": "2025 ACS · B25003",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B25003?g=040XX00US18,500XX00US1803"
+    },
+    "B28002": {
+      "label": "2025 ACS · B28002",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B28002?g=040XX00US18,500XX00US1803"
+    },
+    "B17001": {
+      "label": "2025 ACS · B17001",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B17001?g=040XX00US18,500XX00US1803"
+    },
+    "B08301": {
+      "label": "2025 ACS · B08301",
+      "href": "https://data.census.gov/table/ACSDT1Y2025.B08301?g=040XX00US18,500XX00US1803"
+    },
+    "2026election": {
+      "label": "Indiana Election Division · district results",
+      "href": "https://enr.indianavoters.in.gov/site/data/OffCatC_1005_A.json"
+    },
+    "2026map": {
+      "label": "U.S. Census Bureau · 119th and 120th boundaries",
+      "href": "https://www.census.gov/programs-surveys/decennial-census/about/rdo/congressional-districts.html"
+    },
+    "countyBoundary": {
+      "label": "Census Bureau · district/county relationship file",
+      "href": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/cd-sld/tab20_cd11920_county20_natl.txt"
+    },
+    "electionStatus": {
+      "label": "Indiana Election Division · reporting status",
+      "href": "https://enr.indianavoters.in.gov/site/index.html"
+    }
+  },
+  "metrics": [
+    {
+      "label": "Residents",
+      "value": 778197,
+      "unit": "number",
+      "source": "B01003",
+      "note": "District resident population",
+      "moe": 3925
+    },
+    {
+      "label": "Median household income",
+      "value": 71994,
+      "unit": "usd",
+      "source": "B19013",
+      "note": "In inflation-adjusted 2025 dollars",
+      "moe": 2036
+    },
+    {
+      "label": "Median home value",
+      "value": 237600,
+      "unit": "usd",
+      "source": "B25077",
+      "note": "Owner-occupied housing",
+      "moe": 4985
+    },
+    {
+      "label": "Work in manufacturing",
+      "value": 22.8,
+      "unit": "percent",
+      "source": "C24030",
+      "note": "86,192 of 377,972 employed civilian residents age 16+",
+      "moe": 1.3,
+      "moeUnit": "pp",
+      "target": "region-data"
+    }
+  ],
+  "boundarySource": "2026map",
+  "dataDeck": "Compare the district with Indiana overall. See the survey year, denominator and source for every measure.",
+  "dataNote": "Census figures are 2025 American Community Survey 1-year estimates for the 119th Congress boundary, unchanged for IN-03 in the 120th. ± values are 90% margins of error. Differences shown are descriptive, not significance tests.",
+  "comparisons": [
+    {
+      "title": "Where residents work",
+      "note": "Selected industries among employed residents, not an inventory of jobs located inside the district.",
+      "source": "C24030",
+      "sourceNote": "Percentages and margins of error calculated from the published counts.",
+      "rows": [
+        {
+          "label": "Manufacturing",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 22.8,
+          "districtMoe": 1.3,
+          "state": 17.6,
+          "stateMoe": 0.4,
+          "denominator": "Among employed civilian residents age 16+"
+        },
+        {
+          "label": "Education, health care & social assistance",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 22,
+          "districtMoe": 1.4,
+          "state": 24.7,
+          "stateMoe": 0.4,
+          "denominator": "Among employed civilian residents age 16+"
+        },
+        {
+          "label": "Retail trade",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 10.4,
+          "districtMoe": 0.9,
+          "state": 10.5,
+          "stateMoe": 0.3,
+          "denominator": "Among employed civilian residents age 16+"
+        },
+        {
+          "label": "Professional & administrative services",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 7.5,
+          "districtMoe": 0.8,
+          "state": 8.9,
+          "stateMoe": 0.3,
+          "denominator": "Among employed civilian residents age 16+"
+        },
+        {
+          "label": "Construction",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 6.6,
+          "districtMoe": 0.9,
+          "state": 6.4,
+          "stateMoe": 0.3,
+          "denominator": "Among employed civilian residents age 16+"
+        },
+        {
+          "label": "Accommodation & food services",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 6.3,
+          "districtMoe": 0.7,
+          "state": 6.1,
+          "stateMoe": 0.3,
+          "denominator": "Among employed civilian residents age 16+"
+        }
+      ]
+    },
+    {
+      "title": "Housing, connectivity & income",
+      "note": "These measures use different groups. They are not pieces of a single total.",
+      "source": "B25003",
+      "sourceNote": "Percentages and margins of error calculated from the source counts. Links below each measure identify its Census table.",
+      "rows": [
+        {
+          "label": "Owner-occupied housing",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 74.2,
+          "districtMoe": 0.9,
+          "state": 70.9,
+          "stateMoe": 0.5,
+          "denominator": "Among occupied housing units",
+          "source": "B25003"
+        },
+        {
+          "label": "Broadband subscription",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 91.4,
+          "districtMoe": 0.8,
+          "state": 93.2,
+          "stateMoe": 0.3,
+          "denominator": "Among households",
+          "source": "B28002"
+        },
+        {
+          "label": "Cable, fiber or DSL subscription",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 69.8,
+          "districtMoe": 1.5,
+          "state": 73.8,
+          "stateMoe": 0.5,
+          "denominator": "Among households",
+          "source": "B28002"
+        },
+        {
+          "label": "Below federal poverty level",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 11.1,
+          "districtMoe": 1.2,
+          "state": 11.9,
+          "stateMoe": 0.4,
+          "denominator": "Among people for whom poverty status was determined",
+          "source": "B17001"
+        }
+      ]
+    },
+    {
+      "title": "How residents get to work",
+      "note": "Selected commuting modes; the bars do not add up to 100%.",
+      "source": "B08301",
+      "sourceNote": "Percentages and margins of error calculated from the published counts.",
+      "rows": [
+        {
+          "label": "Drove alone",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 78.5,
+          "districtMoe": 1.2,
+          "state": 76.7,
+          "stateMoe": 0.4,
+          "denominator": "Among workers age 16+; selected categories"
+        },
+        {
+          "label": "Carpooled",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 10.1,
+          "districtMoe": 1,
+          "state": 9.1,
+          "stateMoe": 0.3,
+          "denominator": "Among workers age 16+; selected categories"
+        },
+        {
+          "label": "Worked from home",
+          "unit": "percent",
+          "maximum": 100,
+          "digits": 1,
+          "district": 7.2,
+          "districtMoe": 0.8,
+          "state": 9.8,
+          "stateMoe": 0.4,
+          "denominator": "Among workers age 16+; selected categories"
+        }
+      ]
+    }
+  ],
+  "election": {
+    "title": "2026 House election: state-reported totals",
+    "source": "2026election",
+    "date": "2026-11-03",
+    "total": 200059,
+    "denominator": "recorded candidate votes",
+    "note": "Indiana Election Division update Dec. 10, 2026; certification was not marked complete. The denominator is votes recorded for this race, not district turnout.",
+    "rows": [
+      {
+        "name": "Marlin A. Stutzman",
+        "party": "R",
+        "votes": 109736
+      },
+      {
+        "name": "Kelly Thompson",
+        "party": "D",
+        "votes": 90254
+      },
+      {
+        "name": "Phillip D. Beachy (write-in)",
+        "party": "I",
+        "votes": 69
+      }
+    ],
+    "statusSource": "electionStatus",
+    "countyVotes": [
+      {
+        "name": "Adams",
+        "votes": [
+          5613,
+          2790,
+          2
+        ]
+      },
+      {
+        "name": "Allen",
+        "votes": [
+          47025,
+          57957,
+          48
+        ]
+      },
+      {
+        "name": "Blackford",
+        "votes": [
+          2005,
+          1008,
+          4
+        ]
+      },
+      {
+        "name": "DeKalb",
+        "votes": [
+          7462,
+          4246,
+          0
+        ]
+      },
+      {
+        "name": "Huntington",
+        "votes": [
+          7044,
+          3782,
+          3
+        ]
+      },
+      {
+        "name": "Jay",
+        "votes": [
+          3211,
+          1579,
+          0
+        ]
+      },
+      {
+        "name": "Kosciusko (district portion)",
+        "votes": [
+          3287,
+          1642,
+          0
+        ]
+      },
+      {
+        "name": "LaGrange",
+        "votes": [
+          4374,
+          1979,
+          8
+        ]
+      },
+      {
+        "name": "Noble",
+        "votes": [
+          6922,
+          3823,
+          0
+        ]
+      },
+      {
+        "name": "Randolph (district portion)",
+        "votes": [
+          2709,
+          1484,
+          1
+        ]
+      },
+      {
+        "name": "Steuben",
+        "votes": [
+          6760,
+          3847,
+          1
+        ]
+      },
+      {
+        "name": "Wells",
+        "votes": [
+          6093,
+          2425,
+          1
+        ]
+      },
+      {
+        "name": "Whitley",
+        "votes": [
+          7231,
+          3692,
+          1
+        ]
+      }
+    ]
+  },
+  "news": [
+    {
+      "scope": "local",
+      "title": "Shaping the Next Decade: Fort Wayne Residents Help Build New Downtown ‘Blueprint’",
+      "source": "21Alive / WPTA",
+      "href": "https://www.21alivenews.com/2026/12/11/shaping-next-decade-fort-wayne-residents-help-build-new-downtown-blueprint/",
+      "date": "2026-12-10",
+      "place": "Fort Wayne · Allen County",
+      "topic": "Planning"
+    },
+    {
+      "scope": "state",
+      "title": "Nearly half of Indiana’s recently elected school board candidates ran without party affiliations",
+      "source": "Indiana Capital Chronicle",
+      "href": "https://indianacapitalchronicle.com/2026/12/11/nearly-half-of-indianas-recently-elected-school-board-candidates-ran-without-party-affiliations/",
+      "date": "2026-12-11",
+      "place": "Wells County · statewide",
+      "topic": "Elections",
+      "context": "Wells County school board races"
+    },
+    {
+      "scope": "local",
+      "title": "Department of Local Government Finance approves Allen County Fire & EMS consolidation",
+      "source": "WANE 15",
+      "href": "https://www.wane.com/top-stories/department-of-local-government-finance-approves-allen-county-fire-ems-consolidation/",
+      "date": "2026-12-10",
+      "place": "Allen County",
+      "topic": "Local government"
+    },
+    {
+      "scope": "national",
+      "title": "House passes bill to ban stock purchases by presidents and members of Congress",
+      "source": "CBS News",
+      "href": "https://www.cbsnews.com/news/house-passes-limits-stock-purchases/",
+      "date": "2026-12-09",
+      "place": "IN-03 delegation",
+      "topic": "Congress",
+      "context": "Rep. Stutzman voted yes on H.R. 11235",
+      "record": {
+        "label": "Official House roll call",
+        "href": "https://clerk.house.gov/Votes/2026346"
+      }
+    },
+    {
+      "scope": "local",
+      "title": "First Merchants Bank awards $20K grant to Brightpoint Development Fund",
+      "source": "21Alive / WPTA",
+      "href": "https://www.21alivenews.com/2026/12/10/first-merchants-bank-awards-20k-grant-brightpoint-development-fund/",
+      "date": "2026-12-10",
+      "place": "Northeast Indiana",
+      "topic": "Small business"
+    },
+    {
+      "scope": "local",
+      "title": "Vera Bradley has no current plans for Annual Outlet Sale in 2027 following quarterly earnings report",
+      "source": "21Alive / WPTA",
+      "href": "https://www.21alivenews.com/2026/12/10/vera-bradley-has-no-current-plans-annual-outlet-sale-2027-following-quarterly-earnings-report/",
+      "date": "2026-12-10",
+      "place": "Fort Wayne · Allen County",
+      "topic": "Business"
+    },
+    {
+      "scope": "local",
+      "title": "Structure fire occurs in Huntington",
+      "source": "Your News Local",
+      "href": "https://yournewslocal.com/article.php?slug=structure-fire-occurs-in-huntington",
+      "date": "2026-12-09",
+      "place": "Huntington · Huntington County",
+      "topic": "Public safety"
+    },
+    {
+      "scope": "state",
+      "title": "I&M customers to see lower electricity rates starting January under interim deal",
+      "source": "Indiana Capital Chronicle",
+      "href": "https://indianacapitalchronicle.com/2026/12/09/im-customers-to-see-lower-electricity-rates-starting-january-under-interim-deal/",
+      "date": "2026-12-09",
+      "place": "Northeast Indiana",
+      "topic": "Utilities",
+      "context": "Indiana Michigan Power customers"
+    },
+    {
+      "scope": "state",
+      "title": "Indiana A-F scores released for state’s new school accountability system",
+      "source": "Indiana Capital Chronicle",
+      "href": "https://indianacapitalchronicle.com/2026/12/09/indiana-a-f-scores-released-for-states-new-school-accountability-system/",
+      "date": "2026-12-09",
+      "place": "Statewide · includes IN-03 schools",
+      "topic": "Education"
+    },
+    {
+      "scope": "state",
+      "title": "Democratic lawmakers call for audit of Indiana’s school voucher program",
+      "source": "Indiana Capital Chronicle",
+      "href": "https://indianacapitalchronicle.com/2026/12/09/democratic-lawmakers-call-for-audit-of-indianas-school-voucher-program/",
+      "date": "2026-12-09",
+      "place": "Fort Wayne · Allen County",
+      "topic": "Education funding",
+      "context": "Quotes Fort Wayne state Rep. Phil GiaQuinta"
+    },
+    {
+      "scope": "national",
+      "title": "‘Got 730 Days’: Ben Cline Takes RSC Gavel With Plan to Win Back the House",
+      "source": "The Daily Signal",
+      "href": "https://www.dailysignal.com/2026/12/10/ben-cline-republican-study-gavel/",
+      "date": "2026-12-10",
+      "place": "IN-03 delegation",
+      "topic": "Congress",
+      "context": "Rep. Stutzman named budget task-force chair"
+    },
+    {
+      "scope": "national",
+      "title": "Indiana reports 1st measles death this year, as New York sees 2nd fatality amid outbreak",
+      "source": "ABC News",
+      "href": "https://abcnews.com/Health/new-york-records-2nd-measles-death-unvaccinated-child/story?id=138660997",
+      "date": "2026-12-04",
+      "place": "DeKalb County",
+      "topic": "Public health",
+      "context": "Indiana case was in DeKalb County"
+    },
+    {
+      "scope": "national",
+      "title": "Rep. Stutzman: GOP Must Finish Strong in Lame Duck",
+      "source": "Bloomberg Markets & Finance",
+      "href": "https://www.youtube.com/watch?v=rp7CNtVnFXg",
+      "date": "2026-11-19",
+      "place": "IN-03 delegation",
+      "topic": "Congress",
+      "context": "Original interview with Rep. Marlin Stutzman",
+      "access": "Video archive"
+    },
+    {
+      "scope": "local",
+      "title": "Two Vehicles Collide At County Road Intersection In DeKalb County",
+      "source": "WLKI 100.3",
+      "href": "https://www.wlki.com/view_article.php?id=5914",
+      "date": "2026-12-10",
+      "place": "Auburn · DeKalb County",
+      "topic": "Public safety"
+    },
+    {
+      "scope": "local",
+      "title": "Huntington University’s athletic director Lori Culler announces resignation",
+      "source": "Your News Local",
+      "href": "https://www.yournewslocal.com/article.php?slug=huntington-university-s-athletic-director-lori-culler-announces-resignation",
+      "date": "2026-12-09",
+      "place": "Huntington · Huntington County",
+      "topic": "Higher education"
+    }
+  ],
+  "placesNote": "The district covers all of Adams, Allen, Blackford, DeKalb, Huntington, Jay, LaGrange, Noble, Steuben, Wells and Whitley counties and part of Kosciusko and Randolph counties.",
+  "placesSource": "countyBoundary"
+}
