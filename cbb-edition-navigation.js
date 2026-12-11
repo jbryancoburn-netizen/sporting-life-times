@@ -285,3 +285,5 @@
     setTimeout(() => observer.disconnect(), 15000);
   }
 })();
+
+;(()=>{if(document.querySelector('script[data-slt-edition-shortcuts]'))return;const s=document.createElement('script');s.dataset.sltEditionShortcuts='';s.src='slt-edition-shortcuts.js?v=20261211';document.head.append(s);})();

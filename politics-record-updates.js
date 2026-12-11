@@ -138,3 +138,5 @@
       "Dates are the dates of the official votes, arguments, opinions, or enactments.";
   });
 })();
+
+;(()=>{if(document.querySelector('script[data-slt-edition-shortcuts]'))return;const s=document.createElement('script');s.dataset.sltEditionShortcuts='';s.src='slt-edition-shortcuts.js?v=20261211';document.head.append(s);})();
