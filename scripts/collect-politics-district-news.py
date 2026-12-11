@@ -35,12 +35,41 @@ IN03_LOCAL_FEEDS=(
     ("https://www.21alivenews.com/arc/outboundfeeds/rss/?outputType=xml", "21Alive", "local", "IN", None),
     ("https://www.wboi.org/news.rss", "WBOI", "local", "IN", None),
 )
-IN03_LOCAL_URLS={f[0] for f in IN03_LOCAL_FEEDS}
+def public_rss(host,category):
+    return f"https://{host}/search/?"+urlencode({"f":"rss","t":"article","c":category,"l":50,"s":"start_time","sd":"desc"})
+
+# These are the publishers' advertised public RSS endpoints. Use original
+# headlines, timestamps, and links; don't fetch subscription article bodies.
+# Name, exact canonical section path, and unambiguous regional anchors.
+IN03_NEWSPAPERS={
+    public_rss("www.journalgazette.net","local/*"): (
+        "The Journal Gazette","/local/",
+        r"allen county|fort wayne|new haven high school|east allen county schools|northwest allen county schools",
+    ),
+    public_rss("www.kpcnews.com","thestar"): (
+        "The Star","/thestar/",r"dekalb county|dekalb airport|auburn indiana|garrett indiana",
+    ),
+    public_rss("www.kpcnews.com","heraldrepublican"): (
+        "The Herald Republican","/heraldrepublican/",r"steuben county|angola indiana|city of angola|pokagon state park",
+    ),
+    public_rss("www.thepostandmail.com","news"): (
+        "The Post & Mail","/news/",r"whitley county|churubusco|columbia city indiana|south whitley",
+    ),
+    public_rss("www.decaturdailydemocrat.com","news"): (
+        "Decatur Daily Democrat","/news/",r"adams county|decatur indiana|berne indiana|south adams",
+    ),
+    public_rss("www.thecr.com","news"): (
+        "The Commercial Review","/news/",r"jay county|city of portland indiana",
+    ),
+}
+IN03_LISTINGS=re.compile(r"\b(?:jail bookings|police blotter|church bulletin|legal notice|public notices|daily obituaries)\b",re.I)
+IN03_NEWSPAPER_FEEDS=tuple((url,v[0],"local","IN",None) for url,v in IN03_NEWSPAPERS.items())
+IN03_LOCAL_URLS={f[0] for f in (*IN03_LOCAL_FEEDS,*IN03_NEWSPAPER_FEEDS)}
 IN03_ANCHORS=(
     ("Fort Wayne", r"\bfort wayne\b"),
     ("Northeast Indiana", r"\b(?:northeast|northeastern) indiana\b"),
     ("Indiana city", r"\b(?:angola|auburn|columbia city|decatur|huntington|kendallville|lagrange|new haven|warsaw) indiana\b"),
-    ("Indiana county", r"\b(?:adams|allen|dekalb|huntington|lagrange|noble|steuben|wells|whitley) county indiana\b"),
+    ("Indiana county", r"\b(?:adams|allen|blackford|dekalb|huntington|jay|lagrange|noble|steuben|wells|whitley) county indiana\b"),
 )
 MAX_AGE=dt.timedelta(days=35)
 NOW=dt.datetime.now(dt.timezone.utc)
@@ -155,7 +184,13 @@ def district_geography(entry, row, scope, feed):
     candidates=[title]
     if scope!="national":
         candidates.append(textkey((entry.get("metadata") or "")[:420]))
+    paper=IN03_NEWSPAPERS.get(feed)
+    if paper and not urlsplit(entry.get("url") or "").path.startswith(paper[1]):
+        return None
     for candidate in candidates:
+        if paper and (hit:=re.search(r"\b(?:"+paper[2]+r")\b",candidate)):
+            name=hit.group(0).title()
+            return name.replace("Dekalb","DeKalb")
         for label,pattern in IN03_ANCHORS:
             if match:=re.search(pattern,candidate):
                 return label if label in ("Fort Wayne","Northeast Indiana") else match.group(0).title()
@@ -171,7 +206,7 @@ def collect_original(rows,states,index,get=pull):
             return feed,publisher,scope,state,[],type(err).__name__
     articles={};health={};available={}
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-        for feed,publisher,scope,state,entries,error in pool.map(one,(*FEEDS,*IN03_LOCAL_FEEDS)):
+        for feed,publisher,scope,state,entries,error in pool.map(one,(*FEEDS,*IN03_LOCAL_FEEDS,*IN03_NEWSPAPER_FEEDS)):
             health[feed]={"name":publisher,"scope":scope,"state":state,"status":error or "reachable"}
             if error:continue
             checked=iso(NOW)
@@ -179,6 +214,11 @@ def collect_original(rows,states,index,get=pull):
             available[state]=available.get(state,0)+1
             for r in entries:
                 if not current(r["published_at"]):continue
+                # KPC shares headlines across publication feeds; attribute a
+                # story to the original publication path, never the syndicator.
+                if feed in IN03_NEWSPAPERS and (IN03_LISTINGS.search(r["title"])
+                        or not urlsplit(r["url"]).path.startswith(IN03_NEWSPAPERS[feed][1])):
+                    continue
                 matches=exact_title_members(r["title"],index,state)
                 for row in rows:
                     if state and row["state"]!=state:continue
@@ -191,6 +231,8 @@ def collect_original(rows,states,index,get=pull):
                         record=item(r["title"],publisher,r["url"],r["published_at"],row["id"],why,"publisher",scope,feed)
                         if place:
                             record.update(geography=place, topic="REGIONAL REPORTING")
+                        if feed in IN03_NEWSPAPERS:
+                            record["medium"]="newspaper"
                         articles.setdefault(row["id"],[]).append(record)
     return articles,health,available
 
@@ -221,9 +263,20 @@ def combine(incoming,old,*,balance_scopes=False):
         # A busy local news day must not erase the separate statewide and
         # national choices. Reserve space only when a source has a match.
         reserved=set()
+        papers={}
+        for i,r in enumerate(unique):
+            if r["scope"]=="local" and r.get("medium")=="newspaper" and r["source_kind"]=="publisher":
+                papers.setdefault(r["source"],i)
+        # Keep one recent link per local paper when articles qualify. Four
+        # slots suffice to balance those papers and the wider news sources.
+        lead="The Journal Gazette"
+        if lead in papers:
+            reserved.add(papers.pop(lead))
+        reserved.update(list(papers.values())[:MAX_ARTICLES//3-len(reserved)])
         for scope in ("local","state","national"):
             indices=[i for i,r in enumerate(unique) if r["scope"]==scope and r["source_kind"]=="publisher"]
-            reserved.update(indices[:MAX_ARTICLES//3])
+            available=MAX_ARTICLES//3-(len(reserved) if scope=="local" else 0)
+            reserved.update([i for i in indices if i not in reserved][:available])
         for i in range(len(unique)):
             if len(reserved)>=MAX_ARTICLES:
                 break

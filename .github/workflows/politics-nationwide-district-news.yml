@@ -4,6 +4,7 @@ on:
     # Fifty to seventy-five exact-district searches per batch; bounded free RSS usage.
     - cron: '17 * * * *'
   push:
+    branches: [main]
     paths:
       - 'scripts/collect-politics-district-news.py'
       - 'scripts/politics_district_sources.py'
