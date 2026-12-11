@@ -376,4 +376,15 @@ if(k==='retro'&&window.SLTCBBNet){
 }
 if(full)window.SLTRankingGames?.attach(rankContent,gender,overall);
 })();
-</script></body></html>
+</script><style>
+#ranking-scroll-nav{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;gap:6px}
+#ranking-scroll-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:92px;min-height:44px;padding:8px 13px;border:1px solid #94a3b8;border-radius:999px;background:#17263a;color:white;font:600 13px/1 system-ui,sans-serif;box-shadow:0 2px 8px #17263a33;cursor:pointer}
+#ranking-scroll-nav button:focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+#ranking-scroll-nav button:disabled{opacity:.55;cursor:default}
+@media(max-width:600px){#ranking-scroll-nav{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-direction:row}#ranking-scroll-nav button{min-width:76px}}
+</style>
+<nav id="ranking-scroll-nav" aria-label="Rankings page scroll navigation"><button type="button" data-edge="top"><span aria-hidden="true">↑</span> Top</button><button type="button" data-edge="bottom"><span aria-hidden="true">↓</span> Bottom</button></nav>
+<script>
+(()=>{const nav=document.getElementById('ranking-scroll-nav');const [top,bottom]=nav.querySelectorAll('button');const root=document.scrollingElement||document.documentElement;function sync(){const remaining=root.scrollHeight-root.clientHeight-root.scrollTop;top.disabled=root.scrollTop<=2;bottom.disabled=remaining<=2;}nav.addEventListener('click',e=>{const button=e.target.closest('button[data-edge]');if(!button)return;window.scrollTo({top:button.dataset.edge==='top'?0:root.scrollHeight,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});window.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);if(window.ResizeObserver)new ResizeObserver(sync).observe(document.body);sync();})();
+</script>
+</body></html>
