@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 from lxml import html
 EXTERNAL=re.compile(r'\b(?:associated press|reuters|bloomberg|cnn newsource|cbs newspath|nbc news|ap staff|ap news|the national desk|gray news staff|gray dc|national desk|the new york times)\b|\(ap\)',re.I)
 REJECT_HEAD=re.compile(r'\b(?:sponsored|advertorial|paid content|obituar\w+|horoscope|gift guide|opinion|editorial|letter[s]? to the editor|album review|game recap|first alert forecast)\b',re.I)
-SUBJECT=re.compile(r'\b(?:airports?|annex\w*|public safety|workforce|plann\w*|construction|grant|zoning|traffic|budget|commission|council(?:l?ors?)?|approve[ds]?|ordinance|health|school[s]?|deport\w*|utilities|treatment|election|housing|homele\w*|tax\w*|library|transit|community|traffic|street[s]?|road[s]?|railroad|fire|contract|data cent(?:er|re)\w*|public|permit|development|reserve|clinic|water|park[s]?)\b',re.I)
+SUBJECT=re.compile(r'\b(?:shelters?|overdose|settlement|ambulance|pedestrian|stormwater|donors?|fined|assembly|airports?|annex\w*|public safety|workforce|plann\w*|construction|grant|zoning|traffic|budget|commission|council(?:l?ors?)?|approve[ds]?|ordinance|health|school[s]?|deport\w*|utilities|treatment|election|housing|homele\w*|tax\w*|library|transit|community|traffic|street[s]?|road[s]?|railroad|fire|contract|data cent(?:er|re)\w*|public|permit|development|reserve|clinic|water|park[s]?)\b',re.I)
 def norm(v):
  return ' '.join(unescape(str(v or '')).split())
 def low(v): return unicodedata.normalize('NFKC',norm(v)).casefold()
@@ -82,6 +82,9 @@ def list_items(src,raw):
  if doc.tag.lower().endswith('feed'):
   return [(next((a.get('href') for a in node.findall('{*}link') if a.get('rel','alternate')=='alternate'),None),norm(node.findtext('{*}title')),date(node.findtext('{*}published'))) for node in doc.findall('{*}entry')]
  raise ValueError('not RSS or Atom')
+# Athletics belongs on its own desk; a visiting team's town does not locate a civic story.
+ATHLETIC_HEAD=re.compile(r"\b(?:water polo|basketball|football|volleyball|baseball|softball|soccer|lacrosse|hockey)\b.*\b(?:roundup|team upsets?|win over|victory over|defeats?|scores?)\b",re.I)
+
 def parse_article(source,u,cross,now,listed_title=None):
  h,final=pull(u,source['url'])
  if not canonical(source,final):return None,'untrusted_redirect'
@@ -108,7 +111,7 @@ def parse_article(source,u,cross,now,listed_title=None):
  h1=doc.xpath('//h1[normalize-space()][1]')
  title=norm(h1[0].text_content()) if h1 else norm(article.get('headline'))
  if len(title)<16 or len(title)>220 or REJECT_HEAD.search(title): return None,'unwanted_headline'
- if not SUBJECT.search(title):return None,'not_civic_topic'
+ if not SUBJECT.search(title) or ATHLETIC_HEAD.search(title):return None,'not_civic_topic'
  if listed_title and re.search(r'(?:opinion|guest column|editorial|sponsored)',listed_title,re.I):return None,'labelled_nonreporting'
  topic,gap=match(source,cross,title)
  if not topic:return None,gap
@@ -272,7 +275,7 @@ def validate_prior(row,outlets,cross,now,protected,legacy=False):
   check_origin(row['discovered_from'],hostname(src['url']))
   if row['via'] not in {'Original publisher RSS','Original publisher section','Original publisher news section','Verified exact publisher article fallback','Verified original publisher article'}:return None
   proof,reason=match(src,cross,row['title'])
-  if reason or not proof or row['topic']!='REGIONAL REPORTING' or not SUBJECT.search(row['title']) or REJECT_HEAD.search(row['title']):return None
+  if reason or not proof or row['topic']!='REGIONAL REPORTING' or not SUBJECT.search(row['title']) or REJECT_HEAD.search(row['title']) or ATHLETIC_HEAD.search(row['title']):return None
   if proof['districts']!=[d] or proof['place']!=row['geography'] or proof['geoid']!=row['geography_geoid'] or proof['featureType']!=row['geography_feature_type']:return None
   if not row['byline'] or EXTERNAL.search(row['byline']):return None
   pub,verified=(date(row.get(k)) for k in ('published_at','collected_at'))
