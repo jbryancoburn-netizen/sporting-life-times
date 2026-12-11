@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-11T03:30:59.234Z",
+  "as_of": "2026-12-11T08:01:12.102Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 5,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 583,
+    "duplicate_scorecards_collapsed": 584,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -90322,7 +90322,35 @@
       },
       "pregame_elo_home": 1448.3,
       "pregame_elo_away": 1453.1,
-      "pred_home_pct": 58.6
+      "pred_home_pct": 58.6,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-10-58-814",
+          "date": "2026-12-10",
+          "away": "baruch-college",
+          "home": "yeshiva-university",
+          "away_score": 60,
+          "home_score": 36,
+          "neutral": false,
+          "source_url": "https://athletics.baruch.cuny.edu/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://athletics.baruch.cuny.edu/sports/womens-basketball/schedule?grid=true",
+            "https://www.yumacs.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6661436",
+        "women-official-2026-12-10-58-814"
+      ],
+      "result_source_urls": [
+        "https://athletics.baruch.cuny.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6661436"
+      ],
+      "official_result_sources": [
+        "https://athletics.baruch.cuny.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.yumacs.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6668589",
@@ -90471,9 +90499,9 @@
       "date": "2026-12-10",
       "away": "st-josephs-li",
       "home": "u-s-merchant-marine-academy",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 63,
+      "home_score": 62,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671721",
       "source_provider": "NCAA GraphQL",
@@ -90589,9 +90617,9 @@
       "date": "2026-12-10",
       "away": "brevard-college",
       "home": "bob-jones",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 72,
+      "home_score": 52,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6678168",
       "source_provider": "NCAA GraphQL",
