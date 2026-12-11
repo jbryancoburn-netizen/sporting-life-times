@@ -310,6 +310,76 @@
         "placement": "away",
         "source_url": "https://www.golutes.com/sports/womens-basketball/schedule/2026-27?grid=true"
       }
+    },
+    {
+      "gender": "men",
+      "date": "2026-12-10",
+      "existing_game_id": "men-6674706",
+      "expected_status": "scheduled",
+      "expected_away_id": "wis-stout",
+      "expected_home_id": "oak-hills-christian",
+      "canonical_away_org_id": 803,
+      "canonical_home_org_id": null,
+      "away_label": "University of Wisconsin-Stout Polytechnic",
+      "home_label": "Oak Hills Christian College",
+      "away_score": 107,
+      "home_score": 41,
+      "status": "final",
+      "elo_eligible": false,
+      "neutral": false,
+      "venue": "Schreiber Activity Center",
+      "venue_location": "Bemidji, MN",
+      "source_type": "official_school_result",
+      "source_url": "https://stoutbluedevils.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "corroborating_urls": [
+        "https://events.uwstout.edu/event/university-of-wisconsin-stout-mens-basketball-at-oak-hills-christian-college",
+        "https://www.ncaa.com/game/6674706"
+      ],
+      "review_note": "UW–Stout’s season schedule explicitly lists the 107–41 road win on December 10 and names the Schreiber Activity Center; its university event lists the same venue and 6:30 p.m. Central tip. Oak Hills Christian is outside NCAA DIII. Do not change the NCAA game ID or enter it in RETRO.",
+      "verified_at": "2026-12-11",
+      "duplicate_school_calendar_fixture": {
+        "id": "d3-men-2026-12-10-803-other-3e4e92377053",
+        "date": "2026-12-10",
+        "source_owner_org_id": 803,
+        "placement": "away",
+        "external_opponent_label": "Oak Hills Christian College",
+        "source_url": "https://stoutbluedevils.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      }
+    },
+    {
+      "gender": "women",
+      "date": "2026-12-10",
+      "existing_game_id": "women-6671254",
+      "expected_status": "scheduled",
+      "expected_away_id": "penn-st-abington",
+      "expected_home_id": "cheyney",
+      "canonical_away_org_id": 30114,
+      "canonical_home_org_id": null,
+      "away_label": "Penn State University, Abington",
+      "home_label": "Cheyney University",
+      "away_score": 58,
+      "home_score": 82,
+      "status": "final",
+      "elo_eligible": false,
+      "neutral": false,
+      "venue": "",
+      "venue_location": "",
+      "source_type": "official_school_result",
+      "source_url": "https://abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "corroborating_urls": [
+        "https://cheyneyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6671254"
+      ],
+      "review_note": "Both programs confirm Penn State Abington was the visitor and that Cheyney won 82–58. The schools show conflicting locality labels, Glen Mills versus Cheyney, without naming an arena on the dated row; do not infer the venue. Cheyney is outside NCAA DIII. Do not change the NCAA game ID or enter it in RETRO.",
+      "verified_at": "2026-12-11",
+      "duplicate_school_calendar_fixture": {
+        "id": "d3-women-2026-12-10-30114-other-c7eaa062cc96",
+        "date": "2026-12-10",
+        "source_owner_org_id": 30114,
+        "placement": "away",
+        "external_opponent_label": "Cheyney University",
+        "source_url": "https://www.abingtonsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      }
     }
   ]
 }
