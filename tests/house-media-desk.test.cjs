@@ -1,6 +1,6 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {groups,localTime,safeURL}=require('../politics-house-media.js');
+const {groups,localTime,safeURL,recordingID,recordingPosition}=require('../politics-house-media.js');
 const now=new Date('2026-12-10T13:00:00Z');
 const item={program:'On Air',name:'A. Smith',date:'2026-12-10',timezone:'America/Chicago'};
 test('upcoming is chronological; past booking does not turn into an archived recording',()=>{
@@ -14,4 +14,14 @@ test('upcoming is chronological; past booking does not turn into an archived rec
  assert.match(localTime(early),/9:00 AM CST/);
  assert.equal(localTime(unknown),'Time not announced');
  assert.equal(safeURL('javascript:alert(1)'),'');
+});
+
+test("a verified media link has a safe stable anchor and an exact segment time",()=>{
+ const key="be528cd002f4f154f0f8";
+ assert.equal(recordingID("#onair-"+key),key);
+ assert.equal(recordingID("#onair-<script>"),"");
+ assert.equal(recordingID("#district-on-air"),"");
+ assert.equal(recordingPosition(205),"3:25");
+ assert.equal(recordingPosition("205"),"");
+ assert.equal(recordingPosition(-1),"");
 });

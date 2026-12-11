@@ -19,7 +19,10 @@ function groups(rows,now=new Date()){
  return {archive,coming};
 }
 const localTime=row=>row.start?new Intl.DateTimeFormat('en-US',{timeZone:row.timezone,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(row.start)):'Time not announced';
-if(typeof module!=='undefined'&&module.exports)module.exports={groups,safeURL,localTime};
+const recordingID=hash=>/^#onair-([a-f0-9]{20})$/.exec(hash||'')?.[1]||'';
+const recordingPosition=seconds=>Number.isSafeInteger(seconds)&&seconds>=0&&seconds<86400
+ ?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'';
+if(typeof module!=='undefined'&&module.exports)module.exports={groups,safeURL,localTime,recordingID,recordingPosition};
 if(typeof document==='undefined')return;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
 const add=(parent,...items)=>{for(const item of items)if(item)parent.append(item);return parent;};
@@ -50,6 +53,7 @@ function app(host,data){
  let limit=mode==='district'?8:12;
  function card(r,scheduled){
   const item=el('li',null,'onair-card onair-'+r.scope);
+  if(/^[a-f0-9]{20}$/.test(r.id||''))item.id='onair-'+r.id;
   const date=el('time',(scheduled?'':r.date_basis==='published'?'Posted ':'')+displayed(r.date), 'onair-date');
   date.dateTime=r.start||r.date;
   const meta=add(el('div',null,'onair-badges'),el('span',scopes[r.scope],'onair-scope'),el('span',formats[r.format]),el('span',r.outlet));
@@ -61,6 +65,8 @@ function app(host,data){
   }
   add(item,meta,title,date,scheduled?el('span',' · '+localTime(r)+(r.time_basis==='program'?' (program start)':'') ,'onair-time'):null);
   if(r.source_headline&&r.source_headline!==r.program)add(item,el('p',r.source_headline,'onair-original-headline'));
+  const position=!scheduled&&recordingPosition(r.segment_at_seconds);
+  if(position)add(item,el('p','Bill scope discussion starts at '+position+'.','onair-original-headline'));
   if(scheduled){
    add(links,link('Booking announcement ↗',r.url),link('Where to watch or listen ↗',r.watch_url));
   }else{
@@ -118,7 +124,20 @@ function app(host,data){
  }
  add(audit,sourceList);
  controls.addEventListener('input',()=>{limit=mode==='district'?8:12;draw();});
+ function jumpToRecording(){
+  const key=recordingID(location.hash);
+  if(!key)return;
+  const index=groups(baseRows).archive.findIndex(r=>r.id===key);
+  if(index<0)return;
+  if(!document.getElementById('onair-'+key)){
+   if(search)search.value='';
+   medium.value='';reach.value='';
+   limit=Math.max(limit,index+1);draw();
+  }
+  requestAnimationFrame(()=>document.getElementById('onair-'+key)?.scrollIntoView({block:'start'}));
+ }
  more.addEventListener('click',()=>{limit+=12;draw();});draw();
+ window.addEventListener('hashchange',jumpToRecording);jumpToRecording();
 }
 const host=document.querySelector('[data-house-media]');
 if(host)fetch('data/politics-house-media.json',{cache:'no-cache'}).then(r=>{
