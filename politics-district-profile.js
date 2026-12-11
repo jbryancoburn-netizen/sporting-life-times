@@ -742,6 +742,8 @@
       ["documentedTimelines","districts with at least one documented timeline"],
       ["localTimelines","districts with a local-action timeline in this national starter"],
       ["regionalNewsrooms","districts with a dedicated regional reporting front in this national inventory"],
+      ["reviewedAirportDistricts","districts with a new, dual-map verified airport funding trail"],
+      ["faaAwardDistricts","districts with an exact FAA award linked in that airport wave"],
     ];
     const census=E("ul","","region-national-coverage-list");
     for(const [k,label] of titles) if(Number.isSafeInteger(count[k]) && count[k]>=0 && count[k]<=info.districts.length)
