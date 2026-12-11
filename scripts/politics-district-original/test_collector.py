@@ -30,9 +30,12 @@ class CollectorTests(unittest.TestCase):
  def test_pinned_geometry_and_strict_split_detection(self):
   self.assertLess(GEO.stat().st_size,350_000)
   self.assertEqual(len(self.metadata['source_sha256']),1+2*len(self.metadata['states']))
-  self.assertEqual(sum(len(g) for g in self.g.values()),792)
-  self.assertEqual(sum(x['entire'] for g in self.g.values() for x in g.values()),663)
+  self.assertEqual(sum(len(g) for g in self.g.values()),910)
+  self.assertEqual(sum(x['entire'] for g in self.g.values() for x in g.values()),780)
   self.assertEqual(c.match({'state':'IA'},self.g,'West Des Moines council votes on city utilities')[1],'split_or_unresolved_place')
+  for st,city,seat in [('AR','Fayetteville','AR-03'),('CT','Hartford','CT-01'),('CT','Stamford','CT-04'),('FL','Pensacola','FL-01'),('HI','Hilo','HI-02'),('KS','Wichita','KS-04'),('OR','Eugene','OR-04'),('SC','Myrtle Beach','SC-07'),('WV','Morgantown','WV-02')]:
+   self.assertEqual(c.match({'state':st},self.g,city+' council approves a road repair')[0]['districts'],[seat])
+  self.assertEqual(c.match({'state':'SC'},self.g,'Charleston council votes on city utilities')[1],'split_or_unresolved_place')
   self.assertEqual(c.match({'state':'IA'},self.g,'Sioux County approves a new permit near Hull')[0]['districts'],['IA-04'])
   self.assertEqual(c.match({'state':'WY'},self.g,'Casper schools convene public hearing')[0]['districts'],['WY-00'])
   self.assertIn('MN-08',self.metadata['states']['MN']['districts'])

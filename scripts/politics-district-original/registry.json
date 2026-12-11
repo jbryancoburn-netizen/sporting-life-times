@@ -1072,6 +1072,613 @@
       ],
       "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
       "excludeAuthorPattern": "(?i)\\b(?:Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "kait",
+      "name": "KAIT",
+      "state": "AR",
+      "kind": "rss",
+      "url": "https://www.kait8.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kait8.com/news/"
+        }
+      ],
+      "brand": "KAIT"
+    },
+    {
+      "id": "wfsb",
+      "name": "WFSB",
+      "state": "CT",
+      "kind": "rss",
+      "url": "https://www.wfsb.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wfsb.com/news/"
+        }
+      ],
+      "brand": "WFSB"
+    },
+    {
+      "id": "wctv",
+      "name": "WCTV",
+      "state": "FL",
+      "kind": "rss",
+      "url": "https://www.wctv.tv/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wctv.tv/news/"
+        }
+      ],
+      "brand": "WCTV"
+    },
+    {
+      "id": "wjhg",
+      "name": "WJHG",
+      "state": "FL",
+      "kind": "rss",
+      "url": "https://www.wjhg.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wjhg.com/news/"
+        }
+      ],
+      "brand": "WJHG"
+    },
+    {
+      "id": "wcjb",
+      "name": "WCJB",
+      "state": "FL",
+      "kind": "rss",
+      "url": "https://www.wcjb.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wcjb.com/news/"
+        }
+      ],
+      "brand": "WCJB"
+    },
+    {
+      "id": "wwsb",
+      "name": "WWSB",
+      "state": "FL",
+      "kind": "rss",
+      "url": "https://www.mysuncoast.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.mysuncoast.com/news/"
+        }
+      ],
+      "brand": "WWSB"
+    },
+    {
+      "id": "hawaiinewsnow",
+      "name": "Hawaii News Now",
+      "state": "HI",
+      "kind": "rss",
+      "url": "https://www.hawaiinewsnow.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.hawaiinewsnow.com/news/"
+        }
+      ],
+      "brand": "Hawaii News Now"
+    },
+    {
+      "id": "kwch",
+      "name": "KWCH",
+      "state": "KS",
+      "kind": "rss",
+      "url": "https://www.kwch.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kwch.com/news/"
+        }
+      ],
+      "brand": "KWCH"
+    },
+    {
+      "id": "wibw",
+      "name": "WIBW",
+      "state": "KS",
+      "kind": "rss",
+      "url": "https://www.wibw.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wibw.com/news/"
+        }
+      ],
+      "brand": "WIBW"
+    },
+    {
+      "id": "kptv",
+      "name": "FOX 12 Oregon",
+      "state": "OR",
+      "kind": "rss",
+      "url": "https://www.kptv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kptv.com/news/"
+        }
+      ],
+      "brand": "FOX 12"
+    },
+    {
+      "id": "wmbf",
+      "name": "WMBF News",
+      "state": "SC",
+      "kind": "rss",
+      "url": "https://www.wmbfnews.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wmbfnews.com/news/"
+        }
+      ],
+      "brand": "WMBF"
+    },
+    {
+      "id": "wis",
+      "name": "WIS News 10",
+      "state": "SC",
+      "kind": "rss",
+      "url": "https://www.wistv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wistv.com/news/"
+        }
+      ],
+      "brand": "WIS"
+    },
+    {
+      "id": "live5",
+      "name": "Live 5 News",
+      "state": "SC",
+      "kind": "rss",
+      "url": "https://www.live5news.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.live5news.com/news/"
+        }
+      ],
+      "brand": "WCSC"
+    },
+    {
+      "id": "foxcarolina",
+      "name": "FOX Carolina",
+      "state": "SC",
+      "kind": "rss",
+      "url": "https://www.foxcarolina.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.foxcarolina.com/news/"
+        }
+      ],
+      "brand": "FOX Carolina"
+    },
+    {
+      "id": "wsaz",
+      "name": "WSAZ",
+      "state": "WV",
+      "kind": "rss",
+      "url": "https://www.wsaz.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wsaz.com/news/"
+        }
+      ],
+      "brand": "WSAZ"
+    },
+    {
+      "id": "wdtv",
+      "name": "WDTV",
+      "state": "WV",
+      "kind": "rss",
+      "url": "https://www.wdtv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wdtv.com/news/"
+        }
+      ],
+      "brand": "WDTV"
+    },
+    {
+      "id": "wtap",
+      "name": "WTAP",
+      "state": "WV",
+      "kind": "rss",
+      "url": "https://www.wtap.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wtap.com/news/"
+        }
+      ],
+      "brand": "WTAP"
+    },
+    {
+      "id": "kuaf",
+      "name": "KUAF",
+      "state": "AR",
+      "kind": "rss",
+      "url": "https://www.kuaf.com/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kuaf.com/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "ct-public",
+      "name": "Connecticut Public",
+      "state": "CT",
+      "kind": "rss",
+      "url": "https://www.ctpublic.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.ctpublic.org/news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "wuwf",
+      "name": "WUWF",
+      "state": "FL",
+      "kind": "rss",
+      "url": "https://www.wuwf.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wuwf.org/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "wusf",
+      "name": "WUSF",
+      "state": "FL",
+      "kind": "rss",
+      "url": "https://www.wusf.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wusf.org/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "hawaiipublicradio",
+      "name": "Hawaiʻi Public Radio",
+      "state": "HI",
+      "kind": "rss",
+      "url": "https://www.hawaiipublicradio.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.hawaiipublicradio.org/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "kmuw",
+      "name": "KMUW",
+      "state": "KS",
+      "kind": "rss",
+      "url": "https://www.kmuw.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kmuw.org/news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "klcc",
+      "name": "KLCC",
+      "state": "OR",
+      "kind": "rss",
+      "url": "https://www.klcc.org/politics-government.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.klcc.org/politics-government"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "ijpr",
+      "name": "Jefferson Public Radio",
+      "state": "OR",
+      "kind": "rss",
+      "url": "https://www.ijpr.org/politics-government.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.ijpr.org/politics-government"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "scetv-radio",
+      "name": "South Carolina Public Radio",
+      "state": "SC",
+      "kind": "rss",
+      "url": "https://www.southcarolinapublicradio.org/sc-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.southcarolinapublicradio.org/sc-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "kuer",
+      "name": "KUER",
+      "state": "UT",
+      "kind": "rss",
+      "url": "https://www.kuer.org/politics-government.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kuer.org/politics-government"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "wvpublic",
+      "name": "West Virginia Public Broadcasting",
+      "state": "WV",
+      "kind": "rss",
+      "url": "https://wvpublic.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://wvpublic.org/news/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "fayettevilleflyer",
+      "name": "Fayetteville Flyer",
+      "state": "AR",
+      "kind": "rss",
+      "url": "https://fayettevilleflyer.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://fayettevilleflyer.com/news/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "arkansasadvocate",
+      "name": "Arkansas Advocate",
+      "state": "AR",
+      "kind": "rss",
+      "url": "https://arkansasadvocate.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://arkansasadvocate.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "ctmirror",
+      "name": "CT Mirror",
+      "state": "CT",
+      "kind": "rss",
+      "url": "https://ctmirror.org/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://ctmirror.org/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "civilbeat",
+      "name": "Honolulu Civil Beat",
+      "state": "HI",
+      "kind": "rss",
+      "url": "https://www.civilbeat.org/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.civilbeat.org/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "bigislandnow",
+      "name": "Big Island Now",
+      "state": "HI",
+      "kind": "rss",
+      "url": "https://bigislandnow.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://bigislandnow.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "kansasreflector",
+      "name": "Kansas Reflector",
+      "state": "KS",
+      "kind": "rss",
+      "url": "https://kansasreflector.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://kansasreflector.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "oregon-capital-chronicle",
+      "name": "Oregon Capital Chronicle",
+      "state": "OR",
+      "kind": "rss",
+      "url": "https://oregoncapitalchronicle.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://oregoncapitalchronicle.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "scdailygazette",
+      "name": "South Carolina Daily Gazette",
+      "state": "SC",
+      "kind": "rss",
+      "url": "https://scdailygazette.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://scdailygazette.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "utahnewsdispatch",
+      "name": "Utah News Dispatch",
+      "state": "UT",
+      "kind": "rss",
+      "url": "https://utahnewsdispatch.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://utahnewsdispatch.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "stgeorge",
+      "name": "St. George News",
+      "state": "UT",
+      "kind": "rss",
+      "url": "https://www.stgeorgeutah.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.stgeorgeutah.com/news/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
+    },
+    {
+      "id": "wvwatch",
+      "name": "West Virginia Watch",
+      "state": "WV",
+      "kind": "rss",
+      "url": "https://westvirginiawatch.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://westvirginiawatch.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|CNN Newsource|Gray News|AP Staff)\\b"
     }
   ]
 }
