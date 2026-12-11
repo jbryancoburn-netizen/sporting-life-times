@@ -2,7 +2,7 @@ name: Refresh congressional member records
 on:
   schedule:
     - cron: '43 11 * * *'
-    - cron: '19 0-10,12-23 * * *'
+    - cron: '19 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,7 +28,7 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$SCHEDULE" = '19 0-10,12-23 * * *' ]; then
+          if [ "$SCHEDULE" = '19 * * * *' ]; then
             python scripts/refresh_member_records.py --if-new-votes
           else
             python scripts/refresh_member_records.py
