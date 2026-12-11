@@ -241,6 +241,36 @@
         "official_url": "https://wsuraiders.com/",
         "division_source": "https://web3.ncaa.org/directory/orgDetail?id=810",
         "division": "DI"
+      },
+      {
+        "id": "outside-manhattan-christian",
+        "name": "Manhattan Christian",
+        "division": "NCCAA",
+        "official_url": "https://mccthunder.com/sports/mens-basketball",
+        "division_source": "https://thenccaa.org/sports/2017/6/14/Member_Schools_Division_17-18.aspx"
+      },
+      {
+        "id": "outside-pacific-union",
+        "name": "Pacific Union",
+        "division": "NAIA",
+        "official_url": "https://www.puc.edu/life-at-puc/athletics",
+        "division_source": "https://www.puc.edu/life-at-puc/athletics"
+      },
+      {
+        "id": "outside-salish-kootenai",
+        "name": "Salish Kootenai College",
+        "division": "Other",
+        "official_url": "https://www.skc.edu/athletics/",
+        "division_source": "https://www.skc.edu/athletics/",
+        "classification_note": "The school identifies its basketball opposition as AIHEC programs and other Montana colleges. Not an NCAA divisional opponent."
+      },
+      {
+        "id": "outside-northwest-indian",
+        "name": "Northwest Indian College",
+        "division": "Other",
+        "official_url": "https://nwic.smartcatalogiq.com/en/2023-2025/2023-2025-catalog/student-resources/athletic-department",
+        "division_source": "https://nwic.smartcatalogiq.com/en/2023-2025/2023-2025-catalog/student-resources/athletic-department",
+        "classification_note": "The school athletic catalog confirms its basketball teams compete in the AIHEC tournament. Do not infer an NCAA or other league division."
       }
     ],
     "games": [
@@ -1298,6 +1328,93 @@
         "venue": "Nutter Center · Fairborn, OH",
         "venue_source_url": "https://malonepioneers.com/sports/mens-basketball/stats/2026-27/wright-state-university-exhibition-/boxscore/6902",
         "review_note": "The Division II team explicitly marks this an exhibition; the Division I team counts the fixture separately. Do not add to the DII overall record."
+      },
+      {
+        "id": "6676589",
+        "date": "2026-12-10",
+        "away": "outside-manhattan-christian",
+        "home": "missouri-western",
+        "status": "final",
+        "away_score": 67,
+        "home_score": 109,
+        "exhibition": false,
+        "neutral": false,
+        "official_url": "https://gogriffons.com/news/2026/12/10/mens-basketball-mens-basketball-secures-big-win-on-education-day.aspx",
+        "corroboration_url": "https://www.ncaa.com/game/6676589",
+        "venue": "MWSU Fieldhouse · St. Joseph, MO",
+        "venue_source_url": "https://gogriffons.com/sports/mens-basketball/stats/2026-27/manhattan-christian/boxscore/9709",
+        "start_time": "12:00 PM ET",
+        "box_url": "https://gogriffons.com/sports/mens-basketball/stats/2026-27/manhattan-christian/boxscore/9709"
+      },
+      {
+        "id": "6662204",
+        "date": "2026-12-10",
+        "away": "outside-ecclesia",
+        "home": "lincoln-mo",
+        "status": "final",
+        "away_score": 67,
+        "home_score": 99,
+        "exhibition": false,
+        "neutral": false,
+        "official_url": "https://lubluetigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://www.ncaa.com/game/6662204",
+        "venue": "Jason Gym · Jefferson City, MO",
+        "venue_source_url": "https://lubluetigers.com/sports/mens-basketball/stats/2026-27/ecclesia/boxscore/4607",
+        "start_time": "8:30 PM ET",
+        "box_url": "https://lubluetigers.com/sports/mens-basketball/stats/2026-27/ecclesia/boxscore/4607"
+      },
+      {
+        "id": "6677417",
+        "date": "2026-12-10",
+        "away": "outside-pacific-union",
+        "home": "san-francisco-state",
+        "status": "final",
+        "away_score": 59,
+        "home_score": 96,
+        "exhibition": false,
+        "neutral": false,
+        "official_url": "https://sfstategators.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://www.ncaa.com/game/6677417",
+        "venue": "San Francisco Federal Credit Union Gym at Don Nasser Family Plaza · San Francisco, CA",
+        "venue_source_url": "https://sfstategators.com/sports/mens-basketball/stats/2026-27/pacific-union/boxscore/7715",
+        "start_time": "10:00 PM ET",
+        "box_url": "https://sfstategators.com/sports/mens-basketball/stats/2026-27/pacific-union/boxscore/7715"
+      },
+      {
+        "id": "6665255",
+        "date": "2026-12-11",
+        "away": "outside-salish-kootenai",
+        "home": "montana-state-billings",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "exhibition": null,
+        "neutral": false,
+        "official_url": "https://msubsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "corroboration_url": "https://msubsports.com/news/2026/12/9/mens-basketball-msub-erupts-for-110-points-in-55-point-rout-of-west-coast-baptist.aspx",
+        "venue": "Alterowitz Gymnasium · Billings, MT",
+        "venue_source_url": "https://msubsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "start_time": "9:00 PM ET",
+        "classification_source_url": "https://msubsports.com/news/2026/12/9/mens-basketball-msub-erupts-for-110-points-in-55-point-rout-of-west-coast-baptist.aspx",
+        "status_note": "The official host calendar and preview confirm the matchup, time and arena. DII-side record status will be checked against the final."
+      },
+      {
+        "id": "6679071",
+        "date": "2026-12-11",
+        "away": "outside-northwest-indian",
+        "home": "saint-martin-s",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "exhibition": null,
+        "neutral": false,
+        "official_url": "https://smusaints.com/news/2026/12/7/mens-basketball-saints-mens-basketball-to-host-northwest-indian-college.aspx",
+        "corroboration_url": "https://smusaints.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "venue": "Marcus Pavilion · Lacey, WA",
+        "venue_source_url": "https://smusaints.com/news/2026/12/7/mens-basketball-saints-mens-basketball-to-host-northwest-indian-college.aspx",
+        "start_time": "9:00 PM ET",
+        "classification_source_url": "https://smusaints.com/news/2026/12/7/mens-basketball-saints-mens-basketball-to-host-northwest-indian-college.aspx",
+        "status_note": "The official host calendar and preview confirm the matchup, time and arena. DII-side record status will be checked against the final."
       }
     ]
   },
@@ -1533,6 +1650,42 @@
         "official_url": "https://oruathletics.com/",
         "division_source": "https://web3.ncaa.org/directory/orgDetail?id=527",
         "division": "DI"
+      },
+      {
+        "id": "outside-montana-state",
+        "name": "Montana State",
+        "division": "DI",
+        "official_url": "https://msubobcats.com/sports/womens-basketball",
+        "division_source": "https://www.montana.edu/data/about-msu/"
+      },
+      {
+        "id": "outside-uc-san-diego",
+        "name": "UC San Diego",
+        "division": "DI",
+        "official_url": "https://ucsdtritons.com/sports/womens-basketball",
+        "division_source": "https://web3.ncaa.org/directory/orgDetail?id=112"
+      },
+      {
+        "id": "outside-vermont-state-johnson",
+        "name": "Vermont State–Johnson",
+        "division": "DIII",
+        "official_url": "https://nvubadgers.com/landing/index",
+        "division_source": "https://web3.ncaa.org/directory/orgDetail?id=324"
+      },
+      {
+        "id": "outside-central-bible-university",
+        "name": "Central Bible University",
+        "division": "NCCAA",
+        "official_url": "https://cbusaints.com/sports/womens-basketball/schedule",
+        "division_source": "https://cbusaints.com/inside-athletics",
+        "classification_note": "Formerly listed by the host as Central Christian College of the Bible; not Central Christian College (Kan.)."
+      },
+      {
+        "id": "outside-robert-morris",
+        "name": "Robert Morris",
+        "division": "DI",
+        "official_url": "https://rmucolonials.com/sports/womens-basketball",
+        "division_source": "https://shipraiders.com/news/2026/11/11/preview-2026-27-womens-basketball.aspx"
       }
     ],
     "games": [
@@ -2433,6 +2586,94 @@
         "venue": "Mabee Center · Tulsa, OK",
         "venue_source_url": "https://rsuhillcats.com/sports/womens-basketball/stats/2026-27/oral-roberts-exhibition-/boxscore/7744",
         "review_note": "The Division II team explicitly marks this an exhibition; the Division I team counts the fixture separately. Do not add to the DII overall record."
+      },
+      {
+        "id": "6646015",
+        "date": "2026-12-10",
+        "away": "montana-state-university-billings",
+        "home": "outside-montana-state",
+        "status": "final",
+        "away_score": 53,
+        "home_score": 90,
+        "exhibition": false,
+        "neutral": false,
+        "official_url": "https://msubsports.com/news/2026/12/10/womens-basketball-jackets-fall-in-battle-with-montana-state.aspx",
+        "corroboration_url": "https://www.ncaa.com/game/6646015",
+        "venue": "Worthington Arena · Bozeman, MT",
+        "venue_source_url": "https://msubobcats.com/sports/womens-basketball/stats/2026-27/msu-billings/boxscore/7986",
+        "start_time": "9:00 PM ET",
+        "box_url": "https://msubobcats.com/sports/womens-basketball/stats/2026-27/msu-billings/boxscore/7986"
+      },
+      {
+        "id": "6646911",
+        "date": "2026-12-10",
+        "away": "california-state-university-san-marcos",
+        "home": "outside-uc-san-diego",
+        "status": "final",
+        "away_score": 35,
+        "home_score": 68,
+        "exhibition": true,
+        "neutral": false,
+        "official_url": "https://ucsdtritons.com/news/2026/12/10/womens-basketball-four-score-in-double-figures-as-tritons-top-san-marcos.aspx",
+        "corroboration_url": "https://ucsdtritons.com/news/2026/12/9/womens-basketball-non-conference-homestand-wraps-with-san-marcos-pacific.aspx",
+        "venue": "LionTree Arena · La Jolla, CA",
+        "venue_source_url": "https://ucsdtritons.com/boxscore.aspx?id=12426&path=wbball",
+        "start_time": "9:00 PM ET",
+        "box_url": "https://ucsdtritons.com/boxscore.aspx?id=12426&path=wbball",
+        "review_note": "Classified as an exhibition for Cal State San Marcos. Do not apply it to the DII overall record."
+      },
+      {
+        "id": "6659678",
+        "date": "2026-12-11",
+        "away": "outside-vermont-state-johnson",
+        "home": "saint-michael-s-college",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "exhibition": null,
+        "neutral": false,
+        "official_url": "https://smcathletics.com/sports/womens-basketball/schedule/2026-27",
+        "corroboration_url": "https://northeast10.org/schedule.aspx?schedule=4117",
+        "venue": "Ross Sports Center · Colchester, VT",
+        "venue_source_url": "https://smcathletics.com/sports/womens-basketball/schedule/2026-27",
+        "start_time": "6:00 PM ET",
+        "classification_source_url": "https://northeast10.org/schedule.aspx?schedule=4117",
+        "status_note": "Saint Michael’s and NE10 list the Pride Game; confirm DII record status with the final."
+      },
+      {
+        "id": "6659328",
+        "date": "2026-12-11",
+        "away": "outside-central-bible-university",
+        "home": "rockhurst-university",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "exhibition": null,
+        "neutral": false,
+        "official_url": "https://rockhursthawks.com/news/2026/12/9/womens-basketball-hawks-look-to-bounce-back-with-pair-of-non-conference-matchups.aspx",
+        "corroboration_url": "https://cbusaints.com/sports/womens-basketball/schedule",
+        "venue": "Mason-Halpin Field House · Kansas City, MO",
+        "venue_source_url": "https://rockhursthawks.com/news/2026/12/9/womens-basketball-hawks-look-to-bounce-back-with-pair-of-non-conference-matchups.aspx",
+        "start_time": "6:15 PM ET",
+        "classification_source_url": "https://cbusaints.com/sports/womens-basketball/schedule",
+        "status_note": "Central Bible lists an exhibition for its team; Rockhurst lists a nonconference fixture. Do not infer the DII record status before the final."
+      },
+      {
+        "id": "6649565",
+        "date": "2026-12-11",
+        "away": "shippensburg-university-of-pennsylvania",
+        "home": "outside-robert-morris",
+        "status": "scheduled",
+        "away_score": null,
+        "home_score": null,
+        "exhibition": true,
+        "neutral": false,
+        "official_url": "https://shipraiders.com/news/2026/11/11/preview-2026-27-womens-basketball.aspx",
+        "corroboration_url": "https://rmucolonials.com/sports/womens-basketball/schedule",
+        "venue": "UPMC Events Center · Moon Township, PA",
+        "venue_source_url": "https://rmucolonials.com/sports/womens-basketball/schedule",
+        "start_time": "7:00 PM ET",
+        "review_note": "Shippensburg labels this an exhibition for the DII team."
       }
     ]
   }
