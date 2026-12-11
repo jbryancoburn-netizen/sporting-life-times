@@ -2,7 +2,14 @@ name: Refresh congressional member records
 on:
   schedule:
     - cron: '43 11 * * *'
+    - cron: '19 0-10,12-23 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/politics-member-records.yml'
+      - 'scripts/refresh_member_records.py'
+      - 'tests/test_member_records.py'
 permissions:
   contents: write
 concurrency:
@@ -18,7 +25,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Read official rosters and recent roll-call records
-        run: python scripts/refresh_member_records.py
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          if [ "$SCHEDULE" = '19 0-10,12-23 * * *' ]; then
+            python scripts/refresh_member_records.py --if-new-votes
+          else
+            python scripts/refresh_member_records.py
+          fi
       - name: Validate roster and roll-call coverage
         run: python -m unittest discover -s tests -p test_member_records.py
       - name: Update the records for the next Pages cycle

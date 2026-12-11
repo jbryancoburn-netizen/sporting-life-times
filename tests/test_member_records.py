@@ -60,5 +60,24 @@ class MemberRecords(unittest.TestCase):
             module.vote_row("senate",119,2,2026,299,raw,{},{})
 
 
+    def test_hourly_index_check_does_not_read_individual_votes(self):
+        seen = []
+        def load(name, url):
+            seen.append(name)
+            if name == "house-index":
+                return b'<a href="https://clerk.house.gov/cgi-bin/vote.asp?year=2026&rollnumber=354">354</a>'
+            if name == "senate-index":
+                return b'<roll_call_vote><congress>119</congress><session>2</session><votes><vote><vote_number>00302</vote_number></vote></votes></roll_call_vote>'
+            self.fail("Hourly freshness probe tried to fetch " + name)
+        self.assertEqual(module.current_roll_maxima(119, 2, 2026, load), {"house": 354, "senate": 302})
+        self.assertCountEqual(seen, ["house-index", "senate-index"])
+        with self.assertRaises(ValueError):
+            module.current_roll_maxima(119, 1, 2026, load)
+
+    def test_regressions_cannot_overwrite_verified_records(self):
+        module.assert_no_roll_regression({"house": 354, "senate": 302}, {"house": 346, "senate": 300})
+        with self.assertRaisesRegex(ValueError, "senate rolled back"):
+            module.assert_no_roll_regression({"house": 354, "senate": 299}, {"house": 346, "senate": 300})
+
 if __name__ == "__main__":
     unittest.main()

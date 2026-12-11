@@ -176,20 +176,52 @@ def vote_row(chamber, congress, session, year, number, raw, persons, senate_lis)
             "issue": issue.strip(), "bill": bill_slug(congress, issue), "url": link, "cast": cast}
 
 
+def house_roll_numbers(page):
+    return {int(n) for n in re.findall(r"rollnumber=(\d+)", page, flags=re.I) if SEQ.fullmatch(n)}
+
+
+def senate_roll_numbers(raw, congress, session):
+    data = ET.fromstring(raw)
+    if (data.findtext("congress"), data.findtext("session")) != (str(congress), str(session)):
+        raise ValueError("invalid Senate archive index")
+    return {int(x.findtext("vote_number")) for x in data.findall("votes/vote")}
+
+
+def snapshot_roll_maxima(snapshot):
+    return {chamber: max((r["number"] for r in snapshot["votes"][chamber]), default=0)
+            for chamber in ("house", "senate")}
+
+
+def current_roll_maxima(congress, session, year, load):
+    """Read the two official indexes without downloading individual votes or rosters."""
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        h = pool.submit(load, "house-index", HOUSE_INDEX.format(year=year, index="index"))
+        s = pool.submit(load, "senate-index", SENATE_INDEX.format(congress=congress, session=session))
+        house = house_roll_numbers(h.result().decode("windows-1252"))
+        senate = senate_roll_numbers(s.result(), congress, session)
+    if not house or not senate:
+        raise ValueError("one or both official roll call indexes did not contain any votes")
+    return {"house": max(house), "senate": max(senate)}
+
+
+def assert_no_roll_regression(actual, minimum):
+    for chamber, count in minimum.items():
+        if actual[chamber] < count:
+            raise ValueError(f"{chamber} rolled back from #{count} to #{actual[chamber]}; last verified snapshot retained")
+
+
 def vote_inputs(congress, session, year, load):
     h = load("house-index", HOUSE_INDEX.format(year=year, index="index")).decode("windows-1252")
     extra = re.findall(r'HREF="(ROLL_\d+).asp"', h, flags=re.I)
     if not extra:
         raise ValueError("House Clerk archive index is unavailable")
-    current = re.findall(r"rollnumber=(\d+)", h, flags=re.I)
+    hrolls = house_roll_numbers(h)
     for part in extra[:2]:
         archive = load("house-index-" + part[-3:], HOUSE_INDEX.format(year=year, index=part)).decode("windows-1252")
-        current.extend(re.findall(r"rollnumber=(\d+)", archive, flags=re.I))
-    hrolls = {int(n) for n in current if SEQ.fullmatch(n)}
-    senate_data = ET.fromstring(load("senate-index", SENATE_INDEX.format(congress=congress, session=session)))
-    if (senate_data.findtext("congress"), senate_data.findtext("session")) != (str(congress), str(session)):
-        raise ValueError("invalid Senate archive index")
-    srolls = {int(x.findtext("vote_number")) for x in senate_data.findall("votes/vote")}
+        hrolls.update(house_roll_numbers(archive))
+    srolls = senate_roll_numbers(load("senate-index", SENATE_INDEX.format(congress=congress, session=session)), congress, session)
+    if not hrolls or not srolls:
+        raise ValueError("one or both official roll call indexes did not contain any votes")
     result = [(c, n) for c, rolls in [("house", hrolls), ("senate", srolls)] for n in sorted(rolls, reverse=True)[:VOTE_WINDOW]]
     if not result:
         raise ValueError("no rolls in either chamber")
@@ -238,6 +270,7 @@ def main():
     parser.add_argument("--cache", type=Path, help="Read previously captured first-party sources")
     parser.add_argument("--atlas", type=Path, default=ATLAS)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--if-new-votes", action="store_true", help="Check only official roll call indexes when already current")
     args = parser.parse_args()
     atlas = json.loads(args.atlas.read_text())
 
@@ -247,11 +280,25 @@ def main():
             return (args.cache / f"{name}{ext}").read_bytes()
         return remote(url)
 
+    previous = json.loads(args.out.read_text()) if args.out.exists() else None
+    expected = None
+    calendar_year = datetime.now(ZoneInfo("America/New_York")).year
+    if args.if_new_votes and previous and previous.get("vote_year") == calendar_year:
+        expected = current_roll_maxima(previous["congress"], previous["session"], calendar_year, load)
+        have = snapshot_roll_maxima(previous)
+        assert_no_roll_regression(expected, have)
+        print("Official roll call index maxima:", json.dumps(expected, sort_keys=True))
+        if expected == have:
+            print("Already current; no roster or individual vote download needed.")
+            return
     output = build(atlas, load)
+    actual = snapshot_roll_maxima(output)
+    if previous and all(previous.get(key) == output[key] for key in ("congress", "session", "vote_year")):
+        assert_no_roll_regression(actual, expected or snapshot_roll_maxima(previous))
     args.out.write_text(json.dumps(output, ensure_ascii=False, sort_keys=True, separators=(",", ":"))+"\n")
     from collections import Counter
     print(json.dumps({"offices": len(output["house_offices"]), "members": Counter(x["chamber"] for x in output["members"].values()),
-                      "votes": {c: len(v) for c, v in output["votes"].items()}, "roster": output["roster_dates"]}))
+                      "votes": {c: len(v) for c, v in output["votes"].items()}, "latest_rolls": actual, "roster": output["roster_dates"]}))
 
 
 if __name__ == "__main__":
