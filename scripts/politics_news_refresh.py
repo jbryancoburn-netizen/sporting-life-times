@@ -17,6 +17,12 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "politics-news.json"
+REVIEWED = ROOT / "data" / "politics-news-reviewed-links.json"
+REVIEWED_HOSTS = {
+    "AP News": ("apnews.com",),
+    "Reuters": ("reuters.com",),
+    "The Washington Post": ("washingtonpost.com",),
+}
 UTC = dt.timezone.utc
 NOW = lambda: dt.datetime.now(UTC)
 USER_AGENT = "Political-Life-and-Times/1.0 (+https://jbryancoburn-netizen.github.io/sporting-life-times/politics.html; headline link syndication)"
@@ -178,6 +184,33 @@ def retain_on_outage(data: dict, previous: dict) -> dict:
     return data
 
 
+def merge_reviewed_links(data: dict, reviewed: dict, now: dt.datetime) -> dict:
+    """Supplement the wire with time-bounded, directly verified publisher links."""
+    checked = as_utc(reviewed.get("checked_at", ""))
+    if not checked or not 0 <= (now - checked).total_seconds() <= 72 * 3600:
+        return data
+    articles = {item["url"].lower().rstrip("/"): item for item in data["articles"]}
+    accepted = 0
+    for item in reviewed.get("articles", []):
+        source = item.get("source", "")
+        title = item.get("title", "").strip()
+        url = allowed_article_link(item.get("url", ""), REVIEWED_HOSTS.get(source, ()))
+        published = as_utc(item.get("published_at", ""))
+        if not url or not title or not published or published > checked:
+            continue
+        if not 0 <= (now - published).total_seconds() <= 72 * 3600:
+            continue
+        articles.setdefault(url.lower().rstrip("/"), {
+            "title": title[:240], "url": url, "source": source,
+            "published_at": published.isoformat(timespec="seconds"), "reviewed": True,
+        })
+        accepted += 1
+    if not accepted:
+        return data
+    rows = sorted(articles.values(), key=lambda item: item["published_at"], reverse=True)[:90]
+    return dict(data, articles=rows, article_count=len(rows), reviewed_at=checked.isoformat(timespec="seconds"))
+
+
 def main() -> int:
     data = build()
     print("Politics news providers:", json.dumps(data["sources"], sort_keys=True))
@@ -188,6 +221,8 @@ def main() -> int:
         data = retain_on_outage(data, json.loads(OUTPUT.read_text(encoding="utf-8")))
     except (OSError, ValueError, TypeError):
         pass
+    if REVIEWED.exists():
+        data = merge_reviewed_links(data, json.loads(REVIEWED.read_text(encoding="utf-8")), NOW())
     OUTPUT.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("Published", data["article_count"], "links from", data["source_count"], "reachable feeds.")
     return 0

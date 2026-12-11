@@ -1,5 +1,7 @@
 (() => {
   const date = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', dateStyle: 'full'});
+  const calendarDay = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric'});
+  const todayLink = document.getElementById('today-headlines-label');
   const stamp = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'short'});
   document.getElementById('edition-date').textContent = date.format(new Date());
   const front = document.getElementById('news-front');
@@ -21,7 +23,7 @@
     heading.append(link);
     const meta = document.createElement('p');
     meta.className = 'story-meta';
-    meta.textContent = item.source + ' · ' + stamp.format(Date.parse(item.published_at)) + ' ET' + (item.retained ? ' · Last verified' : '');
+    meta.textContent = item.source + ' · ' + stamp.format(Date.parse(item.published_at)) + ' ET' + (item.retained ? ' · Last verified' : item.reviewed ? ' · Publisher link verified' : '');
     article.append(meta, heading);
     return article;
   }
@@ -43,10 +45,14 @@
       const checked = Date.parse(data.updated_at);
       if (!fresh.length || !Number.isFinite(checked)) throw new Error('Invalid feed');
       articles = fresh;
-      status.textContent = (Date.now() - checked > 3 * 3600000 ? 'Last available edition · ' : 'Sources checked ') + stamp.format(checked) + ' ET';
-      if (Date.now() - Date.parse(fresh[0].published_at) > 3 * 3600000) {
-        status.textContent += ' · Newest headline ' + stamp.format(Date.parse(fresh[0].published_at)) + ' ET';
-      }
+      const now = Date.now();
+      const today = calendarDay.format(now);
+      const todayCount = fresh.filter(item => calendarDay.format(Date.parse(item.published_at)) === today).length;
+      if (todayLink) todayLink.textContent = todayCount ? `${todayCount} headline${todayCount === 1 ? '' : 's'} today` : 'No headlines today yet';
+      status.textContent = (now - checked > 3 * 3600000 ? 'Automatic refresh delayed · Last feed check ' : 'Feeds checked ')
+        + stamp.format(checked) + ' ET · Newest headline ' + stamp.format(Date.parse(fresh[0].published_at)) + ' ET';
+      const reviewed = Date.parse(data.reviewed_at);
+      if (Number.isFinite(reviewed)) status.textContent += ' · Links verified ' + stamp.format(reviewed) + ' ET';
       const distinct = new Set();
       const lead = fresh.filter(item => {
         if (distinct.has(item.source)) return false;
