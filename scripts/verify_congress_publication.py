@@ -119,6 +119,8 @@ def check_national_district_desks(base, known):
         expected.setdefault(seat[:2],set()).add(seat)
     require(len(expected)==50,"National local desk index must have 50 state shards")
     coverage = dict.fromkeys(("campusDirectories","datedCampus","governmentDirectories","datedDecisions","documentedTimelines","verifiedLocalPortals","agendaOrMinutes","localTimelines"),0)
+    if "regionalNewsrooms" in index.get("coverage",{}):
+        coverage["regionalNewsrooms"]=0
     verification={relative:index}
     for code, seats in sorted(expected.items()):
         path=f"data/politics-district-national/{code.lower()}.json"
@@ -146,6 +148,44 @@ def check_national_district_desks(base, known):
             coverage["governmentDirectories"]+=bool(refs)
             coverage["datedDecisions"]+=bool(records)
             coverage["documentedTimelines"]+=bool(timelines)
+            if "regional" in entry:
+                require("regionalNewsrooms" in coverage, "National index omits its regional newsroom count")
+                region=entry["regional"]
+                require(isinstance(region,dict) and is_day(region.get("checked")) and
+                        all(isinstance(region.get(k),str) and region[k].strip() for k in
+                            ("label","deck","localLabel","stateLabel")),
+                        f"Invalid regional newsroom metadata on {seat}")
+                news=region.get("rows")
+                require(isinstance(news,list) and bool(news),f"Missing original regional reporting on {seat}")
+                local={"local","state","national"}
+                def regional_url(raw):
+                    from urllib.parse import urlsplit
+                    u=urlsplit(raw)
+                    return (u.netloc.lower().removeprefix("www."),u.path.rstrip("/"),tuple(
+                        x for x in u.query.split("&") if x and not x.startswith("utm_")))
+                seen_news=set()
+                for row in news:
+                    require(isinstance(row,dict) and row.get("scope") in local and is_day(row.get("date")) and
+                            is_source_url(row.get("href")) and
+                            all(isinstance(row.get(k),str) and row[k].strip() for k in ("title","source","place")),
+                            f"Invalid original regional reporting on {seat}")
+                    marker=regional_url(row["href"])
+                    require(marker not in seen_news,f"Duplicate original regional article on {seat}")
+                    seen_news.add(marker)
+                    record=row.get("record")
+                    if record is not None:
+                        require(isinstance(record,dict) and isinstance(record.get("label"),str) and record["label"].strip()
+                                and isinstance(record.get("href"),str) and (is_source_url(record["href"]) or
+                                re.fullmatch(r"#(?:region|congressional-record)-[a-z0-9]+(?:-[a-z0-9]+)*",record["href"])),
+                                f"Invalid original reporting cross-reference on {seat}")
+                papers=region.get("publishers",[])
+                require(isinstance(papers,list) and all(isinstance(o,dict) and is_source_url(o.get("href")) and
+                        all(isinstance(o.get(k),str) and o[k].strip() for k in ("name","area","kind")) for o in papers),
+                        f"Bad regional publisher directory on {seat}")
+                boundary=region.get("boundary")
+                require(isinstance(boundary,dict) and isinstance(boundary.get("label"),str) and boundary["label"].strip()
+                        and is_source_url(boundary.get("href")),f"Missing original regional boundary on {seat}")
+                coverage["regionalNewsrooms"]+=1
             levels={gov.get(r.get("id"),{}).get("coverageLevel") for r in refs}
             coverage["verifiedLocalPortals"]+=bool(levels & {"official-agenda","official-minutes","official-homepage"})
             coverage["agendaOrMinutes"]+=bool(levels & {"official-agenda","official-minutes"})

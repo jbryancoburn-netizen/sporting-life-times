@@ -238,8 +238,13 @@
     const normalize = text => (text || "").toLowerCase().replace(/^the\s+/,"").replace(/[^a-z0-9]/g,"");
     const paperNames = new Set((d.publishers || []).filter(p=>p.kind==="Newspaper").map(p=>normalize(p.name)));
     const now = Date.now();
-    const box = section("region-reporting",newsroom ? "Northeast Indiana newsroom" : "The regional wire",newsroom ? "District news" : "What’s happening here",
-      newsroom ? "Local reporting first, with Indiana and national coverage when it connects to this district." : "Original reporting from local, statewide and national outlets. Every story links back to its publisher.");
+    const box = section("region-reporting",d.newsroomLabel || (newsroom ? "Northeast Indiana newsroom" : "The regional wire"),newsroom ? "District news" : "What’s happening here",
+      d.newsroomDeck || (newsroom ? "Local reporting first, with Indiana and national coverage when it connects to this district." : "Original reporting from local, statewide and national outlets. Every story links back to its publisher."));
+    if (d.boundary?.label && safe(d.boundary.href)) {
+      const note=E("p","","region-source");
+      note.append(A(d.boundary.label,safe(d.boundary.href)));
+      box.querySelector("header").append(note);
+    }
     const header = box.querySelector("header");
     const filters = E("div","","region-news-filter");
     filters.setAttribute("role","group");filters.setAttribute("aria-label","Filter district headlines by coverage");
@@ -247,7 +252,7 @@
     const status = E("p","","region-sr-only");status.setAttribute("role","status");
     const buttons = new Map();
     const options = newsroom
-      ? {local:"Local",state:"Indiana",national:"National",all:"All"}
+      ? {local:"Local",state:d.stateLabel || "Indiana",national:"National",all:"All"}
       : {all:"All reporting",...scopes};
     let lead;
     if (newsroom) {
@@ -265,7 +270,8 @@
       context.append(E("strong",s.place));
       if (s.topic || s.context) context.append(document.createTextNode(" · "+[s.topic,s.context].filter(Boolean).join(" · ")));
       row.append(meta,headline,context);
-      if (s.record?.label && safe(s.record.href)) row.append(A(s.record.label,safe(s.record.href),"region-story-record"));
+      const reference=safe(s.record?.href) || (/^#(?:region|congressional-record)-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s.record?.href || "") ? s.record.href : "");
+      if (s.record?.label && reference) row.append(A(s.record.label,reference,"region-story-record"));
       return row;
     }
     function select(scope,full=false) {
@@ -305,7 +311,7 @@
         const entries=all.filter(s=>s!==feature);
         total+=all.length;
         const stack=E("section","","region-news-stack");stack.dataset.scope=scope;
-        const title=E("h3", newsroom && active==="local" ? "Around northeast Indiana" : (d.scopeLabels?.[scope] || label));stack.append(title);
+        const title=E("h3", newsroom && active==="local" ? (d.localLabel || "Around northeast Indiana") : (d.scopeLabels?.[scope] || label));stack.append(title);
         if (entries.length) {
           const list=E("ul");
           const visible=expanded ? entries : active==="all" ? entries.slice(0,3) : entries.slice(0,8);
@@ -361,8 +367,8 @@
     box.append(filters);
     if (lead) box.append(lead);
     box.append(status,stream,updates,links);
-    window.addEventListener("politics:district-news",event=>fromFeed(event.detail));
-    if (window.PoliticsDistrictNewsSnapshot) fromFeed(window.PoliticsDistrictNewsSnapshot);
+    if (!d.curatedOnly) window.addEventListener("politics:district-news",event=>fromFeed(event.detail));
+    if (!d.curatedOnly && window.PoliticsDistrictNewsSnapshot) fromFeed(window.PoliticsDistrictNewsSnapshot);
     else render();
     root.append(box);if(!newsroom)addJump("District news",box.id);
   }
@@ -687,9 +693,10 @@
     else nationalStateLabel(box,"No local government source or dated record verified here yet","empty");
     return box;
   }
-  function nationalTimelines(timelines, office) {
+  function nationalTimelines(timelines, office, boundaryNote) {
     const box=section("region-story-timelines","Original records, in order","Follow the story","Timelines connect verified documents, public actions or recorded votes. A federal vote is not evidence of a district-level outcome.");
     box.classList.add("region-extra-desk","region-timeline-desk","region-records");
+    if(typeof boundaryNote==="string" && boundaryNote)box.append(E("p",boundaryNote,"region-source"));
     if(office?.status==="former; seat vacant" && office.name && date(office.serviceEnded) && safe(office.vacancySource)){
       const vacancy=E("p",office.name+" left office "+date(office.serviceEnded)+". These records are historical. ","region-source");
       vacancy.append(A("House Clerk vacancy record",safe(office.vacancySource)));
@@ -734,6 +741,7 @@
       ["datedDecisions","districts with dated decisions desk records"],
       ["documentedTimelines","districts with at least one documented timeline"],
       ["localTimelines","districts with a local-action timeline in this national starter"],
+      ["regionalNewsrooms","districts with a dedicated regional reporting front in this national inventory"],
     ];
     const census=E("ul","","region-national-coverage-list");
     for(const [k,label] of titles) if(Number.isSafeInteger(count[k]) && count[k]>=0 && count[k]<=info.districts.length)
@@ -764,11 +772,24 @@
     for(const [label,id] of [["Campus desk","region-campus"],["What’s being decided","region-decisions"],["Follow the story","region-story-timelines"],["Coverage & sources","region-district-source-audit"]]){
       if(d || id==="region-district-source-audit")nav.append(A(label,"#"+id));
     }
-    head.append(nav);
+    if (Array.isArray(d?.regional?.rows) && d.regional.rows.some(s =>
+        Object.hasOwn(scopes,s.scope) && s.source && s.title && s.place && date(s.date) && safe(s.href))) {
+      const regional=d.regional;
+      const front={newsroom:true,curatedOnly:true,news:regional.rows,newsChecked:regional.checked,
+        publishers:regional.publishers,leadPublisher:regional.leadPublisher,
+        newsroomLabel:regional.label,newsroomDeck:regional.deck,localLabel:regional.localLabel,
+        stateLabel:regional.stateLabel,boundary:regional.boundary};
+      document.body.dataset.districtRegionalFront="true";
+      reporting(front);
+      publishers(front);
+      const mast=document.querySelector("#region-reporting .region-section-head");
+      if (mast) mast.append(nav);
+      addJump("District news","region-reporting");
+    } else head.append(nav);
     nationalCoverage(head,info,state,d,!d);
     root.append(head);
     if(d){
-      root.append(nationalCampus(d.campus),nationalDecisions(d.decisions,state.governmentSources),nationalTimelines(d.timelines,d.timelineOffice));
+      root.append(nationalCampus(d.campus),nationalDecisions(d.decisions,state.governmentSources),nationalTimelines(d.timelines,d.timelineOffice,d.timelineBoundaryNote));
     }
     root.hidden=false;
     document.body.dataset.regionalEdition="true";
