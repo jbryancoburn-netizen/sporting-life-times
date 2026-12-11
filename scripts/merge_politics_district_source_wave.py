@@ -88,6 +88,22 @@ def assemble(base, out, inputs):
                 publishers=[dict(name=publisher,area=local,href=href,kind=kind)])
             regional["districts"][seat]=fresh
     port=read(inputs/"port-richey.json")
+    local_path=inputs/"local-timelines.json"
+    local_timelines=read(local_path).get("districts",{}) if local_path.is_file() else {}
+    if set(local_timelines)-set(districts):raise ValueError("Unknown canonical local timeline seat")
+    for seat,timelines in local_timelines.items():
+        if seat in KNOWN_GOLDSTANDARDS:continue
+        dest=districts[seat]["timelines"]
+        seen={x["id"] for x in dest}
+        first_national=next((i for i,t in enumerate(dest) if t.get("congress")),len(dest))
+        records=[]
+        for t in timelines:
+            if t["id"] in seen:continue
+            assert len(set(url_key(r["href"]) for r in t["rows"]))==len(t["rows"]) and len(t["rows"])>=2
+            assert not t.get("congress") and t.get("scope") and t.get("title")
+            records.append(t)
+            seen.add(t["id"])
+        dest[first_national:first_national]=records
     for source in (civic,campus,airports,regional):
         if set(source["districts"])-set(districts):raise ValueError("Unknown canonical district in input")
     for seat, d in civic["districts"].items():
@@ -169,7 +185,8 @@ def assemble(base, out, inputs):
     # Regression safeguards: previous entries remain unchanged and in order.
     for seat,d in districts.items():
         before=baseline[seat]
-        assert [t for t in d["timelines"] if "projectEvidence" not in t]==before["timelines"],seat
+        old_ids={t["id"] for t in before["timelines"]}
+        assert [t for t in d["timelines"] if t["id"] in old_ids]==before["timelines"],seat
         assert d["decisions"]["rows"][:len(before["decisions"]["rows"])]==before["decisions"]["rows"],seat
         assert d["campus"]["rows"][:len(before["campus"]["rows"])]==before["campus"]["rows"],seat
         if seat in KNOWN_GOLDSTANDARDS:assert d==before
