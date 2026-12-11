@@ -39,7 +39,7 @@ test('ledger groups fixed destinations and ranks visited destinations by edition
   visit('ncaam-rankings.html?gender=men&poll=retro', storage);
   const [, nav, shortcuts] = visit('ncaam-slate.html?gender=men&date=2026-12-09', storage);
   assert.equal(nav.children.find(link => link.textContent === 'Conferences').href, 'ncaam-conference.html?gender=men');
-  assert.deepEqual(shortcuts.children.map(node => node.attributes['aria-label']), ['Quick links', 'Most visited']);
+  assert.deepEqual(shortcuts.children.map(node => node.attributes['aria-label']), ['Ledger tools', 'Most visited']);
   assert.deepEqual(links(shortcuts.children[0]).map(link => link.textContent),
     ['NCAA NET', 'Forecast Ledger', 'Conference projections']);
   assert.deepEqual(links(shortcuts.children[0]).map(link => link.href), [

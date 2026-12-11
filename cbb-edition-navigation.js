@@ -12,12 +12,12 @@
   const lowerSection = { scores: 'Scores', ledger: 'Scores', teams: 'Teams', conferences: 'Conferences',
     elo: 'Rankings', retro: 'Rankings', matchup: 'RETRO', 'matchup-lab': 'RETRO', sources: 'Sources & coverage' };
   const sections = {
-    'Scores': ['ncaam-slate.html'],
+    'Scores': ['ncaam-slate.html', 'd2-game.html'],
     'Teams': ['ncaam-team.html', 'ncaaw-team.html', 'd2-team.html'],
     'Conferences': ['ncaam-conference.html', 'ncaaw-conference.html'],
     'Rankings': ['ncaam-rankings.html', 'ncaam-elo.html'],
     'Brackets': ['ncaam-tournament.html', 'cbb-conference-championship.html'],
-    'Players': ['ncaam-players.html', 'cbb-stats.html', 'cbb-impact.html', 'cbb-player.html'],
+    'Players': ['ncaam-players.html', 'cbb-stats.html', 'cbb-impact.html', 'cbb-player.html', 'd2-players.html'],
     'RETRO': ['retro-intelligence.html', 'retro-forecast-ledger.html', 'ncaam-predictor.html', 'ncaam-preseason-lab.html'],
     'News': ['ncaam.html'],
     'History': ['ncaam-history.html', 'ncaam-rivalry.html', 'cbb-logo-credits.html']
@@ -38,7 +38,7 @@
         'Scores': desk('ledger', 'scores'), 'Teams': desk('teams', 'teams'),
         'Conferences': desk('conferences', 'conferences'), 'Rankings': desk('retro', 'elo'),
         'News': base,
-        ...(level === 2 ? {'RETRO': desk('matchup', 'matchup-lab'), 'Matchup Lab': desk('matchup','matchup-lab')} : {}),
+        ...(level === 2 ? {'Players': 'd2-players.html' + suffix, 'RETRO': desk('matchup', 'matchup-lab'), 'Matchup Lab': desk('matchup','matchup-lab')} : {}),
         'Sources & coverage': desk('sources', 'sources')
       };
     }
@@ -220,7 +220,7 @@
         part.append(caption, links);
         return part;
       };
-      shortcuts.append(group('Quick links', 'quick', fixed));
+      shortcuts.append(group('Ledger tools', 'quick', fixed));
       if (frequent.length) shortcuts.append(group('Most visited', 'frequent', frequent));
       header.append(shortcuts);
     }
