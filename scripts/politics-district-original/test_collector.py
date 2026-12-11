@@ -28,14 +28,16 @@ class CollectorTests(unittest.TestCase):
   cls.outlets,cls.g,cls.metadata,cls.sha,cls.protected=c.load_configuration(REGISTRY,GEO,SHA)
 
  def test_pinned_geometry_and_strict_split_detection(self):
-  self.assertLess(GEO.stat().st_size,140_000)
-  self.assertEqual(len(self.metadata['source_sha256']),27)
-  self.assertEqual(sum(len(g) for g in self.g.values()),341)
-  self.assertEqual(sum(x['entire'] for g in self.g.values() for x in g.values()),328)
+  self.assertLess(GEO.stat().st_size,350_000)
+  self.assertEqual(len(self.metadata['source_sha256']),1+2*len(self.metadata['states']))
+  self.assertEqual(sum(len(g) for g in self.g.values()),792)
+  self.assertEqual(sum(x['entire'] for g in self.g.values() for x in g.values()),663)
   self.assertEqual(c.match({'state':'IA'},self.g,'West Des Moines council votes on city utilities')[1],'split_or_unresolved_place')
   self.assertEqual(c.match({'state':'IA'},self.g,'Sioux County approves a new permit near Hull')[0]['districts'],['IA-04'])
   self.assertEqual(c.match({'state':'WY'},self.g,'Casper schools convene public hearing')[0]['districts'],['WY-00'])
   self.assertIn('MN-08',self.metadata['states']['MN']['districts'])
+  self.assertEqual(c.match({'state':'TX'},self.g,'Tyler council votes on Creek project')[0]['districts'],['TX-01'])
+  self.assertEqual(c.match({'state':'TX'},self.g,'Lufkin council votes on Creek project')[0]['districts'],['TX-36'])
   for st in ('AK','DE','ND','SD','VT','WY'):
    self.assertEqual(self.metadata['states'][st]['districts'],[st+'-00'])
   self.assertEqual(c.match({'state':'RI'},self.g,'Providence council votes on its budget')[1],'split_or_unresolved_place')
@@ -45,6 +47,11 @@ class CollectorTests(unittest.TestCase):
   self.assertEqual(c.match({'state':'ME'},self.g,'Waldo County budget discussion starts')[0]['districts'],['ME-02'])
   self.assertEqual(c.match({'state':'ME'},self.g,'Portland public road project enters construction')[0]['districts'],['ME-01'])
   self.assertTrue(c.match({'state':'ME'},self.g,'Portland public road project enters construction')[0]['state_required'])
+
+ def test_athletics_results_do_not_establish_civic_geography(self):
+  self.assertTrue(c.ATHLETIC_HEAD.search('Shelter Island boys basketball team upsets East Islip'))
+  self.assertTrue(c.ATHLETIC_HEAD.search('Girls Water Polo Roundup: Win Over Thousand Oaks'))
+  self.assertFalse(c.ATHLETIC_HEAD.search('Berkeley school board approves funding for basketball gym renovations'))
 
  def test_sha_mismatch_and_wrong_congress(self):
   with tempfile.TemporaryDirectory() as p:

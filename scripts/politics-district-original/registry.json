@@ -640,6 +640,438 @@
         "https://whatsupnewp.com/2026/12/holder-reelected-mayor-as-new-newport-city-council-and-school-committee-take-office/",
         "https://whatsupnewp.com/2026/11/newport-city-council-backs-6-million-letter-of-intent-for-north-end-property/"
       ]
+    },
+    {
+      "id": "kltv",
+      "name": "KLTV",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.kltv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kltv.com/news/"
+        }
+      ],
+      "singletons": [
+        "https://www.kltv.com/2026/12/10/tyler-approves-construction-address-erosion-between-new-copeland-east-rieck/",
+        "https://www.kltv.com/2026/12/11/longview-city-council-keeps-city-manager-place/",
+        "https://www.kltv.com/2026/12/08/smith-county-courthouse-ribbon-cutting-set-jan-8/"
+      ],
+      "brand": "KLTV"
+    },
+    {
+      "id": "ktre",
+      "name": "KTRE",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.ktre.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.ktre.com/news/"
+        }
+      ],
+      "brand": "KTRE"
+    },
+    {
+      "id": "kcbd",
+      "name": "KCBD",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.kcbd.com/arc/outboundfeeds/rss/?outputType=xml",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kcbd.com/news/"
+        }
+      ],
+      "brand": "KCBD"
+    },
+    {
+      "id": "kfdx",
+      "name": "Texoma’s Homepage",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.texomashomepage.com/feed/",
+      "articlePattern": "^/news/local-news/[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.texomashomepage.com/news/local-news/"
+        }
+      ],
+      "brand": "KFDX",
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]"
+    },
+    {
+      "id": "kut",
+      "name": "KUT News",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.kut.org/austin.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kut.org/austin"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Texas Tribune|Associated Press)\\b"
+    },
+    {
+      "id": "tpr",
+      "name": "Texas Public Radio",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.tpr.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.tpr.org/news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Texas Tribune|Associated Press)\\b"
+    },
+    {
+      "id": "kwbu",
+      "name": "KWBU",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.kwbu.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kwbu.org/news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Texas Tribune|Associated Press)\\b"
+    },
+    {
+      "id": "mrfp",
+      "name": "Marfa Public Radio",
+      "state": "TX",
+      "kind": "rss",
+      "url": "https://www.marfapublicradio.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.marfapublicradio.org/news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Texas Tribune|Associated Press)\\b"
+    },
+    {
+      "id": "lostcoast",
+      "name": "Lost Coast Outpost",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://lostcoastoutpost.com/feed/",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}[a-z0-9][a-z0-9-]{14,}/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://lostcoastoutpost.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "oaklandside",
+      "name": "The Oaklandside",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://oaklandside.org/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/(?:[^/]+/){0,2}[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://oaklandside.org/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "berkeleyside",
+      "name": "Berkeleyside",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://www.berkeleyside.org/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/(?:[^/]+/){0,2}[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.berkeleyside.org/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "san-jose-spotlight",
+      "name": "San José Spotlight",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://sanjosespotlight.com/feed/",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}[a-z0-9][a-z0-9-]{14,}/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://sanjosespotlight.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "voice-of-oc",
+      "name": "Voice of OC",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://voiceofoc.org/feed/",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/(?:[^/]+/){0,2}[^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://voiceofoc.org/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "noozhawk",
+      "name": "Noozhawk",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://www.noozhawk.com/feed/",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}[a-z0-9][a-z0-9-]{14,}/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.noozhawk.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "lookout-santacruz",
+      "name": "Lookout Santa Cruz",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://lookout.co/feed/",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}[a-z0-9][a-z0-9-]{14,}/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://lookout.co/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:CalMatters|Associated Press|Reuters|Bay City News|KQED)\\b"
+    },
+    {
+      "id": "capradio",
+      "name": "CapRadio",
+      "state": "CA",
+      "kind": "section",
+      "url": "https://www.capradio.org/news",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}[a-z0-9][a-z0-9-]{14,}/?$",
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|CalMatters|Associated Press|Reuters)\\b"
+    },
+    {
+      "id": "kqed",
+      "name": "KQED",
+      "state": "CA",
+      "kind": "section",
+      "url": "https://www.kqed.org/news",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}[a-z0-9][a-z0-9-]{14,}/?$",
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|CalMatters|Associated Press|Reuters)\\b"
+    },
+    {
+      "id": "kvpr",
+      "name": "KVPR",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://www.kvpr.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kvpr.org/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|CalMatters|Associated Press|Reuters)\\b"
+    },
+    {
+      "id": "kcbx",
+      "name": "KCBX",
+      "state": "CA",
+      "kind": "rss",
+      "url": "https://www.kcbx.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kcbx.org/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|CalMatters|Associated Press|Reuters)\\b"
+    },
+    {
+      "id": "wxxi",
+      "name": "WXXI News",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://www.wxxinews.org/local-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wxxinews.org/local-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "wskg",
+      "name": "WSKG",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://www.wskg.org/news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wskg.org/news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "ncpr",
+      "name": "North Country Public Radio",
+      "state": "NY",
+      "kind": "section",
+      "url": "https://www.northcountrypublicradio.org/news",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "wshu",
+      "name": "WSHU Public Radio",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://www.wshu.org/long-island-news.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wshu.org/long-island-news"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "wbfo",
+      "name": "WBFO",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://www.wbfo.org/local.rss",
+      "articlePattern": "^/(?:[a-z][a-z0-9-]*/){0,4}\\d{4}-\\d{2}-\\d{2}/[a-z0-9][^/]+/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wbfo.org/local"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" RichTextStoryBody \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:NPR|Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "adirondack-explorer",
+      "name": "Adirondack Explorer",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://www.adirondackexplorer.org/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.adirondackexplorer.org/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "new-york-focus",
+      "name": "New York Focus",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://nysfocus.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://nysfocus.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "riverheadlocal",
+      "name": "RiverheadLOCAL",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://riverheadlocal.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://riverheadlocal.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Associated Press|Reuters|Gothamist)\\b"
+    },
+    {
+      "id": "shelter-island",
+      "name": "Shelter Island Reporter",
+      "state": "NY",
+      "kind": "rss",
+      "url": "https://shelterislandreporter.timesreview.com/feed/",
+      "articlePattern": "^/(?:\\d{4}/\\d{2}/\\d{2}/[^/]+|[a-z-]+/[a-z0-9][^/]+|[a-z0-9-]{14,})/?$",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://shelterislandreporter.timesreview.com/"
+        }
+      ],
+      "paragraphXPath": "//*[contains(concat(\" \",normalize-space(@class),\" \"),\" entry-content \")]//p[normalize-space()] | //article//p[normalize-space()]",
+      "excludeAuthorPattern": "(?i)\\b(?:Associated Press|Reuters|Gothamist)\\b"
     }
   ]
 }
