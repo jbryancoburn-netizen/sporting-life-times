@@ -1,4 +1,4 @@
-/* Cross-newspaper links stay in the header, outside the edition menus. */
+/* The same visible desk menu and quick-link order on all reader pages. */
 [data-slt-desk-switch] {
   box-sizing: border-box;
   inline-size: 100%;
@@ -9,15 +9,25 @@
 }
 [data-slt-desk-switch] .slt-desk-switch__inner {
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .375rem;
   max-inline-size: 77rem;
   margin-inline: auto;
   padding: .4rem clamp(.5rem, 2vw, 1rem);
 }
-[data-slt-desk-switch] .slt-desk-switch__inner > a {
+[data-slt-desk-switch] .slt-desk-switch__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .375rem;
+}
+[data-slt-desk-switch] .slt-desk-switch__row--quick {
+  margin-block-start: .3rem;
+}
+[data-slt-desk-switch] .slt-desk-switch__caption {
+  color: #c2d9ef;
+  font: 700 .7rem/1.2 system-ui, sans-serif;
+  margin-inline-end: .15rem;
+}
+[data-slt-desk-switch] .slt-desk-switch__row > a {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -32,17 +42,31 @@
   font: 650 .8rem/1.2 system-ui, sans-serif;
   white-space: nowrap;
 }
-[data-slt-desk-switch] .slt-desk-switch__inner > a[aria-current="page"] {
+[data-slt-desk-switch] .slt-desk-switch__row--quick > a {
+  min-block-size: 1.95rem;
+  background: #233b55;
+  border-color: #526d89;
+  padding-inline: .5rem;
+  font-size: .73rem;
+}
+[data-slt-desk-switch] .slt-desk-switch__row > a[aria-current="page"] {
   background: #deedff;
   border-color: #deedff;
   color: #14263a;
 }
-[data-slt-desk-switch] .slt-desk-switch__inner > a:hover,
-[data-slt-desk-switch] .slt-desk-switch__inner > a:focus-visible {
+[data-slt-desk-switch] .slt-desk-switch__row > a:hover,
+[data-slt-desk-switch] .slt-desk-switch__row > a:focus-visible {
   background: #d4e7ff;
   color: #14263a;
 }
-[data-slt-desk-switch] .slt-desk-switch__inner > a:focus-visible {
+[data-slt-desk-switch] .slt-desk-switch__row > a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+}
+/* Do not also show the old, unevenly loaded floating edition shortcuts. */
+body:has(>[data-slt-desk-switch]) > #slt-edition-shortcuts {
+  display: none;
+}
+@media (max-width: 520px) {
+  [data-slt-desk-switch] .slt-desk-switch__caption { display: none; }
 }
