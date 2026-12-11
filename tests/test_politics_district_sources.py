@@ -61,6 +61,15 @@ class DistrictSourceTests(unittest.TestCase):
         self.assertEqual(collector.district_geography({"title":"A hospital in Fort Wayne to expand"},in03,"national",NPR[0]),"Fort Wayne")
         self.assertIsNone(collector.district_geography({"title":"Auburn hires new coach"},in03,"state","https://indianacapitalchronicle.com/feed/"))
         self.assertIsNone(collector.district_geography({"title":"Indiana legislature votes on bill"},in03,"state","https://indianacapitalchronicle.com/feed/"))
+    def test_in03_paper_excludes_wrong_kpc_edition_and_unrelated_syndication(self):
+        in03={"id":"IN-03"}
+        url=collector.public_rss("www.kpcnews.com","thestar")
+        row={"title":"County airport gets federal funds","url":"https://www.kpcnews.com/thestar/article_1.html",
+             "metadata":"The DeKalb Airport is planning a new runway."}
+        self.assertEqual(collector.district_geography(row,in03,"local",url),"DeKalb Airport")
+        self.assertIsNone(collector.district_geography({**row,"url":"https://www.kpcnews.com/columnists/article_1.html"},in03,"local",url))
+        self.assertIsNone(collector.district_geography({**row,"metadata":"The Chicago airport is planning a new runway."},in03,"local",url))
+        self.assertIsNone(collector.district_geography(row,{"id":"IN-02"},"local",url))
     def test_in03_scope_balance_and_url_deduplication(self):
         def story(name,scope,days,**fields):
             return {**collector.item(name,"Publisher","https://example.org/"+name.replace(" ","-"),SAMPLE_TIME-dt.timedelta(days=days),
