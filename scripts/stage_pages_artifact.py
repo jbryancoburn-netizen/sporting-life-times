@@ -9,6 +9,8 @@ from pathlib import Path
 import json
 import shutil
 
+from stage_desk_switch import stage_desk_switch
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "_pages_site"
 
@@ -91,6 +93,9 @@ OUT.mkdir()
 for child in ROOT.iterdir():
     if child != OUT:
         visit(child)
+
+desk_pages = stage_desk_switch(OUT)
+print(f"Visible newspaper desk switches staged on {desk_pages} pages.")
 
 # These seven verified score files are browser inputs for the head-to-head archive.
 rivalry_results = [

@@ -1,0 +1,48 @@
+/* Cross-newspaper links stay in the header, outside the edition menus. */
+[data-slt-desk-switch] {
+  box-sizing: border-box;
+  inline-size: 100%;
+  background: #14263a;
+  border-block-end: 1px solid #304960;
+  color: #f5f9ff;
+  margin: 0;
+}
+[data-slt-desk-switch] .slt-desk-switch__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .375rem;
+  max-inline-size: 77rem;
+  margin-inline: auto;
+  padding: .4rem clamp(.5rem, 2vw, 1rem);
+}
+[data-slt-desk-switch] .slt-desk-switch__inner > a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.375rem;
+  border: 1px solid #7088a2;
+  border-radius: 999px;
+  padding: .3rem clamp(.5rem, 2vw, .85rem);
+  background: linear-gradient(#304d69, #213950);
+  color: #f5f9ff;
+  text-decoration: none;
+  font: 650 .8rem/1.2 system-ui, sans-serif;
+  white-space: nowrap;
+}
+[data-slt-desk-switch] .slt-desk-switch__inner > a[aria-current="page"] {
+  background: #deedff;
+  border-color: #deedff;
+  color: #14263a;
+}
+[data-slt-desk-switch] .slt-desk-switch__inner > a:hover,
+[data-slt-desk-switch] .slt-desk-switch__inner > a:focus-visible {
+  background: #d4e7ff;
+  color: #14263a;
+}
+[data-slt-desk-switch] .slt-desk-switch__inner > a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
