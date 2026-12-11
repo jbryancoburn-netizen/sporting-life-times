@@ -185,3 +185,47 @@ body.dpe-profile[data-house-page][data-district-newsroom] .mast.dpe-hero .dpe-he
 .region-issues .region-issue-sources a{font-weight:730}
 .region-issues .region-issue-sources time{color:#496577}
 @media(min-width:660px){.region-issues .region-issue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Optional reporting desks and one-source-per-step timelines. */
+#region-campus,#region-decisions,.region-story-timeline,[id^="region-decisions-source-"]{scroll-margin-top:1rem}
+#region-reporting .region-local-jumps{display:flex;gap:.34rem .46rem;flex-wrap:wrap;margin-top:.25rem}
+#region-reporting .region-local-jumps a{display:inline-flex;align-items:center;min-height:2rem;border:1px solid #a6d0ca;border-radius:999px;background:#edf7f5;color:#165b58;text-decoration:none;font-size:.75rem;font-weight:740;padding:.25rem .57rem}
+#region-reporting .region-local-jumps a:hover{text-decoration:underline}
+#region-reporting .region-local-jumps a:focus-visible{outline:2px solid #175c9b;outline-offset:3px}
+#district-regional-edition .region-extra-desk{border-top:.24rem solid #2a897d}
+#district-regional-edition .region-decision-desk{border-top-color:#517da4}
+#district-regional-edition .region-desk-grid{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.58rem}
+#district-regional-edition .region-desk-item{border:1px solid #cddfe7;border-radius:.59rem;background:#f4f9fc;padding:.67rem .75rem;min-width:0}
+#district-regional-edition .region-desk-item h3,#district-regional-edition .region-desk-item h4{font:740 .93rem/1.34 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:#18364e;margin:.19rem 0 .24rem}
+#district-regional-edition .region-desk-meta,#district-regional-edition .region-desk-origin{font-size:.72rem;color:#435f73;line-height:1.38}
+#district-regional-edition .region-desk-context{font-size:.77rem;color:#263e54;margin-top:.26rem;line-height:1.47}
+#district-regional-edition .region-desk-status{display:inline-block;background:#e6f3ee;color:#275b52;border-radius:.37rem;font-size:.69rem;font-weight:730;line-height:1.31;padding:.18rem .47rem;margin:.29rem 0 .13rem}
+#district-regional-edition .region-desk-status[data-stage=scheduled]{background:#fff1df;color:#765019}
+#district-regional-edition .region-desk-status[data-stage=unverified]{background:#edf0f2;color:#4b5e6a}
+#district-regional-edition .region-desk-source-links{list-style:none;display:flex;flex-wrap:wrap;gap:.28rem .72rem;padding:0;margin:.32rem 0 0;font-size:.72rem;font-weight:690}
+#district-regional-edition .region-desk-drawer{margin:.63rem 0 0;border-top:1px solid #d5e2e9;padding:.42rem 0 .12rem}
+#district-regional-edition .region-desk-drawer summary{color:#1a5374;font-weight:760;font-size:.8rem;cursor:pointer}
+#district-regional-edition .region-desk-drawer .region-desk-grid{margin-top:.51rem}
+#district-regional-edition .region-decision-lane+ .region-decision-lane{margin-top:.75rem}
+#district-regional-edition .region-decision-lane>h3{font:780 .87rem/1.3 system-ui,sans-serif;text-transform:none;letter-spacing:normal;color:#274b66;margin:.1rem 0 .37rem}
+.region-issues .region-story-timeline{margin:.7rem 0;border:1px solid #bdd9e2;border-radius:.68rem;overflow:hidden;background:#f1f8fb}
+.region-issues .region-story-timeline summary{cursor:pointer;padding:.67rem .84rem;color:#205e65;font:.77rem/1.4 system-ui,sans-serif}
+.region-issues .region-story-timeline summary strong{font-size:.87rem;margin-right:.47rem}
+.region-issues .region-story-timeline ol{list-style:none;display:grid;padding:0 .8rem .56rem;margin:0}
+.region-issues .region-story-timeline li{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem 1rem;min-width:0;padding:.54rem .12rem;border-top:1px solid #ccdee7;scroll-margin-top:1rem}
+.region-issues .region-timeline-date{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .45rem;font-size:.72rem;color:#415d70;font-weight:720}
+.region-issues .region-timeline-kind{border-radius:.32rem;background:#dceceb;color:#215e58;padding:.13rem .34rem}
+.region-issues .region-timeline-content h4{font:730 .87rem/1.28 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:#15394e}
+.region-issues .region-timeline-content p{font-size:.74rem;line-height:1.35;margin:.16rem 0}
+.region-issues .region-timeline-content a{font-size:.72rem;font-weight:710}
+@media(min-width:660px){
+ #district-regional-edition .region-desk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .region-issues .region-story-timeline li{grid-template-columns:minmax(7.8rem,24%) minmax(0,1fr)}
+ .region-issues .region-timeline-date{align-content:start}
+}
+#district-regional-edition .region-desk-origin{display:flex;align-items:center;gap:.24rem .4rem;flex-wrap:wrap}
+#district-regional-edition .region-campus-kind{background:#e1efef;color:#205b59;border-radius:.33rem;font-weight:710;padding:.08rem .4rem}
+#district-regional-edition .region-campus-kind[data-kind=student]{background:#efe5f8;color:#63418a}
+#district-regional-edition .region-campus-kind[data-kind=official]{background:#e0ecf9;color:#285984}
+#district-regional-edition .region-decision-desk time{font-weight:760;color:#173c5b;font-size:.77rem}
+#district-regional-edition .region-desk-status[data-stage=changed]{background:#f9e8e6;color:#7d3e39}
+#district-regional-edition .region-desk-provenance{margin-top:.44rem;color:#426376;font-size:.68rem;font-weight:730;letter-spacing:.055em;text-transform:uppercase}

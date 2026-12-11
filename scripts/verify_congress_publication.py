@@ -2,9 +2,11 @@
 """Verify that House district and congressional dossier inputs reach readers."""
 import argparse
 import json
+import re
+from datetime import date
 from pathlib import Path
 from time import sleep
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 VOTE_INDEX = "data/politics-vote-history/index.json"
@@ -25,6 +27,82 @@ def require(value, reason):
 
 def read_json(base, path):
     return json.loads((base / path).read_text())
+
+
+DISTRICT_PROFILES = "data/politics-district-profiles.json"
+DISTRICT_ID = re.compile(r"[A-Z]{2}-[0-9]{2}\Z")
+SUPPLEMENTAL_DESKS = {"campus", "decisions"}
+
+
+def is_source_url(value):
+    if not isinstance(value, str) or re.search(r"[\s<>]", value):
+        return False
+    try:
+        url = urlsplit(value)
+        return url.scheme == "https" and bool(url.hostname) and not url.username and not url.password
+    except ValueError:
+        return False
+
+
+def is_day(value):
+    if not isinstance(value, str) or not re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}", value):
+        return False
+    try:
+        date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
+def check_district_desks(base, known):
+    if not (base / DISTRICT_PROFILES).is_file():
+        return {}
+    index = read_json(base, DISTRICT_PROFILES)
+    districts = index.get("districts")
+    require(index.get("schema") == 1 and isinstance(districts, list) and
+            all(isinstance(x, str) and DISTRICT_ID.fullmatch(x) and x in known for x in districts),
+            "Bad district profiles index or unknown House district")
+    require(len(districts)==len(set(districts)), "Repeated district profile")
+    public_checks = {DISTRICT_PROFILES: index}
+    for district in districts:
+        absolute = f"data/politics-district-profiles/{district.lower()}.json"
+        profile = read_json(base, absolute)
+        require(profile.get("schema")==1 and profile.get("id")==district, f"Mismatched district profile: {absolute}")
+        desks = profile.get("desks", [])
+        require(isinstance(desks, list) and all(isinstance(x,str) and x in SUPPLEMENTAL_DESKS for x in desks),
+                f"Unknown desk on {district}")
+        require(len(desks)==len(set(desks)), f"Repeated desk on {district}")
+        # Verify every staged profile and desk, but only download the pilot's
+        # full set on the post-deploy HTTP check to keep it bounded as we expand.
+        if district=="IN-03":
+            public_checks[absolute] = profile
+        for desk in desks:
+            relative = f"data/politics-district-desks/{district.lower()}-{desk}.json"
+            data = read_json(base, relative)
+            rows = data.get("rows")
+            require(data.get("schema")==1 and data.get("district")==district and is_day(data.get("checked")) and
+                    isinstance(rows,list) and len(rows)>0, f"Missing verified district desk records: {relative}")
+            seen=set()
+            for row in rows:
+                require(isinstance(row,dict), f"Bad record in {relative}")
+                fields = ("title","source","campus","city") if desk=="campus" else ("title","source","body","jurisdiction","status")
+                require(all(isinstance(row.get(x),str) and row[x].strip() for x in fields) and is_source_url(row.get("href")),
+                        f"Missing title, local assignment or original HTTPS source in {relative}")
+                require((desk=="campus" and not row.get("date")) or is_day(row.get("date")),
+                        f"Invalid record date in {relative}")
+                require(all(not row.get(key) or is_source_url(row[key]) for key in ("agendaHref","decisionHref")),
+                        f"Invalid agenda or decision link in {relative}")
+                related=row.get("related",[])
+                require(isinstance(related,list) and all(isinstance(x,dict) and isinstance(x.get("label"),str)
+                       and x["label"].strip() and is_source_url(x.get("href")) for x in related),
+                       f"Invalid cross-reference in {relative}")
+                marker=(row["title"].strip().casefold(),row["href"])
+                require(marker not in seen, f"Duplicate item in {relative}: {row['title']}")
+                seen.add(marker)
+            if district=="IN-03":
+                public_checks[relative] = data
+    return public_checks
+
 
 def verify_local(base):
     for path in SITE_FILES + FEEDS:
@@ -65,6 +143,7 @@ def verify_local(base):
     for key in (("house",119,2), ("senate",119,2)):
         path, current = sessions[key]
         output[path] = current
+    output.update(check_district_desks(base,set(media['districts'])))
     return output
 
 
