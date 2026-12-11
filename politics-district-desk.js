@@ -21,7 +21,7 @@ const electionClosed=()=>{const t=localClock();return t.day>"2026-11-03"||(t.day
 const newsScopes={local:"Local",state:"Statewide",national:"National",official:"Official release",unclassified:"Reach not classified"};
 const matchLabels={named_2026_district:"District named in headline",state_at_large_seat:"At-large seat named in headline",
  verified_current_house_member:"Current House member named in headline",
- verified_2026_ballot_candidate:"State-listed candidate named in headline",official_house_release:"Official House release",editor_verified_house_member:"Member’s district connection verified"};
+ verified_2026_ballot_candidate:"State-listed candidate named in headline",official_house_release:"Official House release",editor_verified_house_member:"Member’s district connection verified",verified_district_geography:"Regional connection verified"};
 const checkClock=x=>{const v=dt(x);return v?v.toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}):"not recorded"};
 function news(d,host,phase){
  const maxDays=35*24*60*60*1000;
@@ -35,7 +35,7 @@ function news(d,host,phase){
  const intro=E("div",null,"desk-intro");
  intro.append(E("span",phase==="campaign"?"DISTRICT DESK / CAMPAIGN EDITION":"DISTRICT DESK / CONTINUING COVERAGE","desk-kicker"),
   E("h3","What's happening in the district"),
-  E("p","Original headlines and source links. National coverage appears here only when the headline is directly tied to this seat."));
+  E("p","Original headlines and source links. National coverage appears here only when the district connection can be verified."));
  const toAir=E("a","TV, radio and podcasts ↓","desk-local-guide-link");
  toAir.href="#district-on-air";intro.append(toAir);host.append(intro);
  const reachOf=row=>Object.hasOwn(newsScopes,row.scope)?row.scope:"unclassified";
@@ -97,7 +97,7 @@ function news(d,host,phase){
    const meta=E("div",null,"desk-wire-meta");
    meta.append(E("span",newsScopes[reachKey],"desk-wire-scope desk-wire-"+reachKey),E("span",row.source+" · "+format(row.published_at)));
    const external=A(row.title,row.url);
-   const match=matchLabels[row.match_reason]||"District community source";
+   const match=(matchLabels[row.match_reason]||"District community source")+(row.geography?" · "+row.geography:"");
    const direct=row.source_kind==="publisher"||(row.source_kind!=="discovery"&&!row.url.includes("news.google.com/"));
    story.append(meta,external,E("small",match+" · "+(direct?"Publisher link":"Publisher via Google News"),"desk-match-reason"));
    shelf.append(story);
