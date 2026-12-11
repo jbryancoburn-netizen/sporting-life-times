@@ -1,19 +1,32 @@
 {
   "schema_version": 1,
-  "checked_at_utc": "2026-12-11T01:17:57.912738+00:00",
+  "checked_at_utc": "2026-12-11T08:41:13.993546+00:00",
   "source": "NCAA scoreboard via ncaa-api compatibility endpoint",
   "games": [
     {
+      "match_id": "women-6663925",
+      "cohort": "women-d1",
+      "status": "final",
+      "home_score": 1,
+      "away_score": 5,
+      "home_name": "Wake Forest",
+      "away_name": "Duke",
+      "home_id": "wake-forest",
+      "away_id": "duke",
+      "period": "FINAL",
+      "source_url": "https://www.ncaa.com/game/6663925"
+    },
+    {
       "match_id": "women-6663926",
       "cohort": "women-d1",
-      "status": "live",
+      "status": "final",
       "home_score": 3,
       "away_score": 1,
       "home_name": "Vanderbilt",
       "away_name": "Notre Dame",
       "home_id": "vanderbilt",
       "away_id": "notre-dame",
-      "period": "2ND HALF",
+      "period": "FINAL",
       "source_url": "https://www.ncaa.com/game/6663926"
     }
   ]
