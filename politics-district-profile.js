@@ -753,7 +753,58 @@
     if(manifest)audit.append(manifest);
     host.append(audit);
   }
+  // Native original-publisher collection is an optional, separate 120th
+  // Congress input. It cannot replace curated stories or official civic data.
+  async function originalLocalWire() {
+    if (seat === "FL-12" || seat === "IN-03") return null;
+    const code=seat.slice(0,2), folder="data/politics-district-original/";
+    const signal=typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(3500) : undefined;
+    async function load(path) {
+      const r=await fetch(folder+path,{cache:"no-cache",signal});
+      return r.ok ? await r.json() : null;
+    }
+    const correctInfo=(d)=>d?.schema===1 && d?.congress===120 && d?.dataset==="original-local"
+      && /^[a-f0-9]{64}$/.test(d.geography_sha256 || "");
+    const str=(v,n=320)=>typeof v==="string" && !!v.trim() && v.length<=n;
+    const host=(v)=>new URL(v).hostname.replace(/^www\./,"");
+    try {
+      const index=await load("index.json");
+      if (!correctInfo(index) || !Array.isArray(index.states) || !index.states.some(s=>typeof s==="string" && s.toUpperCase()===code)) return null;
+      const shard=await load(code.toLowerCase()+".json");
+      if (!correctInfo(shard) || shard.state!==code || shard.geography_sha256!==index.geography_sha256) return null;
+      const raw=shard.districts?.[seat]?.articles;
+      if (!Array.isArray(raw) || !raw.length || raw.length>30) return null;
+      const now=Date.now(), pubs=new Map(), normal=new Set();
+      const rows=[];
+      let checked="";
+      for (const m of raw) {
+        const href=safe(m?.url), sourceHref=safe(m?.source_url);
+        if (!m || m.district_id!==seat || m.scope!=="local" || m.source_kind!=="publisher"
+            || m.match_reason!=="verified_district_geography" || m.geography_vintage!=="120th Congress"
+            || !str(m.source,120) || !str(m.byline,150) || !str(m.title) || !str(m.geography,100)
+            || !href || !sourceHref || host(href)!==host(sourceHref) || /(^|\.)google\.com$/.test(host(href))
+            || !Array.isArray(m.geography_proof) || !m.geography_proof.length || !safe(m.geography_proof[0])
+            || !date(m.published_local_date) || !date(String(m.collected_at).slice(0,10))) continue;
+        const publish=Date.parse(m.published_at), collect=Date.parse(m.collected_at);
+        if (!Number.isFinite(publish) || !Number.isFinite(collect) || publish>collect || collect>now
+            || now-publish>21*86400000) continue;
+        const key=href.replace(/\/$/,"");
+        if (normal.has(key)) continue;
+        normal.add(key);
+        checked=[checked,m.collected_at.slice(0,10)].sort()[1];
+        rows.push({href, date:m.published_local_date, source:m.source+" · "+m.byline,
+          title:m.title,place:m.geography,scope:"local",kind:"Local reporting"});
+        if (!pubs.has(host(href))) pubs.set(host(href),{
+          name:m.source,href:sourceHref,area:m.geography,kind:"Original publisher"});
+      }
+      if (!rows.length) return null;
+      return {rows,checked,publishers:[...pubs.values()],label:seat+" Newsroom",localLabel:seat,
+        stateLabel:"Statewide",deck:"Recent original publisher reporting from verified places within "+seat+". Additional stories are added as they are verified.",
+        boundary:{label:"U.S. Census · current 120th Congress boundaries",href:"https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"}};
+    } catch { return null; }
+  }
   async function nationalDistrictDesks() {
+    const wire=originalLocalWire();
     let info;
     try {
       const response=await fetch("data/politics-district-national/index.json",{cache:"no-cache"});
@@ -774,11 +825,14 @@
     for(const [label,id] of [["Campus desk","region-campus"],["What’s being decided","region-decisions"],["Follow the story","region-story-timelines"],["Coverage & sources","region-district-source-audit"]]){
       if(d || id==="region-district-source-audit")nav.append(A(label,"#"+id));
     }
-    if (Array.isArray(d?.regional?.rows) && d.regional.rows.some(s =>
-        Object.hasOwn(scopes,s.scope) && s.source && s.title && s.place && date(s.date) && safe(s.href))) {
-      const regional=d.regional;
-      const front={newsroom:true,curatedOnly:true,news:regional.rows,newsChecked:regional.checked,
-        publishers:regional.publishers,leadPublisher:regional.leadPublisher,
+    const native=d ? await wire : null;
+    const regional=d?.regional || native;
+    if (regional?.rows?.some(s => Object.hasOwn(scopes,s.scope) && s.source && s.title && s.place && date(s.date) && safe(s.href))) {
+      const news=regional===native || !native ? regional.rows : [...regional.rows,...native.rows];
+      const directory=new Map((regional.publishers || []).map(p=>[p.name.toLowerCase(),p]));
+      for(const p of native?.publishers || []) if(!directory.has(p.name.toLowerCase())) directory.set(p.name.toLowerCase(),p);
+      const front={newsroom:true,curatedOnly:true,news,newsChecked:[regional.checked,native?.checked || ""].sort()[1],
+        publishers:[...directory.values()],leadPublisher:regional.leadPublisher,
         newsroomLabel:regional.label,newsroomDeck:regional.deck,localLabel:regional.localLabel,
         stateLabel:regional.stateLabel,boundary:regional.boundary};
       document.body.dataset.districtRegionalFront="true";

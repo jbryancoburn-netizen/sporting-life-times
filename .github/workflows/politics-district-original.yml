@@ -1,0 +1,61 @@
+name: Original district newsroom refresh
+on:
+  schedule:
+    - cron: '27 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: politics-district-original
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the bounded publisher HTML parser
+        run: python -m pip install 'lxml>=5,<7'
+      - name: Test provenance, geography and outage handling
+        run: python scripts/politics-district-original/test_collector.py
+      - name: Collect and verify original district articles
+        run: |
+          mkdir -p "$RUNNER_TEMP/district-wire"
+          python -u scripts/politics-district-original/collect.py \
+            --out data/politics-district-original \
+            --audit "$RUNNER_TEMP/district-wire/health.json" --workers 6
+          python scripts/politics-district-original/verify_snapshot.py \
+            --out data/politics-district-original --atlas politics-house-atlas.json
+      - name: Store verified state files only when original content changes
+        run: |
+          set -euo pipefail
+          git add -- data/politics-district-original/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'Political Life & Times District Newsroom'
+          git config user.email 'district-newsroom@users.noreply.github.com'
+          git commit -m 'Refresh original district reporting'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo 'The native newsroom data changed concurrently; leaving newer verified state untouched.'
+              exit 1
+            fi
+            sleep 2
+          done
+          exit 1
+      - name: Retain operational source health outside the public site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-district-wire-health
+          retention-days: 7
+          path: "${{ runner.temp }}/district-wire/health.json"
+          if-no-files-found: ignore

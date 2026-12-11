@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "congress": 120,
+  "protected_districts": [
+    "FL-12",
+    "IN-03"
+  ],
+  "outlets": [
+    {
+      "id": "kcrg",
+      "name": "KCRG-TV9",
+      "kind": "rss",
+      "url": "https://www.kcrg.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "IA",
+      "brand": "KCRG",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "byline_source": "KCRG",
+      "singletons": [],
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kcrg.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "ktiv",
+      "name": "KTIV",
+      "kind": "rss",
+      "url": "https://www.ktiv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "IA",
+      "brand": "KTIV",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "byline_source": "KTIV",
+      "singletons": [
+        "https://www.ktiv.com/2026/12/11/sioux-county-approves-permit-proposed-data-center-near-hull/"
+      ],
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.ktiv.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "little-village",
+      "name": "Little Village",
+      "kind": "rss",
+      "url": "https://littlevillagemag.com/feed/",
+      "state": "IA",
+      "articlePattern": "^/[a-z0-9][^/]{12,}/?$",
+      "byline_source": null,
+      "singletons": []
+    },
+    {
+      "id": "homegrown-iowan",
+      "name": "Homegrown Iowan",
+      "kind": "rss",
+      "url": "https://homegrowniowan.com/feed/",
+      "state": "IA",
+      "articlePattern": "^/[a-z0-9][^/]{12,}/?$",
+      "byline_source": null,
+      "singletons": []
+    },
+    {
+      "id": "northern-news-now",
+      "name": "Northern News Now",
+      "kind": "rss",
+      "url": "https://www.northernnewsnow.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "MN",
+      "brand": "Northern News Now",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "byline_source": "Northern News Now",
+      "singletons": [],
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.northernnewsnow.com/news/twin-ports/"
+        }
+      ]
+    },
+    {
+      "id": "northern-news-now-twin-ports",
+      "name": "Northern News Now",
+      "kind": "section",
+      "url": "https://www.northernnewsnow.com/news/twin-ports/",
+      "state": "MN",
+      "brand": "Northern News Now",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "byline_source": "Northern News Now",
+      "singletons": [
+        "https://www.northernnewsnow.com/2026/12/08/duluth-city-council-passes-resolution-data-center-guardrails-discusses-moratorium-amid-public-pushback/",
+        "https://www.northernnewsnow.com/2026/12/08/duluth-city-council-approves-800000-lawsuit-settlements/"
+      ]
+    },
+    {
+      "id": "wdio",
+      "name": "WDIO",
+      "kind": "rss",
+      "url": "https://www.wdio.com/feed/",
+      "state": "MN",
+      "articlePattern": "^/(?:top-stories|local-news)/[^/]+/?$",
+      "byline_source": null,
+      "paragraphXPath": "//*[@id=\"storyContent\"]//p[normalize-space()]",
+      "singletons": [
+        "https://www.wdio.com/top-stories/duluth-drivers-see-new-london-road-roundabout-at-26th-ave-east/"
+      ],
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.wdio.com/top-stories/"
+        }
+      ]
+    },
+    {
+      "id": "spokesman",
+      "name": "The Spokesman-Review",
+      "kind": "section",
+      "url": "https://www.spokesman.com/local-government/",
+      "state": "WA",
+      "articlePattern": "^/stories/\\d{4}/[a-z]{3}/\\d{2}/[^/]+/?$",
+      "byline_source": null,
+      "singletons": [
+        "https://www.spokesman.com/stories/2026/dec/10/after-contentious-meeting-spokane-city-council-ext/"
+      ]
+    },
+    {
+      "id": "krem",
+      "name": "KREM 2",
+      "kind": "rss",
+      "url": "https://www.krem.com/feeds/syndication/rss/news",
+      "state": "WA",
+      "articlePattern": "^/article/news/local/(?:[^/]+/)+[a-z0-9-]+/?$",
+      "byline_source": null,
+      "singletons": []
+    },
+    {
+      "id": "wpta",
+      "name": "21Alive (WPTA)",
+      "kind": "rss",
+      "url": "https://www.21alivenews.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "IN",
+      "brand": "WPTA",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "byline_source": "WPTA",
+      "singletons": []
+    },
+    {
+      "id": "wboi",
+      "name": "WBOI",
+      "kind": "rss",
+      "url": "https://www.wboi.org/news.rss",
+      "state": "IN",
+      "articlePattern": "^/(?!npr-news/)(?:[^/]+/)?\\d{4}-\\d{2}-\\d{2}/[^/]+/?$",
+      "byline_source": null,
+      "singletons": []
+    },
+    {
+      "id": "kotatv",
+      "name": "KOTA Territory News",
+      "kind": "rss",
+      "url": "https://www.kotatv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "SD",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "KOTA",
+      "singletons": [
+        "https://www.kotatv.com/2026/12/04/mayor-outlines-data-center-options-housing-concerns-rapid-city-luncheon/",
+        "https://www.kotatv.com/2026/12/02/rapid-city-residents-voice-concerns-about-data-centers-open-house/"
+      ],
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kotatv.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "dakotanewsnow",
+      "name": "Dakota News Now",
+      "kind": "rss",
+      "url": "https://www.dakotanewsnow.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "SD",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "Dakota News Now",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.dakotanewsnow.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "sds",
+      "name": "South Dakota Searchlight",
+      "kind": "rss",
+      "url": "https://southdakotasearchlight.com/feed/",
+      "state": "SD",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "singletons": [
+        "https://southdakotasearchlight.com/2026/11/30/moving-inmates-from-elsewhere-could-soften-budget-impact-of-new-sioux-falls-prison-report-says/"
+      ]
+    },
+    {
+      "id": "valley-news-live",
+      "name": "Valley News Live",
+      "kind": "rss",
+      "url": "https://www.valleynewslive.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "ND",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "Valley News Live",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.valleynewslive.com/news/"
+        }
+      ]
+    },
+    {
+      "id": "kfyr",
+      "name": "KFYR-TV",
+      "kind": "rss",
+      "url": "https://www.kfyrtv.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "ND",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "KFYR",
+      "singletons": [
+        "https://www.kfyrtv.com/2026/12/08/minot-city-council-approves-revised-funding-plan-area-flood-protection/",
+        "https://www.kfyrtv.com/2026/12/04/governor-requests-223-million-budget-proposal-minot-area-flood-project/"
+      ],
+      "brands": [
+        "KFYR",
+        "KMOT",
+        "KUMV",
+        "KQCD"
+      ],
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.kfyrtv.com/news/kmot/"
+        }
+      ]
+    },
+    {
+      "id": "north-dakota-monitor",
+      "name": "North Dakota Monitor",
+      "kind": "rss",
+      "url": "https://northdakotamonitor.com/feed/",
+      "state": "ND",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$"
+    },
+    {
+      "id": "koln",
+      "name": "10/11 News (KOLN)",
+      "kind": "rss",
+      "url": "https://www.1011now.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "NE",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "KOLN",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.1011now.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "knop",
+      "name": "KNOP-TV",
+      "kind": "rss",
+      "url": "https://www.knopnews2.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "NE",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "KNOP",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.knopnews2.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "ksnb",
+      "name": "KSNB Local4",
+      "kind": "rss",
+      "url": "https://www.ksnblocal4.com/arc/outboundfeeds/rss/?outputType=xml",
+      "state": "NE",
+      "articlePattern": "^/\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "brand": "KSNB",
+      "fallback_endpoints": [
+        {
+          "kind": "section",
+          "url": "https://www.ksnblocal4.com/news/local/"
+        }
+      ]
+    },
+    {
+      "id": "wyofile",
+      "name": "WyoFile",
+      "kind": "rss",
+      "url": "https://wyofile.com/feed/",
+      "state": "WY",
+      "articlePattern": "^/[a-z0-9][^/]{12,}/?$"
+    },
+    {
+      "id": "capcity",
+      "name": "Cap City News",
+      "kind": "rss",
+      "url": "https://capcity.news/feed/",
+      "state": "WY",
+      "articlePattern": "^/(?:latest-news/)?\\d{4}/\\d{2}/\\d{2}/[^/]+/?$",
+      "excludeAuthorPattern": "(?i)\\bWyoFile\\b"
+    },
+    {
+      "id": "wyoming-public-media",
+      "name": "Wyoming Public Media",
+      "kind": "rss",
+      "url": "https://www.wyomingpublicmedia.org/news.rss",
+      "state": "WY",
+      "articlePattern": "^/(?!npr-news/)(?:[^/]+/)?\\d{4}-\\d{2}-\\d{2}/[^/]+/?$"
+    }
+  ]
+}
