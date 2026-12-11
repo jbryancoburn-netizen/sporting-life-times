@@ -51,3 +51,36 @@ verified to fill a gap. Do not commit raw source archives or unrelated contact
 information; publish only the transformed directory fields and provenance
 links. The publication check validates canonical seat membership, source
 links, and coverage counts in every state before deployment.
+
+## From a source directory to a district newsroom
+
+A district with a campus link, a registered government domain or repurposed federal
+roll calls is not a finished newsroom. Track these separately from articles and exact
+public records. The regional reporting front is optional and uses reviewed original
+publisher permalinks; its "selected links verified" date is not a claim of live or
+complete coverage. This is also why a legacy feed keyed to a pre-redistricting seat
+does not automatically append to a newly redrawn geographic edition.
+
+For expansion, prioritize no recent verified reporting and changed boundaries first.
+Work in state and publisher-market batches, assign a single evidence record to each
+original, and cross-reference it across desks rather than duplicating the link. For each
+district, check:
+
+1. Local reporting from two or more independent publishers where available, with exact
+   district places (a statewide article or street address in a split city needs an
+   explicit district tie).
+2. A dated campus or active student newsroom story geolocated to a real campus, not
+   merely a directory entry or a publisher-wide release from an out-of-district campus.
+3. A dated local agenda and a separately documented outcome if published. Leave
+   missing outcomes explicitly unverified.
+4. A genuine local event-to-record chronology with at least two primary records.
+   Federal roll calls stay useful but do not meet this local requirement.
+5. State and national original reporting only where a specific district place, bill,
+   vote or delegation connection can be shown.
+
+For future rebuilds, pass an optional `--regional-newsrooms INPUT/reporting-reviewed.json`
+to the assembler. The input shape is `{districts:{"FL-12":{label,deck,localLabel,
+stateLabel,checked,boundary,publishers,rows,timelineBoundaryNote?}}}`. Use dated
+local/state/national original headlines, confirmed source type and explicit place.
+Record a direct HTTPS document or a same-page source jump where appropriate. Do not
+claim access is free when only a publisher preview is verified.

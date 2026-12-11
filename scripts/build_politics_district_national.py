@@ -196,7 +196,7 @@ def dump(path, obj):
     path.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":"))+"\n")
 
 
-def build(atlas, communities, campuses, governments, timeline_data, campus_news, checked, curated_government=None, local_timelines=None):
+def build(atlas, communities, campuses, governments, timeline_data, campus_news, checked, curated_government=None, local_timelines=None, regional_newsrooms=None):
     known={r["id"]:r for r in array(atlas.get("districts")) if isinstance(r,dict) and SEAT.fullmatch(r.get("id",""))}
     if len(known)!=435 or len({s[:2] for s in known})!=50:
         raise ValueError("Canonical atlas does not enumerate 435 voting districts in 50 states")
@@ -210,10 +210,14 @@ def build(atlas, communities, campuses, governments, timeline_data, campus_news,
     calendar_map=mapping(timeline_data.get("districts"))
     office_map=mapping(timeline_data.get("officeStatus"))
     local_map=mapping(mapping(local_timelines).get("districts"))
+    reporting_map=mapping(mapping(regional_newsrooms).get("districts"))
+    if set(reporting_map)-set(known):
+        raise ValueError("A regional newsroom uses an unknown district seat")
     campus_news=mapping(campus_news.get("byUnitID") or campus_news.get("institutions") or campus_news.get("sources") or campus_news)
     geography=mapping(communities.get("districts"))
     shards={}
     coverage=dict.fromkeys(KIND,0)
+    if reporting_map:coverage["regionalNewsrooms"]=0
     for seat in sorted(known):
         state=seat[:2]
         shard=shards.setdefault(state,dict(schema=1,state=state,districts={},governmentSources={}))
@@ -224,6 +228,12 @@ def build(atlas, communities, campuses, governments, timeline_data, campus_news,
         if atl.get("2026_boundaries_revised"):
             headline+=" Current member and past election records may use an earlier outline."
         entry=dict(boundaryLabel=headline)
+        if seat in reporting_map:
+            region=mapping(reporting_map[seat])
+            entry["regional"]={k:v for k,v in region.items() if k!="timelineBoundaryNote"}
+            if required(region,("timelineBoundaryNote",)):
+                entry["timelineBoundaryNote"]=region["timelineBoundaryNote"]
+            coverage["regionalNewsrooms"]+=1
         areas=campus_map.get(seat)
         locs=array(areas) if isinstance(areas,list) else array(mapping(areas).get("campuses") or mapping(areas).get("outlets"))
         outlets=[]
@@ -309,10 +319,11 @@ def main():
     p.add_argument("--timelines")
     p.add_argument("--local-timelines")
     p.add_argument("--campus-news")
+    p.add_argument("--regional-newsrooms",help="Reviewed per-seat publisher articles, as an optional districts mapping")
     p.add_argument("--checked",required=True)
     p.add_argument("--output",default="data/politics-district-national")
     args=p.parse_args()
-    index, shards=build(read(args.atlas),read(args.communities),read(args.campuses),read(args.government),read(args.timelines),read(args.campus_news),args.checked,read(args.curated_government),read(args.local_timelines))
+    index, shards=build(read(args.atlas),read(args.communities),read(args.campuses),read(args.government),read(args.timelines),read(args.campus_news),args.checked,read(args.curated_government),read(args.local_timelines),read(args.regional_newsrooms))
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     dump(out/"index.json",index)
     for state,data in shards.items():dump(out/(state.lower()+".json"),data)
