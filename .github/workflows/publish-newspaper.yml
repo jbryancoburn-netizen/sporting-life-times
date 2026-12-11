@@ -13,6 +13,9 @@ on:
       - '.github/workflows/publish-newspaper.yml'
       - 'scripts/inject-team-crests.py'
       - 'scripts/stage_pages_artifact.py'
+      - 'scripts/stage_politics_headlines.py'
+      - 'tests/test_stage_politics_headlines.py'
+      - 'politics-news.json'
       - 'scripts/build-nba-game-predictions.mjs'
       - 'scripts/verify_nba_predictions_publication.py'
       - 'scripts/build_cbb_player_rankings.py'
@@ -454,6 +457,12 @@ jobs:
           python3 scripts/verify_retro_spread_coverage.py
       - name: Verify Division I NET quadrant replay
         run: node --test tests/cbb-net-resume.test.cjs tests/cbb-conference-net.test.cjs
+      - name: Check political headlines when the regular feed job is late
+        # Keep a publisher outage from blocking unrelated newspaper editions.
+        continue-on-error: true
+        run: |
+          python3 -m unittest discover -s tests -p test_stage_politics_headlines.py -v
+          timeout 40s python3 scripts/stage_politics_headlines.py --max-age-minutes 45
       - name: Stage reader-facing newspaper without unused development and research payloads
         run: |
           python3 -m unittest discover -s tests -p test_stage_desk_switch.py -v
