@@ -119,8 +119,8 @@ def check_national_district_desks(base, known):
         expected.setdefault(seat[:2],set()).add(seat)
     require(len(expected)==50,"National local desk index must have 50 state shards")
     coverage = dict.fromkeys(("campusDirectories","datedCampus","governmentDirectories","datedDecisions","documentedTimelines","verifiedLocalPortals","agendaOrMinutes","localTimelines"),0)
-    if "regionalNewsrooms" in index.get("coverage",{}):
-        coverage["regionalNewsrooms"]=0
+    for optional in ("regionalNewsrooms","reviewedAirportDistricts","faaAwardDistricts"):
+        if optional in index.get("coverage",{}):coverage[optional]=0
     verification={relative:index}
     for code, seats in sorted(expected.items()):
         path=f"data/politics-district-national/{code.lower()}.json"
@@ -198,8 +198,24 @@ def check_national_district_desks(base, known):
             require(all(isinstance(o,dict) and is_day(o.get("date")) and is_source_url(o.get("href")) and
                     o.get("state") in {"scheduled","decided","discussion","cancelled","postponed"} for o in records),
                     f"Invalid dated local decision or agenda on {seat}")
+            projects=[t.get("projectEvidence") for t in timelines if "projectEvidence" in t]
+            if projects:
+                require(all(k in coverage for k in ("reviewedAirportDistricts","faaAwardDistricts")),
+                        "National index omits separate federal airport project coverage")
+                require(len(projects)==1,f"Duplicate reviewed airport project lead on {seat}")
+                coverage["reviewedAirportDistricts"]+=1
+                coverage["faaAwardDistricts"]+=any(isinstance(p,dict) and p.get("award") is True for p in projects)
             for t in timelines:
                 rows=t.get("rows",[])
+                if "projectEvidence" in t:
+                    p=t["projectEvidence"]
+                    require(isinstance(p,dict) and p.get("district119")==seat and p.get("district120")==seat and
+                            t.get("congress")==119 and isinstance(p.get("faaFacility"),str) and
+                            bool(re.fullmatch(r"[A-Z0-9]{2,7}",p["faaFacility"])) and
+                            any(r.get("type")=="Federal designation" for r in rows) and
+                            isinstance(p.get("award"),bool) and
+                            p["award"]==any(r.get("type")=="Agency award" for r in rows),
+                            f"Verified airport project lacks exact location or distinct agency award proof on {seat}")
                 require(len(rows)>=2 and len({r.get("href") for r in rows})==len(rows) and all(
                         is_day(r.get("date")) and is_source_url(r.get("href")) for r in rows),
                         f"Timeline lacks independent original records on {seat}")

@@ -84,3 +84,18 @@ stateLabel,checked,boundary,publishers,rows,timelineBoundaryNote?}}}`. Use dated
 local/state/national original headlines, confirmed source type and explicit place.
 Record a direct HTTPS document or a same-page source jump where appropriate. Do not
 claim access is free when only a publisher preview is verified.
+
+### Adding reviewed coverage without replacing the current edition
+
+Use `scripts/merge_politics_district_source_wave.py --base EXISTING_SHARDS
+--out UPDATED_SHARDS --inputs REVIEWED_INPUT_DIR` for this rollout. It outputs
+the exact changed state shards and a rebuilt index, and checks that prior evidence
+rows remain in order. The reviewed input directory contains civic, regional, campus,
+airport and separate Port Richey source files. Keep raw downloaded archives and
+internal review notes out of the repository. Airport projects require the same
+facility point on both Congressional geographies; this wave chooses one lead per
+district with no prior airport file, prioritizing a directly matched FAA award.
+Enacted appropriations, FAA listings, announced awards, county or city actions
+and contractor payments remain separate. The first three are federal records,
+not a completed district government decision. Website source inventories and
+original dated items continue to appear as separate coverage figures.
