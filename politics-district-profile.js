@@ -395,11 +395,14 @@
       "Read the original records alongside what they establish about this district.");
     box.classList.add("region-records","region-issues");
     const sourceLinks = (links) => {
-      const verified=(Array.isArray(links)?links:[]).filter(item=>item?.label && safe(item.href));
+      const onAirAnchor=/^#onair-[a-f0-9]{20}$/;
+      const verified=(Array.isArray(links)?links:[]).filter(item=>item?.label)
+        .map(item=>({...item,href:safe(item.href) || (typeof item.href==="string" && onAirAnchor.test(item.href) ? item.href : "")}))
+        .filter(item=>item.href);
       if (!verified.length) return null;
       const list=E("ul","","region-issue-sources");
       for(const link of verified) {
-        const entry=E("li");entry.append(A(link.label,safe(link.href)));
+        const entry=E("li");entry.append(A(link.label,link.href));
         if(date(link.date)) {
           const when=E("time",date(link.date));when.dateTime=link.date;
           entry.append(when);
