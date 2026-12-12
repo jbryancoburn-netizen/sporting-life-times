@@ -5532,21 +5532,6 @@
       "away_name": "Chico State Wildcats"
     },
     {
-      "id": "401921854",
-      "date": "2026-12-06T23:00Z",
-      "home_id": "2483",
-      "away_id": "26",
-      "neutral": false,
-      "site_verified": true,
-      "conference_game": true,
-      "venue": "Matthew Knight Arena",
-      "broadcast": "BTN",
-      "status": "final",
-      "home_score": 70,
-      "away_score": 81,
-      "score_evidence": "espn_and_ncaa_origin"
-    },
-    {
       "id": "401906112",
       "date": "2026-12-07T00:45Z",
       "home_id": "2",
@@ -7356,7 +7341,7 @@
       "status": "final",
       "home_score": 75,
       "away_score": 44,
-      "score_evidence": "espn_only"
+      "score_evidence": "espn_and_ncaa_origin"
     },
     {
       "id": "401918559",
@@ -7371,7 +7356,7 @@
       "status": "final",
       "home_score": 69,
       "away_score": 50,
-      "score_evidence": "espn_only"
+      "score_evidence": "espn_and_ncaa_origin"
     },
     {
       "id": "401923420",
@@ -7386,10 +7371,8 @@
       "status": "final",
       "home_score": 65,
       "away_score": 69,
-      "score_evidence": "espn_only"
-    }
-  ],
-  "upcoming": [
+      "score_evidence": "espn_and_ncaa_origin"
+    },
     {
       "id": "401911773",
       "date": "2026-12-11T23:00Z",
@@ -7400,21 +7383,10 @@
       "conference_game": false,
       "venue": "Reilly Center",
       "broadcast": "ESPN+",
-      "status": "scheduled",
-      "score_evidence": "espn_only"
-    },
-    {
-      "id": "401919429",
-      "date": "2026-12-11T23:00Z",
-      "home_id": "2154",
-      "away_id": "2405",
-      "neutral": false,
-      "site_verified": true,
-      "conference_game": false,
-      "venue": "Physical Education Complex",
-      "broadcast": "MEAC Network",
-      "status": "scheduled",
-      "score_evidence": "espn_only"
+      "status": "final",
+      "home_score": 55,
+      "away_score": 50,
+      "score_evidence": "espn_final_ncaa_pending"
     },
     {
       "id": "401919955",
@@ -7426,10 +7398,27 @@
       "conference_game": false,
       "venue": "Merkert Gymnasium",
       "broadcast": "NEC Front Row",
-      "status": "scheduled",
+      "status": "final",
+      "home_score": 87,
+      "away_score": 49,
       "score_evidence": "espn_only",
       "home_name": "Stonehill Skyhawks",
       "away_name": "Framingham State Rams"
+    }
+  ],
+  "upcoming": [
+    {
+      "id": "401919429",
+      "date": "2026-12-11T23:00Z",
+      "home_id": "2154",
+      "away_id": "2405",
+      "neutral": false,
+      "site_verified": true,
+      "conference_game": false,
+      "venue": "Physical Education Complex",
+      "broadcast": "MEAC Network",
+      "status": "scheduled",
+      "score_evidence": "fixture_identity_crosschecked"
     },
     {
       "id": "401918589",
@@ -7442,7 +7431,7 @@
       "venue": "Moore Gymnasium (FL)",
       "broadcast": null,
       "status": "scheduled",
-      "score_evidence": "espn_only"
+      "score_evidence": "fixture_identity_crosschecked"
     },
     {
       "id": "401919945",
@@ -7455,7 +7444,7 @@
       "venue": "Wolstein Center",
       "broadcast": "ESPN+",
       "status": "scheduled",
-      "score_evidence": "espn_only"
+      "score_evidence": "fixture_identity_crosschecked"
     },
     {
       "id": "401921855",
@@ -7468,7 +7457,7 @@
       "venue": "XFINITY Center",
       "broadcast": "NBCSN",
       "status": "scheduled",
-      "score_evidence": "espn_only"
+      "score_evidence": "fixture_identity_crosschecked"
     },
     {
       "id": "401929112",
