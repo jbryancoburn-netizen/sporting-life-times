@@ -1777,6 +1777,71 @@ function ledgerSections(games,marquee){
  }
  return [...sections].filter(([,games])=>games.length);
 }
+const ledgerJumpControl=document.getElementById('sl-jump-game');
+let ledgerJumpItems=new Map(),ledgerJumpSignature='';
+function ledgerSectionLabel(title,games){
+ return title==='Live Games'&&games.some(g=>g.phase==='final')?'Live & Recently Finished':title;
+}
+function ledgerJumpEntries(sections){
+ const groups=[],times=new Map();
+ let index=0;
+ for(const [title,games] of sections){
+  if(!games.length)continue;
+  groups.push({value:'section:'+title,label:ledgerSectionLabel(title,games)+' ('+games.length+')',index:groups.length});
+  for(const game of games){
+   const time=game.phase==='upcoming'&&game.timed?Date.parse(game.date):NaN;
+   if(Number.isFinite(time)){
+    const minute=Math.floor(time/60000);
+    if(!times.has(minute))times.set(minute,{value:'tip:'+minute,label:formatClock(game),index,count:0});
+    times.get(minute).count++;
+   }
+   index++;
+  }
+ }
+ return [
+  ['Game sections',groups],
+  ['Upcoming tipoffs (ET)',[...times].sort(([a],[b])=>a-b).map(([,t])=>({...t,label:t.label+' ('+t.count+')'}))]
+ ].filter(([,entries])=>entries.length);
+}
+function updateLedgerJumps(sections){
+ if(hubEmbed||!ledgerJumpControl)return;
+ const groups=ledgerJumpEntries(sections);
+ ledgerJumpItems=new Map(groups.flatMap(([,entries])=>entries.map(entry=>[entry.value,entry])));
+ // Do not replace the options on each live score tick if the choices are unchanged.
+ const signature=JSON.stringify(groups.map(([label,entries])=>[label,entries.map(({value,label})=>[value,label])]));
+ if(signature===ledgerJumpSignature)return;
+ ledgerJumpSignature=signature;
+ const options=groups.map(([label,entries])=>{
+  const group=document.createElement('optgroup');
+  group.label=label;
+  group.append(...entries.map(entry=>new Option(entry.label,entry.value)));
+  return group;
+ });
+ ledgerJumpControl.replaceChildren(new Option('Jump to',''),...options);
+ ledgerJumpControl.disabled=!options.length;
+}
+function jumpToLedgerTarget(target){
+ if(!target)return;
+ target.classList.add('sl-ledger-jump-target');
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ target.scrollIntoView({block:'start',behavior:'instant'});
+}
+document.getElementById('sl-jump-top')?.addEventListener('click',()=>{
+ document.getElementById('sl-page-start')?.focus({preventScroll:true});
+ window.scrollTo({top:0,behavior:'instant'});
+});
+document.getElementById('sl-jump-bottom')?.addEventListener('click',()=>{
+ document.getElementById('sl-page-end')?.focus({preventScroll:true});
+ window.scrollTo({top:document.scrollingElement.scrollHeight,behavior:'instant'});
+});
+ledgerJumpControl?.addEventListener('change',()=>{
+ const item=ledgerJumpItems.get(ledgerJumpControl.value);
+ ledgerJumpControl.value='';
+ if(!item)return;
+ const selector=item.value.startsWith('section:')?'.sl-ledger-section-heading':'.sl-game';
+ jumpToLedgerTarget(document.querySelectorAll('#sl-games > '+selector)[item.index]);
+});
 let renderedSections=[];
 const render=(preserveView=true)=>{
  const host=document.getElementById('sl-games');
@@ -1811,8 +1876,8 @@ const render=(preserveView=true)=>{
    return visible.length?[[title,visible]]:[];
  });
  const currentMarkup=shown.length?renderedSections.map(([title,visible])=>{
-   const heading=title==='Live Games'&&visible.some(g=>g.phase==='final')?'Live &amp; Recently Finished':title;
-   return '<h3 class="sl-ledger-section-heading">'+heading+'</h3>'+
+   const heading=ledgerSectionLabel(title,visible);
+   return '<h3 class="sl-ledger-section-heading">'+esc(heading)+'</h3>'+
    visible.map(g=>card(g,marquee.has(String(g.id)),g===target||opened.has(g.day+'|'+g.id),broadcastOpened.has(gameKey(g.id,g.day)))).join('');
  }).join(''):empty;
  const recentMarkup=hubEmbed?'<h2 class="sl-ledger-section-heading">Recent Finals</h2>'+
@@ -1821,6 +1886,7 @@ const render=(preserveView=true)=>{
  const update=()=>replaceLedgerCards(host,currentMarkup+recentMarkup);
  if(preserveView&&!target)keepLedgerView(host,update);else update();
  addCardExtras([...shown,...recent]);
+ updateLedgerJumps(renderedSections);
 
  if(target){
    pendingGame='';
