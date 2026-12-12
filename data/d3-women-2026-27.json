@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-12T08:13:32.929Z",
+  "as_of": "2026-12-12T11:09:25.782Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -12,10 +12,10 @@
     "status": "Provisional parameters; no DIII historical calibration claimed"
   },
   "coverage": {
-    "discovered_teams": 694,
+    "discovered_teams": 695,
     "confirmed_d3_teams": 415,
-    "published_games": 2483,
-    "valid_fixtures": 2483,
+    "published_games": 2484,
+    "valid_fixtures": 2484,
     "eligible_finals": 1548,
     "reviewed_external_finals": 6,
     "reviewed_postponements": 4,
@@ -47,7 +47,7 @@
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
     "verified_logo_slugs": 335,
-    "unmatched_logo_slugs": 359,
+    "unmatched_logo_slugs": 360,
     "official_directory_count": 415,
     "ncaa_projected_programs": 416,
     "official_vs_projection_gap": 1,
@@ -4934,6 +4934,18 @@
       "l": 6,
       "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
+    },
+    {
+      "id": "maharishi-intl",
+      "name": "Maharishi Int'l",
+      "slug": "maharishi-intl",
+      "conference": "",
+      "d3_confirmed": false,
+      "identity_source": "NCAA game scoreboard",
+      "elo": 1500,
+      "w": 0,
+      "l": 0,
+      "games_rated": 0
     },
     {
       "id": "maine-maritime-academy",
@@ -91711,6 +91723,29 @@
       "pregame_elo_home": 1567.5,
       "pregame_elo_away": 1506.9,
       "pred_home_pct": 67.3
+    },
+    {
+      "id": "women-6679782",
+      "date": "2026-12-11",
+      "away": "maharishi-intl",
+      "home": "buena-vista-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "8:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679782",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "buena-vista",
+          "source_slug": "buena-vista",
+          "ncaa_org_id": 84,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "women-official-2026-12-11-30094-491",
