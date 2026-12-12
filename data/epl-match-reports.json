@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 140,
+    "matches_covered": 143,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -54,6 +54,11 @@
         "count": 5
       },
       {
+        "player": "Keane Lewis-Potter",
+        "team": "Brentford",
+        "count": 5
+      },
+      {
         "player": "Morgan Rogers",
         "team": "Chelsea",
         "count": 5
@@ -91,11 +96,6 @@
       {
         "player": "Kai Havertz",
         "team": "Arsenal",
-        "count": 4
-      },
-      {
-        "player": "Keane Lewis-Potter",
-        "team": "Brentford",
         "count": 4
       },
       {
@@ -339,6 +339,11 @@
         "count": 2
       },
       {
+        "player": "Jaidon Anthony",
+        "team": "Brentford",
+        "count": 2
+      },
+      {
         "player": "Jan Paul van Hecke",
         "team": "Tottenham Hotspur",
         "count": 2
@@ -386,6 +391,11 @@
       {
         "player": "Malick Yalcouyé",
         "team": "Brighton and Hove Albion",
+        "count": 2
+      },
+      {
+        "player": "Matias Fernandez-Pardo",
+        "team": "Newcastle United",
         "count": 2
       },
       {
@@ -591,11 +601,6 @@
       {
         "player": "Jacob Ramsey",
         "team": "Newcastle United",
-        "count": 1
-      },
-      {
-        "player": "Jaidon Anthony",
-        "team": "Brentford",
         "count": 1
       },
       {
@@ -981,6 +986,11 @@
         "count": 3
       },
       {
+        "player": "Jacob Murphy",
+        "team": "Newcastle United",
+        "count": 3
+      },
+      {
         "player": "João Pedro",
         "team": "Chelsea",
         "count": 3
@@ -1331,11 +1341,6 @@
         "count": 1
       },
       {
-        "player": "Jacob Murphy",
-        "team": "Newcastle United",
-        "count": 1
-      },
-      {
         "player": "James Hill",
         "team": "AFC Bournemouth",
         "count": 1
@@ -1666,10 +1671,10 @@
         "count": 1
       }
     ],
-    "own_goals_not_counted": 15,
+    "own_goals_not_counted": 16,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-12T02:53:22.870075+00:00",
+  "updated_at": "2026-12-12T18:10:26.594740+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -66591,13 +66596,1372 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879209"
+    },
+    "401878744": {
+      "home": "Ipswich",
+      "away": "Newcastle United",
+      "home_score": 0,
+      "away_score": 3,
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "teams": [
+        {
+          "team": "Ipswich Town",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "12",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "4",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "1",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "5",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "2",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "49",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "13",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "2",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.2",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "303",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "414",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.7",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "6",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "16",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.4",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "70",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "24",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "2",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "4",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "7",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "10",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "17",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "17",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Newcastle United",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "11",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "4",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "4",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "2",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "51",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "12",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "3",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "330",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "420",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "4",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "24",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "69",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "32",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "3",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "8",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "13",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "9",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "38",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "38",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": null,
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "1'",
+          "text": "Goal! Ipswich Town 0, Newcastle United 1. Matias Fernandez-Pardo (Newcastle United) right footed shot from the centre of the box to the bottom right corner. Assisted by Jacob Murphy with a cross.",
+          "type": "Goal",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "7'",
+          "text": "Goal! Ipswich Town 0, Newcastle United 2. Matias Fernandez-Pardo (Newcastle United) right footed shot from the right side of the box to the high centre of the goal. Assisted by Jacob Murphy following a fast break.",
+          "type": "Goal",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "9'",
+          "text": "Own Goal by Dara O'Shea, Ipswich Town. Ipswich Town 0, Newcastle United 3.",
+          "type": "Own Goal",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "44'",
+          "text": "Issa Diop (Ipswich Town) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "45'+3'",
+          "text": "First Half ends, Ipswich Town 0, Newcastle United 3.",
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Ipswich Town. Cédric Kipré replaces Issa Diop.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Ipswich Town. Azor Matusiwa replaces Sasa Lukic.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Ipswich Town. Zian Flemming replaces Emersonn.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "49'",
+          "text": "Abdoul Ouattara (Ipswich Town) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "56'",
+          "text": "Christian Walton (Ipswich Town) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "59'",
+          "text": "Dan Burn (Newcastle United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "61'",
+          "text": "Substitution, Newcastle United. Aladji Bamba replaces Joelinton.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "73'",
+          "text": "Substitution, Ipswich Town. Jack Clarke replaces Julio Enciso.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "76'",
+          "text": "Substitution, Newcastle United. Bazoumana Touré replaces Harvey Barnes.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "76'",
+          "text": "Substitution, Newcastle United. William Osula replaces Matias Fernandez-Pardo.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "81'",
+          "text": "Cédric Kipré (Ipswich Town) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "83'",
+          "text": "Lewis Miley (Newcastle United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Newcastle United. Sven Botman replaces Dan Burn.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Newcastle United. Yoane Wissa replaces Jacob Ramsey.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Ipswich Town. Marcelino Núñez replaces Florentino.",
+          "type": "Substitution",
+          "team": "Ipswich Town"
+        },
+        {
+          "clock": "90'+4'",
+          "text": "Second Half ends, Ipswich Town 0, Newcastle United 3.",
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878744"
+    },
+    "401878743": {
+      "home": "Liverpool",
+      "away": "Leeds United",
+      "home_score": 0,
+      "away_score": 0,
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "teams": [
+        {
+          "team": "Liverpool",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "17",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "9",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "1",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "51.4",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "18",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "7",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "344",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "439",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "5",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "20",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "48",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "18",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.4",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "5",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "7",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "13",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.5",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "8",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "33",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "33",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Leeds United",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "8",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "1",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "7",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "3",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "6",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "48.6",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "12",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "1",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.1",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "324",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "416",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "3",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "18",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "61",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "24",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.4",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "2",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "9",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "16",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "11",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "28",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "28",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": "First Half begins.",
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "2'",
+          "text": "Delay in match because of an injury Jérémy Jacquet (Liverpool).",
+          "type": "Start Delay",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "2'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "4'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "4'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "45'+3'",
+          "text": "First Half ends, Liverpool 0, Leeds United 0.",
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Second Half begins Liverpool 0, Leeds United 0.",
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "63'",
+          "text": "Substitution, Liverpool. Rio Ngumoha replaces Víctor Muñoz.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "78'",
+          "text": "Joe Gomez (Liverpool) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Leeds United. Lukas Nmecha replaces Harry Wilson.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "80'",
+          "text": "Substitution, Leeds United. Ilia Gruev replaces Ao Tanaka.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "80'",
+          "text": "Substitution, Liverpool. Lewis Koumas replaces Alexander Isak.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "80'",
+          "text": "Substitution, Liverpool. Jeremie Frimpong replaces Joe Gomez.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "85'",
+          "text": "Sean Longstaff (Leeds United) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "88'",
+          "text": "Delay in match (Leeds United).",
+          "type": "Start Delay",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "88'",
+          "text": "Delay in match (Liverpool).",
+          "type": "Start Delay",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "89'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "89'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "90'",
+          "text": "Jeremie Frimpong (Liverpool) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "90'+4'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878743"
+    },
+    "401879206": {
+      "home": "Fulham",
+      "away": "Brentford",
+      "home_score": 0,
+      "away_score": 2,
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "teams": [
+        {
+          "team": "Fulham",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "12",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "3",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "0",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "8",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "2",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "52.5",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "23",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "7",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "375",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "456",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "8",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "26",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "54",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "28",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "8",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "9",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "12",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.8",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "12",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "33",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "33",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Brentford",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "9",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "1",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "1",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "2",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "7",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "47.5",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "13",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "4",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "325",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "419",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "5",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "12",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.4",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "52",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "16",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "3",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "15",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "22",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.7",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "6",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "23",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "23",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": null,
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "5'",
+          "text": "Goal! Fulham 0, Brentford 1. Jaidon Anthony (Brentford) left footed shot from the centre of the box to the bottom right corner.",
+          "type": "Goal",
+          "team": "Brentford"
+        },
+        {
+          "clock": "9'",
+          "text": "Jorge Cuenca (Fulham) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Fulham"
+        },
+        {
+          "clock": "12'",
+          "text": "Goal! Fulham 0, Brentford 2. Keane Lewis-Potter (Brentford) left footed shot from the centre of the box to the centre of the goal.",
+          "type": "Goal - Volley",
+          "team": "Brentford"
+        },
+        {
+          "clock": "14'",
+          "text": "Shea Charles (Fulham) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Fulham"
+        },
+        {
+          "clock": "22'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "22'",
+          "text": "Delay in match because of an injury Antonee Robinson (Fulham).",
+          "type": "Start Delay",
+          "team": "Fulham"
+        },
+        {
+          "clock": "23'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Fulham"
+        },
+        {
+          "clock": "23'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "28'",
+          "text": "Delay in match (Brentford).",
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "28'",
+          "text": "Delay in match (Fulham).",
+          "type": "Start Delay",
+          "team": "Fulham"
+        },
+        {
+          "clock": "28'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Fulham"
+        },
+        {
+          "clock": "28'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "45'+1'",
+          "text": "Delay in match because of an injury Yehor Yarmoliuk (Brentford).",
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "45'+1'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Fulham"
+        },
+        {
+          "clock": "45'+3'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "45'+3'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Fulham"
+        },
+        {
+          "clock": "45'+5'",
+          "text": null,
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Brentford. Mathias Jensen replaces Yehor Yarmoliuk because of an injury.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "52'",
+          "text": "Substitution, Fulham. Gonzalo García replaces César Palacios.",
+          "type": "Substitution",
+          "team": "Fulham"
+        },
+        {
+          "clock": "53'",
+          "text": "Kenny Tete (Fulham) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Fulham"
+        },
+        {
+          "clock": "61'",
+          "text": "Substitution, Brentford. Kevin Schade replaces Dango Ouattara.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "67'",
+          "text": "Substitution, Fulham. Joachim Andersen replaces Jorge Cuenca.",
+          "type": "Substitution",
+          "team": "Fulham"
+        },
+        {
+          "clock": "67'",
+          "text": "Substitution, Fulham. Tom Cairney replaces Shea Charles.",
+          "type": "Substitution",
+          "team": "Fulham"
+        },
+        {
+          "clock": "70'",
+          "text": "Kevin Schade (Brentford) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Brentford"
+        },
+        {
+          "clock": "76'",
+          "text": "Substitution, Brentford. El Hadji Malick Diouf replaces Keane Lewis-Potter.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Fulham. Macaulay Zepa replaces Kevin.",
+          "type": "Substitution",
+          "team": "Fulham"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Fulham. Manuel Ángel replaces Alex Iwobi.",
+          "type": "Substitution",
+          "team": "Fulham"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Fulham. Timothy Castagne replaces Kenny Tete.",
+          "type": "Substitution",
+          "team": "Fulham"
+        },
+        {
+          "clock": "87'",
+          "text": "Substitution, Brentford. Fábio Carvalho replaces Mikkel Damsgaard.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "90'+4'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879206"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 3,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 140,
-    "detailed_reports": 140
+    "attempted": 3,
+    "season_finals": 143,
+    "detailed_reports": 143
   }
 }
