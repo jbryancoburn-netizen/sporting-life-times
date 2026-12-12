@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-12T02:57:45.458Z",
+  "as_of": "2026-12-12T08:13:32.929Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 6,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 588,
+    "duplicate_scorecards_collapsed": 589,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -90954,9 +90954,9 @@
       "date": "2026-12-11",
       "away": "lewis-clark-st",
       "home": "whitman-college",
-      "status": "live",
-      "away_score": 22,
-      "home_score": 34,
+      "status": "final",
+      "away_score": 66,
+      "home_score": 75,
       "start_time": "9:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664156",
       "source_provider": "NCAA GraphQL",
@@ -91008,7 +91008,35 @@
       ],
       "pregame_elo_home": 1556.3,
       "pregame_elo_away": 1467.5,
-      "pred_home_pct": 70.8
+      "pred_home_pct": 70.8,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-11-2713-715",
+          "date": "2026-12-11",
+          "away": "oglethorpe-university",
+          "home": "trinity-university-texas",
+          "away_score": 60,
+          "home_score": 75,
+          "neutral": false,
+          "source_url": "https://www.trinitytigers.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://www.gopetrels.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.trinitytigers.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6664261",
+        "women-official-2026-12-11-2713-715"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6664261",
+        "https://www.trinitytigers.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.gopetrels.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.trinitytigers.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6667747",
@@ -91061,9 +91089,9 @@
       "date": "2026-12-11",
       "away": "sewanee",
       "home": "covenant-college",
-      "status": "live",
-      "away_score": 38,
-      "home_score": 21,
+      "status": "final",
+      "away_score": 72,
+      "home_score": 61,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669433",
       "source_provider": "NCAA GraphQL",
@@ -91410,9 +91438,9 @@
       "date": "2026-12-11",
       "away": "george-fox-university",
       "home": "northwest-wa",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 80,
+      "home_score": 60,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674817",
       "source_provider": "NCAA GraphQL",
@@ -92813,7 +92841,7 @@
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
-      "start_time": "3:00 PM ET",
+      "start_time": "4:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6667989",
       "source_provider": "NCAA GraphQL",
       "network": "",
