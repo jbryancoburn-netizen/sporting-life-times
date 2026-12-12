@@ -34,55 +34,54 @@
 <script defer src="wbb-retro-forecast.js?v=wbb-calibration-20261105"></script>
 <script defer src="cbb-radio-calendar.js?v=di-audio-20261210"></script>
 <script defer src="cbb-rivalry-registry.js?v=full-audit-20261120b"></script>
-<script defer src="ncaam-slate.js?v=neutral-live-pair-20261212"></script>
+<script defer src="ncaam-slate.js?v=ledger-jump-controls-20261212"></script>
 <script>document.documentElement.classList.toggle('sl-mbb-ledger',new URLSearchParams(location.search).get('gender')!=='women');</script>
 <link rel="stylesheet" href="newspaper-departments.css?v=modern-palette-20261202"><link rel="stylesheet" href="slt-victorian-global.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-live-court.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-ledger-scorecard.css?v=rail-only-20261202"><link rel="stylesheet" href="ncaam-slate.css?v=all-team-headings-20261210"><link rel="stylesheet" href="cbb-inline-gamefile.css?v=retro-team-chart-colors-20261209"><link rel="stylesheet" href="cbb-universal-nav.css?v=modern-palette-20261202"><link rel="stylesheet" href="cbb-forecast-receipt.css?v=modern-palette-20261202"><script defer src="cbb-forecast-receipt.js?v=projection-contrast-20261116"></script><!-- CBB verified gamefile fallback: no empty play log, and refreshed outside-team logo identities. -->
 <style>
 .sl-page-jumps {
   position: fixed;
   z-index: 20;
-  right: max(.75rem, env(safe-area-inset-right));
-  bottom: max(.75rem, env(safe-area-inset-bottom));
+  right: max(.65rem, env(safe-area-inset-right));
+  bottom: calc(.65rem + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
-  padding-inline: .25rem;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  gap: .125rem;
+  padding: .125rem .25rem;
+  border: 1px solid #b9cadf;
+  border-radius: 999px;
+  background: #f5f9ff;
+  box-shadow: 0 3px 14px #10284732;
 }
-.sl-page-jumps button {
+.sl-page-jumps :is(button, select) {
   min-height: 44px;
-  padding: 0 .625rem;
+  padding: 0 .65rem;
   border: 0;
+  border-radius: 999px;
   background: transparent;
-  color: #17263a;
-  font: 600 .875rem Inter, system-ui, sans-serif;
+  color: #172c48;
+  font: 700 .8rem Inter, system-ui, sans-serif;
+  white-space: nowrap;
   cursor: pointer;
 }
-.sl-page-jumps button:hover {
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.sl-page-jumps button:hover { background: #dceafd; }
+.sl-page-jumps select {
+  width: 6.45rem;
+  background: #193554;
+  color: #fff;
+  font-size: 1rem;
 }
-.sl-page-jumps button:focus-visible {
-  outline: 2px solid #2563eb;
-  outline-offset: -3px;
+.sl-page-jumps select option, .sl-page-jumps select optgroup {
+  background: #fff;
+  color: #172c48;
 }
-.sl-page-jump-rule {
-  height: .85rem;
-  border-inline-start: 1px solid #cbd5e1;
+.sl-page-jumps select:disabled { opacity: .55; cursor: default; }
+.sl-page-jumps :is(button, select):focus-visible {
+  outline: 2px solid #2b6ac3;
+  outline-offset: 2px;
 }
-.sl-back-top { display:none }
-@media (max-width:640px) {
-  .sl-page-jumps {
-    position:static; width:max-content; margin:0 0 .3rem auto;
-    border-radius:999px;
-  }
-  .sl-back-top {
-    display:block;margin:.65rem 0 .3rem auto;min-height:44px;
-    border:1px solid #cbd5e1;border-radius:999px;background:#fff;
-    padding:0 .7rem;color:#17263a;font:650 .8rem Inter,system-ui,sans-serif;
-  }
-}
-html[data-ledger-embed="hub"] .sl-back-top { display:none !important; }
+.sl-ledger-jump-target { scroll-margin-top: 1rem; }
+.sl-ledger-jump-target:focus-visible { outline: 2px solid #2b6ac3; outline-offset: 3px; }
+.sl-ledger-page .sl-footer { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px)); }
 .sl-ledger-section-heading {
   grid-column: 1 / -1;
   margin: .75rem 0 0;
@@ -129,7 +128,7 @@ html[data-ledger-embed="hub"] .sl-ledger-section-heading { margin-top: 1rem; }
  <div class="sl-masthead"><a href="ncaam.html">Sporting Life <i>&amp;</i> Times</a><span>THE COLLEGE BASKETBALL EDITION</span></div>
  <nav class="nav cbb-universal-nav" aria-label="College basketball navigation"><div class="cbb-gender-bar cbb-edition-switch" role="group" aria-label="College basketball edition"><a class="cbb-gender-option" id="sl-men" href="ncaam-slate.html">Men</a><a class="cbb-gender-option" id="sl-women" href="ncaam-slate.html?gender=women">Women</a></div><a href="ncaam.html">The Hardwood Chronicle</a><a href="ncaam-slate.html">Daily Ledger</a><a href="ncaam-conference.html">Conferences</a><a href="ncaam-tournament.html">Bracket Watch</a><a href="ncaam-elo.html">RETRO Rankings</a><a href="retro-forecast-ledger.html">RETRO Forecast Accuracy</a><a href="ncaam-rivalry.html">Head-to-Head History</a><a href="ncaam-history.html">Elo History: 1985–2019</a><a href="ncaam-players.html">Player Leaders</a><a href="cbb-impact.html">RETRO Game Impact</a><a href="ncaam-predictor.html">Matchup Lab</a><a href="ncaam.html#teams">Find Your Team</a><a href="sports.html">All Sports</a></nav>
 </header>
-<section class="slt-department-band" aria-label="The Daily Ledger"><div class="slt-department-kicker"><span>COLLEGE BASKETBALL / DIVISION I</span><span>2026–27 EDITION</span></div><h1>Daily Ledger</h1><p>Scores and fixtures. Select a game for period scoring, player and team statistics, and every reported play.</p></section><main id="slate-root">
+<section class="slt-department-band" aria-label="The Daily Ledger"><div class="slt-department-kicker"><span>COLLEGE BASKETBALL / DIVISION I</span><span>2026–27 EDITION</span></div><h1 id="sl-page-start" tabindex="-1">Daily Ledger</h1><p>Scores and fixtures. Select a game for period scoring, player and team statistics, and every reported play.</p></section><main id="slate-root">
  <section class="sl-toolbar" aria-label="Game controls">
   <div class="sl-day-controls">
    <button type="button" id="sl-prev" aria-label="Previous day">‹</button>
@@ -158,13 +157,14 @@ html[data-ledger-embed="hub"] .sl-ledger-section-heading { margin-top: 1rem; }
    <ul aria-label="National rank bands"><li data-retro-tier="10">1–10</li><li data-retro-tier="25">11–25</li><li data-retro-tier="50">26–50</li><li data-retro-tier="100">51–100</li><li data-retro-tier="200">101–200</li><li data-retro-tier="300">201–300</li><li data-retro-tier="365">301–365</li></ul>
   </details>
   <nav class="sl-page-jumps" aria-label="Jump within the Daily Ledger">
- <button type="button" id="sl-jump-top" aria-label="Jump to top of the Daily Ledger">Top</button>
- <span class="sl-page-jump-rule" aria-hidden="true"></span>
- <button type="button" id="sl-jump-bottom" aria-label="Jump to bottom of the Daily Ledger">Bottom</button>
-</nav>
+   <button type="button" id="sl-jump-top" aria-label="Jump to top of the Daily Ledger">↑ Top</button>
+   <select id="sl-jump-game" aria-label="Jump to a game section or tipoff" disabled>
+    <option value="">Jump to</option>
+   </select>
+   <button type="button" id="sl-jump-bottom" aria-label="Jump to bottom of the Daily Ledger">Bottom ↓</button>
+  </nav>
   <div id="sl-games"><div class="sl-empty">Connecting to the basketball desk…</div></div>
   <button id="sl-more" type="button" hidden>Show more games</button>
-  <button type="button" class="sl-back-top" id="sl-back-top">Back to top ↑</button>
  </section>
  <details id="sl-rivalry-directory" hidden>
   <summary>Rivalry directory</summary>
@@ -177,17 +177,9 @@ html[data-ledger-embed="hub"] .sl-ledger-section-heading { margin-top: 1rem; }
   <a href="ncaam-elo.html">Read the rankings methodology ↗</a>
  </aside>
 </main>
-<footer class="sl-footer"><span>Sporting Life &amp; Times / College Basketball</span><a href="sports.html">All Sports ↗</a></footer>
+<footer class="sl-footer" id="sl-page-end" tabindex="-1"><span>Sporting Life &amp; Times / College Basketball</span><a href="sports.html">All Sports ↗</a></footer>
 </div>
 <noscript><p class="sl-noscript">JavaScript is required for the live schedule. <a href="ncaam.html">Visit the college basketball front page.</a></p></noscript>
 
-<script>
-  const jumpToTop = () => window.scrollTo({ top: 0, behavior: 'instant' });
-  document.getElementById('sl-jump-top').addEventListener('click', jumpToTop);
-  document.getElementById('sl-back-top').addEventListener('click', jumpToTop);
-  document.getElementById('sl-jump-bottom').addEventListener('click', () => {
-    window.scrollTo({ top: document.scrollingElement.scrollHeight, behavior: 'instant' });
-  });
-</script>
 <script>if(new URLSearchParams(location.search).get('gender')!=='women'&&new URLSearchParams(location.search).get('date')==='2026-12-01'){document.addEventListener('DOMContentLoaded',()=>{const n=document.createElement('p');n.className='sl-empty';n.textContent='CANCELLED · Oral Roberts at Creighton — officially cancelled November 28; no makeup game.';const a=document.querySelector('main');if(a)a.prepend(n);});}</script></body>
 </html>
