@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": 2026,
-  "rating_cutoff": "2026-12-10",
+  "rating_cutoff": "2026-12-11",
   "selection_date": "2026-11-16",
   "field_size": 48,
   "automatic_bids": 23,
@@ -197,7 +197,7 @@
       "conference_name": "Ivy",
       "team_id": "cornell",
       "team": "Cornell",
-      "elo": 1762.127,
+      "elo": 1741.337,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://cornellbigred.com/news/2026/11/15/mens-soccer-millers-two-goals-lead-cornell-mens-soccer-to-ivy-league-tournament-title-with-2-0-win-over-penn.aspx",
@@ -622,9 +622,9 @@
       "team_id": "marshall",
       "team": "Marshall",
       "conference": "men-d1:sun-belt",
-      "elo": 1652.832,
+      "elo": 1673.622,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 12,
+      "experimental_strength_order": 9,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -896,7 +896,7 @@
       "team_id": "cornell",
       "team": "Cornell",
       "conference": "men-d1:ivy",
-      "elo": 1762.127,
+      "elo": 1741.337,
       "bid_type": "official_aq",
       "experimental_strength_order": 1,
       "ncaa_seed": null,
@@ -981,12 +981,23 @@
       "seeded_24_candidate": true
     },
     {
+      "team_id": "marshall",
+      "team": "Marshall",
+      "conference": "men-d1:sun-belt",
+      "elo": 1673.622,
+      "bid_type": "at_large_proxy",
+      "experimental_strength_order": 9,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
       "team_id": "west-virginia",
       "team": "West Virginia",
       "conference": "men-d1:sun-belt",
       "elo": 1668.354,
       "bid_type": "official_aq",
-      "experimental_strength_order": 9,
+      "experimental_strength_order": 10,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -997,7 +1008,7 @@
       "conference": "men-d1:acc",
       "elo": 1663.038,
       "bid_type": "official_aq",
-      "experimental_strength_order": 10,
+      "experimental_strength_order": 11,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1008,17 +1019,6 @@
       "conference": "men-d1:big-ten",
       "elo": 1660.814,
       "bid_type": "official_aq",
-      "experimental_strength_order": 11,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
-      "team_id": "marshall",
-      "team": "Marshall",
-      "conference": "men-d1:sun-belt",
-      "elo": 1652.832,
-      "bid_type": "at_large_proxy",
       "experimental_strength_order": 12,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
@@ -1422,7 +1422,7 @@
     }
   ],
   "daily_rebuild": {
-    "rating_cutoff": "2026-12-10",
+    "rating_cutoff": "2026-12-11",
     "official_automatic_bids": 23,
     "projected_automatic_bids": 0,
     "source_checked_through": "2026-12-11",
