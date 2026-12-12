@@ -661,10 +661,23 @@ function liveEvents(raw,day,registry,women=false,womenRankings=[],publishedGames
 function reconcileLive(published,updates){
  const result=new Map((published||[]).map(g=>[String(g.id),g]));
  for(const g of updates||[]){
-  const prior=result.get(String(g.id));
+  let prior=result.get(String(g.id));
   if(!prior){result.set(String(g.id),g);continue;}
-  if(prior.day!==g.day||String(prior.away.id)!==String(g.away.id)||
-     String(prior.home.id)!==String(g.home.id))continue;
+  if(prior.day!==g.day)continue;
+  const away=String(g.away.id),home=String(g.home.id);
+  const priorAway=String(prior.away.id),priorHome=String(prior.home.id);
+  if(priorAway!==away||priorHome!==home){
+   // Neutral-site feeds can flip display sides. Join only the same event,
+   // date and exact team IDs, and use the verified live feed's orientation.
+   // Never let an unverified reversal alter a home game or a published final.
+   if(prior.phase==='final'||!['live','final'].includes(g.phase)||
+      g.neutral!==true||g.site_verified!==true||!validId(away)||!validId(home)||
+      away===home||priorAway!==home||priorHome!==away)continue;
+   prior={...prior,away:prior.home,home:prior.away,
+    probability:Number.isFinite(prior.probability)?1-prior.probability:prior.probability,
+    projectedHomeMargin:Number.isFinite(prior.projectedHomeMargin)?-prior.projectedHomeMargin:prior.projectedHomeMargin,
+    projectedHomeScore:prior.projectedAwayScore,projectedAwayScore:prior.projectedHomeScore};
+  }
   // A confirmed official final must replace a stale published live snapshot.
   if(prior.phase==='final'&&g.phase!=='final')continue;
   if(prior.phase==='live'&&
