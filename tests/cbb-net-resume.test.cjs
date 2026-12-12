@@ -145,23 +145,39 @@ test('refreshes an open page from both feeds and retains the prior snapshot on f
   const initial = build('men',net,{...retro,events:[game]});
   const oldRank = initial.byTeam.get(game.away_id).rank;
   const newRank = oldRank<=50 ? 51 : 50;
-  const edition = {...net,as_of:'2026-12-10',rankings:net.rankings.map(row=>({...row,
+  const nextDay = new Date(net.as_of+'T00:00:00Z');
+  nextDay.setUTCDate(nextDay.getUTCDate()+1);
+  const edition = {...net,as_of:nextDay.toISOString().slice(0,10),rankings:net.rankings.map(row=>({...row,
     rank:row.rank===oldRank?newRank:row.rank===newRank?oldRank:row.rank}))};
+  // Give the simulated open tab its own cache and seed it explicitly.
+  const tab = {window:{},AbortSignal,document:{readyState:'loading',addEventListener(){}}};
+  for(const file of ['cbb-conference-standings.js','cbb-net-resume.js']){
+    vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),tab);
+  }
   let tick;
   let available = true;
-  browser.setInterval = callback => {tick = callback;};
-  browser.fetch = async (url,options) => {
+  let candidate = net;
+  tab.setInterval = callback => {tick = callback;};
+  tab.fetch = async (url,options) => {
     assert.equal(options.cache,'no-store');
     if(url.includes('retro-primary')&&!available)return {ok:false};
-    return {ok:true,json:async()=>url.includes('retro-primary')?{...retro,events:[game]}:edition};
+    return {ok:true,json:async()=>url.includes('retro-primary')?{...retro,events:[game]}:candidate};
   };
   const updates = [];
-  const api = browser.window.SLTCBBNet;
+  const api = tab.window.SLTCBBNet;
+  assert.equal((await api.load('men')).asOf,net.as_of);
+  candidate = edition;
   api.watch('men',value=>updates.push(value));
   await tick();
   assert.equal(updates.length,1);
   assert.equal(updates[0].byTeam.get(game.home_id).records[quadrant('men',newRank,'neutral')-1],'1-0');
   assert.equal(updates[0].byTeam.get(game.home_id).records[quadrant('men',oldRank,'neutral')-1],'0-0');
+  assert.equal(updates[0].asOf,edition.as_of);
+  candidate = net;
+  await tick();
+  assert.equal(updates.length,1,'an out-of-order NCAA release cannot roll the open page back');
+  assert.equal(await api.load('men'),updates[0]);
+  candidate = edition;
   available = false;
   await tick();
   assert.equal(updates.length,1);
