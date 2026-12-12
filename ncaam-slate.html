@@ -75,6 +75,13 @@
   color: #172c48;
 }
 .sl-page-jumps select:disabled { opacity: .55; cursor: default; }
+@media (max-width: 360px) {
+  .sl-page-jumps :is(button, select) { padding-inline: .4rem; }
+  .sl-page-jumps select { width: 5.5rem; }
+}
+@media (max-width: 306px) {
+  .sl-page-jumps { bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px)); }
+}
 .sl-page-jumps :is(button, select):focus-visible {
   outline: 2px solid #2b6ac3;
   outline-offset: 2px;
