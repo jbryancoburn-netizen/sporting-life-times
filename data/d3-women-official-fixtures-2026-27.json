@@ -3,18 +3,19 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-12T01:34:32.299593+00:00",
+  "generated_utc": "2026-12-13T00:12:21.382348+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
   "verified_source_calendars": 384,
-  "official_conference_calendar_fallbacks": 31,
+  "official_conference_calendar_fallbacks": 25,
   "school_calendars_checked": 415,
   "school_calendars_missing": 31,
-  "school_calendars_unresolved": 0,
+  "school_calendars_unresolved": 6,
   "source_status_counts": {
     "parsed": 384,
-    "parsed_conference": 31
+    "parsed_conference": 25,
+    "failed": 6
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -438,12 +439,117 @@
     "30081": "https://gounitedeast.com/schedule.aspx?schedule=3833",
     "30189": "https://gounitedeast.com/schedule.aspx?schedule=3832"
   },
-  "unverified_school_review": [],
+  "unverified_school_review": [
+    {
+      "ncaa_org_id": 532,
+      "school": "Elms College",
+      "conference": "Great Northeast Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://ecblazers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 9,
+      "opponent_source_examples": [
+        "https://www.thomasathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.wnegoldenbears.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.salemstatevikings.com/sports/wbkb/2026-27/schedule?print=ical"
+      ]
+    },
+    {
+      "ncaa_org_id": 569,
+      "school": "Regis College (Massachusetts)",
+      "conference": "Great Northeast Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.goregispride.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 7,
+      "opponent_source_examples": [
+        "https://www.fsurams.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.beaconsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 2798,
+      "school": "Albertus Magnus College",
+      "conference": "Great Northeast Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 9,
+      "opponent_source_examples": [
+        "https://athletics.wpi.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.purchasecollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.farmingdalesports.com/sports/womens-basketball/schedule?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 8486,
+      "school": "Lasell University",
+      "conference": "Great Northeast Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 7,
+      "opponent_source_examples": [
+        "https://gowarriorathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.une.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.marinersports.org/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 8687,
+      "school": "University of Saint Joseph (Connecticut)",
+      "conference": "Great Northeast Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.usjbluejays.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 6,
+      "opponent_source_examples": [
+        "https://westconnathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.govaliants.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gocardinalsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "ncaa_org_id": 30042,
+      "school": "Mitchell College",
+      "conference": "Great Northeast Athletic Conference",
+      "category": "season_heading_not_verified",
+      "failed_url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "opponent_published_fixtures": 6,
+      "opponent_source_examples": [
+        "https://www.yorkathletics.com/sports/wbball/schedule?grid=true",
+        "https://www.fitchburgfalcons.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    }
+  ],
   "unverified_school_summary": {
-    "remaining_unverified_school_calendars": 0,
+    "remaining_unverified_school_calendars": 6,
     "missing_schools_with_at_least_10_opponent_sourced_games": 0,
     "missing_schools_with_zero_opponent_sourced_games": 0,
-    "recovery_reason_counts": {}
+    "recovery_reason_counts": {
+      "season_heading_not_verified": 6
+    }
   },
   "no_athletics_host": 0,
   "source_audit": [
@@ -2912,8 +3018,8 @@
     {
       "owner_org_id": 403,
       "source_url": "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true",
-      "readable_rows": 27,
-      "verified_member_opponents": 17,
+      "readable_rows": 26,
+      "verified_member_opponents": 16,
       "excluded_rows": {
         "identity_not_d3_matched_but_posted": 7,
         "conditional_or_ambiguous_opponent": 3
@@ -3582,17 +3688,89 @@
     },
     {
       "owner_org_id": 532,
-      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
-      "verified_direct_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
-      "status": "parsed_conference",
-      "calendar_origin": "GNAC_AD_Council_approved_conference_games_only",
-      "readable_rows": 25,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "bye_or_missing_opponent": 9
-      },
-      "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 9
+      "source_url": "https://ecblazers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "NCAA_directory_athletics_hostname",
+      "retained_previous_fixtures": 16,
+      "retained_verified_fixtures": 16
     },
     {
       "status": "parsed",
@@ -3889,17 +4067,89 @@
     },
     {
       "owner_org_id": 569,
-      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315",
-      "verified_direct_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315",
-      "status": "parsed_conference",
-      "calendar_origin": "GNAC_AD_Council_approved_conference_games_only",
-      "readable_rows": 26,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "bye_or_missing_opponent": 10
-      },
-      "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 9
+      "source_url": "https://www.goregispride.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "NCAA_directory_athletics_hostname",
+      "retained_previous_fixtures": 16,
+      "retained_verified_fixtures": 16
     },
     {
       "owner_org_id": 570,
@@ -5223,7 +5473,7 @@
       "excluded_rows": {
         "missing_or_ambiguous_ncaa_opponent": 7
       },
-      "failed_school_calendar_urls": 1
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 787,
@@ -6651,17 +6901,89 @@
     },
     {
       "owner_org_id": 2798,
-      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
-      "verified_direct_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
-      "status": "parsed_conference",
-      "calendar_origin": "GNAC_AD_Council_approved_conference_games_only",
-      "readable_rows": 25,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "bye_or_missing_opponent": 9
-      },
-      "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 9
+      "source_url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "NCAA_directory_athletics_hostname",
+      "retained_previous_fixtures": 16,
+      "retained_verified_fixtures": 16
     },
     {
       "owner_org_id": 2810,
@@ -6711,17 +7033,89 @@
     },
     {
       "owner_org_id": 8486,
-      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
-      "verified_direct_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
-      "status": "parsed_conference",
-      "calendar_origin": "GNAC_AD_Council_approved_conference_games_only",
-      "readable_rows": 25,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "bye_or_missing_opponent": 9
-      },
-      "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 9
+      "source_url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "NCAA_directory_athletics_hostname",
+      "retained_previous_fixtures": 16,
+      "retained_verified_fixtures": 16
     },
     {
       "owner_org_id": 8490,
@@ -6800,17 +7194,89 @@
     },
     {
       "owner_org_id": 8687,
-      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
-      "verified_direct_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
-      "status": "parsed_conference",
-      "calendar_origin": "GNAC_AD_Council_approved_conference_games_only",
-      "readable_rows": 25,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "bye_or_missing_opponent": 9
-      },
-      "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 9
+      "source_url": "https://www.usjbluejays.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "NCAA_directory_athletics_hostname",
+      "retained_previous_fixtures": 16,
+      "retained_verified_fixtures": 16
     },
     {
       "owner_org_id": 8688,
@@ -7669,17 +8135,89 @@
     },
     {
       "owner_org_id": 30042,
-      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
-      "verified_direct_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
-      "status": "parsed_conference",
-      "calendar_origin": "GNAC_AD_Council_approved_conference_games_only",
-      "readable_rows": 25,
-      "verified_member_opponents": 16,
-      "excluded_rows": {
-        "bye_or_missing_opponent": 9
-      },
-      "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 9
+      "source_url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
+      "calendar_origin": "NCAA_directory_athletics_hostname",
+      "retained_previous_fixtures": 16,
+      "retained_verified_fixtures": 16
     },
     {
       "owner_org_id": 30044,
@@ -8278,7 +8816,7 @@
     }
   ],
   "fixture_count": 4663,
-  "reciprocal_fixtures": 2800,
+  "reciprocal_fixtures": 2799,
   "unresolved_opponent_fixture_count": 1575,
   "unresolved_opponent_fixtures": [
     {
@@ -17207,10 +17745,10 @@
       "venue_location": "Seattle, Wash."
     },
     {
-      "id": "d3-women-2026-12-12-1194-other-2bcfae91e3ee",
+      "id": "d3-women-2026-12-12-1194-other-e1e1a138317f",
       "date": "2026-12-12",
       "source_owner_org_id": 1194,
-      "external_opponent_label": "Great Lakes",
+      "external_opponent_label": "(RV) Great Lakes",
       "placement": "home",
       "status": "scheduled",
       "elo_eligible": false,
@@ -59057,7 +59595,7 @@
       "home_org_id": 2798,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
       "official_schedule_sources": [
         "https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305"
@@ -59409,7 +59947,7 @@
       "home_org_id": 30042,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
       "official_schedule_sources": [
         "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
@@ -69019,15 +69557,13 @@
       "status": "scheduled",
       "source_url": "https://www.centenarycyclones.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
-        "https://www.centenarycyclones.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true"
+        "https://www.centenarycyclones.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        403,
         12884
       ],
       "source_kind": "official_school",
-      "source_verification": "reciprocal",
+      "source_verification": "single_official_school",
       "tipoff_as_posted": "7PM",
       "venue": "John M. Reeves Student Recreation Center",
       "venue_location": "Hackettstown, N.J.",
@@ -69861,7 +70397,7 @@
       "venue_location": "Clarksville, AR",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 72-64",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70157,7 +70693,7 @@
       "venue_location": "San Antonio, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 75-60",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70181,7 +70717,7 @@
       "venue_location": "Conway, AR",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 63-69",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70761,7 +71297,7 @@
       "venue_location": "Pasadena, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 36-61",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70787,7 +71323,7 @@
       "venue_location": "Columbus, Ohio",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 55-64",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70937,7 +71473,7 @@
       "venue_location": "Waterville, ME",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 70-64",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -70963,7 +71499,7 @@
       "venue_location": "New London, NH",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 59-76",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -71117,7 +71653,7 @@
       "venue_location": "Doylestown, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 93-49",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -71143,7 +71679,7 @@
       "venue_location": "Carlisle, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 68-60",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -71319,7 +71855,7 @@
       "venue_location": "Newark, NJ",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 26-85",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -71601,7 +72137,7 @@
       "venue_location": "Kalamazoo, MI",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 39-60",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -71827,7 +72363,7 @@
       "venue_location": "St. Davids, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 34-55",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72053,7 +72589,7 @@
       "venue_location": "Plymouth, N.H.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 59-47",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72253,7 +72789,7 @@
       "venue_location": "Northfield, Minn.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 46-55",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72351,7 +72887,7 @@
       "venue_location": "Hoboken, N.J.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 55-52",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72377,7 +72913,7 @@
       "venue_location": "Greenville, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 38-59",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72553,7 +73089,7 @@
       "venue_location": "Timken Gymnasium",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 83-71",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72579,7 +73115,7 @@
       "venue_location": "Reading, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 76-68",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72589,7 +73125,7 @@
       "home_org_id": 939,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://heartlandconf.org/schedule.aspx?schedule=4405",
+      "source_url": "https://www.bereaathletics.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://heartlandconf.org/schedule.aspx?schedule=4405",
         "https://www.bereaathletics.com/sports/womens-basketball/schedule?grid=true"
@@ -72600,12 +73136,12 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 P.M.",
+      "tipoff_as_posted": "1:00 PM",
       "venue": "",
       "venue_location": "Anderson, IN",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 67-47",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72757,7 +73293,7 @@
       "venue_location": "Langhorne, PA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 81-65",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72857,7 +73393,7 @@
       "venue_location": "New Ulm, MN",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 74-75",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -72881,7 +73417,7 @@
       "venue_location": "Utica, N.Y.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 73-48",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -89529,7 +90065,7 @@
       "home_org_id": 8486,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
       "official_schedule_sources": [
         "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311"
@@ -89631,7 +90167,7 @@
       "home_org_id": 30042,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
       "official_schedule_sources": [
         "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
@@ -89731,7 +90267,7 @@
       "home_org_id": 8687,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
       "official_schedule_sources": [
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
         "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true"
@@ -97665,7 +98201,7 @@
       "home_org_id": 532,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
       "official_schedule_sources": [
         "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309"
@@ -98777,7 +99313,7 @@
       "home_org_id": 8687,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
       "official_schedule_sources": [
         "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318"
@@ -102737,7 +103273,7 @@
       "home_org_id": 8687,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
       "official_schedule_sources": [
         "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318"
@@ -104001,7 +104537,7 @@
       "home_org_id": 2798,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
       "official_schedule_sources": [
         "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305"
@@ -104987,7 +105523,7 @@
       "home_org_id": 569,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315",
       "official_schedule_sources": [
         "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315"
@@ -112181,7 +112717,7 @@
       "home_org_id": 2798,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
       "official_schedule_sources": [
         "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305"
@@ -113253,7 +113789,7 @@
       "home_org_id": 8486,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
       "official_schedule_sources": [
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
         "https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true"
@@ -115193,7 +115729,7 @@
       "home_org_id": 532,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.colby-sawyerathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
       "official_schedule_sources": [
         "https://www.colby-sawyerathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309"
@@ -115519,7 +116055,7 @@
       "home_org_id": 569,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315",
       "official_schedule_sources": [
         "https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315"
@@ -116653,7 +117189,7 @@
       "home_org_id": 8486,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
       "official_schedule_sources": [
         "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311"
@@ -117507,7 +118043,7 @@
       "home_org_id": 30042,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
       "official_schedule_sources": [
         "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
@@ -121197,7 +121733,7 @@
       "home_org_id": 2798,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
       "official_schedule_sources": [
         "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305"
@@ -130151,7 +130687,7 @@
       "home_org_id": 30042,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
       "official_schedule_sources": [
         "https://athletics.nec.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
@@ -134533,7 +135069,7 @@
       "home_org_id": 8486,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
       "official_schedule_sources": [
         "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311"
@@ -134711,7 +135247,7 @@
       "home_org_id": 569,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315",
       "official_schedule_sources": [
         "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315"
@@ -139769,7 +140305,7 @@
       "home_org_id": 8687,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
       "official_schedule_sources": [
         "https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318"
@@ -141819,7 +142355,7 @@
       "home_org_id": 532,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
       "official_schedule_sources": [
         "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309"
@@ -146607,7 +147143,7 @@
       "home_org_id": 30042,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
       "official_schedule_sources": [
         "https://www.goecsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
@@ -147837,7 +148373,7 @@
       "home_org_id": 532,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
       "official_schedule_sources": [
         "https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309"

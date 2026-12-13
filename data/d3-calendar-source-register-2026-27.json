@@ -1,20 +1,20 @@
 {
   "division": "d3",
   "season": "2026-27",
-  "updated_utc": "2026-12-12T01:34:32.954739+00:00",
+  "updated_utc": "2026-12-13T00:12:21.901296+00:00",
   "summary": {
     "men": {
       "ncaa_teams": 406,
-      "verified_university": 376,
-      "verified_conference": 30,
-      "unresolved": 0,
+      "verified_university": 377,
+      "verified_conference": 23,
+      "unresolved": 6,
       "partial_first_party_event_archives": 1
     },
     "women": {
       "ncaa_teams": 415,
       "verified_university": 384,
-      "verified_conference": 31,
-      "unresolved": 0,
+      "verified_conference": 25,
+      "unresolved": 6,
       "partial_first_party_event_archives": 1
     }
   },
@@ -48,22 +48,99 @@
       "school": "Albertus Magnus College",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.albertusfalcons.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300749",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 7,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://www.lehmanathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.rutgersnewarkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.baruch.cuny.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.albertusfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/mbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "men",
@@ -606,7 +683,7 @@
       "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 17,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 2,
+      "dated_games_from_other_official_sources": 3,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -926,9 +1003,9 @@
       "verified_2026_27_schedule_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "previously_verified_university_url": "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
       "discovery_method": "verified_official_school_ical_fallback",
-      "verified_opponent_rows": 11,
+      "verified_opponent_rows": 19,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 11,
+      "dated_games_from_other_official_sources": 4,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -1294,9 +1371,9 @@
       "verified_2026_27_schedule_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
       "previously_verified_university_url": "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
       "discovery_method": "verified_official_school_ical_fallback",
-      "verified_opponent_rows": 8,
+      "verified_opponent_rows": 16,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 11,
+      "dated_games_from_other_official_sources": 6,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -2210,22 +2287,99 @@
       "school": "Elms College",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://ecblazers.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300753",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
-      "dated_games_from_other_official_sources": 6,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "dated_games_from_other_official_sources": 7,
+      "opponent_source_examples": [
+        "https://empire8.com/schedule.aspx?schedule=3175",
+        "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
+        "https://lesleyathletics.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://ecblazers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/mbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "men",
@@ -2398,9 +2552,9 @@
       "verified_2026_27_schedule_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
       "previously_verified_university_url": "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
       "discovery_method": "verified_official_school_ical_fallback",
-      "verified_opponent_rows": 11,
+      "verified_opponent_rows": 21,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 12,
+      "dated_games_from_other_official_sources": 4,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -2421,9 +2575,9 @@
       "verified_2026_27_schedule_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "previously_verified_university_url": "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
       "discovery_method": "verified_official_school_ical_fallback",
-      "verified_opponent_rows": 12,
+      "verified_opponent_rows": 21,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 10,
+      "dated_games_from_other_official_sources": 2,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -3475,22 +3629,22 @@
       "school": "Juniata College",
       "conference": "Landmark Conference",
       "ncaa_athletics_url": "https://www.juniatasports.net",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
       "previously_verified_university_url": "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical",
-      "discovery_method": "approved_landmark_league_only_not_full_school_calendar",
-      "verified_opponent_rows": 18,
-      "calendar_scope": "conference_or_unresolved",
-      "dated_games_from_other_official_sources": 5,
+      "discovery_method": "verified_official_school_ical_fallback",
+      "verified_opponent_rows": 22,
+      "calendar_scope": "verified_university_calendar",
+      "dated_games_from_other_official_sources": 1,
       "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
       "failure_category": "",
       "next_manual_action": "",
       "source_error": "",
       "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "men",
@@ -3797,22 +3951,99 @@
       "school": "Lasell University",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://laserpride.lasell.edu",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300755",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
-      "dated_games_from_other_official_sources": 8,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "dated_games_from_other_official_sources": 9,
+      "opponent_source_examples": [
+        "https://babsonathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://cnesports.org/schedule.aspx?schedule=4107",
+        "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://laserpride.lasell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/mbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "men",
@@ -3849,7 +4080,7 @@
       "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 21,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 4,
+      "dated_games_from_other_official_sources": 5,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -3918,7 +4149,7 @@
       "discovery_method": "verified_official_school_ical_fallback",
       "verified_opponent_rows": 7,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 16,
+      "dated_games_from_other_official_sources": 17,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -4562,7 +4793,7 @@
       "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 13,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 12,
+      "dated_games_from_other_official_sources": 13,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -4648,22 +4879,99 @@
       "school": "Mitchell College",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.mitchellathletics.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300756",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 8,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://www.govaliants.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.purchasecollegeathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://coastguardathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.mitchellathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/mbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "men",
@@ -5752,22 +6060,99 @@
       "school": "Regis College (Massachusetts)",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.goregispride.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300759",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 6,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://www.gogryphons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://cnesports.org/schedule.aspx?schedule=4110",
+        "https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.goregispride.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/mbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "men",
@@ -5873,7 +6258,7 @@
       "discovery_method": "previously_verified_source",
       "verified_opponent_rows": 16,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 7,
+      "dated_games_from_other_official_sources": 8,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -8052,22 +8437,99 @@
       "school": "University of Saint Joseph (Connecticut)",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.usjbluejays.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300762",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
-      "dated_games_from_other_official_sources": 6,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "dated_games_from_other_official_sources": 7,
+      "opponent_source_examples": [
+        "https://www.yumacs.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.wnegoldenbears.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.usjbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/mbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "men",
@@ -8516,9 +8978,9 @@
       "verified_2026_27_schedule_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
       "previously_verified_university_url": "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
       "discovery_method": "verified_official_school_ical_fallback",
-      "verified_opponent_rows": 5,
+      "verified_opponent_rows": 12,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 15,
+      "dated_games_from_other_official_sources": 9,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -9409,22 +9871,99 @@
       "school": "Albertus Magnus College",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.albertusfalcons.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305305",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 9,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://athletics.wpi.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.purchasecollegeathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.farmingdalesports.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.albertusfalcons.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "women",
@@ -11663,22 +12202,99 @@
       "school": "Elms College",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://ecblazers.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305309",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 9,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://www.thomasathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.wnegoldenbears.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.salemstatevikings.com/sports/wbkb/2026-27/schedule?print=ical"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://ecblazers.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "women",
@@ -13250,22 +13866,99 @@
       "school": "Lasell University",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://laserpride.lasell.edu",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305311",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 7,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://gowarriorathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.une.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.marinersports.org/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://laserpride.lasell.edu/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "women",
@@ -13898,9 +14591,9 @@
       "verified_2026_27_schedule_url": "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true",
       "previously_verified_university_url": "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true",
       "discovery_method": "previously_verified_source",
-      "verified_opponent_rows": 17,
+      "verified_opponent_rows": 16,
       "calendar_scope": "verified_university_calendar",
-      "dated_games_from_other_official_sources": 7,
+      "dated_games_from_other_official_sources": 8,
       "opponent_source_examples": [],
       "attempted_source_urls": 1,
       "additional_candidate_links": [],
@@ -14124,22 +14817,99 @@
       "school": "Mitchell College",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.mitchellathletics.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 6,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://www.yorkathletics.com/sports/wbball/schedule?grid=true",
+        "https://www.fitchburgfalcons.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.mitchellathletics.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "women",
@@ -15251,22 +16021,99 @@
       "school": "Regis College (Massachusetts)",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.goregispride.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305315",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 7,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://www.fsurams.com/sports/wbkb/2026-27/schedule?print=ical",
+        "https://www.lyndonhornets.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.beaconsathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.goregispride.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "women",
@@ -17597,22 +18444,99 @@
       "school": "University of Saint Joseph (Connecticut)",
       "conference": "Great Northeast Athletic Conference",
       "ncaa_athletics_url": "https://www.usjbluejays.com",
-      "status": "verified_conference",
-      "verified_2026_27_schedule_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305318",
+      "status": "unresolved",
+      "verified_2026_27_schedule_url": "",
       "previously_verified_university_url": "",
-      "discovery_method": "GNAC_AD_Council_approved_conference_games_only",
-      "verified_opponent_rows": 16,
+      "discovery_method": "NCAA_directory_athletics_hostname",
+      "verified_opponent_rows": 0,
       "calendar_scope": "conference_or_unresolved",
       "dated_games_from_other_official_sources": 6,
-      "opponent_source_examples": [],
-      "attempted_source_urls": 0,
+      "opponent_source_examples": [
+        "https://westconnathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.govaliants.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gocardinalsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "attempted_source_urls": 9,
       "additional_candidate_links": [],
-      "failure_category": "",
-      "next_manual_action": "",
-      "source_error": "",
-      "rejected_page_evidence": [],
+      "failure_category": "season_heading_not_verified",
+      "next_manual_action": "Check official school's 2026-27 basketball schedule link, schedule text/print pages and team-specific conference calendar",
+      "source_error": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "rejected_page_evidence": [
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/womens-basketball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbball/schedule?grid=true",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbball/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbkb/2026-27/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        },
+        {
+          "url": "https://www.usjbluejays.com/sports/wbkb/schedule",
+          "title": "",
+          "headings": [
+            "JavaScript is disabled"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
       "conference_page_evidence": [],
-      "refresh_rule": "Recheck official conference schedule; do not certify university calendar"
+      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
     },
     {
       "gender": "women",
