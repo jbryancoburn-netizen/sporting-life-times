@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-13T02:58:19.669Z",
+  "as_of": "2026-12-13T06:22:27.819Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2624,
     "valid_fixtures": 2624,
-    "eligible_finals": 1636,
+    "eligible_finals": 1637,
     "reviewed_external_finals": 6,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
@@ -2740,10 +2740,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1540.1,
-      "w": 6,
+      "elo": 1549.6,
+      "w": 7,
       "l": 2,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -7398,10 +7398,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1400.8,
+      "elo": 1391.4,
       "w": 0,
-      "l": 9,
-      "games_rated": 9,
+      "l": 10,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -100502,9 +100502,9 @@
       "date": "2026-12-12",
       "away": "endicott-college",
       "home": "salem-state-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 63,
+      "home_score": 51,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6662840",
       "source_provider": "NCAA GraphQL",
@@ -100528,7 +100528,10 @@
       "venue_location": "Salem, MA",
       "venue_source_urls": [
         "https://cnesports.org/schedule.aspx?schedule=4121"
-      ]
+      ],
+      "pregame_elo_home": 1400.8,
+      "pregame_elo_away": 1540.1,
+      "pred_home_pct": 39.5
     },
     {
       "id": "women-6663253",
@@ -101070,9 +101073,9 @@
       "date": "2026-12-12",
       "away": "walla-walla",
       "home": "pacific-lutheran-university",
-      "status": "live",
-      "away_score": 21,
-      "home_score": 34,
+      "status": "final",
+      "away_score": 47,
+      "home_score": 61,
       "start_time": "9:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667131",
       "source_provider": "NCAA GraphQL",
@@ -103634,6 +103637,72 @@
       }
     },
     {
+      "id": "women-6672832",
+      "date": "2026-12-12",
+      "away": "norwich-university",
+      "home": "babson-college",
+      "status": "final",
+      "away_score": 49,
+      "home_score": 90,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672832",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "norwich",
+          "source_slug": "norwich",
+          "ncaa_org_id": 511,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "babson",
+          "source_slug": "babson",
+          "ncaa_org_id": 45,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-12-511-45",
+          "date": "2026-12-12",
+          "away": "norwich-university",
+          "home": "babson-college",
+          "away_score": 49,
+          "home_score": 90,
+          "neutral": false,
+          "source_url": "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672832",
+        "women-official-2026-12-12-511-45"
+      ],
+      "result_source_urls": [
+        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672832"
+      ],
+      "official_result_sources": [
+        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Staake Gymnasium",
+      "venue_location": "Babson Park, Mass.",
+      "venue_source_urls": [
+        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1585.6,
+      "pregame_elo_away": 1484,
+      "pred_home_pct": 72.3
+    },
+    {
       "id": "women-6672902",
       "date": "2026-12-12",
       "away": "farmingdale-state-college",
@@ -105199,39 +105268,6 @@
       "pregame_elo_home": 1462.8,
       "pregame_elo_away": 1488.6,
       "pred_home_pct": 55.6
-    },
-    {
-      "id": "women-official-2026-12-12-511-45",
-      "date": "2026-12-12",
-      "away": "norwich-university",
-      "home": "babson-college",
-      "status": "final",
-      "away_score": 49,
-      "home_score": 90,
-      "neutral": false,
-      "venue": "Staake Gymnasium",
-      "venue_location": "Babson Park, Mass.",
-      "source_url": "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_source_game_ids": [
-        "women-6672832",
-        "women-official-2026-12-12-511-45"
-      ],
-      "result_source_urls": [
-        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.ncaa.com/game/6672832"
-      ],
-      "venue_source_urls": [
-        "https://babsonathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1585.6,
-      "pregame_elo_away": 1484,
-      "pred_home_pct": 72.3
     },
     {
       "id": "women-official-2026-12-12-802-326",
