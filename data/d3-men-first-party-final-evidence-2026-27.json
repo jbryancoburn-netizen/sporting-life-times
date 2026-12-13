@@ -10798,9 +10798,9 @@
       "home_org_id": 798,
       "away_score": 58,
       "home_score": 63,
-      "neutral": false,
-      "venue": "Kolf Sports Center",
-      "venue_location": "Oshkosh, WI",
+      "neutral": true,
+      "venue": "",
+      "venue_location": "Virginia Beach, VA",
       "source_url": "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
       "owner_org_id": 491
     },
@@ -27161,6 +27161,18 @@
       "venue_location": "Spokane, Wash.",
       "source_url": "https://www.whitworthpirates.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "owner_org_id": 1454
+    },
+    {
+      "date": "2026-12-12",
+      "away_org_id": 491,
+      "home_org_id": 798,
+      "away_score": 58,
+      "home_score": 63,
+      "neutral": false,
+      "venue": "Kolf Sports Center",
+      "venue_location": "Oshkosh, WI",
+      "source_url": "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
+      "owner_org_id": 491
     }
   ],
   "finals": [
@@ -53244,6 +53256,23 @@
     },
     {
       "date": "2026-12-12",
+      "away_org_id": 491,
+      "home_org_id": 798,
+      "away_score": 58,
+      "home_score": 63,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "Virginia Beach, VA",
+      "source_url": "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
+      "owner_org_id": 491,
+      "sources": [
+        "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
+        "https://uwoshkoshtitans.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "independent_school_count": 2
+    },
+    {
+      "date": "2026-12-12",
       "away_org_id": 747,
       "home_org_id": 515,
       "away_score": 63,
@@ -53882,42 +53911,7 @@
       "independent_school_count": 1
     }
   ],
-  "conflicts": [
-    {
-      "key": [
-        "2026-12-12",
-        491,
-        798
-      ],
-      "evidence": [
-        {
-          "date": "2026-12-12",
-          "away_org_id": 491,
-          "home_org_id": 798,
-          "away_score": 58,
-          "home_score": 63,
-          "neutral": false,
-          "venue": "Kolf Sports Center",
-          "venue_location": "Oshkosh, WI",
-          "source_url": "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
-          "owner_org_id": 491
-        },
-        {
-          "date": "2026-12-12",
-          "away_org_id": 491,
-          "home_org_id": 798,
-          "away_score": 58,
-          "home_score": 63,
-          "neutral": true,
-          "venue": "TowneBank Arena",
-          "venue_location": "Virginia Beach, Va.",
-          "source_url": "https://uwoshkoshtitans.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "owner_org_id": 798
-        }
-      ],
-      "reason": "site evidence insufficient or contradictory"
-    }
-  ],
+  "conflicts": [],
   "program_audit": [
     {
       "org_id": 4,
