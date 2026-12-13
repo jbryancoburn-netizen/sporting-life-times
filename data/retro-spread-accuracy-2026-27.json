@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-13T22:51:42+00:00",
+  "updated_at_utc": "2026-12-13T23:28:29+00:00",
   "archived_predictions": 1260,
-  "pending_finals": 111,
+  "pending_finals": 107,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -28,11 +28,11 @@
     "espn:401921690"
   ],
   "summary": {
-    "games": 1129,
-    "correct_winners": 798,
-    "winner_accuracy": 0.70682,
-    "margin_mae": 11.9309,
-    "brier": 0.193842
+    "games": 1133,
+    "correct_winners": 801,
+    "winner_accuracy": 0.70697,
+    "margin_mae": 11.9466,
+    "brier": 0.194045
   },
   "by_date": {
     "2026-11-06": {
@@ -246,11 +246,11 @@
       "brier": 0.194911
     },
     "2026-12-13": {
-      "games": 13,
-      "correct_winners": 12,
-      "winner_accuracy": 0.92308,
-      "margin_mae": 11.0,
-      "brier": 0.101635
+      "games": 17,
+      "correct_winners": 15,
+      "winner_accuracy": 0.88235,
+      "margin_mae": 12.2647,
+      "brier": 0.13683
     }
   },
   "coverage_by_date": {
@@ -507,8 +507,8 @@
       "coverage": 0.978022
     },
     "2026-12-13": {
-      "verified_finals": 13,
-      "scored": 13,
+      "verified_finals": 17,
+      "scored": 17,
       "missing": 0,
       "coverage": 1.0
     }
@@ -20640,6 +20640,24 @@
     },
     {
       "date": "2026-12-13",
+      "id": "espn:401917572",
+      "home_id": "ncaa:609828",
+      "away_id": "ncaa:609726",
+      "predicted_home_margin": 13.5,
+      "actual_home_margin": -17,
+      "absolute_margin_error": 30.5,
+      "predicted_home_win_probability": 0.798894,
+      "winner_correct": false,
+      "brier": 0.63823162,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-10T08:31:53.757699+00:00",
+      "ratings_as_of": "2026-12-09",
+      "venue_verification": "verified_home",
+      "venue_arena": "Chiles Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-13",
       "id": "espn:401917972",
       "home_id": "ncaa:609506",
       "away_id": "ncaa:609614",
@@ -20708,6 +20726,60 @@
       "ratings_as_of": "2026-12-09",
       "venue_verification": "verified_home",
       "venue_arena": "John Paul Jones Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-13",
+      "id": "espn:401920698",
+      "home_id": "ncaa:609564",
+      "away_id": "ncaa:609786",
+      "predicted_home_margin": -1.0,
+      "actual_home_margin": -7,
+      "absolute_margin_error": 6.0,
+      "predicted_home_win_probability": 0.471627,
+      "winner_correct": true,
+      "brier": 0.22243203,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-10T08:31:53.757699+00:00",
+      "ratings_as_of": "2026-12-09",
+      "venue_verification": "verified_home",
+      "venue_arena": "Patrick Gymnasium",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-13",
+      "id": "espn:401920801",
+      "home_id": "ncaa:609543",
+      "away_id": "ncaa:609616",
+      "predicted_home_margin": 21.5,
+      "actual_home_margin": 44,
+      "absolute_margin_error": 22.5,
+      "predicted_home_win_probability": 0.896649,
+      "winner_correct": true,
+      "brier": 0.01068143,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-10T08:31:53.757699+00:00",
+      "ratings_as_of": "2026-12-09",
+      "venue_verification": "verified_home",
+      "venue_arena": "Neville Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-13",
+      "id": "espn:401920873",
+      "home_id": "ncaa:609764",
+      "away_id": "ncaa:609719",
+      "predicted_home_margin": -5.5,
+      "actual_home_margin": -12,
+      "absolute_margin_error": 6.5,
+      "predicted_home_win_probability": 0.365397,
+      "winner_correct": true,
+      "brier": 0.13351497,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-10T08:31:53.757699+00:00",
+      "ratings_as_of": "2026-12-09",
+      "venue_verification": "verified_home",
+      "venue_arena": "Joel & Diane Bloom Wellness and Events Center (WEC)",
       "home_court_elo_applied": 100
     },
     {
