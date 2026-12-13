@@ -1,12 +1,12 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 143,
+    "matches_covered": 144,
     "goals": [
       {
         "player": "Erling Haaland",
         "team": "Manchester City",
-        "count": 12
+        "count": 13
       },
       {
         "player": "Alexander Isak",
@@ -31,6 +31,11 @@
       {
         "player": "Marcus Tavernier",
         "team": "Bournemouth",
+        "count": 6
+      },
+      {
+        "player": "Morgan Rogers",
+        "team": "Chelsea",
         "count": 6
       },
       {
@@ -59,11 +64,6 @@
         "count": 5
       },
       {
-        "player": "Morgan Rogers",
-        "team": "Chelsea",
-        "count": 5
-      },
-      {
         "player": "Oliver McBurnie",
         "team": "Hull City",
         "count": 5
@@ -81,6 +81,11 @@
       {
         "player": "Bryan Mbeumo",
         "team": "Manchester United",
+        "count": 4
+      },
+      {
+        "player": "Cole Palmer",
+        "team": "Chelsea",
         "count": 4
       },
       {
@@ -141,11 +146,6 @@
       {
         "player": "Charalampos Kostoulas",
         "team": "Brighton and Hove Albion",
-        "count": 3
-      },
-      {
-        "player": "Cole Palmer",
-        "team": "Chelsea",
         "count": 3
       },
       {
@@ -389,6 +389,11 @@
         "count": 2
       },
       {
+        "player": "Levi Colwill",
+        "team": "Chelsea",
+        "count": 2
+      },
+      {
         "player": "Malick Yalcouyé",
         "team": "Brighton and Hove Albion",
         "count": 2
@@ -594,6 +599,11 @@
         "count": 1
       },
       {
+        "player": "Iliman Ndiaye",
+        "team": "Manchester City",
+        "count": 1
+      },
+      {
         "player": "Jacob Murphy",
         "team": "Newcastle United",
         "count": 1
@@ -671,11 +681,6 @@
       {
         "player": "Leon Goretzka",
         "team": "Aston Villa",
-        "count": 1
-      },
-      {
-        "player": "Levi Colwill",
-        "team": "Chelsea",
         "count": 1
       },
       {
@@ -901,6 +906,11 @@
         "count": 5
       },
       {
+        "player": "Pedro Neto",
+        "team": "Chelsea",
+        "count": 5
+      },
+      {
         "player": "Andy Robertson",
         "team": "Tottenham Hotspur",
         "count": 4
@@ -1001,6 +1011,11 @@
         "count": 3
       },
       {
+        "player": "Jérémy Doku",
+        "team": "Manchester City",
+        "count": 3
+      },
+      {
         "player": "Maxim De Cuyper",
         "team": "Brighton & Hove Albion",
         "count": 3
@@ -1018,11 +1033,6 @@
       {
         "player": "Oliver McBurnie",
         "team": "Hull City",
-        "count": 3
-      },
-      {
-        "player": "Pedro Neto",
-        "team": "Chelsea",
         "count": 3
       },
       {
@@ -1058,6 +1068,11 @@
       {
         "player": "Dominic Calvert-Lewin",
         "team": "Leeds United",
+        "count": 2
+      },
+      {
+        "player": "Elliot Anderson",
+        "team": "Manchester City",
         "count": 2
       },
       {
@@ -1098,11 +1113,6 @@
       {
         "player": "Justin Kluivert",
         "team": "AFC Bournemouth",
-        "count": 2
-      },
-      {
-        "player": "Jérémy Doku",
-        "team": "Manchester City",
         "count": 2
       },
       {
@@ -1278,11 +1288,6 @@
       {
         "player": "Eddie Nketiah",
         "team": "Crystal Palace",
-        "count": 1
-      },
-      {
-        "player": "Elliot Anderson",
-        "team": "Manchester City",
         "count": 1
       },
       {
@@ -1671,10 +1676,10 @@
         "count": 1
       }
     ],
-    "own_goals_not_counted": 16,
+    "own_goals_not_counted": 17,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-13T01:17:10.324838+00:00",
+  "updated_at": "2026-12-13T07:33:24.426487+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -67955,13 +67960,520 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879206"
+    },
+    "401878742": {
+      "home": "Manchester City",
+      "away": "Chelsea",
+      "home_score": 3,
+      "away_score": 3,
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "teams": [
+        {
+          "team": "Manchester City",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "14",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "13",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "0",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "67.9",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "15",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "6",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "598",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "673",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.9",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "3",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "20",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "34",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "16",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "7",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "9",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "19",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.5",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "10",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "14",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "14",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Chelsea",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "9",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "4",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "0",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "5",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "4",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "32.1",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "7",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "3",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "254",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "323",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "1",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "7",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.1",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "52",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "15",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "2",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "11",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "22",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.5",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "14",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "27",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "27",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": "First Half begins.",
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "20'",
+          "text": "Goal! Manchester City 0, Chelsea 1. Levi Colwill (Chelsea) left footed shot from very close range to the centre of the goal. Assisted by Pedro Neto following a set piece situation.",
+          "type": "Goal",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "21'",
+          "text": "Levi Colwill (Chelsea) is shown the yellow card for excessive celebration.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "23'",
+          "text": "Delay in match because of an injury Emmanuel Emegha (Chelsea).",
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "23'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "23'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "23'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "26'",
+          "text": "Substitution, Chelsea. Danny Welbeck replaces Emmanuel Emegha because of an injury.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "31'",
+          "text": "Moisés Caicedo (Chelsea) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "35'",
+          "text": "Delay in match because of an injury Pep Chavarría (Chelsea).",
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "35'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "36'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "36'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "45'+7'",
+          "text": null,
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Manchester City. Iliman Ndiaye replaces Antoine Semenyo.",
+          "type": "Substitution",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "52'",
+          "text": "Goal! Manchester City 1, Chelsea 1. Erling Haaland (Manchester City) left footed shot from the centre of the box to the bottom left corner. Assisted by Jérémy Doku.",
+          "type": "Goal",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "62'",
+          "text": "Goal! Manchester City 2, Chelsea 1. Iliman Ndiaye (Manchester City) right footed shot from very close range to the centre of the goal. Assisted by Elliot Anderson following a corner.",
+          "type": "Goal",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "66'",
+          "text": "Substitution, Chelsea. Jordan Henderson replaces Danny Welbeck.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "72'",
+          "text": "Rúben Dias (Manchester City) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "74'",
+          "text": "Goal! Manchester City 2, Chelsea 2. Morgan Rogers (Chelsea) header from the right side of the six yard box to the bottom left corner. Assisted by Pedro Neto with a cross following a corner.",
+          "type": "Goal - Header",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "76'",
+          "text": "Substitution, Chelsea. Estêvão replaces Moisés Caicedo.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "76'",
+          "text": "Substitution, Chelsea. Malo Gusto replaces Marco Palestra.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "78'",
+          "text": "Goal! Manchester City 2, Chelsea 3. Cole Palmer (Chelsea) left footed shot from the centre of the box to the bottom left corner.Goal awarded following VAR Review.",
+          "type": "Goal",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "78'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "78'",
+          "text": "Josko Gvardiol (Manchester City) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "82'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "82'",
+          "text": "Substitution, Manchester City. Rayan Cherki replaces Ayyoub Bouaddi.",
+          "type": "Substitution",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "84'",
+          "text": "Own Goal by Levi Colwill, Chelsea. Manchester City 3, Chelsea 3.Goal confirmed following VAR Review.",
+          "type": "Own Goal",
+          "team": "Manchester City"
+        },
+        {
+          "clock": "84'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "88'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+4'",
+          "text": "Pep Chavarría (Chelsea) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+8'",
+          "text": "Jordan Henderson (Chelsea) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+12'",
+          "text": "Second Half ends, Manchester City 3, Chelsea 3.",
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878742"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 143,
-    "detailed_reports": 143
+    "attempted": 1,
+    "season_finals": 144,
+    "detailed_reports": 144
   }
 }
