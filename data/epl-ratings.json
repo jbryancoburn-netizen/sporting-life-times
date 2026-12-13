@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2026-12-12",
-  "completed_matches": 143,
+  "as_of_date": "2026-12-13",
+  "completed_matches": 144,
   "elo_history": {
     "Arsenal": [
       {
@@ -637,6 +637,13 @@
         "fixture_id": "401879213",
         "match": 14,
         "opponent": "Liverpool"
+      },
+      {
+        "date": "2026-12-12",
+        "elo": 1504.84471,
+        "fixture_id": "401878742",
+        "match": 15,
+        "opponent": "Manchester City"
       }
     ],
     "Coventry": [
@@ -1610,6 +1617,13 @@
         "fixture_id": "401879214",
         "match": 14,
         "opponent": "Brentford"
+      },
+      {
+        "date": "2026-12-12",
+        "elo": 1536.40345,
+        "fixture_id": "401878742",
+        "match": 15,
+        "opponent": "Chelsea"
       }
     ],
     "Manchester United": [
@@ -2184,9 +2198,9 @@
     "Chelsea": [
       "L",
       "L",
-      "L",
       "W",
-      "W"
+      "W",
+      "D"
     ],
     "Coventry": [
       "L",
@@ -2245,10 +2259,10 @@
       "D"
     ],
     "Manchester City": [
-      "L",
       "D",
       "D",
       "W",
+      "D",
       "D"
     ],
     "Manchester United": [
@@ -2293,7 +2307,7 @@
     "Bournemouth": -12.20522,
     "Brentford": 10.33018,
     "Brighton": 0.20008,
-    "Chelsea": 9.86401,
+    "Chelsea": 2.58023,
     "Coventry": -9.18228,
     "Crystal Palace": 3.73039,
     "Everton": -2.14278,
@@ -2302,7 +2316,7 @@
     "Ipswich": -10.43364,
     "Leeds United": 1.81194,
     "Liverpool": -1.81194,
-    "Manchester City": 1.2398,
+    "Manchester City": -2.58023,
     "Manchester United": 9.18228,
     "Newcastle United": 10.43364,
     "Nott'm Forest": -0.20008,
@@ -2316,8 +2330,8 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 143,
-    "source_sha256": "6ff752e2f482740d1c128174c13b54c3056494512fe4abc75ed3e98ef5739328"
+    "source_fixtures": 144,
+    "source_sha256": "bf3a12df189edab91b22b2d3165a11ccea2d0377db8451653604a8795e42517b"
   },
   "ratings": {
     "Arsenal": 1568.78522,
@@ -2325,7 +2339,7 @@
     "Bournemouth": 1517.04064,
     "Brentford": 1535.13196,
     "Brighton": 1526.86655,
-    "Chelsea": 1502.26449,
+    "Chelsea": 1504.84471,
     "Coventry": 1465.25233,
     "Crystal Palace": 1433.17153,
     "Everton": 1497.61174,
@@ -2334,7 +2348,7 @@
     "Ipswich": 1445.79486,
     "Leeds United": 1525.96754,
     "Liverpool": 1530.99962,
-    "Manchester City": 1538.98368,
+    "Manchester City": 1536.40345,
     "Manchester United": 1457.09092,
     "Newcastle United": 1506.58655,
     "Nott'm Forest": 1478.41884,
@@ -3485,6 +3499,14 @@
       "home": "Fulham",
       "home_score": 0,
       "kickoff_utc": "2026-12-12T15:00:00+00:00"
+    },
+    {
+      "away": "Chelsea",
+      "away_score": 3,
+      "fixture_id": "401878742",
+      "home": "Manchester City",
+      "home_score": 3,
+      "kickoff_utc": "2026-12-12T17:30:00+00:00"
     }
   ],
   "standings": [
@@ -3501,13 +3523,13 @@
     },
     {
       "club": "Manchester City",
-      "drawn": 3,
-      "ga": 17,
+      "drawn": 4,
+      "ga": 20,
       "gd": 10,
-      "gf": 27,
+      "gf": 30,
       "lost": 3,
-      "played": 14,
-      "points": 27,
+      "played": 15,
+      "points": 28,
       "won": 8
     },
     {
@@ -3556,13 +3578,13 @@
     },
     {
       "club": "Chelsea",
-      "drawn": 1,
-      "ga": 24,
+      "drawn": 2,
+      "ga": 27,
       "gd": 3,
-      "gf": 27,
+      "gf": 30,
       "lost": 6,
-      "played": 14,
-      "points": 22,
+      "played": 15,
+      "points": 23,
       "won": 7
     },
     {
