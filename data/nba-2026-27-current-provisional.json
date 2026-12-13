@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 357,
+  "games_played": 359,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -31,16 +31,16 @@
       "elo": 1612.216
     },
     {
-      "team": "PHI",
-      "elo": 1591.101
-    },
-    {
       "team": "MIA",
       "elo": 1586.587
     },
     {
       "team": "NYK",
       "elo": 1573.386
+    },
+    {
+      "team": "PHI",
+      "elo": 1571.255
     },
     {
       "team": "ATL",
@@ -55,12 +55,12 @@
       "elo": 1543.741
     },
     {
-      "team": "DEN",
-      "elo": 1531.023
+      "team": "ORL",
+      "elo": 1543.438
     },
     {
-      "team": "ORL",
-      "elo": 1523.593
+      "team": "DEN",
+      "elo": 1531.023
     },
     {
       "team": "MEM",
@@ -95,12 +95,12 @@
       "elo": 1412.94
     },
     {
-      "team": "LAC",
-      "elo": 1400.607
+      "team": "CHA",
+      "elo": 1408.589
     },
     {
-      "team": "CHA",
-      "elo": 1394.337
+      "team": "LAC",
+      "elo": 1400.607
     },
     {
       "team": "BKN",
@@ -112,7 +112,7 @@
     },
     {
       "team": "WAS",
-      "elo": 1371.995
+      "elo": 1357.743
     },
     {
       "team": "NOP",
@@ -3340,6 +3340,24 @@
       "away_score": 103,
       "date": "2026-12-12T22:00:00.000Z",
       "home_elo_change": 7.609532
+    },
+    {
+      "id": "espn-nba-401910091",
+      "home": "WAS",
+      "away": "CHA",
+      "home_score": 90,
+      "away_score": 96,
+      "date": "2026-12-13T00:00:00.000Z",
+      "home_elo_change": -14.251751
+    },
+    {
+      "id": "espn-nba-401910092",
+      "home": "PHI",
+      "away": "ORL",
+      "home_score": 100,
+      "away_score": 118,
+      "date": "2026-12-13T00:30:00.000Z",
+      "home_elo_change": -19.845411
     }
   ],
   "movement": {
@@ -3351,14 +3369,14 @@
       "LAL": 0,
       "MIN": 0,
       "DET": 0,
-      "PHI": 0,
       "MIA": 0,
       "NYK": 0,
+      "PHI": -19.845411,
       "ATL": 0,
       "POR": 0,
       "OKC": 0,
+      "ORL": 19.845411,
       "DEN": 0,
-      "ORL": 0,
       "MEM": 7.609532,
       "DAL": 0,
       "GSW": 0,
@@ -3367,11 +3385,11 @@
       "PHX": 0,
       "CHI": 0,
       "IND": 0,
+      "CHA": 14.251751,
       "LAC": 0,
-      "CHA": 0,
       "BKN": 0,
       "UTA": 0,
-      "WAS": 0,
+      "WAS": -14.251751,
       "NOP": 0,
       "MIL": -7.609532,
       "SAC": 0
@@ -3384,14 +3402,14 @@
       "LAL": 1633.772,
       "MIN": 1636.736,
       "DET": 1594.669,
-      "PHI": 1608.648,
       "MIA": 1598.522,
       "NYK": 1584.512,
+      "PHI": 1608.647,
       "ATL": 1582.21,
       "POR": 1583.662,
       "OKC": 1540.109,
-      "DEN": 1543.633,
       "ORL": 1527.885,
+      "DEN": 1543.633,
       "MEM": 1518.816,
       "DAL": 1476.176,
       "GSW": 1463.957,
@@ -3400,8 +3418,8 @@
       "PHX": 1477.789,
       "CHI": 1425.717,
       "IND": 1402.438,
+      "CHA": 1413.909,
       "LAC": 1411.525,
-      "CHA": 1413.908,
       "BKN": 1353.982,
       "UTA": 1336.875,
       "WAS": 1339.271,
