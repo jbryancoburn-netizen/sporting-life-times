@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 356,
+  "games_played": 357,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -64,7 +64,7 @@
     },
     {
       "team": "MEM",
-      "elo": 1508.694
+      "elo": 1516.303
     },
     {
       "team": "DAL",
@@ -120,7 +120,7 @@
     },
     {
       "team": "MIL",
-      "elo": 1349.564
+      "elo": 1341.955
     },
     {
       "team": "SAC",
@@ -3331,14 +3331,23 @@
       "away_score": 84,
       "date": "2026-12-12T01:00:00.000Z",
       "home_elo_change": 14.932724
+    },
+    {
+      "id": "espn-nba-401910090",
+      "home": "MEM",
+      "away": "MIL",
+      "home_score": 136,
+      "away_score": 103,
+      "date": "2026-12-12T22:00:00.000Z",
+      "home_elo_change": 7.609532
     }
   ],
   "movement": {
-    "as_of_eastern_date": "2026-12-11",
+    "as_of_eastern_date": "2026-12-12",
     "daily_change": {
-      "SAS": -14.932724,
+      "SAS": 0,
       "HOU": 0,
-      "BOS": 14.932724,
+      "BOS": 0,
       "LAL": 0,
       "MIN": 0,
       "DET": 0,
@@ -3350,7 +3359,7 @@
       "OKC": 0,
       "DEN": 0,
       "ORL": 0,
-      "MEM": 0,
+      "MEM": 7.609532,
       "DAL": 0,
       "GSW": 0,
       "TOR": 0,
@@ -3364,26 +3373,26 @@
       "UTA": 0,
       "WAS": 0,
       "NOP": 0,
-      "MIL": 0,
+      "MIL": -7.609532,
       "SAC": 0
     },
-    "last_week_eastern_date": "2026-12-04",
+    "last_week_eastern_date": "2026-12-05",
     "last_week_elo": {
       "SAS": 1683.046,
       "HOU": 1647.908,
-      "BOS": 1596.854,
+      "BOS": 1614.074,
       "LAL": 1633.772,
       "MIN": 1636.736,
-      "DET": 1611.889,
+      "DET": 1594.669,
       "PHI": 1608.648,
       "MIA": 1598.522,
       "NYK": 1584.512,
       "ATL": 1582.21,
-      "POR": 1604.393,
+      "POR": 1583.662,
       "OKC": 1540.109,
       "DEN": 1543.633,
       "ORL": 1527.885,
-      "MEM": 1498.085,
+      "MEM": 1518.816,
       "DAL": 1476.176,
       "GSW": 1463.957,
       "TOR": 1463.915,
