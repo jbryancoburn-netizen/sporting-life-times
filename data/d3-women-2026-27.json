@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-14T11:03:27.816Z",
+  "as_of": "2026-12-14T20:44:35.720Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2624,
     "valid_fixtures": 2624,
-    "eligible_finals": 1649,
+    "eligible_finals": 1651,
     "reviewed_external_finals": 6,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 641,
+    "duplicate_scorecards_collapsed": 643,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -1705,10 +1705,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1487.6,
-      "w": 4,
+      "elo": 1499.7,
+      "w": 5,
       "l": 5,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2204,10 +2204,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1450.3,
-      "w": 2,
+      "elo": 1464.2,
+      "w": 3,
       "l": 6,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -5472,10 +5472,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1441.4,
+      "elo": 1427.4,
       "w": 1,
-      "l": 7,
-      "games_rated": 8,
+      "l": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9506,10 +9506,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1425.8,
+      "elo": 1413.6,
       "w": 0,
-      "l": 7,
-      "games_rated": 7,
+      "l": 8,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -95010,9 +95010,9 @@
       "date": "2026-12-08",
       "away": "agnes-scott-college",
       "home": "toccoa-falls",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 47,
+      "home_score": 70,
       "start_time": "5:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6678340",
       "source_provider": "NCAA GraphQL",
@@ -103141,9 +103141,9 @@
       "date": "2026-12-12",
       "away": "dean-college",
       "home": "mount-holyoke-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 56,
+      "home_score": 42,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670284",
       "source_provider": "NCAA GraphQL",
@@ -103162,7 +103162,10 @@
           "ncaa_org_id": 449,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1441.4,
+      "pregame_elo_away": 1450.3,
+      "pred_home_pct": 58
     },
     {
       "id": "women-6670343",
@@ -106178,21 +106181,6 @@
       }
     },
     {
-      "id": "women-6659513",
-      "date": "2026-12-14",
-      "away": "johnson-st",
-      "home": "franklin-pierce",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "12:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6659513",
-      "source_provider": "NCAA GraphQL",
-      "network": "",
-      "neutral": false,
-      "elo_eligible": false
-    },
-    {
       "id": "women-6665419",
       "date": "2026-12-14",
       "away": "adrian-college",
@@ -106289,9 +106277,9 @@
       "date": "2026-12-14",
       "away": "chatham-university",
       "home": "university-of-pittsburgh-greensburg",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 70,
+      "home_score": 60,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6669768",
       "source_provider": "NCAA GraphQL",
@@ -106317,16 +106305,47 @@
       "venue_source_urls": [
         "https://pittgreensburgathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.gochathamcougars.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-14-10972-11839",
+          "date": "2026-12-14",
+          "away": "chatham-university",
+          "home": "university-of-pittsburgh-greensburg",
+          "away_score": 70,
+          "home_score": 60,
+          "neutral": false,
+          "source_url": "https://www.gochathamcougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://pittgreensburgathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+            "https://www.gochathamcougars.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6669768",
+        "women-official-2026-12-14-10972-11839"
+      ],
+      "result_source_urls": [
+        "https://www.gochathamcougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6669768"
+      ],
+      "official_result_sources": [
+        "https://pittgreensburgathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.gochathamcougars.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1425.8,
+      "pregame_elo_away": 1487.6,
+      "pred_home_pct": 50.5
     },
     {
       "id": "women-6672309",
       "date": "2026-12-14",
       "away": "piedmont-university",
       "home": "berea-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 27,
+      "home_score": 21,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672309",
       "source_provider": "NCAA GraphQL",
@@ -106410,9 +106429,9 @@
       "date": "2026-12-14",
       "away": "thiel-college",
       "home": "elmira-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 56,
+      "home_score": 68,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674788",
       "source_provider": "NCAA GraphQL",
@@ -106479,9 +106498,9 @@
       "date": "2026-12-14",
       "away": "plattsburgh-st",
       "home": "clarkson-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 70,
+      "home_score": 56,
       "start_time": "",
       "source_url": "https://www.ncaa.com/game/6677715",
       "source_provider": "NCAA GraphQL",
@@ -106519,6 +106538,29 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "women-6679794",
+      "date": "2026-12-14",
+      "away": "franklin-pierce",
+      "home": "johnson-st",
+      "status": "final",
+      "away_score": 75,
+      "home_score": 30,
+      "start_time": "2:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679794",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "result_source_game_ids": [
+        "women-6659513",
+        "women-6679794"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6659513",
+        "https://www.ncaa.com/game/6679794"
+      ]
     },
     {
       "id": "women-6650083",
@@ -113167,7 +113209,7 @@
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
-      "start_time": "7:00 PM ET",
+      "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667809",
       "source_provider": "NCAA GraphQL",
       "network": "",
