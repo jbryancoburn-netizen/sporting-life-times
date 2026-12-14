@@ -5,6 +5,7 @@ import unittest
 from scripts.d2_verified_records import record_results
 from scripts.d2_verified_schedule_recovery import (
     apply_confirmed_schedule_fixtures, apply_verified_league_labels, reconcile_verified_gaps,
+    reviewed_ncaa_rollover,
 )
 
 
@@ -15,6 +16,30 @@ class ScheduleAndRecords(unittest.TestCase):
         self.final = dict(id="school", ncaa_id="6656546", date="2026-12-08", away="a", home="h",
                           away_score=70, home_score=80, status="final", verified=True, elo_eligible=True)
         self.urls = ["https://league.example/game/1", "https://college.example/schedule/1"]
+
+    def test_reviewed_local_date_preserves_exact_ncaa_id_and_frozen_pick(self):
+        from scripts.build_d2_basketball import merge_ncaa_contest
+        gid = "6665371"
+        pick = {"tipoff": "2026-12-12T04:30:00+00:00", "home_margin": 1.5}
+        old = dict(id=gid, ncaa_id=gid, away="a", home="h", date="2026-12-11",
+                   status="scheduled", verified=False, conference_game=True, retro_mens_pick=pick)
+        event = dict(id=gid, date="2026-12-12", status="final", away_score=77, home_score=75,
+                     source_provider="NCAA official GraphQL")
+        row = dict(away="a", home="h", local_date="2026-12-11", ncaa_date="2026-12-12",
+                   official_score=[77, 75], evidence=self.urls)
+        games = {gid: old}
+        self.assertEqual(merge_ncaa_contest(games, event, "a", "h"), "score_conflict")
+        for altered in (dict(event, away_score=79), dict(event, status="live"),
+                        dict(event, date="2026-12-13"), dict(event, source_provider="ESPN")):
+            self.assertIs(reviewed_ncaa_rollover(altered, old, "a", "h", {gid: row}), altered)
+        self.assertIs(reviewed_ncaa_rollover(event, old, "h", "a", {gid: row}), event)
+        reviewed = reviewed_ncaa_rollover(event, old, "a", "h", {gid: row})
+        self.assertEqual(merge_ncaa_contest(games, reviewed, "a", "h"), "updated")
+        self.assertEqual(list(games), [gid])
+        self.assertEqual((old["date"], old["away_score"], old["home_score"]), ("2026-12-11", 77, 75))
+        self.assertTrue(old["verified"])
+        self.assertTrue(old["conference_game"])
+        self.assertIs(old["retro_mens_pick"], pick)
 
     def test_guest_overall_and_no_exhibition_or_unverified_games(self):
         guest = dict(self.final, id="guest", away="lackawanna-college", elo_eligible=False,
