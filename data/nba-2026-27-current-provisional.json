@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 366,
+  "games_played": 367,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -27,12 +27,12 @@
       "elo": 1625.19
     },
     {
-      "team": "DET",
-      "elo": 1612.216
-    },
-    {
       "team": "MIA",
       "elo": 1597.747
+    },
+    {
+      "team": "DET",
+      "elo": 1591.38
     },
     {
       "team": "ATL",
@@ -87,12 +87,12 @@
       "elo": 1446.967
     },
     {
-      "team": "CHI",
-      "elo": 1424.265
+      "team": "IND",
+      "elo": 1433.776
     },
     {
-      "team": "IND",
-      "elo": 1412.94
+      "team": "CHI",
+      "elo": 1424.265
     },
     {
       "team": "CHA",
@@ -3421,6 +3421,15 @@
       "away_score": 110,
       "date": "2026-12-13T20:30:00.000Z",
       "home_elo_change": 9.510056
+    },
+    {
+      "id": "espn-nba-401910100",
+      "home": "IND",
+      "away": "DET",
+      "home_score": 122,
+      "away_score": 108,
+      "date": "2026-12-13T22:00:00.000Z",
+      "home_elo_change": 20.835917
     }
   ],
   "movement": {
@@ -3431,8 +3440,8 @@
       "BOS": 6.419452,
       "MIN": 0,
       "LAL": 0,
-      "DET": 0,
       "MIA": 0,
+      "DET": -20.835917,
       "ATL": 0,
       "PHI": 0,
       "NYK": 0,
@@ -3446,8 +3455,8 @@
       "TOR": -9.510056,
       "CLE": 0,
       "PHX": 0,
+      "IND": 20.835917,
       "CHI": 0,
-      "IND": 0,
       "CHA": 0,
       "LAC": 0,
       "BKN": -6.419452,
@@ -3464,8 +3473,8 @@
       "BOS": 1614.074,
       "MIN": 1640.642,
       "LAL": 1644.788,
-      "DET": 1594.669,
       "MIA": 1598.523,
+      "DET": 1594.669,
       "ATL": 1582.21,
       "PHI": 1608.647,
       "NYK": 1563.624,
@@ -3479,8 +3488,8 @@
       "TOR": 1463.915,
       "CLE": 1481.414,
       "PHX": 1471.354,
-      "CHI": 1425.717,
       "IND": 1402.438,
+      "CHI": 1425.717,
       "CHA": 1413.909,
       "LAC": 1407.619,
       "BKN": 1353.982,
