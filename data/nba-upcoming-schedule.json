@@ -1,36 +1,14 @@
 {
-  "updated_at": "2026-12-13T23:12:31.138679+00:00",
+  "updated_at": "2026-12-14T10:44:39.916533+00:00",
   "source": "ESPN NBA dated scoreboards",
   "dates_checked": [
-    "20261211",
     "20261212",
     "20261213",
-    "20261214"
+    "20261214",
+    "20261215"
   ],
   "refresh_mode": "fast",
   "games": [
-    {
-      "id": "espn-nba-401909456",
-      "date": "2026-12-12T01:00Z",
-      "state": "post",
-      "status": "Final",
-      "teams": [
-        {
-          "name": "San Antonio Spurs",
-          "code": "SAS",
-          "home_away": "away",
-          "score": 84
-        },
-        {
-          "name": "Boston Celtics",
-          "code": "BOS",
-          "home_away": "home",
-          "score": 94
-        }
-      ],
-      "url": "https://www.espn.com/nba/game/_/gameId/401909456",
-      "source": "ESPN NBA scoreboard"
-    },
     {
       "id": "espn-nba-401910090",
       "date": "2026-12-12T22:00Z",
@@ -580,7 +558,50 @@
       ],
       "url": "https://www.espn.com/nba/game/_/gameId/401910114",
       "source": "ESPN NBA scoreboard"
+    },
+    {
+      "id": "espn-nba-401910115",
+      "date": "2026-12-16T01:00Z",
+      "state": "pre",
+      "status": "Scheduled",
+      "teams": [
+        {
+          "name": "San Antonio Spurs",
+          "code": "SAS",
+          "home_away": "away",
+          "score": 0
+        },
+        {
+          "name": "Cleveland Cavaliers",
+          "code": "CLE",
+          "home_away": "home",
+          "score": 0
+        }
+      ],
+      "url": "https://www.espn.com/nba/game/_/gameId/401910115",
+      "source": "ESPN NBA scoreboard"
+    },
+    {
+      "id": "espn-nba-401910116",
+      "date": "2026-12-16T04:00Z",
+      "state": "pre",
+      "status": "Scheduled",
+      "teams": [
+        {
+          "name": "Denver Nuggets",
+          "code": "DEN",
+          "home_away": "away",
+          "score": 0
+        },
+        {
+          "name": "Portland Trail Blazers",
+          "code": "POR",
+          "home_away": "home",
+          "score": 0
+        }
+      ],
+      "url": "https://www.espn.com/nba/game/_/gameId/401910116",
+      "source": "ESPN NBA scoreboard"
     }
-  ],
-  "elo_synced_at": "2026-12-14T05:18:59.794Z"
+  ]
 }
