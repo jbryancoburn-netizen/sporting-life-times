@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-13T23:08:57.165Z",
+  "as_of": "2026-12-14T04:42:25.717Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2624,
     "valid_fixtures": 2624,
-    "eligible_finals": 1647,
+    "eligible_finals": 1649,
     "reviewed_external_finals": 6,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 637,
+    "duplicate_scorecards_collapsed": 641,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -1315,10 +1315,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1522.4,
-      "w": 4,
+      "elo": 1531.4,
+      "w": 5,
       "l": 2,
-      "games_rated": 6,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -1685,10 +1685,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1537.4,
-      "w": 3,
+      "elo": 1549.6,
+      "w": 4,
       "l": 0,
-      "games_rated": 3,
+      "games_rated": 4,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -5059,10 +5059,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1496.7,
+      "elo": 1487.8,
       "w": 3,
-      "l": 4,
-      "games_rated": 7,
+      "l": 5,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6045,10 +6045,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1478.3,
+      "elo": 1466.1,
       "w": 2,
-      "l": 3,
-      "games_rated": 5,
+      "l": 4,
+      "games_rated": 6,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -74177,7 +74177,7 @@
         "away_org_id": 511,
         "home_org_id": 30042,
         "neutral": false,
-        "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
+        "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
       },
       "scoreboard_team_aliases": {
         "away": {
@@ -98952,9 +98952,9 @@
       "date": "2026-12-11",
       "away": "eastern-mennonite-university",
       "home": "apprentice",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 72,
+      "home_score": 55,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661480",
       "source_provider": "NCAA GraphQL",
@@ -105371,9 +105371,9 @@
       "date": "2026-12-13",
       "away": "uc-santa-cruz",
       "home": "university-of-la-verne",
-      "status": "live",
-      "away_score": 25,
-      "home_score": 33,
+      "status": "final",
+      "away_score": 40,
+      "home_score": 50,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6668074",
       "source_provider": "NCAA GraphQL",
@@ -105561,9 +105561,9 @@
       "date": "2026-12-13",
       "away": "mcmurry-university",
       "home": "california-lutheran-university",
-      "status": "live",
-      "away_score": 39,
-      "home_score": 46,
+      "status": "final",
+      "away_score": 62,
+      "home_score": 69,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670144",
       "source_provider": "NCAA GraphQL",
@@ -105589,7 +105589,38 @@
       "venue_source_urls": [
         "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-13-8530-105",
+          "date": "2026-12-13",
+          "away": "mcmurry-university",
+          "home": "california-lutheran-university",
+          "away_score": 62,
+          "home_score": 69,
+          "neutral": false,
+          "source_url": "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670144",
+        "women-official-2026-12-13-8530-105"
+      ],
+      "result_source_urls": [
+        "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670144"
+      ],
+      "official_result_sources": [
+        "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1522.4,
+      "pregame_elo_away": 1496.7,
+      "pred_home_pct": 62.8
     },
     {
       "id": "women-6671437",
@@ -105693,7 +105724,35 @@
       ],
       "pregame_elo_home": 1548.1,
       "pregame_elo_away": 1584.1,
-      "pred_home_pct": 54.2
+      "pred_home_pct": 54.2,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-13-139-124",
+          "date": "2026-12-13",
+          "away": "christopher-newport-university",
+          "home": "catholic-university",
+          "away_score": 74,
+          "home_score": 68,
+          "neutral": false,
+          "source_url": "https://www.catholicathletics.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+            "https://www.catholicathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672065",
+        "women-official-2026-12-13-139-124"
+      ],
+      "result_source_urls": [
+        "https://www.catholicathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6672065"
+      ],
+      "official_result_sources": [
+        "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.catholicathletics.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6672934",
@@ -105761,7 +105820,35 @@
       },
       "pregame_elo_home": 1520.1,
       "pregame_elo_away": 1378.1,
-      "pred_home_pct": 76.7
+      "pred_home_pct": 76.7,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-13-30236-374",
+          "date": "2026-12-13",
+          "away": "warren-wilson-college",
+          "home": "university-of-lynchburg",
+          "away_score": 47,
+          "home_score": 87,
+          "neutral": false,
+          "source_url": "https://www.lynchburgsports.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.lynchburgsports.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6673673",
+        "women-official-2026-12-13-30236-374"
+      ],
+      "result_source_urls": [
+        "https://www.lynchburgsports.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6673673"
+      ],
+      "official_result_sources": [
+        "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.lynchburgsports.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6673964",
@@ -105834,9 +105921,9 @@
       "date": "2026-12-13",
       "away": "chapman-university",
       "home": "occidental-college",
-      "status": "live",
-      "away_score": 46,
-      "home_score": 42,
+      "status": "final",
+      "away_score": 70,
+      "home_score": 65,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674488",
       "source_provider": "NCAA GraphQL",
@@ -105862,7 +105949,38 @@
           "ncaa_org_id": 516,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-13-134-516",
+          "date": "2026-12-13",
+          "away": "chapman-university",
+          "home": "occidental-college",
+          "away_score": 70,
+          "home_score": 65,
+          "neutral": false,
+          "source_url": "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6674488",
+        "women-official-2026-12-13-134-516"
+      ],
+      "result_source_urls": [
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6674488"
+      ],
+      "official_result_sources": [
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1478.3,
+      "pregame_elo_away": 1537.4,
+      "pred_home_pct": 50.9
     },
     {
       "id": "women-6675268",
@@ -105906,9 +106024,9 @@
       "date": "2026-12-13",
       "away": "northwest-wa",
       "home": "whitworth-university",
-      "status": "live",
-      "away_score": 4,
-      "home_score": 5,
+      "status": "final",
+      "away_score": 64,
+      "home_score": 75,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679316",
       "source_provider": "NCAA GraphQL",
