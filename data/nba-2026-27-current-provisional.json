@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 367,
+  "games_played": 368,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -11,12 +11,12 @@
       "elo": 1678.236
     },
     {
-      "team": "HOU",
-      "elo": 1661.355
-    },
-    {
       "team": "BOS",
       "elo": 1650.686
+    },
+    {
+      "team": "HOU",
+      "elo": 1640.593
     },
     {
       "team": "MIN",
@@ -87,12 +87,12 @@
       "elo": 1446.967
     },
     {
-      "team": "IND",
-      "elo": 1433.776
+      "team": "CHI",
+      "elo": 1445.027
     },
     {
-      "team": "CHI",
-      "elo": 1424.265
+      "team": "IND",
+      "elo": 1433.776
     },
     {
       "team": "CHA",
@@ -3430,14 +3430,23 @@
       "away_score": 108,
       "date": "2026-12-13T22:00:00.000Z",
       "home_elo_change": 20.835917
+    },
+    {
+      "id": "espn-nba-401910101",
+      "home": "CHI",
+      "away": "HOU",
+      "home_score": 115,
+      "away_score": 107,
+      "date": "2026-12-13T23:00:00.000Z",
+      "home_elo_change": 20.762421
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-13",
     "daily_change": {
       "SAS": 0,
-      "HOU": 0,
       "BOS": 6.419452,
+      "HOU": -20.762421,
       "MIN": 0,
       "LAL": 0,
       "MIA": 0,
@@ -3455,8 +3464,8 @@
       "TOR": -9.510056,
       "CLE": 0,
       "PHX": 0,
+      "CHI": 20.762421,
       "IND": 20.835917,
-      "CHI": 0,
       "CHA": 0,
       "LAC": 0,
       "BKN": -6.419452,
@@ -3469,8 +3478,8 @@
     "last_week_eastern_date": "2026-12-06",
     "last_week_elo": {
       "SAS": 1683.046,
-      "HOU": 1654.343,
       "BOS": 1614.074,
+      "HOU": 1654.343,
       "MIN": 1640.642,
       "LAL": 1644.788,
       "MIA": 1598.523,
@@ -3488,8 +3497,8 @@
       "TOR": 1463.915,
       "CLE": 1481.414,
       "PHX": 1471.354,
+      "CHI": 1425.716,
       "IND": 1402.438,
-      "CHI": 1425.717,
       "CHA": 1413.909,
       "LAC": 1407.619,
       "BKN": 1353.982,
