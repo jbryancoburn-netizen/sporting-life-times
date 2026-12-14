@@ -20,6 +20,24 @@ MARKED_CALENDARS = {
 CALENDAR = re.compile(r"https://([^/]+)/schedule\.aspx\?schedule=\d+")
 
 
+def reviewed_ncaa_rollover(contest, existing, away, home, evidence):
+    """Use a reviewed local date only for one bound NCAA contest and school pair."""
+    if not existing or contest.get("source_provider") != "NCAA official GraphQL":
+        return contest
+    ident = contest.get("id")
+    row = evidence.get(ident)
+    if (not row or existing.get("id") != ident or existing.get("ncaa_id") != ident
+            or (away, home) != (row["away"], row["home"])
+            or (existing.get("away"), existing.get("home")) != (away, home)
+            or contest.get("date") != row["ncaa_date"]
+            or existing.get("date") != row["local_date"]
+            or contest.get("status") != "final"
+            or [contest.get("away_score"), contest.get("home_score")] != row["official_score"]):
+        return contest
+    return {**contest, "date": row["local_date"],
+            "reviewed_rollover_source_urls": row["evidence"]}
+
+
 def recover_conference_flags(games, teams):
     counts = Counter()
     for game in games.values():

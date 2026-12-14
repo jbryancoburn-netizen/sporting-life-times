@@ -1785,6 +1785,9 @@ def update(gender, bootstrap=False, live=False):
     ingestion={"added":0,"updated":0,"kept_verified_final":0,
                "confirmed_duplicate":0,"score_conflict":0,"unmatched_identity":0,"kept_live":0}
     identity=build_dii_team_lookup(teams)
+    from d2_verified_schedule_recovery import reviewed_ncaa_rollover
+    schedule_evidence = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
+    rollover_evidence = schedule_evidence[gender].get("reviewed_ncaa_rollovers", {})
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks={pool.submit(fetch_day,gender,day):day for day in days}
         for job in as_completed(tasks):
@@ -1803,7 +1806,17 @@ def update(gender, bootstrap=False, live=False):
                     # ledger, not silently added as NCAA DII programs.
                     ingestion["unmatched_identity"]+=1
                     continue
+                original = g
+                g = reviewed_ncaa_rollover(g, games.get(g["id"]), aa, hh, rollover_evidence)
+                if g is not original and any(
+                    gid != g["id"] and other.get("date") == g["date"]
+                    and {other.get("away"), other.get("home")} == {aa, hh}
+                    for gid, other in games.items()
+                ):
+                    g = original
                 disposition=merge_ncaa_contest(games,g,aa,hh)
+                if g is not original and disposition in ("updated", "confirmed_duplicate"):
+                    games[g["id"]]["reviewed_rollover_source_urls"] = g["reviewed_rollover_source_urls"]
                 ingestion[disposition]+=1
                 if g.get("status")=="final":
                     added_finals+=disposition=="added"
@@ -2035,7 +2048,7 @@ def update(gender, bootstrap=False, live=False):
         apply_confirmed_schedule_fixtures, apply_verified_league_labels,
         recover_conference_flags, reconcile_verified_gaps, apply_reviewed_school_fixtures,
     )
-    evidence = json.loads((DATA / "d2-verified-schedule-recovery-2026-27.json").read_text())
+    evidence = schedule_evidence
     recovered_gaps = reconcile_verified_gaps(games, evidence[gender])
     recovered_gaps["verified_upcoming"] = apply_confirmed_schedule_fixtures(games, teams, evidence[gender], today)
     recovered_gaps["reviewed_school_upcoming"] = apply_reviewed_school_fixtures(games, teams, evidence[gender], today)
