@@ -2,13 +2,13 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 368,
+  "games_played": 369,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
     {
       "team": "SAS",
-      "elo": 1678.236
+      "elo": 1681.777
     },
     {
       "team": "BOS",
@@ -100,7 +100,7 @@
     },
     {
       "team": "LAC",
-      "elo": 1400.607
+      "elo": 1397.066
     },
     {
       "team": "BKN",
@@ -3439,12 +3439,21 @@
       "away_score": 107,
       "date": "2026-12-13T23:00:00.000Z",
       "home_elo_change": 20.762421
+    },
+    {
+      "id": "espn-nba-401910102",
+      "home": "SAS",
+      "away": "LAC",
+      "home_score": 111,
+      "away_score": 106,
+      "date": "2026-12-14T00:00:00.000Z",
+      "home_elo_change": 3.541193
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-13",
     "daily_change": {
-      "SAS": 0,
+      "SAS": 3.541193,
       "BOS": 6.419452,
       "HOU": -20.762421,
       "MIN": 0,
@@ -3467,7 +3476,7 @@
       "CHI": 20.762421,
       "IND": 20.835917,
       "CHA": 0,
-      "LAC": 0,
+      "LAC": -3.541193,
       "BKN": -6.419452,
       "UTA": 0,
       "WAS": 0,
@@ -3500,7 +3509,7 @@
       "CHI": 1425.716,
       "IND": 1402.438,
       "CHA": 1413.909,
-      "LAC": 1407.619,
+      "LAC": 1407.62,
       "BKN": 1353.982,
       "UTA": 1352.427,
       "WAS": 1360.159,
