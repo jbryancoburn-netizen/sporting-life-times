@@ -5,12 +5,12 @@ import {applyReviewedExternalD3Results,EXTERNAL_RESULT_RESOLUTION} from '../scri
 
 const file=new URL('../data/d3-reviewed-external-results-2026-27.json',import.meta.url);
 const register=JSON.parse(fs.readFileSync(file));
-const observed='2026-12-11';
+const observed='2026-12-15';
 const reviewedIds=new Map([
   ['men-6662809',[84,81]],['men-6674379',[79,75]],['women-6669650',[55,78]],
   ['women-6674545',[78,56]],['women-6675209',[68,67]],['women-6676767',[55,84]],
   ['men-6664658',[152,142]],['men-6671052',[78,64]],['women-6667127',[43,90]],
-  ['men-6674706',[107,41]],['women-6671254',[58,82]]
+  ['men-6674706',[107,41]],['women-6671254',[58,82]],['women-6679794',[75,30]]
 ]);
 const dec9Fixtures=new Map([
   ['men-6664658',['d3-men-2026-12-09-1111-other-5d2fb08c45a9','Mathena Student Center','official_box_score']],
