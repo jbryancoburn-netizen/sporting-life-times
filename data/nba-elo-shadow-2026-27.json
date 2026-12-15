@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 380,
+  "games_played": 381,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -47,11 +47,11 @@
     },
     {
       "team": "LAL",
-      "elo": 1599.282,
-      "games": 24,
+      "elo": 1603.812,
+      "games": 25,
       "forecast_prior": 1582.4835,
-      "live_elo": 1625.19,
-      "difference_from_live": -25.908
+      "live_elo": 1629.348,
+      "difference_from_live": -25.536
     },
     {
       "team": "MEM",
@@ -206,20 +206,20 @@
       "difference_from_live": 56.157
     },
     {
-      "team": "NOP",
-      "elo": 1410.192,
-      "games": 26,
-      "forecast_prior": 1414.635,
-      "live_elo": 1369.508,
-      "difference_from_live": 40.684
-    },
-    {
       "team": "CHA",
       "elo": 1407.476,
       "games": 24,
       "forecast_prior": 1587.2549999999999,
       "live_elo": 1423.819,
       "difference_from_live": -16.343
+    },
+    {
+      "team": "NOP",
+      "elo": 1405.662,
+      "games": 27,
+      "forecast_prior": 1414.635,
+      "live_elo": 1365.35,
+      "difference_from_live": 40.312
     },
     {
       "team": "WAS",
@@ -6714,6 +6714,23 @@
       "home_elo_change": -4.218491172389401,
       "home_after": 1412.5618351236378,
       "away_after": 1626.8671805062409
+    },
+    {
+      "id": "espn-nba-401910114",
+      "date": "2026-12-15T03:00:00.000Z",
+      "home": "LAL",
+      "away": "NOP",
+      "home_score": 111,
+      "away_score": 103,
+      "home_before": 1599.2823149758392,
+      "away_before": 1410.1918302844724,
+      "home_win_probability": 0.7889738033586113,
+      "forecast_home_win_probability": 0.7845009089670579,
+      "forecast_prior_weight_home": 0.22058823529411764,
+      "forecast_prior_weight_away": 0.20833333333333334,
+      "home_elo_change": 4.529941638944476,
+      "home_after": 1603.8122566147836,
+      "away_after": 1405.661888645528
     }
   ]
 }
