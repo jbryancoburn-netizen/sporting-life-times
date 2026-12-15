@@ -4,7 +4,7 @@
   "status": "provisional-current-venue-neutral",
   "note": "Locations unresolved; all games modeled venue-neutral. Predictions not calibrated.",
   "team_count": 365,
-  "games_played": 1789,
+  "games_played": 1838,
   "membership_changes": [
     {
       "kind": "added",
@@ -15,7 +15,7 @@
       "team": "New Orleans"
     }
   ],
-  "excluded_count": 433,
+  "excluded_count": 444,
   "excluded_examples": [
     {
       "id": "6607173",
@@ -82,6 +82,12 @@
       "reason": "non-D1 or unmatched",
       "home": "Louisiana",
       "away": "La. Christian"
+    },
+    {
+      "id": "6619021",
+      "reason": "non-D1 or unmatched",
+      "home": "Cleveland St.",
+      "away": "Penn St.-Altoona"
     },
     {
       "id": "6619645",
@@ -188,12 +194,6 @@
     {
       "id": "6625413",
       "reason": "not a valid final"
-    },
-    {
-      "id": "6625416",
-      "reason": "non-D1 or unmatched",
-      "home": "Northwestern St.",
-      "away": "Ecclesia"
     }
   ],
   "prediction_policy": "venue-neutral until venue source verified; no fabricated home advantage",
@@ -203,8 +203,8 @@
       "team_id": "ncaa:627491",
       "team": "Houston",
       "conference": "Big 12",
-      "elo": 1892.8444,
-      "games": 11
+      "elo": 1861.9904,
+      "games": 12
     },
     {
       "rank": 2,
@@ -240,11 +240,11 @@
     },
     {
       "rank": 6,
-      "team_id": "ncaa:627322",
-      "team": "Texas Tech",
-      "conference": "Big 12",
-      "elo": 1831.2061,
-      "games": 9
+      "team_id": "ncaa:627343",
+      "team": "Virginia",
+      "conference": "ACC",
+      "elo": 1827.2808,
+      "games": 12
     },
     {
       "rank": 7,
@@ -264,11 +264,11 @@
     },
     {
       "rank": 9,
-      "team_id": "ncaa:627343",
-      "team": "Virginia",
-      "conference": "ACC",
-      "elo": 1822.2999,
-      "games": 11
+      "team_id": "ncaa:627322",
+      "team": "Texas Tech",
+      "conference": "Big 12",
+      "elo": 1807.9098,
+      "games": 10
     },
     {
       "rank": 10,
@@ -307,8 +307,8 @@
       "team_id": "ncaa:627387",
       "team": "Michigan St.",
       "conference": "Big Ten",
-      "elo": 1782.8841,
-      "games": 10
+      "elo": 1790.4412,
+      "games": 11
     },
     {
       "rank": 15,
@@ -320,6 +320,14 @@
     },
     {
       "rank": 16,
+      "team_id": "ncaa:627388",
+      "team": "Michigan",
+      "conference": "Big Ten",
+      "elo": 1775.8301,
+      "games": 12
+    },
+    {
+      "rank": 17,
       "team_id": "ncaa:627386",
       "team": "Miami (FL)",
       "conference": "ACC",
@@ -327,15 +335,15 @@
       "games": 12
     },
     {
-      "rank": 17,
+      "rank": 18,
       "team_id": "ncaa:627338",
       "team": "Vanderbilt",
       "conference": "SEC",
-      "elo": 1769.7241,
-      "games": 10
+      "elo": 1773.2533,
+      "games": 11
     },
     {
-      "rank": 18,
+      "rank": 19,
       "team_id": "ncaa:627335",
       "team": "Utah St.",
       "conference": "MWC",
@@ -343,7 +351,7 @@
       "games": 10
     },
     {
-      "rank": 19,
+      "rank": 20,
       "team_id": "ncaa:627340",
       "team": "VCU",
       "conference": "Atlantic 10",
@@ -351,15 +359,15 @@
       "games": 10
     },
     {
-      "rank": 20,
-      "team_id": "ncaa:627388",
-      "team": "Michigan",
-      "conference": "Big Ten",
-      "elo": 1766.944,
-      "games": 11
+      "rank": 21,
+      "team_id": "ncaa:627307",
+      "team": "Texas St.",
+      "conference": "Sun Belt",
+      "elo": 1763.7596,
+      "games": 13
     },
     {
-      "rank": 21,
+      "rank": 22,
       "team_id": "ncaa:627412",
       "team": "Grand Canyon",
       "conference": "MWC",
@@ -367,15 +375,15 @@
       "games": 11
     },
     {
-      "rank": 22,
-      "team_id": "ncaa:627307",
-      "team": "Texas St.",
-      "conference": "Sun Belt",
-      "elo": 1754.0106,
-      "games": 12
+      "rank": 23,
+      "team_id": "ncaa:627408",
+      "team": "Iowa St.",
+      "conference": "Big 12",
+      "elo": 1751.4133,
+      "games": 11
     },
     {
-      "rank": 23,
+      "rank": 24,
       "team_id": "ncaa:627421",
       "team": "UConn",
       "conference": "Big East",
@@ -383,15 +391,23 @@
       "games": 10
     },
     {
-      "rank": 24,
-      "team_id": "ncaa:627408",
-      "team": "Iowa St.",
+      "rank": 25,
+      "team_id": "ncaa:627348",
+      "team": "West Virginia",
       "conference": "Big 12",
-      "elo": 1748.6851,
-      "games": 10
+      "elo": 1741.0535,
+      "games": 11
     },
     {
-      "rank": 25,
+      "rank": 26,
+      "team_id": "ncaa:627283",
+      "team": "Arkansas",
+      "conference": "SEC",
+      "elo": 1739.5747,
+      "games": 11
+    },
+    {
+      "rank": 27,
       "team_id": "ncaa:627232",
       "team": "Indiana",
       "conference": "Big Ten",
@@ -399,7 +415,7 @@
       "games": 12
     },
     {
-      "rank": 26,
+      "rank": 28,
       "team_id": "ncaa:627319",
       "team": "Texas A&M",
       "conference": "SEC",
@@ -407,15 +423,15 @@
       "games": 11
     },
     {
-      "rank": 27,
-      "team_id": "ncaa:627348",
-      "team": "West Virginia",
-      "conference": "Big 12",
-      "elo": 1737.223,
-      "games": 10
+      "rank": 29,
+      "team_id": "ncaa:627299",
+      "team": "Southern California",
+      "conference": "Big Ten",
+      "elo": 1737.2065,
+      "games": 12
     },
     {
-      "rank": 28,
+      "rank": 30,
       "team_id": "ncaa:627320",
       "team": "TCU",
       "conference": "Big 12",
@@ -423,7 +439,7 @@
       "games": 11
     },
     {
-      "rank": 29,
+      "rank": 31,
       "team_id": "ncaa:627428",
       "team": "NC State",
       "conference": "ACC",
@@ -431,7 +447,7 @@
       "games": 11
     },
     {
-      "rank": 30,
+      "rank": 32,
       "team_id": "ncaa:627572",
       "team": "Saint Louis",
       "conference": "Atlantic 10",
@@ -439,7 +455,7 @@
       "games": 10
     },
     {
-      "rank": 31,
+      "rank": 33,
       "team_id": "ncaa:627397",
       "team": "Gonzaga",
       "conference": "WCC",
@@ -447,15 +463,15 @@
       "games": 10
     },
     {
-      "rank": 32,
-      "team_id": "ncaa:627283",
-      "team": "Arkansas",
-      "conference": "SEC",
-      "elo": 1730.8083,
-      "games": 10
+      "rank": 34,
+      "team_id": "ncaa:627339",
+      "team": "Villanova",
+      "conference": "Big East",
+      "elo": 1731.1662,
+      "games": 11
     },
     {
-      "rank": 33,
+      "rank": 35,
       "team_id": "ncaa:627453",
       "team": "North Carolina",
       "conference": "ACC",
@@ -463,7 +479,7 @@
       "games": 10
     },
     {
-      "rank": 34,
+      "rank": 36,
       "team_id": "ncaa:627251",
       "team": "Louisville",
       "conference": "ACC",
@@ -471,7 +487,7 @@
       "games": 11
     },
     {
-      "rank": 35,
+      "rank": 37,
       "team_id": "ncaa:627242",
       "team": "Kentucky",
       "conference": "SEC",
@@ -479,44 +495,28 @@
       "games": 11
     },
     {
-      "rank": 36,
-      "team_id": "ncaa:627339",
-      "team": "Villanova",
-      "conference": "Big East",
-      "elo": 1717.7292,
-      "games": 10
+      "rank": 38,
+      "team_id": "ncaa:627463",
+      "team": "UCLA",
+      "conference": "Big Ten",
+      "elo": 1726.7983,
+      "games": 11
     },
     {
-      "rank": 37,
+      "rank": 39,
+      "team_id": "ncaa:627396",
+      "team": "Georgia",
+      "conference": "SEC",
+      "elo": 1721.1199,
+      "games": 11
+    },
+    {
+      "rank": 40,
       "team_id": "ncaa:627275",
       "team": "Alabama",
       "conference": "SEC",
       "elo": 1715.3066,
       "games": 11
-    },
-    {
-      "rank": 38,
-      "team_id": "ncaa:627463",
-      "team": "UCLA",
-      "conference": "Big Ten",
-      "elo": 1715.0463,
-      "games": 10
-    },
-    {
-      "rank": 39,
-      "team_id": "ncaa:627299",
-      "team": "Southern California",
-      "conference": "Big Ten",
-      "elo": 1713.9101,
-      "games": 11
-    },
-    {
-      "rank": 40,
-      "team_id": "ncaa:627396",
-      "team": "Georgia",
-      "conference": "SEC",
-      "elo": 1713.4501,
-      "games": 10
     },
     {
       "rank": 41,
@@ -528,6 +528,14 @@
     },
     {
       "rank": 42,
+      "team_id": "ncaa:627586",
+      "team": "Seton Hall",
+      "conference": "Big East",
+      "elo": 1706.2497,
+      "games": 11
+    },
+    {
+      "rank": 43,
       "team_id": "ncaa:627574",
       "team": "San Diego St.",
       "conference": "MWC",
@@ -535,7 +543,7 @@
       "games": 10
     },
     {
-      "rank": 43,
+      "rank": 44,
       "team_id": "ncaa:627456",
       "team": "UNCW",
       "conference": "CAA",
@@ -543,7 +551,7 @@
       "games": 10
     },
     {
-      "rank": 44,
+      "rank": 45,
       "team_id": "ncaa:627542",
       "team": "Oklahoma St.",
       "conference": "Big 12",
@@ -551,7 +559,7 @@
       "games": 11
     },
     {
-      "rank": 45,
+      "rank": 46,
       "team_id": "ncaa:627352",
       "team": "Wichita St.",
       "conference": "AAC",
@@ -559,7 +567,7 @@
       "games": 10
     },
     {
-      "rank": 46,
+      "rank": 47,
       "team_id": "ncaa:627228",
       "team": "South Fla.",
       "conference": "AAC",
@@ -567,7 +575,7 @@
       "games": 11
     },
     {
-      "rank": 47,
+      "rank": 48,
       "team_id": "ncaa:627296",
       "team": "BYU",
       "conference": "Big 12",
@@ -575,7 +583,7 @@
       "games": 11
     },
     {
-      "rank": 48,
+      "rank": 49,
       "team_id": "ncaa:627427",
       "team": "New Mexico",
       "conference": "MWC",
@@ -583,7 +591,7 @@
       "games": 9
     },
     {
-      "rank": 49,
+      "rank": 50,
       "team_id": "ncaa:627481",
       "team": "Creighton",
       "conference": "Big East",
@@ -591,15 +599,15 @@
       "games": 11
     },
     {
-      "rank": 50,
-      "team_id": "ncaa:627586",
-      "team": "Seton Hall",
-      "conference": "Big East",
-      "elo": 1693.3804,
-      "games": 10
+      "rank": 51,
+      "team_id": "ncaa:627249",
+      "team": "LSU",
+      "conference": "SEC",
+      "elo": 1695.0781,
+      "games": 11
     },
     {
-      "rank": 51,
+      "rank": 52,
       "team_id": "ncaa:627385",
       "team": "Miami (OH)",
       "conference": "MAC",
@@ -607,7 +615,15 @@
       "games": 8
     },
     {
-      "rank": 52,
+      "rank": 53,
+      "team_id": "ncaa:627377",
+      "team": "Marquette",
+      "conference": "Big East",
+      "elo": 1682.0124,
+      "games": 12
+    },
+    {
+      "rank": 54,
       "team_id": "ncaa:627552",
       "team": "Pittsburgh",
       "conference": "ACC",
@@ -615,7 +631,15 @@
       "games": 11
     },
     {
-      "rank": 53,
+      "rank": 55,
+      "team_id": "ncaa:627585",
+      "team": "Santa Clara",
+      "conference": "WCC",
+      "elo": 1678.9207,
+      "games": 12
+    },
+    {
+      "rank": 56,
       "team_id": "ncaa:627460",
       "team": "Nevada",
       "conference": "MWC",
@@ -623,7 +647,7 @@
       "games": 10
     },
     {
-      "rank": 54,
+      "rank": 57,
       "team_id": "ncaa:627431",
       "team": "Saint Mary's (CA)",
       "conference": "WCC",
@@ -631,7 +655,15 @@
       "games": 12
     },
     {
-      "rank": 55,
+      "rank": 58,
+      "team_id": "ncaa:627528",
+      "team": "George Mason",
+      "conference": "Atlantic 10",
+      "elo": 1674.021,
+      "games": 11
+    },
+    {
+      "rank": 59,
       "team_id": "ncaa:627558",
       "team": "Purdue",
       "conference": "Big Ten",
@@ -639,7 +671,7 @@
       "games": 12
     },
     {
-      "rank": 56,
+      "rank": 60,
       "team_id": "ncaa:627543",
       "team": "Oklahoma",
       "conference": "SEC",
@@ -647,7 +679,7 @@
       "games": 11
     },
     {
-      "rank": 57,
+      "rank": 61,
       "team_id": "ncaa:627445",
       "team": "Ole Miss",
       "conference": "SEC",
@@ -655,63 +687,23 @@
       "games": 10
     },
     {
-      "rank": 58,
-      "team_id": "ncaa:627377",
-      "team": "Marquette",
-      "conference": "Big East",
-      "elo": 1666.4178,
-      "games": 11
-    },
-    {
-      "rank": 59,
-      "team_id": "ncaa:627249",
-      "team": "LSU",
-      "conference": "SEC",
-      "elo": 1664.2241,
-      "games": 10
-    },
-    {
-      "rank": 60,
-      "team_id": "ncaa:627528",
-      "team": "George Mason",
-      "conference": "Atlantic 10",
-      "elo": 1662.7425,
-      "games": 10
-    },
-    {
-      "rank": 61,
-      "team_id": "ncaa:627585",
-      "team": "Santa Clara",
-      "conference": "WCC",
-      "elo": 1658.7271,
-      "games": 11
-    },
-    {
       "rank": 62,
       "team_id": "ncaa:627415",
       "team": "Auburn",
       "conference": "SEC",
-      "elo": 1656.3808,
-      "games": 9
-    },
-    {
-      "rank": 63,
-      "team_id": "ncaa:627451",
-      "team": "Murray St.",
-      "conference": "MVC",
-      "elo": 1654.5414,
-      "games": 11
-    },
-    {
-      "rank": 64,
-      "team_id": "ncaa:627459",
-      "team": "UNLV",
-      "conference": "MWC",
-      "elo": 1653.9974,
+      "elo": 1662.7421,
       "games": 10
     },
     {
-      "rank": 65,
+      "rank": 63,
+      "team_id": "ncaa:627342",
+      "team": "Virginia Tech",
+      "conference": "ACC",
+      "elo": 1662.7287,
+      "games": 13
+    },
+    {
+      "rank": 64,
       "team_id": "ncaa:627483",
       "team": "Davidson",
       "conference": "Atlantic 10",
@@ -719,15 +711,7 @@
       "games": 11
     },
     {
-      "rank": 66,
-      "team_id": "ncaa:627342",
-      "team": "Virginia Tech",
-      "conference": "ACC",
-      "elo": 1652.6762,
-      "games": 12
-    },
-    {
-      "rank": 67,
+      "rank": 65,
       "team_id": "ncaa:627540",
       "team": "Ohio St.",
       "conference": "Big Ten",
@@ -735,7 +719,15 @@
       "games": 11
     },
     {
-      "rank": 68,
+      "rank": 66,
+      "team_id": "ncaa:627402",
+      "team": "Xavier",
+      "conference": "Big East",
+      "elo": 1646.717,
+      "games": 12
+    },
+    {
+      "rank": 67,
       "team_id": "ncaa:627524",
       "team": "Florida St.",
       "conference": "ACC",
@@ -743,7 +735,7 @@
       "games": 11
     },
     {
-      "rank": 69,
+      "rank": 68,
       "team_id": "ncaa:627557",
       "team": "Providence",
       "conference": "Big East",
@@ -751,7 +743,7 @@
       "games": 12
     },
     {
-      "rank": 70,
+      "rank": 69,
       "team_id": "ncaa:627539",
       "team": "Notre Dame",
       "conference": "ACC",
@@ -759,7 +751,7 @@
       "games": 13
     },
     {
-      "rank": 71,
+      "rank": 70,
       "team_id": "ncaa:627288",
       "team": "Baylor",
       "conference": "Big 12",
@@ -767,7 +759,7 @@
       "games": 10
     },
     {
-      "rank": 72,
+      "rank": 71,
       "team_id": "ncaa:627468",
       "team": "UCF",
       "conference": "Big 12",
@@ -775,12 +767,20 @@
       "games": 11
     },
     {
-      "rank": 73,
+      "rank": 72,
       "team_id": "ncaa:627571",
       "team": "Saint Joseph's",
       "conference": "Atlantic 10",
       "elo": 1638.0003,
       "games": 9
+    },
+    {
+      "rank": 73,
+      "team_id": "ncaa:627312",
+      "team": "Syracuse",
+      "conference": "ACC",
+      "elo": 1637.2539,
+      "games": 10
     },
     {
       "rank": 74,
@@ -800,14 +800,22 @@
     },
     {
       "rank": 76,
-      "team_id": "ncaa:627402",
-      "team": "Xavier",
-      "conference": "Big East",
-      "elo": 1634.107,
-      "games": 11
+      "team_id": "ncaa:627451",
+      "team": "Murray St.",
+      "conference": "MVC",
+      "elo": 1634.3478,
+      "games": 12
     },
     {
       "rank": 77,
+      "team_id": "ncaa:627291",
+      "team": "Boise St.",
+      "conference": "MWC",
+      "elo": 1633.113,
+      "games": 10
+    },
+    {
+      "rank": 78,
       "team_id": "ncaa:627476",
       "team": "Colorado St.",
       "conference": "MWC",
@@ -815,7 +823,7 @@
       "games": 12
     },
     {
-      "rank": 78,
+      "rank": 79,
       "team_id": "ncaa:627485",
       "team": "DePaul",
       "conference": "Big East",
@@ -823,20 +831,12 @@
       "games": 10
     },
     {
-      "rank": 79,
-      "team_id": "ncaa:627312",
-      "team": "Syracuse",
-      "conference": "ACC",
-      "elo": 1626.1329,
-      "games": 9
-    },
-    {
       "rank": 80,
-      "team_id": "ncaa:627566",
-      "team": "Rutgers",
-      "conference": "Big Ten",
-      "elo": 1624.9914,
-      "games": 9
+      "team_id": "ncaa:627459",
+      "team": "UNLV",
+      "conference": "MWC",
+      "elo": 1626.0014,
+      "games": 11
     },
     {
       "rank": 81,
@@ -848,14 +848,6 @@
     },
     {
       "rank": 82,
-      "team_id": "ncaa:627356",
-      "team": "Wisconsin",
-      "conference": "Big Ten",
-      "elo": 1623.1621,
-      "games": 10
-    },
-    {
-      "rank": 83,
       "team_id": "ncaa:627454",
       "team": "Charlotte",
       "conference": "AAC",
@@ -863,23 +855,23 @@
       "games": 10
     },
     {
-      "rank": 84,
-      "team_id": "ncaa:627291",
-      "team": "Boise St.",
-      "conference": "MWC",
-      "elo": 1620.7553,
+      "rank": 83,
+      "team_id": "ncaa:627331",
+      "team": "Tulsa",
+      "conference": "AAC",
+      "elo": 1621.4777,
       "games": 9
     },
     {
-      "rank": 85,
-      "team_id": "ncaa:627292",
-      "team": "Boston College",
-      "conference": "ACC",
-      "elo": 1620.1359,
-      "games": 11
+      "rank": 84,
+      "team_id": "ncaa:627417",
+      "team": "McNeese",
+      "conference": "Southland",
+      "elo": 1621.2081,
+      "games": 8
     },
     {
-      "rank": 86,
+      "rank": 85,
       "team_id": "ncaa:627280",
       "team": "Arizona St.",
       "conference": "Big 12",
@@ -887,7 +879,7 @@
       "games": 10
     },
     {
-      "rank": 87,
+      "rank": 86,
       "team_id": "ncaa:627370",
       "team": "California",
       "conference": "ACC",
@@ -895,7 +887,7 @@
       "games": 11
     },
     {
-      "rank": 88,
+      "rank": 87,
       "team_id": "ncaa:627526",
       "team": "Fordham",
       "conference": "Atlantic 10",
@@ -903,20 +895,28 @@
       "games": 11
     },
     {
-      "rank": 89,
-      "team_id": "ncaa:627331",
-      "team": "Tulsa",
-      "conference": "AAC",
-      "elo": 1615.4841,
-      "games": 8
-    },
-    {
-      "rank": 90,
+      "rank": 88,
       "team_id": "ncaa:627359",
       "team": "Wyoming",
       "conference": "MWC",
       "elo": 1614.1274,
       "games": 10
+    },
+    {
+      "rank": 89,
+      "team_id": "ncaa:627566",
+      "team": "Rutgers",
+      "conference": "Big Ten",
+      "elo": 1612.122,
+      "games": 10
+    },
+    {
+      "rank": 90,
+      "team_id": "ncaa:627223",
+      "team": "Siena",
+      "conference": "MAAC",
+      "elo": 1611.8209,
+      "games": 12
     },
     {
       "rank": 91,
@@ -928,6 +928,14 @@
     },
     {
       "rank": 92,
+      "team_id": "ncaa:627529",
+      "team": "George Washington",
+      "conference": "Atlantic 10",
+      "elo": 1611.4904,
+      "games": 11
+    },
+    {
+      "rank": 93,
       "team_id": "ncaa:627344",
       "team": "Wake Forest",
       "conference": "ACC",
@@ -935,15 +943,31 @@
       "games": 11
     },
     {
-      "rank": 93,
-      "team_id": "ncaa:627417",
-      "team": "McNeese",
-      "conference": "Southland",
-      "elo": 1608.4452,
-      "games": 7
+      "rank": 94,
+      "team_id": "ncaa:627356",
+      "team": "Wisconsin",
+      "conference": "Big Ten",
+      "elo": 1609.7251,
+      "games": 11
     },
     {
-      "rank": 94,
+      "rank": 95,
+      "team_id": "ncaa:627235",
+      "team": "Iowa",
+      "conference": "Big Ten",
+      "elo": 1609.1064,
+      "games": 12
+    },
+    {
+      "rank": 96,
+      "team_id": "ncaa:627527",
+      "team": "Furman",
+      "conference": "SoCon",
+      "elo": 1608.7062,
+      "games": 10
+    },
+    {
+      "rank": 97,
       "team_id": "ncaa:627309",
       "team": "Stanford",
       "conference": "ACC",
@@ -951,7 +975,7 @@
       "games": 11
     },
     {
-      "rank": 95,
+      "rank": 98,
       "team_id": "ncaa:627265",
       "team": "Belmont",
       "conference": "MVC",
@@ -959,7 +983,7 @@
       "games": 9
     },
     {
-      "rank": 96,
+      "rank": 99,
       "team_id": "ncaa:627473",
       "team": "Clemson",
       "conference": "ACC",
@@ -967,44 +991,20 @@
       "games": 11
     },
     {
-      "rank": 97,
-      "team_id": "ncaa:627223",
-      "team": "Siena",
-      "conference": "MAAC",
-      "elo": 1605.1563,
-      "games": 11
+      "rank": 100,
+      "team_id": "ncaa:627292",
+      "team": "Boston College",
+      "conference": "ACC",
+      "elo": 1602.9782,
+      "games": 12
     },
     {
-      "rank": 98,
-      "team_id": "ncaa:627235",
-      "team": "Iowa",
-      "conference": "Big Ten",
-      "elo": 1604.8949,
-      "games": 11
-    },
-    {
-      "rank": 99,
+      "rank": 101,
       "team_id": "ncaa:627411",
       "team": "Col. of Charleston",
       "conference": "CAA",
       "elo": 1599.4483,
       "games": 8
-    },
-    {
-      "rank": 100,
-      "team_id": "ncaa:627282",
-      "team": "Arkansas St.",
-      "conference": "Sun Belt",
-      "elo": 1597.7573,
-      "games": 10
-    },
-    {
-      "rank": 101,
-      "team_id": "ncaa:627527",
-      "team": "Furman",
-      "conference": "SoCon",
-      "elo": 1597.1843,
-      "games": 9
     },
     {
       "rank": 102,
@@ -1040,14 +1040,6 @@
     },
     {
       "rank": 106,
-      "team_id": "ncaa:627529",
-      "team": "George Washington",
-      "conference": "Atlantic 10",
-      "elo": 1594.3327,
-      "games": 10
-    },
-    {
-      "rank": 107,
       "team_id": "ncaa:627226",
       "team": "South Carolina",
       "conference": "SEC",
@@ -1055,7 +1047,7 @@
       "games": 10
     },
     {
-      "rank": 108,
+      "rank": 107,
       "team_id": "ncaa:627561",
       "team": "Rhode Island",
       "conference": "Atlantic 10",
@@ -1063,15 +1055,7 @@
       "games": 10
     },
     {
-      "rank": 109,
-      "team_id": "ncaa:627391",
-      "team": "Mississippi St.",
-      "conference": "SEC",
-      "elo": 1592.0317,
-      "games": 10
-    },
-    {
-      "rank": 110,
+      "rank": 108,
       "team_id": "ncaa:627358",
       "team": "Wright St.",
       "conference": "Horizon",
@@ -1079,7 +1063,7 @@
       "games": 9
     },
     {
-      "rank": 111,
+      "rank": 109,
       "team_id": "ncaa:627495",
       "team": "UIC",
       "conference": "MVC",
@@ -1087,15 +1071,7 @@
       "games": 9
     },
     {
-      "rank": 112,
-      "team_id": "ncaa:627477",
-      "team": "Colorado",
-      "conference": "Big 12",
-      "elo": 1587.8288,
-      "games": 9
-    },
-    {
-      "rank": 113,
+      "rank": 110,
       "team_id": "ncaa:627438",
       "team": "Western Ky.",
       "conference": "C-USA",
@@ -1103,7 +1079,7 @@
       "games": 9
     },
     {
-      "rank": 114,
+      "rank": 111,
       "team_id": "ncaa:627462",
       "team": "UC Irvine",
       "conference": "Big West",
@@ -1111,7 +1087,7 @@
       "games": 8
     },
     {
-      "rank": 115,
+      "rank": 112,
       "team_id": "ncaa:627369",
       "team": "UC Santa Barbara",
       "conference": "Big West",
@@ -1119,7 +1095,7 @@
       "games": 8
     },
     {
-      "rank": 116,
+      "rank": 113,
       "team_id": "ncaa:627257",
       "team": "Seattle U",
       "conference": "WCC",
@@ -1127,7 +1103,7 @@
       "games": 10
     },
     {
-      "rank": 117,
+      "rank": 114,
       "team_id": "ncaa:627541",
       "team": "Ohio",
       "conference": "MAC",
@@ -1135,7 +1111,7 @@
       "games": 8
     },
     {
-      "rank": 118,
+      "rank": 115,
       "team_id": "ncaa:627484",
       "team": "Dayton",
       "conference": "Atlantic 10",
@@ -1143,7 +1119,7 @@
       "games": 11
     },
     {
-      "rank": 119,
+      "rank": 116,
       "team_id": "ncaa:627400",
       "team": "Hawaii",
       "conference": "Big West",
@@ -1151,12 +1127,36 @@
       "games": 8
     },
     {
-      "rank": 120,
+      "rank": 117,
+      "team_id": "ncaa:627391",
+      "team": "Mississippi St.",
+      "conference": "SEC",
+      "elo": 1576.4371,
+      "games": 11
+    },
+    {
+      "rank": 118,
       "team_id": "ncaa:627522",
       "team": "Fla. Atlantic",
       "conference": "AAC",
       "elo": 1574.6561,
       "games": 9
+    },
+    {
+      "rank": 119,
+      "team_id": "ncaa:627494",
+      "team": "Illinois St.",
+      "conference": "MVC",
+      "elo": 1572.506,
+      "games": 10
+    },
+    {
+      "rank": 120,
+      "team_id": "ncaa:627282",
+      "team": "Arkansas St.",
+      "conference": "Sun Belt",
+      "elo": 1571.6346,
+      "games": 11
     },
     {
       "rank": 121,
@@ -1168,18 +1168,18 @@
     },
     {
       "rank": 122,
+      "team_id": "ncaa:627477",
+      "team": "Colorado",
+      "conference": "Big 12",
+      "elo": 1570.827,
+      "games": 10
+    },
+    {
+      "rank": 123,
       "team_id": "ncaa:627337",
       "team": "Valparaiso",
       "conference": "MVC",
       "elo": 1570.7869,
-      "games": 9
-    },
-    {
-      "rank": 123,
-      "team_id": "ncaa:627507",
-      "team": "North Texas",
-      "conference": "AAC",
-      "elo": 1570.7486,
       "games": 9
     },
     {
@@ -1192,19 +1192,19 @@
     },
     {
       "rank": 125,
-      "team_id": "ncaa:627346",
-      "team": "Washington",
-      "conference": "Big Ten",
-      "elo": 1568.1372,
-      "games": 10
-    },
-    {
-      "rank": 126,
       "team_id": "ncaa:627255",
       "team": "Kennesaw St.",
       "conference": "C-USA",
       "elo": 1562.1532,
       "games": 9
+    },
+    {
+      "rank": 126,
+      "team_id": "ncaa:627404",
+      "team": "Central Ark.",
+      "conference": "ASUN",
+      "elo": 1562.1236,
+      "games": 8
     },
     {
       "rank": 127,
@@ -1216,19 +1216,19 @@
     },
     {
       "rank": 128,
+      "team_id": "ncaa:627507",
+      "team": "North Texas",
+      "conference": "AAC",
+      "elo": 1560.9995,
+      "games": 10
+    },
+    {
+      "rank": 129,
       "team_id": "ncaa:627314",
       "team": "Tennessee St.",
       "conference": "OVC",
       "elo": 1560.5992,
       "games": 7
-    },
-    {
-      "rank": 129,
-      "team_id": "ncaa:627494",
-      "team": "Illinois St.",
-      "conference": "MVC",
-      "elo": 1559.805,
-      "games": 9
     },
     {
       "rank": 130,
@@ -1240,6 +1240,14 @@
     },
     {
       "rank": 131,
+      "team_id": "ncaa:627346",
+      "team": "Washington",
+      "conference": "Big Ten",
+      "elo": 1556.3852,
+      "games": 11
+    },
+    {
+      "rank": 132,
       "team_id": "ncaa:627439",
       "team": "Yale",
       "conference": "Ivy League",
@@ -1247,7 +1255,7 @@
       "games": 11
     },
     {
-      "rank": 132,
+      "rank": 133,
       "team_id": "ncaa:627575",
       "team": "San Diego",
       "conference": "WCC",
@@ -1255,19 +1263,11 @@
       "games": 11
     },
     {
-      "rank": 133,
+      "rank": 134,
       "team_id": "ncaa:627315",
       "team": "Tennessee Tech",
       "conference": "OVC",
       "elo": 1547.9465,
-      "games": 10
-    },
-    {
-      "rank": 134,
-      "team_id": "ncaa:627538",
-      "team": "Northwestern",
-      "conference": "Big Ten",
-      "elo": 1547.901,
       "games": 10
     },
     {
@@ -1288,14 +1288,6 @@
     },
     {
       "rank": 137,
-      "team_id": "ncaa:627404",
-      "team": "Central Ark.",
-      "conference": "ASUN",
-      "elo": 1545.1218,
-      "games": 7
-    },
-    {
-      "rank": 138,
       "team_id": "ncaa:627430",
       "team": "Oregon",
       "conference": "Big Ten",
@@ -1303,7 +1295,7 @@
       "games": 10
     },
     {
-      "rank": 139,
+      "rank": 138,
       "team_id": "ncaa:627409",
       "team": "James Madison",
       "conference": "Sun Belt",
@@ -1311,7 +1303,7 @@
       "games": 10
     },
     {
-      "rank": 140,
+      "rank": 139,
       "team_id": "ncaa:627395",
       "team": "Georgia Tech",
       "conference": "ACC",
@@ -1319,7 +1311,7 @@
       "games": 12
     },
     {
-      "rank": 141,
+      "rank": 140,
       "team_id": "ncaa:627270",
       "team": "Utah Valley",
       "conference": "WAC",
@@ -1327,7 +1319,7 @@
       "games": 9
     },
     {
-      "rank": 142,
+      "rank": 141,
       "team_id": "ncaa:627549",
       "team": "Penn St.",
       "conference": "Big Ten",
@@ -1335,11 +1327,19 @@
       "games": 11
     },
     {
-      "rank": 143,
+      "rank": 142,
       "team_id": "ncaa:627327",
       "team": "Toledo",
       "conference": "MAC",
       "elo": 1540.97,
+      "games": 11
+    },
+    {
+      "rank": 143,
+      "team_id": "ncaa:627538",
+      "team": "Northwestern",
+      "conference": "Big Ten",
+      "elo": 1539.0149,
       "games": 11
     },
     {
@@ -1360,14 +1360,6 @@
     },
     {
       "rank": 146,
-      "team_id": "ncaa:627433",
-      "team": "Samford",
-      "conference": "SoCon",
-      "elo": 1534.8316,
-      "games": 7
-    },
-    {
-      "rank": 147,
       "team_id": "ncaa:627578",
       "team": "California Baptist",
       "conference": "WAC",
@@ -1375,7 +1367,7 @@
       "games": 10
     },
     {
-      "rank": 148,
+      "rank": 147,
       "team_id": "ncaa:627443",
       "team": "Queens (NC)",
       "conference": "ASUN",
@@ -1383,7 +1375,7 @@
       "games": 12
     },
     {
-      "rank": 149,
+      "rank": 148,
       "team_id": "ncaa:627329",
       "team": "Troy",
       "conference": "Sun Belt",
@@ -1391,7 +1383,7 @@
       "games": 10
     },
     {
-      "rank": 150,
+      "rank": 149,
       "team_id": "ncaa:627562",
       "team": "Rice",
       "conference": "AAC",
@@ -1399,15 +1391,7 @@
       "games": 10
     },
     {
-      "rank": 151,
-      "team_id": "ncaa:627513",
-      "team": "ETSU",
-      "conference": "SoCon",
-      "elo": 1528.2573,
-      "games": 9
-    },
-    {
-      "rank": 152,
+      "rank": 150,
       "team_id": "ncaa:627519",
       "team": "Fairfield",
       "conference": "MAAC",
@@ -1415,7 +1399,7 @@
       "games": 10
     },
     {
-      "rank": 153,
+      "rank": 151,
       "team_id": "ncaa:627294",
       "team": "Bowling Green",
       "conference": "MAC",
@@ -1423,7 +1407,7 @@
       "games": 9
     },
     {
-      "rank": 154,
+      "rank": 152,
       "team_id": "ncaa:627250",
       "team": "Louisiana Tech",
       "conference": "C-USA",
@@ -1431,7 +1415,7 @@
       "games": 9
     },
     {
-      "rank": 155,
+      "rank": 153,
       "team_id": "ncaa:627553",
       "team": "Portland St.",
       "conference": "Big Sky",
@@ -1439,7 +1423,15 @@
       "games": 9
     },
     {
-      "rank": 156,
+      "rank": 154,
+      "team_id": "ncaa:627563",
+      "team": "Richmond",
+      "conference": "Atlantic 10",
+      "elo": 1523.6466,
+      "games": 11
+    },
+    {
+      "rank": 155,
       "team_id": "ncaa:627535",
       "team": "UNI",
       "conference": "MVC",
@@ -1447,7 +1439,7 @@
       "games": 10
     },
     {
-      "rank": 157,
+      "rank": 156,
       "team_id": "ncaa:627378",
       "team": "Marshall",
       "conference": "Sun Belt",
@@ -1455,7 +1447,7 @@
       "games": 10
     },
     {
-      "rank": 158,
+      "rank": 157,
       "team_id": "ncaa:627548",
       "team": "UTRGV",
       "conference": "Southland",
@@ -1463,15 +1455,15 @@
       "games": 8
     },
     {
-      "rank": 159,
-      "team_id": "ncaa:627544",
-      "team": "Old Dominion",
+      "rank": 158,
+      "team_id": "ncaa:627279",
+      "team": "App State",
       "conference": "Sun Belt",
-      "elo": 1518.1784,
-      "games": 9
+      "elo": 1516.0224,
+      "games": 10
     },
     {
-      "rank": 160,
+      "rank": 159,
       "team_id": "ncaa:627547",
       "team": "Pacific",
       "conference": "WCC",
@@ -1479,15 +1471,7 @@
       "games": 10
     },
     {
-      "rank": 161,
-      "team_id": "ncaa:627579",
-      "team": "Merrimack",
-      "conference": "MAAC",
-      "elo": 1512.9314,
-      "games": 11
-    },
-    {
-      "rank": 162,
+      "rank": 160,
       "team_id": "ncaa:627351",
       "team": "Western Mich.",
       "conference": "MAC",
@@ -1495,7 +1479,7 @@
       "games": 9
     },
     {
-      "rank": 163,
+      "rank": 161,
       "team_id": "ncaa:627366",
       "team": "Cal St. Fullerton",
       "conference": "Big West",
@@ -1503,7 +1487,7 @@
       "games": 9
     },
     {
-      "rank": 164,
+      "rank": 162,
       "team_id": "ncaa:627576",
       "team": "San Francisco",
       "conference": "WCC",
@@ -1511,7 +1495,7 @@
       "games": 10
     },
     {
-      "rank": 165,
+      "rank": 163,
       "team_id": "ncaa:627478",
       "team": "Columbia",
       "conference": "Ivy League",
@@ -1519,7 +1503,7 @@
       "games": 11
     },
     {
-      "rank": 166,
+      "rank": 164,
       "team_id": "ncaa:627224",
       "team": "South Alabama",
       "conference": "Sun Belt",
@@ -1527,7 +1511,7 @@
       "games": 13
     },
     {
-      "rank": 167,
+      "rank": 165,
       "team_id": "ncaa:627239",
       "team": "Kansas St.",
       "conference": "Big 12",
@@ -1535,7 +1519,15 @@
       "games": 11
     },
     {
-      "rank": 168,
+      "rank": 166,
+      "team_id": "ncaa:627513",
+      "team": "ETSU",
+      "conference": "SoCon",
+      "elo": 1509.7891,
+      "games": 10
+    },
+    {
+      "rank": 167,
       "team_id": "ncaa:627389",
       "team": "Middle Tenn.",
       "conference": "C-USA",
@@ -1543,7 +1535,7 @@
       "games": 9
     },
     {
-      "rank": 169,
+      "rank": 168,
       "team_id": "ncaa:627330",
       "team": "Tulane",
       "conference": "AAC",
@@ -1551,7 +1543,7 @@
       "games": 11
     },
     {
-      "rank": 170,
+      "rank": 169,
       "team_id": "ncaa:627311",
       "team": "Stony Brook",
       "conference": "CAA",
@@ -1559,20 +1551,28 @@
       "games": 8
     },
     {
+      "rank": 170,
+      "team_id": "ncaa:627433",
+      "team": "Samford",
+      "conference": "SoCon",
+      "elo": 1507.0007,
+      "games": 8
+    },
+    {
       "rank": 171,
+      "team_id": "ncaa:627544",
+      "team": "Old Dominion",
+      "conference": "Sun Belt",
+      "elo": 1506.8999,
+      "games": 10
+    },
+    {
+      "rank": 172,
       "team_id": "ncaa:627380",
       "team": "Maryland",
       "conference": "Big Ten",
       "elo": 1506.8151,
       "games": 11
-    },
-    {
-      "rank": 172,
-      "team_id": "ncaa:627563",
-      "team": "Richmond",
-      "conference": "Atlantic 10",
-      "elo": 1506.3417,
-      "games": 10
     },
     {
       "rank": 173,
@@ -1584,6 +1584,14 @@
     },
     {
       "rank": 174,
+      "team_id": "ncaa:627579",
+      "team": "Merrimack",
+      "conference": "MAAC",
+      "elo": 1505.3743,
+      "games": 12
+    },
+    {
+      "rank": 175,
       "team_id": "ncaa:627573",
       "team": "Sam Houston",
       "conference": "C-USA",
@@ -1591,7 +1599,7 @@
       "games": 9
     },
     {
-      "rank": 175,
+      "rank": 176,
       "team_id": "ncaa:627401",
       "team": "Hofstra",
       "conference": "CAA",
@@ -1599,7 +1607,7 @@
       "games": 10
     },
     {
-      "rank": 176,
+      "rank": 177,
       "team_id": "ncaa:627355",
       "team": "Green Bay",
       "conference": "Horizon",
@@ -1607,7 +1615,7 @@
       "games": 10
     },
     {
-      "rank": 177,
+      "rank": 178,
       "team_id": "ncaa:627480",
       "team": "Cornell",
       "conference": "Ivy League",
@@ -1615,7 +1623,15 @@
       "games": 9
     },
     {
-      "rank": 178,
+      "rank": 179,
+      "team_id": "ncaa:627300",
+      "team": "Southern Ill.",
+      "conference": "MVC",
+      "elo": 1500.0748,
+      "games": 10
+    },
+    {
+      "rank": 180,
       "team_id": "ncaa:627285",
       "team": "Austin Peay",
       "conference": "ASUN",
@@ -1623,15 +1639,7 @@
       "games": 7
     },
     {
-      "rank": 179,
-      "team_id": "ncaa:627279",
-      "team": "App State",
-      "conference": "Sun Belt",
-      "elo": 1498.2385,
-      "games": 9
-    },
-    {
-      "rank": 180,
+      "rank": 181,
       "team_id": "ncaa:627367",
       "team": "CSUN",
       "conference": "Big West",
@@ -1639,7 +1647,15 @@
       "games": 9
     },
     {
-      "rank": 181,
+      "rank": 182,
+      "team_id": "ncaa:627584",
+      "team": "St. Thomas (MN)",
+      "conference": "Summit League",
+      "elo": 1496.9631,
+      "games": 13
+    },
+    {
+      "rank": 183,
       "team_id": "ncaa:627373",
       "team": "Loyola Chicago",
       "conference": "Atlantic 10",
@@ -1647,7 +1663,7 @@
       "games": 10
     },
     {
-      "rank": 182,
+      "rank": 184,
       "team_id": "ncaa:627318",
       "team": "UT Martin",
       "conference": "OVC",
@@ -1655,7 +1671,7 @@
       "games": 9
     },
     {
-      "rank": 183,
+      "rank": 185,
       "team_id": "ncaa:627533",
       "team": "Northern Colo.",
       "conference": "Big Sky",
@@ -1663,7 +1679,7 @@
       "games": 8
     },
     {
-      "rank": 184,
+      "rank": 186,
       "team_id": "ncaa:627325",
       "team": "UTEP",
       "conference": "C-USA",
@@ -1671,7 +1687,7 @@
       "games": 9
     },
     {
-      "rank": 185,
+      "rank": 187,
       "team_id": "ncaa:627418",
       "team": "Montana St.",
       "conference": "Big Sky",
@@ -1679,15 +1695,15 @@
       "games": 9
     },
     {
-      "rank": 186,
-      "team_id": "ncaa:627523",
-      "team": "FIU",
+      "rank": 188,
+      "team_id": "ncaa:627237",
+      "team": "Jacksonville St.",
       "conference": "C-USA",
-      "elo": 1492.0675,
-      "games": 8
+      "elo": 1492.018,
+      "games": 11
     },
     {
-      "rank": 187,
+      "rank": 189,
       "team_id": "ncaa:627328",
       "team": "Towson",
       "conference": "CAA",
@@ -1695,7 +1711,7 @@
       "games": 9
     },
     {
-      "rank": 188,
+      "rank": 190,
       "team_id": "ncaa:627363",
       "team": "Cal Poly",
       "conference": "Big West",
@@ -1703,15 +1719,15 @@
       "games": 7
     },
     {
-      "rank": 189,
-      "team_id": "ncaa:627323",
-      "team": "UT Arlington",
-      "conference": "WAC",
-      "elo": 1490.7096,
-      "games": 8
+      "rank": 191,
+      "team_id": "ncaa:627278",
+      "team": "American",
+      "conference": "Patriot",
+      "elo": 1490.6748,
+      "games": 12
     },
     {
-      "rank": 190,
+      "rank": 192,
       "team_id": "ncaa:627353",
       "team": "William & Mary",
       "conference": "CAA",
@@ -1719,7 +1735,7 @@
       "games": 9
     },
     {
-      "rank": 191,
+      "rank": 193,
       "team_id": "ncaa:627293",
       "team": "Boston U.",
       "conference": "Patriot",
@@ -1727,15 +1743,15 @@
       "games": 10
     },
     {
-      "rank": 192,
-      "team_id": "ncaa:627300",
-      "team": "Southern Ill.",
-      "conference": "MVC",
-      "elo": 1487.0102,
-      "games": 9
+      "rank": 194,
+      "team_id": "ncaa:627336",
+      "team": "Utah",
+      "conference": "Big 12",
+      "elo": 1487.4796,
+      "games": 10
     },
     {
-      "rank": 193,
+      "rank": 195,
       "team_id": "ncaa:627465",
       "team": "Campbell",
       "conference": "CAA",
@@ -1743,7 +1759,7 @@
       "games": 11
     },
     {
-      "rank": 194,
+      "rank": 196,
       "team_id": "ncaa:627461",
       "team": "UC Davis",
       "conference": "Big West",
@@ -1751,23 +1767,15 @@
       "games": 9
     },
     {
-      "rank": 195,
-      "team_id": "ncaa:627556",
-      "team": "Princeton",
-      "conference": "Ivy League",
-      "elo": 1483.6226,
-      "games": 10
-    },
-    {
-      "rank": 196,
-      "team_id": "ncaa:627278",
-      "team": "American",
-      "conference": "Patriot",
-      "elo": 1482.5381,
-      "games": 11
-    },
-    {
       "rank": 197,
+      "team_id": "ncaa:627323",
+      "team": "UT Arlington",
+      "conference": "WAC",
+      "elo": 1481.9432,
+      "games": 9
+    },
+    {
+      "rank": 198,
       "team_id": "ncaa:627361",
       "team": "Buffalo",
       "conference": "MAC",
@@ -1775,7 +1783,23 @@
       "games": 8
     },
     {
-      "rank": 198,
+      "rank": 199,
+      "team_id": "ncaa:627510",
+      "team": "Drexel",
+      "conference": "CAA",
+      "elo": 1479.7497,
+      "games": 10
+    },
+    {
+      "rank": 200,
+      "team_id": "ncaa:627523",
+      "team": "FIU",
+      "conference": "C-USA",
+      "elo": 1479.4575,
+      "games": 9
+    },
+    {
+      "rank": 201,
       "team_id": "ncaa:627420",
       "team": "Colgate",
       "conference": "Patriot",
@@ -1783,7 +1807,7 @@
       "games": 10
     },
     {
-      "rank": 199,
+      "rank": 202,
       "team_id": "ncaa:627379",
       "team": "UMBC",
       "conference": "America East",
@@ -1791,7 +1815,7 @@
       "games": 11
     },
     {
-      "rank": 200,
+      "rank": 203,
       "team_id": "ncaa:627577",
       "team": "San Jose St.",
       "conference": "MWC",
@@ -1799,7 +1823,7 @@
       "games": 10
     },
     {
-      "rank": 201,
+      "rank": 204,
       "team_id": "ncaa:627475",
       "team": "Coastal Carolina",
       "conference": "Sun Belt",
@@ -1807,35 +1831,11 @@
       "games": 10
     },
     {
-      "rank": 202,
+      "rank": 205,
       "team_id": "ncaa:627393",
       "team": "Ga. Southern",
       "conference": "Sun Belt",
       "elo": 1473.6681,
-      "games": 12
-    },
-    {
-      "rank": 203,
-      "team_id": "ncaa:627237",
-      "team": "Jacksonville St.",
-      "conference": "C-USA",
-      "elo": 1473.5497,
-      "games": 10
-    },
-    {
-      "rank": 204,
-      "team_id": "ncaa:627336",
-      "team": "Utah",
-      "conference": "Big 12",
-      "elo": 1473.4264,
-      "games": 9
-    },
-    {
-      "rank": 205,
-      "team_id": "ncaa:627584",
-      "team": "St. Thomas (MN)",
-      "conference": "Summit League",
-      "elo": 1470.8404,
       "games": 12
     },
     {
@@ -1856,14 +1856,6 @@
     },
     {
       "rank": 208,
-      "team_id": "ncaa:627372",
-      "team": "LMU (CA)",
-      "conference": "WCC",
-      "elo": 1469.4324,
-      "games": 11
-    },
-    {
-      "rank": 209,
       "team_id": "ncaa:627234",
       "team": "Iona",
       "conference": "MAAC",
@@ -1871,7 +1863,7 @@
       "games": 12
     },
     {
-      "rank": 210,
+      "rank": 209,
       "team_id": "ncaa:627551",
       "team": "Pepperdine",
       "conference": "WCC",
@@ -1879,15 +1871,7 @@
       "games": 9
     },
     {
-      "rank": 211,
-      "team_id": "ncaa:627467",
-      "team": "Central Conn. St.",
-      "conference": "NEC",
-      "elo": 1467.4779,
-      "games": 8
-    },
-    {
-      "rank": 212,
+      "rank": 210,
       "team_id": "ncaa:627487",
       "team": "Delaware",
       "conference": "C-USA",
@@ -1895,15 +1879,15 @@
       "games": 9
     },
     {
-      "rank": 213,
-      "team_id": "ncaa:627510",
-      "team": "Drexel",
-      "conference": "CAA",
-      "elo": 1466.4642,
-      "games": 9
+      "rank": 211,
+      "team_id": "ncaa:627556",
+      "team": "Princeton",
+      "conference": "Ivy League",
+      "elo": 1466.0203,
+      "games": 11
     },
     {
-      "rank": 214,
+      "rank": 212,
       "team_id": "ncaa:627384",
       "team": "Mercer",
       "conference": "SoCon",
@@ -1911,15 +1895,7 @@
       "games": 10
     },
     {
-      "rank": 215,
-      "team_id": "ncaa:627554",
-      "team": "Portland",
-      "conference": "WCC",
-      "elo": 1465.2927,
-      "games": 9
-    },
-    {
-      "rank": 216,
+      "rank": 213,
       "team_id": "ncaa:627410",
       "team": "Longwood",
       "conference": "Big South",
@@ -1927,23 +1903,23 @@
       "games": 10
     },
     {
-      "rank": 217,
+      "rank": 214,
+      "team_id": "ncaa:627372",
+      "team": "LMU (CA)",
+      "conference": "WCC",
+      "elo": 1456.6695,
+      "games": 12
+    },
+    {
+      "rank": 215,
       "team_id": "ncaa:627349",
       "team": "Western Caro.",
       "conference": "SoCon",
-      "elo": 1460.3063,
-      "games": 7
-    },
-    {
-      "rank": 218,
-      "team_id": "ncaa:627267",
-      "team": "A&M-Corpus Christi",
-      "conference": "Southland",
-      "elo": 1457.1795,
+      "elo": 1455.3254,
       "games": 8
     },
     {
-      "rank": 219,
+      "rank": 216,
       "team_id": "ncaa:627536",
       "team": "Northern Ky.",
       "conference": "Horizon",
@@ -1951,7 +1927,7 @@
       "games": 10
     },
     {
-      "rank": 220,
+      "rank": 217,
       "team_id": "ncaa:627422",
       "team": "Drake",
       "conference": "MVC",
@@ -1959,7 +1935,7 @@
       "games": 10
     },
     {
-      "rank": 221,
+      "rank": 218,
       "team_id": "ncaa:627252",
       "team": "UMass Lowell",
       "conference": "America East",
@@ -1967,7 +1943,7 @@
       "games": 12
     },
     {
-      "rank": 222,
+      "rank": 219,
       "team_id": "ncaa:627303",
       "team": "Southern Miss.",
       "conference": "Sun Belt",
@@ -1975,7 +1951,7 @@
       "games": 11
     },
     {
-      "rank": 223,
+      "rank": 220,
       "team_id": "ncaa:627582",
       "team": "Utah Tech",
       "conference": "WAC",
@@ -1983,7 +1959,7 @@
       "games": 8
     },
     {
-      "rank": 224,
+      "rank": 221,
       "team_id": "ncaa:627403",
       "team": "Youngstown St.",
       "conference": "Horizon",
@@ -1991,7 +1967,7 @@
       "games": 10
     },
     {
-      "rank": 225,
+      "rank": 222,
       "team_id": "ncaa:627518",
       "team": "Evansville",
       "conference": "MVC",
@@ -1999,15 +1975,7 @@
       "games": 9
     },
     {
-      "rank": 226,
-      "team_id": "ncaa:627253",
-      "team": "Elon",
-      "conference": "CAA",
-      "elo": 1450.4768,
-      "games": 9
-    },
-    {
-      "rank": 227,
+      "rank": 223,
       "team_id": "ncaa:627246",
       "team": "Lehigh",
       "conference": "Patriot",
@@ -2015,7 +1983,7 @@
       "games": 9
     },
     {
-      "rank": 228,
+      "rank": 224,
       "team_id": "ncaa:627506",
       "team": "North Dakota",
       "conference": "Summit League",
@@ -2023,7 +1991,7 @@
       "games": 11
     },
     {
-      "rank": 229,
+      "rank": 225,
       "team_id": "ncaa:627301",
       "team": "SIUE",
       "conference": "OVC",
@@ -2031,7 +1999,15 @@
       "games": 9
     },
     {
-      "rank": 230,
+      "rank": 226,
+      "team_id": "ncaa:627345",
+      "team": "Washington St.",
+      "conference": "WCC",
+      "elo": 1445.104,
+      "games": 12
+    },
+    {
+      "rank": 227,
       "team_id": "ncaa:627382",
       "team": "Massachusetts",
       "conference": "MAC",
@@ -2039,7 +2015,15 @@
       "games": 10
     },
     {
-      "rank": 231,
+      "rank": 228,
+      "team_id": "ncaa:627267",
+      "team": "A&M-Corpus Christi",
+      "conference": "Southland",
+      "elo": 1444.8218,
+      "games": 9
+    },
+    {
+      "rank": 229,
       "team_id": "ncaa:627434",
       "team": "South Dakota St.",
       "conference": "Summit League",
@@ -2047,7 +2031,31 @@
       "games": 11
     },
     {
+      "rank": 230,
+      "team_id": "ncaa:627554",
+      "team": "Portland",
+      "conference": "WCC",
+      "elo": 1442.2925,
+      "games": 10
+    },
+    {
+      "rank": 231,
+      "team_id": "ncaa:627517",
+      "team": "Eastern Wash.",
+      "conference": "Big Sky",
+      "elo": 1441.502,
+      "games": 10
+    },
+    {
       "rank": 232,
+      "team_id": "ncaa:627334",
+      "team": "Navy",
+      "conference": "Patriot",
+      "elo": 1441.1,
+      "games": 11
+    },
+    {
+      "rank": 233,
       "team_id": "ncaa:627376",
       "team": "Marist",
       "conference": "MAAC",
@@ -2055,31 +2063,15 @@
       "games": 9
     },
     {
-      "rank": 233,
-      "team_id": "ncaa:627503",
-      "team": "N.C. A&T",
-      "conference": "CAA",
-      "elo": 1440.6344,
-      "games": 7
-    },
-    {
       "rank": 234,
-      "team_id": "ncaa:627273",
-      "team": "Alabama A&M",
-      "conference": "SWAC",
-      "elo": 1439.9403,
-      "games": 7
+      "team_id": "ncaa:627467",
+      "team": "Central Conn. St.",
+      "conference": "NEC",
+      "elo": 1439.3165,
+      "games": 9
     },
     {
       "rank": 235,
-      "team_id": "ncaa:627436",
-      "team": "Vermont",
-      "conference": "America East",
-      "elo": 1439.4274,
-      "games": 12
-    },
-    {
-      "rank": 236,
       "team_id": "ncaa:627354",
       "team": "Winthrop",
       "conference": "Big South",
@@ -2087,15 +2079,7 @@
       "games": 9
     },
     {
-      "rank": 237,
-      "team_id": "ncaa:627512",
-      "team": "East Carolina",
-      "conference": "AAC",
-      "elo": 1436.8739,
-      "games": 10
-    },
-    {
-      "rank": 238,
+      "rank": 236,
       "team_id": "ncaa:627243",
       "team": "La Salle",
       "conference": "Atlantic 10",
@@ -2103,15 +2087,7 @@
       "games": 11
     },
     {
-      "rank": 239,
-      "team_id": "ncaa:627560",
-      "team": "Radford",
-      "conference": "Big South",
-      "elo": 1436.2083,
-      "games": 9
-    },
-    {
-      "rank": 240,
+      "rank": 237,
       "team_id": "ncaa:627316",
       "team": "Chattanooga",
       "conference": "SoCon",
@@ -2119,7 +2095,15 @@
       "games": 8
     },
     {
-      "rank": 241,
+      "rank": 238,
+      "team_id": "ncaa:627253",
+      "team": "Elon",
+      "conference": "CAA",
+      "elo": 1433.172,
+      "games": 10
+    },
+    {
+      "rank": 239,
       "team_id": "ncaa:627534",
       "team": "NIU",
       "conference": "MAC",
@@ -2127,19 +2111,35 @@
       "games": 11
     },
     {
+      "rank": 240,
+      "team_id": "ncaa:627273",
+      "team": "Alabama A&M",
+      "conference": "SWAC",
+      "elo": 1432.2705,
+      "games": 8
+    },
+    {
+      "rank": 241,
+      "team_id": "ncaa:627503",
+      "team": "N.C. A&T",
+      "conference": "CAA",
+      "elo": 1429.1126,
+      "games": 8
+    },
+    {
       "rank": 242,
-      "team_id": "ncaa:627440",
-      "team": "Mercyhurst",
-      "conference": "NEC",
-      "elo": 1431.1436,
-      "games": 10
+      "team_id": "ncaa:627565",
+      "team": "Robert Morris",
+      "conference": "Horizon",
+      "elo": 1428.0672,
+      "games": 11
     },
     {
       "rank": 243,
-      "team_id": "ncaa:627334",
-      "team": "Navy",
-      "conference": "Patriot",
-      "elo": 1426.0625,
+      "team_id": "ncaa:627560",
+      "team": "Radford",
+      "conference": "Big South",
+      "elo": 1426.1558,
       "games": 10
     },
     {
@@ -2160,22 +2160,14 @@
     },
     {
       "rank": 246,
-      "team_id": "ncaa:627447",
-      "team": "Monmouth",
-      "conference": "CAA",
-      "elo": 1423.4423,
+      "team_id": "ncaa:627256",
+      "team": "Presbyterian",
+      "conference": "Big South",
+      "elo": 1422.3746,
       "games": 10
     },
     {
       "rank": 247,
-      "team_id": "ncaa:627268",
-      "team": "Lipscomb",
-      "conference": "ASUN",
-      "elo": 1423.4028,
-      "games": 10
-    },
-    {
-      "rank": 248,
       "team_id": "ncaa:627583",
       "team": "Tarleton St.",
       "conference": "WAC",
@@ -2183,7 +2175,7 @@
       "games": 8
     },
     {
-      "rank": 249,
+      "rank": 248,
       "team_id": "ncaa:627289",
       "team": "Bethune-Cookman",
       "conference": "SWAC",
@@ -2191,12 +2183,20 @@
       "games": 9
     },
     {
-      "rank": 250,
+      "rank": 249,
       "team_id": "ncaa:627287",
       "team": "Charleston So.",
       "conference": "Big South",
       "elo": 1420.2527,
       "games": 10
+    },
+    {
+      "rank": 250,
+      "team_id": "ncaa:627440",
+      "team": "Mercyhurst",
+      "conference": "NEC",
+      "elo": 1420.0226,
+      "games": 11
     },
     {
       "rank": 251,
@@ -2216,19 +2216,19 @@
     },
     {
       "rank": 253,
-      "team_id": "ncaa:627272",
-      "team": "Abilene Christian",
-      "conference": "WAC",
-      "elo": 1419.4588,
-      "games": 7
+      "team_id": "ncaa:627512",
+      "team": "East Carolina",
+      "conference": "AAC",
+      "elo": 1419.0899,
+      "games": 11
     },
     {
       "rank": 254,
-      "team_id": "ncaa:627517",
-      "team": "Eastern Wash.",
-      "conference": "Big Sky",
-      "elo": 1418.5018,
-      "games": 9
+      "team_id": "ncaa:627436",
+      "team": "Vermont",
+      "conference": "America East",
+      "elo": 1418.5764,
+      "games": 13
     },
     {
       "rank": 255,
@@ -2240,14 +2240,6 @@
     },
     {
       "rank": 256,
-      "team_id": "ncaa:627345",
-      "team": "Washington St.",
-      "conference": "WCC",
-      "elo": 1417.108,
-      "games": 11
-    },
-    {
-      "rank": 257,
       "team_id": "ncaa:627555",
       "team": "Prairie View",
       "conference": "SWAC",
@@ -2255,7 +2247,7 @@
       "games": 8
     },
     {
-      "rank": 258,
+      "rank": 257,
       "team_id": "ncaa:627399",
       "team": "Harvard",
       "conference": "Ivy League",
@@ -2263,7 +2255,7 @@
       "games": 9
     },
     {
-      "rank": 259,
+      "rank": 258,
       "team_id": "ncaa:627545",
       "team": "Oral Roberts",
       "conference": "Summit League",
@@ -2271,15 +2263,7 @@
       "games": 8
     },
     {
-      "rank": 260,
-      "team_id": "ncaa:627505",
-      "team": "North Dakota St.",
-      "conference": "Summit League",
-      "elo": 1416.2682,
-      "games": 12
-    },
-    {
-      "rank": 261,
+      "rank": 259,
       "team_id": "ncaa:627419",
       "team": "Morehead St.",
       "conference": "OVC",
@@ -2287,7 +2271,7 @@
       "games": 9
     },
     {
-      "rank": 262,
+      "rank": 260,
       "team_id": "ncaa:627444",
       "team": "Indiana St.",
       "conference": "MVC",
@@ -2295,7 +2279,7 @@
       "games": 9
     },
     {
-      "rank": 263,
+      "rank": 261,
       "team_id": "ncaa:627509",
       "team": "Detroit Mercy",
       "conference": "Horizon",
@@ -2303,7 +2287,7 @@
       "games": 9
     },
     {
-      "rank": 264,
+      "rank": 262,
       "team_id": "ncaa:627448",
       "team": "Montana",
       "conference": "Big Sky",
@@ -2311,12 +2295,28 @@
       "games": 8
     },
     {
-      "rank": 265,
+      "rank": 263,
+      "team_id": "ncaa:627269",
+      "team": "FGCU",
+      "conference": "ASUN",
+      "elo": 1410.7165,
+      "games": 10
+    },
+    {
+      "rank": 264,
       "team_id": "ncaa:627432",
       "team": "Saint Peter's",
       "conference": "MAAC",
       "elo": 1410.6007,
       "games": 9
+    },
+    {
+      "rank": 265,
+      "team_id": "ncaa:627248",
+      "team": "LIU",
+      "conference": "NEC",
+      "elo": 1409.3298,
+      "games": 12
     },
     {
       "rank": 266,
@@ -2328,30 +2328,14 @@
     },
     {
       "rank": 267,
-      "team_id": "ncaa:627565",
-      "team": "Robert Morris",
-      "conference": "Horizon",
-      "elo": 1406.4759,
-      "games": 10
+      "team_id": "ncaa:627272",
+      "team": "Abilene Christian",
+      "conference": "WAC",
+      "elo": 1405.4056,
+      "games": 8
     },
     {
       "rank": 268,
-      "team_id": "ncaa:627499",
-      "team": "LSU New Orleans",
-      "conference": "Southland",
-      "elo": 1405.8235,
-      "games": 8
-    },
-    {
-      "rank": 269,
-      "team_id": "ncaa:627677",
-      "team": "West Florida",
-      "conference": "ASUN",
-      "elo": 1405.6775,
-      "games": 8
-    },
-    {
-      "rank": 270,
       "team_id": "ncaa:627520",
       "team": "FDU",
       "conference": "NEC",
@@ -2359,7 +2343,15 @@
       "games": 9
     },
     {
-      "rank": 271,
+      "rank": 269,
+      "team_id": "ncaa:627268",
+      "team": "Lipscomb",
+      "conference": "ASUN",
+      "elo": 1404.6659,
+      "games": 11
+    },
+    {
+      "rank": 270,
       "team_id": "ncaa:627236",
       "team": "Jackson St.",
       "conference": "SWAC",
@@ -2367,7 +2359,23 @@
       "games": 9
     },
     {
+      "rank": 271,
+      "team_id": "ncaa:627531",
+      "team": "Northeastern",
+      "conference": "CAA",
+      "elo": 1403.8711,
+      "games": 12
+    },
+    {
       "rank": 272,
+      "team_id": "ncaa:627505",
+      "team": "North Dakota St.",
+      "conference": "Summit League",
+      "elo": 1403.5672,
+      "games": 13
+    },
+    {
+      "rank": 273,
       "team_id": "ncaa:627567",
       "team": "Sacred Heart",
       "conference": "MAAC",
@@ -2375,7 +2383,7 @@
       "games": 9
     },
     {
-      "rank": 273,
+      "rank": 274,
       "team_id": "ncaa:627295",
       "team": "Bradley",
       "conference": "MVC",
@@ -2383,7 +2391,15 @@
       "games": 9
     },
     {
-      "rank": 274,
+      "rank": 275,
+      "team_id": "ncaa:627447",
+      "team": "Monmouth",
+      "conference": "CAA",
+      "elo": 1401.8509,
+      "games": 11
+    },
+    {
+      "rank": 276,
       "team_id": "ncaa:627559",
       "team": "Quinnipiac",
       "conference": "MAAC",
@@ -2391,7 +2407,7 @@
       "games": 9
     },
     {
-      "rank": 275,
+      "rank": 277,
       "team_id": "ncaa:627347",
       "team": "Weber St.",
       "conference": "Big Sky",
@@ -2399,15 +2415,7 @@
       "games": 10
     },
     {
-      "rank": 276,
-      "team_id": "ncaa:627269",
-      "team": "FGCU",
-      "conference": "ASUN",
-      "elo": 1398.6165,
-      "games": 9
-    },
-    {
-      "rank": 277,
+      "rank": 278,
       "team_id": "ncaa:627286",
       "team": "Ball St.",
       "conference": "MAC",
@@ -2415,7 +2423,7 @@
       "games": 8
     },
     {
-      "rank": 278,
+      "rank": 279,
       "team_id": "ncaa:627490",
       "team": "Houston Christian",
       "conference": "Southland",
@@ -2423,23 +2431,7 @@
       "games": 8
     },
     {
-      "rank": 279,
-      "team_id": "ncaa:627284",
-      "team": "Little Rock",
-      "conference": "OVC",
-      "elo": 1395.7651,
-      "games": 7
-    },
-    {
       "rank": 280,
-      "team_id": "ncaa:627256",
-      "team": "Presbyterian",
-      "conference": "Big South",
-      "elo": 1394.5437,
-      "games": 9
-    },
-    {
-      "rank": 281,
       "team_id": "ncaa:627231",
       "team": "Lindenwood",
       "conference": "OVC",
@@ -2447,7 +2439,7 @@
       "games": 9
     },
     {
-      "rank": 282,
+      "rank": 281,
       "team_id": "ncaa:627458",
       "team": "Omaha",
       "conference": "Summit League",
@@ -2455,7 +2447,7 @@
       "games": 9
     },
     {
-      "rank": 283,
+      "rank": 282,
       "team_id": "ncaa:627306",
       "team": "Missouri St.",
       "conference": "C-USA",
@@ -2463,7 +2455,7 @@
       "games": 7
     },
     {
-      "rank": 284,
+      "rank": 283,
       "team_id": "ncaa:627394",
       "team": "Georgia St.",
       "conference": "Sun Belt",
@@ -2471,7 +2463,7 @@
       "games": 11
     },
     {
-      "rank": 285,
+      "rank": 284,
       "team_id": "ncaa:627429",
       "team": "Oakland",
       "conference": "Horizon",
@@ -2479,15 +2471,7 @@
       "games": 12
     },
     {
-      "rank": 286,
-      "team_id": "ncaa:627248",
-      "team": "LIU",
-      "conference": "NEC",
-      "elo": 1391.7275,
-      "games": 11
-    },
-    {
-      "rank": 287,
+      "rank": 285,
       "team_id": "ncaa:627229",
       "team": "Southeast Mo. St.",
       "conference": "OVC",
@@ -2495,7 +2479,15 @@
       "games": 9
     },
     {
-      "rank": 288,
+      "rank": 286,
+      "team_id": "ncaa:627677",
+      "team": "West Florida",
+      "conference": "ASUN",
+      "elo": 1390.6401,
+      "games": 9
+    },
+    {
+      "rank": 287,
       "team_id": "ncaa:627230",
       "team": "Southeastern La.",
       "conference": "Southland",
@@ -2503,12 +2495,20 @@
       "games": 12
     },
     {
-      "rank": 289,
+      "rank": 288,
       "team_id": "ncaa:627416",
       "team": "Long Beach St.",
       "conference": "Big West",
       "elo": 1390.4555,
       "games": 11
+    },
+    {
+      "rank": 289,
+      "team_id": "ncaa:627499",
+      "team": "LSU New Orleans",
+      "conference": "Southland",
+      "elo": 1390.3702,
+      "games": 9
     },
     {
       "rank": 290,
@@ -2536,6 +2536,14 @@
     },
     {
       "rank": 293,
+      "team_id": "ncaa:627424",
+      "team": "Grambling",
+      "conference": "SWAC",
+      "elo": 1384.7146,
+      "games": 9
+    },
+    {
+      "rank": 294,
       "team_id": "ncaa:627227",
       "team": "South Dakota",
       "conference": "Summit League",
@@ -2543,15 +2551,15 @@
       "games": 12
     },
     {
-      "rank": 294,
-      "team_id": "ncaa:627531",
-      "team": "Northeastern",
-      "conference": "CAA",
-      "elo": 1383.0201,
-      "games": 11
+      "rank": 295,
+      "team_id": "ncaa:627284",
+      "team": "Little Rock",
+      "conference": "OVC",
+      "elo": 1382.7005,
+      "games": 8
     },
     {
-      "rank": 295,
+      "rank": 296,
       "team_id": "ncaa:627452",
       "team": "UNC Asheville",
       "conference": "Big South",
@@ -2559,7 +2567,7 @@
       "games": 10
     },
     {
-      "rank": 296,
+      "rank": 297,
       "team_id": "ncaa:627455",
       "team": "UNC Greensboro",
       "conference": "SoCon",
@@ -2567,7 +2575,7 @@
       "games": 9
     },
     {
-      "rank": 297,
+      "rank": 298,
       "team_id": "ncaa:627245",
       "team": "Lamar University",
       "conference": "Southland",
@@ -2575,7 +2583,7 @@
       "games": 9
     },
     {
-      "rank": 298,
+      "rank": 299,
       "team_id": "ncaa:627375",
       "team": "Manhattan",
       "conference": "MAAC",
@@ -2583,7 +2591,7 @@
       "games": 11
     },
     {
-      "rank": 299,
+      "rank": 300,
       "team_id": "ncaa:627364",
       "team": "CSU Bakersfield",
       "conference": "Big West",
@@ -2591,7 +2599,7 @@
       "games": 8
     },
     {
-      "rank": 300,
+      "rank": 301,
       "team_id": "ncaa:627469",
       "team": "Central Mich.",
       "conference": "MAC",
@@ -2599,7 +2607,7 @@
       "games": 10
     },
     {
-      "rank": 301,
+      "rank": 302,
       "team_id": "ncaa:627537",
       "team": "Northwestern St.",
       "conference": "Southland",
@@ -2607,7 +2615,7 @@
       "games": 7
     },
     {
-      "rank": 302,
+      "rank": 303,
       "team_id": "ncaa:627259",
       "team": "IU Indy",
       "conference": "Horizon",
@@ -2615,7 +2623,7 @@
       "games": 11
     },
     {
-      "rank": 303,
+      "rank": 304,
       "team_id": "ncaa:627474",
       "team": "Cleveland St.",
       "conference": "Horizon",
@@ -2623,7 +2631,7 @@
       "games": 8
     },
     {
-      "rank": 304,
+      "rank": 305,
       "team_id": "ncaa:627368",
       "team": "Sacramento St.",
       "conference": "Big Sky",
@@ -2631,20 +2639,12 @@
       "games": 6
     },
     {
-      "rank": 305,
+      "rank": 306,
       "team_id": "ncaa:627398",
       "team": "Hampton",
       "conference": "CAA",
       "elo": 1369.7679,
       "games": 10
-    },
-    {
-      "rank": 306,
-      "team_id": "ncaa:627424",
-      "team": "Grambling",
-      "conference": "SWAC",
-      "elo": 1369.2613,
-      "games": 8
     },
     {
       "rank": 307,
@@ -2712,6 +2712,14 @@
     },
     {
       "rank": 315,
+      "team_id": "ncaa:627515",
+      "team": "Eastern Ky.",
+      "conference": "ASUN",
+      "elo": 1358.2607,
+      "games": 8
+    },
+    {
+      "rank": 316,
       "team_id": "ncaa:627407",
       "team": "Stonehill",
       "conference": "NEC",
@@ -2719,7 +2727,7 @@
       "games": 9
     },
     {
-      "rank": 316,
+      "rank": 317,
       "team_id": "ncaa:627360",
       "team": "Bucknell",
       "conference": "Patriot",
@@ -2727,20 +2735,12 @@
       "games": 12
     },
     {
-      "rank": 317,
+      "rank": 318,
       "team_id": "ncaa:627435",
       "team": "Stetson",
       "conference": "ASUN",
       "elo": 1357.7907,
       "games": 7
-    },
-    {
-      "rank": 318,
-      "team_id": "ncaa:627497",
-      "team": "NJIT",
-      "conference": "America East",
-      "elo": 1353.7557,
-      "games": 13
     },
     {
       "rank": 319,
@@ -2816,6 +2816,14 @@
     },
     {
       "rank": 328,
+      "team_id": "ncaa:627371",
+      "team": "Loyola Maryland",
+      "conference": "Patriot",
+      "elo": 1348.6114,
+      "games": 9
+    },
+    {
+      "rank": 329,
       "team_id": "ncaa:627298",
       "team": "Bryant",
       "conference": "America East",
@@ -2823,7 +2831,7 @@
       "games": 11
     },
     {
-      "rank": 329,
+      "rank": 330,
       "team_id": "ncaa:627492",
       "team": "Idaho St.",
       "conference": "Big Sky",
@@ -2831,7 +2839,7 @@
       "games": 9
     },
     {
-      "rank": 330,
+      "rank": 331,
       "team_id": "ncaa:627225",
       "team": "South Carolina St.",
       "conference": "MEAC",
@@ -2839,7 +2847,7 @@
       "games": 10
     },
     {
-      "rank": 331,
+      "rank": 332,
       "team_id": "ncaa:627333",
       "team": "Army West Point",
       "conference": "Patriot",
@@ -2847,7 +2855,7 @@
       "games": 11
     },
     {
-      "rank": 332,
+      "rank": 333,
       "team_id": "ncaa:627470",
       "team": "Chicago St.",
       "conference": "NEC",
@@ -2855,7 +2863,7 @@
       "games": 13
     },
     {
-      "rank": 333,
+      "rank": 334,
       "team_id": "ncaa:627341",
       "team": "VMI",
       "conference": "SoCon",
@@ -2863,7 +2871,7 @@
       "games": 9
     },
     {
-      "rank": 334,
+      "rank": 335,
       "team_id": "ncaa:627271",
       "team": "North Ala.",
       "conference": "ASUN",
@@ -2871,20 +2879,12 @@
       "games": 7
     },
     {
-      "rank": 335,
-      "team_id": "ncaa:627515",
-      "team": "Eastern Ky.",
-      "conference": "ASUN",
-      "elo": 1339.5238,
-      "games": 7
-    },
-    {
       "rank": 336,
-      "team_id": "ncaa:627274",
-      "team": "Alabama St.",
-      "conference": "SWAC",
-      "elo": 1339.3309,
-      "games": 7
+      "team_id": "ncaa:627497",
+      "team": "NJIT",
+      "conference": "America East",
+      "elo": 1340.4702,
+      "games": 14
     },
     {
       "rank": 337,
@@ -2896,14 +2896,6 @@
     },
     {
       "rank": 338,
-      "team_id": "ncaa:627441",
-      "team": "West Ga.",
-      "conference": "ASUN",
-      "elo": 1335.3658,
-      "games": 7
-    },
-    {
-      "rank": 339,
       "team_id": "ncaa:627442",
       "team": "Le Moyne",
       "conference": "NEC",
@@ -2911,7 +2903,23 @@
       "games": 10
     },
     {
+      "rank": 339,
+      "team_id": "ncaa:627274",
+      "team": "Alabama St.",
+      "conference": "SWAC",
+      "elo": 1332.9697,
+      "games": 8
+    },
+    {
       "rank": 340,
+      "team_id": "ncaa:627441",
+      "team": "West Ga.",
+      "conference": "ASUN",
+      "elo": 1331.8366,
+      "games": 8
+    },
+    {
+      "rank": 341,
       "team_id": "ncaa:627486",
       "team": "Delaware St.",
       "conference": "MEAC",
@@ -2919,7 +2927,7 @@
       "games": 10
     },
     {
-      "rank": 341,
+      "rank": 342,
       "team_id": "ncaa:627305",
       "team": "Southern Utah",
       "conference": "WAC",
@@ -2927,7 +2935,7 @@
       "games": 9
     },
     {
-      "rank": 342,
+      "rank": 343,
       "team_id": "ncaa:627357",
       "team": "Milwaukee",
       "conference": "Horizon",
@@ -2935,7 +2943,7 @@
       "games": 11
     },
     {
-      "rank": 343,
+      "rank": 344,
       "team_id": "ncaa:627496",
       "team": "New Hampshire",
       "conference": "America East",
@@ -2943,7 +2951,7 @@
       "games": 12
     },
     {
-      "rank": 344,
+      "rank": 345,
       "team_id": "ncaa:627326",
       "team": "UTSA",
       "conference": "AAC",
@@ -2951,20 +2959,12 @@
       "games": 11
     },
     {
-      "rank": 345,
+      "rank": 346,
       "team_id": "ncaa:627479",
       "team": "Coppin St.",
       "conference": "MEAC",
-      "elo": 1322.338,
-      "games": 10
-    },
-    {
-      "rank": 346,
-      "team_id": "ncaa:627371",
-      "team": "Loyola Maryland",
-      "conference": "Patriot",
-      "elo": 1320.4499,
-      "games": 8
+      "elo": 1318.5075,
+      "games": 11
     },
     {
       "rank": 347,
@@ -2984,22 +2984,6 @@
     },
     {
       "rank": 349,
-      "team_id": "ncaa:627276",
-      "team": "UAlbany",
-      "conference": "America East",
-      "elo": 1305.6123,
-      "games": 11
-    },
-    {
-      "rank": 350,
-      "team_id": "ncaa:627521",
-      "team": "Florida A&M",
-      "conference": "SWAC",
-      "elo": 1305.3647,
-      "games": 9
-    },
-    {
-      "rank": 351,
       "team_id": "ncaa:627466",
       "team": "Canisius",
       "conference": "MAAC",
@@ -3007,11 +2991,27 @@
       "games": 11
     },
     {
-      "rank": 352,
+      "rank": 350,
       "team_id": "ncaa:627374",
       "team": "Maine",
       "conference": "America East",
       "elo": 1302.2505,
+      "games": 12
+    },
+    {
+      "rank": 351,
+      "team_id": "ncaa:627521",
+      "team": "Florida A&M",
+      "conference": "SWAC",
+      "elo": 1299.371,
+      "games": 10
+    },
+    {
+      "rank": 352,
+      "team_id": "ncaa:627276",
+      "team": "UAlbany",
+      "conference": "America East",
+      "elo": 1298.9477,
       "games": 12
     },
     {
@@ -3059,19 +3059,11 @@
       "team_id": "ncaa:627504",
       "team": "N.C. Central",
       "conference": "MEAC",
-      "elo": 1265.9572,
-      "games": 9
-    },
-    {
-      "rank": 359,
-      "team_id": "ncaa:627277",
-      "team": "Alcorn",
-      "conference": "SWAC",
-      "elo": 1264.774,
+      "elo": 1263.229,
       "games": 10
     },
     {
-      "rank": 360,
+      "rank": 359,
       "team_id": "ncaa:627564",
       "team": "Rider",
       "conference": "MAAC",
@@ -3079,12 +3071,20 @@
       "games": 12
     },
     {
-      "rank": 361,
+      "rank": 360,
       "team_id": "ncaa:627489",
       "team": "Holy Cross",
       "conference": "Patriot",
       "elo": 1256.0114,
       "games": 10
+    },
+    {
+      "rank": 361,
+      "team_id": "ncaa:627277",
+      "team": "Alcorn",
+      "conference": "SWAC",
+      "elo": 1252.674,
+      "games": 11
     },
     {
       "rank": 362,
@@ -3096,14 +3096,6 @@
     },
     {
       "rank": 363,
-      "team_id": "ncaa:627381",
-      "team": "UMES",
-      "conference": "MEAC",
-      "elo": 1223.8183,
-      "games": 11
-    },
-    {
-      "rank": 364,
       "team_id": "ncaa:627392",
       "team": "Mississippi Val.",
       "conference": "SWAC",
@@ -3111,12 +3103,20 @@
       "games": 9
     },
     {
+      "rank": 364,
+      "team_id": "ncaa:627381",
+      "team": "UMES",
+      "conference": "MEAC",
+      "elo": 1215.6815,
+      "games": 12
+    },
+    {
       "rank": 365,
       "team_id": "ncaa:627350",
       "team": "Western Ill.",
       "conference": "OVC",
-      "elo": 1218.7283,
-      "games": 11
+      "elo": 1214.5169,
+      "games": 12
     }
   ],
   "events": [
@@ -28153,6 +28153,510 @@
       "home_change": 18.675759
     },
     {
+      "id": "6643093",
+      "date": "2026-12-12",
+      "home": "ncaa:627563",
+      "away": "ncaa:627253",
+      "home_score": 87,
+      "away_score": 68,
+      "home_elo_before": 1506.341726,
+      "away_elo_before": 1450.476823,
+      "home_win_probability": 0.57971029,
+      "home_elo_after": 1523.646565,
+      "away_elo_after": 1433.171984,
+      "home_change": 17.304839
+    },
+    {
+      "id": "6643381",
+      "date": "2026-12-12",
+      "home": "ncaa:627292",
+      "away": "ncaa:627529",
+      "home_score": 74,
+      "away_score": 77,
+      "home_elo_before": 1620.135947,
+      "away_elo_before": 1594.33266,
+      "home_win_probability": 0.53706579,
+      "home_elo_after": 1602.978203,
+      "away_elo_after": 1611.490404,
+      "home_change": -17.157744
+    },
+    {
+      "id": "6644514",
+      "date": "2026-12-12",
+      "home": "ncaa:627402",
+      "away": "ncaa:627523",
+      "home_score": 92,
+      "away_score": 73,
+      "home_elo_before": 1634.106986,
+      "away_elo_before": 1492.067471,
+      "home_win_probability": 0.69373625,
+      "home_elo_after": 1646.716966,
+      "away_elo_after": 1479.457491,
+      "home_change": 12.60998
+    },
+    {
+      "id": "6644611",
+      "date": "2026-12-12",
+      "home": "ncaa:627237",
+      "away": "ncaa:627513",
+      "home_score": 75,
+      "away_score": 72,
+      "home_elo_before": 1473.549718,
+      "away_elo_before": 1528.257324,
+      "home_win_probability": 0.42191372,
+      "home_elo_after": 1492.017952,
+      "away_elo_after": 1509.78909,
+      "home_change": 18.468233
+    },
+    {
+      "id": "6644666",
+      "date": "2026-12-12",
+      "home": "ncaa:627377",
+      "away": "ncaa:627391",
+      "home_score": 73,
+      "away_score": 59,
+      "home_elo_before": 1666.417778,
+      "away_elo_before": 1592.031682,
+      "home_win_probability": 0.60544395,
+      "home_elo_after": 1682.012371,
+      "away_elo_after": 1576.437089,
+      "home_change": 15.594593
+    },
+    {
+      "id": "6644929",
+      "date": "2026-12-12",
+      "home": "ncaa:627584",
+      "away": "ncaa:627282",
+      "home_score": 96,
+      "away_score": 84,
+      "home_elo_before": 1470.840364,
+      "away_elo_before": 1597.757291,
+      "home_win_probability": 0.32506471,
+      "home_elo_after": 1496.963095,
+      "away_elo_after": 1571.63456,
+      "home_change": 26.122731
+    },
+    {
+      "id": "6645703",
+      "date": "2026-12-12",
+      "home": "ncaa:627388",
+      "away": "ncaa:627538",
+      "home_score": 90,
+      "away_score": 74,
+      "home_elo_before": 1766.944046,
+      "away_elo_before": 1547.900951,
+      "home_win_probability": 0.77918331,
+      "home_elo_after": 1775.830135,
+      "away_elo_after": 1539.014862,
+      "home_change": 8.886089
+    },
+    {
+      "id": "6646699",
+      "date": "2026-12-12",
+      "home": "ncaa:627527",
+      "away": "ncaa:627503",
+      "home_score": 91,
+      "away_score": 76,
+      "home_elo_before": 1597.184327,
+      "away_elo_before": 1440.634449,
+      "home_win_probability": 0.71119061,
+      "home_elo_after": 1608.706199,
+      "away_elo_after": 1429.112576,
+      "home_change": 11.521873
+    },
+    {
+      "id": "6648508",
+      "date": "2026-12-12",
+      "home": "ncaa:627312",
+      "away": "ncaa:627440",
+      "home_score": 91,
+      "away_score": 51,
+      "home_elo_before": 1626.13293,
+      "away_elo_before": 1431.143598,
+      "home_win_probability": 0.75444266,
+      "home_elo_after": 1637.253914,
+      "away_elo_after": 1420.022614,
+      "home_change": 11.120984
+    },
+    {
+      "id": "6648658",
+      "date": "2026-12-12",
+      "home": "ncaa:627338",
+      "away": "ncaa:627441",
+      "home_score": 109,
+      "away_score": 59,
+      "home_elo_before": 1769.724065,
+      "away_elo_before": 1335.365832,
+      "home_win_probability": 0.92416754,
+      "home_elo_after": 1773.253302,
+      "away_elo_after": 1331.836595,
+      "home_change": 3.529237
+    },
+    {
+      "id": "6648909",
+      "date": "2026-12-12",
+      "home": "ncaa:627248",
+      "away": "ncaa:627556",
+      "home_score": 84,
+      "away_score": 83,
+      "home_elo_before": 1391.727469,
+      "away_elo_before": 1483.622575,
+      "home_win_probability": 0.37075231,
+      "home_elo_after": 1409.32979,
+      "away_elo_after": 1466.020255,
+      "home_change": 17.602321
+    },
+    {
+      "id": "6649199",
+      "date": "2026-12-12",
+      "home": "ncaa:627331",
+      "away": "ncaa:627521",
+      "home_score": 85,
+      "away_score": 64,
+      "home_elo_before": 1615.484071,
+      "away_elo_before": 1305.36468,
+      "home_win_probability": 0.85633663,
+      "home_elo_after": 1621.477703,
+      "away_elo_after": 1299.371047,
+      "home_change": 5.993633
+    },
+    {
+      "id": "6649542",
+      "date": "2026-12-12",
+      "home": "ncaa:627459",
+      "away": "ncaa:627345",
+      "home_score": 66,
+      "away_score": 72,
+      "home_elo_before": 1653.997399,
+      "away_elo_before": 1417.108031,
+      "home_win_probability": 0.79635144,
+      "home_elo_after": 1626.00143,
+      "away_elo_after": 1445.104,
+      "home_change": -27.995969
+    },
+    {
+      "id": "6649812",
+      "date": "2026-12-12",
+      "home": "ncaa:627477",
+      "away": "ncaa:627404",
+      "home_score": 70,
+      "away_score": 72,
+      "home_elo_before": 1587.828827,
+      "away_elo_before": 1545.121818,
+      "home_win_probability": 0.56115264,
+      "home_elo_after": 1570.827024,
+      "away_elo_after": 1562.123621,
+      "home_change": -17.001803
+    },
+    {
+      "id": "6651015",
+      "date": "2026-12-12",
+      "home": "ncaa:627276",
+      "away": "ncaa:627223",
+      "home_score": 72,
+      "away_score": 104,
+      "home_elo_before": 1305.612295,
+      "away_elo_before": 1605.156272,
+      "home_win_probability": 0.15131636,
+      "home_elo_after": 1298.947659,
+      "away_elo_after": 1611.820908,
+      "home_change": -6.664636
+    },
+    {
+      "id": "6651401",
+      "date": "2026-12-12",
+      "home": "ncaa:627291",
+      "away": "ncaa:627267",
+      "home_score": 94,
+      "away_score": 62,
+      "home_elo_before": 1620.755306,
+      "away_elo_before": 1457.179454,
+      "home_win_probability": 0.71942643,
+      "home_elo_after": 1633.112996,
+      "away_elo_after": 1444.821764,
+      "home_change": 12.35769
+    },
+    {
+      "id": "6652039",
+      "date": "2026-12-12",
+      "home": "ncaa:627528",
+      "away": "ncaa:627544",
+      "home_score": 79,
+      "away_score": 70,
+      "home_elo_before": 1662.742534,
+      "away_elo_before": 1518.178419,
+      "home_win_probability": 0.69681525,
+      "home_elo_after": 1674.021006,
+      "away_elo_after": 1506.899946,
+      "home_change": 11.278473
+    },
+    {
+      "id": "6652139",
+      "date": "2026-12-12",
+      "home": "ncaa:627387",
+      "away": "ncaa:627579",
+      "home_score": 83,
+      "away_score": 55,
+      "home_elo_before": 1782.884101,
+      "away_elo_before": 1512.931398,
+      "home_win_probability": 0.82548677,
+      "home_elo_after": 1790.441162,
+      "away_elo_after": 1505.374338,
+      "home_change": 7.55706
+    },
+    {
+      "id": "6653251",
+      "date": "2026-12-12",
+      "home": "ncaa:627339",
+      "away": "ncaa:627356",
+      "home_score": 60,
+      "away_score": 52,
+      "home_elo_before": 1717.729219,
+      "away_elo_before": 1623.162088,
+      "home_win_probability": 0.63282891,
+      "home_elo_after": 1731.166213,
+      "away_elo_after": 1609.725095,
+      "home_change": 13.436994
+    },
+    {
+      "id": "6655071",
+      "date": "2026-12-12",
+      "home": "ncaa:627284",
+      "away": "ncaa:627300",
+      "home_score": 93,
+      "away_score": 99,
+      "home_elo_before": 1395.765127,
+      "away_elo_before": 1487.010186,
+      "home_win_probability": 0.37162571,
+      "home_elo_after": 1382.700515,
+      "away_elo_after": 1500.074797,
+      "home_change": -13.064611
+    },
+    {
+      "id": "6655266",
+      "date": "2026-12-12",
+      "home": "ncaa:627566",
+      "away": "ncaa:627586",
+      "home_score": 64,
+      "away_score": 67,
+      "home_elo_before": 1624.991352,
+      "away_elo_before": 1693.380379,
+      "home_win_probability": 0.402832,
+      "home_elo_after": 1612.122001,
+      "away_elo_after": 1706.24973,
+      "home_change": -12.869351
+    },
+    {
+      "id": "6655571",
+      "date": "2026-12-12",
+      "home": "ncaa:627256",
+      "away": "ncaa:627433",
+      "home_score": 73,
+      "away_score": 57,
+      "home_elo_before": 1394.543723,
+      "away_elo_before": 1534.8316,
+      "home_win_probability": 0.30841028,
+      "home_elo_after": 1422.374625,
+      "away_elo_after": 1507.000697,
+      "home_change": 27.830902
+    },
+    {
+      "id": "6612160",
+      "date": "2026-12-13",
+      "home": "ncaa:627371",
+      "away": "ncaa:627467",
+      "home_score": 69,
+      "away_score": 53,
+      "home_elo_before": 1320.449928,
+      "away_elo_before": 1467.477899,
+      "home_win_probability": 0.30019677,
+      "home_elo_after": 1348.611357,
+      "away_elo_after": 1439.31647,
+      "home_change": 28.16143
+    },
+    {
+      "id": "6619690",
+      "date": "2026-12-13",
+      "home": "ncaa:627677",
+      "away": "ncaa:627334",
+      "home_score": 73,
+      "away_score": 76,
+      "home_elo_before": 1405.677545,
+      "away_elo_before": 1426.062517,
+      "home_win_probability": 0.47069728,
+      "home_elo_after": 1390.640089,
+      "away_elo_after": 1441.099973,
+      "home_change": -15.037456
+    },
+    {
+      "id": "6624250",
+      "date": "2026-12-13",
+      "home": "ncaa:627343",
+      "away": "ncaa:627349",
+      "home_score": 92,
+      "away_score": 54,
+      "home_elo_before": 1822.299915,
+      "away_elo_before": 1460.306307,
+      "home_win_probability": 0.88931889,
+      "home_elo_after": 1827.280792,
+      "away_elo_after": 1455.32543,
+      "home_change": 4.980877
+    },
+    {
+      "id": "6628084",
+      "date": "2026-12-13",
+      "home": "ncaa:627336",
+      "away": "ncaa:627272",
+      "home_score": 100,
+      "away_score": 96,
+      "home_elo_before": 1473.42643,
+      "away_elo_before": 1419.458784,
+      "home_win_probability": 0.57704702,
+      "home_elo_after": 1487.479636,
+      "away_elo_after": 1405.405577,
+      "home_change": 14.053207
+    },
+    {
+      "id": "6631964",
+      "date": "2026-12-13",
+      "home": "ncaa:627565",
+      "away": "ncaa:627447",
+      "home_score": 76,
+      "away_score": 57,
+      "home_elo_before": 1406.475926,
+      "away_elo_before": 1423.442258,
+      "home_win_probability": 0.47560288,
+      "home_elo_after": 1428.067242,
+      "away_elo_after": 1401.850943,
+      "home_change": 21.591315
+    },
+    {
+      "id": "6634077",
+      "date": "2026-12-13",
+      "home": "ncaa:627396",
+      "away": "ncaa:627273",
+      "home_score": 92,
+      "away_score": 56,
+      "home_elo_before": 1713.450062,
+      "away_elo_before": 1439.940305,
+      "home_win_probability": 0.82841688,
+      "home_elo_after": 1721.119872,
+      "away_elo_after": 1432.270495,
+      "home_change": 7.66981
+    },
+    {
+      "id": "6635627",
+      "date": "2026-12-13",
+      "home": "ncaa:627497",
+      "away": "ncaa:627510",
+      "home_score": 50,
+      "away_score": 62,
+      "home_elo_before": 1353.7557,
+      "away_elo_before": 1466.464189,
+      "home_win_probability": 0.34325951,
+      "home_elo_after": 1340.470166,
+      "away_elo_after": 1479.749722,
+      "home_change": -13.285534
+    },
+    {
+      "id": "6635815",
+      "date": "2026-12-13",
+      "home": "ncaa:627269",
+      "away": "ncaa:627277",
+      "home_score": 87,
+      "away_score": 76,
+      "home_elo_before": 1398.616508,
+      "away_elo_before": 1264.773965,
+      "home_win_probability": 0.68362031,
+      "home_elo_after": 1410.71651,
+      "away_elo_after": 1252.673963,
+      "home_change": 12.100002
+    },
+    {
+      "id": "6637190",
+      "date": "2026-12-13",
+      "home": "ncaa:627348",
+      "away": "ncaa:627479",
+      "home_score": 89,
+      "away_score": 47,
+      "home_elo_before": 1737.223043,
+      "away_elo_before": 1322.337972,
+      "home_win_probability": 0.91592848,
+      "home_elo_after": 1741.053492,
+      "away_elo_after": 1318.507524,
+      "home_change": 3.830448
+    },
+    {
+      "id": "6637297",
+      "date": "2026-12-13",
+      "home": "ncaa:627494",
+      "away": "ncaa:627505",
+      "home_score": 94,
+      "away_score": 73,
+      "home_elo_before": 1559.804997,
+      "away_elo_before": 1416.268233,
+      "home_win_probability": 0.6955644,
+      "home_elo_after": 1572.506044,
+      "away_elo_after": 1403.567186,
+      "home_change": 12.701047
+    },
+    {
+      "id": "6637723",
+      "date": "2026-12-13",
+      "home": "ncaa:627322",
+      "away": "ncaa:627299",
+      "home_score": 63,
+      "away_score": 69,
+      "home_elo_before": 1831.206093,
+      "away_elo_before": 1713.910146,
+      "home_win_probability": 0.66266873,
+      "home_elo_after": 1807.909779,
+      "away_elo_after": 1737.20646,
+      "home_change": -23.296314
+    },
+    {
+      "id": "6638122",
+      "date": "2026-12-13",
+      "home": "ncaa:627491",
+      "away": "ncaa:627249",
+      "home_score": 63,
+      "away_score": 76,
+      "home_elo_before": 1892.844377,
+      "away_elo_before": 1664.224062,
+      "home_win_probability": 0.78852283,
+      "home_elo_after": 1861.990354,
+      "away_elo_after": 1695.078085,
+      "home_change": -30.854023
+    },
+    {
+      "id": "6638602",
+      "date": "2026-12-13",
+      "home": "ncaa:627235",
+      "away": "ncaa:627350",
+      "home_score": 76,
+      "away_score": 49,
+      "home_elo_before": 1604.894899,
+      "away_elo_before": 1218.728319,
+      "home_win_probability": 0.90229189,
+      "home_elo_after": 1609.106361,
+      "away_elo_after": 1214.516857,
+      "home_change": 4.211462
+    },
+    {
+      "id": "6639211",
+      "date": "2026-12-13",
+      "home": "ncaa:627424",
+      "away": "ncaa:627499",
+      "home_score": 81,
+      "away_score": 80,
+      "home_elo_before": 1369.261309,
+      "away_elo_before": 1405.823482,
+      "home_win_probability": 0.44757618,
+      "home_elo_after": 1384.71459,
+      "away_elo_after": 1390.370202,
+      "home_change": 15.453281
+    },
+    {
       "id": "6639366",
       "date": "2026-12-13",
       "home": "ncaa:627400",
@@ -28165,6 +28669,188 @@
       "home_elo_after": 1577.001985,
       "away_elo_after": 1390.595754,
       "home_change": 12.103671
+    },
+    {
+      "id": "6641927",
+      "date": "2026-12-13",
+      "home": "ncaa:627342",
+      "away": "ncaa:627560",
+      "home_score": 86,
+      "away_score": 48,
+      "home_elo_before": 1652.676235,
+      "away_elo_before": 1436.208264,
+      "home_win_probability": 0.77662225,
+      "home_elo_after": 1662.728692,
+      "away_elo_after": 1426.155807,
+      "home_change": 10.052457
+    },
+    {
+      "id": "6642769",
+      "date": "2026-12-13",
+      "home": "ncaa:627436",
+      "away": "ncaa:627531",
+      "home_score": 69,
+      "away_score": 76,
+      "home_elo_before": 1439.427353,
+      "away_elo_before": 1383.020111,
+      "home_win_probability": 0.58047076,
+      "home_elo_after": 1418.576386,
+      "away_elo_after": 1403.871078,
+      "home_change": -20.850967
+    },
+    {
+      "id": "6644037",
+      "date": "2026-12-13",
+      "home": "ncaa:627415",
+      "away": "ncaa:627274",
+      "home_score": 88,
+      "away_score": 44,
+      "home_elo_before": 1656.380777,
+      "away_elo_before": 1339.330937,
+      "home_win_probability": 0.86117524,
+      "home_elo_after": 1662.742061,
+      "away_elo_after": 1332.969652,
+      "home_change": 6.361284
+    },
+    {
+      "id": "6645948",
+      "date": "2026-12-13",
+      "home": "ncaa:627372",
+      "away": "ncaa:627417",
+      "home_score": 56,
+      "away_score": 75,
+      "home_elo_before": 1469.432445,
+      "away_elo_before": 1608.445197,
+      "home_win_probability": 0.30997809,
+      "home_elo_after": 1456.669532,
+      "away_elo_after": 1621.20811,
+      "home_change": -12.762913
+    },
+    {
+      "id": "6646268",
+      "date": "2026-12-13",
+      "home": "ncaa:627554",
+      "away": "ncaa:627517",
+      "home_score": 72,
+      "away_score": 89,
+      "home_elo_before": 1465.292718,
+      "away_elo_before": 1418.501785,
+      "home_win_probability": 0.56693339,
+      "home_elo_after": 1442.292459,
+      "away_elo_after": 1441.502044,
+      "home_change": -23.000259
+    },
+    {
+      "id": "6647725",
+      "date": "2026-12-13",
+      "home": "ncaa:627279",
+      "away": "ncaa:627512",
+      "home_score": 89,
+      "away_score": 62,
+      "home_elo_before": 1498.238454,
+      "away_elo_before": 1436.873874,
+      "home_win_probability": 0.58740376,
+      "home_elo_after": 1516.022377,
+      "away_elo_after": 1419.08995,
+      "home_change": 17.783924
+    },
+    {
+      "id": "6647787",
+      "date": "2026-12-13",
+      "home": "ncaa:627515",
+      "away": "ncaa:627268",
+      "home_score": 105,
+      "away_score": 103,
+      "home_elo_before": 1339.523784,
+      "away_elo_before": 1423.402788,
+      "home_win_probability": 0.38158022,
+      "home_elo_after": 1358.260667,
+      "away_elo_after": 1404.665906,
+      "home_change": 18.736883
+    },
+    {
+      "id": "6648180",
+      "date": "2026-12-13",
+      "home": "ncaa:627283",
+      "away": "ncaa:627323",
+      "home_score": 101,
+      "away_score": 71,
+      "home_elo_before": 1730.808298,
+      "away_elo_before": 1490.709609,
+      "home_win_probability": 0.79933113,
+      "home_elo_after": 1739.574713,
+      "away_elo_after": 1481.943194,
+      "home_change": 8.766415
+    },
+    {
+      "id": "6648362",
+      "date": "2026-12-13",
+      "home": "ncaa:627346",
+      "away": "ncaa:627463",
+      "home_score": 78,
+      "away_score": 91,
+      "home_elo_before": 1568.137157,
+      "away_elo_before": 1715.046292,
+      "home_win_probability": 0.3003405,
+      "home_elo_after": 1556.385167,
+      "away_elo_after": 1726.798282,
+      "home_change": -11.75199
+    },
+    {
+      "id": "6651161",
+      "date": "2026-12-13",
+      "home": "ncaa:627381",
+      "away": "ncaa:627278",
+      "home_score": 42,
+      "away_score": 75,
+      "home_elo_before": 1223.818291,
+      "away_elo_before": 1482.538074,
+      "home_win_probability": 0.1840252,
+      "home_elo_after": 1215.681521,
+      "away_elo_after": 1490.674844,
+      "home_change": -8.13677
+    },
+    {
+      "id": "6653882",
+      "date": "2026-12-13",
+      "home": "ncaa:627408",
+      "away": "ncaa:627504",
+      "home_score": 93,
+      "away_score": 42,
+      "home_elo_before": 1748.685071,
+      "away_elo_before": 1265.957183,
+      "home_win_probability": 0.94151969,
+      "home_elo_after": 1751.41325,
+      "away_elo_after": 1263.229004,
+      "home_change": 2.728179
+    },
+    {
+      "id": "6654134",
+      "date": "2026-12-13",
+      "home": "ncaa:627585",
+      "away": "ncaa:627451",
+      "home_score": 83,
+      "away_score": 65,
+      "home_elo_before": 1658.727141,
+      "away_elo_before": 1654.541379,
+      "home_win_probability": 0.5060235,
+      "home_elo_after": 1678.920677,
+      "away_elo_after": 1634.347844,
+      "home_change": 20.193536
+    },
+    {
+      "id": "6654404",
+      "date": "2026-12-13",
+      "home": "ncaa:627507",
+      "away": "ncaa:627307",
+      "home_score": 73,
+      "away_score": 83,
+      "home_elo_before": 1570.748559,
+      "away_elo_before": 1754.010611,
+      "home_win_probability": 0.25827739,
+      "home_elo_after": 1560.999522,
+      "away_elo_after": 1763.759649,
+      "home_change": -9.749037
     }
   ],
   "preseason_seed": "data/ncaam-2026-27-preseason-player-quality-live.json",
