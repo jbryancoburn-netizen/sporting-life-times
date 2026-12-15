@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-15T04:26:12+00:00",
-  "archived_predictions": 1274,
-  "pending_finals": 101,
+  "updated_at_utc": "2026-12-15T08:31:09+00:00",
+  "archived_predictions": 1304,
+  "pending_finals": 129,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -29,11 +29,11 @@
     "espn:401917571"
   ],
   "summary": {
-    "games": 1152,
-    "correct_winners": 815,
-    "winner_accuracy": 0.70747,
-    "margin_mae": 11.9214,
-    "brier": 0.193406
+    "games": 1154,
+    "correct_winners": 817,
+    "winner_accuracy": 0.70797,
+    "margin_mae": 11.9146,
+    "brier": 0.193132
   },
   "by_date": {
     "2026-11-06": {
@@ -254,11 +254,11 @@
       "brier": 0.119424
     },
     "2026-12-14": {
-      "games": 9,
-      "correct_winners": 5,
-      "winner_accuracy": 0.55556,
-      "margin_mae": 12.8889,
-      "brier": 0.228079
+      "games": 11,
+      "correct_winners": 7,
+      "winner_accuracy": 0.63636,
+      "margin_mae": 12.0,
+      "brier": 0.192967
     }
   },
   "coverage_by_date": {
@@ -521,8 +521,8 @@
       "coverage": 0.964286
     },
     "2026-12-14": {
-      "verified_finals": 9,
-      "scored": 9,
+      "verified_finals": 11,
+      "scored": 11,
       "missing": 0,
       "coverage": 1.0
     }
@@ -21154,6 +21154,42 @@
       "ratings_as_of": "2026-12-10",
       "venue_verification": "verified_home",
       "venue_arena": "Curb Event Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-14",
+      "id": "espn:401921730",
+      "home_id": "ncaa:609479",
+      "away_id": "ncaa:609790",
+      "predicted_home_margin": 18.0,
+      "actual_home_margin": 12,
+      "absolute_margin_error": 6.0,
+      "predicted_home_win_probability": 0.862551,
+      "winner_correct": true,
+      "brier": 0.01889223,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-11T10:08:35.403028+00:00",
+      "ratings_as_of": "2026-12-10",
+      "venue_verification": "verified_home",
+      "venue_arena": "Maples Pavilion",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-14",
+      "id": "espn:401921737",
+      "home_id": "ncaa:609813",
+      "away_id": "ncaa:609622",
+      "predicted_home_margin": 12.0,
+      "actual_home_margin": 2,
+      "absolute_margin_error": 10.0,
+      "predicted_home_win_probability": 0.774097,
+      "winner_correct": true,
+      "brier": 0.05103217,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-11T10:08:35.403028+00:00",
+      "ratings_as_of": "2026-12-10",
+      "venue_verification": "verified_home",
+      "venue_arena": "Gill Coliseum",
       "home_court_elo_applied": 100
     },
     {
