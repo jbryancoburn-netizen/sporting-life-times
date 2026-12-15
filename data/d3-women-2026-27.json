@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-15T15:49:01.102Z",
+  "as_of": "2026-12-15T20:59:06.402Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,8 +16,8 @@
     "confirmed_d3_teams": 415,
     "published_games": 2624,
     "valid_fixtures": 2624,
-    "eligible_finals": 1657,
-    "reviewed_external_finals": 6,
+    "eligible_finals": 1659,
+    "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
     "duplicate_scorecards_collapsed": 646,
@@ -4253,10 +4253,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1415.2,
+      "elo": 1405.9,
       "w": 0,
-      "l": 8,
-      "games_rated": 8,
+      "l": 9,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4427,10 +4427,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1560.8,
-      "w": 7,
+      "elo": 1570,
+      "w": 8,
       "l": 1,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4638,10 +4638,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1489.9,
-      "w": 3,
+      "elo": 1501.9,
+      "w": 4,
       "l": 4,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10519,10 +10519,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1426.5,
+      "elo": 1414.5,
       "w": 1,
-      "l": 8,
-      "games_rated": 9,
+      "l": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -106783,7 +106783,7 @@
       "id": "women-6679794",
       "date": "2026-12-14",
       "away": "franklin-pierce",
-      "home": "johnson-st",
+      "home": "vermont-state-university-johnson",
       "status": "final",
       "away_score": 75,
       "home_score": 30,
@@ -106800,7 +106800,30 @@
       "result_source_urls": [
         "https://www.ncaa.com/game/6659513",
         "https://www.ncaa.com/game/6679794"
-      ]
+      ],
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "johnson-st",
+          "source_slug": "johnson-st",
+          "ncaa_org_id": 324,
+          "source_url": "https://fpuravens.com/sports/womens-basketball/stats/2026-27/vermont-state-university-johnson/boxscore/29687"
+        }
+      },
+      "conference_game": false,
+      "venue": "Carter Gymnasium",
+      "venue_location": "Johnson, VT",
+      "result_resolution": "reviewed official result against outside-DIII opponent",
+      "reviewed_external_result": {
+        "source_url": "https://fpuravens.com/sports/womens-basketball/stats/2026-27/vermont-state-university-johnson/boxscore/29687",
+        "source_type": "official_box_score",
+        "verified_at": "2026-12-15",
+        "official_result_sources": [
+          "https://fpuravens.com/sports/womens-basketball/stats/2026-27/vermont-state-university-johnson/boxscore/29687",
+          "https://northeast10.org/stats.aspx?path=wbball&year=2026",
+          "https://www.ncaa.com/game/6679794"
+        ],
+        "review_note": "Franklin Pierce’s box score and the NE10 date-specific statistics confirm the 75–30 final at Carter Gymnasium in Johnson, Vermont. Reattach the existing NCAA contest to VTSU Johnson’s DIII school identity (324) without counting its DII opponent in RETRO or conference standings. Preserve the merged scoreboard contest references."
+      }
     },
     {
       "id": "women-6650083",
@@ -106830,9 +106853,9 @@
       "date": "2026-12-15",
       "away": "hanover-college",
       "home": "transylvania-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 25,
+      "home_score": 48,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661487",
       "source_provider": "NCAA GraphQL",
@@ -107035,9 +107058,9 @@
       "date": "2026-12-15",
       "away": "lawrence-university",
       "home": "knox-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 55,
+      "home_score": 34,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667266",
       "source_provider": "NCAA GraphQL",
@@ -107063,7 +107086,10 @@
           "ncaa_org_id": 337,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1415.2,
+      "pregame_elo_away": 1560.8,
+      "pred_home_pct": 38.6
     },
     {
       "id": "women-6667492",
@@ -107324,9 +107350,9 @@
       "date": "2026-12-15",
       "away": "beloit-college",
       "home": "north-park-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 39,
+      "home_score": 49,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670470",
       "source_provider": "NCAA GraphQL",
@@ -107359,9 +107385,9 @@
       "date": "2026-12-15",
       "away": "loras-college",
       "home": "westminster-college-missouri",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 87,
+      "home_score": 42,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671075",
       "source_provider": "NCAA GraphQL",
@@ -107385,7 +107411,10 @@
       "venue_location": "Fulton, MO",
       "venue_source_urls": [
         "https://wcbluejays.wcmo.edu/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1426.5,
+      "pregame_elo_away": 1489.9,
+      "pred_home_pct": 50.2
     },
     {
       "id": "women-6672294",
@@ -107548,9 +107577,9 @@
       "date": "2026-12-15",
       "away": "mitchell-college",
       "home": "umass-boston",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 33,
+      "home_score": 77,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6673828",
       "source_provider": "NCAA GraphQL",

@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-15T15:48:54.777Z",
+  "as_of": "2026-12-15T20:58:59.505Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 2666,
     "valid_fixtures": 2666,
-    "eligible_finals": 1636,
+    "eligible_finals": 1637,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 629,
+    "duplicate_scorecards_collapsed": 630,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -137,10 +137,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1507,
+      "elo": 1493.5,
       "w": 4,
-      "l": 3,
-      "games_rated": 7,
+      "l": 4,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -3557,10 +3557,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1526.5,
-      "w": 6,
+      "elo": 1540.1,
+      "w": 7,
       "l": 2,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -108467,37 +108467,6 @@
       }
     },
     {
-      "id": "men-6675191",
-      "date": "2026-12-14",
-      "away": "western-connecticut-state-university",
-      "home": "ccny",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "12:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6675191",
-      "source_provider": "NCAA GraphQL",
-      "network": "",
-      "neutral": false,
-      "elo_eligible": false,
-      "scoreboard_team_aliases": {
-        "away": {
-          "source_id": "western-conn-st",
-          "source_slug": "western-conn-st",
-          "ncaa_org_id": 770,
-          "source_url": "https://www.ncaa.com/json/schools"
-        }
-      },
-      "result_source_game_ids": [
-        "men-6675191",
-        "men-6679795"
-      ],
-      "result_source_urls": [
-        "https://www.ncaa.com/game/6675191",
-        "https://www.ncaa.com/game/6679795"
-      ]
-    },
-    {
       "id": "men-6677868",
       "date": "2026-12-14",
       "away": "connecticut-college",
@@ -108519,6 +108488,37 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "men-6679795",
+      "date": "2026-12-14",
+      "away": "western-connecticut-state-university",
+      "home": "ccny",
+      "status": "final",
+      "away_score": 70,
+      "home_score": 62,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679795",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "western-conn-st",
+          "source_slug": "western-conn-st",
+          "ncaa_org_id": 770,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "result_source_game_ids": [
+        "men-6675191",
+        "men-6679795"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6675191",
+        "https://www.ncaa.com/game/6679795"
+      ]
     },
     {
       "id": "men-official-2026-12-14-163-401",
@@ -108598,9 +108598,9 @@
       "date": "2026-12-15",
       "away": "regis-ma",
       "home": "stonehill",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 46,
+      "home_score": 100,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6652381",
       "source_provider": "NCAA GraphQL",
@@ -108636,9 +108636,9 @@
       "date": "2026-12-15",
       "away": "letourneau-university",
       "home": "texas-arlington",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 60,
+      "home_score": 102,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6653950",
       "source_provider": "NCAA GraphQL",
@@ -108693,9 +108693,9 @@
       "date": "2026-12-15",
       "away": "iit",
       "home": "wis-parkside",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 48,
+      "home_score": 97,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6660776",
       "source_provider": "NCAA GraphQL",
@@ -108805,9 +108805,9 @@
       "date": "2026-12-15",
       "away": "transylvania-university",
       "home": "hanover-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 40,
+      "home_score": 43,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6662864",
       "source_provider": "NCAA GraphQL",
@@ -108840,9 +108840,9 @@
       "date": "2026-12-15",
       "away": "heidelberg-university",
       "home": "albion-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 87,
+      "home_score": 49,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664337",
       "source_provider": "NCAA GraphQL",
@@ -108868,7 +108868,38 @@
           "ncaa_org_id": 15,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-15-278-15",
+          "date": "2026-12-15",
+          "away": "heidelberg-university",
+          "home": "albion-college",
+          "away_score": 87,
+          "home_score": 49,
+          "neutral": false,
+          "source_url": "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://bergathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6664337",
+        "men-official-2026-12-15-278-15"
+      ],
+      "result_source_urls": [
+        "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6664337"
+      ],
+      "official_result_sources": [
+        "https://bergathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1507,
+      "pregame_elo_away": 1526.5,
+      "pred_home_pct": 56.5
     },
     {
       "id": "men-6664798",
