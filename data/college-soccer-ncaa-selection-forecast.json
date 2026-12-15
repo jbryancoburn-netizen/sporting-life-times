@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "season": 2026,
-  "rating_cutoff": "2026-12-13",
+  "rating_cutoff": "2026-12-14",
   "selection_date": "2026-11-16",
   "field_size": 48,
   "automatic_bids": 23,
@@ -14,7 +14,7 @@
     "source_certified": false,
     "excluded_finals": 41,
     "quarantined_source_rows": 0,
-    "source_checked_through": "2026-12-14",
+    "source_checked_through": "2026-12-15",
     "warning": "Selection forecast is provisional until source quarantines and excluded games have been reconciled"
   },
   "selection_policy": {
@@ -565,7 +565,7 @@
       "conference_name": "Pac-12",
       "team_id": "oregon-st",
       "team": "Oregon St.",
-      "elo": 1682.469,
+      "elo": 1702.846,
       "method": "verified_championship_result",
       "official_aq": true,
       "source_url": "https://pac-12.com/news/2026/11/15/mens-soccer-zapiens-80th-minute-winner-seals-oregon-states-pac-12-championship-triumph.aspx",
@@ -622,9 +622,9 @@
       "team_id": "marshall",
       "team": "Marshall",
       "conference": "men-d1:sun-belt",
-      "elo": 1673.622,
+      "elo": 1653.245,
       "bid_type": "at_large_proxy",
-      "experimental_strength_order": 9,
+      "experimental_strength_order": 12,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -926,12 +926,23 @@
       "seeded_24_candidate": true
     },
     {
+      "team_id": "oregon-st",
+      "team": "Oregon St.",
+      "conference": "men-d1:pac-12",
+      "elo": 1702.846,
+      "bid_type": "official_aq",
+      "experimental_strength_order": 4,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
       "team_id": "akron",
       "team": "Akron",
       "conference": "men-d1:big-east",
       "elo": 1701.984,
       "bid_type": "official_aq",
-      "experimental_strength_order": 4,
+      "experimental_strength_order": 5,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -941,17 +952,6 @@
       "team": "Portland",
       "conference": "men-d1:wcc",
       "elo": 1695.737,
-      "bid_type": "official_aq",
-      "experimental_strength_order": 5,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
-      "team_id": "oregon-st",
-      "team": "Oregon St.",
-      "conference": "men-d1:pac-12",
-      "elo": 1682.469,
       "bid_type": "official_aq",
       "experimental_strength_order": 6,
       "ncaa_seed": null,
@@ -981,23 +981,12 @@
       "seeded_24_candidate": true
     },
     {
-      "team_id": "marshall",
-      "team": "Marshall",
-      "conference": "men-d1:sun-belt",
-      "elo": 1673.622,
-      "bid_type": "at_large_proxy",
-      "experimental_strength_order": 9,
-      "ncaa_seed": null,
-      "first_round_bye_candidate": true,
-      "seeded_24_candidate": true
-    },
-    {
       "team_id": "west-virginia",
       "team": "West Virginia",
       "conference": "men-d1:sun-belt",
       "elo": 1668.354,
       "bid_type": "official_aq",
-      "experimental_strength_order": 10,
+      "experimental_strength_order": 9,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1008,7 +997,7 @@
       "conference": "men-d1:acc",
       "elo": 1663.038,
       "bid_type": "official_aq",
-      "experimental_strength_order": 11,
+      "experimental_strength_order": 10,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
       "seeded_24_candidate": true
@@ -1019,6 +1008,17 @@
       "conference": "men-d1:big-ten",
       "elo": 1660.814,
       "bid_type": "official_aq",
+      "experimental_strength_order": 11,
+      "ncaa_seed": null,
+      "first_round_bye_candidate": true,
+      "seeded_24_candidate": true
+    },
+    {
+      "team_id": "marshall",
+      "team": "Marshall",
+      "conference": "men-d1:sun-belt",
+      "elo": 1653.245,
+      "bid_type": "at_large_proxy",
       "experimental_strength_order": 12,
       "ncaa_seed": null,
       "first_round_bye_candidate": true,
@@ -1422,10 +1422,10 @@
     }
   ],
   "daily_rebuild": {
-    "rating_cutoff": "2026-12-13",
+    "rating_cutoff": "2026-12-14",
     "official_automatic_bids": 23,
     "projected_automatic_bids": 0,
-    "source_checked_through": "2026-12-14",
+    "source_checked_through": "2026-12-15",
     "selection_inputs_verified": false
   }
 }
