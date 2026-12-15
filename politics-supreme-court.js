@@ -882,10 +882,6 @@
     if (aliases(c).filter(a => a !== c.title).length) head.append(el('p','Also listed as: ' + aliases(c).filter(a => a !== c.title).join('; '),'caption'));
     const actions = el('div','','actions');
     const docket = safeURL(c.docket_url,true);
-    if (c.id === '26A512') {
-      actions.append(makeLink('Read Justice Jackson’s dissent (PDF, p. 2) ↗',
-        'https://www.supremecourt.gov/opinions/26pdf/26a512_new_daeh.pdf#page=2','button primary'));
-    }
     if (docket) actions.append(makeLink('Official docket ↗',docket,'button primary'));
     const live = safeURL(data.sources?.live_audio,true) || 'https://www.supremecourt.gov/oral_arguments/live.aspx';
     if (c.kind === 'merits' && c.argument_date && c.argument_date >= etToday() && !c.links?.audio && !guide?.argument_links?.length) actions.append(makeLink('Live audio during arguments ↗',live,'button'));
