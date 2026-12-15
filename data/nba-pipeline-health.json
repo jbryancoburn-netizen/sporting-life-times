@@ -1,48 +1,58 @@
 {
-  "checked_at": "2026-12-14T06:47:39.097755+00:00",
+  "checked_at": "2026-12-15T03:19:50.714757+00:00",
   "elo": {
     "teams": 30,
-    "completed_games": 370,
-    "games_played": 370,
+    "completed_games": 374,
+    "games_played": 374,
     "missing_final_ids": [],
     "conflicting_final_ids": [],
     "invalid_final_ids": []
   },
   "box_scores": {
-    "completed_games": 366,
-    "player_lines": 8091,
-    "updated_at": "2026-12-13T23:12:31.540968+00:00",
-    "age_hours": 7.59,
+    "completed_games": 370,
+    "player_lines": 8177,
+    "updated_at": "2026-12-14T10:44:40.066505+00:00",
+    "age_hours": 16.59,
     "fixtures_missing_player_boxes": 4
   },
   "scoreboard": {
-    "updated_at": "2026-12-13T23:12:31.138679+00:00",
-    "age_hours": 7.59,
-    "games": 26,
+    "updated_at": "2026-12-14T10:44:39.916533+00:00",
+    "age_hours": 16.59,
+    "games": 27,
     "live_games": 0,
-    "overdue_scheduled_ids": []
+    "overdue_scheduled_ids": [
+      "espn-nba-401910108",
+      "espn-nba-401910109",
+      "espn-nba-401910110",
+      "espn-nba-401910111",
+      "espn-nba-401910112",
+      "espn-nba-401910113",
+      "espn-nba-401910114"
+    ]
   },
   "player_stats": {
-    "players": 501,
+    "players": 503,
     "leader_rows": 120,
-    "updated_at": "2026-12-13T23:12:37.751154+00:00",
-    "age_hours": 7.58
+    "updated_at": "2026-12-14T10:44:43.784916+00:00",
+    "age_hours": 16.59
   },
   "news": {
     "stories": 100,
-    "updated_at": "2026-12-14T04:40:11.661343+00:00",
-    "age_hours": 2.12
+    "updated_at": "2026-12-14T21:43:14.136571+00:00",
+    "age_hours": 5.61
   },
   "roster": {
     "injuries": 96,
     "transactions": 10,
-    "injury_age_hours": 7.01,
+    "injury_age_hours": 13.39,
     "transaction_age_hours": null
   },
   "issues": [
     "finals_missing_player_boxes",
+    "scoreboard_overdue_scheduled_games",
     "box_scores_stale",
     "player_stats_stale",
+    "news_stale",
     "scoreboard_stale"
   ],
   "status": "attention"
