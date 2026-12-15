@@ -124,7 +124,20 @@
       cell.dataset.tone=row.tags[0]?.tone||'unknown';
       cell.append(el('strong',row.name));
       if(!row.tags.length)cell.append(el('span','Not disclosed','cpb-role'));
-      else for(const tag of row.tags){const badge=el('span',tag.text,'cpb-role');badge.dataset.tone=tag.tone;cell.append(badge);}
+      else for(const tag of row.tags){
+        const pdf=officialUrl(record.opinionUrl);
+        const jackson=record.docketId==='26A512' && row.id==='jackson' && tag.tone==='dissent';
+        const badge=el('span',tag.text,'cpb-role');
+        badge.dataset.tone=tag.tone;
+        cell.append(badge);
+        if(jackson || (tag.tone!=='position' && /\.pdf(?:[?#]|$)/i.test(pdf))){
+          const url=jackson ? 'https://www.supremecourt.gov/opinions/26pdf/26a512_new_daeh.pdf#page=2' : pdf;
+          const read=link(url,jackson?'Read dissent ↗':'Full PDF ↗','cpb-role');
+          read.setAttribute('aria-label',jackson?'Read Justice Jackson’s dissent (PDF, page 2)':row.name+' — '+tag.text+' (full PDF)');
+          read.style.textDecoration='underline';
+          cell.append(read);
+        }
+      }
       grid.append(cell);
     }
     card.append(grid);
