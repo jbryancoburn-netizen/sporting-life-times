@@ -14,31 +14,31 @@
       "season_carry": 0.0
     },
     "selected_holdout": {
-      "n": 160,
-      "log_loss": 0.689905,
-      "brier": 0.248565,
-      "accuracy": 0.5687
+      "n": 167,
+      "log_loss": 0.691237,
+      "brier": 0.248979,
+      "accuracy": 0.5689
     },
     "baseline_holdout": {
-      "n": 160,
-      "log_loss": 0.67408,
-      "brier": 0.241032,
-      "accuracy": 0.5563
+      "n": 167,
+      "log_loss": 0.675447,
+      "brier": 0.241536,
+      "accuracy": 0.5569
     },
     "note": "True season holdout; selections are not retrained on holdout games."
   },
   "scoring_forecast_validation": {
-    "games_evaluated": 1316,
+    "games_evaluated": 1323,
     "minimum_prior_games_per_team": 5,
     "status": "measured",
-    "home_score_mae": 8.43,
-    "away_score_mae": 8.25,
+    "home_score_mae": 8.44,
+    "away_score_mae": 8.26,
     "total_mae": 13.55,
     "margin_mae": 9.44,
-    "league_average_total_mae": 14.08,
+    "league_average_total_mae": 14.09,
     "zero_margin_baseline_mae": 10.48,
     "beats_simple_total_baseline": true,
-    "winner_accuracy": 0.6459,
+    "winner_accuracy": 0.6455,
     "by_season": {
       "E2022": {
         "games_evaluated": 283,
@@ -81,14 +81,14 @@
         "winner_accuracy": 0.6619
       },
       "E2026": {
-        "games_evaluated": 110,
-        "home_score_mae": 9.42,
-        "away_score_mae": 8.95,
-        "total_mae": 15.91,
-        "margin_mae": 10.24,
-        "league_average_total_mae": 16.69,
-        "zero_margin_baseline_mae": 10.9,
-        "winner_accuracy": 0.5818
+        "games_evaluated": 117,
+        "home_score_mae": 9.44,
+        "away_score_mae": 9.03,
+        "total_mae": 15.84,
+        "margin_mae": 10.23,
+        "league_average_total_mae": 16.71,
+        "zero_margin_baseline_mae": 10.91,
+        "winner_accuracy": 0.5812
       }
     },
     "method": "strict pregame expanding-window; shared published forecast function; 1500 Elo reset each season"
