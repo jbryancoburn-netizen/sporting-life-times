@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-16T03:07:51.282Z",
+  "as_of": "2026-12-16T03:55:51.927Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 658,
+    "duplicate_scorecards_collapsed": 659,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -106835,8 +106835,8 @@
       "away": "willamette-university",
       "home": "portland-st",
       "status": "live",
-      "away_score": 5,
-      "home_score": 14,
+      "away_score": 22,
+      "home_score": 49,
       "start_time": "10:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6650083",
       "source_provider": "NCAA GraphQL",
@@ -107483,7 +107483,35 @@
       },
       "pregame_elo_home": 1549.6,
       "pregame_elo_away": 1487.8,
-      "pred_home_pct": 67.5
+      "pred_home_pct": 67.5,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-15-8530-134",
+          "date": "2026-12-15",
+          "away": "mcmurry-university",
+          "home": "chapman-university",
+          "away_score": 65,
+          "home_score": 88,
+          "neutral": false,
+          "source_url": "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670147",
+        "women-official-2026-12-15-8530-134"
+      ],
+      "result_source_urls": [
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670147"
+      ],
+      "official_result_sources": [
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6670417",
@@ -110245,8 +110273,7 @@
       "venue": "Livingston Gymnasium",
       "venue_location": "Granville, Ohio",
       "venue_source_urls": [
-        "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.otterbeincardinals.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ],
       "scoreboard_team_aliases": {
         "away": {
