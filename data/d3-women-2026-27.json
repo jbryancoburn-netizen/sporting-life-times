@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-16T15:13:56.330Z",
+  "as_of": "2026-12-16T18:19:29.301Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 660,
+    "duplicate_scorecards_collapsed": 661,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -19296,7 +19296,35 @@
           "ncaa_org_id": 284,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-07-30236-284",
+          "date": "2026-11-07",
+          "away": "warren-wilson-college",
+          "home": "hollins-university",
+          "away_score": 36,
+          "home_score": 113,
+          "neutral": false,
+          "source_url": "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672757",
+        "women-official-2026-11-07-30236-284"
+      ],
+      "result_source_urls": [
+        "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672757"
+      ],
+      "official_result_sources": [
+        "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6672758",
@@ -108798,9 +108826,9 @@
       "date": "2026-12-16",
       "away": "aurora-university",
       "home": "rockford-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 49,
+      "home_score": 23,
       "start_time": "12:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6669966",
       "source_provider": "NCAA GraphQL",
@@ -109101,9 +109129,9 @@
       "date": "2026-12-16",
       "away": "warren-wilson-college",
       "home": "brevard-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 11,
+      "home_score": 14,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673515",
       "source_provider": "NCAA GraphQL",
@@ -109129,9 +109157,9 @@
       "date": "2026-12-16",
       "away": "johnson-wales-charlotte",
       "home": "william-peace-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 20,
+      "home_score": 17,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673707",
       "source_provider": "NCAA GraphQL",

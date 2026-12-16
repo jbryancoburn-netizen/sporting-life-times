@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-16T15:13:49.863Z",
+  "as_of": "2026-12-16T18:19:22.480Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -102922,9 +102922,9 @@
       "date": "2026-12-12",
       "away": "howard-payne-university",
       "home": "arlington-baptist",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 108,
+      "home_score": 104,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664639",
       "source_provider": "NCAA GraphQL",
@@ -110254,9 +110254,9 @@
       "date": "2026-12-16",
       "away": "arlington-baptist",
       "home": "university-of-mary-hardin-baylor",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 51,
+      "home_score": 33,
       "start_time": "12:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6671208",
       "source_provider": "NCAA GraphQL",
@@ -110648,9 +110648,9 @@
       "date": "2026-12-16",
       "away": "alma-college",
       "home": "wilmington-college-ohio",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 63,
+      "home_score": 77,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6675944",
       "source_provider": "NCAA GraphQL",
@@ -110802,6 +110802,41 @@
       "venue_source_urls": [
         "https://www.gocaltech.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ]
+    },
+    {
+      "id": "men-6664659",
+      "date": "2026-12-17",
+      "away": "greenville-university",
+      "home": "knox-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6664659",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "venue": "Memorial Gymnasium",
+      "venue_location": "Galesburg, IL",
+      "venue_source_urls": [
+        "https://greenvillepanthers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "greenville",
+          "source_slug": "greenville",
+          "ncaa_org_id": 1111,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "knox",
+          "source_slug": "knox",
+          "ncaa_org_id": 337,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6665043",
@@ -111357,40 +111392,6 @@
         "home_org_id": 258,
         "neutral": true,
         "source_url": "https://www.athletics.augustana.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      }
-    },
-    {
-      "id": "men-6664659",
-      "date": "2026-12-18",
-      "away": "greenville-university",
-      "home": "knox-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "6:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6664659",
-      "source_provider": "NCAA GraphQL",
-      "network": "",
-      "neutral": false,
-      "elo_eligible": true,
-      "venue": "Memorial Gymnasium",
-      "venue_location": "Galesburg, IL",
-      "venue_source_urls": [
-        "https://prairiefire.knox.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "scoreboard_team_aliases": {
-        "away": {
-          "source_id": "greenville",
-          "source_slug": "greenville",
-          "ncaa_org_id": 1111,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
-        "home": {
-          "source_id": "knox",
-          "source_slug": "knox",
-          "ncaa_org_id": 337,
-          "source_url": "https://www.ncaa.com/json/schools"
-        }
       }
     },
     {
