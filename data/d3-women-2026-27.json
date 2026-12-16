@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-16T03:55:51.927Z",
+  "as_of": "2026-12-16T07:32:20.251Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 659,
+    "duplicate_scorecards_collapsed": 660,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -106834,9 +106834,9 @@
       "date": "2026-12-15",
       "away": "willamette-university",
       "home": "portland-st",
-      "status": "live",
-      "away_score": 22,
-      "home_score": 49,
+      "status": "final",
+      "away_score": 44,
+      "home_score": 83,
       "start_time": "10:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6650083",
       "source_provider": "NCAA GraphQL",
@@ -107735,6 +107735,72 @@
       "pred_home_pct": 50.2
     },
     {
+      "id": "women-6672608",
+      "date": "2026-12-15",
+      "away": "whittier-college",
+      "home": "university-of-redlands",
+      "status": "final",
+      "away_score": 56,
+      "home_score": 77,
+      "start_time": "8:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672608",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "whittier",
+          "source_slug": "whittier",
+          "ncaa_org_id": 781,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "redlands",
+          "source_slug": "redlands",
+          "ncaa_org_id": 567,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-15-781-567",
+          "date": "2026-12-15",
+          "away": "whittier-college",
+          "home": "university-of-redlands",
+          "away_score": 56,
+          "home_score": 77,
+          "neutral": false,
+          "source_url": "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.wcpoets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672608",
+        "women-official-2026-12-15-781-567"
+      ],
+      "result_source_urls": [
+        "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672608"
+      ],
+      "official_result_sources": [
+        "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.wcpoets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Currier Gymnasium",
+      "venue_location": "Redlands, Calif.",
+      "venue_source_urls": [
+        "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.wcpoets.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1554.2,
+      "pregame_elo_away": 1501.9,
+      "pred_home_pct": 66.3
+    },
+    {
       "id": "women-6672896",
       "date": "2026-12-15",
       "away": "sarah-lawrence-college",
@@ -108176,6 +108242,7 @@
       ],
       "result_source_urls": [
         "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+        "https://vwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.ncaa.com/game/6674878"
       ],
       "venue_source_urls": [
@@ -108184,40 +108251,23 @@
       ],
       "pregame_elo_home": 1597.1,
       "pregame_elo_away": 1571.6,
-      "pred_home_pct": 62.7
-    },
-    {
-      "id": "women-official-2026-12-15-781-567",
-      "date": "2026-12-15",
-      "away": "whittier-college",
-      "home": "university-of-redlands",
-      "status": "final",
-      "away_score": 56,
-      "home_score": 77,
-      "neutral": false,
-      "venue": "Currier Gymnasium",
-      "venue_location": "Redlands, Calif.",
-      "source_url": "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_result_sources": [
-        "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.wcpoets.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "elo_eligible": true,
-      "result_source_game_ids": [
-        "women-6672608",
-        "women-official-2026-12-15-781-567"
-      ],
-      "result_source_urls": [
-        "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.ncaa.com/game/6672608"
-      ],
-      "venue_source_urls": [
-        "https://www.goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.wcpoets.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "pregame_elo_home": 1554.2,
-      "pregame_elo_away": 1501.9,
-      "pred_home_pct": 66.3
+      "pred_home_pct": 62.7,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-15-745-139",
+          "date": "2026-12-15",
+          "away": "batten-university",
+          "home": "christopher-newport-university",
+          "away_score": 42,
+          "home_score": 51,
+          "neutral": false,
+          "source_url": "https://vwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+            "https://vwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ]
     },
     {
       "id": "women-6648672",
