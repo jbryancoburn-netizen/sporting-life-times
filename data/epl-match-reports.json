@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 149,
+    "matches_covered": 150,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -49,6 +49,11 @@
         "count": 6
       },
       {
+        "player": "Oliver McBurnie",
+        "team": "Hull City",
+        "count": 6
+      },
+      {
         "player": "Thierno Barry",
         "team": "Everton",
         "count": 6
@@ -86,11 +91,6 @@
       {
         "player": "Martin Ødegaard",
         "team": "Arsenal",
-        "count": 5
-      },
-      {
-        "player": "Oliver McBurnie",
-        "team": "Hull City",
         "count": 5
       },
       {
@@ -1711,10 +1711,10 @@
         "count": 1
       }
     ],
-    "own_goals_not_counted": 17,
+    "own_goals_not_counted": 18,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-15T07:59:59.589337+00:00",
+  "updated_at": "2026-12-16T03:43:44.420657+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -70893,13 +70893,526 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879207"
+    },
+    "401879205": {
+      "home": "Hull",
+      "away": "Tottenham",
+      "home_score": 2,
+      "away_score": 0,
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
+      "teams": [
+        {
+          "team": "Hull City",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "14",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "4",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "5",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "5",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "20.4",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "11",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "5",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.5",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "1",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "97",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "170",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.6",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "3",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "13",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "62",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "13",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.2",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "1",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "13",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "16",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.8",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "11",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "42",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "42",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Tottenham Hotspur",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "9",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "3",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "0",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "12",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "5",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "79.6",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "21",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "6",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "606",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "682",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.9",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "6",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "36",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "32",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "15",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "7",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "6",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "7",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.9",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "4",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "16",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "16",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": "First Half begins.",
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "10'",
+          "text": "Own Goal by Antonín Kinsky, Tottenham Hotspur. Hull City 1, Tottenham Hotspur 0.",
+          "type": "Own Goal",
+          "team": "Hull City"
+        },
+        {
+          "clock": "12'",
+          "text": "Matt Crooks (Hull City) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Hull City"
+        },
+        {
+          "clock": "16'",
+          "text": "Delay in match because of an injury Luca Williams-Barnett (Tottenham Hotspur).",
+          "type": "Start Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "16'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Hull City"
+        },
+        {
+          "clock": "17'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "17'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Hull City"
+        },
+        {
+          "clock": "21'",
+          "text": "Goal! Hull City 2, Tottenham Hotspur 0. Oliver McBurnie (Hull City) converts the penalty with a right footed shot to the centre of the goal.",
+          "type": "Penalty - Scored",
+          "team": "Hull City"
+        },
+        {
+          "clock": "21'",
+          "text": "Oliver McBurnie (Hull City) is shown the yellow card for excessive celebration.",
+          "type": "Yellow Card",
+          "team": "Hull City"
+        },
+        {
+          "clock": "31'",
+          "text": "John Egan (Hull City) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Hull City"
+        },
+        {
+          "clock": "45'+4'",
+          "text": null,
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Tottenham Hotspur. Marcos Senesi replaces Tosin Adarabioyo because of an injury.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "51'",
+          "text": "Ryan Giles (Hull City) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Hull City"
+        },
+        {
+          "clock": "54'",
+          "text": "Marcos Senesi (Tottenham Hotspur) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "55'",
+          "text": "Delay in match because of an injury Oliver McBurnie (Hull City).",
+          "type": "Start Delay",
+          "team": "Hull City"
+        },
+        {
+          "clock": "55'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "56'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Hull City"
+        },
+        {
+          "clock": "56'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "56'",
+          "text": "Substitution, Hull City. Ilyas Ansah replaces Oliver McBurnie because of an injury.",
+          "type": "Substitution",
+          "team": "Hull City"
+        },
+        {
+          "clock": "63'",
+          "text": "Delay in match (Tottenham Hotspur).",
+          "type": "Start Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "63'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Hull City"
+        },
+        {
+          "clock": "63'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "63'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Hull City"
+        },
+        {
+          "clock": "68'",
+          "text": "Substitution, Hull City. Mohamed Belloumi replaces Ryan Giles.",
+          "type": "Substitution",
+          "team": "Hull City"
+        },
+        {
+          "clock": "69'",
+          "text": "Substitution, Hull City. Brooke Norton-Cuffy replaces Sorba Thomas.",
+          "type": "Substitution",
+          "team": "Hull City"
+        },
+        {
+          "clock": "71'",
+          "text": "Substitution, Tottenham Hotspur. Destiny Udogie replaces Andy Robertson.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "72'",
+          "text": "Substitution, Tottenham Hotspur. Mathys Tel replaces Luca Williams-Barnett.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Hull City. Lucas Herrington replaces Lewie Coyle.",
+          "type": "Substitution",
+          "team": "Hull City"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Hull City. Jens Hjertø-Dahl replaces Matt Crooks.",
+          "type": "Substitution",
+          "team": "Hull City"
+        },
+        {
+          "clock": "80'",
+          "text": "Substitution, Tottenham Hotspur. Dejan Kulusevski replaces Archie Gray.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "80'",
+          "text": "Substitution, Tottenham Hotspur. Omar Marmoush replaces James Maddison.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "90'+1'",
+          "text": "Rodrigo Bentancur (Tottenham Hotspur) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "90'+7'",
+          "text": "Pedro Porro (Tottenham Hotspur) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "90'+7'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879205"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 149,
-    "detailed_reports": 149
+    "attempted": 1,
+    "season_finals": 150,
+    "detailed_reports": 150
   }
 }
