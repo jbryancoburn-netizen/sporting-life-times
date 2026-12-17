@@ -14,6 +14,7 @@ const askedSeed=Number(u.searchParams.get('seed')??saved.seed??2027);
 let seed=legal(askedSeed)?askedSeed:2027;
 const savedDate=u.searchParams.has('seed')?'':saved.last;
 let cursor=dateIndex(u.searchParams.get('through')??savedDate??'');
+let engineVersion=u.searchParams.get('engine')==='2'?2:u.searchParams.get('engine')==='1'?1:u.searchParams.has('seed')?1:saved.engineVersion===2?2:saved.engineVersion===1||saved.last?1:2;
 let viewed=cursor, max=limit, field=null, marks={}, run=null, loading=false, generation=0;
 const models={};
 function crest(t){
@@ -28,11 +29,11 @@ function team(t,points,won=false){
 function card(g,draw){
  const a=run.cup.teams[g.away], b=run.cup.teams[g.home];
  const caption=draw?'Rehearsal draw':g.ot?'Rehearsal final · '+(g.ot===1?'OT':g.ot+'OT'):'Rehearsal final';
- const details=draw?'':'<details class="gamefile"><summary>Gamefile</summary><table><thead><tr><th>Period</th><th>'+h(a.name)+'</th><th>'+h(b.name)+'</th></tr></thead><tbody>'+g.periods.map((p)=>'<tr><th scope="row">'+h(p[0])+'</th><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>').join('')+'</tbody></table><ul>'+[a,b].map((t,i)=>'<li><b>'+h(t.name)+':</b> '+(g.leaders[i]?.length?g.leaders[i].map(([n,p])=>h(n)+' '+p+' pts').join(', '):'Team-level scoring only')+'</li>').join('')+'</ul></details>';
+ const details=draw?'':'<details class="gamefile"><summary>Gamefile</summary><table><thead><tr><th>Period</th><th>'+h(a.name)+'</th><th>'+h(b.name)+'</th></tr></thead><tbody>'+g.periods.map((p)=>'<tr><th scope="row">'+h(p[0])+'</th><td>'+p[1]+'</td><td>'+p[2]+'</td></tr>').join('')+'</tbody></table><ul>'+[a,b].map((t,i)=>'<li><b>'+h(t.name)+':</b> '+(g.leaders[i]?.length?(g.box?.[i]?.players??g.leaders[i]).map(([n,p])=>h(n)+' '+p+' pts').join(', ')+(g.box?.[i]?.other?' · '+g.box[i].other+' other team points':''):'Team-level scoring only')+'</li>').join('')+'</ul></details>';
  return '<article class="game"><p class="game-status">'+h(caption)+'</p>'+team(a,g.awayScore,g.winner===g.away)+team(b,g.homeScore,g.winner===g.home)+details+'</article>';
 }
 function persist(){
- try{localStorage.setItem(storage,JSON.stringify({gender,seed,last:DAYS[cursor]?.[0]??''}));}catch{}
+ try{localStorage.setItem(storage,JSON.stringify({gender,seed,engineVersion,last:DAYS[cursor]?.[0]??''}));}catch{}
 }
 function render(){
  const opt=$('run-day'), filter=$('run-filter');
@@ -67,7 +68,7 @@ async function playTo(i){
  try{
   const model=await modelFor(gender);
   if(gen!==generation)return;
-  run=rehearse({field,model,edition:gender,seed,through:DAYS[i][0]});
+  run=rehearse({field,model,edition:gender,seed,through:DAYS[i][0],engineVersion});
   cursor=viewed=i;max=limit;persist();
   const counts=[1,2,3].map(d=>{const f=field.editions[gender].teams.filter(t=>t.div===d);return f.filter(t=>model.teams[t.id]?.players?.length).length+'/'+f.length;});
   $('run-data').textContent='Snapshot: '+field.snapshot+'. Schools with named scoring profiles: DI '+counts[0]+', DII '+counts[1]+', DIII '+counts[2]+'. Team-only data otherwise.';
@@ -75,17 +76,18 @@ async function playTo(i){
  }catch(e){$('run-summary').textContent='Could not run this rehearsal. Try again.';console.error(e);}
  finally{if(gen===generation){loading=false;render();}}
 }
-function set(g,n){
+function set(g,n,version=engineVersion){
  if(!legal(n))return;
  generation++;loading=false;
- gender=g;seed=n;cursor=viewed=-1;run=null;max=limit;
- $('run-edition').value=g;$('run-seed').value=n;$('run-filter').value='';
+ gender=g;seed=n;engineVersion=version;cursor=viewed=-1;run=null;max=limit;
+ $('run-edition').value=g;$('run-version').value=String(engineVersion);$('run-seed').value=n;$('run-filter').value='';
  $('run-summary').textContent=field?'Draw '+n+' · ready to play':'Loading the data snapshot…';
  if(field)$('run-data').textContent='Available season snapshot: '+field.snapshot+'. Named scoring only where verified player data supports it.';
  persist();render();
 }
-$('run-form').addEventListener('submit',e=>{e.preventDefault();set($('run-edition').value,Number($('run-seed').value));});
+$('run-form').addEventListener('submit',e=>{e.preventDefault();set($('run-edition').value,Number($('run-seed').value),Number($('run-version').value));});
 $('run-edition').addEventListener('change',e=>set(e.target.value,seed));
+$('run-version').addEventListener('change',e=>set(gender,seed,Number(e.target.value)));
 $('run-random').addEventListener('click',()=>set($('run-edition').value,crypto.getRandomValues(new Uint32Array(1))[0]||1));
 $('run-next').addEventListener('click',()=>playTo(cursor+1));$('run-all').addEventListener('click',()=>playTo(DAYS.length-1));
 $('run-day').addEventListener('change',e=>{viewed=Number(e.target.value);max=limit;render();});
@@ -93,7 +95,7 @@ $('run-filter').addEventListener('input',()=>{max=limit;render();});
 $('run-more').addEventListener('click',()=>{max+=limit;render();});
 $('run-results').addEventListener('error',e=>{if(e.target.dataset?.crest==='true'){e.target.parentNode.classList.remove('crest--img','crest--dark');e.target.remove();}},true);
 $('run-copy').addEventListener('click',async()=>{
- const url=new URL(location.href);url.searchParams.set('gender',gender);url.searchParams.set('seed',seed);
+ const url=new URL(location.href);url.searchParams.set('gender',gender);url.searchParams.set('seed',seed);url.searchParams.set('engine',engineVersion);
  if(cursor>=0)url.searchParams.set('through',DAYS[cursor][0]);else url.searchParams.delete('through');
  try{await navigator.clipboard.writeText(url.href);$('run-summary').textContent='Rehearsal link copied';}
  catch{history.replaceState(null,'',url.href);$('run-summary').textContent='Rehearsal link is in the address bar';}

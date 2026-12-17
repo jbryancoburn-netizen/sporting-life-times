@@ -1,0 +1,8 @@
+.bracket-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.bracket-controls button,#bracket-filters button{font:inherit;font-size:.86rem;font-weight:760;min-height:40px;padding:.45rem .9rem;border:1px solid #9db1c5;background:#fff;color:#123656;border-radius:999px;cursor:pointer}
+.bracket-controls button[aria-pressed=true],#bracket-filters button[aria-pressed=true]{background:#123b65;color:white;border-color:#123b65}
+#bracket-filters{margin:.7rem 0}
+.bracket-explainer{color:#41586f;font-size:.9rem;margin:.7rem 0}
+.bracket-actions{margin:1.1rem 0}.bracket-actions button{padding:.6rem .8rem;min-height:44px;border:1px solid #1d4e80;border-radius:9px;background:#225889;color:white;font-weight:750}
+.bracket-preview{padding:.7rem .9rem;background:#e4edf8;color:#1a3d62;border-radius:10px}.bracket-overflow{overflow-x:auto}
+@media(max-width:540px){.bracket-controls button{flex:1;font-size:.79rem}}

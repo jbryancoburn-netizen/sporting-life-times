@@ -9,7 +9,7 @@ const path=(p)=>root+p;
 const dir='assets/cbb-hoops-cup/';
 const manifestFile='config/summer-hoops-cup-2027.json';
 const target='data/summer-hoops-cup-2027.json';
-const guarded=['engine.mjs','engine-summer.mjs','simulation.mjs','release-core.mjs','roster-lock.mjs'];
+const guarded=['engine.mjs','engine-summer.mjs','simulation-v2.mjs','release-core.mjs','roster-lock.mjs'];
 const utc=new Date();
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(utc);
 if(!existsSync(path(manifestFile))){console.log('Summer Cup is not armed: no reviewed frozen-input manifest.');process.exit(0);}
