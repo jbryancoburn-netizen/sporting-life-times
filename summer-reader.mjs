@@ -84,7 +84,16 @@ function gameCard(game,isDraw) {
  const caption=isDraw?'Draw pairing':final?'Simulated final'+(ot>0?' · '+(ot===1?'OT':ot+'OT'):''):(planned?'Release '+planned:'Scheduled');
  const periods=final&&Array.isArray(game.periods)?game.periods.filter(p=>Array.isArray(p)&&p.length>=3):[];
  const box=periods.length?'<details class="gamefile"><summary>Period scores</summary><table><caption class="visually-hidden">Simulated period scores</caption><thead><tr><th>Period</th><th>'+h(readTeam(game.away).name)+'</th><th>'+h(readTeam(game.home).name)+'</th></tr></thead><tbody>'+periods.map(p=>'<tr><th scope="row">'+h(p[0])+'</th><td>'+h(p[2])+'</td><td>'+h(p[1])+'</td></tr>').join('')+'</tbody></table></details>':'';
- return '<article class="game"><span class="game-status">'+h(caption)+'</span>'+teamRow(game.away,away,final&&away>home)+teamRow(game.home,home,final&&home>away)+box+'</article>';
+ const stats=final?[[game.away,1],[game.home,0]].map(([id,n])=>{
+  const t=readTeam(id);
+  if(!t.rosterSource)return '';
+  let url;
+  try{const u=new URL(t.rosterSource);if(u.protocol==='https:'&&!u.username&&!u.password)url=u.href;}catch{}
+  if(!url)return '';
+  const names=Array.isArray(game.leaders?.[n])?game.leaders[n].filter(x=>Array.isArray(x)&&Number.isFinite(x[1])):[];
+  return '<div class="roster-line"><a href="'+h(url)+'">'+h(t.name)+' roster</a> · '+(t.scoringProfiles?names.map(p=>h(p[0])+' '+h(p[1])+' pts').join(', ')||'No named scorers in this simulation':'Verified team-level data only')+'</div>';
+ }).join(''):'';
+ return '<article class="game"><span class="game-status">'+h(caption)+'</span>'+teamRow(game.away,away,final&&away>home)+teamRow(game.home,home,final&&home>away)+box+stats+'</article>';
 }
 function cityOrder(a,b) {
  const i=hosts.indexOf(a),j=hosts.indexOf(b);

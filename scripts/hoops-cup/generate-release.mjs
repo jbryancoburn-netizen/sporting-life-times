@@ -3,12 +3,13 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {empty,release,verifyAppendOnly} from '../../assets/cbb-hoops-cup/release-core.mjs';
+import {lockRosters} from '../../assets/cbb-hoops-cup/roster-lock.mjs';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const path=(p)=>root+p;
 const dir='assets/cbb-hoops-cup/';
 const manifestFile='config/summer-hoops-cup-2027.json';
 const target='data/summer-hoops-cup-2027.json';
-const guarded=['engine.mjs','engine-summer.mjs','simulation.mjs','release-core.mjs'];
+const guarded=['engine.mjs','engine-summer.mjs','simulation.mjs','release-core.mjs','roster-lock.mjs'];
 const utc=new Date();
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(utc);
 if(!existsSync(path(manifestFile))){console.log('Summer Cup is not armed: no reviewed frozen-input manifest.');process.exit(0);}
@@ -26,7 +27,8 @@ const fromCommit=(f)=>JSON.parse(execFileSync('git',['show',freeze.snapshotCommi
 const field=fromCommit('field.json'),models={men:fromCommit('model-men.json'),women:fromCommit('model-women.json')};
 if(String(field.season).replace('–','-')!=='2026-27')throw Error('Wrong frozen field season.');
 const prior=existsSync(path(target))?JSON.parse(readFileSync(path(target))):empty();
-const correct=release({field,models,secret,now:utc});
+const locked=lockRosters(field,models,fromCommit('summer-rosters-2027.json'));
+const correct=release({field,models:locked.models,rosterNotes:locked.notes,secret,now:utc});
 verifyAppendOnly(prior,correct);
 if(JSON.stringify(prior)===JSON.stringify(correct)){console.log('No new Summer Cup draw or results are due.');process.exit(0);}
 const temp=path(target+'.tmp');

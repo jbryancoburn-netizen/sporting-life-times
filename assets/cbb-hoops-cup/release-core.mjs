@@ -39,7 +39,7 @@ function schedule(games){
 const pick=(teamMap,winners,ref)=>Object.hasOwn(teamMap,ref)?ref:winners.get(ref);
 const label=g=>String(g.label??g.round??'');
 const clean=(g,home,away)=>({id:g.id,date:g.date,city:g.city,round:label(g),region:g.region??null,pod:g.pod??null,home,away,releaseAt:g.releaseAt});
-export function release({field,models,secret,now,simulation=play}){
+export function release({field,models,rosterNotes=null,secret,now,simulation=play}){
  if(!Number.isFinite(+new Date(now))||typeof secret!=='string'||secret.length<24)throw new Error('Invalid clock or Summer Cup secret');
  const asOf=+new Date(now), store=empty();
  store.season=String(field.season);
@@ -61,7 +61,7 @@ export function release({field,models,secret,now,simulation=play}){
      const prev=lastDate.get(t);
      if(prev&&Date.parse(g.date)-Date.parse(prev)<172800000)throw new Error('Missing a full off day: '+g.id+' / '+t);
      lastDate.set(t,g.date);
-     const {id,name,div,r,state}=teams[t];result.teams[t]={id,name,div,r,state};
+     const {id,name,div,r,state}=teams[t];result.teams[t]={id,name,div,r,state,...(rosterNotes?.[edition]?.[t]??{})};
     }
     const s=simulation(models[edition],teams[home],teams[away],key(secret,'summer-2027','score',edition,g.id,home,away));
     if(s.ids[0]!==home||s.ids[1]!==away||s.pts[0]===s.pts[1]||![home,away].includes(s.winner))throw new Error('Invalid final: '+g.id);
