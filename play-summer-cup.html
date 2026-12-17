@@ -1,24 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://jbryancoburn-netizen.github.io/sporting-life-times/play-summer-cup.html"><title>Play the Summer Cup | Sports Simulator</title><meta name="description" content="Play the DI–DIII Summer Hoops Cup one matchup at a time."><link rel="stylesheet" href="summer-cup.css?v=summer-2027"><link rel="stylesheet" href="summer-single-game.css?v=1"></head><body>
-<header class="mast"><div class="wrap mast-row"><a href="sports-simulator.html">SPORTS <i>SIMULATOR</i></a><a href="cbb-summer-hoops-cup.html">Shared Summer Cup ↗</a></div></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://jbryancoburn-netizen.github.io/sporting-life-times/play-summer-cup.html"><title>Play the Summer Cup | Sports Simulator</title><meta name="description" content="Play the DI–DIII Summer Hoops Cup one matchup at a time."><link rel="stylesheet" href="summer-cup.css?v=summer-2027"><link rel="stylesheet" href="summer-single-game.css?v=2"></head><body>
+<header class="mast"><div class="wrap mast-row"><a href="sports-simulator.html">SPORTS <i>SIMULATOR</i></a><a href="college-basketball.html">College basketball ↗</a></div></header>
 <main class="wrap">
-<section class="hero"><p class="kicker">Personal simulation / college basketball</p><h1>Play the <em>Summer Cup</em></h1><p class="dek">Pick a matchup. Play one game.</p><p class="hero-note">Your results stay on this browser. The dates organize the bracket; you don’t have to wait for them. Nothing gets posted to the shared Cup, NCAA records or RETRO.</p></section>
+<section class="hero"><p class="kicker">Personal simulation / college basketball</p><h1>Play the <em>Summer Cup</em></h1><p class="dek">One draw. Play each game right on the bracket.</p><p class="hero-note">Your results stay in this browser. The July and August dates are simulated: play whenever you want. Nothing changes NCAA records or RETRO.</p></section>
 <section class="section" aria-labelledby="play-title">
- <div class="section-head"><div><p class="kicker">The game desk</p><h2 id="play-title">Your tournament</h2></div><p class="status" id="single-status" role="status">Loading the bracket…</p></div>
+ <div class="section-head"><div><p class="kicker">The bracket desk</p><h2 id="play-title">Your tournament</h2></div><p class="status" id="single-status" role="status">Loading the bracket…</p></div>
  <form id="single-form" class="run-form"><label>Edition<select id="single-edition"><option value="men">Men’s tournament</option><option value="women">Women’s tournament</option></select></label><label>Draw number<input id="single-seed" type="number" min="1" max="4294967295" step="1" value="2027" required inputmode="numeric"></label><label>Scoring engine<select id="single-version"><option value="2">Calibrated</option><option value="1">Original</option></select></label><button class="quiet" type="submit">Open draw</button><button class="quiet" type="button" id="single-random">New random draw</button></form>
  <p id="single-data" class="data-line"></p>
  <div id="single-champion" aria-live="polite"></div>
- <div class="single-grid">
-  <section class="single-card" aria-labelledby="match-title">
-   <p class="kicker">Choose a ready game</p><h3 id="match-title">Matchup</h3>
-   <div class="run-controls"><label>Find school or city<input type="search" id="single-filter" placeholder="Search available matchups" disabled></label><label>Ready matchups<select id="single-match" disabled></select></label></div>
-   <div id="single-matchup"></div>
-   <div class="run-actions"><button id="single-play" class="play-game" type="button" disabled>Play one game</button><button id="single-reveal" class="quiet" type="button" hidden>Reveal national 64</button></div>
-   <p class="data-line">Selecting a matchup never plays it. Each click of Play one game produces only that result.</p>
-  </section>
-  <section class="single-card" aria-labelledby="result-title"><p class="kicker">One final at a time</p><h3 id="result-title">Latest result</h3><div id="single-latest" aria-live="polite"><p class="empty">No games played yet.</p></div></section>
+ <div class="cup-workbench">
+  <nav id="cup-regions" class="cup-tabs" aria-label="Cup brackets"></nav>
+  <div class="cup-board-head"><div><h3 id="cup-region-title">Regional bracket</h3><p id="cup-region-info" class="data-line"></p></div><button id="single-reveal" class="play-game" type="button" hidden>Draw the National 64</button></div>
+  <div class="run-controls"><label>Find a school or city<input type="search" id="single-filter" placeholder="Find matchups in this bracket" disabled></label><label>Jump to round<select id="cup-round" disabled></select></label></div>
+  <p class="data-line" id="cup-board-note">Tap <strong>Play one game</strong> on a matchup. Its final stays on that card and the winner fills the next slot.</p>
+  <div class="cup-scroll" id="cup-scroll" role="region" aria-labelledby="cup-region-title" aria-describedby="cup-board-note" tabindex="0"><div id="cup-board" class="cup-board"><p>Loading the bracket…</p></div></div>
+  <section id="single-latest-wrap" class="single-card cup-latest" aria-labelledby="result-title" hidden><p class="kicker">Game details</p><h3 id="result-title">Gamefile</h3><div id="single-latest"></div></section>
  </div>
  <details class="history"><summary id="single-history-title">Played games</summary><div id="single-history"></div><button id="single-more" class="quiet" type="button" hidden>Show more results</button></details>
- <div class="run-actions"><button id="single-copy" type="button" class="quiet">Copy draw link</button><a id="single-bracket" href="summer-cup-bracket.html">Browse the Cup bracket ↗</a></div>
+ <div class="run-actions"><button id="single-copy" type="button" class="quiet">Copy draw link</button></div>
 </section>
 <section class="section format"><h2>About the simulation</h2><p>DI, DII and DIII teams open in mixed regional draws. The 64 qualifiers are redrawn across regions. The eight city pods and virtual off days are kept in the bracket. Named scoring comes from available box-score profiles; when those are missing, the engine uses team-level data. <a href="https://github.com/jbryancoburn-netizen/sporting-life-times/blob/main/scripts/hoops-cup/MODEL-VALIDATION.md">Scoring validation</a>.</p></section>
-</main><footer class="wrap">SPORTS SIMULATOR SERIES <span>Fictional games · Real schools</span></footer><script type="module" src="summer-single-game.mjs?v=1"></script></body></html>
+</main><footer class="wrap">SPORTS SIMULATOR SERIES <span>Fictional games · Real schools</span></footer><script type="module" src="summer-single-game.mjs?v=2"></script></body></html>
