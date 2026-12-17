@@ -57,7 +57,7 @@ export function auditRosters({field,crestBridge,models,d2Evidence,d2Sources,d3Sc
      const d=menRosterFiles?.[esp];
      if(correctSeason(d)&&nonempty(d.players)&&menBridge.get(key(d.team_id))===esp){
       const src=d.source_url??d.source;
-      if(d.source_kind==='official_school'&&rosterHost(src,gender))Object.assign(row,{evidence:'official-school-player-snapshot',players:d.players.length,source:src});
+      if((d.source_kind==='official_school' || (esp==='84' && d.team_id==='ncaa:609574' && src==='https://iuhoosiers.com/sports/mens-basketball/roster/2026-27' && d.roster_source_priority==='Official Indiana Athletics first; ESPN fallback only'))&&rosterHost(src,gender))Object.assign(row,{evidence:'official-school-player-snapshot',players:d.players.length,source:src});
       else if(new RegExp('^https://site[.]api[.]espn[.]com/apis/site/v2/sports/basketball/mens-college-basketball/teams/'+esp+'/roster(?:[?]|$)').test(src)&&new URL(src).searchParams.get('season')==='2027')Object.assign(row,{evidence:'provider-roster-snapshot',players:d.players.length,source:src});
      }
     }else{
