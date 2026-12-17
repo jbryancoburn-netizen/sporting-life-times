@@ -1,0 +1,46 @@
+name: Summer Hoops Cup results
+on:
+  schedule:
+    # 1:07, 4:07, 7:07 and 10:07 p.m. Eastern. The late check can catch a missed wave.
+    - cron: '7 17,20,23 19-31 7 *'
+    - cron: '7 17,20,23 1-9 8 *'
+    - cron: '7 2 20-31 7 *'
+    - cron: '7 2 1-10 8 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: summer-hoops-cup-official
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && vars.SUMMER_CUP_2027_ARMED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Release only games due in Eastern time
+        env:
+          SUMMER_CUP_2027_SEED: ${{ secrets.SUMMER_CUP_2027_SEED }}
+        run: node scripts/hoops-cup/generate-release.mjs
+      - name: Publish immutable simulated Cup results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=data/summer-hoops-cup-2027.json
+          git add -- "$file"
+          git diff --cached --quiet -- "$file" && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish due 2027 Summer Hoops Cup simulation'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run publish-newspaper.yml --ref main
