@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-17T03:15:25.752Z",
+  "as_of": "2026-12-17T06:02:25.843Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2625,
     "valid_fixtures": 2625,
-    "eligible_finals": 1706,
+    "eligible_finals": 1707,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 670,
+    "duplicate_scorecards_collapsed": 672,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -590,10 +590,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1477.3,
+      "elo": 1466.9,
       "w": 0,
-      "l": 2,
-      "games_rated": 2,
+      "l": 3,
+      "games_rated": 3,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4615,10 +4615,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1457.6,
-      "w": 0,
+      "elo": 1468,
+      "w": 1,
       "l": 4,
-      "games_rated": 4
+      "games_rated": 5
     },
     {
       "id": "ualr",
@@ -109041,7 +109041,35 @@
       ],
       "pregame_elo_home": 1476.2,
       "pregame_elo_away": 1508.5,
-      "pred_home_pct": 54.7
+      "pred_home_pct": 54.7,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-16-122-707",
+          "date": "2026-12-16",
+          "away": "case-western-reserve-university",
+          "home": "thiel-college",
+          "away_score": 68,
+          "home_score": 45,
+          "neutral": false,
+          "source_url": "https://athletics.case.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.case.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.thielathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6669828",
+        "women-official-2026-12-16-122-707"
+      ],
+      "result_source_urls": [
+        "https://athletics.case.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6669828"
+      ],
+      "official_result_sources": [
+        "https://athletics.case.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.thielathletics.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6669925",
@@ -109079,7 +109107,35 @@
       },
       "pregame_elo_home": 1466.1,
       "pregame_elo_away": 1480,
-      "pred_home_pct": 57.3
+      "pred_home_pct": 57.3,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-16-8530-516",
+          "date": "2026-12-16",
+          "away": "mcmurry-university",
+          "home": "occidental-college",
+          "away_score": 69,
+          "home_score": 62,
+          "neutral": false,
+          "source_url": "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true",
+            "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6669925",
+        "women-official-2026-12-16-8530-516"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6669925",
+        "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.mcmurrysports.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.oxyathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6669966",
@@ -109484,9 +109540,9 @@
       "date": "2026-12-16",
       "away": "penn-tech",
       "home": "carlow-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 52,
+      "home_score": 48,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673394",
       "source_provider": "NCAA GraphQL",
@@ -109692,9 +109748,9 @@
       "date": "2026-12-16",
       "away": "azusa-pacific-university",
       "home": "linfield-university",
-      "status": "live",
-      "away_score": 33,
-      "home_score": 51,
+      "status": "final",
+      "away_score": 54,
+      "home_score": 72,
       "start_time": "9:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6675248",
       "source_provider": "NCAA GraphQL",
@@ -109712,7 +109768,10 @@
           "ncaa_org_id": 30146,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1457.6,
+      "pregame_elo_away": 1477.3,
+      "pred_home_pct": 56.5
     },
     {
       "id": "women-6675399",
