@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-16T09:52:45+00:00",
+  "updated_at_utc": "2026-12-17T00:57:27+00:00",
   "archived_predictions": 1384,
-  "pending_finals": 175,
+  "pending_finals": 173,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -30,11 +30,11 @@
     "espn:401920802"
   ],
   "summary": {
-    "games": 1187,
-    "correct_winners": 845,
-    "winner_accuracy": 0.71188,
-    "margin_mae": 11.8492,
-    "brier": 0.191028
+    "games": 1189,
+    "correct_winners": 847,
+    "winner_accuracy": 0.71236,
+    "margin_mae": 11.849,
+    "brier": 0.190712
   },
   "by_date": {
     "2026-11-06": {
@@ -267,6 +267,13 @@
       "winner_accuracy": 0.84848,
       "margin_mae": 9.5606,
       "brier": 0.11745
+    },
+    "2026-12-16": {
+      "games": 2,
+      "correct_winners": 2,
+      "winner_accuracy": 1.0,
+      "margin_mae": 11.75,
+      "brier": 0.003691
     }
   },
   "coverage_by_date": {
@@ -539,6 +546,12 @@
       "scored": 33,
       "missing": 2,
       "coverage": 0.942857
+    },
+    "2026-12-16": {
+      "verified_finals": 2,
+      "scored": 2,
+      "missing": 0,
+      "coverage": 1.0
     }
   },
   "games": [
@@ -21906,6 +21919,42 @@
       "ratings_as_of": "2026-12-11",
       "venue_verification": "verified_home",
       "venue_arena": "Baxter Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-16",
+      "id": "espn:401906788",
+      "home_id": "ncaa:609743",
+      "away_id": "ncaa:609569",
+      "predicted_home_margin": 28.5,
+      "actual_home_margin": 19,
+      "absolute_margin_error": 9.5,
+      "predicted_home_win_probability": 0.948203,
+      "winner_correct": true,
+      "brier": 0.00268293,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-13T07:55:43.745070+00:00",
+      "ratings_as_of": "2026-12-12",
+      "venue_verification": "verified_home",
+      "venue_arena": "Stegeman Coliseum",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-16",
+      "id": "espn:401924708",
+      "home_id": "ncaa:609707",
+      "away_id": "ncaa:609773",
+      "predicted_home_margin": 26.0,
+      "actual_home_margin": 12,
+      "absolute_margin_error": 14.0,
+      "predicted_home_win_probability": 0.931449,
+      "winner_correct": true,
+      "brier": 0.00469924,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-13T07:55:43.745070+00:00",
+      "ratings_as_of": "2026-12-12",
+      "venue_verification": "verified_home",
+      "venue_arena": "Levien Gymnasium",
       "home_court_elo_applied": 100
     }
   ]
