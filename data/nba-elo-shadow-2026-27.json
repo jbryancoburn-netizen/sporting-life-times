@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 395,
+  "games_played": 396,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -31,11 +31,11 @@
     },
     {
       "team": "MIN",
-      "elo": 1626.867,
-      "games": 27,
+      "elo": 1619.115,
+      "games": 28,
       "forecast_prior": 1579.08,
-      "live_elo": 1634.65,
-      "difference_from_live": -7.783
+      "live_elo": 1620.457,
+      "difference_from_live": -1.342
     },
     {
       "team": "HOU",
@@ -47,11 +47,11 @@
     },
     {
       "team": "LAL",
-      "elo": 1603.812,
-      "games": 25,
+      "elo": 1611.565,
+      "games": 26,
       "forecast_prior": 1582.4835,
-      "live_elo": 1629.348,
-      "difference_from_live": -25.536
+      "live_elo": 1643.541,
+      "difference_from_live": -31.976
     },
     {
       "team": "MEM",
@@ -6969,6 +6969,23 @@
       "home_elo_change": 3.8777603090845014,
       "home_after": 1613.1805305956202,
       "away_after": 1349.5573331693238
+    },
+    {
+      "id": "espn-nba-401910129",
+      "date": "2026-12-17T02:47:00.000Z",
+      "home": "MIN",
+      "away": "LAL",
+      "home_score": 118,
+      "away_score": 121,
+      "home_before": 1626.8671805062409,
+      "away_before": 1603.8122566147836,
+      "home_win_probability": 0.5897599998286198,
+      "forecast_home_win_probability": 0.5826161916857807,
+      "forecast_prior_weight_home": 0.20270270270270271,
+      "forecast_prior_weight_away": 0.21428571428571427,
+      "home_elo_change": -7.752596530089071,
+      "home_after": 1619.1145839761518,
+      "away_after": 1611.5648531448726
     }
   ]
 }

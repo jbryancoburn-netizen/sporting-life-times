@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 395,
+  "games_played": 396,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -15,16 +15,16 @@
       "elo": 1657.843
     },
     {
-      "team": "MIN",
-      "elo": 1634.65
-    },
-    {
       "team": "LAL",
-      "elo": 1629.348
+      "elo": 1643.541
     },
     {
       "team": "HOU",
       "elo": 1626.325
+    },
+    {
+      "team": "MIN",
+      "elo": 1620.457
     },
     {
       "team": "MIA",
@@ -3682,6 +3682,15 @@
       "away_score": 111,
       "date": "2026-12-17T01:30:00.000Z",
       "home_elo_change": 3.673422
+    },
+    {
+      "id": "espn-nba-401910129",
+      "home": "MIN",
+      "away": "LAL",
+      "home_score": 118,
+      "away_score": 121,
+      "date": "2026-12-17T02:47:00.000Z",
+      "home_elo_change": -14.192241
     }
   ],
   "movement": {
@@ -3689,9 +3698,9 @@
     "daily_change": {
       "SAS": 7.54534,
       "BOS": 3.149632,
-      "MIN": 0,
-      "LAL": 0,
+      "LAL": 14.192241,
       "HOU": 3.673422,
+      "MIN": -14.192241,
       "MIA": -14.953801,
       "NYK": 6.125919,
       "ATL": 0,
@@ -3722,9 +3731,9 @@
     "last_week_elo": {
       "SAS": 1693.168,
       "BOS": 1629.334,
-      "MIN": 1640.642,
-      "LAL": 1644.787,
+      "LAL": 1644.788,
       "HOU": 1654.343,
+      "MIN": 1640.641,
       "MIA": 1576.185,
       "NYK": 1563.625,
       "ATL": 1566.949,
