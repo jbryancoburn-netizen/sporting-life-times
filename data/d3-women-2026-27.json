@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-17T23:31:52.076Z",
+  "as_of": "2026-12-17T23:53:58.687Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2625,
     "valid_fixtures": 2625,
-    "eligible_finals": 1709,
+    "eligible_finals": 1711,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 672,
+    "duplicate_scorecards_collapsed": 673,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -458,10 +458,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1488.8,
-      "w": 3,
+      "elo": 1498.7,
+      "w": 4,
       "l": 4,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -1550,10 +1550,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1513.9,
+      "elo": 1504.3,
       "w": 5,
-      "l": 4,
-      "games_rated": 9,
+      "l": 5,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2261,10 +2261,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1521.6,
-      "w": 6,
+      "elo": 1531.1,
+      "w": 7,
       "l": 4,
-      "games_rated": 10
+      "games_rated": 11
     },
     {
       "id": "denison-university",
@@ -3263,10 +3263,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1491.9,
+      "elo": 1482,
       "w": 3,
-      "l": 3,
-      "games_rated": 6,
+      "l": 4,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -110590,8 +110590,8 @@
       "away": "penn-st-brandywine",
       "home": "lafayette",
       "status": "live",
-      "away_score": 9,
-      "home_score": 47,
+      "away_score": 13,
+      "home_score": 60,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6650403",
       "source_provider": "NCAA GraphQL",
@@ -110605,8 +110605,8 @@
       "away": "lyon-college",
       "home": "central-ark",
       "status": "live",
-      "away_score": 17,
-      "home_score": 43,
+      "away_score": 19,
+      "home_score": 62,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6651126",
       "source_provider": "NCAA GraphQL",
@@ -110699,9 +110699,9 @@
       "date": "2026-12-17",
       "away": "marywood-university",
       "home": "houghton-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 16,
+      "home_score": 26,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6667308",
       "source_provider": "NCAA GraphQL",
@@ -110728,7 +110728,7 @@
       "date": "2026-12-17",
       "away": "cedar-crest-college",
       "home": "delaware-valley-university",
-      "status": "live",
+      "status": "final",
       "away_score": 58,
       "home_score": 67,
       "start_time": "5:00 PM ET",
@@ -110750,7 +110750,38 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "venue": "James Work Gymnasium"
+      "venue": "James Work Gymnasium",
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-17-14795-179",
+          "date": "2026-12-17",
+          "away": "cedar-crest-college",
+          "home": "delaware-valley-university",
+          "away_score": 58,
+          "home_score": 67,
+          "neutral": false,
+          "source_url": "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.cedarcrestathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6669876",
+        "women-official-2026-12-17-14795-179"
+      ],
+      "result_source_urls": [
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6669876"
+      ],
+      "official_result_sources": [
+        "https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.cedarcrestathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1521.6,
+      "pregame_elo_away": 1513.9,
+      "pred_home_pct": 60.3
     },
     {
       "id": "women-6670260",
@@ -110790,8 +110821,8 @@
       "away": "washington-col",
       "home": "centenary-university-new-jersey",
       "status": "live",
-      "away_score": 6,
-      "home_score": 10,
+      "away_score": 25,
+      "home_score": 18,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670276",
       "source_provider": "NCAA GraphQL",
@@ -110926,9 +110957,9 @@
       "date": "2026-12-17",
       "away": "guilford-college",
       "home": "asbury-university",
-      "status": "live",
-      "away_score": 44,
-      "home_score": 59,
+      "status": "final",
+      "away_score": 59,
+      "home_score": 68,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674405",
       "source_provider": "NCAA GraphQL",
@@ -110955,7 +110986,10 @@
           "ncaa_org_id": 30243,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1488.8,
+      "pregame_elo_away": 1491.9,
+      "pred_home_pct": 58.8
     },
     {
       "id": "women-6661899",
