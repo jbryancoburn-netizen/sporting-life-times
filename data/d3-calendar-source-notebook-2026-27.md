@@ -54,7 +54,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Brandeis University (73) | verified_university | [Exact verified URL](https://www.brandeisjudges.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Brevard College (30094) | verified_university | [Exact verified URL](https://www.bctornados.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Bridgewater College (Virginia) (75) | verified_university | [Exact verified URL](https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
-| Bridgewater State University (76) | verified_university | [Exact verified URL](https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical) | 11 |
+| Bridgewater State University (76) | verified_university | [Exact verified URL](https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical) | 19 |
 | Brooklyn College (79) | verified_university | [Exact verified URL](https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Buena Vista University (84) | verified_university | [Exact verified URL](https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Buffalo State, State University of New York (85) | verified_university | [Exact verified URL](https://www.buffalostateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 12 |
@@ -70,7 +70,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Carthage College (121) | verified_university | [Exact verified URL](https://athletics.carthage.edu/sports/mens-basketball/schedule?grid=true) | 14 |
 | Case Western Reserve University (122) | verified_university | [Exact verified URL](https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
 | Catholic University (124) | verified_university | [Exact verified URL](https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
-| Centenary College (Louisiana) (125) | verified_university | [Exact verified URL](https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical) | 8 |
+| Centenary College (Louisiana) (125) | verified_university | [Exact verified URL](https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical) | 16 |
 | Centenary University (New Jersey) (12884) | verified_university | [Exact verified URL](https://www.centenarycyclones.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Central College (Iowa) (126) | verified_university | [Exact verified URL](https://athletics.central.edu/sports/mens-basketball/schedule?grid=true) | 18 |
 | Centre College (132) | verified_university | [Exact verified URL](https://www.centrecolonels.com/sports/mens-basketball/schedule?grid=true) | 16 |
@@ -118,8 +118,8 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Eureka College (218) | verified_conference | [Exact verified URL](https://sliac.org/schedule.aspx?schedule=2031) | 18 |
 | Fairleigh Dickinson University, Florham (221) | verified_university | [Exact verified URL](https://www.fdudevils.com/sports/mbball/schedule?grid=true) | 16 |
 | Farmingdale State College (27892) | verified_university | [Exact verified URL](https://www.farmingdalesports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 10 |
-| Fitchburg State University (227) | verified_university | [Exact verified URL](https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical) | 11 |
-| Framingham State University (238) | verified_university | [Exact verified URL](https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical) | 12 |
+| Fitchburg State University (227) | verified_university | [Exact verified URL](https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical) | 21 |
+| Framingham State University (238) | verified_university | [Exact verified URL](https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical) | 21 |
 | Franciscan University of Steubenville (30069) | verified_university | [Exact verified URL](https://www.franciscanathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Franklin & Marshall College (239) | verified_university | [Exact verified URL](https://www.godiplomats.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Franklin College (2694) | verified_university | [Exact verified URL](https://franklingrizzlies.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
@@ -273,7 +273,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Roanoke College (578) | verified_university | [Exact verified URL](https://maroons.roanoke.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Rochester Institute of Technology (580) | verified_university | [Exact verified URL](https://www.ritathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Rockford University (582) | verified_university | [Exact verified URL](https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
-| Roger Williams University (583) | verified_university | [Exact verified URL](https://www.rwuhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
+| Roger Williams University (583) | verified_university | [Exact verified URL](https://www.rwuhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Rose-Hulman Institute of Technology (585) | verified_university | [Exact verified URL](https://athletics.rose-hulman.edu/sports/mens-basketball/schedule?grid=true) | 23 |
 | Rowan University (259) | verified_university | [Exact verified URL](https://www.rowanathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Russell Sage College (11036) | verified_conference | [Exact verified URL](https://empire8.com/schedule.aspx?schedule=3175) | 15 |
