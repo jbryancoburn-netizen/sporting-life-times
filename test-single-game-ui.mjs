@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {createSingleCup} from './assets/cbb-hoops-cup/single-game-cup.mjs';
+const data=name=>JSON.parse(fs.readFileSync(new URL('./assets/cbb-hoops-cup/'+name,import.meta.url),'utf8'));
+const field=data('field.json'),man=data('model-men.json'),women=data('model-women.json');
+const raw=fs.readFileSync(new URL('summer-single-game.mjs',import.meta.url),'utf8').replace(/^import .*\n/m,'').replace('import.meta.url',JSON.stringify('https://example.test/summer-single-game.mjs'));
+const store={};
+async function boot(url){
+ const n={};const empty=()=>({disabled:false,hidden:false,value:'',innerHTML:'',textContent:'',actions:{},addEventListener(k,v){this.actions[k]=v;},parentElement:null});
+ const ele=id=>n[id]??=empty();
+ const env={URL,Intl,console,createSingleCup,location:{href:url},history:{replaceState(){}},navigator:{clipboard:{writeText(){}}},crypto:{getRandomValues:()=>[913]},document:{getElementById:ele},fetch:async u=>({ok:true,json:async()=>u.href.endsWith('model-men.json')?man:u.href.endsWith('model-women.json')?women:u.href.endsWith('field.json')?field:{}}),localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v}};
+ vm.runInNewContext(raw,env);await new Promise(r=>setImmediate(r));
+ return ele;
+}
+const href='https://example.test/summer-cup-rehearsal.html?gender=men&seed=2027&engine=2&through=2027-08-08';
+const titles=await boot(href);
+const status=()=>titles('single-status').textContent;
+assert.match(status(),/^0 games played/);
+assert.match(titles('single-latest').innerHTML,/No games played yet/);
+assert(titles('single-reveal').hidden);
+const pick=[...titles('single-match').innerHTML.matchAll(/value="([^"]+)"/g)][3][1];
+titles('single-match').actions.change({target:{value:pick}});
+assert.match(status(),/^0 games played/);
+titles('single-play').actions.click();
+assert.match(status(),/^1 games played/);
+assert.match(titles('single-latest').innerHTML,/Simulated final/);
+const snapshot=JSON.parse(store['slt-summer-single-game-v1']);
+assert.deepEqual(Object.values(snapshot.records)[0].ids,[pick]);
+titles('single-play').actions.click();
+assert.match(status(),/^2 games played/);
+const after=await boot(href);
+assert.match(after('single-status').textContent,/^2 games played/);
+after('single-edition').actions.change({target:{value:'women'}});
+await new Promise(r=>setImmediate(r));
+assert.match(after('single-status').textContent,/^0 games played/);
+console.log('One click posts one personal final. Selecting, changing edition and old fast-forward URLs simulate zero. Reload restores only explicitly played matches.');
