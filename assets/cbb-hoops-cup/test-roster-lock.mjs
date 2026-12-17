@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {lockRosters} from './roster-lock.mjs';
+const field={editions:{men:{teams:[{id:'a'}]},women:{teams:[{id:'b'}]}}};
+const models={men:{teams:{a:{players:[['René Jones',.2],['Not on roster',.2],['Jo Smith',.1]]}}},women:{teams:{b:{players:[]}}}};
+const group={source:'https://athletics.example/official-roster',players:['Rene Jones','Jo Smith','Jo  Smith','Jane Doe','Ada Person','June Finn']};
+const roster={season:'2026–27',editions:{men:{a:group},women:{b:group}}};
+const out=lockRosters(field,models,roster);
+assert.deepEqual(out.models.men.teams.a.players,[['Rene Jones',.2]]);
+assert.equal(out.notes.women.b.scoringProfiles,0);
+assert.equal(out.notes.men.a.rosterSize,6);
+assert.deepEqual(out.models.women.teams.b.players,[]);
+assert.equal(models.men.teams.a.players.length,3);
+assert.throws(()=>lockRosters(field,models,{season:'2026-27',editions:{men:{a:group},women:{}}}));
+assert.throws(()=>lockRosters(field,models,{season:'2026-27',editions:{men:{a:{...group,source:'javascript:alert(0)'}},women:{b:group}}}));
+console.log('Roster gate rejects missing school rosters, omits unverified/ambiguous players, and does not guess stats.');
