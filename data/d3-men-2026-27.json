@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-17T20:34:14.892Z",
+  "as_of": "2026-12-17T22:00:21.772Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 2668,
     "valid_fixtures": 2668,
-    "eligible_finals": 1682,
+    "eligible_finals": 1685,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 651,
+    "duplicate_scorecards_collapsed": 652,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -277,10 +277,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1496.9,
-      "w": 4,
+      "elo": 1506.6,
+      "w": 5,
       "l": 5,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -1509,10 +1509,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1543,
+      "elo": 1532.9,
       "w": 6,
-      "l": 2,
-      "games_rated": 8,
+      "l": 3,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2299,10 +2299,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1533.5,
-      "w": 6,
+      "elo": 1543.6,
+      "w": 7,
       "l": 3,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -3238,10 +3238,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1465.3,
-      "w": 2,
+      "elo": 1476.2,
+      "w": 3,
       "l": 5,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4360,10 +4360,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1495.6,
+      "elo": 1485.9,
       "w": 5,
-      "l": 6,
-      "games_rated": 11,
+      "l": 7,
+      "games_rated": 12,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10603,10 +10603,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1497.9,
+      "elo": 1487,
       "w": 4,
-      "l": 4,
-      "games_rated": 8,
+      "l": 5,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -111579,9 +111579,9 @@
       "date": "2026-12-17",
       "away": "case-western-reserve-university",
       "home": "denison-university",
-      "status": "live",
-      "away_score": 61,
-      "home_score": 62,
+      "status": "final",
+      "away_score": 69,
+      "home_score": 73,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670829",
       "source_provider": "NCAA GraphQL",
@@ -111607,16 +111607,47 @@
       "venue_source_urls": [
         "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.denisonbigred.com/sports/mbball/schedule?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-17-122-182",
+          "date": "2026-12-17",
+          "away": "case-western-reserve-university",
+          "home": "denison-university",
+          "away_score": 69,
+          "home_score": 73,
+          "neutral": false,
+          "source_url": "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.denisonbigred.com/sports/mbball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6670829",
+        "men-official-2026-12-17-122-182"
+      ],
+      "result_source_urls": [
+        "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670829"
+      ],
+      "official_result_sources": [
+        "https://athletics.case.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.denisonbigred.com/sports/mbball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1533.5,
+      "pregame_elo_away": 1543,
+      "pred_home_pct": 57.9
     },
     {
       "id": "men-6671561",
       "date": "2026-12-17",
       "away": "keystone-college",
       "home": "alvernia-university",
-      "status": "live",
-      "away_score": 22,
-      "home_score": 30,
+      "status": "final",
+      "away_score": 67,
+      "home_score": 89,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6671561",
       "source_provider": "NCAA GraphQL",
@@ -111642,7 +111673,10 @@
           "ncaa_org_id": 938,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1496.9,
+      "pregame_elo_away": 1495.6,
+      "pred_home_pct": 59.4
     },
     {
       "id": "men-6673897",
@@ -111672,9 +111706,9 @@
       "date": "2026-12-17",
       "away": "washington-and-lee-university",
       "home": "greensboro-college",
-      "status": "live",
-      "away_score": 63,
-      "home_score": 69,
+      "status": "final",
+      "away_score": 68,
+      "home_score": 74,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674335",
       "source_provider": "NCAA GraphQL",
@@ -111700,7 +111734,10 @@
       "venue_source_urls": [
         "https://generalssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.greensborocollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1465.3,
+      "pregame_elo_away": 1497.9,
+      "pred_home_pct": 54.7
     },
     {
       "id": "men-6675114",
