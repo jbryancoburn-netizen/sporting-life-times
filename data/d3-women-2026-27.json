@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-17T02:28:27.256Z",
+  "as_of": "2026-12-17T03:15:25.752Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2625,
     "valid_fixtures": 2625,
-    "eligible_finals": 1703,
+    "eligible_finals": 1706,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 668,
+    "duplicate_scorecards_collapsed": 670,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -4376,10 +4376,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1433.3,
-      "w": 1,
+      "elo": 1443.3,
+      "w": 2,
       "l": 7,
-      "games_rated": 8
+      "games_rated": 9
     },
     {
       "id": "lancaster-bible-college",
@@ -4861,10 +4861,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1439.5,
+      "elo": 1429.5,
       "w": 2,
-      "l": 7,
-      "games_rated": 9,
+      "l": 8,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -5072,10 +5072,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1480,
-      "w": 3,
+      "elo": 1493.7,
+      "w": 4,
       "l": 6,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -5291,10 +5291,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1492,
-      "w": 3,
+      "elo": 1505,
+      "w": 4,
       "l": 4,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6058,10 +6058,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1466.1,
+      "elo": 1452.4,
       "w": 2,
-      "l": 4,
-      "games_rated": 6,
+      "l": 5,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -8028,10 +8028,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1456,
+      "elo": 1443,
       "w": 2,
-      "l": 7,
-      "games_rated": 9,
+      "l": 8,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -108972,9 +108972,9 @@
       "date": "2026-12-16",
       "away": "milwaukee-school-of-engineering",
       "home": "st-norbert-college",
-      "status": "live",
-      "away_score": 61,
-      "home_score": 49,
+      "status": "final",
+      "away_score": 65,
+      "home_score": 52,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669442",
       "source_provider": "NCAA GraphQL",
@@ -109000,7 +109000,10 @@
       "venue_source_urls": [
         "https://athletics.snc.edu/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://go-raiders.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1456,
+      "pregame_elo_away": 1492,
+      "pred_home_pct": 54.2
     },
     {
       "id": "women-6669828",
@@ -109045,9 +109048,9 @@
       "date": "2026-12-16",
       "away": "mcmurry-university",
       "home": "occidental-college",
-      "status": "live",
-      "away_score": 61,
-      "home_score": 54,
+      "status": "final",
+      "away_score": 69,
+      "home_score": 62,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669925",
       "source_provider": "NCAA GraphQL",
@@ -109073,7 +109076,10 @@
           "ncaa_org_id": 516,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1466.1,
+      "pregame_elo_away": 1480,
+      "pred_home_pct": 57.3
     },
     {
       "id": "women-6669966",
@@ -109420,7 +109426,35 @@
       ],
       "pregame_elo_home": 1462.1,
       "pregame_elo_away": 1453.5,
-      "pred_home_pct": 60.4
+      "pred_home_pct": 60.4,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-16-1226-8597",
+          "date": "2026-12-16",
+          "away": "university-of-minnesota-morris",
+          "home": "martin-luther-college",
+          "away_score": 71,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://www.morriscougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.mlcknights.com/sports/wbball/schedule?grid=true",
+            "https://www.morriscougars.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672404",
+        "women-official-2026-12-16-1226-8597"
+      ],
+      "result_source_urls": [
+        "https://www.morriscougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672404"
+      ],
+      "official_result_sources": [
+        "https://www.mlcknights.com/sports/wbball/schedule?grid=true",
+        "https://www.morriscougars.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6673367",
@@ -109512,7 +109546,35 @@
       },
       "pregame_elo_home": 1541.3,
       "pregame_elo_away": 1372.5,
-      "pred_home_pct": 79.3
+      "pred_home_pct": 79.3,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-16-30236-30094",
+          "date": "2026-12-16",
+          "away": "warren-wilson-college",
+          "home": "brevard-college",
+          "away_score": 43,
+          "home_score": 86,
+          "neutral": false,
+          "source_url": "https://www.bctornados.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.bctornados.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6673515",
+        "women-official-2026-12-16-30236-30094"
+      ],
+      "result_source_urls": [
+        "https://www.bctornados.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673515"
+      ],
+      "official_result_sources": [
+        "https://warrenwilsonowls.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.bctornados.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6673707",
@@ -109600,9 +109662,9 @@
       "date": "2026-12-16",
       "away": "marian-university-wisconsin",
       "home": "lakeland-university",
-      "status": "live",
-      "away_score": 36,
-      "home_score": 49,
+      "status": "final",
+      "away_score": 40,
+      "home_score": 55,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6675148",
       "source_provider": "NCAA GraphQL",
@@ -109620,7 +109682,10 @@
       "venue_location": "Plymouth, Wis.",
       "venue_source_urls": [
         "https://www.sabreathletics.com/sports/wbball/schedule?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1433.3,
+      "pregame_elo_away": 1439.5,
+      "pred_home_pct": 58.4
     },
     {
       "id": "women-6675248",
@@ -109628,8 +109693,8 @@
       "away": "azusa-pacific-university",
       "home": "linfield-university",
       "status": "live",
-      "away_score": 8,
-      "home_score": 23,
+      "away_score": 33,
+      "home_score": 51,
       "start_time": "9:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6675248",
       "source_provider": "NCAA GraphQL",
