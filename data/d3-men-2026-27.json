@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-16T23:02:46.808Z",
+  "as_of": "2026-12-17T00:16:02.022Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,16 +16,16 @@
     "confirmed_d3_teams": 406,
     "published_games": 2667,
     "valid_fixtures": 2667,
-    "eligible_finals": 1659,
+    "eligible_finals": 1660,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 641,
+    "duplicate_scorecards_collapsed": 643,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
     "historical_neutral_scorecard_disputes_resolved": 0,
-    "scanned_days": 14,
+    "scanned_days": 13,
     "failed_days": [
       {
         "date": "2026-12-23",
@@ -33,6 +33,10 @@
       },
       {
         "date": "2026-12-24",
+        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
+      },
+      {
+        "date": "2026-12-25",
         "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
       }
     ],
@@ -537,10 +541,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1456.3,
-      "w": 2,
+      "elo": 1470.2,
+      "w": 3,
       "l": 5,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -11160,10 +11164,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1445.3,
+      "elo": 1431.5,
       "w": 1,
-      "l": 6,
-      "games_rated": 7,
+      "l": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -109753,9 +109757,9 @@
       "date": "2026-12-16",
       "away": "christopher-newport-university",
       "home": "batten-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 7,
+      "home_score": 4,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661347",
       "source_provider": "NCAA GraphQL",
@@ -109805,9 +109809,9 @@
       "date": "2026-12-16",
       "away": "manchester-university",
       "home": "earlham-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 23,
+      "home_score": 8,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6663276",
       "source_provider": "NCAA GraphQL",
@@ -109840,9 +109844,9 @@
       "date": "2026-12-16",
       "away": "capital-university",
       "home": "baldwin-wallace-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 44,
+      "home_score": 48,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664382",
       "source_provider": "NCAA GraphQL",
@@ -109943,9 +109947,9 @@
       "date": "2026-12-16",
       "away": "southern-virginia-university",
       "home": "regent-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 38,
+      "home_score": 48,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6666156",
       "source_provider": "NCAA GraphQL",
@@ -110006,9 +110010,9 @@
       "date": "2026-12-16",
       "away": "averett-university",
       "home": "william-peace-university",
-      "status": "live",
-      "away_score": 79,
-      "home_score": 69,
+      "status": "final",
+      "away_score": 90,
+      "home_score": 86,
       "start_time": "4:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6668785",
       "source_provider": "NCAA GraphQL",
@@ -110028,7 +110032,38 @@
           "ncaa_org_id": 44,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-16-44-17094",
+          "date": "2026-12-16",
+          "away": "averett-university",
+          "home": "william-peace-university",
+          "away_score": 90,
+          "home_score": 86,
+          "neutral": false,
+          "source_url": "https://www.averettcougars.com/sports/mbball/schedule?grid=true",
+          "official_result_sources": [
+            "https://www.averettcougars.com/sports/mbball/schedule?grid=true",
+            "https://www.gopeacepacers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6668785",
+        "men-official-2026-12-16-44-17094"
+      ],
+      "result_source_urls": [
+        "https://www.averettcougars.com/sports/mbball/schedule?grid=true",
+        "https://www.ncaa.com/game/6668785"
+      ],
+      "official_result_sources": [
+        "https://www.averettcougars.com/sports/mbball/schedule?grid=true",
+        "https://www.gopeacepacers.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1445.3,
+      "pregame_elo_away": 1456.3,
+      "pred_home_pct": 57.7
     },
     {
       "id": "men-6668841",
@@ -110066,7 +110101,35 @@
       },
       "pregame_elo_home": 1529.4,
       "pregame_elo_away": 1564.3,
-      "pred_home_pct": 54.3
+      "pred_home_pct": 54.3,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-16-730-211",
+          "date": "2026-12-16",
+          "away": "ursinus-college",
+          "home": "elizabethtown-college",
+          "away_score": 73,
+          "home_score": 83,
+          "neutral": false,
+          "source_url": "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "official_result_sources": [
+            "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+            "https://www.ursinusathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6668841",
+        "men-official-2026-12-16-730-211"
+      ],
+      "result_source_urls": [
+        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ncaa.com/game/6668841"
+      ],
+      "official_result_sources": [
+        "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ursinusathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6669278",
@@ -110207,9 +110270,9 @@
       "date": "2026-12-16",
       "away": "huntingdon-college",
       "home": "alice-lloyd",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 85,
+      "home_score": 84,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670803",
       "source_provider": "NCAA GraphQL",
@@ -110440,9 +110503,9 @@
       "date": "2026-12-16",
       "away": "otterbein-university",
       "home": "marietta-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 14,
+      "home_score": 12,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672103",
       "source_provider": "NCAA GraphQL",
@@ -110476,8 +110539,8 @@
       "away": "north-park-university",
       "home": "depauw-university",
       "status": "live",
-      "away_score": 5,
-      "home_score": 5,
+      "away_score": 56,
+      "home_score": 62,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672137",
       "source_provider": "NCAA GraphQL",
@@ -110510,9 +110573,9 @@
       "date": "2026-12-16",
       "away": "worcester-polytechnic-institute",
       "home": "lasell-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 31,
+      "home_score": 49,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673063",
       "source_provider": "NCAA GraphQL",
