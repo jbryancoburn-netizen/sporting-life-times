@@ -2,17 +2,17 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 387,
+  "games_played": 390,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
     {
       "team": "SAS",
-      "elo": 1688.452
+      "elo": 1695.997
     },
     {
       "team": "BOS",
-      "elo": 1654.693
+      "elo": 1657.843
     },
     {
       "team": "MIN",
@@ -68,7 +68,7 @@
     },
     {
       "team": "DAL",
-      "elo": 1502.404
+      "elo": 1513.555
     },
     {
       "team": "PHX",
@@ -84,7 +84,7 @@
     },
     {
       "team": "TOR",
-      "elo": 1460.551
+      "elo": 1453.006
     },
     {
       "team": "IND",
@@ -100,7 +100,7 @@
     },
     {
       "team": "BKN",
-      "elo": 1398.971
+      "elo": 1387.82
     },
     {
       "team": "LAC",
@@ -116,7 +116,7 @@
     },
     {
       "team": "WAS",
-      "elo": 1353.736
+      "elo": 1350.587
     },
     {
       "team": "MIL",
@@ -3576,6 +3576,15 @@
       "home_elo_change": -16.129595
     },
     {
+      "id": "espn-nba-401910117",
+      "home": "BOS",
+      "away": "WAS",
+      "home_score": 119,
+      "away_score": 114,
+      "date": "2026-12-17T00:00:00.000Z",
+      "home_elo_change": 3.149632
+    },
+    {
       "id": "espn-nba-401910118",
       "home": "CHA",
       "away": "LAC",
@@ -3610,13 +3619,31 @@
       "away_score": 130,
       "date": "2026-12-17T00:00:00.000Z",
       "home_elo_change": -21.428562
+    },
+    {
+      "id": "espn-nba-401910122",
+      "home": "BKN",
+      "away": "DAL",
+      "home_score": 118,
+      "away_score": 124,
+      "date": "2026-12-17T00:30:00.000Z",
+      "home_elo_change": -11.150988
+    },
+    {
+      "id": "espn-nba-401910123",
+      "home": "TOR",
+      "away": "SAS",
+      "home_score": 93,
+      "away_score": 106,
+      "date": "2026-12-17T00:30:00.000Z",
+      "home_elo_change": -7.54534
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-16",
     "daily_change": {
-      "SAS": 0,
-      "BOS": 0,
+      "SAS": 7.54534,
+      "BOS": 3.149632,
       "MIN": 0,
       "LAL": 0,
       "HOU": 0,
@@ -3630,25 +3657,25 @@
       "ORL": -21.428562,
       "POR": 0,
       "MEM": 0,
-      "DAL": 0,
+      "DAL": 11.150988,
       "PHX": 20.372804,
       "GSW": -16.231324,
       "CLE": 21.428562,
-      "TOR": 0,
+      "TOR": -7.54534,
       "IND": 16.231324,
       "CHA": 12.36027,
       "CHI": 0,
-      "BKN": 0,
+      "BKN": -11.150988,
       "LAC": -12.36027,
       "NOP": 0,
       "UTA": 0,
-      "WAS": 0,
+      "WAS": -3.149632,
       "MIL": 0,
       "SAC": 0
     },
     "last_week_eastern_date": "2026-12-09",
     "last_week_elo": {
-      "SAS": 1693.169,
+      "SAS": 1693.168,
       "BOS": 1629.334,
       "MIN": 1640.642,
       "LAL": 1644.787,
