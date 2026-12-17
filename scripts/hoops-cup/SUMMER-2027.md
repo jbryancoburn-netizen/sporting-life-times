@@ -16,7 +16,7 @@ The calendar can be served now, but the official release intentionally stays off
       "moduleSha256": {
         "engine.mjs": "<SHA-256>",
         "engine-summer.mjs": "<SHA-256>",
-        "simulation.mjs": "<SHA-256>",
+        "simulation-v2.mjs": "<SHA-256>",
         "release-core.mjs": "<SHA-256>",
         "roster-lock.mjs": "<SHA-256>"
       }

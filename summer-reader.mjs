@@ -48,6 +48,7 @@ function setStatus() {
   status.textContent=!fetched?'Checking published results…':!summary?'Feed unavailable · Showing calendar':released()?'Published through '+fmt(released()):'Awaiting the July 19 opener';
   for(const button of $('summer-edition').querySelectorAll('button[data-edition]'))button.setAttribute('aria-pressed',String(button.dataset.edition===edition));
   $('summer-replay').href='cbb-hoops-cup.html?gender='+edition;
+  if($('summer-bracket-link'))$('summer-bracket-link').href='summer-cup-bracket.html?gender='+edition;
 }
 function getCalendarButton([day,label,title]) {
  return '<button type="button" class="date-button'+(day===drawDay?' draw':'')+'" data-day="'+day+'" aria-pressed="'+(day===selectedDate)+'" aria-label="'+h(label+' · '+title)+'">'+label+(day===drawDay?' · Draw':'')+'</button>';

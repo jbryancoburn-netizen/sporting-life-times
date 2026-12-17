@@ -1,11 +1,11 @@
 import {createHmac} from 'node:crypto';
 import {buildSummer,buildNational} from './engine-summer.mjs';
-import {play} from './simulation.mjs';
+import {play} from './simulation-v2.mjs';
 
 export const FIRST = '2027-07-19', LAST = '2027-08-08';
 export const EDITIONS=['men','women'];
 const REVEAL='2027-07-28T23:00:00Z'; // 7 pm Eastern in July
-export const empty = () => ({version:1,season:'2026–27',event:'Summer Hoops Cup 2027',mode:'simulated',publishedThrough:null,editions:{men:{draw:null,games:[],teams:{}},women:{draw:null,games:[],teams:{}}}});
+export const empty = () => ({version:1,season:'2026–27',event:'Summer Hoops Cup 2027',mode:'simulated',publishedThrough:null,editions:{men:{draw:null,regionalDraw:null,games:[],teams:{}},women:{draw:null,regionalDraw:null,games:[],teams:{}}}});
 function key(secret, ...parts){
  const s=createHmac('sha256',secret).update(JSON.stringify(parts)).digest().readUInt32BE(0);
  return s||1;
@@ -44,6 +44,7 @@ export function release({field,models,rosterNotes=null,secret,now,simulation=pla
  const asOf=+new Date(now), store=empty();
  store.season=String(field.season);
  const canReveal=asOf>=Date.parse(REVEAL);
+ const canRevealRegion=asOf>=Date.parse(FIRST+"T17:00:00Z");
  if(asOf<Date.parse(FIRST)) return store;
  for (const edition of EDITIONS){
   const teamList=field.editions[edition].teams;
@@ -65,18 +66,26 @@ export function release({field,models,rosterNotes=null,secret,now,simulation=pla
     }
     const s=simulation(models[edition],teams[home],teams[away],key(secret,'summer-2027','score',edition,g.id,home,away));
     if(s.ids[0]!==home||s.ids[1]!==away||s.pts[0]===s.pts[1]||![home,away].includes(s.winner))throw new Error('Invalid final: '+g.id);
-    const final={...clean(g,home,away),scoreHome:s.pts[0],scoreAway:s.pts[1],overtime:s.ot,winner:s.winner,periods:s.sections,leaders:s.leaders};
+    const final={...clean(g,home,away),scoreHome:s.pts[0],scoreAway:s.pts[1],overtime:s.ot,winner:s.winner,periods:s.sections,leaders:s.leaders,box:s.box??null};
     winners.set(g.id,s.winner);
     result.games.push(final);
     if(!store.publishedThrough||g.date>store.publishedThrough)store.publishedThrough=g.date;
    }
   }
+  function drawSlots(games){
+   return schedule(games).map(g=>{
+    const hp=Object.hasOwn(teams,g.home),ap=Object.hasOwn(teams,g.away);
+    for(const id of [hp?g.home:null,ap?g.away:null])if(id){const {id:teamId,name,div,r,state}=teams[id];result.teams[id]={id:teamId,name,div,r,state,...(rosterNotes?.[edition]?.[id]??{})};}
+    return {...clean(g,hp?g.home:null,ap?g.away:null),homeFrom:hp?null:g.home,awayFrom:ap?null:g.away};
+   });
+  }
+  if(canRevealRegion)result.regionalDraw=drawSlots(cup.regional);
   execute(cup.regional);
   if(canReveal){
    const qualifiers=cup.qualifierRefs.map(list=>list.map(ref=>pick(teams,winners,ref)));
    if(qualifiers.some(group=>group.some(id=>!id)))throw new Error('National draw cannot reveal before every qualifier is known');
    const national=buildNational(cup,qualifiers);
-   result.draw=schedule(national.games).map(g=>clean(g,Object.hasOwn(teams,g.home)?g.home:null,Object.hasOwn(teams,g.away)?g.away:null));
+   result.draw=drawSlots(national.games);
    execute(national.games);
    if(asOf>=Date.parse(LAST+'T23:00:00Z')&&result.games.length!==teamList.length-1)throw new Error('Incomplete final edition '+edition);
   }
@@ -88,6 +97,7 @@ export function verifyAppendOnly(prior,next){
  if(prior?.version!==next.version||prior?.mode!=='simulated')throw new Error('Unexpected prior feed');
  for(const edition of EDITIONS){
   const before=prior.editions[edition],after=next.editions[edition];
+  if(before.regionalDraw&&normalized(before.regionalDraw)!==normalized(after.regionalDraw))throw new Error('Published regional draw cannot change: '+edition);
   if(before.draw&&normalized(before.draw)!==normalized(after.draw))throw new Error('Published draw cannot change: '+edition);
   const published=new Map(after.games.map(g=>[g.id,g]));
   if(published.size!==after.games.length)throw new Error('Repeated game ID: '+edition);
