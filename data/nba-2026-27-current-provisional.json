@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 383,
+  "games_played": 384,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -87,6 +87,10 @@
       "elo": 1449.143
     },
     {
+      "team": "CHA",
+      "elo": 1436.179
+    },
+    {
       "team": "CHI",
       "elo": 1435.855
     },
@@ -95,16 +99,12 @@
       "elo": 1433.776
     },
     {
-      "team": "CHA",
-      "elo": 1423.819
-    },
-    {
       "team": "BKN",
       "elo": 1398.971
     },
     {
       "team": "LAC",
-      "elo": 1397.066
+      "elo": 1384.706
     },
     {
       "team": "NOP",
@@ -3574,12 +3574,21 @@
       "away_score": 120,
       "date": "2026-12-16T04:00:00.000Z",
       "home_elo_change": -16.129595
+    },
+    {
+      "id": "espn-nba-401910118",
+      "home": "CHA",
+      "away": "LAC",
+      "home_score": 109,
+      "away_score": 86,
+      "date": "2026-12-17T00:00:00.000Z",
+      "home_elo_change": 12.36027
     }
   ],
   "movement": {
-    "as_of_eastern_date": "2026-12-15",
+    "as_of_eastern_date": "2026-12-16",
     "daily_change": {
-      "SAS": 6.674973,
+      "SAS": 0,
       "BOS": 0,
       "MIN": 0,
       "LAL": 0,
@@ -3589,28 +3598,28 @@
       "DET": 0,
       "ATL": 0,
       "ORL": 0,
-      "DEN": 16.129595,
+      "DEN": 0,
       "PHI": 0,
       "OKC": 0,
-      "POR": -16.129595,
+      "POR": 0,
       "MEM": 0,
       "DAL": 0,
       "GSW": 0,
       "PHX": 0,
       "TOR": 0,
-      "CLE": -6.674973,
+      "CLE": 0,
+      "CHA": 12.36027,
       "CHI": 0,
       "IND": 0,
-      "CHA": 0,
       "BKN": 0,
-      "LAC": 0,
+      "LAC": -12.36027,
       "NOP": 0,
       "UTA": 0,
       "WAS": 0,
       "MIL": 0,
       "SAC": 0
     },
-    "last_week_eastern_date": "2026-12-08",
+    "last_week_eastern_date": "2026-12-09",
     "last_week_elo": {
       "SAS": 1693.169,
       "BOS": 1629.334,
@@ -3632,9 +3641,9 @@
       "PHX": 1471.355,
       "TOR": 1473.725,
       "CLE": 1481.414,
+      "CHA": 1404.098,
       "CHI": 1404.814,
       "IND": 1424.776,
-      "CHA": 1404.099,
       "BKN": 1374.885,
       "LAC": 1407.62,
       "NOP": 1366.442,
