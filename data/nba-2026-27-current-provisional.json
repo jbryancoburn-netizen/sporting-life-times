@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 384,
+  "games_played": 387,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -35,16 +35,8 @@
       "elo": 1580.168
     },
     {
-      "team": "DET",
-      "elo": 1571.985
-    },
-    {
       "team": "ATL",
       "elo": 1563.269
-    },
-    {
-      "team": "ORL",
-      "elo": 1558.718
     },
     {
       "team": "DEN",
@@ -59,6 +51,14 @@
       "elo": 1553.251
     },
     {
+      "team": "DET",
+      "elo": 1551.612
+    },
+    {
+      "team": "ORL",
+      "elo": 1537.289
+    },
+    {
       "team": "POR",
       "elo": 1533.202
     },
@@ -71,20 +71,24 @@
       "elo": 1502.404
     },
     {
-      "team": "GSW",
-      "elo": 1494.691
+      "team": "PHX",
+      "elo": 1486.295
     },
     {
-      "team": "PHX",
-      "elo": 1465.923
+      "team": "GSW",
+      "elo": 1478.46
+    },
+    {
+      "team": "CLE",
+      "elo": 1470.571
     },
     {
       "team": "TOR",
       "elo": 1460.551
     },
     {
-      "team": "CLE",
-      "elo": 1449.143
+      "team": "IND",
+      "elo": 1450.007
     },
     {
       "team": "CHA",
@@ -93,10 +97,6 @@
     {
       "team": "CHI",
       "elo": 1435.855
-    },
-    {
-      "team": "IND",
-      "elo": 1433.776
     },
     {
       "team": "BKN",
@@ -3583,6 +3583,33 @@
       "away_score": 86,
       "date": "2026-12-17T00:00:00.000Z",
       "home_elo_change": 12.36027
+    },
+    {
+      "id": "espn-nba-401910119",
+      "home": "DET",
+      "away": "PHX",
+      "home_score": 108,
+      "away_score": 120,
+      "date": "2026-12-17T00:00:00.000Z",
+      "home_elo_change": -20.372804
+    },
+    {
+      "id": "espn-nba-401910120",
+      "home": "IND",
+      "away": "GSW",
+      "home_score": 129,
+      "away_score": 106,
+      "date": "2026-12-17T00:00:00.000Z",
+      "home_elo_change": 16.231324
+    },
+    {
+      "id": "espn-nba-401910121",
+      "home": "ORL",
+      "away": "CLE",
+      "home_score": 112,
+      "away_score": 130,
+      "date": "2026-12-17T00:00:00.000Z",
+      "home_elo_change": -21.428562
     }
   ],
   "movement": {
@@ -3595,22 +3622,22 @@
       "HOU": 0,
       "MIA": 0,
       "NYK": 0,
-      "DET": 0,
       "ATL": 0,
-      "ORL": 0,
       "DEN": 0,
       "PHI": 0,
       "OKC": 0,
+      "DET": -20.372804,
+      "ORL": -21.428562,
       "POR": 0,
       "MEM": 0,
       "DAL": 0,
-      "GSW": 0,
-      "PHX": 0,
+      "PHX": 20.372804,
+      "GSW": -16.231324,
+      "CLE": 21.428562,
       "TOR": 0,
-      "CLE": 0,
+      "IND": 16.231324,
       "CHA": 12.36027,
       "CHI": 0,
-      "IND": 0,
       "BKN": 0,
       "LAC": -12.36027,
       "NOP": 0,
@@ -3628,22 +3655,22 @@
       "HOU": 1654.342,
       "MIA": 1576.185,
       "NYK": 1563.625,
-      "DET": 1594.669,
       "ATL": 1566.949,
-      "ORL": 1543.044,
       "DEN": 1547.996,
       "PHI": 1608.647,
       "OKC": 1529.094,
+      "DET": 1594.668,
+      "ORL": 1543.043,
       "POR": 1583.661,
       "MEM": 1508.694,
       "DAL": 1476.176,
+      "PHX": 1471.354,
       "GSW": 1473.792,
-      "PHX": 1471.355,
+      "CLE": 1481.413,
       "TOR": 1473.725,
-      "CLE": 1481.414,
+      "IND": 1424.776,
       "CHA": 1404.098,
       "CHI": 1404.814,
-      "IND": 1424.776,
       "BKN": 1374.885,
       "LAC": 1407.62,
       "NOP": 1366.442,
