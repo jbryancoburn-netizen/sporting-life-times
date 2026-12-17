@@ -18,7 +18,7 @@ if(!Object.keys(choice).length){try{const prior=JSON.parse(localStorage.getItem(
 const key=()=>edition+':'+capDiv;
 const pick=()=>choice[key()]??=( {seed:fixed[edition],picks:{},played:{},run:0} );
 const active=()=>field.editions[edition].teams.filter(t=>t.div<=capDiv);
-let models={},logoOverrides={},expanded='',unavailable={};
+let models={},logoOverrides={},crestCoordinates={},expanded='',unavailable={};
 const model=()=>models[edition];
 const ensure=async()=>{if(!models[edition]){ const g=edition; const res=await fetch(asset('model-'+g+'.json')); if(!res.ok)throw Error('Model unavailable'); const m=await res.json();if(m.edition!==g)throw Error('Wrong simulation model'); models[g]=m; }};
 
@@ -31,7 +31,16 @@ const tabLabels={overview:'Overview',regional:'Regional brackets',finals:'Final 
 function persist(){try{localStorage.setItem(storage,JSON.stringify(choice));}catch{}}
 function calculate(){cup=build(active(),pick().seed);update();}
 function update(){scores=resolve(cup,pick().picks);pick().picks=scores.picks;for(const [id,r] of Object.entries(pick().played||{})){const live=scores.result[id];if(!live||live.a!==r.ids[0]||live.b!==r.ids[1]||live.winner!==r.winner)delete pick().played[id];}persist();}
-const logo=t=>{const override=logoOverrides[edition]?.[t.id], list=[...(Array.isArray(override)?override:override?[override]:[])].filter(x=>/^https:\/\//.test(x));const urls=[...new Set(list)]; return '<span class="logo" aria-hidden="true"><span>'+esc(t.name.replace(/[^A-Za-z ]/g,'').split(/ +/).slice(0,2).map(x=>x[0]).join('').toUpperCase())+'</span>'+(urls.length?'<img alt="" loading="lazy" src="'+esc(urls[0])+'" data-fallback="'+esc(urls.slice(1).join('|'))+'">':'')+'</span>';};
+const logo=t=>{
+ const initials=t.name.replace(/[^A-Za-z ]/g,'').split(/ +/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+ const override=logoOverrides[edition]?.[t.id], urls=[...new Set((Array.isArray(override)?override:override?[override]:[]).filter(x=>/^https:\/\//.test(x)))];
+ const tile=crestCoordinates[edition]?.[t.id];
+ if(Array.isArray(tile)&&tile.length===3&&tile.every(Number.isInteger)&&tile[0]>=0&&tile[0]<=30&&tile[1]>=0&&tile[1]<10&&tile[2]>=0&&tile[2]<10){
+  const [sheet,col,row]=tile, file=asset('tiles/crests-v2-'+String(sheet).padStart(2,'0')+'.webp');
+  return '<span class="logo logo--crest" aria-hidden="true"><span>'+esc(initials)+'</span><i class="crest-window"><img alt="" loading="lazy" src="'+esc(file)+'" data-atlas="1" data-fallback="'+esc(urls.join('|'))+'" style="left:'+(-col*26)+'px;top:'+(-row*26)+'px"></i></span>';
+ }
+ return '<span class="logo" aria-hidden="true"><span>'+esc(initials)+'</span>'+(urls.length?'<img alt="" loading="lazy" src="'+esc(urls[0])+'" data-fallback="'+esc(urls.slice(1).join('|'))+'">':'')+'</span>';
+};
 const champ=()=>scores.champion?'<div class="champ">Your champion: <strong>'+esc(cup.teams[scores.champion].name)+'</strong></div>':'';
 const fmt=n=>n.toLocaleString('en-US');
 function button(action,label,attrs=''){return '<button class="pill" type="button" '+attrs+' data-action="'+action+'">'+label+'</button>'}
@@ -94,7 +103,7 @@ function render(){
  $('#panel').innerHTML=({overview,regional,finals,field:fieldView})[view]();
  $('#proof').innerHTML=proof();renderList();
 }
-document.addEventListener('error',e=>{if(e.target.matches?.('.logo img')){const [a,...b]=e.target.dataset.fallback.split('|').filter(Boolean);if(a){e.target.dataset.fallback=b.join('|');e.target.src=a;}else e.target.remove();}},true);
+document.addEventListener('error',e=>{if(e.target.matches?.('.logo img')){if(e.target.dataset.atlas){const glyph=e.target.closest('.logo'),window=e.target.parentElement; glyph.classList.remove('logo--crest'); glyph.append(e.target); window.remove(); e.target.removeAttribute('style'); delete e.target.dataset.atlas;}const [a,...b]=e.target.dataset.fallback.split('|').filter(Boolean);if(a){e.target.dataset.fallback=b.join('|');e.target.src=a;}else e.target.remove();}},true);
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.round;if(k)e.target.open?open.add(k):open.delete(k);},true);
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;limit=80;renderList()}});
 document.addEventListener('change',e=>{if(e.target.dataset?.outgame){const g=e.target.dataset.outgame; unavailable[g]??={};unavailable[g][e.target.dataset.outteam]=e.target.value;return;}if(e.target.id==='division'||e.target.id==='listingRegion'){if(e.target.id==='division')division=e.target.value;else listingRegion=e.target.value;limit=80;renderList()}});
@@ -139,5 +148,5 @@ document.addEventListener('click',async e=>{
  }
 });
 try{
- const r=await fetch(asset('field.json'));if(!r.ok)throw Error('roster unavailable');field=await r.json();await ensure();try{const l=await fetch(asset('logos.json'));if(l.ok)logoOverrides=await l.json();}catch{}calculate();render();
+ const r=await fetch(asset('field.json'));if(!r.ok)throw Error('roster unavailable');field=await r.json();await ensure();await Promise.all([fetch(asset('tiles/crest-coordinates-v2.json')).then(r=>r.ok?r.json():{}).then(x=>{crestCoordinates=x;}).catch(()=>{}),fetch(asset('logos.json')).then(r=>r.ok?r.json():{}).then(x=>{logoOverrides=x;}).catch(()=>{})]);calculate();render();
 }catch(e){$('#panel').textContent='The roster could not load. Refresh to try again.';console.error(e);}
