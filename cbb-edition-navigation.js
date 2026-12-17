@@ -17,6 +17,7 @@
     'Conferences': ['ncaam-conference.html', 'ncaaw-conference.html'],
     'Rankings': ['ncaam-rankings.html', 'ncaam-elo.html'],
     'Brackets': ['ncaam-tournament.html', 'cbb-conference-championship.html'],
+    'Hoops Cup': ['cbb-hoops-cup.html'],
     'Players': ['ncaam-players.html', 'cbb-stats.html', 'cbb-impact.html', 'cbb-player.html', 'd2-players.html'],
     'RETRO': ['retro-intelligence.html', 'retro-forecast-ledger.html', 'ncaam-predictor.html', 'ncaam-preseason-lab.html'],
     'News': ['ncaam.html'],
@@ -49,6 +50,7 @@
       'Rankings': 'ncaam-rankings.html' + suffix + '&poll=retro',
       'NCAA NET': 'ncaam-rankings.html' + suffix + '&poll=net',
       'Brackets': 'ncaam-tournament.html' + suffix,
+      'Hoops Cup': 'cbb-hoops-cup.html' + suffix,
       'Players': 'ncaam-players.html' + suffix,
       'RETRO': 'retro-intelligence.html' + suffix,
       'News': 'ncaam.html' + suffix,
@@ -164,7 +166,7 @@
     if (!current[label]) continue;
     const item = link(displayLabel(label), current[label]);
     if (section === label) item.setAttribute('aria-current', 'location');
-    if (['Scores', 'Teams', 'Rankings'].includes(label) || label === 'Conferences') item.classList.add('cbb-site-mobile-link');
+    if (['Scores', 'Teams', 'Rankings', 'Conferences', 'Hoops Cup'].includes(label)) item.classList.add('cbb-site-mobile-link');
     nav.append(item);
   }
   if (current['Peegs Champions League']) {
@@ -270,7 +272,9 @@
         editions.append(card);
       }
     }
-    hub.append(editions);
+    const cup = link('Hoops Cup · Random regional tournament', current['Hoops Cup']);
+    cup.className = 'cbb-site-return';
+    hub.append(cup, editions);
     header.after(hub);
   }
   document.documentElement.classList.add('cbb-edition-ready');
