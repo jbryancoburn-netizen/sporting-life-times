@@ -31,13 +31,14 @@ const tabLabels={overview:'Overview',regional:'Regional brackets',finals:'Final 
 function persist(){try{localStorage.setItem(storage,JSON.stringify(choice));}catch{}}
 function calculate(){cup=build(active(),pick().seed);update();}
 function update(){scores=resolve(cup,pick().picks);pick().picks=scores.picks;for(const [id,r] of Object.entries(pick().played||{})){const live=scores.result[id];if(!live||live.a!==r.ids[0]||live.b!==r.ids[1]||live.winner!==r.winner)delete pick().played[id];}persist();}
+const DARK_CRESTS=new Set(["0:0:6","0:1:3","0:1:7","0:3:1","0:4:2","0:5:6","0:5:8","0:6:1","0:7:5","0:9:1","10:1:8","10:3:2","10:7:0","10:7:4","10:7:5","1:0:9","1:1:4","1:6:0","1:7:7","1:9:6","2:3:7","2:4:3","3:0:3","3:0:4","3:1:5","3:2:9","3:4:8","4:0:2","4:0:4","4:0:8","4:2:3","4:5:5","4:7:8","4:9:0","5:1:1","5:2:5","5:5:3","5:6:0","5:9:1","6:0:1","6:2:9","6:3:0","6:3:4","6:5:2","6:8:5","7:0:6","7:0:8","7:5:7","7:5:8","7:6:3","7:6:4","7:7:5","7:7:7","7:9:5","8:0:0","8:1:6","8:2:0","8:4:3","8:4:7","8:6:9","8:9:3","8:9:4","9:0:4","9:4:1","9:6:0","9:8:0"]);
 const logo=t=>{
  const initials=t.name.replace(/[^A-Za-z ]/g,'').split(/ +/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
  const override=logoOverrides[edition]?.[t.id], urls=[...new Set((Array.isArray(override)?override:override?[override]:[]).filter(x=>/^https:\/\//.test(x)))];
  const tile=crestCoordinates[edition]?.[t.id];
  if(Array.isArray(tile)&&tile.length===3&&tile.every(Number.isInteger)&&tile[0]>=0&&tile[0]<=30&&tile[1]>=0&&tile[1]<10&&tile[2]>=0&&tile[2]<10){
   const [sheet,col,row]=tile, file=asset('tiles/crests-v2-'+String(sheet).padStart(2,'0')+'.webp');
-  return '<span class="logo logo--crest" aria-hidden="true"><span>'+esc(initials)+'</span><i class="crest-window"><img alt="" loading="lazy" src="'+esc(file)+'" data-atlas="1" data-fallback="'+esc(urls.join('|'))+'" style="left:'+(-col*26)+'px;top:'+(-row*26)+'px"></i></span>';
+  return '<span class="logo logo--crest'+(DARK_CRESTS.has(tile.join(':'))?' logo--dark':'')+'" aria-hidden="true"><span>'+esc(initials)+'</span><i class="crest-window"><img alt="" loading="lazy" src="'+esc(file)+'" data-atlas="1" data-fallback="'+esc(urls.join('|'))+'" style="left:'+(-col*26)+'px;top:'+(-row*26)+'px"></i></span>';
  }
  return '<span class="logo" aria-hidden="true"><span>'+esc(initials)+'</span>'+(urls.length?'<img alt="" loading="lazy" src="'+esc(urls[0])+'" data-fallback="'+esc(urls.slice(1).join('|'))+'">':'')+'</span>';
 };
@@ -103,7 +104,7 @@ function render(){
  $('#panel').innerHTML=({overview,regional,finals,field:fieldView})[view]();
  $('#proof').innerHTML=proof();renderList();
 }
-document.addEventListener('error',e=>{if(e.target.matches?.('.logo img')){if(e.target.dataset.atlas){const glyph=e.target.closest('.logo'),window=e.target.parentElement; glyph.classList.remove('logo--crest'); glyph.append(e.target); window.remove(); e.target.removeAttribute('style'); delete e.target.dataset.atlas;}const [a,...b]=e.target.dataset.fallback.split('|').filter(Boolean);if(a){e.target.dataset.fallback=b.join('|');e.target.src=a;}else e.target.remove();}},true);
+document.addEventListener('error',e=>{if(e.target.matches?.('.logo img')){if(e.target.dataset.atlas){const glyph=e.target.closest('.logo'),window=e.target.parentElement; glyph.classList.remove('logo--crest','logo--dark'); glyph.append(e.target); window.remove(); e.target.removeAttribute('style'); delete e.target.dataset.atlas;}const [a,...b]=e.target.dataset.fallback.split('|').filter(Boolean);if(a){e.target.dataset.fallback=b.join('|');e.target.src=a;}else e.target.remove();}},true);
 document.addEventListener('toggle',e=>{const k=e.target.dataset?.round;if(k)e.target.open?open.add(k):open.delete(k);},true);
 document.addEventListener('input',e=>{if(e.target.id==='search'){query=e.target.value;limit=80;renderList()}});
 document.addEventListener('change',e=>{if(e.target.dataset?.outgame){const g=e.target.dataset.outgame; unavailable[g]??={};unavailable[g][e.target.dataset.outteam]=e.target.value;return;}if(e.target.id==='division'||e.target.id==='listingRegion'){if(e.target.id==='division')division=e.target.value;else listingRegion=e.target.value;limit=80;renderList()}});
