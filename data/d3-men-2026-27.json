@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-18T18:22:11.174Z",
+  "as_of": "2026-12-18T20:01:22.168Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,13 +14,13 @@
   "coverage": {
     "discovered_teams": 688,
     "confirmed_d3_teams": 406,
-    "published_games": 2668,
-    "valid_fixtures": 2668,
-    "eligible_finals": 1691,
+    "published_games": 2669,
+    "valid_fixtures": 2669,
+    "eligible_finals": 1693,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 656,
+    "duplicate_scorecards_collapsed": 657,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -4228,10 +4228,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1516.3,
-      "w": 4,
+      "elo": 1526.9,
+      "w": 5,
       "l": 3,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4981,10 +4981,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1411.1,
+      "elo": 1400.5,
       "w": 0,
-      "l": 8,
-      "games_rated": 8,
+      "l": 9,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -5156,10 +5156,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1476.1,
+      "elo": 1465.4,
       "w": 4,
-      "l": 6,
-      "games_rated": 10,
+      "l": 7,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -7319,10 +7319,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1577.7,
-      "w": 7,
+      "elo": 1588.4,
+      "w": 8,
       "l": 0,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -112285,9 +112285,9 @@
       "date": "2026-12-18",
       "away": "piedmont-university",
       "home": "charleston-so",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 36,
+      "home_score": 44,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6654766",
       "source_provider": "NCAA GraphQL",
@@ -112478,9 +112478,9 @@
       "date": "2026-12-18",
       "away": "augustana-college-illinois",
       "home": "gettysburg-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 22,
+      "home_score": 28,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664597",
       "source_provider": "NCAA GraphQL",
@@ -112514,9 +112514,9 @@
       "date": "2026-12-18",
       "away": "roanoke-college",
       "home": "marymount-university-virginia",
-      "status": "live",
-      "away_score": 57,
-      "home_score": 50,
+      "status": "final",
+      "away_score": 72,
+      "home_score": 63,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664896",
       "source_provider": "NCAA GraphQL",
@@ -112543,16 +112543,19 @@
         "home_org_id": 578,
         "neutral": false,
         "source_url": "https://www.marymountsaints.com/sports/mens-basketball/schedule?grid=true"
-      }
+      },
+      "pregame_elo_home": 1476.1,
+      "pregame_elo_away": 1577.7,
+      "pred_home_pct": 44.8
     },
     {
       "id": "men-6667216",
       "date": "2026-12-18",
       "away": "sunyit",
       "home": "york-college-pennsylvania",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 38,
+      "home_score": 34,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667216",
       "source_provider": "NCAA GraphQL",
@@ -112968,9 +112971,9 @@
       "date": "2026-12-18",
       "away": "westminster-college-missouri",
       "home": "loras-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 60,
+      "home_score": 87,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674198",
       "source_provider": "NCAA GraphQL",
@@ -113037,9 +113040,9 @@
       "date": "2026-12-18",
       "away": "kalamazoo-college",
       "home": "manchester-university",
-      "status": "live",
-      "away_score": 20,
-      "home_score": 18,
+      "status": "final",
+      "away_score": 81,
+      "home_score": 58,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674746",
       "source_provider": "NCAA GraphQL",
@@ -113065,7 +113068,38 @@
           "ncaa_org_id": 1192,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-18-326-1192",
+          "date": "2026-12-18",
+          "away": "kalamazoo-college",
+          "home": "manchester-university",
+          "away_score": 81,
+          "home_score": 58,
+          "neutral": false,
+          "source_url": "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6674746",
+        "men-official-2026-12-18-326-1192"
+      ],
+      "result_source_urls": [
+        "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6674746"
+      ],
+      "official_result_sources": [
+        "https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.muspartans.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1411.1,
+      "pregame_elo_away": 1516.3,
+      "pred_home_pct": 44.2
     },
     {
       "id": "men-6675000",
@@ -116516,6 +116550,40 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
+    },
+    {
+      "id": "men-6679880",
+      "date": "2026-12-21",
+      "away": "pacific-lutheran-university",
+      "home": "benedictine-university-illinois",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679880",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "pacific-lutheran",
+          "source_slug": "pacific-lutheran",
+          "ncaa_org_id": 1297,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "benedictine-il",
+          "source_slug": "benedictine-il",
+          "ncaa_org_id": 296,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Dan and Ada Rice Center",
+      "venue_location": "Lisle, IL",
+      "venue_source_urls": [
+        "https://www.benueagles.com/sports/mens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "men-6650959",

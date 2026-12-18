@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-18T18:22:18.506Z",
+  "as_of": "2026-12-18T20:01:29.636Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2625,
     "valid_fixtures": 2625,
-    "eligible_finals": 1717,
+    "eligible_finals": 1718,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 675,
+    "duplicate_scorecards_collapsed": 676,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -3625,10 +3625,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1438.3,
+      "elo": 1429.7,
       "w": 1,
-      "l": 8,
-      "games_rated": 9,
+      "l": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -8376,10 +8376,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1472.4,
-      "w": 3,
+      "elo": 1481.1,
+      "w": 4,
       "l": 6,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -111559,9 +111559,9 @@
       "date": "2026-12-18",
       "away": "gettysburg-college",
       "home": "ripon-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 36,
+      "home_score": 47,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664250",
       "source_provider": "NCAA GraphQL",
@@ -111690,9 +111690,9 @@
       "date": "2026-12-18",
       "away": "allegheny-college",
       "home": "carthage-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 0,
+      "home_score": 2,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664578",
       "source_provider": "NCAA GraphQL",
@@ -111767,7 +111767,35 @@
       },
       "pregame_elo_home": 1504.5,
       "pregame_elo_away": 1498.5,
-      "pred_home_pct": 50.9
+      "pred_home_pct": 50.9,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-18-385-1434",
+          "date": "2026-12-18",
+          "away": "marietta-college",
+          "home": "waynesburg-university",
+          "away_score": 74,
+          "home_score": 48,
+          "neutral": true,
+          "source_url": "https://pioneers.marietta.edu/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://pioneers.marietta.edu/sports/womens-basketball/schedule?grid=true",
+            "https://www.waynesburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6664811",
+        "women-official-2026-12-18-385-1434"
+      ],
+      "result_source_urls": [
+        "https://pioneers.marietta.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6664811"
+      ],
+      "official_result_sources": [
+        "https://pioneers.marietta.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.waynesburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6665097",
@@ -112006,9 +112034,9 @@
       "date": "2026-12-18",
       "away": "hood-college",
       "home": "stevenson-university",
-      "status": "live",
-      "away_score": 16,
-      "home_score": 18,
+      "status": "final",
+      "away_score": 50,
+      "home_score": 66,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669316",
       "source_provider": "NCAA GraphQL",
@@ -112034,7 +112062,10 @@
           "ncaa_org_id": 21852,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1472.4,
+      "pregame_elo_away": 1438.3,
+      "pred_home_pct": 63.9
     },
     {
       "id": "women-6669372",
@@ -112177,9 +112208,9 @@
       "date": "2026-12-18",
       "away": "alverno-college",
       "home": "north-park-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 20,
+      "home_score": 43,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670463",
       "source_provider": "NCAA GraphQL",
@@ -112281,9 +112312,9 @@
       "date": "2026-12-18",
       "away": "plattsburgh-st",
       "home": "ursinus-college",
-      "status": "live",
-      "away_score": 8,
-      "home_score": 8,
+      "status": "final",
+      "away_score": 37,
+      "home_score": 55,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670648",
       "source_provider": "NCAA GraphQL",
@@ -112432,9 +112463,9 @@
       "date": "2026-12-18",
       "away": "washington-and-jefferson-college",
       "home": "alma-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 44,
+      "home_score": 35,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672267",
       "source_provider": "NCAA GraphQL",
@@ -112548,9 +112579,9 @@
       "date": "2026-12-18",
       "away": "rockford-university",
       "home": "wis-stevens-point",
-      "status": "live",
-      "away_score": 2,
-      "home_score": 17,
+      "status": "final",
+      "away_score": 20,
+      "home_score": 78,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673432",
       "source_provider": "NCAA GraphQL",
