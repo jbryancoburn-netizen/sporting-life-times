@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 398,
+  "games_played": 399,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -35,20 +35,16 @@
       "elo": 1586.294
     },
     {
+      "team": "ATL",
+      "elo": 1578.401
+    },
+    {
       "team": "PHI",
       "elo": 1565.326
     },
     {
-      "team": "ATL",
-      "elo": 1563.269
-    },
-    {
       "team": "OKC",
       "elo": 1557.392
-    },
-    {
-      "team": "DEN",
-      "elo": 1557.198
     },
     {
       "team": "DET",
@@ -61,6 +57,10 @@
     {
       "team": "MEM",
       "elo": 1542.524
+    },
+    {
+      "team": "DEN",
+      "elo": 1542.067
     },
     {
       "team": "ORL",
@@ -3709,6 +3709,15 @@
       "away_score": 108,
       "date": "2026-12-18T00:00:00.000Z",
       "home_elo_change": 9.350395
+    },
+    {
+      "id": "espn-nba-401910132",
+      "home": "DEN",
+      "away": "ATL",
+      "home_score": 115,
+      "away_score": 122,
+      "date": "2026-12-18T02:00:00.000Z",
+      "home_elo_change": -15.131206
     }
   ],
   "movement": {
@@ -3721,13 +3730,13 @@
       "MIN": 0,
       "MIA": 0,
       "NYK": 0,
+      "ATL": 15.131206,
       "PHI": 9.350395,
-      "ATL": 0,
       "OKC": 0,
-      "DEN": 0,
       "DET": 0,
       "POR": 12.304119,
       "MEM": 0,
+      "DEN": -15.131206,
       "ORL": 0,
       "DAL": -9.350395,
       "PHX": 0,
@@ -3754,13 +3763,13 @@
       "MIN": 1619.335,
       "MIA": 1586.588,
       "NYK": 1573.386,
+      "ATL": 1566.95,
       "PHI": 1591.101,
-      "ATL": 1566.949,
       "OKC": 1543.741,
-      "DEN": 1531.023,
       "DET": 1612.215,
       "POR": 1564.607,
       "MEM": 1508.694,
+      "DEN": 1531.023,
       "ORL": 1523.592,
       "DAL": 1495.231,
       "PHX": 1456.707,
