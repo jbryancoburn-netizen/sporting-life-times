@@ -877,9 +877,30 @@ function renderGame(d){
     tabs.map(([key,label,content])=>'<section class="d2gf-panel" id="'+tabId(key)+'" role="tabpanel" aria-labelledby="'+tabId(key)+'-tab">'+content+'</section>').join('')+'</div>';
  gamefileTabs(el);
 }
-async function init(){try{const [res,logoRepairs,radioRegistry]=await Promise.all([fetch('data/d2-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
+// Exact first-party tournament checks for current listings. Never change
+// results, participant IDs, ratings, or a stored pregame forecast.
+function applyTournamentFixtureChecks(games, proof, division, edition){
+ if(proof?.season!=='2026-27'||!Array.isArray(proof.fixtures))return games;
+ const candidates=proof.fixtures.filter(r=>r?.division===division&&r.gender===edition);
+ const unique=(xs,id)=>xs.filter(x=>x.id===id).length===1;
+ return games.map(g=>{
+   const r=candidates.find(r=>r.id===g.id);
+   if(!r||!unique(candidates,r.id)||!unique(games,r.id)||g.date!==r.date||g.away!==r.away||g.home!==r.home||
+      g.status!=='scheduled'||g.site_review_required||g.home_away_unresolved||g.identity_review_required||g.result_disputed||
+      g.exhibition||g.conference_game===true||g.away_score!=null||g.home_score!=null||r.neutral!==true||
+      (division==='d3'&&g.neutral!==true)||![r.prior_start_time,r.start_time].includes(g.start_time)||
+      !/^(?:[1-9]|1[0-2]):[0-5][0-9] [AP]M ET$/.test(r.start_time)||!r.venue_city||
+      !Array.isArray(r.source_urls)||new Set(r.source_urls.map(u=>{try{const p=new URL(u);return p.protocol==='https:'&&!p.username&&!p.password?p.hostname:null;}catch{return null;}}).filter(Boolean)).size<2)return g;
+   return {...g,start_time:r.start_time,neutral:true,
+     ...(r.venue?{venue:r.venue}:{}),
+     ...(division==='d3'?{venue_location:r.venue_city}:{venue_city:r.venue_city,neutral_source_urls:r.source_urls}),
+     reviewed_schedule_sources:r.source_urls,reviewed_schedule_note:r.schedule_note||''};
+ });
+}
+async function init(){try{const [res,logoRepairs,radioRegistry,tournamentEvidence]=await Promise.all([fetch('data/d2-'+gender+'-2026-27.json?v='+Date.now(),{cache:'no-store'}),fetch('data/cbb-schedule-logo-repairs.json',{cache:'no-cache'})
     .then(response=>response.ok?response.json():null).catch(()=>null),fetch('data/cbb-radio-verified-2026-27.json?v=lower-audio-20261210',{cache:'no-cache'})
-    .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');state.watermarks.clear();for(const school of d.teams||[]){
+    .then(response=>response.ok?response.json():null).catch(()=>null),fetch('data/cbb-reviewed-tournament-fixtures-2026-27.json',{cache:'no-cache'})
+    .then(response=>response.ok?response.json():null).catch(()=>null)]);if(!res.ok)throw Error('Published data unavailable');const d=await res.json();if(d.gender!==gender||d.season!=='2026-27'||d.starting_elo!==1500||d.team_target!==298)throw Error('Failed women/men data-isolation contract');d.games=applyTournamentFixtureChecks(d.games||[],tournamentEvidence,'d2',gender);state.watermarks.clear();for(const school of d.teams||[]){
  const repair=logoRepairs?.d2?.[school.id];
  if((repair?.school===school.name||repair?.aliases?.includes(school.name))&&/^https:\/\//.test(repair.url||'')){
    school.schedule_logo=repair.url;
