@@ -731,6 +731,16 @@ function reinstateReviewedFinal(list,matches,review,game,gender){
   return corrected;
 }
 
+// Accept only an explicit facility in a sourced game location. A city
+// (including Center Valley) or a campus by itself cannot establish a venue.
+function facilityFromGameLocation(location){
+  if(typeof location!=='string')return '';
+  const parts=location.split(/\s*(?:[()|]|\/+| - )\s*/).map(x=>x.trim()).filter(Boolean);
+  const facilities=parts.filter(x=>/^[^,;?]+ (?:arena|gym(?:nasium)?|field ?house|center|centre|pavilion|coliseum)$/i.test(x));
+  if(facilities.length!==1||/\b(?:TBA|TBD|or|possible|tentative)\b/i.test(location))return '';
+  return facilities[0];
+}
+
 export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk=readOfficialLogoCrosswalk(),legacyAliases=readReviewedLegacyAliases()){
   const teams=new Map((previous.teams||[]).filter(x=>x.d3_confirmed||!/ESPN Division III basketball group 52/.test(x.identity_source||'')).map(x=>[x.id,{...x}]));
   // Only the NCAA's year-specific sponsorship roster may establish a team as
@@ -977,6 +987,15 @@ export function rebuild(gender,previous,results,additionalTeams=[],logoCrosswalk
       if(!g.venue_location&&f.venue_location)g.venue_location=f.venue_location;
       if(f.venue||f.venue_location)g.venue_source_urls=f.official_schedule_sources||[f.source_url];
       if(typeof f.conference_game==='boolean'&&typeof g.conference_game!=='boolean')g.conference_game=f.conference_game;
+    }
+  }
+  for(const g of list){
+    if(g.venue||g.result_disputed||g.site_review_required||g.identity_review_required||
+       !Array.isArray(g.venue_source_urls)||!officialSourceHosts(g.venue_source_urls).size)continue;
+    const facility=facilityFromGameLocation(g.venue_location);
+    if(facility){
+      g.venue=facility;
+      g.venue_method='explicit facility in official game location';
     }
   }
   // Official cross-division finals update only one exact existing NCAA card.
@@ -1268,6 +1287,12 @@ function selftestReviewedCompletedScoreHold(){
 }
 
 function selftest(){
+  for(const [location,expected] of [
+    ['Center Valley, Pa.',''],['Brooklyn, NY',''],['University Heights, OH - John Carroll University',''],
+    ['Tacoma, Wash. (Olson Gymnasium)','Olson Gymnasium'],['/ Marts Center','Marts Center'],
+    ['Kern Center | Milwaukee, WI','Kern Center'],['A Arena / B Gym',''],['TBD Arena',''],
+    ['Indianola, IA // Cowles Fieldhouse','Cowles Fieldhouse']
+  ])assert.equal(facilityFromGameLocation(location),expected);
   selftestReviewedCompletedScoreHold();
   selftestReviewedLegacyAliases();
   const scopedAway={id:'reviewed-away',ncaa_org_id:701};
