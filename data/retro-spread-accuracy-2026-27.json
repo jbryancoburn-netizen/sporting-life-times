@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-18T02:29:25+00:00",
+  "updated_at_utc": "2026-12-18T02:48:37+00:00",
   "archived_predictions": 1418,
-  "pending_finals": 161,
+  "pending_finals": 159,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -30,11 +30,11 @@
     "espn:401920802"
   ],
   "summary": {
-    "games": 1235,
+    "games": 1237,
     "correct_winners": 885,
-    "winner_accuracy": 0.7166,
-    "margin_mae": 11.8405,
-    "brier": 0.188222
+    "winner_accuracy": 0.71544,
+    "margin_mae": 11.8452,
+    "brier": 0.188473
   },
   "by_date": {
     "2026-11-06": {
@@ -276,11 +276,11 @@
       "brier": 0.129199
     },
     "2026-12-17": {
-      "games": 4,
+      "games": 6,
       "correct_winners": 4,
-      "winner_accuracy": 1.0,
-      "margin_mae": 14.875,
-      "brier": 0.005036
+      "winner_accuracy": 0.66667,
+      "margin_mae": 14.8333,
+      "brier": 0.117868
     }
   },
   "coverage_by_date": {
@@ -561,8 +561,8 @@
       "coverage": 1.0
     },
     "2026-12-17": {
-      "verified_finals": 4,
-      "scored": 4,
+      "verified_finals": 6,
+      "scored": 6,
       "missing": 0,
       "coverage": 1.0
     }
@@ -22728,6 +22728,24 @@
     },
     {
       "date": "2026-12-17",
+      "id": "espn:401919026",
+      "home_id": "ncaa:609542",
+      "away_id": "ncaa:609670",
+      "predicted_home_margin": 2.0,
+      "actual_home_margin": -13,
+      "absolute_margin_error": 15.0,
+      "predicted_home_win_probability": 0.555112,
+      "winner_correct": false,
+      "brier": 0.30814933,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-14T05:31:46.680129+00:00",
+      "ratings_as_of": "2026-12-13",
+      "venue_verification": "verified_home",
+      "venue_arena": "Bartow Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-17",
       "id": "espn:401920813",
       "home_id": "ncaa:609489",
       "away_id": "ncaa:609749",
@@ -22778,6 +22796,24 @@
       "ratings_as_of": "2026-12-13",
       "venue_verification": "verified_home",
       "venue_arena": "CFSB Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-17",
+      "id": "espn:401924782",
+      "home_id": "ncaa:609565",
+      "away_id": "ncaa:609656",
+      "predicted_home_margin": 4.5,
+      "actual_home_margin": -10,
+      "absolute_margin_error": 14.5,
+      "predicted_home_win_probability": 0.61556,
+      "winner_correct": false,
+      "brier": 0.37891411,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-14T05:31:46.680129+00:00",
+      "ratings_as_of": "2026-12-13",
+      "venue_verification": "verified_home",
+      "venue_arena": "Spiro Sports Center",
       "home_court_elo_applied": 100
     },
     {
