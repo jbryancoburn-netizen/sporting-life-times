@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {attachReviewedD3FixtureDuplicates} from '../scripts/d3_reviewed_fixture_duplicates.mjs';
 
 const register=JSON.parse(fs.readFileSync(new URL('../data/d3-reviewed-duplicate-fixtures-2026-27.json',import.meta.url)));
-const when='2026-12-10';
+const when='2026-12-18';
 function scenario(row){
   const roster='https://web3.ncaa.org/directory/api/directory/memberList?type=12&division=III&sportCode='+
     (row.gender==='men'?'MBB':'WBB');
@@ -25,7 +25,7 @@ function scenario(row){
 }
 
 test('marks only reviewed existing finals; all published scores, identities and eligibility remain untouched',()=>{
-  assert.equal(register.fixtures.length,17);
+  assert.equal(register.fixtures.length,18);
   assert.equal(register.fixtures.filter(row=>row.exhibition).length,2);
   for(const row of register.fixtures){
     const {game,teams,list}=scenario(row),before=structuredClone(game);
