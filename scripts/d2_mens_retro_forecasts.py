@@ -103,8 +103,13 @@ def publish(games, teams, prior, now, k, home_edge):
         coef = None
 
     previous = {}
+    prior_site_receipt = {}
     for old in prior.get("games", []):
         saved = old.get("retro_mens_pick")
+        if str(old.get("id")) == "6676206":
+            archived = old.get("retro_mens_prior_site_pick") or saved
+            if isinstance(archived, dict):
+                prior_site_receipt["6676206"] = archived
         if isinstance(saved, dict) and saved.get("model") == VERSION:
             for key in [old["id"], *old.get("game_id_aliases", [])]:
                 previous[str(key)] = saved
@@ -115,6 +120,20 @@ def publish(games, teams, prior, now, k, home_edge):
         if not match:
             continue
         start = dt.datetime.fromisoformat(match["tipoff"])
+        if str(g.get("id")) == "6676206" and g.get("reviewed_neutral_site_id") == "6676206":
+            archived = prior_site_receipt.get("6676206")
+            try:
+                captured = dt.datetime.fromisoformat(archived["captured_at"]) if archived else None
+                if (captured and captured.utcoffset() is not None and captured <= now and captured < start
+                        and (archived.get("away"), archived.get("home"), archived.get("neutral"),
+                             archived.get("tipoff"), archived.get("model")) ==
+                        (g["away"], g["home"], False, match["tipoff"], VERSION)):
+                    # Preserve the exact receipt but never display it as a
+                    # neutral-site pick or generate a replacement for it.
+                    g["retro_mens_prior_site_pick"] = archived
+                    continue
+            except (ValueError, KeyError, TypeError):
+                pass
         saved = previous.get(str(g["id"]))
         if not saved:
             saved = next((previous[str(i)] for i in g.get("game_id_aliases", []) if str(i) in previous), None)

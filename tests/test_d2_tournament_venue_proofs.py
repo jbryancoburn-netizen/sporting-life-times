@@ -113,6 +113,55 @@ class ExactNeutralProofTest(unittest.TestCase):
             "other": self.fixture(row, id="other", away=row["home"], home=row["away"]),
         }), {"held_conflicts": 1})
 
+class TampaNeutralProofTest(unittest.TestCase):
+    def setUp(self):
+        self.g = dict(id="6676206", ncaa_id="6676206", date="2026-12-19", away="eckerd",
+                      home="northwood", status="scheduled", neutral=False,
+                      start_time="6:30 PM ET", venue="", elo_eligible=True,
+                      source_url="https://www.ncaa.com/game/6676206")
+        self.original = dict(away="eckerd", home="northwood", neutral=False,
+                             tipoff="2026-12-19T23:30:00+00:00", model="d2-men-retro-v1",
+                             home_win_pct=48.6, home_margin=-0.5,
+                             captured_at="2026-12-17T06:01:05.149375+00:00")
+
+    def apply(self, rows, gender="men"):
+        return patch_tournament_sites(gender, rows, {"season":"2026-27"})
+
+    def test_corrects_neutral_in_replay_without_inventing_court_or_changing_final(self):
+        g = {**self.g, "status":"final", "away_score":70, "home_score":66}
+        self.assertEqual(self.apply({g["id"]:g}).get("site_roles_corrected"), 1)
+        self.assertTrue(g["neutral"])
+        self.assertEqual((g["venue"],g["venue_city"]), ("","Tampa, FL"))
+        self.assertEqual((g["away_score"],g["home_score"]), (70,66))
+        self.assertEqual(len(g["neutral_source_urls"]), 2)
+
+    def test_does_not_change_wrong_fixtures(self):
+        for wrong in ({"date":"2026-12-18"}, {"home":"other"}, {"ncaa_id":"other"},
+                      {"status":"postponed"}, {"venue_city":"Miami, FL"}, {"conference_game":True}):
+            g = {**self.g, **wrong}
+            self.apply({g["id"]:g})
+            self.assertFalse(g["neutral"])
+        self.apply({self.g["id"]:self.g,"dup":{**self.g,"id":"dup"}})
+        self.apply({self.g["id"]:self.g}, "women")
+        self.assertFalse(self.g["neutral"])
+
+    def test_carries_exact_old_forecast_without_generating_replacement(self):
+        from datetime import datetime
+        from scripts.d2_mens_retro_forecasts import publish
+        h = self.g["id"]
+        g = {**self.g}
+        self.apply({h:g})
+        teams = {"eckerd":{}, "northwood":{}}
+        publish({h:g}, teams, {"games":[{**self.g,"retro_mens_pick":self.original}]},
+                datetime.fromisoformat("2026-12-18T20:00:00+00:00"), 20, 65)
+        self.assertEqual(g["retro_mens_prior_site_pick"], self.original)
+        self.assertNotIn("retro_mens_pick",g)
+        final = {**self.g,"status":"final","away_score":70,"home_score":68}
+        self.apply({h:final})
+        publish({h:final}, teams, {"games":[g]}, datetime.fromisoformat("2026-12-20T03:00:00+00:00"), 20, 65)
+        self.assertEqual(final["retro_mens_prior_site_pick"], self.original)
+        self.assertNotIn("retro_mens_pick",final)
+
 
 if __name__ == "__main__":
     unittest.main()
