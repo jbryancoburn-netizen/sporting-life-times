@@ -3,18 +3,19 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-17T23:40:49.370644+00:00",
+  "generated_utc": "2026-12-18T15:05:17.173146+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 384,
+  "verified_source_calendars": 383,
   "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 31,
-  "school_calendars_unresolved": 0,
+  "school_calendars_missing": 32,
+  "school_calendars_unresolved": 1,
   "source_status_counts": {
-    "parsed": 384,
-    "parsed_conference": 31
+    "parsed": 383,
+    "parsed_conference": 31,
+    "failed": 1
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -438,12 +439,28 @@
     "30081": "https://gounitedeast.com/schedule.aspx?schedule=3833",
     "30189": "https://gounitedeast.com/schedule.aspx?schedule=3832"
   },
-  "unverified_school_review": [],
+  "unverified_school_review": [
+    {
+      "ncaa_org_id": 8688,
+      "school": "Saint Mary's College (Indiana)",
+      "conference": "Michigan Intercollegiate Athletic Association",
+      "category": "source_unavailable_or_unverified",
+      "failed_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Locate an official school or conference 2026-27 calendar",
+      "opponent_published_fixtures": 0,
+      "opponent_source_examples": []
+    }
+  ],
   "unverified_school_summary": {
-    "remaining_unverified_school_calendars": 0,
+    "remaining_unverified_school_calendars": 1,
     "missing_schools_with_at_least_10_opponent_sourced_games": 0,
-    "missing_schools_with_zero_opponent_sourced_games": 0,
-    "recovery_reason_counts": {}
+    "missing_schools_with_zero_opponent_sourced_games": 1,
+    "recovery_reason_counts": {
+      "source_unavailable_or_unverified": 1
+    }
   },
   "no_athletics_host": 0,
   "source_audit": [
@@ -6565,11 +6582,11 @@
     {
       "owner_org_id": 2713,
       "source_url": "https://www.gopetrels.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 31,
+      "readable_rows": 30,
       "verified_member_opponents": 16,
       "excluded_rows": {
         "conditional_or_ambiguous_opponent": 4,
-        "identity_not_d3_matched_but_posted": 11
+        "identity_not_d3_matched_but_posted": 10
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -6814,18 +6831,53 @@
     },
     {
       "owner_org_id": 8688,
-      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
-      "readable_rows": 25,
-      "verified_member_opponents": 23,
-      "excluded_rows": {
-        "conditional_or_ambiguous_opponent": 1,
-        "identity_not_d3_matched_but_posted": 1
-      },
-      "status": "parsed",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+      "status": "failed",
+      "error": "<urlopen error [Errno -5] No address associated with hostname> | <urlopen error [Errno -5] No address associated with hostname> | <urlopen error [Errno -3] Temporary failure in name resolution> | <urlopen error [Errno -5] No address associated with hostname> |",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [
+        {
+          "url": "https://belles.saintmarys.edu/sports/wbball/schedule?grid=true",
+          "title": "2026-27 Basketball Schedule - Saint Mary's College",
+          "headings": [
+            "Saint Mary's College",
+            "Scoreboard TabMobile",
+            "Main",
+            "Sport"
+          ],
+          "date_tables": 1,
+          "reason": "Wrong women's sport or men's calendar"
+        },
+        {
+          "url": "https://belles.saintmarys.edu/sports/wbball/schedule",
+          "title": "2026-27 Basketball Schedule - Saint Mary's College",
+          "headings": [
+            "Saint Mary's College",
+            "Scoreboard TabMobile",
+            "Main",
+            "Sport"
+          ],
+          "date_tables": 2,
+          "reason": "Wrong women's sport or men's calendar"
+        },
+        {
+          "url": "https://belles.saintmarys.edu/sports/wbkb/schedule",
+          "title": "Saint Mary's College - Official Athletics Website",
+          "headings": [
+            "Saint Mary's College",
+            "Scoreboard TabMobile",
+            "Main",
+            "Top Stories"
+          ],
+          "date_tables": 0,
+          "reason": "No 2026\u201327 season in the actual page title/heading"
+        }
+      ],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 23,
+      "retained_verified_fixtures": 23
     },
     {
       "owner_org_id": 8746,
@@ -8146,9 +8198,9 @@
       "owner_org_id": 30243,
       "source_url": "https://www.asburyeagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 26,
-      "verified_member_opponents": 17,
+      "verified_member_opponents": 16,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 8,
+        "identity_not_d3_matched_but_posted": 9,
         "conditional_or_ambiguous_opponent": 1
       },
       "status": "parsed",
@@ -8277,9 +8329,9 @@
       ]
     }
   ],
-  "fixture_count": 4662,
+  "fixture_count": 4661,
   "reciprocal_fixtures": 2799,
-  "unresolved_opponent_fixture_count": 1575,
+  "unresolved_opponent_fixture_count": 1576,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-women-2026-11-06-73-other-3415eb321a6f",
@@ -17882,21 +17934,6 @@
       "venue_location": "Fulton, MO"
     },
     {
-      "id": "d3-women-2026-12-17-2713-other-8d68156f0573",
-      "date": "2026-12-17",
-      "source_owner_org_id": 2713,
-      "external_opponent_label": "Asbury vs. Guilford",
-      "placement": "neutral",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://www.gopetrels.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "5 p.m.",
-      "venue_location": "Atlanta, Ga. / Dorough Field House"
-    },
-    {
       "id": "d3-women-2026-12-17-12884-other-6c7ab99ce83a",
       "date": "2026-12-17",
       "source_owner_org_id": 12884,
@@ -18902,6 +18939,21 @@
       "venue_location": "Rochester, NY"
     },
     {
+      "id": "d3-women-2026-12-29-28749-other-5ed4fd7ae616",
+      "date": "2026-12-29",
+      "source_owner_org_id": 28749,
+      "external_opponent_label": "Asbury University (Ky.)",
+      "placement": "home",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.transysports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "3:00 PM",
+      "venue_location": "Lexington, KY / Clive M. Beck Center"
+    },
+    {
       "id": "d3-women-2026-12-29-28749-other-a51c3ce2fff9",
       "date": "2026-12-29",
       "source_owner_org_id": 28749,
@@ -18915,6 +18967,21 @@
       "source_url": "https://www.transysports.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "tipoff_as_posted": "5:00 PM",
       "venue_location": "Lexington, KY / Clive M. Beck Center"
+    },
+    {
+      "id": "d3-women-2026-12-29-30243-other-ff9675911618",
+      "date": "2026-12-29",
+      "source_owner_org_id": 30243,
+      "external_opponent_label": "(RV) Transylvania University",
+      "placement": "away",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.asburyeagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "3 PM",
+      "venue_location": "Lexington, Ky."
     },
     {
       "id": "d3-women-2026-12-30-42-other-e0ebda81ceff",
@@ -19442,10 +19509,10 @@
       "venue_location": "Azusa, Calif. / Felix Event Center"
     },
     {
-      "id": "d3-women-2026-12-30-30243-other-e945bd7db430",
+      "id": "d3-women-2026-12-30-30243-other-2d665a9062d2",
       "date": "2026-12-30",
       "source_owner_org_id": 30243,
-      "external_opponent_label": "Opponents TBD",
+      "external_opponent_label": "Centre / Spalding",
       "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
@@ -75073,7 +75140,7 @@
       "venue_location": "Houghton, NY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 72-67",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76126,7 +76193,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "10 a.m.",
+      "tipoff_as_posted": "12 p.m.",
       "venue": "",
       "venue_location": "Winter Park, Fla.",
       "network_as_posted": "",
@@ -80009,30 +80076,6 @@
       "radio_as_posted": "",
       "tournament": "Sandy DeWolf McCormack Memorial Holiday Tournament",
       "neutral_home_designation_unconfirmed": true
-    },
-    {
-      "id": "d3-women-2026-12-29-28749-30243",
-      "date": "2026-12-29",
-      "away_org_id": 30243,
-      "home_org_id": 28749,
-      "neutral": false,
-      "status": "scheduled",
-      "source_url": "https://www.asburyeagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "official_schedule_sources": [
-        "https://www.asburyeagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ],
-      "verified_by_org_ids": [
-        30243
-      ],
-      "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "3 PM",
-      "venue": "",
-      "venue_location": "Lexington, Ky.",
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "Central KY Classic",
-      "neutral_home_designation_unconfirmed": false
     },
     {
       "id": "d3-women-2026-12-30-16-8968",
@@ -136925,7 +136968,7 @@
       "home_org_id": 8688,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
         "https://almascots.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true"
