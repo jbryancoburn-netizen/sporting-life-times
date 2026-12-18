@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-18T02:40:23.844Z",
+  "as_of": "2026-12-18T03:59:35.442Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2625,
     "valid_fixtures": 2625,
-    "eligible_finals": 1714,
+    "eligible_finals": 1715,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 674,
+    "duplicate_scorecards_collapsed": 675,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -594,10 +594,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1466.9,
-      "w": 0,
+      "elo": 1482,
+      "w": 1,
       "l": 3,
-      "games_rated": 3,
+      "games_rated": 4,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6254,10 +6254,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1493.5,
+      "elo": 1478.4,
       "w": 4,
-      "l": 5,
-      "games_rated": 9,
+      "l": 6,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -110699,7 +110699,35 @@
       },
       "pregame_elo_home": 1452.4,
       "pregame_elo_away": 1420.1,
-      "pred_home_pct": 63.6
+      "pred_home_pct": 63.6,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-17-1162-2713",
+          "date": "2026-12-17",
+          "away": "lagrange-college",
+          "home": "oglethorpe-university",
+          "away_score": 52,
+          "home_score": 53,
+          "neutral": false,
+          "source_url": "https://www.lagrangepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.gopetrels.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.lagrangepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6664262",
+        "women-official-2026-12-17-1162-2713"
+      ],
+      "result_source_urls": [
+        "https://www.lagrangepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6664262"
+      ],
+      "official_result_sources": [
+        "https://www.gopetrels.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.lagrangepanthers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6667308",
@@ -110941,8 +110969,8 @@
       "date": "2026-12-17",
       "away": "azusa-pacific-university",
       "home": "pacific-university-oregon",
-      "status": "live",
-      "away_score": 76,
+      "status": "final",
+      "away_score": 78,
       "home_score": 74,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672400",
@@ -110968,7 +110996,10 @@
       "venue_location": "Forest Grove, OR",
       "venue_source_urls": [
         "https://www.goboxers.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1493.5,
+      "pregame_elo_away": 1466.9,
+      "pred_home_pct": 62.9
     },
     {
       "id": "women-6674117",
