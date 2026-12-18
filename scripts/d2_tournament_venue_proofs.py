@@ -177,10 +177,44 @@ def _apply_exact_neutral_proof(gender, games, row, outcomes):
             outcomes["site_roles_held"] += 1
 
 
+# The participants agree on neutral and Tampa, but neither names the court.
+TAMPA_NEUTRAL_PROOF = (
+    "https://eckerdtritons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+    "https://gonorthwood.com/sports/mens-basketball/schedule/2026-27?grid=true",
+)
+
+
+def _apply_tampa_classic_site(gender, games, outcomes):
+    if gender != "men":
+        return
+    g = games.get("6676206")
+    if (not g or (str(g.get("id")), str(g.get("ncaa_id") or g.get("id")), g.get("date"),
+                  g.get("away"), g.get("home"), g.get("start_time")) !=
+            ("6676206", "6676206", "2026-12-19", "eckerd", "northwood", "6:30 PM ET")
+            or g.get("status") not in {"scheduled", "live", "final"}
+            or g.get("conference_game") is True or g.get("exhibition") or g.get("result_disputed")):
+        return
+    if any(other is not g and other.get("date") == g["date"]
+           and {other.get("away"), other.get("home")} == {g["away"], g["home"]}
+           for other in games.values()):
+        outcomes["held_conflicts"] += 1
+        return
+    city = place(g.get("venue_city"))
+    if city and not re.fullmatch(r"Tampa, (?:FL|Fla\.)", city, re.I):
+        outcomes["held_conflicts"] += 1
+        return
+    outcomes["site_roles_corrected"] += int(g.get("neutral") is not True)
+    g.update(neutral=True, venue_city="Tampa, FL", tournament="Tampa Classic",
+             site_designation="Neutral site confirmed by both official school schedules",
+             neutral_source_url=TAMPA_NEUTRAL_PROOF[0], neutral_source_urls=list(TAMPA_NEUTRAL_PROOF),
+             reviewed_neutral_site_id="6676206")
+
+
 def patch_tournament_sites(gender, games, evidence):
     outcomes = Counter()
     if evidence.get("season") != "2026-27":
         return {}
+    _apply_tampa_classic_site(gender, games, outcomes)
     for row in evidence.get(gender, []):
         if row.get("proof_type") == "exact_neutral_event":
             _apply_exact_neutral_proof(gender, games, row, outcomes)
