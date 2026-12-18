@@ -1,7 +1,7 @@
 {
   "division": "d3",
   "season": "2026-27",
-  "updated_utc": "2026-12-18T15:05:17.978207+00:00",
+  "updated_utc": "2026-12-18T23:46:32.373718+00:00",
   "summary": {
     "men": {
       "ncaa_teams": 406,
@@ -12,9 +12,9 @@
     },
     "women": {
       "ncaa_teams": 415,
-      "verified_university": 383,
+      "verified_university": 384,
       "verified_conference": 31,
-      "unresolved": 1,
+      "unresolved": 0,
       "partial_first_party_event_archives": 1
     }
   },
@@ -15665,59 +15665,22 @@
       "school": "Saint Mary's College (Indiana)",
       "conference": "Michigan Intercollegiate Athletic Association",
       "ncaa_athletics_url": "https://belles.saintmarys.edu",
-      "status": "unresolved",
-      "verified_2026_27_schedule_url": "",
+      "status": "verified_university",
+      "verified_2026_27_schedule_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
       "previously_verified_university_url": "https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true",
-      "discovery_method": "NCAA_directory_athletics_hostname",
-      "verified_opponent_rows": 0,
-      "calendar_scope": "conference_or_unresolved",
+      "discovery_method": "previously_verified_source",
+      "verified_opponent_rows": 23,
+      "calendar_scope": "verified_university_calendar",
       "dated_games_from_other_official_sources": 0,
       "opponent_source_examples": [],
-      "attempted_source_urls": 9,
+      "attempted_source_urls": 1,
       "additional_candidate_links": [],
-      "failure_category": "source_unavailable_or_unverified",
-      "next_manual_action": "Locate an official school or conference 2026-27 calendar",
-      "source_error": "<urlopen error [Errno -5] No address associated with hostname> | <urlopen error [Errno -5] No address associated with hostname> | <urlopen error [Errno -3] Temporary failure in name resolution> | <urlopen error [Errno -5] No address associated with hostname> |",
-      "rejected_page_evidence": [
-        {
-          "url": "https://belles.saintmarys.edu/sports/wbball/schedule?grid=true",
-          "title": "2026-27 Basketball Schedule - Saint Mary's College",
-          "headings": [
-            "Saint Mary's College",
-            "Scoreboard TabMobile",
-            "Main",
-            "Sport"
-          ],
-          "date_tables": 1,
-          "reason": "Wrong women's sport or men's calendar"
-        },
-        {
-          "url": "https://belles.saintmarys.edu/sports/wbball/schedule",
-          "title": "2026-27 Basketball Schedule - Saint Mary's College",
-          "headings": [
-            "Saint Mary's College",
-            "Scoreboard TabMobile",
-            "Main",
-            "Sport"
-          ],
-          "date_tables": 2,
-          "reason": "Wrong women's sport or men's calendar"
-        },
-        {
-          "url": "https://belles.saintmarys.edu/sports/wbkb/schedule",
-          "title": "Saint Mary's College - Official Athletics Website",
-          "headings": [
-            "Saint Mary's College",
-            "Scoreboard TabMobile",
-            "Main",
-            "Top Stories"
-          ],
-          "date_tables": 0,
-          "reason": "No 2026\u201327 season in the actual page title/heading"
-        }
-      ],
+      "failure_category": "",
+      "next_manual_action": "",
+      "source_error": "",
+      "rejected_page_evidence": [],
       "conference_page_evidence": [],
-      "refresh_rule": "Follow official university sports navigation, conference calendars and opponent evidence without inventing missing games"
+      "refresh_rule": "Refresh exact URL and reverify season/gender/opponents/date; never infer scores"
     },
     {
       "gender": "women",

@@ -7,9 +7,9 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Measure | Men | Women |
 |---|---:|---:|
 | NCAA-listed teams | 406 | 415 |
-| University schedules | 376 | 383 |
+| University schedules | 376 | 384 |
 | Official conference calendars | 30 | 31 |
-| School and conference calendars unresolved | 0 | 1 |
+| School and conference calendars unresolved | 0 | 0 |
 
 ## Men — verified calendar source URLs
 
@@ -705,6 +705,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Saint Elizabeth University (9684) | verified_university | [Exact verified URL](https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
 | Saint Francis University (600) | verified_university | [Exact verified URL](https://www.sfuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 12 |
 | Saint Joseph's College (Maine) (605) | verified_university | [Exact verified URL](https://www.gomonks.com/sports/womens-basketball/schedule/2026-27?grid=true) | 20 |
+| Saint Mary's College (Indiana) (8688) | verified_university | [Exact verified URL](https://belles.saintmarys.edu/sports/womens-basketball/schedule?grid=true) | 23 |
 | Saint Mary's University of Minnesota (612) | verified_university | [Exact verified URL](https://www.saintmaryssports.com/sports/womens-basketball/schedule/2026-2027?grid=true) | 20 |
 | Saint Vincent College (30064) | verified_university | [Exact verified URL](https://athletics.stvincent.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Salem College (North Carolina) (30041) | verified_university | [Exact verified URL](https://salemcollegeathletics.com/sports/womens-basketball/schedule?grid=true) | 21 |
@@ -850,7 +851,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
-| Saint Mary's College (Indiana) (8688) | [NCAA athletics](https://belles.saintmarys.edu) | source_unavailable_or_unverified; Locate an official school or conference 2026-27 calendar; 9 URLs checked | 0 |
 
 ## Ongoing refresh procedure
 
