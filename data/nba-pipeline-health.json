@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-18T02:04:59.542109+00:00",
+  "checked_at": "2026-12-18T08:19:12.085047+00:00",
   "elo": {
     "teams": 30,
-    "completed_games": 396,
-    "games_played": 396,
+    "completed_games": 399,
+    "games_played": 399,
     "missing_final_ids": [],
     "conflicting_final_ids": [],
     "invalid_final_ids": []
@@ -11,39 +11,39 @@
   "box_scores": {
     "completed_games": 396,
     "player_lines": 8765,
-    "updated_at": "2026-12-17T23:10:46.957111+00:00",
-    "age_hours": 2.9,
-    "fixtures_missing_player_boxes": 0
+    "updated_at": "2026-12-18T02:16:47.870810+00:00",
+    "age_hours": 6.04,
+    "fixtures_missing_player_boxes": 3
   },
   "scoreboard": {
-    "updated_at": "2026-12-17T23:10:46.469660+00:00",
-    "age_hours": 2.9,
+    "updated_at": "2026-12-18T02:16:47.149699+00:00",
+    "age_hours": 6.04,
     "games": 30,
     "live_games": 0,
-    "overdue_scheduled_ids": [
-      "espn-nba-401910130",
-      "espn-nba-401910131"
-    ]
+    "overdue_scheduled_ids": []
   },
   "player_stats": {
     "players": 507,
     "leader_rows": 120,
-    "updated_at": "2026-12-17T23:10:52.349040+00:00",
-    "age_hours": 2.9
+    "updated_at": "2026-12-18T02:17:00.113598+00:00",
+    "age_hours": 6.04
   },
   "news": {
     "stories": 100,
-    "updated_at": "2026-12-18T01:22:34.023307+00:00",
-    "age_hours": 0.71
+    "updated_at": "2026-12-18T06:46:42.226037+00:00",
+    "age_hours": 1.54
   },
   "roster": {
-    "injuries": 109,
+    "injuries": 110,
     "transactions": 10,
-    "injury_age_hours": 1.53,
+    "injury_age_hours": 2.41,
     "transaction_age_hours": null
   },
   "issues": [
-    "scoreboard_overdue_scheduled_games"
+    "finals_missing_player_boxes",
+    "box_scores_stale",
+    "player_stats_stale",
+    "scoreboard_stale"
   ],
   "status": "attention"
 }
