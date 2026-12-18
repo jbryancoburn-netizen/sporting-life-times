@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-18T01:25:35.712Z",
+  "as_of": "2026-12-18T02:40:23.844Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2625,
     "valid_fixtures": 2625,
-    "eligible_finals": 1712,
+    "eligible_finals": 1714,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 7,
-    "duplicate_scorecards_collapsed": 673,
+    "duplicate_scorecards_collapsed": 674,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -833,10 +833,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1494.7,
+      "elo": 1485.8,
       "w": 4,
-      "l": 4,
-      "games_rated": 8,
+      "l": 5,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -1502,10 +1502,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1521.6,
-      "w": 5,
+      "elo": 1530.5,
+      "w": 6,
       "l": 4,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4340,10 +4340,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1420.1,
+      "elo": 1411.4,
       "w": 0,
-      "l": 7,
-      "games_rated": 7,
+      "l": 8,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6082,10 +6082,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1452.4,
-      "w": 2,
+      "elo": 1461.1,
+      "w": 3,
       "l": 7,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -110668,9 +110668,9 @@
       "date": "2026-12-17",
       "away": "lagrange-college",
       "home": "oglethorpe-university",
-      "status": "live",
-      "away_score": 41,
-      "home_score": 43,
+      "status": "final",
+      "away_score": 52,
+      "home_score": 53,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664262",
       "source_provider": "NCAA GraphQL",
@@ -110696,7 +110696,10 @@
           "ncaa_org_id": 2713,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1452.4,
+      "pregame_elo_away": 1420.1,
+      "pred_home_pct": 63.6
     },
     {
       "id": "women-6667308",
@@ -110728,7 +110731,35 @@
       },
       "pregame_elo_home": 1527.6,
       "pregame_elo_away": 1427.5,
-      "pred_home_pct": 72.1
+      "pred_home_pct": 72.1,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-17-397-30160",
+          "date": "2026-12-17",
+          "away": "marywood-university",
+          "home": "houghton-university",
+          "away_score": 67,
+          "home_score": 72,
+          "neutral": false,
+          "source_url": "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.houghton.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
+            "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6667308",
+        "women-official-2026-12-17-397-30160"
+      ],
+      "result_source_urls": [
+        "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6667308"
+      ],
+      "official_result_sources": [
+        "https://athletics.houghton.edu/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.marywoodpacers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6669876",
@@ -110850,9 +110881,9 @@
       "date": "2026-12-17",
       "away": "bethany-college-west-virginia",
       "home": "case-western-reserve-university",
-      "status": "live",
+      "status": "final",
       "away_score": 33,
-      "home_score": 58,
+      "home_score": 61,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670306",
       "source_provider": "NCAA GraphQL",
@@ -110877,7 +110908,10 @@
       "venue_location": "Cleveland, OH",
       "venue_source_urls": [
         "https://bethanybison.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1521.6,
+      "pregame_elo_away": 1494.7,
+      "pred_home_pct": 62.9
     },
     {
       "id": "women-6670370",
@@ -110908,8 +110942,8 @@
       "away": "azusa-pacific-university",
       "home": "pacific-university-oregon",
       "status": "live",
-      "away_score": 28,
-      "home_score": 15,
+      "away_score": 76,
+      "home_score": 74,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672400",
       "source_provider": "NCAA GraphQL",
@@ -113824,7 +113858,7 @@
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
-      "start_time": "10:00 AM ET",
+      "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673174",
       "source_provider": "NCAA GraphQL",
       "network": "",
