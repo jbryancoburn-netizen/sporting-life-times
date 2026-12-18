@@ -1,48 +1,74 @@
 {
   "season": "2026-27",
-  "updated_at": "2026-12-17T22:26:59.093513+00:00",
-  "checked_at": "2026-12-18T13:57:38.116088+00:00",
+  "updated_at": "2026-12-18T18:42:24.495015+00:00",
+  "checked_at": "2026-12-18T18:42:24.495015+00:00",
   "source": "EuroLeague per-game Header plus verified Sporting Life & Times model finals",
   "refresh_target_seconds": 300,
-  "header_responses": 0,
-  "live_scores_refreshed": 0,
+  "header_responses": 2,
+  "live_scores_refreshed": 2,
   "provider_degraded": false,
   "games": [
     {
       "id": "176",
       "date": "2026-12-18T17:30:00Z",
-      "status": "scheduled",
-      "status_detail": "Scheduled",
+      "status": "live",
+      "status_detail": "3 · 08:54",
       "home": {
         "code": "IST",
         "name": "Anadolu Efes Istanbul",
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
-        "score": null
+        "score": 40
       },
       "away": {
         "code": "MIL",
         "name": "Armani Olimpia Milan",
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
-        "score": null
-      }
+        "score": 48
+      },
+      "score_updated_at": "2026-12-18T18:42:24.495015+00:00",
+      "period_scores": [
+        {
+          "period": 1,
+          "home": 20,
+          "away": 25
+        },
+        {
+          "period": 2,
+          "home": 18,
+          "away": 20
+        },
+        {
+          "period": 3,
+          "home": 2,
+          "away": 3
+        }
+      ]
     },
     {
       "id": "180",
       "date": "2026-12-18T18:30:00Z",
-      "status": "scheduled",
-      "status_detail": "Scheduled",
+      "status": "live",
+      "status_detail": "1 · 04:01",
       "home": {
         "code": "OLY",
         "name": "Olympiacos Piraeus",
         "logo": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
-        "score": null
+        "score": 15
       },
       "away": {
         "code": "PAR",
         "name": "Partizan Mozzart Bet Belgrade",
         "logo": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
-        "score": null
-      }
+        "score": 11
+      },
+      "score_updated_at": "2026-12-18T18:42:24.495015+00:00",
+      "period_scores": [
+        {
+          "period": 1,
+          "home": 15,
+          "away": 8
+        }
+      ]
     },
     {
       "id": "179",
@@ -115,44 +141,6 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": null
       }
-    },
-    {
-      "id": "161",
-      "date": "2026-12-15T17:00:00Z",
-      "status": "final",
-      "status_detail": "Final",
-      "home": {
-        "code": "TEL",
-        "name": "Maccabi Rapyd Tel Aviv",
-        "logo": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
-        "score": 77
-      },
-      "away": {
-        "code": "ZAL",
-        "name": "Zalgiris Kaunas",
-        "logo": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
-        "score": 93
-      },
-      "score_updated_at": "2026-12-18T06:35:13.010915+00:00"
-    },
-    {
-      "id": "169",
-      "date": "2026-12-15T17:15:00Z",
-      "status": "final",
-      "status_detail": "Final",
-      "home": {
-        "code": "IST",
-        "name": "Anadolu Efes Istanbul",
-        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
-        "score": 89
-      },
-      "away": {
-        "code": "PAR",
-        "name": "Partizan Mozzart Bet Belgrade",
-        "logo": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
-        "score": 76
-      },
-      "score_updated_at": "2026-12-18T06:35:13.010915+00:00"
     },
     {
       "id": "164",
