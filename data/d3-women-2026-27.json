@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-18T14:42:01.211Z",
+  "as_of": "2026-12-18T14:48:06.429Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -19,7 +19,7 @@
     "eligible_finals": 1716,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
-    "reviewed_fixture_duplicates": 7,
+    "reviewed_fixture_duplicates": 8,
     "duplicate_scorecards_collapsed": 675,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
@@ -104100,6 +104100,17 @@
           "home_score": 40,
           "source_provider": "NCAA GraphQL",
           "source_url": "https://www.ncaa.com/game/6670076"
+        },
+        {
+          "reason": "different schools",
+          "id": "women-6670076",
+          "date": "2026-12-12",
+          "away": "wis-stout",
+          "home": "central-college-iowa",
+          "away_score": 68,
+          "home_score": 40,
+          "source_provider": "NCAA GraphQL",
+          "source_url": "https://www.ncaa.com/game/6670076"
         }
       ],
       "result_disputed": false,
@@ -104144,7 +104155,21 @@
       ],
       "pregame_elo_home": 1517.2,
       "pregame_elo_away": 1562.3,
-      "pred_home_pct": 52.9
+      "pred_home_pct": 52.9,
+      "reviewed_schedule_duplicate": {
+        "fixture": {
+          "id": "d3-women-2026-12-12-126-other-0c60f013f142",
+          "date": "2026-12-12",
+          "source_owner_org_id": 126,
+          "placement": "home",
+          "external_opponent_label": "Wis.-Stout",
+          "source_url": "https://athletics.central.edu/sports/womens-basketball/schedule?grid=true"
+        },
+        "owner_team_id": "central-college-iowa",
+        "source_url": "https://athletics.central.edu/sports/womens-basketball/stats/2026-27/wis-stout/boxscore/19015",
+        "verified_at": "2026-12-18",
+        "exhibition": false
+      }
     },
     {
       "id": "women-6670089",
