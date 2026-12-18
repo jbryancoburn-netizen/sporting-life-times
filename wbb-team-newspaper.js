@@ -201,6 +201,10 @@ host.innerHTML='<section class="wbb-mast"><div class="wbb-identity">'+logo+'<div
 '<section class="wbb-panel wbb-roster-full" id="roster"><div class="eyebrow">The Team Register · 2026–27</div><h2>Team Roster & Player Production</h2><div id="wbb-roster-host"><p class="wbb-muted">Loading women’s roster…</p></div></section></div>';
 window.SLTCBBTeamForm?.attach(host.querySelector('#wbb-march-file'));
 window.SLTCBB247?.mount(host.querySelector('#team-247-desk'), t.team, 'women');
+// Preserve the shared classification and apply the women's compact mobile label styles.
+for(const badge of host.querySelectorAll('.wbb-game-entry .team-game-conference-tag')){
+ badge.classList.add('wbb-conference-game');
+}
 const filterSchedule=()=>{
  const input=host.querySelector('#wbb-calendar-search'),sel=host.querySelector('#wbb-calendar-view'),counter=host.querySelector('#wbb-calendar-count');
  if(!input||!sel)return;
