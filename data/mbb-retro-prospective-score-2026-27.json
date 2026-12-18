@@ -3,7 +3,7 @@
   "status": "VERIFIED_PRETIPOFF_MARGIN_AUDIT",
   "method": "Saved pregame GitHub forecast versions (Nov 6-7) plus immutable pretipoff captures, exact game/team IDs, no postgame ratings. Errors in points. Zero projected margin means no winner pick.",
   "source_finals": "data/mbb-retro-live-finals.json",
-  "results_through": "2026-12-17",
+  "results_through": "2026-12-18",
   "baseline": {
     "games": 107,
     "correct_winners": 73,
@@ -20,34 +20,34 @@
     "mean_actual_absolute_margin": 17.3832
   },
   "prospective": {
-    "games": 1028,
-    "correct_winners": 734,
-    "winner_accuracy": 0.714,
-    "decisive_winner_accuracy": 0.7147,
+    "games": 1030,
+    "correct_winners": 735,
+    "winner_accuracy": 0.7136,
+    "decisive_winner_accuracy": 0.7143,
     "no_winner_picks": 1,
-    "margin_mae": 11.5268,
-    "margin_rmse": 14.7904,
-    "within_5_points": 0.3093,
+    "margin_mae": 11.5287,
+    "margin_rmse": 14.7909,
+    "within_5_points": 0.3097,
     "within_10_points": 0.5175,
-    "brier": 0.1851,
-    "signed_margin_bias": -2.2017,
-    "mean_projected_absolute_margin": 10.7845,
-    "mean_actual_absolute_margin": 15.2909
+    "brier": 0.1852,
+    "signed_margin_bias": -2.2138,
+    "mean_projected_absolute_margin": 10.7646,
+    "mean_actual_absolute_margin": 15.2864
   },
   "combined": {
-    "games": 1135,
-    "correct_winners": 807,
-    "winner_accuracy": 0.711,
-    "decisive_winner_accuracy": 0.7161,
+    "games": 1137,
+    "correct_winners": 808,
+    "winner_accuracy": 0.7106,
+    "decisive_winner_accuracy": 0.7157,
     "no_winner_picks": 8,
-    "margin_mae": 11.8034,
-    "margin_rmse": 15.3083,
-    "within_5_points": 0.3101,
+    "margin_mae": 11.8046,
+    "margin_rmse": 15.3078,
+    "within_5_points": 0.3105,
     "within_10_points": 0.5154,
-    "brier": 0.1859,
-    "signed_margin_bias": -3.0428,
-    "mean_projected_absolute_margin": 10.2466,
-    "mean_actual_absolute_margin": 15.4881
+    "brier": 0.186,
+    "signed_margin_bias": -3.0523,
+    "mean_projected_absolute_margin": 10.2296,
+    "mean_actual_absolute_margin": 15.4837
   },
   "by_day": [
     {
@@ -609,10 +609,26 @@
       "signed_margin_bias": -1.8947,
       "mean_projected_absolute_margin": 19.1053,
       "mean_actual_absolute_margin": 24.2857
+    },
+    {
+      "date": "2026-12-18",
+      "games": 2,
+      "correct_winners": 1,
+      "winner_accuracy": 0.5,
+      "decisive_winner_accuracy": 0.5,
+      "no_winner_picks": 0,
+      "margin_mae": 12.4815,
+      "margin_rmse": 15.0692,
+      "within_5_points": 0.5,
+      "within_10_points": 0.5,
+      "brier": 0.2373,
+      "signed_margin_bias": -8.4435,
+      "mean_projected_absolute_margin": 0.5565,
+      "mean_actual_absolute_margin": 13
     }
   ],
   "exclusions": {
-    "unmatched": 36,
+    "unmatched": 34,
     "late_or_invalid_tipoff": 0,
     "placeholder_tipoff": 0,
     "team_conflict": 20,
@@ -15374,6 +15390,32 @@
       "signed_error": -1.1280000000000001,
       "home_win_probability": 0.64451,
       "correct_winner": true,
+      "no_winner_pick": false,
+      "venue_verification": "verified_home"
+    },
+    {
+      "game_id": "espn:401911235",
+      "date": "2026-12-18",
+      "source": "daily_pretip_capture",
+      "actual_home_margin": 22,
+      "predicted_home_margin": 1.075,
+      "absolute_error": 20.925,
+      "signed_error": -20.925,
+      "home_win_probability": 0.527201,
+      "correct_winner": true,
+      "no_winner_pick": false,
+      "venue_verification": "verified_neutral"
+    },
+    {
+      "game_id": "espn:401925825",
+      "date": "2026-12-18",
+      "source": "daily_pretip_capture",
+      "actual_home_margin": -4,
+      "predicted_home_margin": 0.038,
+      "absolute_error": 4.038,
+      "signed_error": 4.038,
+      "home_win_probability": 0.500974,
+      "correct_winner": false,
       "no_winner_pick": false,
       "venue_verification": "verified_home"
     }
