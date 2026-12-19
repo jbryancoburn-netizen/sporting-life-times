@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-19T20:37:28.712Z",
+  "updated_at": "2026-12-19T23:29:06.569Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -8981,6 +8981,31 @@
       }
     },
     {
+      "id": "espn-nba-401910146",
+      "date": "2026-12-20T00:00Z",
+      "away": "ORL",
+      "home": "ATL",
+      "phase": "near_tipoff",
+      "captured_at": "2026-12-19T23:29:06.569Z",
+      "away_score": 108,
+      "home_score": 112,
+      "total": 220.167,
+      "margin": 3.441,
+      "pace": 101.251,
+      "home_win_prob": 0.58308,
+      "league_total_baseline": 224.483,
+      "source_games": 411,
+      "away_games": 26,
+      "home_games": 26,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "6ffdd5ba058f7b0467fa13c1f216dd23e26a0893c1446a63ff20cf4bb2d94576",
+        "boxscores_sha256": "916cdb6d6c5bf3d19fe8e9bcc4b08e3e9680e1b093e61e927ce9f8f5aa55aee8",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "935d1139de4825d3092fb600350b2c54d7a606c7ecac71ba1f76efaa915c4ed5"
+      }
+    },
+    {
       "id": "espn-nba-401910147",
       "date": "2026-12-20T01:00Z",
       "away": "CHI",
@@ -9003,6 +9028,31 @@
         "boxscores_sha256": "c1d4fa465929f0d4b8e466ec994162cde2e2dcae452f84b80ae8a4777b2936de",
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "fee79d9ff9fd0bd59f02e39a4b76f590884cfb896958a7f2d24c6629b8d81d4e"
+      }
+    },
+    {
+      "id": "espn-nba-401910147",
+      "date": "2026-12-20T01:00Z",
+      "away": "CHI",
+      "home": "DAL",
+      "phase": "near_tipoff",
+      "captured_at": "2026-12-19T23:29:06.569Z",
+      "away_score": 111,
+      "home_score": 116,
+      "total": 227.496,
+      "margin": 4.98,
+      "pace": 102.209,
+      "home_win_prob": 0.63333,
+      "league_total_baseline": 224.483,
+      "source_games": 411,
+      "away_games": 27,
+      "home_games": 26,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "6ffdd5ba058f7b0467fa13c1f216dd23e26a0893c1446a63ff20cf4bb2d94576",
+        "boxscores_sha256": "916cdb6d6c5bf3d19fe8e9bcc4b08e3e9680e1b093e61e927ce9f8f5aa55aee8",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "935d1139de4825d3092fb600350b2c54d7a606c7ecac71ba1f76efaa915c4ed5"
       }
     },
     {
@@ -9078,6 +9128,81 @@
         "boxscores_sha256": "ff81f049f4eb8f313b8e091c19f88e5b30a08ecce3accd49a9d01db65e4e583b",
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "41f71c2c66b5dfce4821d9224593189109934a0e461357e245e07c4d9de9102c"
+      }
+    },
+    {
+      "id": "espn-nba-401910151",
+      "date": "2026-12-20T21:00Z",
+      "away": "PHX",
+      "home": "MEM",
+      "phase": "early",
+      "captured_at": "2026-12-19T23:29:06.569Z",
+      "away_score": 110,
+      "home_score": 116,
+      "total": 226.177,
+      "margin": 5.699,
+      "pace": 100.446,
+      "home_win_prob": 0.676178,
+      "league_total_baseline": 224.483,
+      "source_games": 411,
+      "away_games": 27,
+      "home_games": 29,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "6ffdd5ba058f7b0467fa13c1f216dd23e26a0893c1446a63ff20cf4bb2d94576",
+        "boxscores_sha256": "916cdb6d6c5bf3d19fe8e9bcc4b08e3e9680e1b093e61e927ce9f8f5aa55aee8",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "935d1139de4825d3092fb600350b2c54d7a606c7ecac71ba1f76efaa915c4ed5"
+      }
+    },
+    {
+      "id": "espn-nba-401910152",
+      "date": "2026-12-20T23:00Z",
+      "away": "UTA",
+      "home": "CLE",
+      "phase": "early",
+      "captured_at": "2026-12-19T23:29:06.569Z",
+      "away_score": 112,
+      "home_score": 118,
+      "total": 230.158,
+      "margin": 6.409,
+      "pace": 101.973,
+      "home_win_prob": 0.631868,
+      "league_total_baseline": 224.483,
+      "source_games": 411,
+      "away_games": 29,
+      "home_games": 28,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "6ffdd5ba058f7b0467fa13c1f216dd23e26a0893c1446a63ff20cf4bb2d94576",
+        "boxscores_sha256": "916cdb6d6c5bf3d19fe8e9bcc4b08e3e9680e1b093e61e927ce9f8f5aa55aee8",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "935d1139de4825d3092fb600350b2c54d7a606c7ecac71ba1f76efaa915c4ed5"
+      }
+    },
+    {
+      "id": "espn-nba-401910153",
+      "date": "2026-12-20T23:00Z",
+      "away": "SAC",
+      "home": "MIA",
+      "phase": "early",
+      "captured_at": "2026-12-19T23:29:06.569Z",
+      "away_score": 108,
+      "home_score": 121,
+      "total": 228.339,
+      "margin": 13.002,
+      "pace": 102.442,
+      "home_win_prob": 0.831603,
+      "league_total_baseline": 224.483,
+      "source_games": 411,
+      "away_games": 26,
+      "home_games": 27,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "6ffdd5ba058f7b0467fa13c1f216dd23e26a0893c1446a63ff20cf4bb2d94576",
+        "boxscores_sha256": "916cdb6d6c5bf3d19fe8e9bcc4b08e3e9680e1b093e61e927ce9f8f5aa55aee8",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "935d1139de4825d3092fb600350b2c54d7a606c7ecac71ba1f76efaa915c4ed5"
       }
     }
   ],
@@ -11296,7 +11421,7 @@
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 363,
+        "forecasts": 368,
         "early": {
           "sample": 272,
           "team_score_mae": 9.235,
