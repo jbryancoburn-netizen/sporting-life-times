@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-19",
-  "completed_matches": 150,
+  "completed_matches": 151,
   "elo_history": {
     "Arsenal": [
       {
@@ -448,6 +448,13 @@
         "fixture_id": "401879206",
         "match": 15,
         "opponent": "Fulham"
+      },
+      {
+        "date": "2026-12-19",
+        "elo": 1522.77263,
+        "fixture_id": "401879203",
+        "match": 16,
+        "opponent": "Newcastle United"
       }
     ],
     "Brighton": [
@@ -1904,6 +1911,13 @@
         "fixture_id": "401878744",
         "match": 15,
         "opponent": "Ipswich"
+      },
+      {
+        "date": "2026-12-19",
+        "elo": 1518.94588,
+        "fixture_id": "401879203",
+        "match": 16,
+        "opponent": "Brentford"
       }
     ],
     "Nott'm Forest": [
@@ -2267,10 +2281,10 @@
     ],
     "Brentford": [
       "W",
+      "D",
+      "D",
       "W",
-      "D",
-      "D",
-      "W"
+      "L"
     ],
     "Brighton": [
       "L",
@@ -2357,10 +2371,10 @@
       "L"
     ],
     "Newcastle United": [
-      "D",
       "W",
       "W",
       "L",
+      "W",
       "W"
     ],
     "Nott'm Forest": [
@@ -2389,7 +2403,7 @@
     "Arsenal": 7.0208,
     "Aston Villa": 10.38448,
     "Bournemouth": -7.0208,
-    "Brentford": 10.33018,
+    "Brentford": -12.35933,
     "Brighton": 7.6214,
     "Chelsea": 2.58023,
     "Coventry": -10.38448,
@@ -2402,7 +2416,7 @@
     "Liverpool": -1.81194,
     "Manchester City": -2.58023,
     "Manchester United": -9.10781,
-    "Newcastle United": 10.43364,
+    "Newcastle United": 12.35933,
     "Nott'm Forest": 1.18628,
     "Sunderland": -1.18628,
     "Tottenham": -8.15791
@@ -2414,14 +2428,14 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 150,
-    "source_sha256": "aee04987c38116851b22d89021cb1d3dd8d0b6df9bcace881adae57ffde44329"
+    "source_fixtures": 151,
+    "source_sha256": "bf5fe5dd1e291c30a002a11a0548a36e9f291038163681f23f94f7ead2b2ec8b"
   },
   "ratings": {
     "Arsenal": 1575.80602,
     "Aston Villa": 1517.27202,
     "Bournemouth": 1510.01984,
-    "Brentford": 1535.13196,
+    "Brentford": 1522.77263,
     "Brighton": 1534.48795,
     "Chelsea": 1504.84471,
     "Coventry": 1454.86785,
@@ -2434,7 +2448,7 @@
     "Liverpool": 1530.99962,
     "Manchester City": 1536.40345,
     "Manchester United": 1447.98311,
-    "Newcastle United": 1506.58655,
+    "Newcastle United": 1518.94588,
     "Nott'm Forest": 1479.60513,
     "Sunderland": 1463.64327,
     "Tottenham": 1500.65678
@@ -3639,6 +3653,14 @@
       "home": "Hull",
       "home_score": 2,
       "kickoff_utc": "2026-12-14T20:00:00+00:00"
+    },
+    {
+      "away": "Newcastle United",
+      "away_score": 4,
+      "fixture_id": "401879203",
+      "home": "Brentford",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-19T12:30:00+00:00"
     }
   ],
   "standings": [
@@ -3689,13 +3711,24 @@
     {
       "club": "Brentford",
       "drawn": 7,
-      "ga": 13,
-      "gd": 15,
-      "gf": 28,
-      "lost": 2,
-      "played": 15,
+      "ga": 17,
+      "gd": 12,
+      "gf": 29,
+      "lost": 3,
+      "played": 16,
       "points": 25,
       "won": 6
+    },
+    {
+      "club": "Newcastle United",
+      "drawn": 4,
+      "ga": 21,
+      "gd": 4,
+      "gf": 25,
+      "lost": 5,
+      "played": 16,
+      "points": 25,
+      "won": 7
     },
     {
       "club": "Hull",
@@ -3740,17 +3773,6 @@
       "played": 15,
       "points": 22,
       "won": 5
-    },
-    {
-      "club": "Newcastle United",
-      "drawn": 4,
-      "ga": 20,
-      "gd": 1,
-      "gf": 21,
-      "lost": 5,
-      "played": 15,
-      "points": 22,
-      "won": 6
     },
     {
       "club": "Bournemouth",
