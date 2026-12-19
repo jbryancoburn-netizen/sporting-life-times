@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-19T14:15:12.956148+00:00",
+  "generated_utc": "2026-12-19T23:06:20.932948+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
@@ -2154,10 +2154,10 @@
     {
       "owner_org_id": 271,
       "source_url": "https://hsuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 26,
+      "readable_rows": 25,
       "verified_member_opponents": 20,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 5,
+        "identity_not_d3_matched_but_posted": 4,
         "conditional_or_ambiguous_opponent": 1
       },
       "status": "parsed",
@@ -5395,10 +5395,9 @@
       "status": "parsed_conference",
       "calendar_origin": "official_conference_team_calendar",
       "readable_rows": 25,
-      "verified_member_opponents": 23,
+      "verified_member_opponents": 24,
       "excluded_rows": {
-        "missing_or_ambiguous_ncaa_opponent": 1,
-        "conditional_or_unverified_opponent": 1
+        "missing_or_ambiguous_ncaa_opponent": 1
       },
       "failed_school_calendar_urls": 9
     },
@@ -8276,9 +8275,9 @@
       ]
     }
   ],
-  "fixture_count": 4663,
+  "fixture_count": 4664,
   "reciprocal_fixtures": 2799,
-  "unresolved_opponent_fixture_count": 1575,
+  "unresolved_opponent_fixture_count": 1574,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-women-2026-11-06-73-other-3415eb321a6f",
@@ -18106,21 +18105,6 @@
       "venue_location": "Newport News, Va. / Freeman Center"
     },
     {
-      "id": "d3-women-2026-12-19-271-other-dea95b7cc9d0",
-      "date": "2026-12-19",
-      "source_owner_org_id": 271,
-      "external_opponent_label": "Belhaven vs. IL Tech",
-      "placement": "home",
-      "status": "scheduled",
-      "elo_eligible": false,
-      "opponent_d3_identity_unverified": true,
-      "schedule_only": true,
-      "source_kind": "official_school",
-      "source_url": "https://hsuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "1 p.m.",
-      "venue_location": "Abilene, Texas / Mabee Complex"
-    },
-    {
       "id": "d3-women-2026-12-19-297-other-fc57dd1b28f2",
       "date": "2026-12-19",
       "source_owner_org_id": 297,
@@ -18327,7 +18311,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.nwusports.com/sports/womens-basketball/schedule?grid=true",
-      "tipoff_as_posted": "1:00 PM",
+      "tipoff_as_posted": "1:00 PM MT / 2:00 PM CT",
       "venue_location": "Rapid City, SD"
     },
     {
@@ -75856,6 +75840,30 @@
       "neutral_home_designation_unconfirmed": false
     },
     {
+      "id": "d3-women-2026-12-18-806-939",
+      "date": "2026-12-18",
+      "away_org_id": 939,
+      "home_org_id": 806,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://northcoast.org/schedule.aspx?schedule=2771",
+      "official_schedule_sources": [
+        "https://northcoast.org/schedule.aspx?schedule=2771"
+      ],
+      "verified_by_org_ids": [
+        806
+      ],
+      "source_kind": "official_conference",
+      "source_verification": "single_official_conference",
+      "tipoff_as_posted": "",
+      "venue": "",
+      "venue_location": "",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
       "id": "d3-women-2026-12-18-953-1044",
       "date": "2026-12-18",
       "away_org_id": 1044,
@@ -76230,7 +76238,7 @@
       "venue_location": "Newport News, Va.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 38-69",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76254,7 +76262,7 @@
       "venue_location": "Newport News, Va.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 52-50",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -76302,7 +76310,7 @@
       "venue_location": "Pasadena, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 39-60",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76328,7 +76336,7 @@
       "venue_location": "Santa Cruz, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 51-58",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76482,7 +76490,7 @@
       "venue_location": "Harrisonburg, Va.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 77-46",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76506,7 +76514,7 @@
       "venue_location": "Monmouth, Ill.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 63-50",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76632,7 +76640,7 @@
       "venue_location": "Abilene, Texas",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 79-47",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76642,7 +76650,7 @@
       "home_org_id": 455,
       "neutral": false,
       "status": "scheduled",
-      "source_url": "https://oac.org/schedule.aspx?schedule=2390",
+      "source_url": "https://bergathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
         "https://bergathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://oac.org/schedule.aspx?schedule=2390"
@@ -76653,7 +76661,7 @@
       ],
       "source_kind": "official_conference_and_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:00 P.M.",
+      "tipoff_as_posted": "1:00 PM",
       "venue": "",
       "venue_location": "New Concord, OH",
       "network_as_posted": "",
@@ -76732,7 +76740,7 @@
       "venue_location": "Kalamazoo, MI",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 67-39",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -76940,7 +76948,7 @@
       "venue_location": "Brevard, N.C.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 71-49",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -77011,7 +77019,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "1:30 PM",
+      "tipoff_as_posted": "1:00 PM",
       "venue": "",
       "venue_location": "Angola, IN",
       "network_as_posted": "",
@@ -77090,7 +77098,7 @@
       "venue_location": "De Pere, Wis.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 28-48",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -77294,7 +77302,7 @@
       "venue_location": "Reading, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 63-42",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -77418,7 +77426,7 @@
       "venue_location": "St. Davids, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 77-42",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -77468,7 +77476,7 @@
       "venue_location": "Houghton, NY",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 73-45",
       "neutral_home_designation_unconfirmed": false
     },
     {
