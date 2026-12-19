@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-19T23:21:24+00:00",
+  "updated_at_utc": "2026-12-19T23:37:52+00:00",
   "archived_predictions": 1541,
-  "pending_finals": 197,
+  "pending_finals": 196,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -35,11 +35,11 @@
     "espn:401920081"
   ],
   "summary": {
-    "games": 1317,
-    "correct_winners": 949,
-    "winner_accuracy": 0.72058,
-    "margin_mae": 11.7483,
-    "brier": 0.185778
+    "games": 1318,
+    "correct_winners": 950,
+    "winner_accuracy": 0.72079,
+    "margin_mae": 11.7508,
+    "brier": 0.185647
   },
   "by_date": {
     "2026-11-06": {
@@ -295,11 +295,11 @@
       "brier": 0.13305
     },
     "2026-12-19": {
-      "games": 41,
-      "correct_winners": 30,
-      "winner_accuracy": 0.73171,
-      "margin_mae": 9.7073,
-      "brier": 0.171623
+      "games": 42,
+      "correct_winners": 31,
+      "winner_accuracy": 0.7381,
+      "margin_mae": 9.8333,
+      "brier": 0.167862
     }
   },
   "coverage_by_date": {
@@ -592,10 +592,10 @@
       "coverage": 0.96875
     },
     "2026-12-19": {
-      "verified_finals": 45,
-      "scored": 41,
+      "verified_finals": 46,
+      "scored": 42,
       "missing": 4,
-      "coverage": 0.911111
+      "coverage": 0.913043
     }
   },
   "games": [
@@ -24249,6 +24249,24 @@
       "ratings_as_of": "2026-12-15",
       "venue_verification": "verified_home",
       "venue_arena": "Hulman Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-19",
+      "id": "espn:401923320",
+      "home_id": "ncaa:609719",
+      "away_id": "ncaa:609618",
+      "predicted_home_margin": 20.0,
+      "actual_home_margin": 5,
+      "absolute_margin_error": 15.0,
+      "predicted_home_win_probability": 0.883188,
+      "winner_correct": true,
+      "brier": 0.01364504,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-16T07:56:25.977782+00:00",
+      "ratings_as_of": "2026-12-15",
+      "venue_verification": "verified_home",
+      "venue_arena": "Daskalakis Athletic Center",
       "home_court_elo_applied": 100
     },
     {
