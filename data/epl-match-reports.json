@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 150,
+    "matches_covered": 151,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -24,6 +24,11 @@
         "count": 7
       },
       {
+        "player": "Harvey Barnes",
+        "team": "Newcastle United",
+        "count": 7
+      },
+      {
         "player": "Alysson",
         "team": "Aston Villa",
         "count": 6
@@ -31,11 +36,6 @@
       {
         "player": "Evanilson",
         "team": "Bournemouth",
-        "count": 6
-      },
-      {
-        "player": "Harvey Barnes",
-        "team": "Newcastle United",
         "count": 6
       },
       {
@@ -174,6 +174,11 @@
         "count": 3
       },
       {
+        "player": "Dango Ouattara",
+        "team": "Brentford",
+        "count": 3
+      },
+      {
         "player": "Emersonn",
         "team": "Ipswich Town",
         "count": 3
@@ -226,6 +231,11 @@
       {
         "player": "Matheus Cunha",
         "team": "Manchester United",
+        "count": 3
+      },
+      {
+        "player": "Matias Fernandez-Pardo",
+        "team": "Newcastle United",
         "count": 3
       },
       {
@@ -285,11 +295,6 @@
       },
       {
         "player": "Callum Wilson",
-        "team": "Brentford",
-        "count": 2
-      },
-      {
-        "player": "Dango Ouattara",
         "team": "Brentford",
         "count": 2
       },
@@ -401,11 +406,6 @@
       {
         "player": "Malick Yalcouyé",
         "team": "Brighton and Hove Albion",
-        "count": 2
-      },
-      {
-        "player": "Matias Fernandez-Pardo",
-        "team": "Newcastle United",
         "count": 2
       },
       {
@@ -656,6 +656,11 @@
       {
         "player": "Joe Gelhardt",
         "team": "Hull City",
+        "count": 1
+      },
+      {
+        "player": "Joelinton",
+        "team": "Newcastle United",
         "count": 1
       },
       {
@@ -956,6 +961,11 @@
         "count": 4
       },
       {
+        "player": "Jacob Murphy",
+        "team": "Newcastle United",
+        "count": 4
+      },
+      {
         "player": "Jaidon Anthony",
         "team": "Brentford",
         "count": 4
@@ -1011,6 +1021,16 @@
         "count": 3
       },
       {
+        "player": "Harvey Barnes",
+        "team": "Newcastle United",
+        "count": 3
+      },
+      {
+        "player": "Igor Thiago",
+        "team": "Brentford",
+        "count": 3
+      },
+      {
         "player": "Iliman Ndiaye",
         "team": "Manchester City",
         "count": 3
@@ -1018,11 +1038,6 @@
       {
         "player": "Jack Rudoni",
         "team": "Coventry City",
-        "count": 3
-      },
-      {
-        "player": "Jacob Murphy",
-        "team": "Newcastle United",
         "count": 3
       },
       {
@@ -1121,18 +1136,8 @@
         "count": 2
       },
       {
-        "player": "Harvey Barnes",
-        "team": "Newcastle United",
-        "count": 2
-      },
-      {
         "player": "Ibrahim Mbaye",
         "team": "Aston Villa",
-        "count": 2
-      },
-      {
-        "player": "Igor Thiago",
-        "team": "Brentford",
         "count": 2
       },
       {
@@ -1368,6 +1373,11 @@
       {
         "player": "Iliman Ndiaye",
         "team": "Everton",
+        "count": 1
+      },
+      {
+        "player": "Jacob Ramsey",
+        "team": "Newcastle United",
         "count": 1
       },
       {
@@ -1714,7 +1724,7 @@
     "own_goals_not_counted": 18,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-19T12:47:31.958667+00:00",
+  "updated_at": "2026-12-19T15:03:29.573991+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -71406,13 +71416,580 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879205"
+    },
+    "401879203": {
+      "home": "Brentford",
+      "away": "Newcastle United",
+      "home_score": 1,
+      "away_score": 4,
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "teams": [
+        {
+          "team": "Brentford",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "8",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "0",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "1",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "0",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "3",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "6",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "42.9",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "16",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "3",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.2",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "243",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "331",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.7",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "2",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "17",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.1",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "61",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "19",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "8",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "9",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "15",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "8",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "20",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "20",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Newcastle United",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "7",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "4",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "4",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "8",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "2",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "57.1",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "19",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "10",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.5",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "364",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "443",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "5",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "19",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "52",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "22",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.4",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "6",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "8",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "17",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.5",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "9",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "43",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "43",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": null,
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "4'",
+          "text": "Goal! Brentford 1, Newcastle United 0. Dango Ouattara (Brentford) left footed shot from the centre of the box to the high centre of the goal. Assisted by Igor Thiago.Goal confirmed following VAR Review.",
+          "type": "Goal",
+          "team": "Brentford"
+        },
+        {
+          "clock": "4'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "6'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "31'",
+          "text": "Caoimhín Kelleher (Brentford) is shown the red card.",
+          "type": "Red Card",
+          "team": "Brentford"
+        },
+        {
+          "clock": "33'",
+          "text": "Substitution, Brentford. Hákon Valdimarsson replaces Mikkel Damsgaard.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "34'",
+          "text": "Goal! Brentford 1, Newcastle United 1. Harvey Barnes (Newcastle United) from a free kick with a right footed shot to the top right corner.",
+          "type": "Goal - Free-kick",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "42'",
+          "text": "Joelinton (Newcastle United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "45'+4'",
+          "text": "Delay in match (Newcastle United).",
+          "type": "Start Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "45'+4'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "45'+4'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "45'+4'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "45'+6'",
+          "text": null,
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "47'",
+          "text": "Goal! Brentford 1, Newcastle United 2. Joelinton (Newcastle United) header from the left side of the six yard box to the high centre of the goal. Assisted by Harvey Barnes with a cross.Goal confirmed following VAR Review.",
+          "type": "Goal - Header",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "47'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "47'",
+          "text": "Jacob Ramsey (Newcastle United) is shown the yellow card for excessive celebration.",
+          "type": "Yellow Card",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "48'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "51'",
+          "text": "Goal! Brentford 1, Newcastle United 3. Harvey Barnes (Newcastle United) left footed shot from the left side of the box to the centre of the goal. Assisted by Jacob Ramsey following a fast break.",
+          "type": "Goal",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "52'",
+          "text": "Delay in match because of an injury Dan Burn (Newcastle United).",
+          "type": "Start Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "52'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "54'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "54'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "57'",
+          "text": "Goal! Brentford 1, Newcastle United 4. Matias Fernandez-Pardo (Newcastle United) right footed shot from the right side of the box to the top right corner. Assisted by Jacob Murphy.",
+          "type": "Goal",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "59'",
+          "text": "Substitution, Newcastle United. Sven Botman replaces Dan Burn because of an injury.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "59'",
+          "text": "Substitution, Newcastle United. Joe Willock replaces Joelinton.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "62'",
+          "text": "Nico González (Newcastle United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "63'",
+          "text": "Substitution, Brentford. Kevin Schade replaces Dango Ouattara.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "63'",
+          "text": "Substitution, Brentford. Yehor Yarmoliuk replaces Mamadou Sangaré.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "63'",
+          "text": "Substitution, Brentford. El Hadji Malick Diouf replaces Keane Lewis-Potter.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "76'",
+          "text": "Substitution, Newcastle United. Aladji Bamba replaces Nico González.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Newcastle United. Yoane Wissa replaces Matias Fernandez-Pardo.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "81'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "81'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "81'",
+          "text": "Substitution, Brentford. Mathias Jensen replaces Igor Thiago.",
+          "type": "Substitution",
+          "team": "Brentford"
+        },
+        {
+          "clock": "83'",
+          "text": "Substitution, Newcastle United. Anthony Elanga replaces Jacob Murphy.",
+          "type": "Substitution",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "85'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "85'",
+          "text": "Yoane Wissa (Newcastle United) is shown the yellow card for excessive celebration.",
+          "type": "Yellow Card",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "87'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "90'+6'",
+          "text": "Delay in match because of an injury Sven Botman (Newcastle United).",
+          "type": "Start Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "90'+6'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "90'+7'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Newcastle United"
+        },
+        {
+          "clock": "90'+7'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Brentford"
+        },
+        {
+          "clock": "90'+7'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879203"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 150,
-    "detailed_reports": 150
+    "attempted": 1,
+    "season_finals": 151,
+    "detailed_reports": 151
   }
 }
