@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 154,
+    "matches_covered": 155,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -119,6 +119,11 @@
         "count": 4
       },
       {
+        "player": "James Maddison",
+        "team": "Tottenham Hotspur",
+        "count": 4
+      },
+      {
         "player": "Kevin Schade",
         "team": "Brentford",
         "count": 4
@@ -169,6 +174,11 @@
         "count": 3
       },
       {
+        "player": "Cody Gakpo",
+        "team": "Liverpool",
+        "count": 3
+      },
+      {
         "player": "Dan Ndoye",
         "team": "Nottingham Forest",
         "count": 3
@@ -201,11 +211,6 @@
       {
         "player": "Jack Hinshelwood",
         "team": "Brighton and Hove Albion",
-        "count": 3
-      },
-      {
-        "player": "James Maddison",
-        "team": "Tottenham Hotspur",
         "count": 3
       },
       {
@@ -531,11 +536,6 @@
       {
         "player": "Chuba Akpom",
         "team": "Ipswich Town",
-        "count": 1
-      },
-      {
-        "player": "Cody Gakpo",
-        "team": "Liverpool",
         "count": 1
       },
       {
@@ -931,13 +931,18 @@
         "count": 6
       },
       {
-        "player": "Evanilson",
-        "team": "AFC Bournemouth",
+        "player": "Florian Wirtz",
+        "team": "Liverpool",
+        "count": 6
+      },
+      {
+        "player": "Bradley Barcola",
+        "team": "Liverpool",
         "count": 5
       },
       {
-        "player": "Florian Wirtz",
-        "team": "Liverpool",
+        "player": "Evanilson",
+        "team": "AFC Bournemouth",
         "count": 5
       },
       {
@@ -966,11 +971,6 @@
         "count": 4
       },
       {
-        "player": "Bradley Barcola",
-        "team": "Liverpool",
-        "count": 4
-      },
-      {
         "player": "Bruno Fernandes",
         "team": "Manchester United",
         "count": 4
@@ -988,6 +988,11 @@
       {
         "player": "Jaidon Anthony",
         "team": "Brentford",
+        "count": 4
+      },
+      {
+        "player": "Mohammed Kudus",
+        "team": "Tottenham Hotspur",
         "count": 4
       },
       {
@@ -1083,11 +1088,6 @@
       {
         "player": "Mohamed Belloumi",
         "team": "Hull City",
-        "count": 3
-      },
-      {
-        "player": "Mohammed Kudus",
-        "team": "Tottenham Hotspur",
         "count": 3
       },
       {
@@ -1754,7 +1754,7 @@
     "own_goals_not_counted": 18,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-19T20:32:04.497449+00:00",
+  "updated_at": "2026-12-19T23:33:28.513114+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -73456,13 +73456,466 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401878740"
+    },
+    "401879200": {
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "home_score": 2,
+      "away_score": 1,
+      "kickoff_utc": "2026-12-19T17:30:00+00:00",
+      "teams": [
+        {
+          "team": "Liverpool",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "13",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "4",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "7",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "6",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "47",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "21",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "7",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "360",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "431",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "3",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "16",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "46",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "21",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "6",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "7",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "11",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "10",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "30",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "30",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Tottenham Hotspur",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "13",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "3",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "1",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "5",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "5",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "53",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "18",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "7",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "420",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "479",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.9",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "5",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "19",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "32",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "18",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.6",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "5",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "10",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "16",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "8",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "27",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "27",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": null,
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "35'",
+          "text": "Milos Kerkez (Liverpool) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "37'",
+          "text": "Goal! Liverpool 1, Tottenham Hotspur 0. Cody Gakpo (Liverpool) right footed shot from the centre of the box to the centre of the goal. Assisted by Florian Wirtz.",
+          "type": "Goal",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "45'+2'",
+          "text": "First Half ends, Liverpool 1, Tottenham Hotspur 0.",
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Second Half begins Liverpool 1, Tottenham Hotspur 0.",
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "48'",
+          "text": "Jérémy Jacquet (Liverpool) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "55'",
+          "text": "Goal! Liverpool 1, Tottenham Hotspur 1. James Maddison (Tottenham Hotspur) right footed shot from the right side of the six yard box to the bottom right corner. Assisted by Mohammed Kudus.Goal confirmed following VAR Review.",
+          "type": "Goal",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "55'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "56'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "59'",
+          "text": "Mohammed Kudus (Tottenham Hotspur) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "61'",
+          "text": "Mateus Fernandes (Tottenham Hotspur) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "70'",
+          "text": "Mathys Tel (Tottenham Hotspur) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "71'",
+          "text": "Substitution, Tottenham Hotspur. Omar Marmoush replaces Mathys Tel.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "71'",
+          "text": "Substitution, Tottenham Hotspur. Destiny Udogie replaces Andy Robertson.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "76'",
+          "text": "Alisson Becker (Liverpool) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "77'",
+          "text": "Ronald Araujo (Liverpool) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "77'",
+          "text": "Substitution, Liverpool. Víctor Muñoz replaces Alexander Isak.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Liverpool. Jeremie Frimpong replaces Dominik Szoboszlai.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "83'",
+          "text": "Goal! Liverpool 2, Tottenham Hotspur 1. Cody Gakpo (Liverpool) header from the centre of the box to the top left corner. Assisted by Bradley Barcola with a cross.",
+          "type": "Goal - Header",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Liverpool. Rio Ngumoha replaces Cody Gakpo.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Liverpool. Joe Gomez replaces Bradley Barcola.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "89'",
+          "text": "Substitution, Tottenham Hotspur. Dejan Kulusevski replaces Dominic Solanke.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "89'",
+          "text": "Substitution, Tottenham Hotspur. Lucas Bergvall replaces Pedro Porro.",
+          "type": "Substitution",
+          "team": "Tottenham Hotspur"
+        },
+        {
+          "clock": "90'+6'",
+          "text": "Substitution, Liverpool. James McConnell replaces Florian Wirtz.",
+          "type": "Substitution",
+          "team": "Liverpool"
+        },
+        {
+          "clock": "90'+7'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879200"
     }
   },
   "fetch_status": {
-    "successful": 3,
+    "successful": 1,
     "failed": {},
-    "attempted": 3,
-    "season_finals": 154,
-    "detailed_reports": 154
+    "attempted": 1,
+    "season_finals": 155,
+    "detailed_reports": 155
   }
 }
