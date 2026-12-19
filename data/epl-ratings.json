@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-19",
-  "completed_matches": 154,
+  "completed_matches": 155,
   "elo_history": {
     "Arsenal": [
       {
@@ -1610,6 +1610,13 @@
         "fixture_id": "401878743",
         "match": 15,
         "opponent": "Leeds United"
+      },
+      {
+        "date": "2026-12-19",
+        "elo": 1538.5915,
+        "fixture_id": "401879200",
+        "match": 16,
+        "opponent": "Tottenham"
       }
     ],
     "Manchester City": [
@@ -2296,6 +2303,13 @@
         "fixture_id": "401879205",
         "match": 15,
         "opponent": "Hull"
+      },
+      {
+        "date": "2026-12-19",
+        "elo": 1493.06491,
+        "fixture_id": "401879200",
+        "match": 16,
+        "opponent": "Liverpool"
       }
     ]
   },
@@ -2392,11 +2406,11 @@
       "W"
     ],
     "Liverpool": [
-      "W",
       "D",
       "W",
       "L",
-      "D"
+      "D",
+      "W"
     ],
     "Manchester City": [
       "D",
@@ -2435,9 +2449,9 @@
     ],
     "Tottenham": [
       "W",
-      "W",
       "D",
       "D",
+      "L",
       "L"
     ]
   },
@@ -2455,13 +2469,13 @@
     "Hull": -8.15926,
     "Ipswich": -10.43364,
     "Leeds United": 6.93513,
-    "Liverpool": -1.81194,
+    "Liverpool": 7.59188,
     "Manchester City": 8.15926,
     "Manchester United": -9.10781,
     "Newcastle United": 12.35933,
     "Nott'm Forest": 1.18628,
     "Sunderland": -1.18628,
-    "Tottenham": -8.15791
+    "Tottenham": -7.59188
   },
   "model_status": "provisional_unvalidated",
   "note": "Independent 1500-initialized Elo, K=20, 55-point home advantage, heuristic draw prior; not independently calibrated.",
@@ -2470,8 +2484,8 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 154,
-    "source_sha256": "4867f3c4bd33136b22cac9f1eb58b90f1baa5ea225fe27415ec16993a80933ca"
+    "source_fixtures": 155,
+    "source_sha256": "7308831cab94b2ab4be148de6d0111547f12f12de4bc6d5d2b588610f23e3f4b"
   },
   "ratings": {
     "Arsenal": 1575.80602,
@@ -2487,13 +2501,13 @@
     "Hull": 1518.55303,
     "Ipswich": 1445.79486,
     "Leeds United": 1532.90267,
-    "Liverpool": 1530.99962,
+    "Liverpool": 1538.5915,
     "Manchester City": 1544.56271,
     "Manchester United": 1447.98311,
     "Newcastle United": 1518.94588,
     "Nott'm Forest": 1479.60513,
     "Sunderland": 1463.64327,
-    "Tottenham": 1500.65678
+    "Tottenham": 1493.06491
   },
   "season_results": [
     {
@@ -3727,6 +3741,14 @@
       "home": "Leeds United",
       "home_score": 3,
       "kickoff_utc": "2026-12-19T15:00:00+00:00"
+    },
+    {
+      "away": "Tottenham",
+      "away_score": 1,
+      "fixture_id": "401879200",
+      "home": "Liverpool",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-19T17:30:00+00:00"
     }
   ],
   "standings": [
@@ -3753,6 +3775,17 @@
       "won": 9
     },
     {
+      "club": "Liverpool",
+      "drawn": 5,
+      "ga": 16,
+      "gd": 7,
+      "gf": 23,
+      "lost": 3,
+      "played": 16,
+      "points": 29,
+      "won": 8
+    },
+    {
       "club": "Brighton",
       "drawn": 3,
       "ga": 11,
@@ -3772,17 +3805,6 @@
       "lost": 3,
       "played": 16,
       "points": 27,
-      "won": 7
-    },
-    {
-      "club": "Liverpool",
-      "drawn": 5,
-      "ga": 15,
-      "gd": 6,
-      "gf": 21,
-      "lost": 3,
-      "played": 15,
-      "points": 26,
       "won": 7
     },
     {
@@ -3854,11 +3876,11 @@
     {
       "club": "Tottenham",
       "drawn": 5,
-      "ga": 15,
-      "gd": 1,
-      "gf": 16,
-      "lost": 5,
-      "played": 15,
+      "ga": 17,
+      "gd": 0,
+      "gf": 17,
+      "lost": 6,
+      "played": 16,
       "points": 20,
       "won": 5
     },
