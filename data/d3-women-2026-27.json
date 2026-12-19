@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-19T04:16:48.463Z",
+  "as_of": "2026-12-19T06:54:56.939Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2629,
     "valid_fixtures": 2629,
-    "eligible_finals": 1745,
+    "eligible_finals": 1747,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
@@ -558,10 +558,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1517,
-      "w": 5,
+      "elo": 1524.5,
+      "w": 6,
       "l": 3,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -7535,10 +7535,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1452.8,
+      "elo": 1446.3,
       "w": 2,
-      "l": 6,
-      "games_rated": 8,
+      "l": 7,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9202,10 +9202,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1442.8,
+      "elo": 1435.4,
       "w": 1,
-      "l": 5,
-      "games_rated": 6,
+      "l": 6,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9579,10 +9579,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1562.3,
-      "w": 6,
+      "elo": 1568.8,
+      "w": 7,
       "l": 0,
-      "games_rated": 6,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -111960,9 +111960,9 @@
       "date": "2026-12-18",
       "away": "university-of-dallas",
       "home": "austin-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 41,
+      "home_score": 63,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6665097",
       "source_provider": "NCAA GraphQL",
@@ -111986,7 +111986,10 @@
           "ncaa_org_id": 953,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1517,
+      "pregame_elo_away": 1442.8,
+      "pred_home_pct": 69
     },
     {
       "id": "women-6666190",
@@ -112405,9 +112408,9 @@
       "date": "2026-12-18",
       "away": "schreiner-university",
       "home": "university-of-redlands",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 61,
+      "home_score": 84,
       "start_time": "10:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669700",
       "source_provider": "NCAA GraphQL",
@@ -112433,7 +112436,10 @@
       "venue_source_urls": [
         "https://goredlands.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://goredlands.com/news/2026/9/28/2026-27-redlands-womens-basketball-schedule-preview.aspx"
-      ]
+      ],
+      "pregame_elo_home": 1562.3,
+      "pregame_elo_away": 1452.8,
+      "pred_home_pct": 73.2
     },
     {
       "id": "women-6669897",
