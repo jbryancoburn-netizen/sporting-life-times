@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-19T01:25:17.126Z",
+  "as_of": "2026-12-19T02:15:06.682Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2628,
     "valid_fixtures": 2628,
-    "eligible_finals": 1741,
+    "eligible_finals": 1743,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 684,
+    "duplicate_scorecards_collapsed": 685,
     "competing_same_day_results": 1,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -1284,10 +1284,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1465.5,
+      "elo": 1457.2,
       "w": 2,
-      "l": 5,
-      "games_rated": 7,
+      "l": 6,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -1965,10 +1965,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1462.5,
-      "w": 1,
+      "elo": 1473.1,
+      "w": 2,
       "l": 5,
-      "games_rated": 6,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4559,10 +4559,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1488.5,
+      "elo": 1477.8,
       "w": 2,
-      "l": 4,
-      "games_rated": 6,
+      "l": 5,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -7246,10 +7246,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1511,
-      "w": 5,
+      "elo": 1519.3,
+      "w": 6,
       "l": 4,
-      "games_rated": 9
+      "games_rated": 10
     },
     {
       "id": "saint-francis-university",
@@ -111541,8 +111541,8 @@
       "away": "ohio-wesleyan-university",
       "home": "trine-university",
       "status": "live",
-      "away_score": 26,
-      "home_score": 25,
+      "away_score": 45,
+      "home_score": 53,
       "start_time": "7:45 PM ET",
       "source_url": "https://www.ncaa.com/game/6661899",
       "source_provider": "NCAA GraphQL",
@@ -112307,8 +112307,8 @@
       "away": "university-of-dubuque",
       "home": "augustana-college-illinois",
       "status": "live",
-      "away_score": 15,
-      "home_score": 19,
+      "away_score": 37,
+      "home_score": 52,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669491",
       "source_provider": "NCAA GraphQL",
@@ -112521,9 +112521,9 @@
       "date": "2026-12-18",
       "away": "cairn-university",
       "home": "saint-elizabeth-university",
-      "status": "live",
-      "away_score": 49,
-      "home_score": 60,
+      "status": "final",
+      "away_score": 60,
+      "home_score": 75,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670529",
       "source_provider": "NCAA GraphQL",
@@ -112543,7 +112543,10 @@
           "ncaa_org_id": 1305,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1511,
+      "pregame_elo_away": 1465.5,
+      "pred_home_pct": 65.4
     },
     {
       "id": "women-6670648",
@@ -112703,7 +112706,35 @@
       },
       "pregame_elo_home": 1575.4,
       "pregame_elo_away": 1472.6,
-      "pred_home_pct": 72.4
+      "pred_home_pct": 72.4,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-18-30197-271",
+          "date": "2026-12-18",
+          "away": "belhaven-university",
+          "home": "hardin-simmons-university",
+          "away_score": 45,
+          "home_score": 93,
+          "neutral": false,
+          "source_url": "https://hsuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://blazers.belhaven.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://hsuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6672099",
+        "women-official-2026-12-18-30197-271"
+      ],
+      "result_source_urls": [
+        "https://hsuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6672099"
+      ],
+      "official_result_sources": [
+        "https://blazers.belhaven.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://hsuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6672267",
@@ -113089,9 +113120,9 @@
       "date": "2026-12-18",
       "away": "letourneau-university",
       "home": "colorado-college",
-      "status": "live",
-      "away_score": 37,
-      "home_score": 39,
+      "status": "final",
+      "away_score": 60,
+      "home_score": 74,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6678389",
       "source_provider": "NCAA GraphQL",
@@ -113117,7 +113148,10 @@
       "venue_source_urls": [
         "https://www.cctigers.com/sports/womens-basketball/schedule/2026-2027?grid=true",
         "https://www.letuathletics.com/sports/womens-basketball/schedule?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1462.5,
+      "pregame_elo_away": 1488.5,
+      "pred_home_pct": 55.6
     },
     {
       "id": "women-6679102",
