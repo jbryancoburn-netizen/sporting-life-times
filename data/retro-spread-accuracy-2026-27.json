@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-20T00:37:20+00:00",
+  "updated_at_utc": "2026-12-20T00:56:17+00:00",
   "archived_predictions": 1541,
-  "pending_finals": 179,
+  "pending_finals": 178,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -35,11 +35,11 @@
     "espn:401920081"
   ],
   "summary": {
-    "games": 1335,
+    "games": 1336,
     "correct_winners": 960,
-    "winner_accuracy": 0.7191,
-    "margin_mae": 11.7944,
-    "brier": 0.186587
+    "winner_accuracy": 0.71856,
+    "margin_mae": 11.7897,
+    "brier": 0.18666
   },
   "by_date": {
     "2026-11-06": {
@@ -295,11 +295,11 @@
       "brier": 0.13305
     },
     "2026-12-19": {
-      "games": 59,
+      "games": 60,
       "correct_winners": 41,
-      "winner_accuracy": 0.69492,
-      "margin_mae": 11.3729,
-      "brier": 0.194255
+      "winner_accuracy": 0.68333,
+      "margin_mae": 11.275,
+      "brier": 0.195737
     }
   },
   "coverage_by_date": {
@@ -592,10 +592,10 @@
       "coverage": 0.96875
     },
     "2026-12-19": {
-      "verified_finals": 63,
-      "scored": 59,
+      "verified_finals": 64,
+      "scored": 60,
       "missing": 4,
-      "coverage": 0.936508
+      "coverage": 0.9375
     }
   },
   "games": [
@@ -24573,6 +24573,24 @@
       "ratings_as_of": "2026-12-15",
       "venue_verification": "verified_home",
       "venue_arena": "Prather Coliseum",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-19",
+      "id": "espn:401925092",
+      "home_id": "ncaa:609817",
+      "away_id": "ncaa:609480",
+      "predicted_home_margin": -1.5,
+      "actual_home_margin": 4,
+      "absolute_margin_error": 5.5,
+      "predicted_home_win_probability": 0.467828,
+      "winner_correct": false,
+      "brier": 0.28320704,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-16T07:56:25.977782+00:00",
+      "ratings_as_of": "2026-12-15",
+      "venue_verification": "verified_home",
+      "venue_arena": "UTRGV Fieldhouse",
       "home_court_elo_applied": 100
     },
     {
