@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 414,
+  "games_played": 415,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -30,20 +30,20 @@
       "difference_from_live": -32.693
     },
     {
+      "team": "LAL",
+      "elo": 1636.404,
+      "games": 28,
+      "forecast_prior": 1582.4835,
+      "live_elo": 1670.276,
+      "difference_from_live": -33.872
+    },
+    {
       "team": "HOU",
       "elo": 1634.428,
       "games": 28,
       "forecast_prior": 1567.86825,
       "live_elo": 1640.357,
       "difference_from_live": -5.929
-    },
-    {
-      "team": "LAL",
-      "elo": 1628.261,
-      "games": 27,
-      "forecast_prior": 1582.4835,
-      "live_elo": 1659.29,
-      "difference_from_live": -31.029
     },
     {
       "team": "MIN",
@@ -134,20 +134,20 @@
       "difference_from_live": -34.778
     },
     {
-      "team": "DEN",
-      "elo": 1502.725,
-      "games": 25,
-      "forecast_prior": 1599.018,
-      "live_elo": 1542.067,
-      "difference_from_live": -39.342
-    },
-    {
       "team": "IND",
       "elo": 1502.055,
       "games": 27,
       "forecast_prior": 1352.5605,
       "live_elo": 1437.703,
       "difference_from_live": 64.352
+    },
+    {
+      "team": "DEN",
+      "elo": 1494.582,
+      "games": 26,
+      "forecast_prior": 1599.018,
+      "live_elo": 1531.081,
+      "difference_from_live": -36.499
     },
     {
       "team": "PHX",
@@ -7292,6 +7292,23 @@
       "home_elo_change": 12.752546863819049,
       "home_after": 1547.8943261168658,
       "away_after": 1467.4477768131278
+    },
+    {
+      "id": "espn-nba-401910148",
+      "date": "2026-12-20T02:00:00.000Z",
+      "home": "DEN",
+      "away": "LAL",
+      "home_score": 106,
+      "away_score": 114,
+      "home_before": 1502.725120770815,
+      "away_before": 1628.2607369584373,
+      "home_win_probability": 0.3793324519107891,
+      "forecast_home_win_probability": 0.4206300640649733,
+      "forecast_prior_weight_home": 0.21428571428571427,
+      "forecast_prior_weight_away": 0.20270270270270271,
+      "home_elo_change": -8.142846226024266,
+      "home_after": 1494.5822745447908,
+      "away_after": 1636.4035831844615
     }
   ]
 }

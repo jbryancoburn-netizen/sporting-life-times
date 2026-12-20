@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 414,
+  "games_played": 415,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -11,12 +11,12 @@
       "elo": 1674.374
     },
     {
-      "team": "BOS",
-      "elo": 1661.206
+      "team": "LAL",
+      "elo": 1670.276
     },
     {
-      "team": "LAL",
-      "elo": 1659.29
+      "team": "BOS",
+      "elo": 1661.206
     },
     {
       "team": "HOU",
@@ -51,16 +51,16 @@
       "elo": 1557.908
     },
     {
-      "team": "DEN",
-      "elo": 1542.067
-    },
-    {
       "team": "OKC",
       "elo": 1539.815
     },
     {
       "team": "ORL",
       "elo": 1535.547
+    },
+    {
+      "team": "DEN",
+      "elo": 1531.081
     },
     {
       "team": "MEM",
@@ -3853,14 +3853,23 @@
       "away_score": 107,
       "date": "2026-12-20T01:00:00.000Z",
       "home_elo_change": 11.846745
+    },
+    {
+      "id": "espn-nba-401910148",
+      "home": "DEN",
+      "away": "LAL",
+      "home_score": 106,
+      "away_score": 114,
+      "date": "2026-12-20T02:00:00.000Z",
+      "home_elo_change": -10.98541
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-19",
     "daily_change": {
       "SAS": 0,
+      "LAL": 10.98541,
       "BOS": 0,
-      "LAL": 0,
       "HOU": 0,
       "MIN": 0,
       "MIA": 0,
@@ -3869,9 +3878,9 @@
       "PHI": 0,
       "DET": 0,
       "POR": 12.401855,
-      "DEN": 0,
       "OKC": 0,
       "ORL": -10.802033,
+      "DEN": -10.98541,
       "MEM": 0,
       "DAL": 11.846745,
       "PHX": 0,
@@ -3892,8 +3901,8 @@
     "last_week_eastern_date": "2026-12-12",
     "last_week_elo": {
       "SAS": 1678.235,
-      "BOS": 1644.267,
       "LAL": 1625.19,
+      "BOS": 1644.267,
       "HOU": 1661.355,
       "MIN": 1629.075,
       "MIA": 1597.747,
@@ -3902,9 +3911,9 @@
       "PHI": 1571.255,
       "DET": 1612.215,
       "POR": 1549.332,
-      "DEN": 1541.069,
       "OKC": 1543.741,
       "ORL": 1543.438,
+      "DEN": 1541.068,
       "MEM": 1516.303,
       "DAL": 1495.231,
       "PHX": 1446.967,
