@@ -3,19 +3,18 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-20T14:37:28.498051+00:00",
+  "generated_utc": "2026-12-20T23:37:32.880062+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 383,
+  "verified_source_calendars": 384,
   "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 32,
-  "school_calendars_unresolved": 1,
+  "school_calendars_missing": 31,
+  "school_calendars_unresolved": 0,
   "source_status_counts": {
-    "parsed": 383,
-    "parsed_conference": 31,
-    "failed": 1
+    "parsed": 384,
+    "parsed_conference": 31
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -439,31 +438,12 @@
     "30081": "https://gounitedeast.com/schedule.aspx?schedule=3833",
     "30189": "https://gounitedeast.com/schedule.aspx?schedule=3832"
   },
-  "unverified_school_review": [
-    {
-      "ncaa_org_id": 372,
-      "school": "Luther College",
-      "conference": "Midwest Conference",
-      "category": "source_unavailable_or_unverified",
-      "failed_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "last_successful_school_schedule_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "discovered_schedule_links": [],
-      "checked_schedule_candidates": 9,
-      "next_action": "Locate an official school or conference 2026-27 calendar",
-      "opponent_published_fixtures": 3,
-      "opponent_source_examples": [
-        "https://unweagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://monmouthscots.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
-    }
-  ],
+  "unverified_school_review": [],
   "unverified_school_summary": {
-    "remaining_unverified_school_calendars": 1,
+    "remaining_unverified_school_calendars": 0,
     "missing_schools_with_at_least_10_opponent_sourced_games": 0,
     "missing_schools_with_zero_opponent_sourced_games": 0,
-    "recovery_reason_counts": {
-      "source_unavailable_or_unverified": 1
-    }
+    "recovery_reason_counts": {}
   },
   "no_athletics_host": 0,
   "source_audit": [
@@ -2709,15 +2689,17 @@
     {
       "owner_org_id": 372,
       "source_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "status": "failed",
-      "error": "HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Inte",
-      "candidate_urls_tried": 9,
-      "rejected_page_evidence": [],
-      "conference_page_evidence": [],
-      "discovered_schedule_links": [],
+      "readable_rows": 28,
+      "verified_member_opponents": 22,
+      "excluded_rows": {
+        "identity_not_d3_matched_but_posted": 4,
+        "conditional_or_ambiguous_opponent": 2
+      },
+      "status": "parsed",
       "calendar_origin": "independently_verified_athletics_host",
-      "retained_previous_fixtures": 22,
-      "retained_verified_fixtures": 22
+      "candidate_urls_tried": 1,
+      "verified_direct_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "discovery_method": "previously_verified_source"
     },
     {
       "owner_org_id": 373,
@@ -75430,7 +75412,7 @@
       "date": "2026-12-18",
       "away_org_id": 221,
       "home_org_id": 21830,
-      "neutral": false,
+      "neutral": true,
       "status": "scheduled",
       "source_url": "https://www.fdudevils.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
@@ -75447,7 +75429,7 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
-      "neutral_home_designation_unconfirmed": false
+      "neutral_home_designation_unconfirmed": true
     },
     {
       "id": "d3-women-2026-12-18-258-577",
@@ -76540,7 +76522,7 @@
       "date": "2026-12-19",
       "away_org_id": 221,
       "home_org_id": 578,
-      "neutral": false,
+      "neutral": true,
       "status": "scheduled",
       "source_url": "https://www.fdudevils.com/sports/womens-basketball/schedule?grid=true",
       "official_schedule_sources": [
@@ -76557,7 +76539,7 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
-      "neutral_home_designation_unconfirmed": false
+      "neutral_home_designation_unconfirmed": true
     },
     {
       "id": "d3-women-2026-12-19-245-265",
@@ -77042,7 +77024,7 @@
       "venue_location": "Angola, IN",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 57-71",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -77818,7 +77800,7 @@
       "venue_location": "Santa Cruz, CA",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 65-58",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -77972,7 +77954,7 @@
       "venue_location": "Houston, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 68-35",
       "neutral_home_designation_unconfirmed": false
     },
     {
