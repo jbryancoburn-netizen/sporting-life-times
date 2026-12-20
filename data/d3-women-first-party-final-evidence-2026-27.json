@@ -9221,6 +9221,18 @@
       "owner_org_id": 351
     },
     {
+      "date": "2026-12-19",
+      "away_org_id": 351,
+      "home_org_id": 21830,
+      "away_score": 56,
+      "home_score": 59,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "Gallatin, Tenn.",
+      "source_url": "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 351
+    },
+    {
       "date": "2026-11-21",
       "away_org_id": 1164,
       "home_org_id": 364,
@@ -15469,6 +15481,18 @@
       "neutral": false,
       "venue": "",
       "venue_location": "Westminster, MD",
+      "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 611
+    },
+    {
+      "date": "2026-12-19",
+      "away_org_id": 1467,
+      "home_org_id": 611,
+      "away_score": 40,
+      "home_score": 66,
+      "neutral": false,
+      "venue": "Michael P. O'Brien Athletics & Recreation Center Arena",
+      "venue_location": "St. Mary's City, MD",
       "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
       "owner_org_id": 611
     },
@@ -26281,6 +26305,18 @@
       "neutral": false,
       "venue": "",
       "venue_location": "Berea, Kentucky",
+      "source_url": "https://www.piedmontlions.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+      "owner_org_id": 21830
+    },
+    {
+      "date": "2026-12-19",
+      "away_org_id": 21830,
+      "home_org_id": 351,
+      "away_score": 59,
+      "home_score": 56,
+      "neutral": false,
+      "venue": "",
+      "venue_location": "Nashville, Tennessee",
       "source_url": "https://www.piedmontlions.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "owner_org_id": 21830
     },
@@ -60159,6 +60195,22 @@
     },
     {
       "date": "2026-12-19",
+      "away_org_id": 1467,
+      "home_org_id": 611,
+      "away_score": 40,
+      "home_score": 66,
+      "neutral": false,
+      "venue": "Michael P. O'Brien Athletics & Recreation Center Arena",
+      "venue_location": "St. Mary's City, MD",
+      "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 611,
+      "sources": [
+        "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "independent_school_count": 1
+    },
+    {
+      "date": "2026-12-19",
       "away_org_id": 1164,
       "home_org_id": 614,
       "away_score": 28,
@@ -60419,7 +60471,42 @@
       "independent_school_count": 2
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    {
+      "key": [
+        "2026-12-19",
+        351,
+        21830
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-19",
+          "away_org_id": 351,
+          "home_org_id": 21830,
+          "away_score": 56,
+          "home_score": 59,
+          "neutral": true,
+          "venue": "",
+          "venue_location": "Gallatin, Tenn.",
+          "source_url": "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "owner_org_id": 351
+        },
+        {
+          "date": "2026-12-19",
+          "away_org_id": 21830,
+          "home_org_id": 351,
+          "away_score": 59,
+          "home_score": 56,
+          "neutral": false,
+          "venue": "",
+          "venue_location": "Nashville, Tennessee",
+          "source_url": "https://www.piedmontlions.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "owner_org_id": 21830
+        }
+      ],
+      "reason": "site evidence insufficient or contradictory"
+    }
+  ],
   "program_audit": [
     {
       "org_id": 4,
@@ -61028,7 +61115,7 @@
     },
     {
       "org_id": 351,
-      "new_results": 7,
+      "new_results": 8,
       "error": null
     },
     {
@@ -61458,7 +61545,7 @@
     },
     {
       "org_id": 611,
-      "new_results": 6,
+      "new_results": 7,
       "error": null
     },
     {
@@ -62223,7 +62310,7 @@
     },
     {
       "org_id": 21830,
-      "new_results": 7,
+      "new_results": 8,
       "error": null
     },
     {

@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-20T00:55:58.953Z",
+  "as_of": "2026-12-20T01:28:51.286Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -4487,10 +4487,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1518,
+      "elo": 1526.5,
       "w": 6,
-      "l": 4,
-      "games_rated": 10,
+      "l": 3,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4718,10 +4718,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1486.1,
-      "w": 4,
+      "elo": 1496.2,
+      "w": 5,
       "l": 5,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6637,10 +6637,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1574.8,
-      "w": 9,
+      "elo": 1566.3,
+      "w": 8,
       "l": 2,
-      "games_rated": 11
+      "games_rated": 10
     },
     {
       "id": "plattsburgh-st",
@@ -7471,10 +7471,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1430.8,
+      "elo": 1420.7,
       "w": 1,
-      "l": 9,
-      "games_rated": 10,
+      "l": 10,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -113864,9 +113864,9 @@
       "date": "2026-12-19",
       "away": "salve-regina-university",
       "home": "lycoming-college",
-      "status": "live",
-      "away_score": 34,
-      "home_score": 37,
+      "status": "final",
+      "away_score": 45,
+      "home_score": 63,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6662882",
       "source_provider": "NCAA GraphQL",
@@ -113898,7 +113898,10 @@
           "ncaa_org_id": 373,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1486.1,
+      "pregame_elo_away": 1430.8,
+      "pred_home_pct": 57.9
     },
     {
       "id": "women-6663219",
@@ -114079,7 +114082,7 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": true,
+      "elo_eligible": false,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "lebanon-valley",
@@ -114090,7 +114093,9 @@
       },
       "pregame_elo_home": 1566.3,
       "pregame_elo_away": 1526.5,
-      "pred_home_pct": 64.6
+      "pred_home_pct": 64.6,
+      "result_disputed": true,
+      "result_dispute_kind": "independent"
     },
     {
       "id": "women-6664560",
