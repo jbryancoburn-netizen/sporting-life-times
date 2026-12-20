@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 413,
+  "games_played": 414,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -86,20 +86,20 @@
       "difference_from_live": -7.07
     },
     {
+      "team": "DAL",
+      "elo": 1547.894,
+      "games": 27,
+      "forecast_prior": 1381.6267500000001,
+      "live_elo": 1516.052,
+      "difference_from_live": 31.842
+    },
+    {
       "team": "DET",
       "elo": 1544.239,
       "games": 27,
       "forecast_prior": 1609.7759999999998,
       "live_elo": 1560.745,
       "difference_from_live": -16.506
-    },
-    {
-      "team": "DAL",
-      "elo": 1535.142,
-      "games": 26,
-      "forecast_prior": 1381.6267500000001,
-      "live_elo": 1504.205,
-      "difference_from_live": 30.937
     },
     {
       "team": "ORL",
@@ -167,11 +167,11 @@
     },
     {
       "team": "CHI",
-      "elo": 1480.2,
-      "games": 27,
+      "elo": 1467.448,
+      "games": 28,
       "forecast_prior": 1374.9705000000001,
-      "live_elo": 1468.127,
-      "difference_from_live": 12.073
+      "live_elo": 1456.281,
+      "difference_from_live": 11.167
     },
     {
       "team": "TOR",
@@ -7275,6 +7275,23 @@
       "home_elo_change": 8.949732893758725,
       "home_after": 1553.4674936774193,
       "away_after": 1517.2986226952894
+    },
+    {
+      "id": "espn-nba-401910147",
+      "date": "2026-12-20T01:00:00.000Z",
+      "home": "DAL",
+      "away": "CHI",
+      "home_score": 128,
+      "away_score": 107,
+      "home_before": 1535.1417792530467,
+      "away_before": 1480.200323676947,
+      "home_win_probability": 0.6333294423074635,
+      "forecast_home_win_probability": 0.6189772710187906,
+      "forecast_prior_weight_home": 0.20833333333333334,
+      "forecast_prior_weight_away": 0.20270270270270271,
+      "home_elo_change": 12.752546863819049,
+      "home_after": 1547.8943261168658,
+      "away_after": 1467.4477768131278
     }
   ]
 }
