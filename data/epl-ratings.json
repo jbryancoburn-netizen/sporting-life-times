@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-20",
-  "completed_matches": 158,
+  "completed_matches": 159,
   "elo_history": {
     "Arsenal": [
       {
@@ -112,6 +112,13 @@
         "fixture_id": "401878746",
         "match": 15,
         "opponent": "Bournemouth"
+      },
+      {
+        "date": "2026-12-20",
+        "elo": 1580.98126,
+        "fixture_id": "401879204",
+        "match": 16,
+        "opponent": "Manchester United"
       }
     ],
     "Aston Villa": [
@@ -1876,6 +1883,13 @@
         "fixture_id": "401879207",
         "match": 15,
         "opponent": "Crystal Palace"
+      },
+      {
+        "date": "2026-12-20",
+        "elo": 1442.80787,
+        "fixture_id": "401879204",
+        "match": 16,
+        "opponent": "Arsenal"
       }
     ],
     "Newcastle United": [
@@ -2360,7 +2374,7 @@
       "D",
       "D",
       "D",
-      "D",
+      "W",
       "W"
     ],
     "Aston Villa": [
@@ -2464,8 +2478,8 @@
     "Manchester United": [
       "L",
       "L",
-      "L",
       "W",
+      "L",
       "L"
     ],
     "Newcastle United": [
@@ -2498,7 +2512,7 @@
     ]
   },
   "last_match_elo_delta": {
-    "Arsenal": 7.0208,
+    "Arsenal": 5.17524,
     "Aston Villa": 10.38448,
     "Bournemouth": -3.06831,
     "Brentford": -12.35933,
@@ -2513,7 +2527,7 @@
     "Leeds United": 6.93513,
     "Liverpool": 7.59188,
     "Manchester City": 8.15926,
-    "Manchester United": -9.10781,
+    "Manchester United": -5.17524,
     "Newcastle United": 12.35933,
     "Nott'm Forest": 8.7229,
     "Sunderland": -2.16321,
@@ -2526,11 +2540,11 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 158,
-    "source_sha256": "d5b69af27dd8a3404aacdbdd431aded52da7b885ed72c2691b38a1b178e6d36f"
+    "source_fixtures": 159,
+    "source_sha256": "f107b00e891da671e1dbd33d83c0386991182cca58f06b363837b0b78eeb425f"
   },
   "ratings": {
-    "Arsenal": 1575.80602,
+    "Arsenal": 1580.98126,
     "Aston Villa": 1517.27202,
     "Bournemouth": 1506.95153,
     "Brentford": 1522.77263,
@@ -2545,7 +2559,7 @@
     "Leeds United": 1532.90267,
     "Liverpool": 1538.5915,
     "Manchester City": 1544.56271,
-    "Manchester United": 1447.98311,
+    "Manchester United": 1442.80787,
     "Newcastle United": 1518.94588,
     "Nott'm Forest": 1488.32802,
     "Sunderland": 1461.48006,
@@ -3815,19 +3829,27 @@
       "home": "Nott'm Forest",
       "home_score": 2,
       "kickoff_utc": "2026-12-20T14:00:00+00:00"
+    },
+    {
+      "away": "Manchester United",
+      "away_score": 2,
+      "fixture_id": "401879204",
+      "home": "Arsenal",
+      "home_score": 3,
+      "kickoff_utc": "2026-12-20T16:30:00+00:00"
     }
   ],
   "standings": [
     {
       "club": "Arsenal",
       "drawn": 4,
-      "ga": 12,
-      "gd": 13,
-      "gf": 25,
+      "ga": 14,
+      "gd": 14,
+      "gf": 28,
       "lost": 1,
-      "played": 15,
-      "points": 34,
-      "won": 10
+      "played": 16,
+      "points": 37,
+      "won": 11
     },
     {
       "club": "Manchester City",
@@ -4030,11 +4052,11 @@
     {
       "club": "Manchester United",
       "drawn": 5,
-      "ga": 32,
-      "gd": -13,
-      "gf": 19,
-      "lost": 8,
-      "played": 15,
+      "ga": 35,
+      "gd": -14,
+      "gf": 21,
+      "lost": 9,
+      "played": 16,
       "points": 11,
       "won": 2
     }
