@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 158,
+    "matches_covered": 159,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -24,6 +24,11 @@
         "count": 7
       },
       {
+        "player": "Bruno Fernandes",
+        "team": "Manchester United",
+        "count": 7
+      },
+      {
         "player": "Harvey Barnes",
         "team": "Newcastle United",
         "count": 7
@@ -36,6 +41,11 @@
       {
         "player": "Evanilson",
         "team": "Bournemouth",
+        "count": 6
+      },
+      {
+        "player": "Kai Havertz",
+        "team": "Arsenal",
         "count": 6
       },
       {
@@ -59,11 +69,6 @@
         "count": 6
       },
       {
-        "player": "Bruno Fernandes",
-        "team": "Manchester United",
-        "count": 5
-      },
-      {
         "player": "Bryan Mbeumo",
         "team": "Manchester United",
         "count": 5
@@ -76,11 +81,6 @@
       {
         "player": "João Pedro",
         "team": "Chelsea",
-        "count": 5
-      },
-      {
-        "player": "Kai Havertz",
-        "team": "Arsenal",
         "count": 5
       },
       {
@@ -539,6 +539,11 @@
         "count": 1
       },
       {
+        "player": "Christos Tzolis",
+        "team": "Arsenal",
+        "count": 1
+      },
+      {
         "player": "Chuba Akpom",
         "team": "Ipswich Town",
         "count": 1
@@ -839,6 +844,11 @@
         "count": 1
       },
       {
+        "player": "Piero Hincapié",
+        "team": "Arsenal",
+        "count": 1
+      },
+      {
         "player": "Rayan",
         "team": "Bournemouth",
         "count": 1
@@ -961,6 +971,11 @@
         "count": 6
       },
       {
+        "player": "Ben White",
+        "team": "Arsenal",
+        "count": 5
+      },
+      {
         "player": "Bradley Barcola",
         "team": "Liverpool",
         "count": 5
@@ -1043,11 +1058,6 @@
       {
         "player": "Antoine Semenyo",
         "team": "Manchester City",
-        "count": 3
-      },
-      {
-        "player": "Ben White",
-        "team": "Arsenal",
         "count": 3
       },
       {
@@ -1218,6 +1228,11 @@
       {
         "player": "Lukas Nmecha",
         "team": "Leeds United",
+        "count": 2
+      },
+      {
+        "player": "Marcus Rashford",
+        "team": "Manchester United",
         "count": 2
       },
       {
@@ -1411,6 +1426,11 @@
         "count": 1
       },
       {
+        "player": "Gabriel Magalhães",
+        "team": "Arsenal",
+        "count": 1
+      },
+      {
         "player": "Gustavo Hamer",
         "team": "Coventry City",
         "count": 1
@@ -1563,11 +1583,6 @@
       {
         "player": "Marc Guéhi",
         "team": "Manchester City",
-        "count": 1
-      },
-      {
-        "player": "Marcus Rashford",
-        "team": "Manchester United",
         "count": 1
       },
       {
@@ -1799,7 +1814,7 @@
     "own_goals_not_counted": 18,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-20T19:19:36.421255+00:00",
+  "updated_at": "2026-12-20T22:51:47.193655+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -75403,13 +75418,496 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401878738"
+    },
+    "401879204": {
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "home_score": 3,
+      "away_score": 2,
+      "kickoff_utc": "2026-12-20T16:30:00+00:00",
+      "teams": [
+        {
+          "team": "Arsenal",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "11",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "1",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "4",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "4",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "49.1",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "11",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "6",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.5",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "401",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "481",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "5",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "11",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.5",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "58",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "26",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.4",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "3",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "6",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "10",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "8",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "17",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "17",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Manchester United",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "12",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "4",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "6",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "3",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "50.9",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "16",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "6",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "1",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "423",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "503",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "4",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "14",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "69",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "36",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "6",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "5",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "12",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.4",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "3",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "18",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "18",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": null,
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "7'",
+          "text": "Goal! Arsenal 1, Manchester United 0. Christos Tzolis (Arsenal) right footed shot from the left side of the box to the top right corner. Assisted by Gabriel Magalhães with a headed pass following a set piece situation.",
+          "type": "Goal",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "14'",
+          "text": "Delay in match because of an injury Ezri Konsa (Arsenal).",
+          "type": "Start Delay",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "14'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "15'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "15'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "32'",
+          "text": "Goal! Arsenal 2, Manchester United 0. Piero Hincapié (Arsenal) header from the centre of the box to the bottom right corner. Assisted by Ben White.",
+          "type": "Goal - Header",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "35'",
+          "text": "Mason Mount (Manchester United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "45'+1'",
+          "text": "Christos Tzolis (Arsenal) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "45'+2'",
+          "text": "Gabriel Magalhães (Arsenal) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "45'+2'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "45'+3'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "45'+4'",
+          "text": "Goal! Arsenal 2, Manchester United 1. Bruno Fernandes (Manchester United) converts the penalty with a right footed shot to the bottom right corner.",
+          "type": "Penalty - Scored",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "45'+5'",
+          "text": null,
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Manchester United. Patrick Dorgu replaces Mason Mount.",
+          "type": "Substitution",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "49'",
+          "text": "Goal! Arsenal 3, Manchester United 1. Kai Havertz (Arsenal) left footed shot from very close range to the high centre of the goal. Assisted by Ben White with a headed pass.",
+          "type": "Goal",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "52'",
+          "text": "Goal! Arsenal 3, Manchester United 2. Bruno Fernandes (Manchester United) header from very close range to the centre of the goal. Assisted by Marcus Rashford with a cross.",
+          "type": "Goal - Header",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "64'",
+          "text": "Andrey Santos (Manchester United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "66'",
+          "text": "Substitution, Manchester United. Youri Tielemans replaces Andrey Santos.",
+          "type": "Substitution",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "74'",
+          "text": "Marcus Rashford (Manchester United) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "75'",
+          "text": "Substitution, Arsenal. Jurriën Timber replaces Ben White.",
+          "type": "Substitution",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "75'",
+          "text": "Substitution, Arsenal. Eberechi Eze replaces Noni Madueke.",
+          "type": "Substitution",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Manchester United. Shea Lacey replaces Bryan Mbeumo.",
+          "type": "Substitution",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "79'",
+          "text": "Substitution, Manchester United. Matheus Cunha replaces Kobbie Mainoo.",
+          "type": "Substitution",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "83'",
+          "text": "Noussair Mazraoui (Manchester United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "83'",
+          "text": "Substitution, Arsenal. Martín Zubimendi replaces Bruno Guimarães.",
+          "type": "Substitution",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "83'",
+          "text": "Substitution, Arsenal. Mikel Merino replaces Martin Ødegaard.",
+          "type": "Substitution",
+          "team": "Arsenal"
+        },
+        {
+          "clock": "89'",
+          "text": "Substitution, Manchester United. Joshua Zirkzee replaces Noussair Mazraoui.",
+          "type": "Substitution",
+          "team": "Manchester United"
+        },
+        {
+          "clock": "90'+5'",
+          "text": "Second Half ends, Arsenal 3, Manchester United 2.",
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879204"
     }
   },
   "fetch_status": {
-    "successful": 3,
+    "successful": 1,
     "failed": {},
-    "attempted": 3,
-    "season_finals": 158,
-    "detailed_reports": 158
+    "attempted": 1,
+    "season_finals": 159,
+    "detailed_reports": 159
   }
 }
