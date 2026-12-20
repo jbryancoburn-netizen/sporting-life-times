@@ -7,9 +7,9 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Measure | Men | Women |
 |---|---:|---:|
 | NCAA-listed teams | 406 | 415 |
-| University schedules | 376 | 384 |
+| University schedules | 375 | 383 |
 | Official conference calendars | 30 | 31 |
-| School and conference calendars unresolved | 0 | 0 |
+| School and conference calendars unresolved | 1 | 1 |
 
 ## Men — verified calendar source URLs
 
@@ -188,7 +188,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Lewis & Clark College (22235) | verified_conference | [Exact verified URL](https://nwcsports.com/schedule.aspx?schedule=2501) | 23 |
 | Linfield University (1179) | verified_university | [Exact verified URL](https://golinfieldwildcats.com/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
 | Loras College (364) | verified_university | [Exact verified URL](https://www.duhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
-| Luther College (372) | verified_university | [Exact verified URL](https://luthernorse.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | Lycoming College (373) | verified_university | [Exact verified URL](https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true) | 24 |
 | Lyon College (22989) | verified_university | [Exact verified URL](https://lyonscots.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Macalester College (376) | verified_university | [Exact verified URL](https://athletics.macalester.edu/sports/mens-basketball/schedule?grid=true) | 19 |
@@ -426,6 +425,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
+| Luther College (372) | [NCAA athletics](https://sports.luther.edu) | source_unavailable_or_unverified; Locate an official school or conference 2026-27 calendar; 9 URLs checked | 3 |
 
 ## Women — verified calendar source URLs
 
@@ -609,7 +609,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Lewis & Clark College (22235) | verified_conference | [Exact verified URL](https://nwcsports.com/schedule.aspx?schedule=2504) | 19 |
 | Linfield University (1179) | verified_university | [Exact verified URL](https://golinfieldwildcats.com/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |
 | Loras College (364) | verified_university | [Exact verified URL](https://www.duhawks.com/sports/womens-basketball/schedule/2026-27?grid=true) | 20 |
-| Luther College (372) | verified_university | [Exact verified URL](https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
 | Lycoming College (373) | verified_university | [Exact verified URL](https://lycomingathletics.com/sports/womens-basketball/schedule?grid=true) | 24 |
 | Lyon College (22989) | verified_university | [Exact verified URL](https://lyonscots.com/sports/womens-basketball/schedule/2026-27?grid=true) | 17 |
 | Macalester College (376) | verified_university | [Exact verified URL](https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 19 |
@@ -851,6 +850,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
+| Luther College (372) | [NCAA athletics](https://sports.luther.edu) | source_unavailable_or_unverified; Locate an official school or conference 2026-27 calendar; 9 URLs checked | 3 |
 
 ## Ongoing refresh procedure
 

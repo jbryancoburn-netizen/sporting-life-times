@@ -3,18 +3,19 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-19T23:06:20.932948+00:00",
+  "generated_utc": "2026-12-20T14:37:28.498051+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 384,
+  "verified_source_calendars": 383,
   "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 31,
-  "school_calendars_unresolved": 0,
+  "school_calendars_missing": 32,
+  "school_calendars_unresolved": 1,
   "source_status_counts": {
-    "parsed": 384,
-    "parsed_conference": 31
+    "parsed": 383,
+    "parsed_conference": 31,
+    "failed": 1
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -438,12 +439,31 @@
     "30081": "https://gounitedeast.com/schedule.aspx?schedule=3833",
     "30189": "https://gounitedeast.com/schedule.aspx?schedule=3832"
   },
-  "unverified_school_review": [],
+  "unverified_school_review": [
+    {
+      "ncaa_org_id": 372,
+      "school": "Luther College",
+      "conference": "Midwest Conference",
+      "category": "source_unavailable_or_unverified",
+      "failed_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "last_successful_school_schedule_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "discovered_schedule_links": [],
+      "checked_schedule_candidates": 9,
+      "next_action": "Locate an official school or conference 2026-27 calendar",
+      "opponent_published_fixtures": 3,
+      "opponent_source_examples": [
+        "https://unweagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://monmouthscots.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    }
+  ],
   "unverified_school_summary": {
-    "remaining_unverified_school_calendars": 0,
+    "remaining_unverified_school_calendars": 1,
     "missing_schools_with_at_least_10_opponent_sourced_games": 0,
     "missing_schools_with_zero_opponent_sourced_games": 0,
-    "recovery_reason_counts": {}
+    "recovery_reason_counts": {
+      "source_unavailable_or_unverified": 1
+    }
   },
   "no_athletics_host": 0,
   "source_audit": [
@@ -2689,17 +2709,15 @@
     {
       "owner_org_id": 372,
       "source_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 28,
-      "verified_member_opponents": 22,
-      "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 4,
-        "conditional_or_ambiguous_opponent": 2
-      },
-      "status": "parsed",
+      "status": "failed",
+      "error": "HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Internal Server Error | HTTP Error 500: Inte",
+      "candidate_urls_tried": 9,
+      "rejected_page_evidence": [],
+      "conference_page_evidence": [],
+      "discovered_schedule_links": [],
       "calendar_origin": "independently_verified_athletics_host",
-      "candidate_urls_tried": 1,
-      "verified_direct_url": "https://luthernorse.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "discovery_method": "previously_verified_source"
+      "retained_previous_fixtures": 22,
+      "retained_verified_fixtures": 22
     },
     {
       "owner_org_id": 373,
@@ -77252,7 +77270,7 @@
       "venue_location": "New Ulm, MN",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 64-67",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -77326,7 +77344,7 @@
       "venue_location": "Newberg, Ore.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 63-49",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -77400,7 +77418,7 @@
       "venue_location": "Seguin, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 75-69",
       "neutral_home_designation_unconfirmed": false
     },
     {
