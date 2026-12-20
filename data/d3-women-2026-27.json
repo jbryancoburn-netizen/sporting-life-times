@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-20T21:59:47.248Z",
+  "as_of": "2026-12-20T23:30:23.374Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,13 +14,13 @@
   "coverage": {
     "discovered_teams": 645,
     "confirmed_d3_teams": 415,
-    "published_games": 2635,
-    "valid_fixtures": 2635,
+    "published_games": 2637,
+    "valid_fixtures": 2637,
     "eligible_finals": 1809,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 716,
+    "duplicate_scorecards_collapsed": 717,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -1945,10 +1945,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1546.6,
-      "w": 7,
+      "elo": 1556.7,
+      "w": 8,
       "l": 2,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4579,10 +4579,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1484.4,
-      "w": 2,
+      "elo": 1473.2,
+      "w": 1,
       "l": 4,
-      "games_rated": 6,
+      "games_rated": 5,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6078,10 +6078,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1441.1,
+      "elo": 1452.4,
       "w": 2,
-      "l": 6,
-      "games_rated": 8,
+      "l": 5,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -6567,10 +6567,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1491.3,
+      "elo": 1481.2,
       "w": 5,
-      "l": 5,
-      "games_rated": 10
+      "l": 6,
+      "games_rated": 11
     },
     {
       "id": "pennsylvania-state-univ-erie-the-behrend-college",
@@ -116592,9 +116592,9 @@
       "date": "2026-12-20",
       "away": "the-college-of-wooster",
       "home": "albion-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 66,
+      "home_score": 56,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664543",
       "source_provider": "NCAA GraphQL",
@@ -116771,9 +116771,9 @@
       "date": "2026-12-20",
       "away": "northwest-indian",
       "home": "pacific-lutheran-university",
-      "status": "live",
-      "away_score": 46,
-      "home_score": 31,
+      "status": "final",
+      "away_score": 67,
+      "home_score": 44,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667135",
       "source_provider": "NCAA GraphQL",
@@ -116794,9 +116794,9 @@
       "date": "2026-12-20",
       "away": "whitworth-university",
       "home": "university-of-wisconsin-whitewater",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 24,
+      "home_score": 50,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667810",
       "source_provider": "NCAA GraphQL",
@@ -117022,7 +117022,35 @@
       },
       "pregame_elo_home": 1567.5,
       "pregame_elo_away": 1519.3,
-      "pred_home_pct": 65.7
+      "pred_home_pct": 65.7,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-20-9684-190",
+          "date": "2026-12-20",
+          "away": "saint-elizabeth-university",
+          "home": "drew-university",
+          "away_score": 41,
+          "home_score": 71,
+          "neutral": false,
+          "source_url": "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670526",
+        "women-official-2026-12-20-9684-190"
+      ],
+      "result_source_urls": [
+        "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670526"
+      ],
+      "official_result_sources": [
+        "https://seueagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6672598",
@@ -117060,7 +117088,7 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": true,
-      "elo_eligible": true,
+      "elo_eligible": false,
       "original_scoreboard_neutral": false,
       "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
       "site_source_urls": [
@@ -117089,7 +117117,22 @@
       },
       "pregame_elo_home": 1473.2,
       "pregame_elo_away": 1452.4,
-      "pred_home_pct": 53
+      "pred_home_pct": 53,
+      "scoreboard_disagreements": [
+        {
+          "reason": "different team-bound scores",
+          "id": "women-6672708",
+          "date": "2026-12-20",
+          "away": "occidental-college",
+          "home": "lewis-clark-college",
+          "away_score": 65,
+          "home_score": 58,
+          "source_provider": "NCAA GraphQL",
+          "source_url": "https://www.ncaa.com/game/6672708"
+        }
+      ],
+      "result_disputed": true,
+      "result_dispute_kind": "independent"
     },
     {
       "id": "women-6672937",
@@ -117177,6 +117220,66 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "women-6679887",
+      "date": "2026-12-20",
+      "away": "lawrence-university",
+      "home": "chapman-university",
+      "status": "live",
+      "away_score": 11,
+      "home_score": 15,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679887",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "lawrence",
+          "source_slug": "lawrence",
+          "ncaa_org_id": 348,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "chapman",
+          "source_slug": "chapman",
+          "ncaa_org_id": 134,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Harold Hutton Sports Center",
+      "venue_location": "Orange, CA",
+      "venue_source_urls": [
+        "https://vikings.lawrence.edu/sports/womens-basketball/schedule/2026?grid=true",
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "women-official-2026-12-20-595-30190",
+      "date": "2026-12-20",
+      "away": "college-of-saint-benedict",
+      "home": "pennsylvania-college-of-technology",
+      "status": "final",
+      "away_score": 65,
+      "home_score": 36,
+      "neutral": true,
+      "venue": "Community School of Naples",
+      "venue_location": "Naples, Fla.",
+      "source_url": "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_result_sources": [
+        "https://athletics.pct.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "elo_eligible": true,
+      "venue_source_urls": [
+        "https://athletics.pct.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.gobennies.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1491.3,
+      "pregame_elo_away": 1546.6,
+      "pred_home_pct": 42.1
     },
     {
       "id": "women-official-2026-12-20-8490-2810",
