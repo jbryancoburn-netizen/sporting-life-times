@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-20T18:41:40.574Z",
+  "updated_at": "2026-12-20T21:56:24.900Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -9231,6 +9231,31 @@
       }
     },
     {
+      "id": "espn-nba-401910152",
+      "date": "2026-12-20T23:00Z",
+      "away": "UTA",
+      "home": "CLE",
+      "phase": "near_tipoff",
+      "captured_at": "2026-12-20T21:56:24.900Z",
+      "away_score": 112,
+      "home_score": 118,
+      "total": 230.145,
+      "margin": 6.408,
+      "pace": 101.962,
+      "home_win_prob": 0.631868,
+      "league_total_baseline": 224.369,
+      "source_games": 415,
+      "away_games": 29,
+      "home_games": 28,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "647a6c5e06e4fef360910b880c2307a989fb5d91449c5c3bd07a34f9e2af4a3e",
+        "boxscores_sha256": "dbfb95011ec91d6184dde2253b229a2ba2c7ad2afefeeb6134ed3e696a38669d",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "c74be3023190171b18e3f68b5b5bbeeb5dea01c28d97bfdbfb257c3bc7b0227a"
+      }
+    },
+    {
       "id": "espn-nba-401910153",
       "date": "2026-12-20T23:00Z",
       "away": "SAC",
@@ -9253,6 +9278,31 @@
         "boxscores_sha256": "916cdb6d6c5bf3d19fe8e9bcc4b08e3e9680e1b093e61e927ce9f8f5aa55aee8",
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "935d1139de4825d3092fb600350b2c54d7a606c7ecac71ba1f76efaa915c4ed5"
+      }
+    },
+    {
+      "id": "espn-nba-401910153",
+      "date": "2026-12-20T23:00Z",
+      "away": "SAC",
+      "home": "MIA",
+      "phase": "near_tipoff",
+      "captured_at": "2026-12-20T21:56:24.900Z",
+      "away_score": 108,
+      "home_score": 121,
+      "total": 228.325,
+      "margin": 13.001,
+      "pace": 102.43,
+      "home_win_prob": 0.831603,
+      "league_total_baseline": 224.369,
+      "source_games": 415,
+      "away_games": 26,
+      "home_games": 27,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "647a6c5e06e4fef360910b880c2307a989fb5d91449c5c3bd07a34f9e2af4a3e",
+        "boxscores_sha256": "dbfb95011ec91d6184dde2253b229a2ba2c7ad2afefeeb6134ed3e696a38669d",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "c74be3023190171b18e3f68b5b5bbeeb5dea01c28d97bfdbfb257c3bc7b0227a"
       }
     },
     {
@@ -11628,7 +11678,7 @@
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 375,
+        "forecasts": 377,
         "early": {
           "sample": 276,
           "team_score_mae": 9.221,
