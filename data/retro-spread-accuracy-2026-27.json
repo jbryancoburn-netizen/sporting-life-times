@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-21T07:56:17+00:00",
+  "updated_at_utc": "2026-12-21T19:25:40+00:00",
   "archived_predictions": 1555,
-  "pending_finals": 140,
+  "pending_finals": 139,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -37,11 +37,11 @@
     "espn:401929397"
   ],
   "summary": {
-    "games": 1386,
-    "correct_winners": 996,
-    "winner_accuracy": 0.71861,
-    "margin_mae": 11.7702,
-    "brier": 0.186356
+    "games": 1387,
+    "correct_winners": 997,
+    "winner_accuracy": 0.71882,
+    "margin_mae": 11.7628,
+    "brier": 0.186328
   },
   "by_date": {
     "2026-11-06": {
@@ -309,6 +309,13 @@
       "winner_accuracy": 0.74194,
       "margin_mae": 12.5806,
       "brier": 0.168124
+    },
+    "2026-12-21": {
+      "games": 1,
+      "correct_winners": 1,
+      "winner_accuracy": 1.0,
+      "margin_mae": 1.5,
+      "brier": 0.147732
     }
   },
   "coverage_by_date": {
@@ -611,6 +618,12 @@
       "scored": 31,
       "missing": 2,
       "coverage": 0.939394
+    },
+    "2026-12-21": {
+      "verified_finals": 1,
+      "scored": 1,
+      "missing": 0,
+      "coverage": 1.0
     }
   },
   "games": [
@@ -25560,6 +25573,24 @@
       "ratings_as_of": "2026-12-16",
       "venue_verification": "verified_home",
       "venue_arena": "Don Haskins Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-21",
+      "id": "espn:401924996",
+      "home_id": "ncaa:609604",
+      "away_id": "ncaa:609767",
+      "predicted_home_margin": 4.5,
+      "actual_home_margin": 6,
+      "absolute_margin_error": 1.5,
+      "predicted_home_win_probability": 0.615641,
+      "winner_correct": true,
+      "brier": 0.14773184,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-18T07:55:53.218677+00:00",
+      "ratings_as_of": "2026-12-17",
+      "venue_verification": "verified_home",
+      "venue_arena": "McDermott Center",
       "home_court_elo_applied": 100
     }
   ]
