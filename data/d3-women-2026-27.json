@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-21T13:32:45.931Z",
+  "as_of": "2026-12-21T16:51:09.729Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 719,
+    "duplicate_scorecards_collapsed": 720,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -116864,7 +116864,35 @@
       ],
       "pregame_elo_home": 1563.1,
       "pregame_elo_away": 1497.7,
-      "pred_home_pct": 59.3
+      "pred_home_pct": 59.3,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-20-805-1454",
+          "date": "2026-12-20",
+          "away": "university-of-wisconsin-whitewater",
+          "home": "whitworth-university",
+          "away_score": 66,
+          "home_score": 56,
+          "neutral": true,
+          "source_url": "https://www.uwwsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.uwwsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.whitworthpirates.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6667810",
+        "women-official-2026-12-20-805-1454"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6667810",
+        "https://www.uwwsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.uwwsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.whitworthpirates.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6668695",
@@ -117498,9 +117526,9 @@
       "date": "2026-12-21",
       "away": "binghamton",
       "home": "saint-francis-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 51,
+      "home_score": 9,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6661977",
       "source_provider": "NCAA GraphQL",
@@ -117585,9 +117613,9 @@
       "date": "2026-12-21",
       "away": "suny-cortland",
       "home": "salve-regina-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 75,
+      "home_score": 58,
       "start_time": "9:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6664247",
       "source_provider": "NCAA GraphQL",
