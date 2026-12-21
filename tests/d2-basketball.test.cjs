@@ -124,6 +124,8 @@ test('official December holiday tournament fixtures are included in DII women on
  const m=JSON.parse(fs.readFileSync('data/d2-men-2026-27.json','utf8'));
  const holiday=w.games.filter(g=>g.id.startsWith('d2holiday-2026-'));
  assert.equal(src.games.length,8);assert.equal(holiday.length,8);
+ if(w.as_of.slice(0,10)>=src.results_verified_at)
+  assert.equal(holiday.filter(g=>g.status==='final').length,8,'verified finals must publish together');
  assert.equal(m.games.filter(g=>g.id.startsWith('d2holiday-2026-')).length,0);
  assert.ok(holiday.every(g=>g.verified&&g.elo_eligible));
  const organizerConfirmed=holiday.filter(g=>g.venue_method==='Official tournament fixture and venue');
@@ -138,7 +140,24 @@ test('official December holiday tournament fixtures are included in DII women on
   // evidence has been replayed by the current compiler.
   assert.ok(holiday.every(g=>g.neutral));
  }
- assert.ok(holiday.every(g=>g.status==='scheduled'&&g.away_score===null&&g.home_score===null));
+ for(const game of holiday){
+  const canonical=src.games.find(row=>row.id===game.id);
+  assert.ok(canonical && game.date===canonical.date && game.away===canonical.away &&
+    game.home===canonical.home, 'fixture ID must preserve date and school identities');
+  assert.equal(w.games.filter(g=>g.date===game.date &&
+   ((g.away===game.away&&g.home===game.home)||(g.away===game.home&&g.home===game.away))).length,1);
+  if(game.status==='final'){
+   const official=canonical.reviewed_final;
+   assert.ok(official, 'completed holiday fixtures require a reviewed result');
+   assert.deepEqual([game.away_score,game.home_score,game.ncaa_id],
+     [official.away_score,official.home_score,official.ncaa_id]);
+   assert.equal(game.venue_method,'Official tournament fixture and venue');
+   assert.deepEqual(game.score_source_urls,official.sources);
+  }else{
+   assert.equal(game.status,'scheduled');
+   assert.equal(game.away_score,null);assert.equal(game.home_score,null);
+  }
+ }
  assert.ok(holiday.every(g=>g.date==='2026-12-18'||g.date==='2026-12-19'));
  assert.ok(holiday.every(g=>g.source_url.startsWith('https://collegetournamentshawaii.com/game/')));
  assert.ok(holiday.every(g=>w.teams.some(t=>t.id===g.away)&&w.teams.some(t=>t.id===g.home)));
