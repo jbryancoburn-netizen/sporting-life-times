@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-20T23:37:32.880062+00:00",
+  "generated_utc": "2026-12-21T17:58:21.072876+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
@@ -3830,9 +3830,9 @@
       "owner_org_id": 564,
       "source_url": "https://www.ramapoathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "readable_rows": 28,
-      "verified_member_opponents": 14,
+      "verified_member_opponents": 15,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 11,
+        "identity_not_d3_matched_but_posted": 10,
         "conditional_or_ambiguous_opponent": 3
       },
       "status": "parsed",
@@ -6522,11 +6522,11 @@
       "source_url": "https://landmarkconference.org/schedule.aspx?schedule=2615",
       "status": "parsed_conference",
       "calendar_origin": "official_conference_sidearm_list",
-      "readable_rows": 23,
+      "readable_rows": 24,
       "verified_member_opponents": 13,
       "excluded_rows": {
         "vs_home_or_neutral_not_verified": 9,
-        "missing_or_ambiguous_ncaa_opponent": 1
+        "missing_or_ambiguous_ncaa_opponent": 2
       },
       "failed_school_calendar_urls": 9
     },
@@ -8276,7 +8276,7 @@
     }
   ],
   "fixture_count": 4664,
-  "reciprocal_fixtures": 2799,
+  "reciprocal_fixtures": 2800,
   "unresolved_opponent_fixture_count": 1574,
   "unresolved_opponent_fixtures": [
     {
@@ -18195,11 +18195,11 @@
       "venue_location": "Galloway, NJ / The Sports Center"
     },
     {
-      "id": "d3-women-2026-12-19-1332-other-491fe5ced997",
+      "id": "d3-women-2026-12-19-1332-other-1d68364f49fd",
       "date": "2026-12-19",
       "source_owner_org_id": 1332,
       "external_opponent_label": "SUNY Brockport",
-      "placement": "home",
+      "placement": "neutral",
       "status": "scheduled",
       "elo_eligible": false,
       "opponent_d3_identity_unverified": true,
@@ -77584,7 +77584,7 @@
       "date": "2026-12-20",
       "away_org_id": 150,
       "home_org_id": 1332,
-      "neutral": false,
+      "neutral": true,
       "status": "scheduled",
       "source_url": "https://www.dustars.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
@@ -77601,7 +77601,7 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
-      "neutral_home_designation_unconfirmed": false
+      "neutral_home_designation_unconfirmed": true
     },
     {
       "id": "d3-women-2026-12-20-168-411",
@@ -88200,13 +88200,15 @@
       "status": "scheduled",
       "source_url": "https://www.montclairathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
       "official_schedule_sources": [
-        "https://www.montclairathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+        "https://www.montclairathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ramapoathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
       ],
       "verified_by_org_ids": [
-        442
+        442,
+        564
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
+      "source_verification": "reciprocal",
       "tipoff_as_posted": "5:30 PM",
       "venue": "Panzer Athletic Center",
       "venue_location": "Montclair, NJ",
