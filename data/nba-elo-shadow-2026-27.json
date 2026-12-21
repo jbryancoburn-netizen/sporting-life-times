@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 424,
+  "games_played": 425,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -134,20 +134,20 @@
       "difference_from_live": -52.727
     },
     {
+      "team": "IND",
+      "elo": 1510.232,
+      "games": 28,
+      "forecast_prior": 1352.5605,
+      "live_elo": 1450.986,
+      "difference_from_live": 59.246
+    },
+    {
       "team": "PHX",
       "elo": 1506.439,
       "games": 28,
       "forecast_prior": 1498.8225,
       "live_elo": 1512.657,
       "difference_from_live": -6.218
-    },
-    {
-      "team": "IND",
-      "elo": 1502.055,
-      "games": 27,
-      "forecast_prior": 1352.5605,
-      "live_elo": 1437.703,
-      "difference_from_live": 64.352
     },
     {
       "team": "GSW",
@@ -231,11 +231,11 @@
     },
     {
       "team": "LAC",
-      "elo": 1377.715,
-      "games": 26,
+      "elo": 1369.537,
+      "games": 27,
       "forecast_prior": 1534.00725,
-      "live_elo": 1379.275,
-      "difference_from_live": -1.56
+      "live_elo": 1365.992,
+      "difference_from_live": 3.545
     },
     {
       "team": "MIL",
@@ -7462,6 +7462,23 @@
       "home_elo_change": -10.477472337128754,
       "home_after": 1332.256401316464,
       "away_after": 1495.8441744232894
+    },
+    {
+      "id": "espn-nba-401910158",
+      "date": "2026-12-21T03:00:00.000Z",
+      "home": "LAC",
+      "away": "IND",
+      "home_score": 124,
+      "away_score": 132,
+      "home_before": 1377.7149942417366,
+      "away_before": 1502.054522439597,
+      "home_win_probability": 0.38095484885313213,
+      "forecast_home_win_probability": 0.4691331422079236,
+      "forecast_prior_weight_home": 0.20833333333333334,
+      "forecast_prior_weight_away": 0.20270270270270271,
+      "home_elo_change": -8.177673008580108,
+      "home_after": 1369.5373212331565,
+      "away_after": 1510.232195448177
     }
   ]
 }
