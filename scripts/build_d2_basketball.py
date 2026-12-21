@@ -1648,6 +1648,51 @@ def enforce_dii_elo_member_gate(games, teams):
     return changed
 
 
+def apply_reviewed_holiday_fixtures(games, teams, holiday, site_evidence):
+    """Stage exact organizer venues before finals advance past scheduled status."""
+    from d2_tournament_venue_proofs import patch_tournament_sites
+
+    if (holiday.get("season"), holiday.get("gender")) != (SEASON, "women"):
+        return
+    fixtures = {row["id"]: {k:v for k,v in row.items() if k != "reviewed_final"}
+                for row in holiday["games"]}
+    patch_tournament_sites("women", fixtures, site_evidence)
+    for row in holiday["games"]:
+        gid = row["id"]
+        fixture = fixtures[gid]
+        if fixture["away"] not in teams or fixture["home"] not in teams:
+            raise RuntimeError(f"Verified holiday game references unknown DII program: {gid}")
+        old = games.get(gid, {})
+        if old and any(old.get(k) != fixture[k] for k in ("date", "away", "home")):
+            raise RuntimeError(f"Verified holiday fixture identity changed: {gid}")
+        final = row.get("reviewed_final")
+        if not final:
+            if old.get("status") not in ("live", "final"):
+                games[gid] = {**old, **fixture, "verified":True, "elo_eligible":True}
+            continue
+        scores = (final.get("away_score"), final.get("home_score"))
+        cid = final.get("ncaa_id", "")
+        sources = final.get("sources")
+        if (not re.fullmatch(r"[0-9]{7}", cid)
+                or sources != ["https://collegetournamentshawaii.com/schedule/",
+                               f"https://www.ncaa.com/game/{cid}"]
+                or not all(type(score) is int and score >= 0 for score in scores)
+                or scores[0] == scores[1]
+                or fixture.get("venue_method") != "Official tournament fixture and venue"):
+            raise RuntimeError(f"Unverified holiday final or site: {gid}")
+        if old.get("status") == "final" and scores != (old.get("away_score"), old.get("home_score")):
+            raise RuntimeError(f"Conflicting verified holiday finals: {gid}")
+        # Archived verified stream metadata belongs to the fixture, not its score.
+        if old.get("network") and not fixture.get("network"):
+            fixture["network"] = old["network"]
+        games[gid] = {**old, **fixture, "status":"final", "away_score":scores[0],
+                      "home_score":scores[1], "verified":True, "elo_eligible":True,
+                      "ncaa_id":cid, "score_source_urls":sources, "conference_game":False}
+        for field in ("period", "clock", "neutral_source_url", "neutral_source_urls"):
+            if field in ("period", "clock") or not fixture["neutral"]:
+                games[gid].pop(field, None)
+
+
 def update(gender, bootstrap=False, live=False):
     output=DATA/f"d2-{gender}-2026-27.json"
     prior=json.loads(output.read_text()) if output.exists() else {}
@@ -1748,13 +1793,10 @@ def update(gender, bootstrap=False, live=False):
     holiday=json.loads(holiday_path.read_text()) if holiday_path.exists() else {}
     holiday_source=holiday.get("source_url","")
     if gender=="women":
-        for fixture in holiday.get("games",[]):
-            if fixture["away"] not in teams or fixture["home"] not in teams:
-                raise RuntimeError(f"Verified holiday game references unknown DII program: {fixture['id']}")
-            old=games.get(fixture["id"],{})
-            if old.get("status")=="final" and fixture.get("status")!="final":
-                continue
-            games[fixture["id"]]={**fixture,"verified":True,"elo_eligible":True}
+        holiday_sites = DATA/"d2-tournament-venue-proofs-2026-27.json"
+        apply_reviewed_holiday_fixtures(
+            games, teams, holiday,
+            json.loads(holiday_sites.read_text()) if holiday_sites.exists() else {})
     # Official university grids for neglected independent/CIAA programs;
     # reconcile into canonical games without changing IDs or inventing finals.
     previous_grids = previous_quality.get("official_school_grid_recovery") or {}
