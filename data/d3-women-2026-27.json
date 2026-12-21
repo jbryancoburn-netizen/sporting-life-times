@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-21T05:27:39.663Z",
+  "as_of": "2026-12-21T07:09:34.412Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2637,
     "valid_fixtures": 2637,
-    "eligible_finals": 1811,
+    "eligible_finals": 1812,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
@@ -6509,10 +6509,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1547.2,
+      "elo": 1529.8,
       "w": 7,
-      "l": 2,
-      "games_rated": 9,
+      "l": 3,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -11038,10 +11038,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1444,
-      "w": 2,
+      "elo": 1461.3,
+      "w": 3,
       "l": 7,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -114547,9 +114547,9 @@
       "date": "2026-12-19",
       "away": "york-college-pennsylvania",
       "home": "penn-state-harrisburg",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 67,
+      "home_score": 48,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6665091",
       "source_provider": "NCAA GraphQL",
@@ -114573,7 +114573,10 @@
       "venue_location": "Middletown, PA",
       "venue_source_urls": [
         "https://www.ycpspartans.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1547.2,
+      "pregame_elo_away": 1444,
+      "pred_home_pct": 72.5
     },
     {
       "id": "women-6667310",
