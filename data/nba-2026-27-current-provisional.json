@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 418,
+  "games_played": 420,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -28,7 +28,7 @@
     },
     {
       "team": "MIA",
-      "elo": 1597.397
+      "elo": 1601.011
     },
     {
       "team": "ATL",
@@ -79,12 +79,12 @@
       "elo": 1480.903
     },
     {
-      "team": "GSW",
-      "elo": 1466.749
+      "team": "CLE",
+      "elo": 1468.605
     },
     {
-      "team": "CLE",
-      "elo": 1461.438
+      "team": "GSW",
+      "elo": 1466.749
     },
     {
       "team": "CHI",
@@ -111,12 +111,12 @@
       "elo": 1358.72
     },
     {
-      "team": "UTA",
-      "elo": 1342.392
-    },
-    {
       "team": "NOP",
       "elo": 1340.191
+    },
+    {
+      "team": "UTA",
+      "elo": 1335.226
     },
     {
       "team": "MIL",
@@ -124,7 +124,7 @@
     },
     {
       "team": "SAC",
-      "elo": 1304.37
+      "elo": 1300.756
     }
   ],
   "events": [
@@ -3889,6 +3889,24 @@
       "away_score": 105,
       "date": "2026-12-20T21:00:00.000Z",
       "home_elo_change": -17.088281
+    },
+    {
+      "id": "espn-nba-401910152",
+      "home": "CLE",
+      "away": "UTA",
+      "home_score": 119,
+      "away_score": 115,
+      "date": "2026-12-20T23:00:00.000Z",
+      "home_elo_change": 7.166388
+    },
+    {
+      "id": "espn-nba-401910153",
+      "home": "MIA",
+      "away": "SAC",
+      "home_score": 119,
+      "away_score": 107,
+      "date": "2026-12-20T23:00:00.000Z",
+      "home_elo_change": 3.614161
     }
   ],
   "movement": {
@@ -3899,7 +3917,7 @@
       "BOS": 0,
       "HOU": -16.186492,
       "MIN": 0,
-      "MIA": 0,
+      "MIA": 3.614161,
       "ATL": 0,
       "NYK": 0,
       "PHI": 0,
@@ -3912,18 +3930,18 @@
       "PHX": 17.088281,
       "MEM": -17.088281,
       "TOR": 16.186492,
+      "CLE": 7.166388,
       "GSW": 0,
-      "CLE": 0,
       "CHI": 0,
       "CHA": 0,
       "IND": 0,
       "BKN": 10.475408,
       "LAC": 0,
       "WAS": -10.475408,
-      "UTA": 0,
       "NOP": 0,
+      "UTA": -7.166388,
       "MIL": 0,
-      "SAC": 0
+      "SAC": -3.614161
     },
     "last_week_eastern_date": "2026-12-13",
     "last_week_elo": {
@@ -3945,16 +3963,16 @@
       "PHX": 1446.967,
       "MEM": 1516.303,
       "TOR": 1475.781,
+      "CLE": 1455.818,
       "GSW": 1505.958,
-      "CLE": 1455.817,
       "CHI": 1445.028,
       "CHA": 1408.589,
       "IND": 1433.776,
       "BKN": 1379.576,
       "LAC": 1397.066,
       "WAS": 1357.744,
-      "UTA": 1361.979,
       "NOP": 1369.508,
+      "UTA": 1361.979,
       "MIL": 1341.954,
       "SAC": 1289.478
     }
