@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-21T02:40:34.884Z",
+  "as_of": "2026-12-21T05:27:32.698Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 682,
+    "duplicate_scorecards_collapsed": 685,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -115827,7 +115827,35 @@
       },
       "pregame_elo_home": 1493.5,
       "pregame_elo_away": 1506.3,
-      "pred_home_pct": 48.2
+      "pred_home_pct": 48.2,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-20-15-185",
+          "date": "2026-12-20",
+          "away": "albion-college",
+          "home": "dickinson-college",
+          "away_score": 63,
+          "home_score": 85,
+          "neutral": true,
+          "source_url": "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true",
+            "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6663111",
+        "men-official-2026-12-20-15-185"
+      ],
+      "result_source_urls": [
+        "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6663111"
+      ],
+      "official_result_sources": [
+        "https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.gobrits.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6664242",
@@ -116102,7 +116130,35 @@
       },
       "pregame_elo_home": 1454,
       "pregame_elo_away": 1525.4,
-      "pred_home_pct": 39.9
+      "pred_home_pct": 39.9,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-20-84-1203",
+          "date": "2026-12-20",
+          "away": "buena-vista-university",
+          "home": "university-of-mary-hardin-baylor",
+          "away_score": 60,
+          "home_score": 76,
+          "neutral": true,
+          "source_url": "https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+            "https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6664606",
+        "men-official-2026-12-20-84-1203"
+      ],
+      "result_source_urls": [
+        "https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6664606"
+      ],
+      "official_result_sources": [
+        "https://cruathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+        "https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6664670",
@@ -116753,9 +116809,9 @@
       "date": "2026-12-20",
       "away": "regent-university",
       "home": "penn-st-altoona",
-      "status": "live",
-      "away_score": 72,
-      "home_score": 59,
+      "status": "final",
+      "away_score": 78,
+      "home_score": 73,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674265",
       "source_provider": "NCAA GraphQL",
@@ -117574,8 +117630,8 @@
     {
       "id": "men-6674266",
       "date": "2026-12-21",
-      "away": "tba",
-      "home": "albion-college",
+      "away": "albion-college",
+      "home": "penn-st-altoona",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
@@ -117586,7 +117642,7 @@
       "neutral": false,
       "elo_eligible": false,
       "scoreboard_team_aliases": {
-        "home": {
+        "away": {
           "source_id": "albion",
           "source_slug": "albion",
           "ncaa_org_id": 15,
@@ -117597,7 +117653,7 @@
     {
       "id": "men-6675451",
       "date": "2026-12-21",
-      "away": "tba",
+      "away": "regent-university",
       "home": "dickinson-college",
       "status": "scheduled",
       "away_score": null,
@@ -117607,7 +117663,7 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
         "home": {
           "source_id": "dickinson",
@@ -117615,7 +117671,15 @@
           "ncaa_org_id": 185,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_source_game_ids": [
+        "men-6675451",
+        "men-6679890"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6675451",
+        "https://www.ncaa.com/game/6679890"
+      ]
     },
     {
       "id": "men-6678737",

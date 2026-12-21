@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-21T02:40:42.596Z",
+  "as_of": "2026-12-21T05:27:39.663Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 718,
+    "duplicate_scorecards_collapsed": 719,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -116623,7 +116623,35 @@
       },
       "pregame_elo_home": 1517.7,
       "pregame_elo_away": 1493,
-      "pred_home_pct": 53.6
+      "pred_home_pct": 53.6,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-20-15-807",
+          "date": "2026-12-20",
+          "away": "albion-college",
+          "home": "the-college-of-wooster",
+          "away_score": 66,
+          "home_score": 73,
+          "neutral": true,
+          "source_url": "https://www.gobrits.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://www.gobrits.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.woosterathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6664543",
+        "women-official-2026-12-20-15-807"
+      ],
+      "result_source_urls": [
+        "https://www.gobrits.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6664543"
+      ],
+      "official_result_sources": [
+        "https://www.gobrits.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.woosterathletics.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6664547",
@@ -117005,6 +117033,17 @@
           "away": "southwestern-university-texas",
           "home": "centre-college",
           "away_score": 75,
+          "home_score": 60,
+          "source_provider": "NCAA GraphQL",
+          "source_url": "https://www.ncaa.com/game/6670504"
+        },
+        {
+          "reason": "different team-bound scores",
+          "id": "women-6670504",
+          "date": "2026-12-20",
+          "away": "southwestern-university-texas",
+          "home": "centre-college",
+          "away_score": 76,
           "home_score": 60,
           "source_provider": "NCAA GraphQL",
           "source_url": "https://www.ncaa.com/game/6670504"
