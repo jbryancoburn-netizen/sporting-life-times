@@ -2,13 +2,13 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 420,
+  "games_played": 422,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
     {
       "team": "SAS",
-      "elo": 1674.374
+      "elo": 1679.016
     },
     {
       "team": "LAL",
@@ -32,7 +32,7 @@
     },
     {
       "team": "ATL",
-      "elo": 1589.203
+      "elo": 1571.281
     },
     {
       "team": "NYK",
@@ -52,7 +52,7 @@
     },
     {
       "team": "OKC",
-      "elo": 1539.815
+      "elo": 1557.737
     },
     {
       "team": "ORL",
@@ -112,7 +112,7 @@
     },
     {
       "team": "NOP",
-      "elo": 1340.191
+      "elo": 1335.549
     },
     {
       "team": "UTA",
@@ -3907,23 +3907,41 @@
       "away_score": 107,
       "date": "2026-12-20T23:00:00.000Z",
       "home_elo_change": 3.614161
+    },
+    {
+      "id": "espn-nba-401910154",
+      "home": "ATL",
+      "away": "OKC",
+      "home_score": 110,
+      "away_score": 120,
+      "date": "2026-12-21T00:00:00.000Z",
+      "home_elo_change": -17.921953
+    },
+    {
+      "id": "espn-nba-401910155",
+      "home": "NOP",
+      "away": "SAS",
+      "home_score": 96,
+      "away_score": 109,
+      "date": "2026-12-21T00:00:00.000Z",
+      "home_elo_change": -4.641828
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-20",
     "daily_change": {
-      "SAS": 0,
+      "SAS": 4.641828,
       "LAL": 0,
       "BOS": 0,
       "HOU": -16.186492,
       "MIN": 0,
       "MIA": 3.614161,
-      "ATL": 0,
+      "ATL": -17.921953,
       "NYK": 0,
       "PHI": 0,
       "DET": 0,
       "POR": 0,
-      "OKC": 0,
+      "OKC": 17.921953,
       "ORL": 0,
       "DEN": 0,
       "DAL": 0,
@@ -3938,14 +3956,14 @@
       "BKN": 10.475408,
       "LAC": 0,
       "WAS": -10.475408,
-      "NOP": 0,
+      "NOP": -4.641828,
       "UTA": -7.166388,
       "MIL": 0,
       "SAC": -3.614161
     },
     "last_week_eastern_date": "2026-12-13",
     "last_week_elo": {
-      "SAS": 1681.776,
+      "SAS": 1681.777,
       "LAL": 1625.19,
       "BOS": 1650.686,
       "HOU": 1640.593,
