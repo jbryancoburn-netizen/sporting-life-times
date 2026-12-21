@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-21T16:51:02.473Z",
+  "as_of": "2026-12-21T18:17:46.797Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -116889,9 +116889,9 @@
       "date": "2026-12-21",
       "away": "umass-boston",
       "home": "massachusetts",
-      "status": "live",
-      "away_score": 24,
-      "home_score": 51,
+      "status": "final",
+      "away_score": 51,
+      "home_score": 105,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6652142",
       "source_provider": "NCAA GraphQL",
@@ -117310,9 +117310,9 @@
       "date": "2026-12-21",
       "away": "carroll-university-wisconsin",
       "home": "wittenberg-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 38,
+      "home_score": 36,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670777",
       "source_provider": "NCAA GraphQL",
@@ -117492,9 +117492,9 @@
       "date": "2026-12-21",
       "away": "carnegie-mellon-university",
       "home": "allegheny-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 18,
+      "home_score": 21,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673033",
       "source_provider": "NCAA GraphQL",
@@ -117527,9 +117527,9 @@
       "date": "2026-12-21",
       "away": "lebanon-valley-college",
       "home": "wilson-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 17,
+      "home_score": 15,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673565",
       "source_provider": "NCAA GraphQL",
@@ -117662,7 +117662,7 @@
       "source_url": "https://www.ncaa.com/game/6675451",
       "source_provider": "NCAA GraphQL",
       "network": "",
-      "neutral": false,
+      "neutral": true,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
         "home": {
@@ -117679,6 +117679,17 @@
       "result_source_urls": [
         "https://www.ncaa.com/game/6675451",
         "https://www.ncaa.com/game/6679890"
+      ],
+      "original_scoreboard_neutral": false,
+      "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
+      "site_source_urls": [
+        "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true",
+        "https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true"
+      ],
+      "venue_location": "Altoona, PA",
+      "venue_source_urls": [
+        "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true",
+        "https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true"
       ]
     },
     {
@@ -117777,7 +117788,7 @@
       "source_url": "https://www.ncaa.com/game/6679888",
       "source_provider": "NCAA GraphQL",
       "network": "",
-      "neutral": false,
+      "neutral": true,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
@@ -117787,22 +117798,26 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "site_review_required": true,
-      "site_review_evidence": {
-        "away_org_id": 452,
-        "home_org_id": 622,
-        "neutral": true,
-        "source_url": "https://www.suseagulls.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      }
+      "original_scoreboard_neutral": false,
+      "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
+      "site_source_urls": [
+        "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.suseagulls.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue_location": "Hampden-Sydney, VA",
+      "venue_source_urls": [
+        "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.suseagulls.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6679889",
       "date": "2026-12-21",
       "away": "belhaven-university",
       "home": "hampden-sydney-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 19,
+      "home_score": 23,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679889",
       "source_provider": "NCAA GraphQL",
@@ -117823,13 +117838,10 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "site_review_required": true,
-      "site_review_evidence": {
-        "away_org_id": 269,
-        "home_org_id": 30197,
-        "neutral": true,
-        "source_url": "https://blazers.belhaven.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      }
+      "venue_location": "Farmville, Va.",
+      "venue_source_urls": [
+        "https://blazers.belhaven.edu/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6650959",
