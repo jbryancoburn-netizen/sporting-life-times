@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 159,
+    "matches_covered": 160,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -19,6 +19,11 @@
         "count": 9
       },
       {
+        "player": "Alysson",
+        "team": "Aston Villa",
+        "count": 8
+      },
+      {
         "player": "Alexander Isak",
         "team": "Liverpool",
         "count": 7
@@ -32,11 +37,6 @@
         "player": "Harvey Barnes",
         "team": "Newcastle United",
         "count": 7
-      },
-      {
-        "player": "Alysson",
-        "team": "Aston Villa",
-        "count": 6
       },
       {
         "player": "Evanilson",
@@ -961,6 +961,11 @@
     ],
     "assists": [
       {
+        "player": "Johan Manzambi",
+        "team": "Aston Villa",
+        "count": 7
+      },
+      {
         "player": "Declan Rice",
         "team": "Arsenal",
         "count": 6
@@ -983,11 +988,6 @@
       {
         "player": "Evanilson",
         "team": "AFC Bournemouth",
-        "count": 5
-      },
-      {
-        "player": "Johan Manzambi",
-        "team": "Aston Villa",
         "count": 5
       },
       {
@@ -1814,7 +1814,7 @@
     "own_goals_not_counted": 18,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-22T01:24:06.457764+00:00",
+  "updated_at": "2026-12-22T07:57:58.973239+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -75901,13 +75901,514 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879204"
+    },
+    "401879202": {
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "home_score": 0,
+      "away_score": 2,
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "teams": [
+        {
+          "team": "Chelsea",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "12",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "5",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "8",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "1",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "68.1",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "19",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "5",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "501",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "555",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.9",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "6",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "40",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "21",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "11",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "7",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "10",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "17",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.6",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "8",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "5",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "5",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Aston Villa",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "24",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "3",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "1",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "0",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "0",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "5",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "31.9",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "8",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "3",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "205",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "274",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.7",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "1",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "3",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "49",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "17",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "1",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "12",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "26",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.5",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "6",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "32",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "32",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": "First Half begins.",
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "9'",
+          "text": "Goal! Chelsea 0, Aston Villa 1. Alysson (Aston Villa) header from the right side of the six yard box to the top right corner. Assisted by Johan Manzambi with a cross.",
+          "type": "Goal - Header",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "21'",
+          "text": "John McGinn (Aston Villa) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "36'",
+          "text": "Levi Colwill (Chelsea) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "36'",
+          "text": "Zion Suzuki (Aston Villa) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "37'",
+          "text": "Goal! Chelsea 0, Aston Villa 2. Alysson (Aston Villa) left footed shot from the centre of the box to the centre of the goal. Assisted by Johan Manzambi following a fast break.Goal confirmed following VAR Review.",
+          "type": "Goal",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "37'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "38'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "42'",
+          "text": "João Gomes (Aston Villa) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "45'",
+          "text": "Delay in match because of an injury Matty Cash (Aston Villa).",
+          "type": "Start Delay",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "45'+1'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "45'+1'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "45'+3'",
+          "text": "First Half ends, Chelsea 0, Aston Villa 2.",
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Second Half begins Chelsea 0, Aston Villa 2.",
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "50'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "50'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "55'",
+          "text": "Second yellow card to João Gomes (Aston Villa) for a bad foul.",
+          "type": "Red Card",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "62'",
+          "text": "Substitution, Chelsea. Cole Palmer replaces Malo Gusto.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "62'",
+          "text": "Substitution, Chelsea. João Pedro replaces Roméo Lavia.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "64'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "68'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "68'",
+          "text": "Alysson (Aston Villa) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "73'",
+          "text": "Substitution, Aston Villa. Ibrahim Mbaye replaces Alysson.",
+          "type": "Substitution",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "75'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "75'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Aston Villa. Tyrone Mings replaces Matty Cash.",
+          "type": "Substitution",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Aston Villa. Emiliano Buendía replaces Johan Manzambi.",
+          "type": "Substitution",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "80'",
+          "text": "Substitution, Chelsea. Valentín Barco replaces Pep Chavarría.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Aston Villa. Ross Barkley replaces John McGinn.",
+          "type": "Substitution",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "88'",
+          "text": "Substitution, Aston Villa. Aaron Wan-Bissaka replaces Nicolas Jackson.",
+          "type": "Substitution",
+          "team": "Aston Villa"
+        },
+        {
+          "clock": "90'+7'",
+          "text": "Valentín Barco (Chelsea) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+11'",
+          "text": "Second Half ends, Chelsea 0, Aston Villa 2.",
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879202"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 159,
-    "detailed_reports": 159
+    "attempted": 1,
+    "season_finals": 160,
+    "detailed_reports": 160
   }
 }
