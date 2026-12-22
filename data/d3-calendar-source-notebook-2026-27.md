@@ -108,12 +108,12 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Eastern University (8968) | verified_university | [Exact verified URL](https://www.goeasterneagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Edgewood University (1066) | verified_university | [Exact verified URL](https://www.edgewoodeagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Elizabethtown College (211) | verified_university | [Exact verified URL](https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 24 |
-| Elmhurst University (212) | verified_university | [Exact verified URL](https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
+| Elmhurst University (212) | verified_university | [Exact verified URL](https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Elmira College (213) | verified_university | [Exact verified URL](https://athletics.elmira.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Elms College (532) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300753) | 16 |
 | Emerson College (214) | verified_university | [Exact verified URL](https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Emmanuel College (Massachusetts) (215) | verified_university | [Exact verified URL](https://www.goecsaints.com/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
-| Emory University (217) | verified_university | [Exact verified URL](https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
+| Emory University (217) | verified_university | [Exact verified URL](https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Endicott College (8981) | verified_conference | [Exact verified URL](https://cnesports.org/schedule.aspx?schedule=4110) | 18 |
 | Eureka College (218) | verified_conference | [Exact verified URL](https://sliac.org/schedule.aspx?schedule=2031) | 18 |
 | Fairleigh Dickinson University, Florham (221) | verified_university | [Exact verified URL](https://www.fdudevils.com/sports/mbball/schedule?grid=true) | 16 |
@@ -362,7 +362,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | University of Pittsburgh, Bradford (1315) | verified_university | [Exact verified URL](https://athletics.pittbradford.org/sports/mbkb/2026-27/schedule?print=ical) | 10 |
 | University of Pittsburgh, Greensburg (11839) | verified_university | [Exact verified URL](https://pittgreensburgathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 20 |
 | University of Puget Sound (557) | verified_university | [Exact verified URL](https://www.loggerathletics.com/sports/mbball/schedule?grid=true) | 21 |
-| University of Redlands (567) | verified_university | [Exact verified URL](https://www.goredlands.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
+| University of Redlands (567) | verified_university | [Exact verified URL](https://www.goredlands.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | University of Rochester (581) | verified_university | [Exact verified URL](https://uofrathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | University of Saint Joseph (Connecticut) (8687) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300762) | 16 |
 | University of Scranton (633) | verified_university | [Exact verified URL](https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
