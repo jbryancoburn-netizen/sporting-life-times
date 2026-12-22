@@ -34,7 +34,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Austin College (953) | verified_university | [Exact verified URL](https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical) | 8 |
 | Averett University (44) | verified_university | [Exact verified URL](https://www.averettcougars.com/sports/mbball/schedule?grid=true) | 22 |
 | Azusa Pacific University (30146) | verified_university | [Exact verified URL](https://athletics.apu.edu/sports/mens-basketball/schedule?grid=true) | 9 |
-| Babson College (45) | verified_university | [Exact verified URL](https://babsonathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
+| Babson College (45) | verified_university | [Exact verified URL](https://babsonathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Baldwin Wallace University (46) | verified_university | [Exact verified URL](https://www.bwyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Bard College (962) | verified_university | [Exact verified URL](https://www.bardathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 12 |
 | Baruch College (58) | verified_university | [Exact verified URL](https://athletics.baruch.cuny.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
@@ -147,7 +147,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Hendrix College (1124) | verified_university | [Exact verified URL](https://www.hendrixwarriors.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Hilbert College (8398) | verified_university | [Exact verified URL](https://www.hilberthawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Hiram College (281) | verified_university | [Exact verified URL](https://www.hiramterriers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
-| Hobart and William Smith Colleges (282) | verified_university | [Exact verified URL](https://www.hwsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
+| Hobart and William Smith Colleges (282) | verified_university | [Exact verified URL](https://www.hwsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Hood College (8404) | verified_university | [Exact verified URL](https://www.hoodathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Hope College (286) | verified_university | [Exact verified URL](https://athletics.hope.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Houghton University (30160) | verified_university | [Exact verified URL](https://athletics.houghton.edu/sports/mens-basketball/schedule?grid=true) | 18 |
@@ -168,7 +168,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Juniata College (325) | verified_conference | [Exact verified URL](https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf) | 18 |
 | Kalamazoo College (326) | verified_university | [Exact verified URL](https://hornets.kzoo.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Kean University (329) | verified_university | [Exact verified URL](https://www.keanathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
-| Keene State College (330) | verified_university | [Exact verified URL](https://www.keeneowls.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 20 |
+| Keene State College (330) | verified_university | [Exact verified URL](https://www.keeneowls.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 21 |
 | Kenyon College (335) | verified_university | [Exact verified URL](https://athletics.kenyon.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
 | Keuka College (1159) | verified_university | [Exact verified URL](https://www.keukaathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Keystone College (30047) | verified_university | [Exact verified URL](https://www.gokcgiants.com/sports/mens-basketball/schedule?grid=true) | 20 |
@@ -262,7 +262,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Purchase College, State University of New York (30029) | verified_university | [Exact verified URL](https://www.purchasecollegeathletics.com/sports/mens-basketball/schedule?grid=true) | 15 |
 | Ramapo College (564) | verified_university | [Exact verified URL](https://www.ramapoathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 12 |
 | Randolph College (566) | verified_university | [Exact verified URL](https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 22 |
-| Randolph-Macon College (565) | verified_university | [Exact verified URL](https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 23 |
+| Randolph-Macon College (565) | verified_university | [Exact verified URL](https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 24 |
 | Regent University (30264) | verified_university | [Exact verified URL](https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true) | 21 |
 | Regis College (Massachusetts) (569) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300759) | 16 |
 | Rensselaer Polytechnic Institute (570) | verified_university | [Exact verified URL](https://www.rpiathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
@@ -315,7 +315,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | State University of New York at Morrisville (30067) | verified_university | [Exact verified URL](https://morrisvillemustangs.com/sports/mens-basketball/schedule/2026-27?grid=true) | 13 |
 | State University of New York at New Paltz (475) | verified_university | [Exact verified URL](https://www.nphawks.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 18 |
 | State University of New York at Old Westbury (524) | verified_university | [Exact verified URL](https://www.oldwestburypanthers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 12 |
-| State University of New York at Oneonta (526) | verified_university | [Exact verified URL](https://www.oneontaathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 6 |
+| State University of New York at Oneonta (526) | verified_university | [Exact verified URL](https://www.oneontaathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 7 |
 | State University of New York at Oswego (530) | verified_university | [Exact verified URL](https://oswegolakers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 10 |
 | State University of New York at Potsdam (552) | verified_university | [Exact verified URL](https://www.potsdambears.com/sports/mens-basketball/schedule/2026-27?grid=true) | 7 |
 | Stevens Institute of Technology (679) | verified_university | [Exact verified URL](https://www.stevensducks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
@@ -342,7 +342,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | U.S. Merchant Marine Academy (724) | verified_university | [Exact verified URL](https://usmmasports.com/sports/mens-basketball/schedule?grid=true) | 10 |
 | Union College (New York) (727) | verified_university | [Exact verified URL](https://www.unionathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | University of California, Santa Cruz (113) | verified_university | [Exact verified URL](https://goslugs.com/sports/mens-basketball/schedule/text) | 20 |
-| University of Chicago (137) | verified_university | [Exact verified URL](https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
+| University of Chicago (137) | verified_university | [Exact verified URL](https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | University of Dallas (1044) | verified_university | [Exact verified URL](https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | University of Dubuque (192) | verified_university | [Exact verified URL](https://udspartans.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | University of Hartford (272) | verified_university | [Exact verified URL](https://hartfordhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
@@ -385,7 +385,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Vermont State University Castleton (123) | verified_university | [Exact verified URL](https://www.castletonsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Vermont State University Lyndon (30065) | verified_university | [Exact verified URL](https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | Vermont State University-Johnson (324) | verified_university | [Exact verified URL](https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical) | 5 |
-| Wabash College (747) | verified_university | [Exact verified URL](https://sports.wabash.edu/sports/mens-basketball/schedule/2026-2027?grid=true) | 23 |
+| Wabash College (747) | verified_university | [Exact verified URL](https://sports.wabash.edu/sports/mens-basketball/schedule/2026-2027?grid=true) | 24 |
 | Warren Wilson College (30236) | verified_university | [Exact verified URL](https://warrenwilsonowls.com/sports/mens-basketball/schedule?grid=true) | 12 |
 | Wartburg College (750) | verified_university | [Exact verified URL](https://www.go-knights.net/sports/mens-basketball/schedule?grid=true) | 23 |
 | Washington College (Maryland) (753) | verified_university | [Exact verified URL](https://www.washingtoncollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
