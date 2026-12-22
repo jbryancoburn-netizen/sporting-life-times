@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 433,
+  "games_played": 435,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -12,7 +12,7 @@
     },
     {
       "team": "LAL",
-      "elo": 1670.276
+      "elo": 1674.293
     },
     {
       "team": "BOS",
@@ -51,16 +51,16 @@
       "elo": 1547.81
     },
     {
+      "team": "DEN",
+      "elo": 1542.004
+    },
+    {
       "team": "ORL",
       "elo": 1540.918
     },
     {
       "team": "POR",
       "elo": 1537.755
-    },
-    {
-      "team": "DEN",
-      "elo": 1531.081
     },
     {
       "team": "PHX",
@@ -91,24 +91,24 @@
       "elo": 1458.87
     },
     {
-      "team": "IND",
-      "elo": 1450.986
-    },
-    {
       "team": "CHI",
       "elo": 1449.558
+    },
+    {
+      "team": "IND",
+      "elo": 1446.969
     },
     {
       "team": "BKN",
       "elo": 1409.388
     },
     {
-      "team": "LAC",
-      "elo": 1365.992
-    },
-    {
       "team": "WAS",
       "elo": 1358.72
+    },
+    {
+      "team": "LAC",
+      "elo": 1355.069
     },
     {
       "team": "UTA",
@@ -4024,13 +4024,31 @@
       "away_score": 103,
       "date": "2026-12-22T01:00:00.000Z",
       "home_elo_change": 2.518137
+    },
+    {
+      "id": "espn-nba-401910167",
+      "home": "LAL",
+      "away": "IND",
+      "home_score": 109,
+      "away_score": 108,
+      "date": "2026-12-22T03:00:00.000Z",
+      "home_elo_change": 4.016888
+    },
+    {
+      "id": "espn-nba-401910168",
+      "home": "LAC",
+      "away": "DEN",
+      "home_score": 88,
+      "away_score": 126,
+      "date": "2026-12-22T03:30:00.000Z",
+      "home_elo_change": -10.92301
     }
   ],
   "movement": {
     "as_of_eastern_date": "2026-12-21",
     "daily_change": {
       "SAS": 2.518137,
-      "LAL": 0,
+      "LAL": 4.016888,
       "BOS": 0,
       "HOU": 0,
       "MIA": 6.722541,
@@ -4040,9 +4058,9 @@
       "DET": 0,
       "NYK": -15.714251,
       "PHI": -17.515984,
+      "DEN": 10.92301,
       "ORL": 5.370049,
       "POR": -20.153045,
-      "DEN": 0,
       "PHX": 18.400724,
       "MEM": 9.254944,
       "DAL": 0,
@@ -4050,11 +4068,11 @@
       "TOR": 0,
       "GSW": 0,
       "CHA": 17.515984,
-      "IND": 0,
       "CHI": -6.722541,
+      "IND": -4.016888,
       "BKN": 20.153045,
-      "LAC": 0,
       "WAS": 0,
+      "LAC": -10.92301,
       "UTA": 0,
       "NOP": -9.254944,
       "MIL": -2.518137,
@@ -4063,7 +4081,7 @@
     "last_week_eastern_date": "2026-12-14",
     "last_week_elo": {
       "SAS": 1681.776,
-      "LAL": 1629.348,
+      "LAL": 1629.349,
       "BOS": 1654.693,
       "HOU": 1622.651,
       "MIA": 1606.92,
@@ -4073,9 +4091,9 @@
       "DET": 1571.985,
       "NYK": 1580.168,
       "PHI": 1555.976,
+      "DEN": 1541.068,
       "ORL": 1558.718,
       "POR": 1549.332,
-      "DEN": 1541.068,
       "PHX": 1465.923,
       "MEM": 1527.57,
       "DAL": 1502.405,
@@ -4083,11 +4101,11 @@
       "TOR": 1460.551,
       "GSW": 1494.691,
       "CHA": 1423.819,
-      "IND": 1433.776,
       "CHI": 1435.855,
+      "IND": 1433.775,
       "BKN": 1398.971,
-      "LAC": 1397.067,
       "WAS": 1353.736,
+      "LAC": 1397.067,
       "UTA": 1356.405,
       "NOP": 1365.35,
       "MIL": 1334.782,
