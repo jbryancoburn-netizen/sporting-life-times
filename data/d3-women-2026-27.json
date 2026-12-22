@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-22T22:01:55.244Z",
+  "as_of": "2026-12-22T22:57:51.695Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2638,
     "valid_fixtures": 2638,
-    "eligible_finals": 1823,
+    "eligible_finals": 1824,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
@@ -466,10 +466,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1487.6,
-      "w": 4,
+      "elo": 1501.7,
+      "w": 5,
       "l": 5,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10818,10 +10818,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1484.1,
+      "elo": 1470,
       "w": 4,
-      "l": 5,
-      "games_rated": 9,
+      "l": 6,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -118146,10 +118146,10 @@
       "date": "2026-12-22",
       "away": "emerson-college",
       "home": "lake-forest-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "10:30 AM ET",
+      "status": "live",
+      "away_score": 57,
+      "home_score": 57,
+      "start_time": "4:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6662927",
       "source_provider": "NCAA GraphQL",
       "network": "",
@@ -118246,9 +118246,9 @@
       "date": "2026-12-22",
       "away": "asbury-university",
       "home": "wilmington-college-ohio",
-      "status": "live",
-      "away_score": 60,
-      "home_score": 57,
+      "status": "final",
+      "away_score": 80,
+      "home_score": 76,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674424",
       "source_provider": "NCAA GraphQL",
@@ -118268,7 +118268,10 @@
           "ncaa_org_id": 1461,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "pregame_elo_home": 1484.1,
+      "pregame_elo_away": 1487.6,
+      "pred_home_pct": 58.8
     },
     {
       "id": "women-6660851",
