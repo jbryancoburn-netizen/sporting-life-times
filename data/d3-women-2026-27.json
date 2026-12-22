@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-22T20:48:57.326Z",
+  "as_of": "2026-12-22T22:01:55.244Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 723,
+    "duplicate_scorecards_collapsed": 724,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -117485,7 +117485,35 @@
       },
       "pregame_elo_home": 1484.1,
       "pregame_elo_away": 1516.3,
-      "pred_home_pct": 45.4
+      "pred_home_pct": 45.4,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-21-341-452",
+          "date": "2026-12-21",
+          "away": "university-of-la-verne",
+          "home": "university-of-mount-union",
+          "away_score": 46,
+          "home_score": 57,
+          "neutral": true,
+          "source_url": "https://www.leopardathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.mountunion.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.leopardathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6661025",
+        "women-official-2026-12-21-341-452"
+      ],
+      "result_source_urls": [
+        "https://www.leopardathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6661025"
+      ],
+      "official_result_sources": [
+        "https://athletics.mountunion.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.leopardathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6661026",
@@ -118219,8 +118247,8 @@
       "away": "asbury-university",
       "home": "wilmington-college-ohio",
       "status": "live",
-      "away_score": 8,
-      "home_score": 4,
+      "away_score": 60,
+      "home_score": 57,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674424",
       "source_provider": "NCAA GraphQL",
