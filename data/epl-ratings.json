@@ -1,6 +1,6 @@
 {
-  "as_of_date": "2026-12-21",
-  "completed_matches": 159,
+  "as_of_date": "2026-12-22",
+  "completed_matches": 160,
   "elo_history": {
     "Arsenal": [
       {
@@ -231,6 +231,13 @@
         "fixture_id": "401879208",
         "match": 15,
         "opponent": "Coventry"
+      },
+      {
+        "date": "2026-12-21",
+        "elo": 1528.49126,
+        "fixture_id": "401879202",
+        "match": 16,
+        "opponent": "Chelsea"
       }
     ],
     "Bournemouth": [
@@ -700,6 +707,13 @@
         "fixture_id": "401878742",
         "match": 15,
         "opponent": "Manchester City"
+      },
+      {
+        "date": "2026-12-21",
+        "elo": 1493.62547,
+        "fixture_id": "401879202",
+        "match": 16,
+        "opponent": "Aston Villa"
       }
     ],
     "Coventry": [
@@ -2379,9 +2393,9 @@
     ],
     "Aston Villa": [
       "D",
-      "D",
       "W",
       "D",
+      "W",
       "W"
     ],
     "Bournemouth": [
@@ -2407,10 +2421,10 @@
     ],
     "Chelsea": [
       "L",
-      "L",
       "W",
       "W",
-      "D"
+      "D",
+      "L"
     ],
     "Coventry": [
       "L",
@@ -2513,11 +2527,11 @@
   },
   "last_match_elo_delta": {
     "Arsenal": 5.17524,
-    "Aston Villa": 10.38448,
+    "Aston Villa": 11.21924,
     "Bournemouth": -3.06831,
     "Brentford": -12.35933,
     "Brighton": 6.0849,
-    "Chelsea": 2.58023,
+    "Chelsea": -11.21924,
     "Coventry": 3.06831,
     "Crystal Palace": 2.16321,
     "Everton": -8.7229,
@@ -2540,16 +2554,16 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 159,
-    "source_sha256": "f107b00e891da671e1dbd33d83c0386991182cca58f06b363837b0b78eeb425f"
+    "source_fixtures": 160,
+    "source_sha256": "5f8bfd9468ab78536780d3c20b1219471f5c442acaeaf3812b97a8a48e83821e"
   },
   "ratings": {
     "Arsenal": 1580.98126,
-    "Aston Villa": 1517.27202,
+    "Aston Villa": 1528.49126,
     "Bournemouth": 1506.95153,
     "Brentford": 1522.77263,
     "Brighton": 1540.57285,
-    "Chelsea": 1504.84471,
+    "Chelsea": 1493.62547,
     "Coventry": 1457.93615,
     "Crystal Palace": 1444.44254,
     "Everton": 1481.26744,
@@ -3837,6 +3851,14 @@
       "home": "Arsenal",
       "home_score": 3,
       "kickoff_utc": "2026-12-20T16:30:00+00:00"
+    },
+    {
+      "away": "Aston Villa",
+      "away_score": 2,
+      "fixture_id": "401879202",
+      "home": "Chelsea",
+      "home_score": 0,
+      "kickoff_utc": "2026-12-21T20:00:00+00:00"
     }
   ],
   "standings": [
@@ -3907,6 +3929,17 @@
       "won": 6
     },
     {
+      "club": "Aston Villa",
+      "drawn": 7,
+      "ga": 23,
+      "gd": 6,
+      "gf": 29,
+      "lost": 3,
+      "played": 16,
+      "points": 25,
+      "won": 6
+    },
+    {
       "club": "Newcastle United",
       "drawn": 4,
       "ga": 21,
@@ -3931,11 +3964,11 @@
     {
       "club": "Chelsea",
       "drawn": 2,
-      "ga": 27,
-      "gd": 3,
+      "ga": 29,
+      "gd": 1,
       "gf": 30,
-      "lost": 6,
-      "played": 15,
+      "lost": 7,
+      "played": 16,
       "points": 23,
       "won": 7
     },
@@ -3949,17 +3982,6 @@
       "played": 16,
       "points": 23,
       "won": 6
-    },
-    {
-      "club": "Aston Villa",
-      "drawn": 7,
-      "ga": 23,
-      "gd": 4,
-      "gf": 27,
-      "lost": 3,
-      "played": 15,
-      "points": 22,
-      "won": 5
     },
     {
       "club": "Tottenham",
