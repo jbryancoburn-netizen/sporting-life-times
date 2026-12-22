@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-22T03:00:48.579Z",
+  "as_of": "2026-12-22T03:54:33.738Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 2681,
     "valid_fixtures": 2681,
-    "eligible_finals": 1793,
+    "eligible_finals": 1794,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 693,
+    "duplicate_scorecards_collapsed": 695,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -2634,10 +2634,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1535.9,
-      "w": 7,
+      "elo": 1548.3,
+      "w": 8,
       "l": 3,
-      "games_rated": 10
+      "games_rated": 11
     },
     {
       "id": "elmira-college",
@@ -2768,10 +2768,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1546.6,
+      "elo": 1534.3,
       "w": 5,
-      "l": 1,
-      "games_rated": 6,
+      "l": 2,
+      "games_rated": 7,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -116904,9 +116904,9 @@
       "date": "2026-12-21",
       "away": "trine-university",
       "home": "university-of-redlands",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 23,
+      "home_score": 30,
       "start_time": "10:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661949",
       "source_provider": "NCAA GraphQL",
@@ -117803,9 +117803,9 @@
       "date": "2026-12-21",
       "away": "emory-university",
       "home": "elmhurst-university",
-      "status": "live",
-      "away_score": 68,
-      "home_score": 72,
+      "status": "final",
+      "away_score": 72,
+      "home_score": 75,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673720",
       "source_provider": "NCAA GraphQL",
@@ -117831,7 +117831,38 @@
       "venue_source_urls": [
         "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-21-212-217",
+          "date": "2026-12-21",
+          "away": "elmhurst-university",
+          "home": "emory-university",
+          "away_score": 75,
+          "home_score": 72,
+          "neutral": true,
+          "source_url": "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6673720",
+        "men-official-2026-12-21-212-217"
+      ],
+      "result_source_urls": [
+        "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673720"
+      ],
+      "official_result_sources": [
+        "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1535.9,
+      "pregame_elo_away": 1546.6,
+      "pred_home_pct": 48.5
     },
     {
       "id": "men-6673757",
@@ -117869,7 +117900,35 @@
       ],
       "pregame_elo_home": 1473.3,
       "pregame_elo_away": 1563,
-      "pred_home_pct": 46.5
+      "pred_home_pct": 46.5,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-21-798-577",
+          "date": "2026-12-21",
+          "away": "university-of-wisconsin-oshkosh",
+          "home": "ripon-college",
+          "away_score": 72,
+          "home_score": 47,
+          "neutral": false,
+          "source_url": "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://uwoshkoshtitans.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6673757",
+        "men-official-2026-12-21-798-577"
+      ],
+      "result_source_urls": [
+        "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673757"
+      ],
+      "official_result_sources": [
+        "https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://uwoshkoshtitans.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6674266",
