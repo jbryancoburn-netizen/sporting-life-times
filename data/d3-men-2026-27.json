@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-22T16:50:17.272Z",
+  "as_of": "2026-12-22T18:03:36.745Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,8 +14,8 @@
   "coverage": {
     "discovered_teams": 688,
     "confirmed_d3_teams": 406,
-    "published_games": 2683,
-    "valid_fixtures": 2683,
+    "published_games": 2684,
+    "valid_fixtures": 2684,
     "eligible_finals": 1795,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
@@ -118275,9 +118275,9 @@
       "date": "2026-12-22",
       "away": "kean-university",
       "home": "st-peters",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 0,
+      "home_score": 2,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6650959",
       "source_provider": "NCAA GraphQL",
@@ -124105,6 +124105,29 @@
           "source_id": "asbury",
           "source_slug": "asbury",
           "ncaa_org_id": 30243,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "men-6679892",
+      "date": "2026-12-30",
+      "away": "mount-aloysius-college",
+      "home": "tba",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "",
+      "source_url": "https://www.ncaa.com/game/6679892",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "mt-aloysius",
+          "source_slug": "mt-aloysius",
+          "ncaa_org_id": 30036,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
