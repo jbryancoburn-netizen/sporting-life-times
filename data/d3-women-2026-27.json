@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-22T22:57:51.695Z",
+  "as_of": "2026-12-23T00:49:33.383Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2638,
     "valid_fixtures": 2638,
-    "eligible_finals": 1824,
+    "eligible_finals": 1825,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 724,
+    "duplicate_scorecards_collapsed": 725,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -2678,10 +2678,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1521.7,
+      "elo": 1509,
       "w": 7,
-      "l": 5,
-      "games_rated": 12,
+      "l": 6,
+      "games_rated": 13,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4376,10 +4376,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1498.8,
-      "w": 5,
+      "elo": 1511.6,
+      "w": 6,
       "l": 5,
-      "games_rated": 10,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -118146,9 +118146,9 @@
       "date": "2026-12-22",
       "away": "emerson-college",
       "home": "lake-forest-college",
-      "status": "live",
-      "away_score": 57,
-      "home_score": 57,
+      "status": "final",
+      "away_score": 61,
+      "home_score": 65,
       "start_time": "4:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6662927",
       "source_provider": "NCAA GraphQL",
@@ -118180,16 +118180,47 @@
           "ncaa_org_id": 344,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-22-214-344",
+          "date": "2026-12-22",
+          "away": "emerson-college",
+          "home": "lake-forest-college",
+          "away_score": 61,
+          "home_score": 65,
+          "neutral": true,
+          "source_url": "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
+            "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6662927",
+        "women-official-2026-12-22-214-344"
+      ],
+      "result_source_urls": [
+        "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6662927"
+      ],
+      "official_result_sources": [
+        "https://www.emersonlions.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.goforesters.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1498.8,
+      "pregame_elo_away": 1521.7,
+      "pred_home_pct": 46.7
     },
     {
       "id": "women-6664158",
       "date": "2026-12-22",
       "away": "whitman-college",
       "home": "emmanuel-ma",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 25,
+      "home_score": 31,
       "start_time": "7:45 PM ET",
       "source_url": "https://www.ncaa.com/game/6664158",
       "source_provider": "NCAA GraphQL",

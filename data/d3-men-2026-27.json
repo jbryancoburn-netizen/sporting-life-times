@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-22T22:57:43.663Z",
+  "as_of": "2026-12-23T00:49:25.509Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 2684,
     "valid_fixtures": 2684,
-    "eligible_finals": 1797,
+    "eligible_finals": 1798,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 698,
+    "duplicate_scorecards_collapsed": 699,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -7125,10 +7125,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1547,
-      "w": 6,
+      "elo": 1557.9,
+      "w": 7,
       "l": 2,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9524,10 +9524,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1516.1,
+      "elo": 1505.2,
       "w": 5,
-      "l": 3,
-      "games_rated": 8,
+      "l": 4,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -118334,9 +118334,9 @@
       "date": "2026-12-22",
       "away": "wisconsin-lutheran-college",
       "home": "milwaukee-school-of-engineering",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 59,
+      "home_score": 57,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6662577",
       "source_provider": "NCAA GraphQL",
@@ -118556,10 +118556,10 @@
       "date": "2026-12-22",
       "away": "randolph-macon-college",
       "home": "university-of-chicago",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "10:00 PM ET",
+      "status": "final",
+      "away_score": 67,
+      "home_score": 51,
+      "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673569",
       "source_provider": "NCAA GraphQL",
       "network": "",
@@ -118589,7 +118589,38 @@
       "venue_source_urls": [
         "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-22-137-565",
+          "date": "2026-12-22",
+          "away": "university-of-chicago",
+          "home": "randolph-macon-college",
+          "away_score": 51,
+          "home_score": 67,
+          "neutral": true,
+          "source_url": "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6673569",
+        "men-official-2026-12-22-137-565"
+      ],
+      "result_source_urls": [
+        "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6673569"
+      ],
+      "official_result_sources": [
+        "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "pregame_elo_home": 1516.1,
+      "pregame_elo_away": 1547,
+      "pred_home_pct": 45.6
     },
     {
       "id": "men-6679499",
