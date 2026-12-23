@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-23T20:35:19+00:00",
+  "updated_at_utc": "2026-12-23T21:47:32+00:00",
   "archived_predictions": 1555,
-  "pending_finals": 16,
+  "pending_finals": 15,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1505,
-    "correct_winners": 1093,
-    "winner_accuracy": 0.72625,
-    "margin_mae": 11.5867,
-    "brier": 0.180965
+    "games": 1506,
+    "correct_winners": 1094,
+    "winner_accuracy": 0.72643,
+    "margin_mae": 11.5827,
+    "brier": 0.180876
   },
   "by_date": {
     "2026-11-06": {
@@ -330,11 +330,11 @@
       "brier": 0.094627
     },
     "2026-12-23": {
-      "games": 1,
-      "correct_winners": 1,
+      "games": 2,
+      "correct_winners": 2,
       "winner_accuracy": 1.0,
-      "margin_mae": 4.0,
-      "brier": 0.121711
+      "margin_mae": 4.75,
+      "brier": 0.084685
     }
   },
   "coverage_by_date": {
@@ -651,8 +651,8 @@
       "coverage": 1.0
     },
     "2026-12-23": {
-      "verified_finals": 1,
-      "scored": 1,
+      "verified_finals": 2,
+      "scored": 2,
       "missing": 0,
       "coverage": 1.0
     }
@@ -27746,6 +27746,24 @@
       "ratings_as_of": "2026-12-19",
       "venue_verification": "verified_home",
       "venue_arena": "Spiro Sports Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-23",
+      "id": "espn:401928827",
+      "home_id": "ncaa:609850",
+      "away_id": "ncaa:609805",
+      "predicted_home_margin": -12.5,
+      "actual_home_margin": -18,
+      "absolute_margin_error": 5.5,
+      "predicted_home_win_probability": 0.218309,
+      "winner_correct": true,
+      "brier": 0.04765882,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-20T05:43:01.404530+00:00",
+      "ratings_as_of": "2026-12-19",
+      "venue_verification": "verified_home",
+      "venue_arena": "UPMC Events Center",
       "home_court_elo_applied": 100
     }
   ]
