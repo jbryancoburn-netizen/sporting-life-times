@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-22T23:50:45+00:00",
+  "updated_at_utc": "2026-12-23T01:17:25+00:00",
   "archived_predictions": 1555,
-  "pending_finals": 70,
+  "pending_finals": 59,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1451,
-    "correct_winners": 1047,
-    "winner_accuracy": 0.72157,
-    "margin_mae": 11.7188,
-    "brier": 0.184252
+    "games": 1462,
+    "correct_winners": 1055,
+    "winner_accuracy": 0.72161,
+    "margin_mae": 11.71,
+    "brier": 0.183756
   },
   "by_date": {
     "2026-11-06": {
@@ -323,11 +323,11 @@
       "brier": 0.159165
     },
     "2026-12-22": {
-      "games": 22,
-      "correct_winners": 19,
-      "winner_accuracy": 0.86364,
-      "margin_mae": 12.2045,
-      "brier": 0.100739
+      "games": 33,
+      "correct_winners": 27,
+      "winner_accuracy": 0.81818,
+      "margin_mae": 11.6515,
+      "brier": 0.106618
     }
   },
   "coverage_by_date": {
@@ -638,8 +638,8 @@
       "coverage": 0.895833
     },
     "2026-12-22": {
-      "verified_finals": 22,
-      "scored": 22,
+      "verified_finals": 33,
+      "scored": 33,
       "missing": 0,
       "coverage": 1.0
     }
@@ -26423,6 +26423,24 @@
     },
     {
       "date": "2026-12-22",
+      "id": "espn:401909794",
+      "home_id": "ncaa:609582",
+      "away_id": "ncaa:609573",
+      "predicted_home_margin": 34.5,
+      "actual_home_margin": 30,
+      "absolute_margin_error": 4.5,
+      "predicted_home_win_probability": 0.970514,
+      "winner_correct": true,
+      "brier": 0.00086942,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Allen Fieldhouse",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
       "id": "espn:401911317",
       "home_id": "ncaa:609639",
       "away_id": "ncaa:609481",
@@ -26459,6 +26477,42 @@
     },
     {
       "date": "2026-12-22",
+      "id": "espn:401911833",
+      "home_id": "ncaa:609605",
+      "away_id": "ncaa:609519",
+      "predicted_home_margin": 4.0,
+      "actual_home_margin": -12,
+      "absolute_margin_error": 16.0,
+      "predicted_home_win_probability": 0.597763,
+      "winner_correct": false,
+      "brier": 0.3573206,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Jerry Richardson Indoor Stadium",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
+      "id": "espn:401912219",
+      "home_id": "ncaa:609821",
+      "away_id": "ncaa:609620",
+      "predicted_home_margin": 11.5,
+      "actual_home_margin": 16,
+      "absolute_margin_error": 4.5,
+      "predicted_home_win_probability": 0.766329,
+      "winner_correct": true,
+      "brier": 0.05460214,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "The Palestra",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
       "id": "espn:401916323",
       "home_id": "ncaa:609803",
       "away_id": "ncaa:609673",
@@ -26491,6 +26545,60 @@
       "ratings_as_of": "2026-12-18",
       "venue_verification": "verified_home",
       "venue_arena": "Jenny Craig Pavilion",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
+      "id": "espn:401917587",
+      "home_id": "ncaa:609544",
+      "away_id": "ncaa:609828",
+      "predicted_home_margin": 6.5,
+      "actual_home_margin": -8,
+      "absolute_margin_error": 14.5,
+      "predicted_home_win_probability": 0.662189,
+      "winner_correct": false,
+      "brier": 0.43849427,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "LBS Financial Credit Union Pyramid",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
+      "id": "espn:401917588",
+      "home_id": "ncaa:609653",
+      "away_id": "ncaa:609529",
+      "predicted_home_margin": -6.0,
+      "actual_home_margin": 4,
+      "absolute_margin_error": 10.0,
+      "predicted_home_win_probability": 0.355527,
+      "winner_correct": false,
+      "brier": 0.41534545,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Gersten Pavilion",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
+      "id": "espn:401918063",
+      "home_id": "ncaa:609651",
+      "away_id": "ncaa:609786",
+      "predicted_home_margin": 19.0,
+      "actual_home_margin": 16,
+      "absolute_margin_error": 3.0,
+      "predicted_home_win_probability": 0.873307,
+      "winner_correct": true,
+      "brier": 0.01605112,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Haas Pavilion",
       "home_court_elo_applied": 100
     },
     {
@@ -26567,6 +26675,24 @@
     },
     {
       "date": "2026-12-22",
+      "id": "espn:401919814",
+      "home_id": "ncaa:609870",
+      "away_id": "ncaa:609590",
+      "predicted_home_margin": 29.0,
+      "actual_home_margin": 37,
+      "absolute_margin_error": 8.0,
+      "predicted_home_win_probability": 0.95037,
+      "winner_correct": true,
+      "brier": 0.00246314,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Viejas Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
       "id": "espn:401921040",
       "home_id": "ncaa:609592",
       "away_id": "ncaa:609578",
@@ -26603,6 +26729,24 @@
     },
     {
       "date": "2026-12-22",
+      "id": "espn:401921164",
+      "home_id": "ncaa:609683",
+      "away_id": "ncaa:609775",
+      "predicted_home_margin": 23.5,
+      "actual_home_margin": 19,
+      "absolute_margin_error": 4.5,
+      "predicted_home_win_probability": 0.916897,
+      "winner_correct": true,
+      "brier": 0.00690611,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Halton Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
       "id": "espn:401921759",
       "home_id": "ncaa:609697",
       "away_id": "ncaa:609498",
@@ -26635,6 +26779,24 @@
       "ratings_as_of": "2026-12-18",
       "venue_verification": "verified_home",
       "venue_arena": "Rupp Arena at Central Bank Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
+      "id": "espn:401921813",
+      "home_id": "ncaa:609591",
+      "away_id": "ncaa:609478",
+      "predicted_home_margin": 44.0,
+      "actual_home_margin": 17,
+      "absolute_margin_error": 27.0,
+      "predicted_home_win_probability": 0.988428,
+      "winner_correct": true,
+      "brier": 0.00013391,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Pete Maravich Assembly Center",
       "home_court_elo_applied": 100
     },
     {
@@ -26693,6 +26855,24 @@
     },
     {
       "date": "2026-12-22",
+      "id": "espn:401925759",
+      "home_id": "ncaa:609668",
+      "away_id": "ncaa:609557",
+      "predicted_home_margin": 37.0,
+      "actual_home_margin": 43,
+      "absolute_margin_error": 6.0,
+      "predicted_home_win_probability": 0.977136,
+      "winner_correct": true,
+      "brier": 0.00052276,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Breslin Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
       "id": "espn:401925778",
       "home_id": "ncaa:609712",
       "away_id": "ncaa:609488",
@@ -26725,6 +26905,24 @@
       "ratings_as_of": "2026-12-18",
       "venue_verification": "verified_home",
       "venue_arena": "Liberty Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-22",
+      "id": "espn:401925903",
+      "home_id": "ncaa:609719",
+      "away_id": "ncaa:609773",
+      "predicted_home_margin": 22.0,
+      "actual_home_margin": 4,
+      "absolute_margin_error": 18.0,
+      "predicted_home_win_probability": 0.903007,
+      "winner_correct": true,
+      "brier": 0.00940764,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-19T08:02:31.872367+00:00",
+      "ratings_as_of": "2026-12-18",
+      "venue_verification": "verified_home",
+      "venue_arena": "Daskalakis Athletic Center",
       "home_court_elo_applied": 100
     },
     {
