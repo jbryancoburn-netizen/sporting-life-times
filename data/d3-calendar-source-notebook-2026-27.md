@@ -214,7 +214,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Millikin University (424) | verified_university | [Exact verified URL](https://athletics.millikin.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
 | Millsaps College (426) | verified_university | [Exact verified URL](https://www.gomajors.com/sports/mens-basketball/schedule/2026-27?grid=true) | 13 |
 | Milwaukee School of Engineering (20220) | verified_university | [Exact verified URL](https://go-raiders.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
-| Misericordia University (16142) | verified_university | [Exact verified URL](https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true) | 17 |
+| Misericordia University (16142) | verified_university | [Exact verified URL](https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true) | 16 |
 | Mississippi University for Women (431) | verified_university | [Exact verified URL](https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | Mitchell College (30042) | verified_conference | [Exact verified URL](https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300756) | 16 |
 | Monmouth College (Illinois) (438) | verified_university | [Exact verified URL](https://monmouthscots.com/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
@@ -334,7 +334,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Thiel College (707) | verified_university | [Exact verified URL](https://www.thielathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Thomas College (2758) | verified_university | [Exact verified URL](https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 21 |
 | Transylvania University (28749) | verified_university | [Exact verified URL](https://www.transysports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
-| Trine University (30037) | verified_university | [Exact verified URL](https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
+| Trine University (30037) | verified_university | [Exact verified URL](https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true) | 24 |
 | Trinity College (Connecticut) (713) | verified_university | [Exact verified URL](https://bantamsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Trinity University (Texas) (715) | verified_university | [Exact verified URL](https://trinitytigers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Tufts University (717) | verified_university | [Exact verified URL](https://www.gotuftsjumbos.com/sports/mbball/schedule?grid=true) | 20 |

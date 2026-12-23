@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-12-23T00:31:59.019134+00:00",
+  "generated_utc": "2026-12-23T15:49:55.034676+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
@@ -3037,7 +3037,7 @@
       "verified_member_opponents": 18,
       "excluded_rows": {},
       "approved_at": "2024-10-08",
-      "university_source_failure": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "university_source_failure": "HTTP Error 405: Not Allowed | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season ",
       "university_source_status": "failed"
     },
     {
@@ -6979,11 +6979,11 @@
       "owner_org_id": 16142,
       "source_url": "https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
       "readable_rows": 29,
-      "verified_member_opponents": 17,
+      "verified_member_opponents": 16,
       "excluded_rows": {
         "preseason_or_exhibition": 1,
         "identity_not_d3_matched_but_posted": 6,
-        "conditional_or_ambiguous_opponent": 5
+        "conditional_or_ambiguous_opponent": 6
       },
       "status": "parsed",
       "calendar_origin": "independently_verified_athletics_host",
@@ -7461,9 +7461,9 @@
       "owner_org_id": 30037,
       "source_url": "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 27,
-      "verified_member_opponents": 23,
+      "verified_member_opponents": 24,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 4
+        "identity_not_d3_matched_but_posted": 3
       },
       "status": "parsed",
       "calendar_origin": "pinned_official_url",
@@ -8097,8 +8097,8 @@
       ]
     }
   ],
-  "fixture_count": 4557,
-  "reciprocal_fixtures": 2727,
+  "fixture_count": 4556,
+  "reciprocal_fixtures": 2728,
   "unresolved_opponent_fixture_count": 1674,
   "unresolved_opponent_fixtures": [
     {
@@ -79154,21 +79154,23 @@
       "home_org_id": 30037,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        217
+        217,
+        30037
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "5:00 PM PT/8:00 PM ET",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "8:00 p.m. ET/5:00 p.m. PT",
       "venue": "",
-      "venue_location": "Las Vegas, NV (Cox Pavilion)",
+      "venue_location": "Las Vegas, NV",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "NABC Division III Tournament, presented by D3hoops.com",
+      "tournament": "NABC DIII Tournament - Las Vegas Presented by D3hoops.com",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -81951,30 +81953,6 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "",
-      "neutral_home_designation_unconfirmed": false
-    },
-    {
-      "id": "d3-men-2026-12-30-239-16142",
-      "date": "2026-12-30",
-      "away_org_id": 16142,
-      "home_org_id": 239,
-      "neutral": false,
-      "status": "scheduled",
-      "source_url": "https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
-      "official_schedule_sources": [
-        "https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true"
-      ],
-      "verified_by_org_ids": [
-        16142
-      ],
-      "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "TBD",
-      "venue": "",
-      "venue_location": "Lancaster, PA",
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "Franklin & Marshall Holiday Tournament",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -120084,7 +120062,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "reciprocal",
-      "tipoff_as_posted": "",
+      "tipoff_as_posted": "1 p.m.",
       "venue": "Sorrentino Gymnasium",
       "venue_location": "Annville, Pa.",
       "network_as_posted": "",
