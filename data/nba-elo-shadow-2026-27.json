@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 435,
+  "games_played": 436,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -167,11 +167,11 @@
     },
     {
       "team": "TOR",
-      "elo": 1472.89,
-      "games": 28,
+      "elo": 1461.888,
+      "games": 29,
       "forecast_prior": 1529.99775,
-      "live_elo": 1480.903,
-      "difference_from_live": -8.013
+      "live_elo": 1464.316,
+      "difference_from_live": -2.428
     },
     {
       "team": "CHI",
@@ -207,11 +207,11 @@
     },
     {
       "team": "WAS",
-      "elo": 1399.485,
-      "games": 29,
+      "elo": 1410.488,
+      "games": 30,
       "forecast_prior": 1275.612,
-      "live_elo": 1358.72,
-      "difference_from_live": 40.765
+      "live_elo": 1375.307,
+      "difference_from_live": 35.181
     },
     {
       "team": "UTA",
@@ -7649,6 +7649,23 @@
       "home_elo_change": -17.778043994167465,
       "home_after": 1351.759277238989,
       "away_after": 1512.3603185389584
+    },
+    {
+      "id": "espn-nba-401910169",
+      "date": "2026-12-23T00:00:00.000Z",
+      "home": "WAS",
+      "away": "TOR",
+      "home_score": 109,
+      "away_score": 102,
+      "home_before": 1399.4853120985629,
+      "away_before": 1472.890480930398,
+      "home_win_probability": 0.4520736900328644,
+      "forecast_home_win_probability": 0.4026809241447145,
+      "forecast_prior_weight_home": 0.19230769230769232,
+      "forecast_prior_weight_away": 0.19736842105263158,
+      "home_elo_change": 11.002272984859724,
+      "home_after": 1410.4875850834226,
+      "away_after": 1461.8882079455384
     }
   ]
 }
