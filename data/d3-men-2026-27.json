@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-23T02:56:08.742Z",
+  "as_of": "2026-12-23T06:38:55.061Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 2684,
     "valid_fixtures": 2684,
-    "eligible_finals": 1799,
+    "eligible_finals": 1801,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 699,
+    "duplicate_scorecards_collapsed": 700,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -2634,10 +2634,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1548.3,
+      "elo": 1537,
       "w": 8,
-      "l": 3,
-      "games_rated": 11
+      "l": 4,
+      "games_rated": 12
     },
     {
       "id": "elmira-college",
@@ -2768,10 +2768,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1534.3,
+      "elo": 1518.5,
       "w": 5,
-      "l": 2,
-      "games_rated": 7,
+      "l": 3,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9185,10 +9185,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1484.6,
-      "w": 4,
+      "elo": 1500.4,
+      "w": 5,
       "l": 5,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9921,10 +9921,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1568.7,
-      "w": 7,
+      "elo": 1580,
+      "w": 8,
       "l": 0,
-      "games_rated": 7,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -118298,9 +118298,9 @@
       "date": "2026-12-22",
       "away": "trine-university",
       "home": "emory-university",
-      "status": "live",
-      "away_score": 105,
-      "home_score": 101,
+      "status": "final",
+      "away_score": 106,
+      "home_score": 104,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6661935",
       "source_provider": "NCAA GraphQL",
@@ -118327,7 +118327,10 @@
         "home_org_id": 30037,
         "neutral": true,
         "source_url": "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      }
+      },
+      "pregame_elo_home": 1534.3,
+      "pregame_elo_away": 1484.6,
+      "pred_home_pct": 65.9
     },
     {
       "id": "men-6662577",
@@ -118630,9 +118633,9 @@
       "date": "2026-12-22",
       "away": "university-of-redlands",
       "home": "elmhurst-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 87,
+      "home_score": 71,
       "start_time": "10:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679499",
       "source_provider": "NCAA GraphQL",
@@ -118658,7 +118661,38 @@
       "venue_source_urls": [
         "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.goredlands.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-22-212-567",
+          "date": "2026-12-22",
+          "away": "elmhurst-university",
+          "home": "university-of-redlands",
+          "away_score": 71,
+          "home_score": 87,
+          "neutral": true,
+          "source_url": "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.goredlands.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6679499",
+        "men-official-2026-12-22-212-567"
+      ],
+      "result_source_urls": [
+        "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6679499"
+      ],
+      "official_result_sources": [
+        "https://elmhurstbluejays.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.goredlands.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1548.3,
+      "pregame_elo_away": 1568.7,
+      "pred_home_pct": 47.1
     },
     {
       "id": "men-6655154",
