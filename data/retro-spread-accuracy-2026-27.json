@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-23T21:47:32+00:00",
+  "updated_at_utc": "2026-12-23T22:19:31+00:00",
   "archived_predictions": 1555,
-  "pending_finals": 15,
+  "pending_finals": 14,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1506,
-    "correct_winners": 1094,
-    "winner_accuracy": 0.72643,
-    "margin_mae": 11.5827,
-    "brier": 0.180876
+    "games": 1507,
+    "correct_winners": 1095,
+    "winner_accuracy": 0.72661,
+    "margin_mae": 11.5846,
+    "brier": 0.180806
   },
   "by_date": {
     "2026-11-06": {
@@ -330,11 +330,11 @@
       "brier": 0.094627
     },
     "2026-12-23": {
-      "games": 2,
-      "correct_winners": 2,
+      "games": 3,
+      "correct_winners": 3,
       "winner_accuracy": 1.0,
-      "margin_mae": 4.75,
-      "brier": 0.084685
+      "margin_mae": 8.0,
+      "brier": 0.081636
     }
   },
   "coverage_by_date": {
@@ -651,8 +651,8 @@
       "coverage": 1.0
     },
     "2026-12-23": {
-      "verified_finals": 2,
-      "scored": 2,
+      "verified_finals": 3,
+      "scored": 3,
       "missing": 0,
       "coverage": 1.0
     }
@@ -27729,6 +27729,24 @@
       "venue_verification": "neutral",
       "venue_arena": "Mississippi Coast Coliseum",
       "home_court_elo_applied": 0
+    },
+    {
+      "date": "2026-12-23",
+      "id": "espn:401920578",
+      "home_id": "ncaa:609549",
+      "away_id": "ncaa:609739",
+      "predicted_home_margin": 9.5,
+      "actual_home_margin": 24,
+      "absolute_margin_error": 14.5,
+      "predicted_home_win_probability": 0.725159,
+      "winner_correct": true,
+      "brier": 0.07553758,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-20T05:43:01.404530+00:00",
+      "ratings_as_of": "2026-12-19",
+      "venue_verification": "verified_home",
+      "venue_arena": "PeoplesBank Arena",
+      "home_court_elo_applied": 100
     },
     {
       "date": "2026-12-23",
