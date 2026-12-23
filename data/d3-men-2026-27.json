@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-23T15:16:24.549Z",
+  "as_of": "2026-12-23T17:01:46.083Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -2768,7 +2768,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1518.5,
+      "elo": 1520.6,
       "w": 5,
       "l": 3,
       "games_rated": 8,
@@ -9185,7 +9185,7 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1500.4,
+      "elo": 1498.3,
       "w": 5,
       "l": 5,
       "games_rated": 10,
@@ -118305,7 +118305,7 @@
       "source_url": "https://www.ncaa.com/game/6661935",
       "source_provider": "NCAA GraphQL",
       "network": "",
-      "neutral": false,
+      "neutral": true,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
@@ -118321,16 +118321,20 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "site_review_required": true,
-      "site_review_evidence": {
-        "away_org_id": 217,
-        "home_org_id": 30037,
-        "neutral": true,
-        "source_url": "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      },
       "pregame_elo_home": 1534.3,
       "pregame_elo_away": 1484.6,
-      "pred_home_pct": 65.9
+      "pred_home_pct": 57.1,
+      "original_scoreboard_neutral": false,
+      "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
+      "site_source_urls": [
+        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue_location": "Las Vegas, NV",
+      "venue_source_urls": [
+        "https://trinethunder.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.emoryathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6662577",
@@ -119789,7 +119793,7 @@
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
-      "start_time": "2:00 PM ET",
+      "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6663285",
       "source_provider": "NCAA GraphQL",
       "network": "",
