@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-24T07:55:42.350Z",
+  "updated_at": "2026-12-24T20:43:25.046Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -10404,6 +10404,56 @@
         "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
         "schedule_sha256": "0a7babce684d379390b88282919cfb757f325191e3ab9dc5626d5c7787733bd8"
       }
+    },
+    {
+      "id": "espn-nba-401909097",
+      "date": "2026-12-25T17:00Z",
+      "away": "SAS",
+      "home": "NYK",
+      "phase": "early",
+      "captured_at": "2026-12-24T20:43:25.046Z",
+      "away_score": 110,
+      "home_score": 107,
+      "total": 216.691,
+      "margin": -3.634,
+      "pace": 99.536,
+      "home_win_prob": 0.32052,
+      "league_total_baseline": 224.18,
+      "source_games": 453,
+      "away_games": 33,
+      "home_games": 30,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "d5991c9a16dc9a4ff3182c7c1d397e4393f57bbe9e499d48e3ab3fdc6ccf4a68",
+        "boxscores_sha256": "8f0e6a58450166eb01d44f8c120bbe7c42b8bc79ea3189bdd6bcb589779db050",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "2c143f9c8960b9199b2bce1aded5c845bd13d02cd0fb8210600ae3d98a674c94"
+      }
+    },
+    {
+      "id": "espn-nba-401909098",
+      "date": "2026-12-25T19:30Z",
+      "away": "MIA",
+      "home": "BOS",
+      "phase": "early",
+      "captured_at": "2026-12-24T20:43:25.046Z",
+      "away_score": 108,
+      "home_score": 116,
+      "total": 223.946,
+      "margin": 7.93,
+      "pace": 101.166,
+      "home_win_prob": 0.705643,
+      "league_total_baseline": 224.18,
+      "source_games": 453,
+      "away_games": 30,
+      "home_games": 31,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "d5991c9a16dc9a4ff3182c7c1d397e4393f57bbe9e499d48e3ab3fdc6ccf4a68",
+        "boxscores_sha256": "8f0e6a58450166eb01d44f8c120bbe7c42b8bc79ea3189bdd6bcb589779db050",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "2c143f9c8960b9199b2bce1aded5c845bd13d02cd0fb8210600ae3d98a674c94"
+      }
     }
   ],
   "results": {
@@ -12957,7 +13007,7 @@
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 416,
+        "forecasts": 418,
         "early": {
           "sample": 314,
           "team_score_mae": 9.296,
