@@ -14,31 +14,31 @@
       "season_carry": 0.0
     },
     "selected_holdout": {
-      "n": 185,
-      "log_loss": 0.687343,
-      "brier": 0.247235,
-      "accuracy": 0.573
+      "n": 190,
+      "log_loss": 0.683679,
+      "brier": 0.245505,
+      "accuracy": 0.5789
     },
     "baseline_holdout": {
-      "n": 185,
-      "log_loss": 0.670717,
-      "brier": 0.239375,
-      "accuracy": 0.5622
+      "n": 190,
+      "log_loss": 0.668656,
+      "brier": 0.238387,
+      "accuracy": 0.5632
     },
     "note": "True season holdout; selections are not retrained on holdout games."
   },
   "scoring_forecast_validation": {
-    "games_evaluated": 1341,
+    "games_evaluated": 1346,
     "minimum_prior_games_per_team": 5,
     "status": "measured",
     "home_score_mae": 8.49,
-    "away_score_mae": 8.28,
-    "total_mae": 13.62,
-    "margin_mae": 9.47,
-    "league_average_total_mae": 14.17,
-    "zero_margin_baseline_mae": 10.51,
+    "away_score_mae": 8.29,
+    "total_mae": 13.65,
+    "margin_mae": 9.45,
+    "league_average_total_mae": 14.2,
+    "zero_margin_baseline_mae": 10.5,
     "beats_simple_total_baseline": true,
-    "winner_accuracy": 0.645,
+    "winner_accuracy": 0.6456,
     "by_season": {
       "E2022": {
         "games_evaluated": 283,
@@ -81,14 +81,14 @@
         "winner_accuracy": 0.6619
       },
       "E2026": {
-        "games_evaluated": 135,
-        "home_score_mae": 9.81,
-        "away_score_mae": 9.16,
-        "total_mae": 16.24,
-        "margin_mae": 10.41,
-        "league_average_total_mae": 17.17,
-        "zero_margin_baseline_mae": 11.12,
-        "winner_accuracy": 0.5852
+        "games_evaluated": 140,
+        "home_score_mae": 9.84,
+        "away_score_mae": 9.18,
+        "total_mae": 16.36,
+        "margin_mae": 10.22,
+        "league_average_total_mae": 17.32,
+        "zero_margin_baseline_mae": 10.99,
+        "winner_accuracy": 0.5929
       }
     },
     "method": "strict pregame expanding-window; shared published forecast function; 1500 Elo reset each season"
