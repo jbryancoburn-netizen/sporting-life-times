@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 453,
+  "games_played": 454,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -23,11 +23,11 @@
     },
     {
       "team": "SAS",
-      "elo": 1655.514,
-      "games": 33,
+      "elo": 1658.954,
+      "games": 34,
       "forecast_prior": 1686.2685,
-      "live_elo": 1686.983,
-      "difference_from_live": -31.469
+      "live_elo": 1695.122,
+      "difference_from_live": -36.168
     },
     {
       "team": "HOU",
@@ -150,20 +150,20 @@
       "difference_from_live": 18.68
     },
     {
-      "team": "NYK",
-      "elo": 1484.985,
-      "games": 30,
-      "forecast_prior": 1716.1215,
-      "live_elo": 1528.094,
-      "difference_from_live": -43.109
-    },
-    {
       "team": "PHI",
       "elo": 1483.622,
       "games": 30,
       "forecast_prior": 1532.3115,
       "live_elo": 1533.442,
       "difference_from_live": -49.82
+    },
+    {
+      "team": "NYK",
+      "elo": 1481.544,
+      "games": 31,
+      "forecast_prior": 1716.1215,
+      "live_elo": 1519.955,
+      "difference_from_live": -38.411
     },
     {
       "team": "CLE",
@@ -7955,6 +7955,23 @@
       "home_elo_change": 10.692488276745477,
       "home_after": 1362.4517655157345,
       "away_after": 1473.567716837697
+    },
+    {
+      "id": "espn-nba-401909097",
+      "date": "2026-12-25T17:00:00.000Z",
+      "home": "NYK",
+      "away": "SAS",
+      "home_score": 91,
+      "away_score": 93,
+      "home_before": 1484.9845318090725,
+      "away_before": 1655.514261929654,
+      "home_win_probability": 0.3205186052768515,
+      "forecast_home_win_probability": 0.36986565285983,
+      "forecast_prior_weight_home": 0.1875,
+      "forecast_prior_weight_away": 0.1744186046511628,
+      "home_elo_change": -3.440166669371821,
+      "home_after": 1481.5443651397006,
+      "away_after": 1658.9544285990257
     }
   ]
 }
