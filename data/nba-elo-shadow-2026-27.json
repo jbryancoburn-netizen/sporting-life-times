@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 454,
+  "games_played": 455,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -15,11 +15,11 @@
   "rankings": [
     {
       "team": "BOS",
-      "elo": 1659.426,
-      "games": 31,
+      "elo": 1674.578,
+      "games": 32,
       "forecast_prior": 1607.2514999999999,
-      "live_elo": 1675.315,
-      "difference_from_live": -15.889
+      "live_elo": 1685.736,
+      "difference_from_live": -11.158
     },
     {
       "team": "SAS",
@@ -78,14 +78,6 @@
       "difference_from_live": -28.202
     },
     {
-      "team": "MIA",
-      "elo": 1547.542,
-      "games": 30,
-      "forecast_prior": 1506.4537500000001,
-      "live_elo": 1583.123,
-      "difference_from_live": -35.581
-    },
-    {
       "team": "DEN",
       "elo": 1538.076,
       "games": 28,
@@ -100,6 +92,14 @@
       "forecast_prior": 1609.7759999999998,
       "live_elo": 1555.746,
       "difference_from_live": -21.038
+    },
+    {
+      "team": "MIA",
+      "elo": 1532.391,
+      "games": 31,
+      "forecast_prior": 1506.4537500000001,
+      "live_elo": 1572.702,
+      "difference_from_live": -40.311
     },
     {
       "team": "IND",
@@ -7972,6 +7972,23 @@
       "home_elo_change": -3.440166669371821,
       "home_after": 1481.5443651397006,
       "away_after": 1658.9544285990257
+    },
+    {
+      "id": "espn-nba-401909098",
+      "date": "2026-12-25T19:30:00.000Z",
+      "home": "BOS",
+      "away": "MIA",
+      "home_score": 131,
+      "away_score": 85,
+      "home_before": 1659.426284982553,
+      "away_before": 1547.5423657312115,
+      "home_win_probability": 0.705642583198638,
+      "forecast_home_win_probability": 0.703437684558739,
+      "forecast_prior_weight_home": 0.18292682926829268,
+      "forecast_prior_weight_away": 0.1875,
+      "home_elo_change": 15.151831799267443,
+      "home_after": 1674.5781167818204,
+      "away_after": 1532.390533931944
     }
   ]
 }
