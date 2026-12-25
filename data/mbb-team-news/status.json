@@ -1,14 +1,22 @@
 {
-  "attempted_at": "2026-12-24T18:40:13.559684+00:00",
+  "attempted_at": "2026-12-25T01:15:15.070046+00:00",
   "teams": 365,
-  "updated": 363,
+  "updated": 361,
   "big_ten_schools_with_reporting": 18,
   "big_ten_articles": 120,
   "no_new_headlines": 1,
   "errors": [
     {
-      "espn_id": "2633",
-      "error": "error:<urlopen error _ssl.c:994: The handshake operation timed out>"
+      "espn_id": "292",
+      "error": "error:HTTP Error 429: Too Many Requests"
+    },
+    {
+      "espn_id": "238",
+      "error": "error:HTTP Error 429: Too Many Requests"
+    },
+    {
+      "espn_id": "2697",
+      "error": "error:HTTP Error 429: Too Many Requests"
     }
   ]
 }
