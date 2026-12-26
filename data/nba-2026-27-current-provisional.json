@@ -2,7 +2,7 @@
   "league": "NBA",
   "season": "2026-27",
   "status": "provisional_live_from_historical_baseline",
-  "games_played": 458,
+  "games_played": 460,
   "preseason_status": "provisional_historical_regression_only",
   "source": "ESPN FINAL NBA regular-season scores; Sporting Life & Times independent Elo",
   "rankings": [
@@ -23,10 +23,6 @@
       "elo": 1629.373
     },
     {
-      "team": "ATL",
-      "elo": 1584.953
-    },
-    {
       "team": "DEN",
       "elo": 1575.701
     },
@@ -37,6 +33,10 @@
     {
       "team": "MIA",
       "elo": 1572.702
+    },
+    {
+      "team": "ATL",
+      "elo": 1566.919
     },
     {
       "team": "OKC",
@@ -59,10 +59,6 @@
       "elo": 1532.347
     },
     {
-      "team": "POR",
-      "elo": 1531.143
-    },
-    {
       "team": "ORL",
       "elo": 1520.912
     },
@@ -71,16 +67,20 @@
       "elo": 1519.955
     },
     {
+      "team": "POR",
+      "elo": 1512.171
+    },
+    {
       "team": "PHX",
       "elo": 1509.497
     },
     {
-      "team": "CLE",
-      "elo": 1496.247
+      "team": "CHA",
+      "elo": 1496.909
     },
     {
-      "team": "CHA",
-      "elo": 1478.875
+      "team": "CLE",
+      "elo": 1496.247
     },
     {
       "team": "CHI",
@@ -103,12 +103,12 @@
       "elo": 1403.94
     },
     {
-      "team": "LAC",
-      "elo": 1370.53
+      "team": "WAS",
+      "elo": 1382.352
     },
     {
-      "team": "WAS",
-      "elo": 1363.38
+      "team": "LAC",
+      "elo": 1370.53
     },
     {
       "team": "UTA",
@@ -4249,70 +4249,88 @@
       "away_score": 116,
       "date": "2026-12-26T03:30:00.000Z",
       "home_elo_change": -10.986989
+    },
+    {
+      "id": "espn-nba-401910187",
+      "home": "WAS",
+      "away": "POR",
+      "home_score": 123,
+      "away_score": 113,
+      "date": "2026-12-26T18:00:00.000Z",
+      "home_elo_change": 18.972443
+    },
+    {
+      "id": "espn-nba-401910188",
+      "home": "ATL",
+      "away": "CHA",
+      "home_score": 107,
+      "away_score": 111,
+      "date": "2026-12-26T20:30:00.000Z",
+      "home_elo_change": -18.033924
     }
   ],
   "movement": {
-    "as_of_eastern_date": "2026-12-25",
+    "as_of_eastern_date": "2026-12-26",
     "daily_change": {
-      "SAS": 8.138958,
-      "BOS": 10.42107,
+      "SAS": 0,
+      "BOS": 0,
       "HOU": 0,
-      "LAL": -22.21021,
-      "ATL": 0,
-      "DEN": 10.986989,
-      "MIN": -16.978949,
-      "MIA": -10.42107,
-      "OKC": 16.978949,
+      "LAL": 0,
+      "DEN": 0,
+      "MIN": 0,
+      "MIA": 0,
+      "ATL": -18.033924,
+      "OKC": 0,
       "DET": 0,
-      "PHI": 22.21021,
+      "PHI": 0,
       "DAL": 0,
       "MEM": 0,
-      "POR": 0,
       "ORL": 0,
-      "NYK": -8.138958,
+      "NYK": 0,
+      "POR": -18.972443,
       "PHX": 0,
+      "CHA": 18.033924,
       "CLE": 0,
-      "CHA": 0,
       "CHI": 0,
       "IND": 0,
       "TOR": 0,
-      "GSW": -10.986989,
+      "GSW": 0,
       "BKN": 0,
+      "WAS": 18.972443,
       "LAC": 0,
-      "WAS": 0,
       "UTA": 0,
       "NOP": 0,
       "MIL": 0,
       "SAC": 0
     },
-    "last_week_eastern_date": "2026-12-18",
+    "last_week_eastern_date": "2026-12-19",
     "last_week_elo": {
       "SAS": 1674.375,
       "BOS": 1661.206,
       "HOU": 1640.357,
-      "LAL": 1659.29,
-      "ATL": 1578.401,
-      "DEN": 1542.067,
+      "LAL": 1670.276,
+      "DEN": 1531.082,
       "MIN": 1604.707,
       "MIA": 1597.397,
+      "ATL": 1589.203,
       "OKC": 1539.816,
       "DET": 1560.745,
       "PHI": 1565.326,
-      "DAL": 1504.205,
+      "DAL": 1516.052,
       "MEM": 1528.491,
-      "POR": 1545.506,
-      "ORL": 1546.349,
+      "ORL": 1535.547,
       "NYK": 1567.685,
+      "POR": 1557.908,
       "PHX": 1495.569,
+      "CHA": 1441.354,
       "CLE": 1461.439,
-      "CHA": 1453.756,
-      "CHI": 1468.127,
+      "CHI": 1456.28,
       "IND": 1437.703,
       "TOR": 1464.717,
       "GSW": 1466.749,
       "BKN": 1378.76,
-      "LAC": 1379.274,
       "WAS": 1369.195,
+      "LAC": 1379.274,
       "UTA": 1342.392,
       "NOP": 1340.191,
       "MIL": 1321.835,
