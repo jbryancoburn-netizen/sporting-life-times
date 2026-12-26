@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-26",
-  "completed_matches": 160,
+  "completed_matches": 161,
   "elo_history": {
     "Arsenal": [
       {
@@ -238,6 +238,13 @@
         "fixture_id": "401879202",
         "match": 16,
         "opponent": "Chelsea"
+      },
+      {
+        "date": "2026-12-26",
+        "elo": 1537.04541,
+        "fixture_id": "401878737",
+        "match": 17,
+        "opponent": "Leeds United"
       }
     ],
     "Bournemouth": [
@@ -1547,6 +1554,13 @@
         "fixture_id": "401879201",
         "match": 16,
         "opponent": "Fulham"
+      },
+      {
+        "date": "2026-12-26",
+        "elo": 1524.34853,
+        "fixture_id": "401878737",
+        "match": 17,
+        "opponent": "Aston Villa"
       }
     ],
     "Liverpool": [
@@ -2392,9 +2406,9 @@
       "W"
     ],
     "Aston Villa": [
-      "D",
       "W",
       "D",
+      "W",
       "W",
       "W"
     ],
@@ -2469,11 +2483,11 @@
       "L"
     ],
     "Leeds United": [
-      "W",
       "L",
       "W",
       "D",
-      "W"
+      "W",
+      "L"
     ],
     "Liverpool": [
       "D",
@@ -2527,7 +2541,7 @@
   },
   "last_match_elo_delta": {
     "Arsenal": 5.17524,
-    "Aston Villa": 11.21924,
+    "Aston Villa": 8.55415,
     "Bournemouth": -3.06831,
     "Brentford": -12.35933,
     "Brighton": 6.0849,
@@ -2538,7 +2552,7 @@
     "Fulham": -6.93513,
     "Hull": -8.15926,
     "Ipswich": -6.0849,
-    "Leeds United": 6.93513,
+    "Leeds United": -8.55415,
     "Liverpool": 7.59188,
     "Manchester City": 8.15926,
     "Manchester United": -5.17524,
@@ -2554,12 +2568,12 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 160,
-    "source_sha256": "5f8bfd9468ab78536780d3c20b1219471f5c442acaeaf3812b97a8a48e83821e"
+    "source_fixtures": 161,
+    "source_sha256": "e53f56117a2cbc23d595722681817ba81206e20839785422fb62b5c2238181f8"
   },
   "ratings": {
     "Arsenal": 1580.98126,
-    "Aston Villa": 1528.49126,
+    "Aston Villa": 1537.04541,
     "Bournemouth": 1506.95153,
     "Brentford": 1522.77263,
     "Brighton": 1540.57285,
@@ -2570,7 +2584,7 @@
     "Fulham": 1464.01224,
     "Hull": 1518.55303,
     "Ipswich": 1439.70996,
-    "Leeds United": 1532.90267,
+    "Leeds United": 1524.34853,
     "Liverpool": 1538.5915,
     "Manchester City": 1544.56271,
     "Manchester United": 1442.80787,
@@ -3859,6 +3873,14 @@
       "home": "Chelsea",
       "home_score": 0,
       "kickoff_utc": "2026-12-21T20:00:00+00:00"
+    },
+    {
+      "away": "Leeds United",
+      "away_score": 0,
+      "fixture_id": "401878737",
+      "home": "Aston Villa",
+      "home_score": 2,
+      "kickoff_utc": "2026-12-26T12:30:00+00:00"
     }
   ],
   "standings": [
@@ -3907,13 +3929,24 @@
       "won": 8
     },
     {
+      "club": "Aston Villa",
+      "drawn": 7,
+      "ga": 23,
+      "gd": 8,
+      "gf": 31,
+      "lost": 3,
+      "played": 17,
+      "points": 28,
+      "won": 7
+    },
+    {
       "club": "Leeds United",
       "drawn": 6,
-      "ga": 12,
-      "gd": 10,
+      "ga": 14,
+      "gd": 8,
       "gf": 22,
-      "lost": 3,
-      "played": 16,
+      "lost": 4,
+      "played": 17,
       "points": 27,
       "won": 7
     },
@@ -3922,17 +3955,6 @@
       "drawn": 7,
       "ga": 17,
       "gd": 12,
-      "gf": 29,
-      "lost": 3,
-      "played": 16,
-      "points": 25,
-      "won": 6
-    },
-    {
-      "club": "Aston Villa",
-      "drawn": 7,
-      "ga": 23,
-      "gd": 6,
       "gf": 29,
       "lost": 3,
       "played": 16,
