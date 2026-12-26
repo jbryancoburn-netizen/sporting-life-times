@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 457,
+  "games_played": 458,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -79,11 +79,11 @@
     },
     {
       "team": "DEN",
-      "elo": 1538.076,
-      "games": 28,
+      "elo": 1548.054,
+      "games": 29,
       "forecast_prior": 1599.018,
-      "live_elo": 1564.714,
-      "difference_from_live": -26.638
+      "live_elo": 1575.701,
+      "difference_from_live": -27.647
     },
     {
       "team": "DET",
@@ -175,11 +175,11 @@
     },
     {
       "team": "GSW",
-      "elo": 1473.568,
-      "games": 30,
+      "elo": 1463.59,
+      "games": 31,
       "forecast_prior": 1427.2995,
-      "live_elo": 1447.531,
-      "difference_from_live": 26.037
+      "live_elo": 1436.544,
+      "difference_from_live": 27.046
     },
     {
       "team": "CHA",
@@ -8023,6 +8023,23 @@
       "home_elo_change": -13.330807192909582,
       "home_after": 1581.0333795370248,
       "away_after": 1529.4490471564895
+    },
+    {
+      "id": "espn-nba-401909101",
+      "date": "2026-12-26T03:30:00.000Z",
+      "home": "GSW",
+      "away": "DEN",
+      "home_score": 108,
+      "away_score": 116,
+      "home_before": 1473.567716837697,
+      "away_before": 1538.076404045165,
+      "home_win_probability": 0.4647875517111452,
+      "forecast_home_win_probability": 0.43529960916796984,
+      "forecast_prior_weight_home": 0.1875,
+      "forecast_prior_weight_away": 0.19736842105263158,
+      "home_elo_change": -9.977246982929467,
+      "home_after": 1463.5904698547674,
+      "away_after": 1548.0536510280945
     }
   ]
 }
