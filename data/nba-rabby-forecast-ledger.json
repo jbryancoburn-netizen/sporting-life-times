@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-26T11:06:19.513Z",
+  "updated_at": "2026-12-26T16:49:54.183Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -10606,6 +10606,31 @@
       }
     },
     {
+      "id": "espn-nba-401910187",
+      "date": "2026-12-26T18:00Z",
+      "away": "POR",
+      "home": "WAS",
+      "phase": "near_tipoff",
+      "captured_at": "2026-12-26T16:49:54.183Z",
+      "away_score": 114,
+      "home_score": 108,
+      "total": 221.495,
+      "margin": -5.915,
+      "pace": 101.095,
+      "home_win_prob": 0.372122,
+      "league_total_baseline": 224.081,
+      "source_games": 458,
+      "away_games": 30,
+      "home_games": 31,
+      "model_version": "6c0d5fb8196929fa50c7",
+      "inputs": {
+        "earned_sha256": "be6aba874ab17eaa84b2b9b780f2f0894cd1b5b467f6bb2cf3c45222553568ca",
+        "boxscores_sha256": "763179ce3fa1699fb6769bb5f0c60fdad2f2df9e531f0735d96a2e301c090683",
+        "priors_sha256": "72ed5520e97b68f34939875034990d4ddcc7f3ddf16efd56d54c918a9359c635",
+        "schedule_sha256": "b89004f68c8005158a4ba82af381a232825f2a0307597fbcebf798273d0a9db4"
+      }
+    },
+    {
       "id": "espn-nba-401910188",
       "date": "2026-12-26T20:30Z",
       "away": "CHA",
@@ -13372,7 +13397,7 @@
     },
     "by_model_version": {
       "6c0d5fb8196929fa50c7": {
-        "forecasts": 431,
+        "forecasts": 432,
         "early": {
           "sample": 319,
           "team_score_mae": 9.335,
