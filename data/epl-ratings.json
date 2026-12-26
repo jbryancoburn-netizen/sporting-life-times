@@ -1,6 +1,6 @@
 {
   "as_of_date": "2026-12-26",
-  "completed_matches": 165,
+  "completed_matches": 167,
   "elo_history": {
     "Arsenal": [
       {
@@ -1351,6 +1351,13 @@
         "fixture_id": "401879199",
         "match": 16,
         "opponent": "Manchester City"
+      },
+      {
+        "date": "2026-12-26",
+        "elo": 1517.55014,
+        "fixture_id": "401878733",
+        "match": 17,
+        "opponent": "Liverpool"
       }
     ],
     "Ipswich": [
@@ -1722,6 +1729,13 @@
         "fixture_id": "401879200",
         "match": 16,
         "opponent": "Tottenham"
+      },
+      {
+        "date": "2026-12-26",
+        "elo": 1539.59439,
+        "fixture_id": "401878733",
+        "match": 17,
+        "opponent": "Hull"
       }
     ],
     "Manchester City": [
@@ -1841,6 +1855,13 @@
         "fixture_id": "401879199",
         "match": 16,
         "opponent": "Hull"
+      },
+      {
+        "date": "2026-12-26",
+        "elo": 1555.40642,
+        "fixture_id": "401878732",
+        "match": 17,
+        "opponent": "Newcastle United"
       }
     ],
     "Manchester United": [
@@ -2079,6 +2100,13 @@
         "fixture_id": "401879203",
         "match": 16,
         "opponent": "Brentford"
+      },
+      {
+        "date": "2026-12-26",
+        "elo": 1508.10218,
+        "fixture_id": "401878732",
+        "match": 17,
+        "opponent": "Manchester City"
       }
     ],
     "Nott'm Forest": [
@@ -2525,11 +2553,11 @@
       "L"
     ],
     "Hull": [
-      "W",
       "D",
       "W",
       "W",
-      "L"
+      "L",
+      "D"
     ],
     "Ipswich": [
       "L",
@@ -2546,17 +2574,17 @@
       "L"
     ],
     "Liverpool": [
-      "D",
       "W",
       "L",
       "D",
-      "W"
+      "W",
+      "D"
     ],
     "Manchester City": [
-      "D",
       "W",
       "D",
       "D",
+      "W",
       "W"
     ],
     "Manchester United": [
@@ -2568,10 +2596,10 @@
     ],
     "Newcastle United": [
       "W",
-      "W",
       "L",
       "W",
-      "W"
+      "W",
+      "L"
     ],
     "Nott'm Forest": [
       "W",
@@ -2606,13 +2634,13 @@
     "Crystal Palace": 2.16321,
     "Everton": -12.11991,
     "Fulham": -9.38023,
-    "Hull": -8.15926,
+    "Hull": -1.00289,
     "Ipswich": 0.80596,
     "Leeds United": -8.55415,
-    "Liverpool": 7.59188,
-    "Manchester City": 8.15926,
+    "Liverpool": 1.00289,
+    "Manchester City": 10.84371,
     "Manchester United": -5.17524,
-    "Newcastle United": 12.35933,
+    "Newcastle United": -10.84371,
     "Nott'm Forest": 8.7229,
     "Sunderland": 12.11991,
     "Tottenham": 8.82215
@@ -2624,8 +2652,8 @@
     "fixture_policy": "only feed-confirmed future fixtures",
     "rating_origin": "neutral baseline; no independently sourced prior-season ratings",
     "season": "2026-2027",
-    "source_fixtures": 165,
-    "source_sha256": "4c3ee3fc021498fa5c7f7eb733ca7d91683fb6620ed5bae88f0fe3853665fad0"
+    "source_fixtures": 167,
+    "source_sha256": "b67576a875b8ab8030e6707a0a966d3c353a50ec301fb5b60e1005b18aed7cc8"
   },
   "ratings": {
     "Arsenal": 1580.98126,
@@ -2638,13 +2666,13 @@
     "Crystal Palace": 1444.44254,
     "Everton": 1469.14753,
     "Fulham": 1454.63201,
-    "Hull": 1518.55303,
+    "Hull": 1517.55014,
     "Ipswich": 1440.51591,
     "Leeds United": 1524.34853,
-    "Liverpool": 1538.5915,
-    "Manchester City": 1544.56271,
+    "Liverpool": 1539.59439,
+    "Manchester City": 1555.40642,
     "Manchester United": 1442.80787,
-    "Newcastle United": 1518.94588,
+    "Newcastle United": 1508.10218,
     "Nott'm Forest": 1488.32802,
     "Sunderland": 1473.59997,
     "Tottenham": 1501.88706
@@ -3969,6 +3997,22 @@
       "home": "Everton",
       "home_score": 0,
       "kickoff_utc": "2026-12-26T15:00:00+00:00"
+    },
+    {
+      "away": "Liverpool",
+      "away_score": 1,
+      "fixture_id": "401878733",
+      "home": "Hull",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-26T17:30:00+00:00"
+    },
+    {
+      "away": "Manchester City",
+      "away_score": 2,
+      "fixture_id": "401878732",
+      "home": "Newcastle United",
+      "home_score": 1,
+      "kickoff_utc": "2026-12-26T20:00:00+00:00"
     }
   ],
   "standings": [
@@ -3984,6 +4028,17 @@
       "won": 11
     },
     {
+      "club": "Manchester City",
+      "drawn": 4,
+      "ga": 22,
+      "gd": 12,
+      "gf": 34,
+      "lost": 3,
+      "played": 17,
+      "points": 34,
+      "won": 10
+    },
+    {
       "club": "Brighton",
       "drawn": 3,
       "ga": 11,
@@ -3995,25 +4050,14 @@
       "won": 10
     },
     {
-      "club": "Manchester City",
-      "drawn": 4,
-      "ga": 21,
-      "gd": 11,
-      "gf": 32,
-      "lost": 3,
-      "played": 16,
-      "points": 31,
-      "won": 9
-    },
-    {
       "club": "Liverpool",
-      "drawn": 5,
-      "ga": 16,
+      "drawn": 6,
+      "ga": 17,
       "gd": 7,
-      "gf": 23,
+      "gf": 24,
       "lost": 3,
-      "played": 16,
-      "points": 29,
+      "played": 17,
+      "points": 30,
       "won": 8
     },
     {
@@ -4050,26 +4094,26 @@
       "won": 6
     },
     {
-      "club": "Newcastle United",
-      "drawn": 4,
-      "ga": 21,
-      "gd": 4,
-      "gf": 25,
-      "lost": 5,
-      "played": 16,
+      "club": "Hull",
+      "drawn": 7,
+      "ga": 17,
+      "gd": 6,
+      "gf": 23,
+      "lost": 4,
+      "played": 17,
       "points": 25,
-      "won": 7
+      "won": 6
     },
     {
-      "club": "Hull",
-      "drawn": 6,
-      "ga": 16,
-      "gd": 6,
-      "gf": 22,
-      "lost": 4,
-      "played": 16,
-      "points": 24,
-      "won": 6
+      "club": "Newcastle United",
+      "drawn": 4,
+      "ga": 23,
+      "gd": 3,
+      "gf": 26,
+      "lost": 6,
+      "played": 17,
+      "points": 25,
+      "won": 7
     },
     {
       "club": "Chelsea",
