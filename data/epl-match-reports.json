@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 167,
+    "matches_covered": 168,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -21,6 +21,11 @@
       {
         "player": "Alysson",
         "team": "Aston Villa",
+        "count": 8
+      },
+      {
+        "player": "João Pedro",
+        "team": "Chelsea",
         "count": 8
       },
       {
@@ -91,11 +96,6 @@
       {
         "player": "Jean-Philippe Mateta",
         "team": "Crystal Palace",
-        "count": 5
-      },
-      {
-        "player": "João Pedro",
-        "team": "Chelsea",
         "count": 5
       },
       {
@@ -609,6 +609,11 @@
         "count": 1
       },
       {
+        "player": "Ephron Mason-Clark",
+        "team": "Coventry City",
+        "count": 1
+      },
+      {
         "player": "Ezri Konsa",
         "team": "Arsenal",
         "count": 1
@@ -1036,6 +1041,11 @@
         "count": 4
       },
       {
+        "player": "Cole Palmer",
+        "team": "Chelsea",
+        "count": 4
+      },
+      {
         "player": "Diego Gómez",
         "team": "Brighton & Hove Albion",
         "count": 4
@@ -1076,13 +1086,13 @@
         "count": 3
       },
       {
-        "player": "Cody Gakpo",
-        "team": "Liverpool",
+        "player": "Brandon Thomas-Asante",
+        "team": "Coventry City",
         "count": 3
       },
       {
-        "player": "Cole Palmer",
-        "team": "Chelsea",
+        "player": "Cody Gakpo",
+        "team": "Liverpool",
         "count": 3
       },
       {
@@ -1146,6 +1156,11 @@
         "count": 3
       },
       {
+        "player": "Morgan Rogers",
+        "team": "Chelsea",
+        "count": 3
+      },
+      {
         "player": "Oliver McBurnie",
         "team": "Hull City",
         "count": 3
@@ -1163,11 +1178,6 @@
       {
         "player": "Amar Dedic",
         "team": "Newcastle United",
-        "count": 2
-      },
-      {
-        "player": "Brandon Thomas-Asante",
-        "team": "Coventry City",
         "count": 2
       },
       {
@@ -1258,11 +1268,6 @@
       {
         "player": "Matheus Cunha",
         "team": "Manchester United",
-        "count": 2
-      },
-      {
-        "player": "Morgan Rogers",
-        "team": "Chelsea",
         "count": 2
       },
       {
@@ -1611,6 +1616,11 @@
         "count": 1
       },
       {
+        "player": "Malo Gusto",
+        "team": "Chelsea",
+        "count": 1
+      },
+      {
         "player": "Mamadou Sangaré",
         "team": "Brentford",
         "count": 1
@@ -1844,7 +1854,7 @@
     "own_goals_not_counted": 19,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2026-12-27T16:21:13.028514+00:00",
+  "updated_at": "2026-12-27T20:39:40.574494+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -79627,13 +79637,532 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401878733"
+    },
+    "401878736": {
+      "home": "Coventry",
+      "away": "Chelsea",
+      "home_score": 1,
+      "away_score": 3,
+      "kickoff_utc": "2026-12-27T14:00:00+00:00",
+      "teams": [
+        {
+          "team": "Coventry City",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "15",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "2",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "5",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "1",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "28.1",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "11",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "4",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "195",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "270",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.7",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "3",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "10",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "47",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "13",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "2",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "8",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "15",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.5",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "15",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "13",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "13",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Chelsea",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "11",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "3",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "0",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "1",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "4",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "71.9",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "13",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "4",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.3",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "638",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "714",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.9",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "2",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "5",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.4",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "37",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "12",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.3",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "6",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "9",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "11",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.8",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "6",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "21",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "21",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": "First Half begins.",
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "4'",
+          "text": "Delay in match (Chelsea).",
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "4'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "4'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "4'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "7'",
+          "text": "Goal! Coventry City 0, Chelsea 1. João Pedro (Chelsea) left footed shot from the centre of the box to the centre of the goal. Assisted by Malo Gusto with a cross.",
+          "type": "Goal",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "37'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "38'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "45'+2'",
+          "text": null,
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Second Half begins Coventry City 0, Chelsea 1.",
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "50'",
+          "text": "Malo Gusto (Chelsea) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "56'",
+          "text": "Goal! Coventry City 0, Chelsea 2. João Pedro (Chelsea) right footed shot from very close range to the centre of the goal. Assisted by Cole Palmer with a through ball.",
+          "type": "Goal",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "57'",
+          "text": "Substitution, Coventry City. Brandon Thomas-Asante replaces Sidiki Cherif.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "59'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "59'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "62'",
+          "text": "Goal! Coventry City 0, Chelsea 3. João Pedro (Chelsea) right footed shot from the centre of the box to the bottom left corner. Assisted by Morgan Rogers with a through ball.",
+          "type": "Goal",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "64'",
+          "text": "Delay in match because of an injury João Pedro (Chelsea).",
+          "type": "Start Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "64'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "66'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "66'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "66'",
+          "text": "Substitution, Chelsea. Danny Welbeck replaces João Pedro because of an injury.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "74'",
+          "text": "Substitution, Coventry City. Caleb Yirenkyi replaces Victor Torp.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "74'",
+          "text": "Substitution, Coventry City. Jay Dasilva replaces Aurèle Amenda.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "75'",
+          "text": "Substitution, Coventry City. Ephron Mason-Clark replaces Yann Gboho.",
+          "type": "Substitution",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "75'",
+          "text": "Substitution, Chelsea. Wesley Fofana replaces Malo Gusto.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "75'",
+          "text": "Substitution, Chelsea. Roméo Lavia replaces Moisés Caicedo.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "76'",
+          "text": "Goal! Coventry City 1, Chelsea 3. Ephron Mason-Clark (Coventry City) right footed shot from the centre of the box to the centre of the goal. Assisted by Brandon Thomas-Asante following a fast break.Goal awarded following VAR Review.",
+          "type": "Goal",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "76'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "79'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "81'",
+          "text": "Maxence Lacroix (Chelsea) is shown the yellow card.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "82'",
+          "text": "Gustavo Hamer (Coventry City) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "90'+1'",
+          "text": "Roméo Lavia (Chelsea) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+3'",
+          "text": "Substitution, Chelsea. Valentín Barco replaces Jordan Henderson.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+3'",
+          "text": "Substitution, Chelsea. Geovany Quenda replaces Cole Palmer.",
+          "type": "Substitution",
+          "team": "Chelsea"
+        },
+        {
+          "clock": "90'+7'",
+          "text": "Caleb Yirenkyi (Coventry City) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Coventry City"
+        },
+        {
+          "clock": "90'+8'",
+          "text": null,
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878736"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 167,
-    "detailed_reports": 167
+    "attempted": 1,
+    "season_finals": 168,
+    "detailed_reports": 168
   }
 }
