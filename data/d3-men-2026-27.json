@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-26T23:40:20.829Z",
+  "as_of": "2026-12-27T02:53:56.067Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -12,10 +12,10 @@
     "status": "Provisional parameters; no DIII historical calibration claimed"
   },
   "coverage": {
-    "discovered_teams": 688,
+    "discovered_teams": 689,
     "confirmed_d3_teams": 406,
-    "published_games": 2684,
-    "valid_fixtures": 2684,
+    "published_games": 2695,
+    "valid_fixtures": 2695,
     "eligible_finals": 1801,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
@@ -51,7 +51,7 @@
     "membership_certified": true,
     "note": "Games are not a complete school-by-school schedule. Only both explicitly DIII-confirmed opponents enter Elo.",
     "verified_logo_slugs": 325,
-    "unmatched_logo_slugs": 363,
+    "unmatched_logo_slugs": 364,
     "official_directory_count": 406,
     "ncaa_projected_programs": 407,
     "official_vs_projection_gap": 1,
@@ -2793,6 +2793,18 @@
       "l": 1,
       "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
+    },
+    {
+      "id": "erskine",
+      "name": "Erskine",
+      "slug": "erskine",
+      "conference": "",
+      "d3_confirmed": false,
+      "identity_source": "NCAA game scoreboard",
+      "elo": 1500,
+      "w": 0,
+      "l": 0,
+      "games_rated": 0
     },
     {
       "id": "eureka-college",
@@ -128297,6 +128309,326 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "men-6663286",
+      "date": "2027-01-04",
+      "away": "salisbury-university",
+      "home": "notre-dame-of-maryland-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "5:30 PM ET",
+      "source_url": "https://www.ncaa.com/game/6663286",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "salisbury",
+          "source_slug": "salisbury",
+          "ncaa_org_id": 622,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "notre-dame-md",
+          "source_slug": "notre-dame-md",
+          "ncaa_org_id": 8600,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "MBK Sports Complex",
+      "venue_location": "Baltimore, Md.",
+      "venue_source_urls": [
+        "https://www.notredamegators.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "men-6664064",
+      "date": "2027-01-04",
+      "away": "bates-college",
+      "home": "maine-maritime-academy",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "3:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6664064",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "bates",
+          "source_slug": "bates",
+          "ncaa_org_id": 50,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "maine-maritime",
+          "source_slug": "maine-maritime",
+          "ncaa_org_id": 378,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Margaret Chase Smith Gymnasium",
+      "venue_location": "Castine, Maine",
+      "venue_source_urls": [
+        "https://www.gobatesbobcats.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.marinersports.org/sports/mens-basketball/schedule?grid=true"
+      ]
+    },
+    {
+      "id": "men-6664741",
+      "date": "2027-01-04",
+      "away": "worcester-state-university",
+      "home": "trinity-college-connecticut",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6664741",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "worcester-st",
+          "source_slug": "worcester-st",
+          "ncaa_org_id": 809,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "trinity-ct",
+          "source_slug": "trinity-ct",
+          "ncaa_org_id": 713,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Ray Oosting Gymnasium/Stan Ogrodnik Court",
+      "venue_location": "Hartford, Conn.",
+      "venue_source_urls": [
+        "https://bantamsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "men-6668253",
+      "date": "2027-01-04",
+      "away": "rensselaer-polytechnic-institute",
+      "home": "bard-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:30 PM ET",
+      "source_url": "https://www.ncaa.com/game/6668253",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "rensselaer",
+          "source_slug": "rensselaer",
+          "ncaa_org_id": 570,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "bard",
+          "source_slug": "bard",
+          "ncaa_org_id": 962,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue_location": "Annandale-on-Hudson, NY",
+      "venue_source_urls": [
+        "https://www.rpiathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "men-6668331",
+      "date": "2027-01-04",
+      "away": "ithaca-college",
+      "home": "oswego-st",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6668331",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "ithaca",
+          "source_slug": "ithaca",
+          "ncaa_org_id": 313,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "men-6670915",
+      "date": "2027-01-04",
+      "away": "washington-col",
+      "home": "shenandoah-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6670915",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "shenandoah",
+          "source_slug": "shenandoah",
+          "ncaa_org_id": 637,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "men-6672076",
+      "date": "2027-01-04",
+      "away": "johnson-wales-charlotte",
+      "home": "erskine",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672076",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false
+    },
+    {
+      "id": "men-6674312",
+      "date": "2027-01-04",
+      "away": "brandeis-university",
+      "home": "lasell-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6674312",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "brandeis",
+          "source_slug": "brandeis",
+          "ncaa_org_id": 73,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "lasell",
+          "source_slug": "lasell",
+          "ncaa_org_id": 8486,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue_location": "Newton, MA",
+      "venue_source_urls": [
+        "https://www.brandeisjudges.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "men-6674357",
+      "date": "2027-01-04",
+      "away": "emory-university",
+      "home": "maryville-college-tennessee",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "4:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6674357",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "emory",
+          "source_slug": "emory",
+          "ncaa_org_id": 217,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "maryville-tn",
+          "source_slug": "maryville-tn",
+          "ncaa_org_id": 396,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Cooper Athletic Center",
+      "venue_location": "Maryville, Tenn.",
+      "venue_source_urls": [
+        "https://www.mcscots.com/sports/mens-basketball/schedule?grid=true"
+      ]
+    },
+    {
+      "id": "men-6675197",
+      "date": "2027-01-04",
+      "away": "new-york-university",
+      "home": "ccny",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "7:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6675197",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "new-york-u",
+          "source_slug": "new-york-u",
+          "ncaa_org_id": 479,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "men-6678131",
+      "date": "2027-01-04",
+      "away": "tufts-university",
+      "home": "salem-state-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "5:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6678131",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "tufts",
+          "source_slug": "tufts",
+          "ncaa_org_id": 717,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "salem-st",
+          "source_slug": "salem-st",
+          "ncaa_org_id": 621,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue_location": "Salem, MA",
+      "venue_source_urls": [
+        "https://www.gotuftsjumbos.com/sports/mbball/schedule?grid=true"
+      ]
     }
   ]
 }
