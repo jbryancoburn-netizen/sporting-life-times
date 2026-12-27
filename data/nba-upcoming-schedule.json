@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T04:08:55.130470+00:00",
+  "updated_at": "2026-12-27T11:06:21.668174+00:00",
   "source": "ESPN NBA dated scoreboards",
   "dates_checked": [
-    "20261224",
     "20261225",
     "20261226",
-    "20261227"
+    "20261227",
+    "20261228"
   ],
   "refresh_mode": "fast",
   "games": [
@@ -276,20 +276,20 @@
     {
       "id": "espn-nba-401910194",
       "date": "2026-12-27T03:30Z",
-      "state": "in",
-      "status": "In Progress",
+      "state": "post",
+      "status": "Final",
       "teams": [
         {
           "name": "Memphis Grizzlies",
           "code": "MEM",
           "home_away": "away",
-          "score": 32
+          "score": 122
         },
         {
           "name": "LA Clippers",
           "code": "LAC",
           "home_away": "home",
-          "score": 19
+          "score": 100
         }
       ],
       "url": "https://www.espn.com/nba/game/_/gameId/401910194",
@@ -557,6 +557,94 @@
         }
       ],
       "url": "https://www.espn.com/nba/game/_/gameId/401910206",
+      "source": "ESPN NBA scoreboard"
+    },
+    {
+      "id": "espn-nba-401910207",
+      "date": "2026-12-29T00:30Z",
+      "state": "pre",
+      "status": "Scheduled",
+      "teams": [
+        {
+          "name": "New Orleans Pelicans",
+          "code": "NOP",
+          "home_away": "away",
+          "score": 0
+        },
+        {
+          "name": "Toronto Raptors",
+          "code": "TOR",
+          "home_away": "home",
+          "score": 0
+        }
+      ],
+      "url": "https://www.espn.com/nba/game/_/gameId/401910207",
+      "source": "ESPN NBA scoreboard"
+    },
+    {
+      "id": "espn-nba-401910208",
+      "date": "2026-12-29T01:00Z",
+      "state": "pre",
+      "status": "Scheduled",
+      "teams": [
+        {
+          "name": "Cleveland Cavaliers",
+          "code": "CLE",
+          "home_away": "away",
+          "score": 0
+        },
+        {
+          "name": "Boston Celtics",
+          "code": "BOS",
+          "home_away": "home",
+          "score": 0
+        }
+      ],
+      "url": "https://www.espn.com/nba/game/_/gameId/401910208",
+      "source": "ESPN NBA scoreboard"
+    },
+    {
+      "id": "espn-nba-401910209",
+      "date": "2026-12-29T02:00Z",
+      "state": "pre",
+      "status": "Scheduled",
+      "teams": [
+        {
+          "name": "Golden State Warriors",
+          "code": "GSW",
+          "home_away": "away",
+          "score": 0
+        },
+        {
+          "name": "Phoenix Suns",
+          "code": "PHX",
+          "home_away": "home",
+          "score": 0
+        }
+      ],
+      "url": "https://www.espn.com/nba/game/_/gameId/401910209",
+      "source": "ESPN NBA scoreboard"
+    },
+    {
+      "id": "espn-nba-401910210",
+      "date": "2026-12-29T03:30Z",
+      "state": "pre",
+      "status": "Scheduled",
+      "teams": [
+        {
+          "name": "Minnesota Timberwolves",
+          "code": "MIN",
+          "home_away": "away",
+          "score": 0
+        },
+        {
+          "name": "Denver Nuggets",
+          "code": "DEN",
+          "home_away": "home",
+          "score": 0
+        }
+      ],
+      "url": "https://www.espn.com/nba/game/_/gameId/401910210",
       "source": "ESPN NBA scoreboard"
     }
   ]
