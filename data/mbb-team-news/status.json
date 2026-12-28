@@ -1,9 +1,22 @@
 {
-  "attempted_at": "2026-12-28T00:57:24.390809+00:00",
+  "attempted_at": "2026-12-28T11:13:30.640304+00:00",
   "teams": 365,
-  "updated": 362,
+  "updated": 358,
   "big_ten_schools_with_reporting": 18,
   "big_ten_articles": 120,
-  "no_new_headlines": 3,
-  "errors": []
+  "no_new_headlines": 4,
+  "errors": [
+    {
+      "espn_id": "44",
+      "error": "error:HTTP Error 429: Too Many Requests"
+    },
+    {
+      "espn_id": "239",
+      "error": "error:HTTP Error 429: Too Many Requests"
+    },
+    {
+      "espn_id": "2099",
+      "error": "error:HTTP Error 429: Too Many Requests"
+    }
+  ]
 }
