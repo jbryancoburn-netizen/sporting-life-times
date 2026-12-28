@@ -76,6 +76,7 @@
   women: {
    '236': ["WFLI 96.1 FM / 100.3 FM / 1070 AM","https://gomocs.com/coverage"],
    '164': ["Fox Sports New Jersey 93.5 FM / 1450 AM · WRSU 88.7 FM (select games)","https://scarletknights.com/sports/2017/6/23/radio-listings"],
+   '2459': ['Huskie Sports Radio Network · 94-9 WDKB 94.9 FM', 'https://niuhuskies.com/sports/2016/6/28/niu-radio-network.aspx'],
    '2066': ["KISS 104.1 FM","https://binghamtonbearcats.com/sports/womens-basketball/schedule"],
    '2272': ['HPU SportsLink · Mixlr home-game audio', 'https://highpointpanthers.com/sports/2009/8/24/MBB_0824092137.aspx?tab=liveaudio-mbb'],
    '153': ['Tar Heel Sports Network · free game audio', 'https://goheels.com/news/2023/11/14/general-carolina-athletics-launches-redesigned-goheels-com'],
