@@ -30,6 +30,7 @@
    '164': ["Rutgers radio listings","https://scarletknights.com/sports/2017/6/23/radio-listings"],
    '57': ["Gators Sports Network · official broadcast calendar","https://floridagators.com/coverage"],
    '41': ["UConn Sports Network","https://uconnhuskies.com/sports/mens-basketball/schedule/"],
+   '2459': ['Huskie Sports Radio Network · 94-9 WDKB 94.9 FM', 'https://niuhuskies.com/sports/2016/6/28/niu-radio-network.aspx'],
    '158': ["Huskers Radio Network · KLIN 1400 AM / 99.3 FM · KRVN 880 AM","https://huskers.com/listen"],
    '2057': ["Belmont Bruins Radio · iHeartRadio","https://belmontbruins.com/news/2026/11/22/mens-basketball-heads-to-orlando-for-espn-events-invitational.aspx"],
    '2737': ["94.3 FM · WGNC 1450 AM","https://winthropeagles.com/news/2026/11/20/mens-basketball-in-action-at-wofford-saturday-evening.aspx"],
@@ -119,7 +120,7 @@
  const load = path => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
  let verifiedRequest;
  function verifiedRadio() {
-  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=di-audio-20261210').then(data=>{
+  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=di-audio-20261228').then(data=>{
    const index=new Map();
    if(data?.season!=='2026-27'||!Array.isArray(data.entries))return index;
    for(const e of data.entries){
