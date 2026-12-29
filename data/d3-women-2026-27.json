@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-29T03:34:22.606Z",
+  "as_of": "2026-12-29T07:42:57.067Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,8 +14,8 @@
   "coverage": {
     "discovered_teams": 647,
     "confirmed_d3_teams": 415,
-    "published_games": 2818,
-    "valid_fixtures": 2818,
+    "published_games": 2819,
+    "valid_fixtures": 2819,
     "eligible_finals": 1834,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
@@ -120885,6 +120885,47 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "women-6679898",
+      "date": "2026-12-29",
+      "away": "salve-regina-university",
+      "home": "rensselaer-polytechnic-institute",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "6:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679898",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": true,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "salve-regina",
+          "source_slug": "salve-regina",
+          "ncaa_org_id": 623,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "rensselaer",
+          "source_slug": "rensselaer",
+          "ncaa_org_id": 570,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "original_scoreboard_neutral": false,
+      "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
+      "site_source_urls": [
+        "https://www.rpiathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.salveathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Harrington Auditorium",
+      "venue_location": "Worcester, MA",
+      "venue_source_urls": [
+        "https://www.rpiathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.salveathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6645771",
