@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-29T19:13:43+00:00",
+  "updated_at_utc": "2026-12-29T22:42:37+00:00",
   "archived_predictions": 1717,
-  "pending_finals": 158,
+  "pending_finals": 154,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1525,
-    "correct_winners": 1110,
-    "winner_accuracy": 0.72787,
-    "margin_mae": 11.6072,
-    "brier": 0.179954
+    "games": 1529,
+    "correct_winners": 1112,
+    "winner_accuracy": 0.72727,
+    "margin_mae": 11.6285,
+    "brier": 0.180263
   },
   "by_date": {
     "2026-11-06": {
@@ -344,11 +344,11 @@
       "brier": 0.0131
     },
     "2026-12-29": {
-      "games": 1,
-      "correct_winners": 1,
-      "winner_accuracy": 1.0,
-      "margin_mae": 3.0,
-      "brier": 0.052475
+      "games": 5,
+      "correct_winners": 3,
+      "winner_accuracy": 0.6,
+      "margin_mae": 16.4,
+      "brier": 0.249115
     }
   },
   "coverage_by_date": {
@@ -677,8 +677,8 @@
       "coverage": 1.0
     },
     "2026-12-29": {
-      "verified_finals": 1,
-      "scored": 1,
+      "verified_finals": 5,
+      "scored": 5,
       "missing": 0,
       "coverage": 1.0
     }
@@ -28132,6 +28132,78 @@
       "ratings_as_of": "2026-12-28",
       "venue_verification": "verified_home",
       "venue_arena": "Littlejohn Coliseum",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-29",
+      "id": "espn:401919046",
+      "home_id": "ncaa:609807",
+      "away_id": "ncaa:609750",
+      "predicted_home_margin": 18.5,
+      "actual_home_margin": 35,
+      "absolute_margin_error": 16.5,
+      "predicted_home_win_probability": 0.869784,
+      "winner_correct": true,
+      "brier": 0.01695621,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T03:33:14.864689+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Gallagher-Iba Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-29",
+      "id": "espn:401919855",
+      "home_id": "ncaa:609711",
+      "away_id": "ncaa:609535",
+      "predicted_home_margin": 8.5,
+      "actual_home_margin": -8,
+      "absolute_margin_error": 16.5,
+      "predicted_home_win_probability": 0.706872,
+      "winner_correct": false,
+      "brier": 0.49966802,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T03:33:14.864689+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Leede Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-29",
+      "id": "espn:401920361",
+      "home_id": "ncaa:609640",
+      "away_id": "ncaa:609746",
+      "predicted_home_margin": 15.0,
+      "actual_home_margin": -24,
+      "absolute_margin_error": 39.0,
+      "predicted_home_win_probability": 0.821228,
+      "winner_correct": false,
+      "brier": 0.67441543,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T03:33:14.864689+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Chace Athletic Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-29",
+      "id": "espn:401925102",
+      "home_id": "ncaa:609752",
+      "away_id": "ncaa:609609",
+      "predicted_home_margin": 30.0,
+      "actual_home_margin": 37,
+      "absolute_margin_error": 7.0,
+      "predicted_home_win_probability": 0.954611,
+      "winner_correct": true,
+      "brier": 0.00206016,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T03:33:14.864689+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Fertitta Center",
       "home_court_elo_applied": 100
     }
   ]
