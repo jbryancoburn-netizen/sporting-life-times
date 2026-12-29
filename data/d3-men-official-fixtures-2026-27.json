@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "men",
   "season": "2026-27",
-  "generated_utc": "2026-12-29T02:59:48.790508+00:00",
+  "generated_utc": "2026-12-29T16:34:36.391370+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 406,
@@ -2066,10 +2066,10 @@
       "owner_org_id": 265,
       "source_url": "https://athletics.gcc.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 25,
-      "verified_member_opponents": 20,
+      "verified_member_opponents": 21,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 2,
-        "conditional_or_ambiguous_opponent": 3
+        "conditional_or_ambiguous_opponent": 3,
+        "identity_not_d3_matched_but_posted": 1
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -3035,7 +3035,7 @@
       "verified_member_opponents": 18,
       "excluded_rows": {},
       "approved_at": "2024-10-08",
-      "university_source_failure": "No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/heading | No 2026\u201327 season in the actual page title/headi",
+      "university_source_failure": "HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not Allowed | HTTP Error 405: Not ",
       "university_source_status": "failed"
     },
     {
@@ -3341,7 +3341,7 @@
         "identity_or_conditional_opponent_unresolved": 4,
         "both_teams_verified_site_unknown": 11
       },
-      "site_rows_correlated_by_exact_presto_uid": 0,
+      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
       "candidate_urls_tried": 1
     },
     {
@@ -3660,7 +3660,7 @@
         "identity_or_conditional_opponent_unresolved": 6,
         "both_teams_verified_site_unknown": 10
       },
-      "site_rows_correlated_by_exact_presto_uid": 0,
+      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
       "candidate_urls_tried": 1
     },
     {
@@ -8059,6 +8059,18 @@
       ]
     },
     {
+      "date": "2026-12-28",
+      "members": [
+        266,
+        793
+      ],
+      "problem": "home/away or neutral-site source disagreement",
+      "source_urls": [
+        "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
       "date": "2026-12-29",
       "members": [
         132,
@@ -8095,8 +8107,8 @@
       ]
     }
   ],
-  "fixture_count": 4558,
-  "reciprocal_fixtures": 2732,
+  "fixture_count": 4557,
+  "reciprocal_fixtures": 2733,
   "unresolved_opponent_fixture_count": 1669,
   "unresolved_opponent_fixtures": [
     {
@@ -19436,7 +19448,7 @@
       "schedule_only": true,
       "source_kind": "official_school",
       "source_url": "https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "tipoff_as_posted": "2 PM",
+      "tipoff_as_posted": "12 PM",
       "venue_location": "Salem, Va. / Cregger Center"
     },
     {
@@ -79369,36 +79381,8 @@
       "venue_location": "Center Valley, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "L, 79-61",
       "neutral_home_designation_unconfirmed": true
-    },
-    {
-      "id": "d3-men-2026-12-28-266-793",
-      "date": "2026-12-28",
-      "away_org_id": 793,
-      "home_org_id": 266,
-      "status": "scheduled",
-      "neutral": true,
-      "venue": "Oshkosh Arena",
-      "venue_location": "Oshkosh, WI",
-      "tipoff_as_posted": "6:00 PM ET",
-      "source_url": "https://blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "source_kind": "official_school",
-      "source_verification": "reviewed_exact_site",
-      "official_schedule_sources": [
-        "https://blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://uwoshkoshtitans.com/news/2026/10/29/titans-selected-fourth-in-wiac-mens-basketball-preseason-poll.aspx"
-      ],
-      "verified_by_org_ids": [],
-      "network_as_posted": "",
-      "radio_as_posted": "",
-      "tournament": "",
-      "neutral_home_designation_unconfirmed": true,
-      "reviewed_site_game_id": "men-6668093",
-      "reviewed_site_sources": [
-        "https://blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
-        "https://uwoshkoshtitans.com/news/2026/10/29/titans-selected-fourth-in-wiac-mens-basketball-preseason-poll.aspx"
-      ]
     },
     {
       "id": "d3-men-2026-12-28-271-750",
@@ -79473,7 +79457,7 @@
       "venue_location": "Irving, TX",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 74-58",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -79881,21 +79865,23 @@
       "home_org_id": 265,
       "neutral": true,
       "status": "scheduled",
-      "source_url": "https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+      "source_url": "https://athletics.gcc.edu/sports/mens-basketball/schedule/2026-27?grid=true",
       "official_schedule_sources": [
+        "https://athletics.gcc.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "verified_by_org_ids": [
-        79
+        79,
+        265
       ],
       "source_kind": "official_school",
-      "source_verification": "single_official_school",
-      "tipoff_as_posted": "4:00 pm",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4:00 PM",
       "venue": "",
-      "venue_location": "DeSales University (Center Valley, PA)",
+      "venue_location": "Center Valley, Pa.",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "Desales University Tournament",
+      "tournament": "",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -148176,5 +148162,5 @@
       "neutral_home_designation_unconfirmed": false
     }
   ],
-  "reviewed_sites_version": "259d66d71a0be8f5"
+  "reviewed_sites_version": "2efa7140cf3fa134"
 }
