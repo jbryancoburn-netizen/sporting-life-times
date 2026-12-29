@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-29T00:38:19.510Z",
+  "as_of": "2026-12-29T01:57:43.370Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 2851,
     "valid_fixtures": 2851,
-    "eligible_finals": 1807,
+    "eligible_finals": 1808,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 702,
+    "duplicate_scorecards_collapsed": 704,
     "competing_same_day_results": 1,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -33,7 +33,7 @@
       },
       {
         "date": "2026-12-24",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
+        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: The operation was aborted due to timeout"
       },
       {
         "date": "2026-12-25",
@@ -3354,10 +3354,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1581.5,
-      "w": 9,
+      "elo": 1589.3,
+      "w": 10,
       "l": 1,
-      "games_rated": 10,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10089,10 +10089,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1517.8,
+      "elo": 1510,
       "w": 5,
-      "l": 4,
-      "games_rated": 9,
+      "l": 5,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -118774,9 +118774,9 @@
       "date": "2026-12-28",
       "away": "notre-dame-of-maryland-university",
       "home": "james-madison",
-      "status": "live",
-      "away_score": 14,
-      "home_score": 55,
+      "status": "final",
+      "away_score": 47,
+      "home_score": 111,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6649760",
       "source_provider": "NCAA GraphQL",
@@ -118797,9 +118797,9 @@
       "date": "2026-12-28",
       "away": "pfeiffer-university",
       "home": "high-point",
-      "status": "live",
-      "away_score": 29,
-      "home_score": 47,
+      "status": "final",
+      "away_score": 58,
+      "home_score": 121,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6650835",
       "source_provider": "NCAA GraphQL",
@@ -118843,9 +118843,9 @@
       "date": "2026-12-28",
       "away": "johns-hopkins-university",
       "home": "towson",
-      "status": "live",
-      "away_score": 61,
-      "home_score": 63,
+      "status": "final",
+      "away_score": 68,
+      "home_score": 72,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6652681",
       "source_provider": "NCAA GraphQL",
@@ -118905,8 +118905,8 @@
       "away": "east-texas-baptist-university",
       "home": "simpson-college",
       "status": "live",
-      "away_score": 33,
-      "home_score": 26,
+      "away_score": 73,
+      "home_score": 77,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664441",
       "source_provider": "NCAA GraphQL",
@@ -118975,8 +118975,8 @@
       "away": "randolph-macon-college",
       "home": "babson-college",
       "status": "live",
-      "away_score": 6,
-      "home_score": 7,
+      "away_score": 54,
+      "home_score": 46,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6664550",
       "source_provider": "NCAA GraphQL",
@@ -119011,8 +119011,8 @@
       "away": "ramapo-college",
       "home": "emmanuel-ma",
       "status": "live",
-      "away_score": 25,
-      "home_score": 25,
+      "away_score": 66,
+      "home_score": 63,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664592",
       "source_provider": "NCAA GraphQL",
@@ -119071,7 +119071,35 @@
       "venue_method": "explicit facility in official game location",
       "pregame_elo_home": 1552.2,
       "pregame_elo_away": 1516,
-      "pred_home_pct": 55.2
+      "pred_home_pct": 55.2,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-28-139-633",
+          "date": "2026-12-28",
+          "away": "christopher-newport-university",
+          "home": "university-of-scranton",
+          "away_score": 75,
+          "home_score": 56,
+          "neutral": true,
+          "source_url": "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://cnusports.com/sports/mens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6664596",
+        "men-official-2026-12-28-139-633"
+      ],
+      "result_source_urls": [
+        "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6664596"
+      ],
+      "official_result_sources": [
+        "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://cnusports.com/sports/mens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "men-6665181",
@@ -119215,9 +119243,9 @@
       "date": "2026-12-28",
       "away": "university-of-wisconsin-eau-claire",
       "home": "gustavus-adolphus-college",
-      "status": "live",
-      "away_score": 50,
-      "home_score": 64,
+      "status": "final",
+      "away_score": 65,
+      "home_score": 77,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6668093",
       "source_provider": "NCAA GraphQL",
@@ -119244,7 +119272,10 @@
         "home_org_id": 266,
         "neutral": true,
         "source_url": "https://blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      }
+      },
+      "pregame_elo_home": 1581.5,
+      "pregame_elo_away": 1517.8,
+      "pred_home_pct": 67.7
     },
     {
       "id": "men-6668772",
@@ -119252,8 +119283,8 @@
       "away": "mary-baldwin-university",
       "home": "guilford-college",
       "status": "live",
-      "away_score": 24,
-      "home_score": 27,
+      "away_score": 51,
+      "home_score": 74,
       "start_time": "7:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6668772",
       "source_provider": "NCAA GraphQL",
@@ -119287,8 +119318,8 @@
       "away": "university-of-wisconsin-la-crosse",
       "home": "california-lutheran-university",
       "status": "live",
-      "away_score": 23,
-      "home_score": 32,
+      "away_score": 71,
+      "home_score": 69,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669235",
       "source_provider": "NCAA GraphQL",
@@ -119352,16 +119383,44 @@
       },
       "pregame_elo_home": 1472,
       "pregame_elo_away": 1500.3,
-      "pred_home_pct": 55.3
+      "pred_home_pct": 55.3,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-28-79-20",
+          "date": "2026-12-28",
+          "away": "brooklyn-college",
+          "home": "desales-university",
+          "away_score": 64,
+          "home_score": 72,
+          "neutral": false,
+          "source_url": "https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6671096",
+        "men-official-2026-12-28-79-20"
+      ],
+      "result_source_urls": [
+        "https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6671096"
+      ],
+      "official_result_sources": [
+        "https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "men-6672018",
       "date": "2026-12-28",
       "away": "franklin-college",
       "home": "university-of-wisconsin-oshkosh",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 21,
+      "home_score": 18,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6672018",
       "source_provider": "NCAA GraphQL",
@@ -119394,8 +119453,8 @@
       "away": "gettysburg-college",
       "home": "grove-city-college",
       "status": "live",
-      "away_score": 21,
-      "home_score": 10,
+      "away_score": 78,
+      "home_score": 56,
       "start_time": "7:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6673090",
       "source_provider": "NCAA GraphQL",
@@ -119456,9 +119515,9 @@
       "date": "2026-12-28",
       "away": "luther-college",
       "home": "university-of-dallas",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 7,
+      "home_score": 8,
       "start_time": "8:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674174",
       "source_provider": "NCAA GraphQL",
