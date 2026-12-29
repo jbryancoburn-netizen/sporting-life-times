@@ -55,7 +55,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Brevard College (30094) | verified_university | [Exact verified URL](https://www.bctornados.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Bridgewater College (Virginia) (75) | verified_university | [Exact verified URL](https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Bridgewater State University (76) | verified_university | [Exact verified URL](https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical) | 11 |
-| Brooklyn College (79) | verified_university | [Exact verified URL](https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
+| Brooklyn College (79) | verified_university | [Exact verified URL](https://brooklyncollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Buena Vista University (84) | verified_university | [Exact verified URL](https://www.bvuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Buffalo State, State University of New York (85) | verified_university | [Exact verified URL](https://www.buffalostateathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 12 |
 | Cairn University (1305) | verified_university | [Exact verified URL](https://www.cairnhighlanders.com/sports/mens-basketball/schedule?grid=true) | 16 |
@@ -94,7 +94,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Crown College (Minnesota) (30035) | verified_university | [Exact verified URL](https://athletics.crown.edu/sports/mens-basketball/schedule?grid=true) | 15 |
 | Curry College (170) | verified_conference | [Exact verified URL](https://cnesports.org/schedule.aspx?schedule=4114) | 21 |
 | DePauw University (177) | verified_university | [Exact verified URL](https://depauwtigers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
-| DeSales University (20) | verified_university | [Exact verified URL](https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
+| DeSales University (20) | verified_university | [Exact verified URL](https://athletics.desales.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 16 |
 | Dean College (30219) | verified_university | [Exact verified URL](https://www.deanbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Delaware Valley University (179) | verified_university | [Exact verified URL](https://athletics.delval.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Denison University (182) | verified_university | [Exact verified URL](https://www.denisonbigred.com/sports/mbball/schedule?grid=true) | 25 |
@@ -126,7 +126,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Gallaudet University (245) | verified_university | [Exact verified URL](https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Geneva College (30084) | verified_university | [Exact verified URL](https://athletics.geneva.edu/sports/mens-basketball/schedule?grid=true) | 20 |
 | George Fox University (1094) | verified_university | [Exact verified URL](https://athletics.georgefox.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
-| Gettysburg College (258) | verified_university | [Exact verified URL](https://www.gettysburgsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
+| Gettysburg College (258) | verified_university | [Exact verified URL](https://www.gettysburgsports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Gordon College (1099) | verified_university | [Exact verified URL](https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true) | 17 |
 | Goucher College (1467) | verified_conference | [Exact verified URL](https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf) | 18 |
 | Greensboro College (263) | verified_university | [Exact verified URL](https://www.greensborocollegesports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
@@ -140,7 +140,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Hamline University (268) | verified_university | [Exact verified URL](https://www.hamlineathletics.com/sports/mens-basketball/schedule?grid=true) | 14 |
 | Hampden-Sydney College (269) | verified_university | [Exact verified URL](https://www.hscathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | Hanover College (1115) | verified_university | [Exact verified URL](https://athletics.hanover.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
-| Hardin-Simmons University (271) | verified_university | [Exact verified URL](https://hsuathletics.com/sports/mens-basketball/schedule?grid=true) | 18 |
+| Hardin-Simmons University (271) | verified_university | [Exact verified URL](https://hsuathletics.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | Hartwick College (273) | verified_university | [Exact verified URL](https://www.hartwickhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 17 |
 | Haverford College (276) | verified_university | [Exact verified URL](https://www.haverfordathletics.com/sports/mbball/schedule?grid=true) | 21 |
 | Heidelberg University (278) | verified_university | [Exact verified URL](https://bergathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
@@ -514,7 +514,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Covenant College (30111) | verified_university | [Exact verified URL](https://athletics.covenant.edu/sports/womens-basketball/schedule?grid=true) | 16 |
 | Crown College (Minnesota) (30035) | verified_university | [Exact verified URL](https://athletics.crown.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Curry College (170) | verified_conference | [Exact verified URL](https://cnesports.org/schedule.aspx?schedule=4125) | 20 |
-| DePauw University (177) | verified_university | [Exact verified URL](https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
+| DePauw University (177) | verified_university | [Exact verified URL](https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true) | 24 |
 | DeSales University (20) | verified_university | [Exact verified URL](https://athletics.desales.edu/sports/womens-basketball/schedule?grid=true) | 18 |
 | Dean College (30219) | verified_university | [Exact verified URL](https://www.deanbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
 | Delaware Valley University (179) | verified_university | [Exact verified URL](https://athletics.delval.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |
@@ -633,7 +633,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Messiah University (411) | verified_university | [Exact verified URL](https://www.gomessiah.com/sports/womens-basketball/schedule/2026-27?grid=true) | 21 |
 | Methodist University (412) | verified_university | [Exact verified URL](https://www.mumonarchs.com/sports/womens-basketball/schedule?grid=true) | 23 |
 | Middlebury College (420) | verified_university | [Exact verified URL](https://athletics.middlebury.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 20 |
-| Millikin University (424) | verified_university | [Exact verified URL](https://athletics.millikin.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
+| Millikin University (424) | verified_university | [Exact verified URL](https://athletics.millikin.edu/sports/womens-basketball/schedule/2026-27?grid=true) | 16 |
 | Millsaps College (426) | verified_university | [Exact verified URL](https://www.gomajors.com/sports/womens-basketball/schedule?grid=true) | 15 |
 | Milwaukee School of Engineering (20220) | verified_university | [Exact verified URL](https://go-raiders.com/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Misericordia University (16142) | verified_university | [Exact verified URL](https://athletics.misericordia.edu/sports/womens-basketball/schedule/2026-2027?grid=true) | 17 |
@@ -645,7 +645,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Mount Aloysius College (30036) | verified_university | [Exact verified URL](https://www.mountieathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 23 |
 | Mount Holyoke College (449) | verified_conference | [Exact verified URL](https://newmacsports.com/schedule.aspx?schedule=3965) | 21 |
 | Mount Saint Mary College (New York) (1468) | verified_university | [Exact verified URL](https://www.msmcknights.com/sports/womens-basketball/schedule?grid=true) | 12 |
-| Mount St. Joseph University (8567) | verified_university | [Exact verified URL](https://www.msjlions.com/sports/womens-basketball/schedule?grid=true) | 19 |
+| Mount St. Joseph University (8567) | verified_university | [Exact verified URL](https://www.msjlions.com/sports/womens-basketball/schedule?grid=true) | 20 |
 | Muhlenberg College (453) | verified_university | [Exact verified URL](https://www.muhlenbergsports.com/sports/womens-basketball/schedule/2026-27?grid=true) | 22 |
 | Muskingum University (455) | verified_conference | [Exact verified URL](https://oac.org/schedule.aspx?schedule=2390) | 22 |
 | Nazareth University (461) | verified_university | [Exact verified URL](https://www.nazathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |

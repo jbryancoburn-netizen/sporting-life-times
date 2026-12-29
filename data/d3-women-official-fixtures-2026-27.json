@@ -3,7 +3,7 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-28T19:05:19.514775+00:00",
+  "generated_utc": "2026-12-29T03:00:51.903470+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
@@ -1499,11 +1499,10 @@
     {
       "owner_org_id": 177,
       "source_url": "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-      "readable_rows": 26,
-      "verified_member_opponents": 23,
+      "readable_rows": 27,
+      "verified_member_opponents": 24,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 2,
-        "conditional_or_ambiguous_opponent": 1
+        "identity_not_d3_matched_but_posted": 3
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -2987,10 +2986,10 @@
       "owner_org_id": 424,
       "source_url": "https://athletics.millikin.edu/sports/womens-basketball/schedule/2026-27?grid=true",
       "readable_rows": 25,
-      "verified_member_opponents": 15,
+      "verified_member_opponents": 16,
       "excluded_rows": {
         "identity_not_d3_matched_but_posted": 5,
-        "conditional_or_ambiguous_opponent": 5
+        "conditional_or_ambiguous_opponent": 4
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -6756,10 +6755,9 @@
       "owner_org_id": 8567,
       "source_url": "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true",
       "readable_rows": 25,
-      "verified_member_opponents": 19,
+      "verified_member_opponents": 20,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 5,
-        "conditional_or_ambiguous_opponent": 1
+        "identity_not_d3_matched_but_posted": 5
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -6846,8 +6844,8 @@
       "readable_rows": 29,
       "verified_member_opponents": 16,
       "excluded_rows": {
-        "identity_not_d3_matched_but_posted": 9,
-        "conditional_or_ambiguous_opponent": 4
+        "identity_not_d3_matched_but_posted": 10,
+        "conditional_or_ambiguous_opponent": 3
       },
       "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
@@ -8275,9 +8273,9 @@
       ]
     }
   ],
-  "fixture_count": 4664,
-  "reciprocal_fixtures": 2800,
-  "unresolved_opponent_fixture_count": 1574,
+  "fixture_count": 4666,
+  "reciprocal_fixtures": 2801,
+  "unresolved_opponent_fixture_count": 1576,
   "unresolved_opponent_fixtures": [
     {
       "id": "d3-women-2026-11-06-73-other-3415eb321a6f",
@@ -18600,6 +18598,21 @@
       "venue_location": "Erie, PA"
     },
     {
+      "id": "d3-women-2026-12-29-177-other-b61837652f3e",
+      "date": "2026-12-29",
+      "source_owner_org_id": 177,
+      "external_opponent_label": "Mount St Joseph vs. Wisconsin Lutheran",
+      "placement": "neutral",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "2 p.m.",
+      "venue_location": "Greencastle, Ind. / Neal Fieldhouse"
+    },
+    {
       "id": "d3-women-2026-12-29-282-other-cb392035abe5",
       "date": "2026-12-29",
       "source_owner_org_id": 282,
@@ -18838,6 +18851,21 @@
       "source_url": "https://www.notredamegators.com/sports/womens-basketball/schedule?grid=true",
       "tipoff_as_posted": "2 p.m.",
       "venue_location": "Dover, Del."
+    },
+    {
+      "id": "d3-women-2026-12-29-8911-other-1287a490c79d",
+      "date": "2026-12-29",
+      "source_owner_org_id": 8911,
+      "external_opponent_label": "Mt. St. Joseph",
+      "placement": "neutral",
+      "status": "scheduled",
+      "elo_eligible": false,
+      "opponent_d3_identity_unverified": true,
+      "schedule_only": true,
+      "source_kind": "official_school",
+      "source_url": "https://www.wlcsports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "tipoff_as_posted": "1:00 PM CT",
+      "venue_location": "Greencastle, Ind. / Neal Fieldhouse"
     },
     {
       "id": "d3-women-2026-12-29-11324-other-d566bef757b4",
@@ -78699,10 +78727,10 @@
       "source_verification": "single_official_school",
       "tipoff_as_posted": "3:30 p.m.",
       "venue": "",
-      "venue_location": "Daytona, FL",
+      "venue_location": "Daytona Beach, FL",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "Daytona Tournament",
+      "tournament": "Florida Sunshine Shootout at Daytona Beach",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -79105,6 +79133,32 @@
       "network_as_posted": "",
       "radio_as_posted": "",
       "tournament": "WPI Holiday Classic",
+      "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-women-2026-12-29-177-424",
+      "date": "2026-12-29",
+      "away_org_id": 424,
+      "home_org_id": 177,
+      "neutral": false,
+      "status": "scheduled",
+      "source_url": "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_schedule_sources": [
+        "https://athletics.millikin.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "verified_by_org_ids": [
+        177,
+        424
+      ],
+      "source_kind": "official_school",
+      "source_verification": "reciprocal",
+      "tipoff_as_posted": "4 p.m.",
+      "venue": "Neal Fieldhouse",
+      "venue_location": "Greencastle, Ind.",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "2026 Amy Hasbrook Memorial Tournament",
       "neutral_home_designation_unconfirmed": false
     },
     {
@@ -79679,10 +79733,10 @@
       "source_verification": "single_official_school",
       "tipoff_as_posted": "8 p.m.",
       "venue": "",
-      "venue_location": "Daytona, FL",
+      "venue_location": "Daytona Beach, FL",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "Daytona Tournament",
+      "tournament": "Florida Sunshine Shootout at Daytona Beach",
       "neutral_home_designation_unconfirmed": true
     },
     {
@@ -80038,6 +80092,30 @@
       "radio_as_posted": "",
       "tournament": "",
       "neutral_home_designation_unconfirmed": false
+    },
+    {
+      "id": "d3-women-2026-12-29-8567-8911",
+      "date": "2026-12-29",
+      "away_org_id": 8567,
+      "home_org_id": 8911,
+      "neutral": true,
+      "status": "scheduled",
+      "source_url": "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true",
+      "official_schedule_sources": [
+        "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "verified_by_org_ids": [
+        8567
+      ],
+      "source_kind": "official_school",
+      "source_verification": "single_official_school",
+      "tipoff_as_posted": "2:00 PM",
+      "venue": "",
+      "venue_location": "DePauw University",
+      "network_as_posted": "",
+      "radio_as_posted": "",
+      "tournament": "",
+      "neutral_home_designation_unconfirmed": true
     },
     {
       "id": "d3-women-2026-12-29-16142-30165",
@@ -80513,7 +80591,7 @@
       ],
       "source_kind": "official_school",
       "source_verification": "single_official_school",
-      "tipoff_as_posted": "1:00 PM",
+      "tipoff_as_posted": "3:00 PM",
       "venue": "",
       "venue_location": "New York City, NY",
       "network_as_posted": "",
