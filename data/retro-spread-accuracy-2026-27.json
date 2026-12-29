@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-29T12:19:19+00:00",
+  "updated_at_utc": "2026-12-29T19:13:43+00:00",
   "archived_predictions": 1717,
-  "pending_finals": 159,
+  "pending_finals": 158,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1524,
-    "correct_winners": 1109,
-    "winner_accuracy": 0.72769,
-    "margin_mae": 11.6129,
-    "brier": 0.180037
+    "games": 1525,
+    "correct_winners": 1110,
+    "winner_accuracy": 0.72787,
+    "margin_mae": 11.6072,
+    "brier": 0.179954
   },
   "by_date": {
     "2026-11-06": {
@@ -342,6 +342,13 @@
       "winner_accuracy": 1.0,
       "margin_mae": 14.0455,
       "brier": 0.0131
+    },
+    "2026-12-29": {
+      "games": 1,
+      "correct_winners": 1,
+      "winner_accuracy": 1.0,
+      "margin_mae": 3.0,
+      "brier": 0.052475
     }
   },
   "coverage_by_date": {
@@ -666,6 +673,12 @@
     "2026-12-28": {
       "verified_finals": 11,
       "scored": 11,
+      "missing": 0,
+      "coverage": 1.0
+    },
+    "2026-12-29": {
+      "verified_finals": 1,
+      "scored": 1,
       "missing": 0,
       "coverage": 1.0
     }
@@ -28101,6 +28114,24 @@
       "ratings_as_of": "2026-12-23",
       "venue_verification": "verified_home",
       "venue_arena": "Alaska Airlines Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-29",
+      "id": "espn:401918095",
+      "home_id": "ncaa:609702",
+      "away_id": "ncaa:609513",
+      "predicted_home_margin": -12.0,
+      "actual_home_margin": -9,
+      "absolute_margin_error": 3.0,
+      "predicted_home_win_probability": 0.229075,
+      "winner_correct": true,
+      "brier": 0.05247536,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T03:33:14.864689+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Littlejohn Coliseum",
       "home_court_elo_applied": 100
     }
   ]
