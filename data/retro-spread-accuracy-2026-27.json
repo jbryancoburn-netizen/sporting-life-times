@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-29T03:33:36+00:00",
+  "updated_at_utc": "2026-12-29T09:04:35+00:00",
   "archived_predictions": 1704,
-  "pending_finals": 148,
+  "pending_finals": 146,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1522,
-    "correct_winners": 1107,
-    "winner_accuracy": 0.72733,
-    "margin_mae": 11.6114,
-    "brier": 0.18022
+    "games": 1524,
+    "correct_winners": 1109,
+    "winner_accuracy": 0.72769,
+    "margin_mae": 11.6129,
+    "brier": 0.180037
   },
   "by_date": {
     "2026-11-06": {
@@ -337,11 +337,11 @@
       "brier": 0.222479
     },
     "2026-12-28": {
-      "games": 9,
-      "correct_winners": 9,
+      "games": 11,
+      "correct_winners": 11,
       "winner_accuracy": 1.0,
-      "margin_mae": 14.3333,
-      "brier": 0.006891
+      "margin_mae": 14.0455,
+      "brier": 0.0131
     }
   },
   "coverage_by_date": {
@@ -664,8 +664,8 @@
       "coverage": 1.0
     },
     "2026-12-28": {
-      "verified_finals": 9,
-      "scored": 9,
+      "verified_finals": 11,
+      "scored": 11,
       "missing": 0,
       "coverage": 1.0
     }
@@ -27943,6 +27943,24 @@
     },
     {
       "date": "2026-12-28",
+      "id": "espn:401909749",
+      "home_id": "ncaa:609623",
+      "away_id": "ncaa:609604",
+      "predicted_home_margin": 43.5,
+      "actual_home_margin": 30,
+      "absolute_margin_error": 13.5,
+      "predicted_home_win_probability": 0.987752,
+      "winner_correct": true,
+      "brier": 0.00015001,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-25T06:29:04.718952+00:00",
+      "ratings_as_of": "2026-12-23",
+      "venue_verification": "verified_home",
+      "venue_arena": "McKale Center at ALKEME Arena",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-28",
       "id": "espn:401911388",
       "home_id": "ncaa:609810",
       "away_id": "ncaa:609629",
@@ -28065,6 +28083,24 @@
       "ratings_as_of": "2026-12-23",
       "venue_verification": "verified_home",
       "venue_arena": "EECU Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-28",
+      "id": "espn:401924726",
+      "home_id": "ncaa:609516",
+      "away_id": "ncaa:609709",
+      "predicted_home_margin": 9.0,
+      "actual_home_margin": 21,
+      "absolute_margin_error": 12.0,
+      "predicted_home_win_probability": 0.713766,
+      "winner_correct": true,
+      "brier": 0.0819299,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-25T06:29:04.718952+00:00",
+      "ratings_as_of": "2026-12-23",
+      "venue_verification": "verified_home",
+      "venue_arena": "Alaska Airlines Arena",
       "home_court_elo_applied": 100
     }
   ]
