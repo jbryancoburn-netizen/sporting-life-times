@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-29T11:35:25.922Z",
+  "as_of": "2026-12-29T16:01:46.151Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,7 +16,7 @@
     "confirmed_d3_teams": 415,
     "published_games": 2819,
     "valid_fixtures": 2819,
-    "eligible_finals": 1834,
+    "eligible_finals": 1835,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
@@ -1770,10 +1770,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1621.4,
+      "elo": 1607.8,
       "w": 12,
-      "l": 0,
-      "games_rated": 12,
+      "l": 1,
+      "games_rated": 13,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2288,10 +2288,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1575.4,
-      "w": 8,
+      "elo": 1589,
+      "w": 9,
       "l": 1,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -118509,35 +118509,6 @@
       }
     },
     {
-      "id": "women-6664244",
-      "date": "2026-12-28",
-      "away": "montclair-state-university",
-      "home": "vassar-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "4:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6664244",
-      "source_provider": "NCAA GraphQL",
-      "network": "",
-      "neutral": false,
-      "elo_eligible": true,
-      "scoreboard_team_aliases": {
-        "away": {
-          "source_id": "montclair-st",
-          "source_slug": "montclair-st",
-          "ncaa_org_id": 442,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
-        "home": {
-          "source_id": "vassar",
-          "source_slug": "vassar",
-          "ncaa_org_id": 737,
-          "source_url": "https://www.ncaa.com/json/schools"
-        }
-      }
-    },
-    {
       "id": "women-6666612",
       "date": "2026-12-28",
       "away": "concordia-college-moorhead",
@@ -119334,6 +119305,42 @@
       }
     },
     {
+      "id": "women-6664244",
+      "date": "2026-12-29",
+      "away": "montclair-state-university",
+      "home": "vassar-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "4:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6664244",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "montclair-st",
+          "source_slug": "montclair-st",
+          "ncaa_org_id": 442,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "vassar",
+          "source_slug": "vassar",
+          "ncaa_org_id": 737,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "site_review_required": true,
+      "site_review_evidence": {
+        "away_org_id": 442,
+        "home_org_id": 737,
+        "neutral": true,
+        "source_url": "https://www.montclairathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      }
+    },
+    {
       "id": "women-6664248",
       "date": "2026-12-29",
       "away": "eastern-connecticut-state-university",
@@ -119378,9 +119385,9 @@
       "date": "2026-12-29",
       "away": "denison-university",
       "home": "christopher-newport-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 73,
+      "home_score": 65,
       "start_time": "9:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6664252",
       "source_provider": "NCAA GraphQL",
@@ -119411,7 +119418,10 @@
       "venue_source_urls": [
         "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
         "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1621.4,
+      "pregame_elo_away": 1575.4,
+      "pred_home_pct": 56.6
     },
     {
       "id": "women-6664254",
