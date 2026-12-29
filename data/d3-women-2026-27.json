@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-29T01:58:21.201Z",
+  "as_of": "2026-12-29T03:34:22.606Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,13 +14,13 @@
   "coverage": {
     "discovered_teams": 647,
     "confirmed_d3_teams": 415,
-    "published_games": 2817,
-    "valid_fixtures": 2817,
-    "eligible_finals": 1833,
+    "published_games": 2818,
+    "valid_fixtures": 2818,
+    "eligible_finals": 1834,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 731,
+    "duplicate_scorecards_collapsed": 730,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -33,7 +33,7 @@
       },
       {
         "date": "2026-12-24",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: The operation was aborted due to timeout"
+        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
       },
       {
         "date": "2026-12-25",
@@ -1706,10 +1706,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1573.5,
+      "elo": 1562.2,
       "w": 7,
-      "l": 0,
-      "games_rated": 7,
+      "l": 1,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9859,10 +9859,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1594.3,
-      "w": 9,
+      "elo": 1605.6,
+      "w": 10,
       "l": 0,
-      "games_rated": 9
+      "games_rated": 10
     },
     {
       "id": "university-of-wisconsin-stout-polytechnic",
@@ -118786,41 +118786,6 @@
       "pred_home_pct": 31.2
     },
     {
-      "id": "women-6672291",
-      "date": "2026-12-28",
-      "away": "medgar-evers-college",
-      "home": "university-of-mount-saint-vincent",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
-      "start_time": "1:00 PM ET",
-      "source_url": "https://www.ncaa.com/game/6672291",
-      "source_provider": "NCAA GraphQL",
-      "network": "",
-      "neutral": false,
-      "elo_eligible": true,
-      "scoreboard_team_aliases": {
-        "away": {
-          "source_id": "medgar-evers",
-          "source_slug": "medgar-evers",
-          "ncaa_org_id": 403,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
-        "home": {
-          "source_id": "mt-st-vincent",
-          "source_slug": "mt-st-vincent",
-          "ncaa_org_id": 451,
-          "source_url": "https://www.ncaa.com/json/schools"
-        }
-      },
-      "venue": "Peter Jay Sharp Center",
-      "venue_location": "Riverdale, NY",
-      "venue_source_urls": [
-        "https://umsvathletics.com/sports/womens-basketball/schedule?grid=true",
-        "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true"
-      ]
-    },
-    {
       "id": "women-6673186",
       "date": "2026-12-28",
       "away": "alfred-university",
@@ -119006,6 +118971,31 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "women-official-2026-12-28-134-802",
+      "date": "2026-12-28",
+      "away": "chapman-university",
+      "home": "university-of-wisconsin-stevens-point",
+      "status": "final",
+      "away_score": 55,
+      "home_score": 67,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "Las Vegas, NV",
+      "source_url": "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_result_sources": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "elo_eligible": true,
+      "venue_source_urls": [
+        "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.chapmanathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1594.3,
+      "pregame_elo_away": 1573.5,
+      "pred_home_pct": 53
     },
     {
       "id": "women-6647299",
@@ -119890,8 +119880,8 @@
     {
       "id": "women-6667113",
       "date": "2026-12-29",
-      "away": "wisconsin-lutheran-college",
-      "home": "mount-st-joseph-university",
+      "away": "mount-st-joseph-university",
+      "home": "wisconsin-lutheran-college",
       "status": "scheduled",
       "away_score": null,
       "home_score": null,
@@ -119903,15 +119893,15 @@
       "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
-          "source_id": "wis-lutheran",
-          "source_slug": "wis-lutheran",
-          "ncaa_org_id": 8911,
-          "source_url": "https://www.ncaa.com/json/schools"
-        },
-        "home": {
           "source_id": "mt-st-joseph",
           "source_slug": "mt-st-joseph",
           "ncaa_org_id": 8567,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "wis-lutheran",
+          "source_slug": "wis-lutheran",
+          "ncaa_org_id": 8911,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
@@ -119922,7 +119912,14 @@
       "result_source_urls": [
         "https://www.ncaa.com/game/6667113",
         "https://www.ncaa.com/game/6679897"
-      ]
+      ],
+      "site_review_required": true,
+      "site_review_evidence": {
+        "away_org_id": 8567,
+        "home_org_id": 8911,
+        "neutral": true,
+        "source_url": "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true"
+      }
     },
     {
       "id": "women-6667114",
@@ -119951,7 +119948,13 @@
           "ncaa_org_id": 177,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "venue": "Neal Fieldhouse",
+      "venue_location": "Greencastle, Ind.",
+      "venue_source_urls": [
+        "https://athletics.millikin.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://depauwtigers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6667206",
@@ -120506,6 +120509,41 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
+    },
+    {
+      "id": "women-6672291",
+      "date": "2026-12-29",
+      "away": "medgar-evers-college",
+      "home": "university-of-mount-saint-vincent",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672291",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "medgar-evers",
+          "source_slug": "medgar-evers",
+          "ncaa_org_id": 403,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "mt-st-vincent",
+          "source_slug": "mt-st-vincent",
+          "ncaa_org_id": 451,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Peter Jay Sharp Center",
+      "venue_location": "Riverdale, NY",
+      "venue_source_urls": [
+        "https://umsvathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.mecathletics.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6672640",
