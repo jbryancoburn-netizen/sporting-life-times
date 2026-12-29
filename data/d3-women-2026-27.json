@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-29T16:01:46.151Z",
+  "as_of": "2026-12-29T17:42:01.236Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 730,
+    "duplicate_scorecards_collapsed": 731,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -119011,9 +119011,9 @@
       "date": "2026-12-29",
       "away": "ohio-wesleyan-university",
       "home": "ohio",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 24,
+      "home_score": 34,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6650958",
       "source_provider": "NCAA GraphQL",
@@ -119345,9 +119345,9 @@
       "date": "2026-12-29",
       "away": "eastern-connecticut-state-university",
       "home": "mount-holyoke-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 78,
+      "home_score": 37,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6664248",
       "source_provider": "NCAA GraphQL",
@@ -119388,7 +119388,7 @@
       "status": "final",
       "away_score": 73,
       "home_score": 65,
-      "start_time": "9:00 AM ET",
+      "start_time": "8:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6664252",
       "source_provider": "NCAA GraphQL",
       "network": "",
@@ -119421,7 +119421,35 @@
       ],
       "pregame_elo_home": 1621.4,
       "pregame_elo_away": 1575.4,
-      "pred_home_pct": 56.6
+      "pred_home_pct": 56.6,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-29-139-182",
+          "date": "2026-12-29",
+          "away": "christopher-newport-university",
+          "home": "denison-university",
+          "away_score": 65,
+          "home_score": 73,
+          "neutral": true,
+          "source_url": "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+            "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6664252",
+        "women-official-2026-12-29-139-182"
+      ],
+      "result_source_urls": [
+        "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6664252"
+      ],
+      "official_result_sources": [
+        "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.denisonbigred.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6664254",
@@ -120081,9 +120109,9 @@
       "date": "2026-12-29",
       "away": "wm-paterson",
       "home": "moravian-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 23,
+      "home_score": 18,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667476",
       "source_provider": "NCAA GraphQL",
@@ -120668,9 +120696,9 @@
       "date": "2026-12-29",
       "away": "kenyon-college",
       "home": "heidelberg-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 25,
+      "home_score": 27,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674089",
       "source_provider": "NCAA GraphQL",
@@ -120813,9 +120841,9 @@
       "date": "2026-12-29",
       "away": "middlebury-college",
       "home": "westfield-state-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 44,
+      "home_score": 34,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6676625",
       "source_provider": "NCAA GraphQL",
