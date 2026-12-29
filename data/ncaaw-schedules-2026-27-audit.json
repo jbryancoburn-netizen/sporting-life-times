@@ -6,10 +6,10 @@
   "total_team_game_entries": 11163,
   "zero_game_teams": 0,
   "missing_specific_venue": 0,
-  "missing_broadcast": 7250,
+  "missing_broadcast": 7296,
   "official_verified_broadcast_unique_games": 1555,
   "official_verified_broadcast_team_entries": 3108,
-  "recovered_broadcast_team_entries_this_pass": 805,
+  "recovered_broadcast_team_entries_this_pass": 759,
   "official_venue_verified_game_entries": 0,
   "venue_note": "Venue values come from ESPN. Non-null does NOT establish official school verification.",
   "broadcast_evidence_file": "data/ncaaw-2026-27-official-broadcast-overrides.json",
@@ -18,7 +18,7 @@
   "official_school_schedule_checks_pending": [],
   "official_school_schedule_evidence_file": "data/ncaaw-2026-27-official-schedule-verifications.json",
   "under_20_games": [],
-  "retained_prior_official_evidence_game_rows": 10914,
+  "retained_prior_official_evidence_game_rows": 10938,
   "partial_calendar_fallback_school_ids": [],
   "organizer_confirmed_tipoff_changes_this_refresh": 0,
   "official_vs_espn_broadcast_disagreements": [],
@@ -73,7 +73,7 @@
       "reason": "official_identity_date_site_conflict"
     }
   ],
-  "additional_bulk_official_school_entries_kept": 18,
+  "additional_bulk_official_school_entries_kept": 2,
   "bulk_university_date_conflicts_quarantined": 36,
   "official_school_venue_verified": 1670,
   "official_school_tipoff_verified": 297,
@@ -102,15 +102,15 @@
   "unique_games": 5810,
   "cross_school_matched_game_ids": 5353,
   "cross_school_date_venue_identity_conflicts": 0,
-  "espn_scoreboard_identity_time_conflicts": 13,
-  "espn_scoreboard_matched_unique_games": 661,
-  "published_broadcast_unique_games": 2141,
-  "published_broadcast_team_entries": 3913,
+  "espn_scoreboard_identity_time_conflicts": 0,
+  "espn_scoreboard_matched_unique_games": 684,
+  "published_broadcast_unique_games": 2134,
+  "published_broadcast_team_entries": 3867,
   "official_broadcast_unique_games": 1555,
   "official_broadcast_team_entries": 3108,
-  "espn_scoreboard_broadcast_unique_games": 586,
+  "espn_scoreboard_broadcast_unique_games": 579,
   "source_counts_by_team_entry": {
-    "espn_womens_game_scoreboard": 805,
+    "espn_womens_game_scoreboard": 759,
     "official_school_athletics": 606,
     "official_broadcaster_schedule": 520,
     "official_conference_television_schedule": 1736,
@@ -118,103 +118,46 @@
   },
   "broadcast_source_conflicts": [
     {
-      "game_id": "401929639",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T17:00Z",
-      "scoreboard_date": "2026-12-20T17:00Z"
+      "game_id": "401919498",
+      "type": "espn_official_broadcast_disagree",
+      "scoreboard": "ESPN+, Patriot League TV",
+      "official": "ESPN+",
+      "official_source_url": "https://admin.patriotleague.org/news/2026/9/23/mens-basketball-patriot-league-partners-with-the-field-of-68-for-basketball-media-day-on-oct-5.aspx"
     },
     {
-      "game_id": "401913871",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-21T02:00Z",
-      "scoreboard_date": "2026-12-21T02:00Z"
+      "game_id": "401919521",
+      "type": "espn_official_broadcast_disagree",
+      "scoreboard": "ESPN+, Patriot League TV",
+      "official": "ESPN+",
+      "official_source_url": "https://admin.patriotleague.org/news/2026/9/23/mens-basketball-patriot-league-partners-with-the-field-of-68-for-basketball-media-day-on-oct-5.aspx"
     },
     {
-      "game_id": "401923017",
+      "game_id": "401921856",
+      "type": "espn_official_broadcast_disagree",
+      "scoreboard": "NBCSN",
+      "official": "Peacock",
+      "official_source_url": "https://www.nbcsports.com/pressbox/press-releases/nbc-sports-2026-27-big-ten-mens-and-womens-basketball-schedules-announced-featuring-80-games-on-nbc-peacock-and-nbcsn"
+    },
+    {
+      "game_id": "401913344",
+      "type": "espn_official_broadcast_disagree",
+      "scoreboard": "ESPN+, NESN",
+      "official": "ESPN+",
+      "official_source_url": "https://americaeast.com/news/2026/8/14/2026-27-conference-schedule.aspx"
+    },
+    {
+      "game_id": "401923024",
       "type": "espn_official_broadcast_disagree",
       "scoreboard": "NBCSN",
       "official": "Peacock",
       "official_source_url": "https://www.bigeast.com/news/2026/10/6/big-east-announces-2026-27-womens-basketball-tv-schedule-10-6-26.aspx"
-    },
-    {
-      "game_id": "401926039",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T19:25Z",
-      "scoreboard_date": "2026-12-20T19:00Z"
-    },
-    {
-      "game_id": "401927080",
-      "type": "espn_official_broadcast_disagree",
-      "scoreboard": "CBSSN",
-      "official": "CBS Sports Network",
-      "official_source_url": "https://gozags.com/news/2026/10/15/womens-basketball-announces-2026-27-television-schedule"
-    },
-    {
-      "game_id": "401917763",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T00:30Z",
-      "scoreboard_date": "2026-12-20T00:30Z"
-    },
-    {
-      "game_id": "401915897",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T21:10Z",
-      "scoreboard_date": "2026-12-20T20:30Z"
-    },
-    {
-      "game_id": "401916012",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T20:30Z",
-      "scoreboard_date": "2026-12-20T20:30Z"
-    },
-    {
-      "game_id": "401903566",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T19:20Z",
-      "scoreboard_date": "2026-12-20T19:00Z"
-    },
-    {
-      "game_id": "401915895",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T16:00Z",
-      "scoreboard_date": "2026-12-20T16:00Z"
-    },
-    {
-      "game_id": "401915898",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-21T16:00Z",
-      "scoreboard_date": "2026-12-21T16:00Z"
-    },
-    {
-      "game_id": "401927051",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T17:00Z",
-      "scoreboard_date": "2026-12-20T17:00Z"
-    },
-    {
-      "game_id": "401915937",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T04:12Z",
-      "scoreboard_date": "2026-12-20T04:00Z"
-    },
-    {
-      "game_id": "401929335",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-21T18:15Z",
-      "scoreboard_date": "2026-12-21T18:15Z"
-    },
-    {
-      "game_id": "401929640",
-      "type": "scoreboard_calendar_identity_or_time",
-      "calendar_date": "2026-12-20T19:30Z",
-      "scoreboard_date": "2026-12-20T19:30Z"
     }
   ],
   "network_policy": "Only exact game-ID and matching date/team evidence; official university/conference announcements preferred. ESPN scoreboard is labeled as a separate non-official source.",
   "schedule_verification_policy": "ESPN school-calendar duplication verifies internal ledger consistency; it does not constitute official university athletics schedule verification.",
-  "missing_broadcast_in_base_schedule": 7250,
-  "effective_missing_network_after_verified_overlay": 7250,
-  "broadcast_caveat": "Populated networks are game-specific and labeled by official source or women-specific scoreboard; the remaining 7250 team-game rows have no confirmed listing.",
+  "missing_broadcast_in_base_schedule": 7296,
+  "effective_missing_network_after_verified_overlay": 7296,
+  "broadcast_caveat": "Populated networks are game-specific and labeled by official source or women-specific scoreboard; the remaining 7296 team-game rows have no confirmed listing.",
   "official_schools_with_at_least_one_verified_game": 363,
   "official_school_check_scope": "363 university programs have at least one source-matched game; not every game or whole school schedule is fully certified.",
   "venue_caveat": "1670 individual school-game venue rows are independently named by a university source; all other ESPN venue strings remain unverified until school-level confirmation."
