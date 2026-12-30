@@ -1,9 +1,9 @@
 {
   "model": "retro-margin-challenger-v1",
   "status": "SHADOW_ONLY_NOT_PROMOTED",
-  "data_as_of": "2026-12-30T00:26:57+00:00",
-  "source_scored_games": 1530,
-  "eligible_games": 1530,
+  "data_as_of": "2026-12-30T07:04:20+00:00",
+  "source_scored_games": 1579,
+  "eligible_games": 1579,
   "excluded": {
     "unmatched": 0,
     "invalid": 0,
@@ -67,14 +67,14 @@
     }
   ],
   "all_games": {
-    "count": 1530,
-    "baseline_mae": 11.6225,
-    "shadow_mae": 11.5964
+    "count": 1579,
+    "baseline_mae": 11.6172,
+    "shadow_mae": 11.6007
   },
   "post_warmup": {
-    "games": 1423,
-    "baseline_mae": 11.3981,
-    "shadow_mae": 11.37
+    "games": 1472,
+    "baseline_mae": 11.3998,
+    "shadow_mae": 11.3821
   },
   "by_date": [
     {
@@ -416,10 +416,10 @@
     {
       "date": "2026-12-29",
       "train_games": 1524,
-      "test_games": 6,
+      "test_games": 55,
       "selected": "shrink-10",
-      "baseline_mae": 14.0833,
-      "shadow_mae": 14.8333
+      "baseline_mae": 11.7364,
+      "shadow_mae": 12.0727
     }
   ],
   "next_shadow_candidate": {
@@ -427,7 +427,7 @@
     "scale": 0.9,
     "tail": 1,
     "home": 0,
-    "fit_mae": 11.5546,
+    "fit_mae": 11.5602,
     "through": "2026-12-29"
   },
   "promotion_allowed": false,
