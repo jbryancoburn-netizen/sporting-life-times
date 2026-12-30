@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-30T02:53:33.768Z",
+  "as_of": "2026-12-30T06:29:02.288Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -121529,15 +121529,15 @@
       "date": "2026-12-29",
       "away": "university-of-puget-sound",
       "home": "williams-college",
-      "status": "live",
-      "away_score": 30,
-      "home_score": 35,
+      "status": "final",
+      "away_score": 68,
+      "home_score": 70,
       "start_time": "9:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6677545",
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": true,
+      "elo_eligible": false,
       "scoreboard_team_aliases": {
         "away": {
           "source_id": "puget-sound",
@@ -121551,7 +121551,9 @@
           "ncaa_org_id": 789,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "result_disputed": true,
+      "result_dispute_kind": "independent"
     },
     {
       "id": "women-6678551",
