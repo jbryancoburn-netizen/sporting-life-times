@@ -4,23 +4,23 @@
   "model": "retro-wider-margin-120-140-v1",
   "status": "SHADOW_ONLY",
   "summary": {
-    "games": 1236,
+    "games": 1241,
     "baseline": {
-      "spread_mae": 11.1335,
-      "home_score_mae": 9.0081,
-      "away_score_mae": 9.1481,
-      "team_score_mae": 9.0781,
-      "total_mae": 13.9215
+      "spread_mae": 11.1543,
+      "home_score_mae": 9.025,
+      "away_score_mae": 9.1475,
+      "team_score_mae": 9.0862,
+      "total_mae": 13.9323
     },
     "wider_margin": {
-      "spread_mae": 12.0845,
-      "home_score_mae": 9.339,
-      "away_score_mae": 9.4773,
-      "team_score_mae": 9.4082,
-      "total_mae": 13.9183
+      "spread_mae": 12.1031,
+      "home_score_mae": 9.3521,
+      "away_score_mae": 9.4819,
+      "team_score_mae": 9.417,
+      "total_mae": 13.9299
     }
   },
-  "pending": 56,
+  "pending": 51,
   "excluded": 48,
   "by_date": {
     "2026-11-17": {
@@ -619,20 +619,20 @@
       }
     },
     "2026-12-29": {
-      "games": 1,
+      "games": 6,
       "baseline": {
-        "spread_mae": 3,
-        "home_score_mae": 1,
-        "away_score_mae": 4,
-        "team_score_mae": 2.5,
-        "total_mae": 5
+        "spread_mae": 14.0833,
+        "home_score_mae": 11.1667,
+        "away_score_mae": 8.1667,
+        "team_score_mae": 9.6667,
+        "total_mae": 14.6667
       },
       "wider_margin": {
-        "spread_mae": 6,
-        "home_score_mae": 1,
-        "away_score_mae": 5,
-        "team_score_mae": 3,
-        "total_mae": 4
+        "spread_mae": 14.9167,
+        "home_score_mae": 10.6667,
+        "away_score_mae": 9.6667,
+        "team_score_mae": 10.1667,
+        "total_mae": 14.6667
       }
     }
   },
@@ -52054,6 +52054,111 @@
       },
       "actual_home": 65,
       "actual_away": 74
+    },
+    {
+      "id": "espn:401919046",
+      "date": "2026-12-29",
+      "home_id": "ncaa:609807",
+      "away_id": "ncaa:609750",
+      "captured_at_utc": "2026-12-29T12:57:45.722Z",
+      "tipoff_at_utc": "2026-12-29T19:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": 18.5,
+        "home": 87,
+        "away": 68
+      },
+      "wider_margin": {
+        "margin": 24,
+        "home": 90,
+        "away": 66
+      },
+      "actual_home": 87,
+      "actual_away": 52
+    },
+    {
+      "id": "espn:401919855",
+      "date": "2026-12-29",
+      "home_id": "ncaa:609711",
+      "away_id": "ncaa:609535",
+      "captured_at_utc": "2026-12-29T12:57:45.722Z",
+      "tipoff_at_utc": "2026-12-29T19:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": 8.5,
+        "home": 76,
+        "away": 67
+      },
+      "wider_margin": {
+        "margin": 10,
+        "home": 77,
+        "away": 67
+      },
+      "actual_home": 47,
+      "actual_away": 55
+    },
+    {
+      "id": "espn:401920361",
+      "date": "2026-12-29",
+      "home_id": "ncaa:609640",
+      "away_id": "ncaa:609746",
+      "captured_at_utc": "2026-12-29T12:57:45.722Z",
+      "tipoff_at_utc": "2026-12-29T19:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": 15,
+        "home": 77,
+        "away": 62
+      },
+      "wider_margin": {
+        "margin": 19,
+        "home": 79,
+        "away": 60
+      },
+      "actual_home": 51,
+      "actual_away": 75
+    },
+    {
+      "id": "espn:401921752",
+      "date": "2026-12-29",
+      "home_id": "ncaa:609700",
+      "away_id": "ncaa:609631",
+      "captured_at_utc": "2026-12-29T12:57:45.722Z",
+      "tipoff_at_utc": "2026-12-29T22:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": 32.5,
+        "home": 89,
+        "away": 56
+      },
+      "wider_margin": {
+        "margin": 43.5,
+        "home": 95,
+        "away": 51
+      },
+      "actual_home": 94,
+      "actual_away": 59
+    },
+    {
+      "id": "espn:401925102",
+      "date": "2026-12-29",
+      "home_id": "ncaa:609752",
+      "away_id": "ncaa:609609",
+      "captured_at_utc": "2026-12-29T12:57:45.722Z",
+      "tipoff_at_utc": "2026-12-29T19:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": 30,
+        "home": 89,
+        "away": 59
+      },
+      "wider_margin": {
+        "margin": 40,
+        "home": 94,
+        "away": 54
+      },
+      "actual_home": 95,
+      "actual_away": 58
     }
   ]
 }
