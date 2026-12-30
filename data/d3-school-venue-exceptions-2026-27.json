@@ -4,11 +4,11 @@
   "men": {
     "gender": "men",
     "program_count": 406,
-    "fixture_count": 4569,
-    "missing_arena_fields": 1537,
-    "missing_location_fields": 96,
+    "fixture_count": 4570,
+    "missing_arena_fields": 1534,
+    "missing_location_fields": 89,
     "missing_tipoff_fields": 53,
-    "source_conflict_count": 6,
+    "source_conflict_count": 7,
     "programs": [
       {
         "ncaa_org_id": 987,
@@ -50,6 +50,48 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 443,
+        "school": "Moravian University",
+        "gender": "men",
+        "state": "PA",
+        "athletics_site": "https://moraviansports.com/landing/index",
+        "missing_home_arenas": 13,
+        "missing_game_locations": 3,
+        "missing_tipoffs": 3,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-11-443-453",
+          "d3-men-2026-11-18-211-443",
+          "d3-men-2026-12-05-443-685",
+          "d3-men-2026-12-12-443-30114",
+          "d3-men-2026-12-13-211-443",
+          "d3-men-2026-12-29-443-787",
+          "d3-men-2026-12-30-179-443",
+          "d3-men-2027-01-09-373-443",
+          "d3-men-2027-01-13-443-1467",
+          "d3-men-2027-01-23-443-784",
+          "d3-men-2027-02-03-443-633",
+          "d3-men-2027-02-17-190-443"
+        ],
+        "official_sources": [
+          "https://athletics.delval.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://events.hometownticketing.com/boxoffice/moravian",
+          "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://moraviansports.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+          "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": false,
         "verified_two_school_colors": false
       },
       {
@@ -179,48 +221,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 443,
-        "school": "Moravian University",
-        "gender": "men",
-        "state": "PA",
-        "athletics_site": "https://moraviansports.com/landing/index",
-        "missing_home_arenas": 12,
-        "missing_game_locations": 3,
-        "missing_tipoffs": 3,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-11-443-453",
-          "d3-men-2026-11-18-211-443",
-          "d3-men-2026-12-05-443-685",
-          "d3-men-2026-12-12-443-30114",
-          "d3-men-2026-12-13-211-443",
-          "d3-men-2026-12-29-443-787",
-          "d3-men-2027-01-09-373-443",
-          "d3-men-2027-01-13-443-1467",
-          "d3-men-2027-01-23-443-784",
-          "d3-men-2027-02-03-443-633",
-          "d3-men-2027-02-17-190-443",
-          "d3-men-2027-02-20-325-443"
-        ],
-        "official_sources": [
-          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://events.hometownticketing.com/boxoffice/moravian",
-          "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://moraviansports.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-          "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.abingtonsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.muhlenbergsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 30081,
         "school": "Penn State Harrisburg",
         "gender": "men",
@@ -299,6 +299,48 @@
           "https://www.huntercollegeathletics.com/sports/mbball/schedule?grid=true",
           "https://www.norwichathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.purchasecollegeathletics.com/sports/mens-basketball/schedule?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 633,
+        "school": "University of Scranton",
+        "gender": "men",
+        "state": "PA",
+        "athletics_site": "https://athletics.scranton.edu",
+        "missing_home_arenas": 12,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 1,
+        "venue_example_ids": [
+          "d3-men-2026-11-06-633-783",
+          "d3-men-2026-11-07-390-633",
+          "d3-men-2026-11-14-273-633",
+          "d3-men-2026-12-02-443-633",
+          "d3-men-2026-12-05-325-633",
+          "d3-men-2026-12-28-139-633",
+          "d3-men-2027-01-02-633-12884",
+          "d3-men-2027-01-06-211-633",
+          "d3-men-2027-01-20-633-784",
+          "d3-men-2027-01-23-633-1467",
+          "d3-men-2027-01-27-190-633",
+          "d3-men-2027-02-10-373-633"
+        ],
+        "official_sources": [
+          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
+          "https://kingscollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+          "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.centenarycyclones.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.hartwickhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -557,87 +599,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 633,
-        "school": "University of Scranton",
-        "gender": "men",
-        "state": "PA",
-        "athletics_site": "https://athletics.scranton.edu",
-        "missing_home_arenas": 12,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-06-633-783",
-          "d3-men-2026-11-07-390-633",
-          "d3-men-2026-11-14-273-633",
-          "d3-men-2026-12-02-443-633",
-          "d3-men-2026-12-05-325-633",
-          "d3-men-2026-12-28-139-633",
-          "d3-men-2027-01-02-633-12884",
-          "d3-men-2027-01-06-211-633",
-          "d3-men-2027-01-20-633-784",
-          "d3-men-2027-01-23-633-1467",
-          "d3-men-2027-01-27-190-633",
-          "d3-men-2027-02-10-373-633"
-        ],
-        "official_sources": [
-          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
-          "https://kingscollegeathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-          "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.centenarycyclones.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.hartwickhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=ical"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 125,
-        "school": "Centenary College (Louisiana)",
-        "gender": "men",
-        "state": "LA",
-        "athletics_site": "https://www.GoCentenary.com",
-        "missing_home_arenas": 11,
-        "missing_game_locations": 4,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-17-125-1062",
-          "d3-men-2026-11-25-125-426",
-          "d3-men-2026-12-05-125-30197",
-          "d3-men-2026-12-11-125-8490",
-          "d3-men-2027-01-01-125-1400",
-          "d3-men-2027-01-02-125-24400",
-          "d3-men-2027-01-15-125-23008",
-          "d3-men-2027-01-16-125-1124",
-          "d3-men-2027-01-22-125-2810",
-          "d3-men-2027-02-05-125-1044",
-          "d3-men-2027-02-06-125-953"
-        ],
-        "official_sources": [
-          "https://athletics.concordia.edu/sports/mens-basketball/schedule?grid=true",
-          "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=1",
-          "https://www.gocentenary.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.goetbutigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.hendrixwarriors.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.uofoathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.ustcelts.com/sports/mens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 532,
         "school": "Elms College",
         "gender": "men",
@@ -714,6 +675,47 @@
           "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
           "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.gomustangsports.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 325,
+        "school": "Juniata College",
+        "gender": "men",
+        "state": "PA",
+        "athletics_site": "https://www.juniatasports.net",
+        "missing_home_arenas": 11,
+        "missing_game_locations": 2,
+        "missing_tipoffs": 2,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-18-325-685",
+          "d3-men-2026-11-24-245-325",
+          "d3-men-2026-12-29-303-325",
+          "d3-men-2026-12-30-325-538",
+          "d3-men-2027-01-06-325-784",
+          "d3-men-2027-01-16-325-443",
+          "d3-men-2027-01-20-325-373",
+          "d3-men-2027-01-23-190-325",
+          "d3-men-2027-01-30-325-633",
+          "d3-men-2027-02-10-211-325",
+          "d3-men-2027-02-13-325-1467"
+        ],
+        "official_sources": [
+          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://etownbluejays.com/sports/mens-basketball/schedule",
+          "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://psblions.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
+          "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.gomightymacs.com/sports/mbball/schedule?grid=true",
+          "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -1359,83 +1361,43 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 227,
-        "school": "Fitchburg State University",
+        "ncaa_org_id": 807,
+        "school": "The College of Wooster",
         "gender": "men",
-        "state": "MA",
-        "athletics_site": "https://www.fitchburgfalcons.com",
+        "state": "OH",
+        "athletics_site": "https://www.woosterathletics.com",
         "missing_home_arenas": 10,
-        "missing_game_locations": 2,
+        "missing_game_locations": 1,
         "missing_tipoffs": 0,
         "site_conflict_exposures": 0,
         "venue_example_ids": [
-          "d3-men-2026-11-11-227-1099",
-          "d3-men-2026-11-17-227-401",
-          "d3-men-2026-12-09-227-762",
-          "d3-men-2026-12-12-227-8486",
-          "d3-men-2027-01-13-227-809",
-          "d3-men-2027-01-23-227-486",
-          "d3-men-2027-01-30-76-227",
-          "d3-men-2027-02-03-227-238",
-          "d3-men-2027-02-10-227-621",
-          "d3-men-2027-02-20-227-777"
+          "d3-men-2026-11-20-807-30253",
+          "d3-men-2026-11-21-807-25719",
+          "d3-men-2026-12-12-177-807",
+          "d3-men-2026-12-19-802-807",
+          "d3-men-2026-12-30-452-807",
+          "d3-men-2027-01-02-515-807",
+          "d3-men-2027-01-09-806-807",
+          "d3-men-2027-01-16-747-807",
+          "d3-men-2027-02-06-520-807",
+          "d3-men-2027-02-10-335-807"
         ],
         "official_sources": [
-          "https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true",
-          "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
-          "https://athletics.nec.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://cnesports.org/schedule.aspx?schedule=4111",
-          "https://www.beaconsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
-          "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
+          "https://athletics.kenyon.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.mountunion.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://battlingbishops.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://depauwtigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://northcoast.org/schedule.aspx?schedule=2761",
+          "https://sports.wabash.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.carlow.edu/event/mens-basketball-at-wooster/",
+          "https://www.denisonbigred.com/sports/mbball/schedule?grid=true",
+          "https://www.edgewoodeagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.goyeo.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.jcusports.com/sports/mens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 325,
-        "school": "Juniata College",
-        "gender": "men",
-        "state": "PA",
-        "athletics_site": "https://www.juniatasports.net",
-        "missing_home_arenas": 10,
-        "missing_game_locations": 2,
-        "missing_tipoffs": 2,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-18-325-685",
-          "d3-men-2026-11-24-245-325",
-          "d3-men-2026-12-29-303-325",
-          "d3-men-2027-01-06-325-784",
-          "d3-men-2027-01-16-325-443",
-          "d3-men-2027-01-20-325-373",
-          "d3-men-2027-01-23-190-325",
-          "d3-men-2027-01-30-325-633",
-          "d3-men-2027-02-10-211-325",
-          "d3-men-2027-02-13-325-1467"
-        ],
-        "official_sources": [
-          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://etownbluejays.com/sports/mens-basketball/schedule",
-          "https://lycomingathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://s3.amazonaws.com/landmarkconference.org/documents/2025/8/20/2026_27_Landmark_MBB_APPROVED_2.pdf",
-          "https://suriverhawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.catholicathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.etownbluejays.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.gomightymacs.com/sports/mbball/schedule?grid=true",
-          "https://www.gowilkesu.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.juniatasports.net/sports/mbkb/2026-27/schedule?print=1"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
+        "official_logo_slug_present": false,
         "verified_two_school_colors": false
       },
       {
@@ -2029,44 +1991,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 76,
-        "school": "Bridgewater State University",
-        "gender": "men",
-        "state": "MA",
-        "athletics_site": "https://www.bsubears.com",
-        "missing_home_arenas": 9,
-        "missing_game_locations": 5,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-11-76-18422",
-          "d3-men-2026-11-18-76-779",
-          "d3-men-2026-11-24-76-571",
-          "d3-men-2027-01-06-76-227",
-          "d3-men-2027-01-23-76-238",
-          "d3-men-2027-02-03-76-621",
-          "d3-men-2027-02-10-76-486",
-          "d3-men-2027-02-13-76-777",
-          "d3-men-2027-02-20-76-809"
-        ],
-        "official_sources": [
-          "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
-          "https://wheatoncollegelyons.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=1",
-          "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.goanchormen.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.nicholsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 486,
         "school": "Massachusetts College of Liberal Arts",
         "gender": "men",
@@ -2182,6 +2106,43 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 227,
+        "school": "Fitchburg State University",
+        "gender": "men",
+        "state": "MA",
+        "athletics_site": "https://www.fitchburgfalcons.com",
+        "missing_home_arenas": 9,
+        "missing_game_locations": 1,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-11-227-1099",
+          "d3-men-2026-11-17-227-401",
+          "d3-men-2026-12-09-227-762",
+          "d3-men-2027-01-13-227-809",
+          "d3-men-2027-01-23-227-486",
+          "d3-men-2027-01-30-76-227",
+          "d3-men-2027-02-03-227-238",
+          "d3-men-2027-02-10-227-621",
+          "d3-men-2027-02-20-227-777"
+        ],
+        "official_sources": [
+          "https://athletics.gordon.edu/sports/mens-basketball/schedule?grid=true",
+          "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+          "https://athletics.nec.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://cnesports.org/schedule.aspx?schedule=4111",
+          "https://www.beaconsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 569,
         "school": "Regis College (Massachusetts)",
         "gender": "men",
@@ -2214,84 +2175,6 @@
           "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300759",
           "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300762",
           "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 807,
-        "school": "The College of Wooster",
-        "gender": "men",
-        "state": "OH",
-        "athletics_site": "https://www.woosterathletics.com",
-        "missing_home_arenas": 9,
-        "missing_game_locations": 1,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-20-807-30253",
-          "d3-men-2026-11-21-807-25719",
-          "d3-men-2026-12-12-177-807",
-          "d3-men-2026-12-19-802-807",
-          "d3-men-2027-01-02-515-807",
-          "d3-men-2027-01-09-806-807",
-          "d3-men-2027-01-16-747-807",
-          "d3-men-2027-02-06-520-807",
-          "d3-men-2027-02-10-335-807"
-        ],
-        "official_sources": [
-          "https://athletics.kenyon.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://battlingbishops.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://depauwtigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://northcoast.org/schedule.aspx?schedule=2761",
-          "https://sports.wabash.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.carlow.edu/event/mens-basketball-at-wooster/",
-          "https://www.denisonbigred.com/sports/mbball/schedule?grid=true",
-          "https://www.edgewoodeagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.goyeo.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.jcusports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.psaltoonalions.com/sports/mbkb/2026-27/schedule?print=ical"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 8687,
-        "school": "University of Saint Joseph (Connecticut)",
-        "gender": "men",
-        "state": "CT",
-        "athletics_site": "https://www.usjbluejays.com",
-        "missing_home_arenas": 9,
-        "missing_game_locations": 1,
-        "missing_tipoffs": 4,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-22-227-8687",
-          "d3-men-2026-11-24-69-8687",
-          "d3-men-2026-12-05-8687-30042",
-          "d3-men-2027-01-13-8687-30219",
-          "d3-men-2027-01-16-511-8687",
-          "d3-men-2027-01-27-2798-8687",
-          "d3-men-2027-01-30-8486-8687",
-          "d3-men-2027-02-06-532-8687",
-          "d3-men-2027-02-13-605-8687"
-        ],
-        "official_sources": [
-          "https://athletics.bowdoin.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.deanbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=1",
-          "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.gomonks.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.norwichathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300749",
-          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300753",
-          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300755",
-          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300756",
-          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300762",
-          "https://www.rivierathletics.com/sports/mens-basketball/schedule?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": false,
@@ -2530,6 +2413,45 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 614,
+        "school": "St. Norbert College",
+        "gender": "men",
+        "state": "WI",
+        "athletics_site": "https://athletics.snc.edu",
+        "missing_home_arenas": 9,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-12-02-582-614",
+          "d3-men-2026-12-12-614-1036",
+          "d3-men-2026-12-19-614-30172",
+          "d3-men-2026-12-29-268-614",
+          "d3-men-2026-12-30-614-805",
+          "d3-men-2027-01-16-614-1332",
+          "d3-men-2027-01-30-296-614",
+          "d3-men-2027-02-10-614-1164",
+          "d3-men-2027-02-13-42-614"
+        ],
+        "official_sources": [
+          "https://athletics.aurora.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://athletics.snc.edu/sports/mens-basketball/schedule?grid=true",
+          "https://go-raiders.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://uwoshkoshtitans.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.benueagles.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.cuwfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.dustars.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.hamlineathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.illinoistechathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 525,
         "school": "The University of Olivet",
         "gender": "men",
@@ -2672,35 +2594,33 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 238,
-        "school": "Framingham State University",
+        "ncaa_org_id": 76,
+        "school": "Bridgewater State University",
         "gender": "men",
         "state": "MA",
-        "athletics_site": "https://www.fsurams.com",
+        "athletics_site": "https://www.bsubears.com",
         "missing_home_arenas": 8,
-        "missing_game_locations": 5,
+        "missing_game_locations": 4,
         "missing_tipoffs": 0,
         "site_conflict_exposures": 0,
         "venue_example_ids": [
-          "d3-men-2026-11-21-238-532",
-          "d3-men-2027-01-09-227-238",
-          "d3-men-2027-01-13-238-621",
-          "d3-men-2027-01-20-238-486",
-          "d3-men-2027-01-27-238-2758",
-          "d3-men-2027-01-30-238-777",
-          "d3-men-2027-02-10-238-809",
-          "d3-men-2027-02-17-76-238"
+          "d3-men-2026-11-18-76-779",
+          "d3-men-2026-11-24-76-571",
+          "d3-men-2027-01-06-76-227",
+          "d3-men-2027-01-23-76-238",
+          "d3-men-2027-02-03-76-621",
+          "d3-men-2027-02-10-76-486",
+          "d3-men-2027-02-13-76-777",
+          "d3-men-2027-02-20-76-809"
         ],
         "official_sources": [
           "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
-          "https://athletics.plymouth.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://wheatoncollegelyons.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
           "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.goanchormen.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.nicholsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
           "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
           "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
         ],
@@ -2744,6 +2664,78 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": false,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 30085,
+        "school": "Lancaster Bible College",
+        "gender": "men",
+        "state": "PA",
+        "athletics_site": "https://www.lbcchargers.com",
+        "missing_home_arenas": 8,
+        "missing_game_locations": 2,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-13-30084-30085",
+          "d3-men-2026-12-05-479-30085",
+          "d3-men-2026-12-07-12884-30085",
+          "d3-men-2026-12-13-491-30085",
+          "d3-men-2026-12-29-16142-30085",
+          "d3-men-2026-12-30-442-30085",
+          "d3-men-2027-01-30-30081-30085",
+          "d3-men-2027-02-10-30085-30189"
+        ],
+        "official_sources": [
+          "https://athletics.gcc.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.geneva.edu/sports/mens-basketball/schedule?grid=true",
+          "https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://gounitedeast.com/schedule.aspx?schedule=3821",
+          "https://gounitedeast.com/schedule.aspx?schedule=3822",
+          "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.cairnhighlanders.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.centenarycyclones.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.haverfordathletics.com/sports/mbball/schedule?grid=true",
+          "https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 125,
+        "school": "Centenary College (Louisiana)",
+        "gender": "men",
+        "state": "LA",
+        "athletics_site": "https://www.GoCentenary.com",
+        "missing_home_arenas": 8,
+        "missing_game_locations": 1,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-17-125-1062",
+          "d3-men-2027-01-01-125-1400",
+          "d3-men-2027-01-02-125-24400",
+          "d3-men-2027-01-15-125-23008",
+          "d3-men-2027-01-16-125-1124",
+          "d3-men-2027-01-22-125-2810",
+          "d3-men-2027-02-05-125-1044",
+          "d3-men-2027-02-06-125-953"
+        ],
+        "official_sources": [
+          "https://athletics.concordia.edu/sports/mens-basketball/schedule?grid=true",
+          "https://tlubulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.acroos.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.goetbutigers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.hendrixwarriors.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.udallasathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.uofoathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.ustcelts.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
         "verified_two_school_colors": false
       },
       {
@@ -2970,44 +2962,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 745,
-        "school": "Batten University",
-        "gender": "men",
-        "state": "VA",
-        "athletics_site": "https://vwuathletics.com",
-        "missing_home_arenas": 8,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-08-396-745",
-          "d3-men-2026-12-05-578-745",
-          "d3-men-2026-12-16-139-745",
-          "d3-men-2027-01-02-259-745",
-          "d3-men-2027-01-02-681-745",
-          "d3-men-2027-01-03-259-745",
-          "d3-men-2027-01-03-681-745",
-          "d3-men-2027-02-20-75-745"
-        ],
-        "official_sources": [
-          "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
-          "https://maroons.roanoke.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true",
-          "https://vwuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.averettcougars.com/sports/mbball/schedule?grid=true",
-          "https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.emuroyals.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.hscathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.mcscots.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 30094,
         "school": "Brevard College",
         "gender": "men",
@@ -3186,41 +3140,41 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 614,
-        "school": "St. Norbert College",
+        "ncaa_org_id": 8687,
+        "school": "University of Saint Joseph (Connecticut)",
         "gender": "men",
-        "state": "WI",
-        "athletics_site": "https://athletics.snc.edu",
+        "state": "CT",
+        "athletics_site": "https://www.usjbluejays.com",
         "missing_home_arenas": 8,
         "missing_game_locations": 0,
-        "missing_tipoffs": 0,
+        "missing_tipoffs": 4,
         "site_conflict_exposures": 0,
         "venue_example_ids": [
-          "d3-men-2026-12-02-582-614",
-          "d3-men-2026-12-12-614-1036",
-          "d3-men-2026-12-19-614-30172",
-          "d3-men-2026-12-29-268-614",
-          "d3-men-2027-01-16-614-1332",
-          "d3-men-2027-01-30-296-614",
-          "d3-men-2027-02-10-614-1164",
-          "d3-men-2027-02-13-42-614"
+          "d3-men-2026-11-24-69-8687",
+          "d3-men-2026-12-05-8687-30042",
+          "d3-men-2027-01-13-8687-30219",
+          "d3-men-2027-01-16-511-8687",
+          "d3-men-2027-01-27-2798-8687",
+          "d3-men-2027-01-30-8486-8687",
+          "d3-men-2027-02-06-532-8687",
+          "d3-men-2027-02-13-605-8687"
         ],
         "official_sources": [
-          "https://athletics.aurora.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://athletics.snc.edu/sports/mens-basketball/schedule?grid=true",
-          "https://go-raiders.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://lakelandmuskies.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://uwoshkoshtitans.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.benueagles.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.cuwfalcons.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.dustars.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.hamlineathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.illinoistechathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          "https://athletics.bowdoin.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.deanbulldogs.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.gomonks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.norwichathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300749",
+          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300753",
+          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300755",
+          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300756",
+          "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634344&OrgDir=gnac&TeamID=14300762",
+          "https://www.rivierathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.wnegoldenbears.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.yumacs.com/sports/mens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
-        "official_logo_slug_present": true,
+        "official_logo_slug_present": false,
         "verified_two_school_colors": false
       },
       {
@@ -3365,6 +3319,40 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 238,
+        "school": "Framingham State University",
+        "gender": "men",
+        "state": "MA",
+        "athletics_site": "https://www.fsurams.com",
+        "missing_home_arenas": 7,
+        "missing_game_locations": 4,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2027-01-09-227-238",
+          "d3-men-2027-01-13-238-621",
+          "d3-men-2027-01-20-238-486",
+          "d3-men-2027-01-27-238-2758",
+          "d3-men-2027-01-30-238-777",
+          "d3-men-2027-02-10-238-809",
+          "d3-men-2027-02-17-76-238"
+        ],
+        "official_sources": [
+          "https://athletics.mcla.edu/sports/mbkb/2026-27/schedule?print=ical",
+          "https://athletics.plymouth.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.emersonlions.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.fitchburgfalcons.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.salemstatevikings.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.thomasathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.westfieldstateowls.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.wsulancers.com/sports/mbkb/2026-27/schedule?print=ical"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 1163,
         "school": "La Roche University",
         "gender": "men",
@@ -3432,43 +3420,6 @@
           "https://www.jcusports.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.mountieathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.psaltoonalions.com/sports/mbkb/2026-27/schedule?print=ical"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 30085,
-        "school": "Lancaster Bible College",
-        "gender": "men",
-        "state": "PA",
-        "athletics_site": "https://www.lbcchargers.com",
-        "missing_home_arenas": 7,
-        "missing_game_locations": 2,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-13-30084-30085",
-          "d3-men-2026-12-05-479-30085",
-          "d3-men-2026-12-07-12884-30085",
-          "d3-men-2026-12-13-491-30085",
-          "d3-men-2026-12-29-16142-30085",
-          "d3-men-2027-01-30-30081-30085",
-          "d3-men-2027-02-10-30085-30189"
-        ],
-        "official_sources": [
-          "https://athletics.gcc.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://athletics.geneva.edu/sports/mens-basketball/schedule?grid=true",
-          "https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://gounitedeast.com/schedule.aspx?schedule=3821",
-          "https://gounitedeast.com/schedule.aspx?schedule=3822",
-          "https://ncwsports.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.cairnhighlanders.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.centenarycyclones.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.haverfordathletics.com/sports/mbball/schedule?grid=true",
-          "https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -3820,43 +3771,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 712,
-        "school": "The College of New Jersey",
-        "gender": "men",
-        "state": "NJ",
-        "athletics_site": "https://www.tcnjathletics.com",
-        "missing_home_arenas": 7,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-11-07-190-712",
-          "d3-men-2026-11-13-480-712",
-          "d3-men-2026-12-05-589-712",
-          "d3-men-2026-12-30-24-712",
-          "d3-men-2027-01-16-475-712",
-          "d3-men-2027-01-27-588-712",
-          "d3-men-2027-02-10-712-787"
-        ],
-        "official_sources": [
-          "https://www.ccnyathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.keanathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.nphawks.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.ramapoathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.rutgersnewarkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.scarletraptors.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.stocktonathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.tcnjathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.ursinusathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.wpupioneers.com/sports/mens-basketball/schedule?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 814,
         "school": "Yeshiva University",
         "gender": "men",
@@ -3963,6 +3877,42 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 745,
+        "school": "Batten University",
+        "gender": "men",
+        "state": "VA",
+        "athletics_site": "https://vwuathletics.com",
+        "missing_home_arenas": 6,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-08-396-745",
+          "d3-men-2026-12-05-578-745",
+          "d3-men-2026-12-16-139-745",
+          "d3-men-2027-01-02-681-745",
+          "d3-men-2027-01-03-259-745",
+          "d3-men-2027-02-20-75-745"
+        ],
+        "official_sources": [
+          "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
+          "https://maroons.roanoke.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://regentroyals.com/sports/mens-basketball/schedule/2026?grid=true",
+          "https://vwuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.averettcougars.com/sports/mbball/schedule?grid=true",
+          "https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.emuroyals.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.hscathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.lbcchargers.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.mcscots.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": false,
         "verified_two_school_colors": false
       },
       {
@@ -4263,6 +4213,42 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 712,
+        "school": "The College of New Jersey",
+        "gender": "men",
+        "state": "NJ",
+        "athletics_site": "https://www.tcnjathletics.com",
+        "missing_home_arenas": 6,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-11-07-190-712",
+          "d3-men-2026-11-13-480-712",
+          "d3-men-2026-12-05-589-712",
+          "d3-men-2027-01-16-475-712",
+          "d3-men-2027-01-27-588-712",
+          "d3-men-2027-02-10-712-787"
+        ],
+        "official_sources": [
+          "https://athletics.amherst.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.ccnyathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.drewrangers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.keanathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.nphawks.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.ramapoathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.rutgersnewarkathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.scarletraptors.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.stocktonathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.tcnjathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.ursinusathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 1305,
         "school": "Cairn University",
         "gender": "men",
@@ -4382,6 +4368,7 @@
           "d3-men-2027-02-13-296-1066"
         ],
         "official_sources": [
+          "https://athletics.hamilton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://athletics.uwsp.edu/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://go-raiders.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://udspartans.com/sports/mens-basketball/schedule/2026-27?grid=true",
@@ -4392,8 +4379,7 @@
           "https://www.edgewoodeagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.gopios.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.illinoistechathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.sabreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": false,
@@ -5061,10 +5047,10 @@
           "https://owls.umpi.edu/sports/mens-basketball/schedule?grid=true",
           "https://vtsubadgers.com/sports/mbkb/2026-27/schedule?print=ical",
           "https://www.bwyellowjackets.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=1",
-          "https://www.fsurams.com/sports/mbkb/2026-27/schedule?print=ical",
           "https://www.goumfbeavers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.hussoneagles.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          "https://www.hussoneagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.lyndonhornets.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.marinersports.org/sports/mens-basketball/schedule?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -5995,6 +5981,7 @@
           "d3-men-2027-02-17-239-753"
         ],
         "official_sources": [
+          "https://athletics.misericordia.edu/sports/mens-basketball/schedule/2026-2027?grid=true",
           "https://mcdanielathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://swarthmoreathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.cortlandreddragons.com/sports/mens-basketball/schedule?grid=true",
@@ -6005,8 +5992,7 @@
           "https://www.haverfordathletics.com/sports/mbball/schedule?grid=true",
           "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.marymountsaints.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.stevensducks.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          "https://www.montclairathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -6139,6 +6125,39 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": false,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 268,
+        "school": "Hamline University",
+        "gender": "men",
+        "state": "MN",
+        "athletics_site": "https://www.hamlineathletics.com",
+        "missing_home_arenas": 3,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-12-30-150-268",
+          "d3-men-2027-02-03-60-268",
+          "d3-men-2027-02-17-268-602"
+        ],
+        "official_sources": [
+          "https://athletics.bethel.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.carleton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.macalester.edu/sports/mens-basketball/schedule?grid=true",
+          "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://unweagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.csssaints.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.go-knights.net/sports/mens-basketball/schedule?grid=true",
+          "https://www.gojohnnies.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.hamlineathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.mlcknights.com/sports/mens-basketball/schedule?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
         "verified_two_school_colors": false
       },
       {
@@ -7309,6 +7328,37 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 565,
+        "school": "Randolph-Macon College",
+        "gender": "men",
+        "state": "VA",
+        "athletics_site": "https://www.rmcathletics.com",
+        "missing_home_arenas": 2,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 1,
+        "venue_example_ids": [
+          "d3-men-2026-12-22-137-565",
+          "d3-men-2027-01-23-75-565"
+        ],
+        "official_sources": [
+          "https://athletics.scranton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
+          "https://generalssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://guilfordquakers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://vwuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.lynchburgsports.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.suhornets.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 15,
         "school": "Albion College",
         "gender": "men",
@@ -7775,38 +7825,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 268,
-        "school": "Hamline University",
-        "gender": "men",
-        "state": "MN",
-        "athletics_site": "https://www.hamlineathletics.com",
-        "missing_home_arenas": 2,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2027-02-03-60-268",
-          "d3-men-2027-02-17-268-602"
-        ],
-        "official_sources": [
-          "https://athletics.bethel.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://athletics.carleton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://athletics.macalester.edu/sports/mens-basketball/schedule?grid=true",
-          "https://athletics.stolaf.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://unweagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.blugolds.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.csssaints.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.go-knights.net/sports/mens-basketball/schedule?grid=true",
-          "https://www.gojohnnies.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.hamlineathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.mlcknights.com/sports/mens-basketball/schedule?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 271,
         "school": "Hardin-Simmons University",
         "gender": "men",
@@ -8241,6 +8259,38 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 411,
+        "school": "Messiah University",
+        "gender": "men",
+        "state": "PA",
+        "athletics_site": "https://www.gomessiah.com",
+        "missing_home_arenas": 2,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-12-01-411-8404",
+          "d3-men-2026-12-30-303-411"
+        ],
+        "official_sources": [
+          "https://athletics.alvernia.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.albrightathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.godutchmen.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.goeasterneagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.gomessiah.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.gomightymacs.com/sports/mbball/schedule?grid=true",
+          "https://www.gomustangsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.hoodathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.marywoodpacers.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.neumannathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://www.sfuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": false,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 420,
         "school": "Middlebury College",
         "gender": "men",
@@ -8491,38 +8541,6 @@
           "https://www.cucougars.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.owlsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "https://www.principiaathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 565,
-        "school": "Randolph-Macon College",
-        "gender": "men",
-        "state": "VA",
-        "athletics_site": "https://www.rmcathletics.com",
-        "missing_home_arenas": 2,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-12-22-137-565",
-          "d3-men-2027-01-23-75-565"
-        ],
-        "official_sources": [
-          "https://athletics.scranton.edu/news/2026/9/15/scranton-mens-basketball-announces-2026-27-schedule-highlighted-by-trip-to-inaugural-diii-champions-classic.aspx",
-          "https://athletics.uchicago.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://cnusports.com/sports/mens-basketball/schedule?grid=true",
-          "https://generalssports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://guilfordquakers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://henricosea.com/event/diii-national-champions-classic/",
-          "https://vwuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.bridgewatereagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.lynchburgsports.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.rmcathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.suhornets.com/sports/mens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -10054,37 +10072,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 411,
-        "school": "Messiah University",
-        "gender": "men",
-        "state": "PA",
-        "athletics_site": "https://www.gomessiah.com",
-        "missing_home_arenas": 1,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-12-01-411-8404"
-        ],
-        "official_sources": [
-          "https://athletics.alvernia.edu/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.albrightathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.gallaudetbison.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.godutchmen.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.goeasterneagles.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.gomessiah.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.gomustangsports.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.hoodathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.marywoodpacers.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.neumannathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://www.sfuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.widenerpride.com/sports/mens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 412,
         "school": "Methodist University",
         "gender": "men",
@@ -10138,37 +10125,6 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 30036,
-        "school": "Mount Aloysius College",
-        "gender": "men",
-        "state": "PA",
-        "athletics_site": "https://www.mountieathletics.com",
-        "missing_home_arenas": 1,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-men-2026-12-30-622-30036"
-        ],
-        "official_sources": [
-          "https://athletics.geneva.edu/sports/mens-basketball/schedule?grid=true",
-          "https://athletics.pittbradford.org/sports/mbkb/2026-27/schedule?print=ical",
-          "https://larochesports.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://pittgreensburgathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
-          "https://psblions.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.carlow.edu/event/mens-basketball-at-mt-aloysius/",
-          "https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true",
-          "https://www.gomessiah.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.hilberthawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.mountieathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-          "https://www.psaltoonalions.com/sports/mbkb/2026-27/schedule?print=ical",
-          "https://www.suseagulls.com/sports/mens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
         "verified_two_school_colors": false
       },
       {
@@ -10880,6 +10836,26 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 787,
+        "school": "William Paterson University of New Jersey",
+        "gender": "men",
+        "state": "NJ",
+        "athletics_site": "https://www.wpupioneers.com",
+        "missing_home_arenas": 1,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-men-2026-12-30-773-787"
+        ],
+        "official_sources": [
+          "https://www.wpupioneers.com/sports/mens-basketball/schedule?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": false,
         "verified_two_school_colors": false
       },
       {
@@ -11803,6 +11779,35 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 30036,
+        "school": "Mount Aloysius College",
+        "gender": "men",
+        "state": "PA",
+        "athletics_site": "https://www.mountieathletics.com",
+        "missing_home_arenas": 0,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [],
+        "official_sources": [
+          "https://athletics.geneva.edu/sports/mens-basketball/schedule?grid=true",
+          "https://athletics.pittbradford.org/sports/mbkb/2026-27/schedule?print=ical",
+          "https://larochesports.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://pittgreensburgathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "https://psblions.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.carlow.edu/event/mens-basketball-at-mt-aloysius/",
+          "https://www.dickinsonathletics.com/sports/mens-basketball/schedule?grid=true",
+          "https://www.gomessiah.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.hilberthawks.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.mountieathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "https://www.psaltoonalions.com/sports/mbkb/2026-27/schedule?print=ical",
+          "https://www.suseagulls.com/sports/mens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 1468,
         "school": "Mount Saint Mary College (New York)",
         "gender": "men",
@@ -12511,24 +12516,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 787,
-        "school": "William Paterson University of New Jersey",
-        "gender": "men",
-        "state": "NJ",
-        "athletics_site": "https://www.wpupioneers.com",
-        "missing_home_arenas": 0,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [],
-        "official_sources": [
-          "https://www.wpupioneers.com/sports/mens-basketball/schedule?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 17094,
         "school": "William Peace University",
         "gender": "men",
@@ -12633,11 +12620,11 @@
   "women": {
     "gender": "women",
     "program_count": 415,
-    "fixture_count": 4671,
+    "fixture_count": 4672,
     "missing_arena_fields": 1519,
     "missing_location_fields": 105,
     "missing_tipoff_fields": 47,
-    "source_conflict_count": 6,
+    "source_conflict_count": 7,
     "programs": [
       {
         "ncaa_org_id": 569,
@@ -19091,11 +19078,11 @@
           "https://www.averettcougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.fdudevils.com/sports/womens-basketball/schedule?grid=true",
+          "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.gopeacepacers.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.lynchburgsports.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.marymountsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.mcscots.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          "https://www.marymountsaints.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -19244,11 +19231,11 @@
           "https://transysports.com/news/2026/11/7/womens-basketball-transylvania-secures-first-win-of-season-with-dominant-63-40-non-conference-victory-over-chatham.aspx",
           "https://transysports.com/sports/womens-basketball/stats/2026-27/chatham-university/boxscore/11078",
           "https://www.bereaathletics.com/sports/womens-basketball/schedule?grid=true",
+          "https://www.centrecolonels.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.goearlham.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.kohawkathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.transysports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -20472,6 +20459,27 @@
           "https://www.msjlions.com/sports/womens-basketball/schedule?grid=true",
           "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true",
           "https://www.transysports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
+        "ncaa_org_id": 396,
+        "school": "Maryville College (Tennessee)",
+        "gender": "women",
+        "state": "TN",
+        "athletics_site": "https://www.mcscots.com/landing/index",
+        "missing_home_arenas": 2,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [
+          "d3-women-2026-11-13-212-396",
+          "d3-women-2026-12-30-390-396"
+        ],
+        "official_sources": [
+          "https://www.mcscots.com/sports/womens-basketball/schedule/2026-27?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
@@ -21870,6 +21878,37 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 1112,
+        "school": "Guilford College",
+        "gender": "women",
+        "state": "NC",
+        "athletics_site": "https://www.guilford.edu/athletics",
+        "missing_home_arenas": 1,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 1,
+        "venue_example_ids": [
+          "d3-women-2026-12-05-75-1112"
+        ],
+        "official_sources": [
+          "https://charlotte.jwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://guilfordquakers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+          "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true",
+          "https://www.averettcougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.blugolds.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.bridgewatereagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.emoryathletics.com/sports/womens-basketball/schedule?grid=true",
+          "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.greensborocollegesports.com/sports/womens-basketball/schedule?grid=true",
+          "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 292,
         "school": "Hunter College",
         "gender": "women",
@@ -22488,37 +22527,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 1112,
-        "school": "Guilford College",
-        "gender": "women",
-        "state": "NC",
-        "athletics_site": "https://www.guilford.edu/athletics",
-        "missing_home_arenas": 1,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-women-2026-12-05-75-1112"
-        ],
-        "official_sources": [
-          "https://blugolds.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://charlotte.jwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://guilfordquakers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
-          "https://regentroyals.com/sports/womens-basketball/schedule/2026?grid=true",
-          "https://www.averettcougars.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.bridgewatereagles.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.emoryathletics.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.emuroyals.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.greensborocollegesports.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.hollinssports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.hopkinssports.com/sports/wbball/schedule?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 271,
         "school": "Hardin-Simmons University",
         "gender": "women",
@@ -22775,26 +22783,6 @@
         "verified_two_school_colors": false
       },
       {
-        "ncaa_org_id": 396,
-        "school": "Maryville College (Tennessee)",
-        "gender": "women",
-        "state": "TN",
-        "athletics_site": "https://www.mcscots.com/landing/index",
-        "missing_home_arenas": 1,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-women-2026-11-13-212-396"
-        ],
-        "official_sources": [
-          "https://www.mcscots.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
         "ncaa_org_id": 409,
         "school": "Meredith College",
         "gender": "women",
@@ -22909,37 +22897,6 @@
         ],
         "logo_url_present": false,
         "official_logo_slug_present": false,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 30036,
-        "school": "Mount Aloysius College",
-        "gender": "women",
-        "state": "PA",
-        "athletics_site": "https://www.mountieathletics.com",
-        "missing_home_arenas": 1,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [
-          "d3-women-2026-12-30-1192-30036"
-        ],
-        "official_sources": [
-          "https://athletics.pittbradford.org/sports/wbkb/2026-27/schedule?print=ical",
-          "https://athletics.stvincent.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://landmarkconference.org/schedule.aspx?schedule=2616",
-          "https://larochesports.com/sports/wbkb/2026-27/schedule?print=ical",
-          "https://pittgreensburgathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
-          "https://psblions.com/sports/wbkb/2026-27/schedule?print=ical",
-          "https://www.carlow.edu/event/womens-basketball-at-mt-aloysius/",
-          "https://www.hilberthawks.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.mountieathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.psaltoonalions.com/sports/wbkb/2026-27/schedule?print=ical",
-          "https://www.waynesburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
         "verified_two_school_colors": false
       },
       {
@@ -23878,6 +23835,35 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 793,
+        "school": "University of Wisconsin-Eau Claire",
+        "gender": "women",
+        "state": "WI",
+        "athletics_site": "https://www.blugolds.com",
+        "missing_home_arenas": 0,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 1,
+        "venue_example_ids": [],
+        "official_sources": [
+          "https://athletics.alverno.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.snc.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://guilfordquakers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://rollrivers.com/schedule.aspx?schedule=2849",
+          "https://stoutbluedevils.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://uwoshkoshtitans.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.blugolds.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.gopios.com/sports/womens-basketball/schedule?grid=true",
+          "https://www.letsgopioneers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 123,
         "school": "Vermont State University Castleton",
         "gender": "women",
@@ -24763,6 +24749,35 @@
         "verified_two_school_colors": false
       },
       {
+        "ncaa_org_id": 30036,
+        "school": "Mount Aloysius College",
+        "gender": "women",
+        "state": "PA",
+        "athletics_site": "https://www.mountieathletics.com",
+        "missing_home_arenas": 0,
+        "missing_game_locations": 0,
+        "missing_tipoffs": 0,
+        "site_conflict_exposures": 0,
+        "venue_example_ids": [],
+        "official_sources": [
+          "https://athletics.pittbradford.org/sports/wbkb/2026-27/schedule?print=ical",
+          "https://athletics.stvincent.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://landmarkconference.org/schedule.aspx?schedule=2616",
+          "https://larochesports.com/sports/wbkb/2026-27/schedule?print=ical",
+          "https://pittgreensburgathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "https://psblions.com/sports/wbkb/2026-27/schedule?print=ical",
+          "https://www.carlow.edu/event/womens-basketball-at-mt-aloysius/",
+          "https://www.hilberthawks.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.mountieathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true",
+          "https://www.psaltoonalions.com/sports/wbkb/2026-27/schedule?print=ical",
+          "https://www.waynesburgsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+        ],
+        "logo_url_present": false,
+        "official_logo_slug_present": true,
+        "verified_two_school_colors": false
+      },
+      {
         "ncaa_org_id": 1468,
         "school": "Mount Saint Mary College (New York)",
         "gender": "women",
@@ -25240,35 +25255,6 @@
         "venue_example_ids": [],
         "official_sources": [
           "https://unweagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
-        ],
-        "logo_url_present": false,
-        "official_logo_slug_present": true,
-        "verified_two_school_colors": false
-      },
-      {
-        "ncaa_org_id": 793,
-        "school": "University of Wisconsin-Eau Claire",
-        "gender": "women",
-        "state": "WI",
-        "athletics_site": "https://www.blugolds.com",
-        "missing_home_arenas": 0,
-        "missing_game_locations": 0,
-        "missing_tipoffs": 0,
-        "site_conflict_exposures": 0,
-        "venue_example_ids": [],
-        "official_sources": [
-          "https://athletics.alverno.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://athletics.snc.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://athletics.uwsp.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://rollrivers.com/schedule.aspx?schedule=2849",
-          "https://stoutbluedevils.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://uwoshkoshtitans.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.blugolds.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.bvuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.clusports.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.gopios.com/sports/womens-basketball/schedule?grid=true",
-          "https://www.letsgopioneers.com/sports/womens-basketball/schedule/2026-27?grid=true",
-          "https://www.uwlathletics.com/sports/womens-basketball/schedule?grid=true"
         ],
         "logo_url_present": false,
         "official_logo_slug_present": true,
