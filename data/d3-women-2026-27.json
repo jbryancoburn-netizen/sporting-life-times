@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-30T15:01:56.725Z",
+  "as_of": "2026-12-30T17:37:01.433Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,13 +14,13 @@
   "coverage": {
     "discovered_teams": 648,
     "confirmed_d3_teams": 415,
-    "published_games": 2845,
-    "valid_fixtures": 2845,
-    "eligible_finals": 1877,
+    "published_games": 2846,
+    "valid_fixtures": 2846,
+    "eligible_finals": 1879,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 750,
+    "duplicate_scorecards_collapsed": 752,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -1770,10 +1770,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1607.8,
-      "w": 12,
+      "elo": 1617.8,
+      "w": 13,
       "l": 1,
-      "games_rated": 13,
+      "games_rated": 14,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -2472,10 +2472,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1548.4,
+      "elo": 1538.4,
       "w": 7,
-      "l": 2,
-      "games_rated": 9,
+      "l": 3,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -8053,10 +8053,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1467.4,
+      "elo": 1457.9,
       "w": 2,
-      "l": 5,
-      "games_rated": 7
+      "l": 6,
+      "games_rated": 8
     },
     {
       "id": "st-norbert-college",
@@ -8987,10 +8987,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1540,
-      "w": 6,
+      "elo": 1549.5,
+      "w": 7,
       "l": 2,
-      "games_rated": 8,
+      "games_rated": 9,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -75326,7 +75326,7 @@
         "away_org_id": 511,
         "home_org_id": 30042,
         "neutral": false,
-        "source_url": "https://www.quickscores.com/Orgs/PrintSchedule.php?LeagueID=1634829&OrgDir=gnac&TeamID=14305312"
+        "source_url": "https://www.norwichathletics.com/sports/womens-basketball/schedule?grid=true"
       },
       "scoreboard_team_aliases": {
         "away": {
@@ -121912,6 +121912,31 @@
       "pred_home_pct": 40.5
     },
     {
+      "id": "women-official-2026-12-29-611-717",
+      "date": "2026-12-29",
+      "away": "st-mary-s-college-of-maryland",
+      "home": "tufts-university",
+      "status": "final",
+      "away_score": 33,
+      "home_score": 67,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "Naples, FL",
+      "source_url": "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_result_sources": [
+        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "elo_eligible": true,
+      "venue_source_urls": [
+        "https://www.gotuftsjumbos.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.smcmathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1540,
+      "pregame_elo_away": 1467.4,
+      "pred_home_pct": 60.3
+    },
+    {
       "id": "women-official-2026-12-29-802-1179",
       "date": "2026-12-29",
       "away": "university-of-wisconsin-stevens-point",
@@ -122398,9 +122423,9 @@
       "date": "2026-12-30",
       "away": "christopher-newport-university",
       "home": "eastern-connecticut-state-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 91,
+      "home_score": 54,
       "start_time": "10:30 AM ET",
       "source_url": "https://www.ncaa.com/game/6664249",
       "source_provider": "NCAA GraphQL",
@@ -122431,7 +122456,38 @@
       "venue_source_urls": [
         "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
         "https://gowarriorathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-30-139-200",
+          "date": "2026-12-30",
+          "away": "christopher-newport-university",
+          "home": "eastern-connecticut-state-university",
+          "away_score": 91,
+          "home_score": 54,
+          "neutral": true,
+          "source_url": "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+            "https://gowarriorathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6664249",
+        "women-official-2026-12-30-139-200"
+      ],
+      "result_source_urls": [
+        "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6664249"
+      ],
+      "official_result_sources": [
+        "https://cnusports.com/sports/womens-basketball/schedule?grid=true",
+        "https://gowarriorathletics.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1548.4,
+      "pregame_elo_away": 1607.8,
+      "pred_home_pct": 41.5
     },
     {
       "id": "women-6664304",
@@ -122479,9 +122535,9 @@
       "date": "2026-12-30",
       "away": "heidelberg-university",
       "home": "oberlin-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 15,
+      "home_score": 14,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664310",
       "source_provider": "NCAA GraphQL",
@@ -122595,9 +122651,9 @@
       "date": "2026-12-30",
       "away": "westfield-state-university",
       "home": "colby-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 36,
+      "home_score": 18,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664569",
       "source_provider": "NCAA GraphQL",
@@ -122668,7 +122724,13 @@
           "ncaa_org_id": 578,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "venue": "Cregger Center",
+      "venue_location": "Salem, VA",
+      "venue_source_urls": [
+        "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+        "https://www.godiplomats.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6665184",
@@ -122697,6 +122759,13 @@
           "ncaa_org_id": 396,
           "source_url": "https://www.ncaa.com/json/schools"
         }
+      },
+      "site_review_required": true,
+      "site_review_evidence": {
+        "away_org_id": 390,
+        "home_org_id": 396,
+        "neutral": true,
+        "source_url": "https://www.mcscots.com/sports/womens-basketball/schedule/2026-27?grid=true"
       }
     },
     {
@@ -122812,9 +122881,9 @@
       "date": "2026-12-30",
       "away": "ithaca-college",
       "home": "moravian-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 38,
+      "home_score": 58,
       "start_time": "11:00 AM ET",
       "source_url": "https://www.ncaa.com/game/6667503",
       "source_provider": "NCAA GraphQL",
@@ -123612,9 +123681,9 @@
       "date": "2026-12-30",
       "away": "king-s-college-pennsylvania",
       "home": "centenary-university-new-jersey",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 22,
+      "home_score": 17,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6670277",
       "source_provider": "NCAA GraphQL",
@@ -123761,7 +123830,15 @@
         "home_org_id": 1332,
         "neutral": false,
         "source_url": "https://www.dustars.com/sports/womens-basketball/schedule/2026-2027?grid=true"
-      }
+      },
+      "result_source_game_ids": [
+        "women-6670471",
+        "women-6679912"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6670471",
+        "https://www.ncaa.com/game/6679912"
+      ]
     },
     {
       "id": "women-6670490",
@@ -124875,7 +124952,7 @@
       "source_url": "https://www.ncaa.com/game/6679900",
       "source_provider": "NCAA GraphQL",
       "network": "",
-      "neutral": false,
+      "neutral": true,
       "elo_eligible": true,
       "scoreboard_team_aliases": {
         "away": {
@@ -124891,13 +124968,18 @@
           "source_url": "https://www.ncaa.com/json/schools"
         }
       },
-      "site_review_required": true,
-      "site_review_evidence": {
-        "away_org_id": 1192,
-        "home_org_id": 30036,
-        "neutral": true,
-        "source_url": "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      }
+      "original_scoreboard_neutral": false,
+      "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
+      "site_source_urls": [
+        "https://www.mountieathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Ursprung Gymnasium",
+      "venue_location": "Berea, Ohio",
+      "venue_source_urls": [
+        "https://www.mountieathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.muspartans.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6679901",
@@ -124964,6 +125046,7 @@
       "venue": "Clive M. Beck Center",
       "venue_location": "Lexington, KY",
       "venue_source_urls": [
+        "https://www.centrecolonels.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.transysports.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ]
     },
