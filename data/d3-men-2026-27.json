@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-30T11:12:31.647Z",
+  "as_of": "2026-12-30T15:01:48.657Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,13 +14,13 @@
   "coverage": {
     "discovered_teams": 690,
     "confirmed_d3_teams": 406,
-    "published_games": 2882,
-    "valid_fixtures": 2882,
+    "published_games": 2883,
+    "valid_fixtures": 2883,
     "eligible_finals": 1870,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 728,
+    "duplicate_scorecards_collapsed": 729,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -122312,7 +122312,35 @@
       },
       "pregame_elo_home": 1514.1,
       "pregame_elo_away": 1508.1,
-      "pred_home_pct": 60.1
+      "pred_home_pct": 60.1,
+      "superseded_results": [
+        {
+          "id": "men-official-2026-12-29-30094-566",
+          "date": "2026-12-29",
+          "away": "brevard-college",
+          "home": "randolph-college",
+          "away_score": 68,
+          "home_score": 94,
+          "neutral": false,
+          "source_url": "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true",
+          "official_result_sources": [
+            "https://www.bctornados.com/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6673857",
+        "men-official-2026-12-29-30094-566"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6673857",
+        "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.bctornados.com/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.randolphwildcats.com/sports/mens-basketball/schedule/2026-2027?grid=true"
+      ]
     },
     {
       "id": "men-6673898",
@@ -125923,6 +125951,35 @@
           "source_id": "frank-marsh",
           "source_slug": "frank-marsh",
           "ncaa_org_id": 239,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "men-6679910",
+      "date": "2026-12-30",
+      "away": "montclair-state-university",
+      "home": "lancaster-bible-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "4:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6679910",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "montclair-st",
+          "source_slug": "montclair-st",
+          "ncaa_org_id": 442,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "lancaster-bible",
+          "source_slug": "lancaster-bible",
+          "ncaa_org_id": 30085,
           "source_url": "https://www.ncaa.com/json/schools"
         }
       }
