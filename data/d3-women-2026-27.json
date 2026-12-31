@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-31T10:58:52.877Z",
+  "as_of": "2026-12-31T14:18:29.231Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 781,
+    "duplicate_scorecards_collapsed": 782,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -62172,7 +62172,30 @@
       ],
       "pregame_elo_home": 1499.7,
       "pregame_elo_away": 1494.8,
-      "pred_home_pct": 59.9
+      "pred_home_pct": 59.9,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-11-21-578-491",
+          "date": "2026-11-21",
+          "away": "roanoke-college",
+          "home": "north-carolina-wesleyan-university",
+          "away_score": 52,
+          "home_score": 62,
+          "neutral": false,
+          "source_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+            "https://ncwsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-official-2026-11-21-578-491"
+      ],
+      "result_source_urls": [
+        "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+        "https://ncwsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-official-2026-11-21-686-480",
@@ -112030,6 +112053,20 @@
             "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
             "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true"
           ]
+        },
+        {
+          "id": "women-official-2026-12-18-351-578",
+          "date": "2026-12-18",
+          "away": "lebanon-valley-college",
+          "home": "roanoke-college",
+          "away_score": 47,
+          "home_score": 39,
+          "neutral": true,
+          "source_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+            "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
         }
       ],
       "result_source_game_ids": [
@@ -112037,6 +112074,7 @@
         "women-official-2026-12-18-351-578"
       ],
       "result_source_urls": [
+        "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
         "https://www.godutchmen.com/sports/womens-basketball/schedule/2026-27?grid=true",
         "https://www.ncaa.com/game/6664544"
       ],
