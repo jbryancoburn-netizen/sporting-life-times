@@ -2,7 +2,7 @@
   "schema": "rabby-nba-prospective-v1",
   "season": "2026-27",
   "created_at": "2026-11-01T19:25:57.157Z",
-  "updated_at": "2026-12-31T03:44:25.838Z",
+  "updated_at": "2026-12-31T11:38:24.843Z",
   "method": "First qualifying early (>2h) or near-tipoff (10-120m) snapshot is final. Never create a retrospective forecast.",
   "forecasts": [
     {
@@ -15112,16 +15112,40 @@
       "home_score": 100,
       "verified_at": "2026-12-31T03:44:25.838Z",
       "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401910223": {
+      "away": "PHI",
+      "home": "PHX",
+      "away_score": 117,
+      "home_score": 123,
+      "verified_at": "2026-12-31T11:38:24.843Z",
+      "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401910224": {
+      "away": "NYK",
+      "home": "UTA",
+      "away_score": 115,
+      "home_score": 111,
+      "verified_at": "2026-12-31T11:38:24.843Z",
+      "source": "USRS 1500-reset earned Elo verified final"
+    },
+    "espn-nba-401910225": {
+      "away": "HOU",
+      "home": "GSW",
+      "away_score": 105,
+      "home_score": 106,
+      "verified_at": "2026-12-31T11:38:24.843Z",
+      "source": "USRS 1500-reset earned Elo verified final"
     }
   },
   "metrics": {
     "early": {
-      "sample": 355,
-      "team_score_mae": 9.217,
-      "margin_mae": 10.922,
-      "total_mae": 14.471,
-      "league_total_baseline_mae": 14.677,
-      "elo_brier": 0.223,
+      "sample": 358,
+      "team_score_mae": 9.19,
+      "margin_mae": 10.866,
+      "total_mae": 14.449,
+      "league_total_baseline_mae": 14.64,
+      "elo_brier": 0.224,
       "elo_winner_accuracy": 0.651
     },
     "near_tipoff": {
@@ -15137,12 +15161,12 @@
       "6c0d5fb8196929fa50c7": {
         "forecasts": 490,
         "early": {
-          "sample": 355,
-          "team_score_mae": 9.217,
-          "margin_mae": 10.922,
-          "total_mae": 14.471,
-          "league_total_baseline_mae": 14.677,
-          "elo_brier": 0.223,
+          "sample": 358,
+          "team_score_mae": 9.19,
+          "margin_mae": 10.866,
+          "total_mae": 14.449,
+          "league_total_baseline_mae": 14.64,
+          "elo_brier": 0.224,
           "elo_winner_accuracy": 0.651
         },
         "near_tipoff": {
