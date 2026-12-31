@@ -121,7 +121,7 @@
  const load = path => fetch(path).then(r => r.ok ? r.json() : null).catch(() => null);
  let verifiedRequest;
  function verifiedRadio() {
-  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=di-audio-20261228').then(data=>{
+  if (!verifiedRequest) verifiedRequest=load('data/cbb-radio-verified-2026-27.json?v=di-audio-20261231').then(data=>{
    const index=new Map();
    if(data?.season!=='2026-27'||!Array.isArray(data.entries))return index;
    for(const e of data.entries){
