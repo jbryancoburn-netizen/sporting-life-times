@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2026-12-30T23:25:15+00:00",
+  "updated_at_utc": "2026-12-31T00:29:08+00:00",
   "archived_predictions": 1847,
-  "pending_finals": 223,
+  "pending_finals": 222,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1590,
+    "games": 1591,
     "correct_winners": 1162,
-    "winner_accuracy": 0.73082,
-    "margin_mae": 11.594,
-    "brier": 0.17778
+    "winner_accuracy": 0.73036,
+    "margin_mae": 11.5943,
+    "brier": 0.177858
   },
   "by_date": {
     "2026-11-06": {
@@ -351,11 +351,11 @@
       "brier": 0.128901
     },
     "2026-12-30": {
-      "games": 11,
+      "games": 12,
       "correct_winners": 10,
-      "winner_accuracy": 0.90909,
-      "margin_mae": 8.2727,
-      "brier": 0.109398
+      "winner_accuracy": 0.83333,
+      "margin_mae": 8.5833,
+      "brier": 0.125478
     }
   },
   "coverage_by_date": {
@@ -690,8 +690,8 @@
       "coverage": 1.0
     },
     "2026-12-30": {
-      "verified_finals": 11,
-      "scored": 11,
+      "verified_finals": 12,
+      "scored": 12,
       "missing": 0,
       "coverage": 1.0
     }
@@ -29261,6 +29261,24 @@
       "ratings_as_of": "2026-12-28",
       "venue_verification": "verified_home",
       "venue_arena": "Schottenstein Center",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2026-12-30",
+      "id": "espn:401924926",
+      "home_id": "ncaa:609588",
+      "away_id": "ncaa:609620",
+      "predicted_home_margin": 2.0,
+      "actual_home_margin": -10,
+      "absolute_margin_error": 12.0,
+      "predicted_home_win_probability": 0.54987,
+      "winner_correct": false,
+      "brier": 0.30235702,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T03:33:14.864689+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Stabler Arena",
       "home_court_elo_applied": 100
     },
     {
