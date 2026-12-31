@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-31T20:59:05.103Z",
+  "as_of": "2026-12-31T21:52:34.687Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -20,7 +20,7 @@
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 784,
+    "duplicate_scorecards_collapsed": 785,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -126337,9 +126337,9 @@
       "date": "2026-12-31",
       "away": "edgewood-university",
       "home": "university-of-dubuque",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 20,
+      "home_score": 26,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669493",
       "source_provider": "NCAA GraphQL",
@@ -126500,7 +126500,35 @@
       ],
       "pregame_elo_home": 1476.5,
       "pregame_elo_away": 1604.9,
-      "pred_home_pct": 41
+      "pred_home_pct": 41,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-31-137-376",
+          "date": "2026-12-31",
+          "away": "university-of-chicago",
+          "home": "macalester-college",
+          "away_score": 91,
+          "home_score": 43,
+          "neutral": false,
+          "source_url": "https://athletics.uchicago.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://athletics.uchicago.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6670168",
+        "women-official-2026-12-31-137-376"
+      ],
+      "result_source_urls": [
+        "https://athletics.uchicago.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6670168"
+      ],
+      "official_result_sources": [
+        "https://athletics.macalester.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.uchicago.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     },
     {
       "id": "women-6670437",
@@ -126722,8 +126750,8 @@
       "away": "susquehanna-university",
       "home": "smith-college",
       "status": "live",
-      "away_score": 25,
-      "home_score": 35,
+      "away_score": 49,
+      "home_score": 68,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6674024",
       "source_provider": "NCAA GraphQL",
@@ -126779,8 +126807,8 @@
       "away": "umass-dartmouth",
       "home": "trinity-college-connecticut",
       "status": "live",
-      "away_score": 26,
-      "home_score": 19,
+      "away_score": 48,
+      "home_score": 43,
       "start_time": "3:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6674841",
       "source_provider": "NCAA GraphQL",
