@@ -1,7 +1,5 @@
 {
-  "header_recovered_finals": [
-    "198"
-  ],
+  "header_recovered_finals": [],
   "club_verified_finals": [],
   "verified_final_sources": [
     {
@@ -13,10 +11,10 @@
       "source": "https://www.olympiacosbc.gr/en/component/basketmanager/game/17686.html"
     }
   ],
-  "last_completed_game_at": "2026-12-30T19:00:00+00:00",
+  "last_completed_game_at": "2026-12-30T19:45:00+00:00",
   "model": "Sporting Life & Times independent EuroLeague Elo v0.1",
   "season": "2026-27",
-  "updated_at": "2026-12-30T21:23:33.432463+00:00",
+  "updated_at": "2026-12-31T02:41:57.466553+00:00",
   "source": "EuroLeague public v2 games endpoint",
   "settings": {
     "K": 22.0,
@@ -27,7 +25,7 @@
     "opening_policy": "all_clubs_equal_2026_27"
   },
   "games_ingested": 380,
-  "games_completed": 198,
+  "games_completed": 200,
   "rankings": [
     {
       "code": "OLY",
@@ -74,6 +72,17 @@
       "against": 1776
     },
     {
+      "code": "RED",
+      "name": "Crvena Zvezda Meridianbet Belgrade",
+      "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
+      "elo": 1578.9,
+      "played": 20,
+      "wins": 13,
+      "losses": 7,
+      "for": 1760,
+      "against": 1663
+    },
+    {
       "code": "PAN",
       "name": "Panathinaikos AKTOR Athens",
       "logo": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
@@ -85,15 +94,15 @@
       "against": 1572
     },
     {
-      "code": "RED",
-      "name": "Crvena Zvezda Meridianbet Belgrade",
-      "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
-      "elo": 1562.9,
-      "played": 19,
-      "wins": 12,
-      "losses": 7,
-      "for": 1680,
-      "against": 1590
+      "code": "MIL",
+      "name": "Armani Olimpia Milan",
+      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
+      "elo": 1533.6,
+      "played": 20,
+      "wins": 10,
+      "losses": 10,
+      "for": 1686,
+      "against": 1687
     },
     {
       "code": "PAR",
@@ -107,39 +116,6 @@
       "against": 1594
     },
     {
-      "code": "PRS",
-      "name": "Paris Basketball",
-      "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
-      "elo": 1517.2,
-      "played": 19,
-      "wins": 10,
-      "losses": 9,
-      "for": 1683,
-      "against": 1719
-    },
-    {
-      "code": "VIR",
-      "name": "Virtus Bologna",
-      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
-      "elo": 1515.8,
-      "played": 19,
-      "wins": 10,
-      "losses": 9,
-      "for": 1724,
-      "against": 1714
-    },
-    {
-      "code": "MIL",
-      "name": "Armani Olimpia Milan",
-      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
-      "elo": 1513.4,
-      "played": 19,
-      "wins": 9,
-      "losses": 10,
-      "for": 1586,
-      "against": 1603
-    },
-    {
       "code": "MAD",
       "name": "Real Madrid",
       "logo": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png",
@@ -149,6 +125,28 @@
       "losses": 10,
       "for": 1909,
       "against": 1832
+    },
+    {
+      "code": "PRS",
+      "name": "Paris Basketball",
+      "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
+      "elo": 1501.2,
+      "played": 20,
+      "wins": 10,
+      "losses": 10,
+      "for": 1756,
+      "against": 1799
+    },
+    {
+      "code": "VIR",
+      "name": "Virtus Bologna",
+      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
+      "elo": 1495.6,
+      "played": 20,
+      "wins": 10,
+      "losses": 10,
+      "for": 1808,
+      "against": 1814
     },
     {
       "code": "HTA",
@@ -320,13 +318,13 @@
       "code": "RED",
       "name": "Crvena Zvezda Meridianbet Belgrade",
       "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
-      "played": 19,
-      "wins": 12,
+      "played": 20,
+      "wins": 13,
       "losses": 7,
-      "for": 1680,
-      "against": 1590,
-      "win_pct": 0.632,
-      "point_diff": 90,
+      "for": 1760,
+      "against": 1663,
+      "win_pct": 0.65,
+      "point_diff": 97,
       "tiebreak_basis": "phase_point_difference"
     },
     {
@@ -340,32 +338,6 @@
       "against": 1594,
       "win_pct": 0.55,
       "point_diff": 16,
-      "tiebreak_basis": "phase_point_difference"
-    },
-    {
-      "code": "VIR",
-      "name": "Virtus Bologna",
-      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
-      "played": 19,
-      "wins": 10,
-      "losses": 9,
-      "for": 1724,
-      "against": 1714,
-      "win_pct": 0.526,
-      "point_diff": 10,
-      "tiebreak_basis": "phase_point_difference"
-    },
-    {
-      "code": "PRS",
-      "name": "Paris Basketball",
-      "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
-      "played": 19,
-      "wins": 10,
-      "losses": 9,
-      "for": 1683,
-      "against": 1719,
-      "win_pct": 0.526,
-      "point_diff": -36,
       "tiebreak_basis": "phase_point_difference"
     },
     {
@@ -395,6 +367,32 @@
       "tiebreak_basis": "phase_point_difference"
     },
     {
+      "code": "MIL",
+      "name": "Armani Olimpia Milan",
+      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
+      "played": 20,
+      "wins": 10,
+      "losses": 10,
+      "for": 1686,
+      "against": 1687,
+      "win_pct": 0.5,
+      "point_diff": -1,
+      "tiebreak_basis": "phase_point_difference"
+    },
+    {
+      "code": "VIR",
+      "name": "Virtus Bologna",
+      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
+      "played": 20,
+      "wins": 10,
+      "losses": 10,
+      "for": 1808,
+      "against": 1814,
+      "win_pct": 0.5,
+      "point_diff": -6,
+      "tiebreak_basis": "phase_point_difference"
+    },
+    {
       "code": "ZAL",
       "name": "Zalgiris Kaunas",
       "logo": "https://media-cdn.incrowdsports.com/0aa09358-3847-4c4e-b228-3582ee4e536d.png",
@@ -408,16 +406,16 @@
       "tiebreak_basis": "phase_point_difference"
     },
     {
-      "code": "MIL",
-      "name": "Armani Olimpia Milan",
-      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
-      "played": 19,
-      "wins": 9,
+      "code": "PRS",
+      "name": "Paris Basketball",
+      "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
+      "played": 20,
+      "wins": 10,
       "losses": 10,
-      "for": 1586,
-      "against": 1603,
-      "win_pct": 0.474,
-      "point_diff": -17,
+      "for": 1756,
+      "against": 1799,
+      "win_pct": 0.5,
+      "point_diff": -43,
       "tiebreak_basis": "phase_point_difference"
     },
     {
@@ -601,7 +599,7 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.5954,
+      "home_win_probability": 0.6173,
       "projection": {
         "home": 90,
         "away": 87,
@@ -625,12 +623,12 @@
         "logo": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
         "score": 0
       },
-      "home_win_probability": 0.6707,
+      "home_win_probability": 0.6958,
       "projection": {
-        "home": 88,
+        "home": 89,
         "away": 85,
-        "spread_home": -3,
-        "total": 173,
+        "spread_home": -4,
+        "total": 174,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -721,7 +719,7 @@
         "logo": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
         "score": 0
       },
-      "home_win_probability": 0.857,
+      "home_win_probability": 0.8679,
       "projection": {
         "home": 93,
         "away": 84,
@@ -745,12 +743,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.5216,
+      "home_win_probability": 0.5504,
       "projection": {
-        "home": 88,
+        "home": 89,
         "away": 87,
-        "spread_home": -1,
-        "total": 175,
+        "spread_home": -2,
+        "total": 176,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -793,7 +791,7 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.6031,
+      "home_win_probability": 0.6249,
       "projection": {
         "home": 90,
         "away": 87,
@@ -817,7 +815,7 @@
         "logo": "https://media-cdn.incrowdsports.com/371b0d9b-9250-4c09-bda7-0686cf024657.png",
         "score": 0
       },
-      "home_win_probability": 0.7057,
+      "home_win_probability": 0.7244,
       "projection": {
         "home": 91,
         "away": 87,
@@ -913,12 +911,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.5737,
+      "home_win_probability": 0.5452,
       "projection": {
         "home": 87,
-        "away": 85,
-        "spread_home": -2,
-        "total": 172,
+        "away": 86,
+        "spread_home": -1,
+        "total": 173,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -937,7 +935,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
         "score": 0
       },
-      "home_win_probability": 0.7115,
+      "home_win_probability": 0.6871,
       "projection": {
         "home": 90,
         "away": 86,
@@ -1009,7 +1007,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.5307,
+      "home_win_probability": 0.5078,
       "projection": {
         "home": 88,
         "away": 87,
@@ -1081,12 +1079,12 @@
         "logo": "https://media-cdn.incrowdsports.com/e33c6d1a-95ca-4dbc-b8cb-0201812104cc.png",
         "score": 0
       },
-      "home_win_probability": 0.8185,
+      "home_win_probability": 0.8351,
       "projection": {
-        "home": 91,
+        "home": 92,
         "away": 84,
-        "spread_home": -7,
-        "total": 175,
+        "spread_home": -8,
+        "total": 176,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -1177,12 +1175,12 @@
         "logo": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
         "score": 0
       },
-      "home_win_probability": 0.7042,
+      "home_win_probability": 0.6795,
       "projection": {
         "home": 91,
-        "away": 86,
-        "spread_home": -5,
-        "total": 177,
+        "away": 87,
+        "spread_home": -4,
+        "total": 178,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -1227,10 +1225,10 @@
       },
       "home_win_probability": 0.5336,
       "projection": {
-        "home": 87,
+        "home": 86,
         "away": 85,
-        "spread_home": -2,
-        "total": 172,
+        "spread_home": -1,
+        "total": 171,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -1273,7 +1271,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.4589,
+      "home_win_probability": 0.4303,
       "projection": {
         "home": 86,
         "away": 87,
@@ -1321,7 +1319,7 @@
         "logo": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
         "score": 0
       },
-      "home_win_probability": 0.7452,
+      "home_win_probability": 0.7273,
       "projection": {
         "home": 90,
         "away": 85,
@@ -1417,12 +1415,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.5974,
+      "home_win_probability": 0.6249,
       "projection": {
-        "home": 90,
+        "home": 91,
         "away": 88,
-        "spread_home": -2,
-        "total": 178,
+        "spread_home": -3,
+        "total": 179,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -1441,7 +1439,7 @@
         "logo": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
         "score": 0
       },
-      "home_win_probability": 0.7575,
+      "home_win_probability": 0.774,
       "projection": {
         "home": 90,
         "away": 84,
@@ -1465,12 +1463,12 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.7786,
+      "home_win_probability": 0.794,
       "projection": {
-        "home": 91,
-        "away": 84,
+        "home": 90,
+        "away": 83,
         "spread_home": -7,
-        "total": 175,
+        "total": 173,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -1489,7 +1487,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.4448,
+      "home_win_probability": 0.4222,
       "projection": {
         "home": 86,
         "away": 87,
@@ -1585,7 +1583,7 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.6382,
+      "home_win_probability": 0.6326,
       "projection": {
         "home": 91,
         "away": 87,
@@ -1681,7 +1679,7 @@
         "logo": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
         "score": 0
       },
-      "home_win_probability": 0.631,
+      "home_win_probability": 0.6576,
       "projection": {
         "home": 85,
         "away": 82,
@@ -1753,11 +1751,11 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.4743,
+      "home_win_probability": 0.5033,
       "projection": {
-        "home": 88,
-        "away": 89,
-        "spread_home": 1,
+        "home": 89,
+        "away": 88,
+        "spread_home": -1,
         "total": 177,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
@@ -1825,12 +1823,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
         "score": 0
       },
-      "home_win_probability": 0.7521,
+      "home_win_probability": 0.7346,
       "projection": {
-        "home": 91,
+        "home": 90,
         "away": 85,
-        "spread_home": -6,
-        "total": 176,
+        "spread_home": -5,
+        "total": 175,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -1897,7 +1895,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.3895,
+      "home_win_probability": 0.3679,
       "projection": {
         "home": 86,
         "away": 88,
@@ -1945,7 +1943,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.7263,
+      "home_win_probability": 0.7026,
       "projection": {
         "home": 90,
         "away": 85,
@@ -1969,7 +1967,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.7327,
+      "home_win_probability": 0.7548,
       "projection": {
         "home": 90,
         "away": 85,
@@ -2041,7 +2039,7 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.6318,
+      "home_win_probability": 0.6529,
       "projection": {
         "home": 92,
         "away": 88,
@@ -2113,7 +2111,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.4539,
+      "home_win_probability": 0.4312,
       "projection": {
         "home": 86,
         "away": 87,
@@ -2137,7 +2135,7 @@
         "logo": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
         "score": 0
       },
-      "home_win_probability": 0.5672,
+      "home_win_probability": 0.5954,
       "projection": {
         "home": 85,
         "away": 83,
@@ -2281,7 +2279,7 @@
         "logo": "https://media-cdn.incrowdsports.com/2681304e-77dd-4331-88b1-683078c0fb49.png",
         "score": 0
       },
-      "home_win_probability": 0.6946,
+      "home_win_probability": 0.7137,
       "projection": {
         "home": 87,
         "away": 82,
@@ -2329,12 +2327,12 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.7219,
+      "home_win_probability": 0.74,
       "projection": {
         "home": 92,
-        "away": 87,
-        "spread_home": -5,
-        "total": 179,
+        "away": 86,
+        "spread_home": -6,
+        "total": 178,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -2353,7 +2351,7 @@
         "logo": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
         "score": 0
       },
-      "home_win_probability": 0.7907,
+      "home_win_probability": 0.7709,
       "projection": {
         "home": 92,
         "away": 86,
@@ -2377,7 +2375,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.7406,
+      "home_win_probability": 0.7177,
       "projection": {
         "home": 87,
         "away": 81,
@@ -2497,12 +2495,12 @@
         "logo": "https://media-cdn.incrowdsports.com/cbb1c3ad-03d5-426a-b5ef-2832a4eee484.png",
         "score": 0
       },
-      "home_win_probability": 0.6737,
+      "home_win_probability": 0.6477,
       "projection": {
         "home": 91,
-        "away": 87,
-        "spread_home": -4,
-        "total": 178,
+        "away": 88,
+        "spread_home": -3,
+        "total": 179,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -2545,7 +2543,7 @@
         "logo": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
         "score": 0
       },
-      "home_win_probability": 0.7794,
+      "home_win_probability": 0.7632,
       "projection": {
         "home": 91,
         "away": 85,
@@ -2593,12 +2591,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
         "score": 0
       },
-      "home_win_probability": 0.5956,
+      "home_win_probability": 0.6175,
       "projection": {
         "home": 86,
-        "away": 84,
-        "spread_home": -2,
-        "total": 170,
+        "away": 83,
+        "spread_home": -3,
+        "total": 169,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -2641,11 +2639,11 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
         "score": 0
       },
-      "home_win_probability": 0.7087,
+      "home_win_probability": 0.7321,
       "projection": {
-        "home": 87,
-        "away": 84,
-        "spread_home": -3,
+        "home": 88,
+        "away": 83,
+        "spread_home": -5,
         "total": 171,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
@@ -2761,7 +2759,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.4075,
+      "home_win_probability": 0.3855,
       "projection": {
         "home": 86,
         "away": 88,
@@ -2809,11 +2807,11 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezrk/aa39750a-6203-49ee-a87d-edd0c6f0397d.png",
         "score": 0
       },
-      "home_win_probability": 0.5289,
+      "home_win_probability": 0.4999,
       "projection": {
-        "home": 87,
-        "away": 86,
-        "spread_home": -1,
+        "home": 86,
+        "away": 87,
+        "spread_home": 1,
         "total": 173,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
@@ -2833,12 +2831,12 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.644,
+      "home_win_probability": 0.6648,
       "projection": {
         "home": 87,
-        "away": 84,
-        "spread_home": -3,
-        "total": 171,
+        "away": 83,
+        "spread_home": -4,
+        "total": 170,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -2905,7 +2903,7 @@
         "logo": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
         "score": 0
       },
-      "home_win_probability": 0.4681,
+      "home_win_probability": 0.4971,
       "projection": {
         "home": 85,
         "away": 86,
@@ -3001,12 +2999,12 @@
         "logo": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
         "score": 0
       },
-      "home_win_probability": 0.5725,
+      "home_win_probability": 0.5498,
       "projection": {
-        "home": 87,
+        "home": 86,
         "away": 85,
-        "spread_home": -2,
-        "total": 172,
+        "spread_home": -1,
+        "total": 171,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3025,11 +3023,11 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.6337,
+      "home_win_probability": 0.6602,
       "projection": {
-        "home": 92,
-        "away": 89,
-        "spread_home": -3,
+        "home": 93,
+        "away": 88,
+        "spread_home": -5,
         "total": 181,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
@@ -3073,12 +3071,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.6006,
+      "home_win_probability": 0.5725,
       "projection": {
         "home": 88,
-        "away": 85,
-        "spread_home": -3,
-        "total": 173,
+        "away": 86,
+        "spread_home": -2,
+        "total": 174,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3097,12 +3095,12 @@
         "logo": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
         "score": 0
       },
-      "home_win_probability": 0.6021,
+      "home_win_probability": 0.624,
       "projection": {
         "home": 88,
-        "away": 85,
-        "spread_home": -3,
-        "total": 173,
+        "away": 84,
+        "spread_home": -4,
+        "total": 172,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3169,7 +3167,7 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.7364,
+      "home_win_probability": 0.7539,
       "projection": {
         "home": 89,
         "away": 83,
@@ -3289,7 +3287,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.7353,
+      "home_win_probability": 0.7121,
       "projection": {
         "home": 88,
         "away": 83,
@@ -3337,7 +3335,7 @@
         "logo": "https://media-cdn.incrowdsports.com/789423ac-3cdf-4b89-b11c-b458aa5f59a6.png",
         "score": 0
       },
-      "home_win_probability": 0.5392,
+      "home_win_probability": 0.562,
       "projection": {
         "home": 86,
         "away": 85,
@@ -3361,7 +3359,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.409,
+      "home_win_probability": 0.4373,
       "projection": {
         "home": 89,
         "away": 91,
@@ -3433,7 +3431,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.4943,
+      "home_win_probability": 0.4713,
       "projection": {
         "home": 86,
         "away": 87,
@@ -3505,12 +3503,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.645,
+      "home_win_probability": 0.5961,
       "projection": {
         "home": 88,
-        "away": 85,
-        "spread_home": -3,
-        "total": 173,
+        "away": 86,
+        "spread_home": -2,
+        "total": 174,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3529,12 +3527,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.6459,
+      "home_win_probability": 0.672,
       "projection": {
-        "home": 87,
+        "home": 88,
         "away": 84,
-        "spread_home": -3,
-        "total": 171,
+        "spread_home": -4,
+        "total": 172,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3697,7 +3695,7 @@
         "logo": "https://media-cdn.incrowdsports.com/a033e5b3-0de7-48a3-98d9-d9a4b9df1f39.png",
         "score": 0
       },
-      "home_win_probability": 0.407,
+      "home_win_probability": 0.4294,
       "projection": {
         "home": 89,
         "away": 90,
@@ -3769,7 +3767,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
         "score": 0
       },
-      "home_win_probability": 0.6131,
+      "home_win_probability": 0.6347,
       "projection": {
         "home": 90,
         "away": 87,
@@ -3817,7 +3815,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.78,
+      "home_win_probability": 0.7992,
       "projection": {
         "home": 91,
         "away": 84,
@@ -3841,12 +3839,12 @@
         "logo": "https://media-cdn.cortextech.io/1b533342-78f5-4932-b714-a7d80b5826b5.png",
         "score": 0
       },
-      "home_win_probability": 0.7757,
+      "home_win_probability": 0.7952,
       "projection": {
-        "home": 89,
+        "home": 90,
         "away": 83,
-        "spread_home": -6,
-        "total": 172,
+        "spread_home": -7,
+        "total": 173,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3937,12 +3935,12 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.5755,
+      "home_win_probability": 0.5241,
       "projection": {
-        "home": 89,
+        "home": 88,
         "away": 87,
-        "spread_home": -2,
-        "total": 176,
+        "spread_home": -1,
+        "total": 175,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -3985,7 +3983,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjHHNTU0/07707827-9461-400d-8acc-355150011194.png",
         "score": 0
       },
-      "home_win_probability": 0.748,
+      "home_win_probability": 0.7693,
       "projection": {
         "home": 89,
         "away": 83,
@@ -4033,7 +4031,7 @@
         "logo": "https://media-cdn.incrowdsports.com/1efae090-16e2-4963-ae47-4b94f249c244.png",
         "score": 0
       },
-      "home_win_probability": 0.5377,
+      "home_win_probability": 0.5148,
       "projection": {
         "home": 88,
         "away": 87,
@@ -4177,7 +4175,7 @@
         "logo": "https://media-cdn.incrowdsports.com/e3dff28a-9ec6-4faf-9d96-ecbc68f75780.png",
         "score": 0
       },
-      "home_win_probability": 0.6353,
+      "home_win_probability": 0.6564,
       "projection": {
         "home": 86,
         "away": 83,
@@ -4225,7 +4223,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHL/bc3e00b2-fea4-40be-a7ec-1e633129bde3.png",
         "score": 0
       },
-      "home_win_probability": 0.5471,
+      "home_win_probability": 0.5182,
       "projection": {
         "home": 90,
         "away": 89,
@@ -4273,12 +4271,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.6368,
+      "home_win_probability": 0.6096,
       "projection": {
         "home": 90,
-        "away": 86,
-        "spread_home": -4,
-        "total": 176,
+        "away": 87,
+        "spread_home": -3,
+        "total": 177,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -4297,12 +4295,12 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCxM/a844756c-a58d-4666-93b8-48f7337bc79d.png",
         "score": 0
       },
-      "home_win_probability": 0.7132,
+      "home_win_probability": 0.694,
       "projection": {
         "home": 89,
-        "away": 86,
-        "spread_home": -3,
-        "total": 175,
+        "away": 85,
+        "spread_home": -4,
+        "total": 174,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -4369,7 +4367,7 @@
         "logo": "https://media-cdn.incrowdsports.com/d2eef4a8-62df-4fdd-9076-276004268515.png",
         "score": 0
       },
-      "home_win_probability": 0.5387,
+      "home_win_probability": 0.5158,
       "projection": {
         "home": 88,
         "away": 87,
@@ -4441,7 +4439,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.7042,
+      "home_win_probability": 0.7278,
       "projection": {
         "home": 89,
         "away": 84,
@@ -4465,12 +4463,12 @@
         "logo": "https://media-cdn.cortextech.io/cbc49cb0-99ce-4462-bdb7-56983ee03cf4.png",
         "score": 0
       },
-      "home_win_probability": 0.7411,
+      "home_win_probability": 0.7627,
       "projection": {
-        "home": 88,
+        "home": 89,
         "away": 83,
-        "spread_home": -5,
-        "total": 171,
+        "spread_home": -6,
+        "total": 172,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -4513,7 +4511,7 @@
         "logo": "https://media-cdn.incrowdsports.com/35dfa503-e417-481f-963a-bdf6f013763e.png",
         "score": 0
       },
-      "home_win_probability": 0.706,
+      "home_win_probability": 0.6865,
       "projection": {
         "home": 90,
         "away": 86,
@@ -4657,7 +4655,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/5c2f0ab6-f86a-4df0-b2f3-f9ab92f7267b.png",
         "score": 0
       },
-      "home_win_probability": 0.7028,
+      "home_win_probability": 0.6977,
       "projection": {
         "home": 88,
         "away": 83,
@@ -4729,12 +4727,12 @@
         "logo": "https://media-cdn.incrowdsports.com/817b0e58-d595-4b09-ab0b-1e7cc26249ff.png",
         "score": 0
       },
-      "home_win_probability": 0.7921,
+      "home_win_probability": 0.7765,
       "projection": {
-        "home": 92,
-        "away": 86,
+        "home": 91,
+        "away": 85,
         "spread_home": -6,
-        "total": 178,
+        "total": 176,
         "status": "experimental_elo_scoring_blend_no_ties"
       }
     },
@@ -4777,7 +4775,7 @@
         "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCiezvk/a92d4c3b-9f9c-4163-8a10-bcf8fc15893e.png",
         "score": 0
       },
-      "home_win_probability": 0.5124,
+      "home_win_probability": 0.5413,
       "projection": {
         "home": 89,
         "away": 88,
@@ -7013,9 +7011,53 @@
         74
       ],
       "pregame_home_probability": 0.62552
+    },
+    {
+      "id": "199",
+      "date": "2026-12-30T19:30:00Z",
+      "home": "VIR",
+      "away": "MIL",
+      "score": [
+        84,
+        100
+      ],
+      "pregame_home_probability": 0.64315
+    },
+    {
+      "id": "200",
+      "date": "2026-12-30T19:45:00Z",
+      "home": "PRS",
+      "away": "RED",
+      "score": [
+        73,
+        80
+      ],
+      "pregame_home_probability": 0.57748
     }
   ],
   "recent_results": [
+    {
+      "id": "200",
+      "date": "2026-12-30T19:45:00Z",
+      "home": "PRS",
+      "away": "RED",
+      "score": [
+        73,
+        80
+      ],
+      "pregame_home_probability": 0.57748
+    },
+    {
+      "id": "199",
+      "date": "2026-12-30T19:30:00Z",
+      "home": "VIR",
+      "away": "MIL",
+      "score": [
+        84,
+        100
+      ],
+      "pregame_home_probability": 0.64315
+    },
     {
       "id": "198",
       "date": "2026-12-30T19:00:00Z",
@@ -7158,28 +7200,6 @@
         70
       ],
       "pregame_home_probability": 0.61182
-    },
-    {
-      "id": "185",
-      "date": "2026-12-22T19:30:00Z",
-      "home": "VIR",
-      "away": "MAD",
-      "score": [
-        113,
-        105
-      ],
-      "pregame_home_probability": 0.59094
-    },
-    {
-      "id": "184",
-      "date": "2026-12-22T19:00:00Z",
-      "home": "MUN",
-      "away": "OLY",
-      "score": [
-        71,
-        94
-      ],
-      "pregame_home_probability": 0.3551
     }
   ],
   "coverage": "Games and ratings verified from source payload; forecast scoring experimental; no injuries or transfers"
