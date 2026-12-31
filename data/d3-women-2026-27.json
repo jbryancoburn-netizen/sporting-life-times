@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-31T02:37:18.302Z",
+  "as_of": "2026-12-31T03:36:40.840Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2886,
     "valid_fixtures": 2886,
-    "eligible_finals": 1945,
+    "eligible_finals": 1946,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 778,
+    "duplicate_scorecards_collapsed": 780,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -3227,10 +3227,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1488.7,
+      "elo": 1477.7,
       "w": 4,
-      "l": 5,
-      "games_rated": 9,
+      "l": 6,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9254,10 +9254,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1452.4,
-      "w": 2,
+      "elo": 1463.5,
+      "w": 3,
       "l": 7,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -122247,7 +122247,35 @@
       ],
       "pregame_elo_home": 1608.9,
       "pregame_elo_away": 1512.1,
-      "pred_home_pct": 63.6
+      "pred_home_pct": 63.6,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-30-565-571",
+          "date": "2026-12-30",
+          "away": "randolph-macon-college",
+          "home": "rhode-island-college",
+          "away_score": 44,
+          "home_score": 58,
+          "neutral": true,
+          "source_url": "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "official_result_sources": [
+            "https://www.goanchormen.com/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6661016",
+        "women-official-2026-12-30-565-571"
+      ],
+      "result_source_urls": [
+        "https://www.ncaa.com/game/6661016",
+        "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      ],
+      "official_result_sources": [
+        "https://www.goanchormen.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.rmcathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      ]
     },
     {
       "id": "women-6661023",
@@ -122926,7 +122954,7 @@
       "date": "2026-12-30",
       "away": "bethesda-christian",
       "home": "whittier-college",
-      "status": "live",
+      "status": "final",
       "away_score": 41,
       "home_score": 63,
       "start_time": "8:00 PM ET",
@@ -123692,9 +123720,9 @@
       "date": "2026-12-30",
       "away": "grinnell-college",
       "home": "university-of-dubuque",
-      "status": "live",
-      "away_score": 48,
-      "home_score": 57,
+      "status": "final",
+      "away_score": 54,
+      "home_score": 64,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669492",
       "source_provider": "NCAA GraphQL",
@@ -123720,7 +123748,38 @@
           "ncaa_org_id": 192,
           "source_url": "https://www.ncaa.com/json/schools"
         }
-      }
+      },
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-30-264-192",
+          "date": "2026-12-30",
+          "away": "grinnell-college",
+          "home": "university-of-dubuque",
+          "away_score": 54,
+          "home_score": 64,
+          "neutral": false,
+          "source_url": "https://udspartans.com/sports/womens-basketball/schedule?grid=true",
+          "official_result_sources": [
+            "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+            "https://udspartans.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6669492",
+        "women-official-2026-12-30-264-192"
+      ],
+      "result_source_urls": [
+        "https://udspartans.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.ncaa.com/game/6669492"
+      ],
+      "official_result_sources": [
+        "https://pioneers.grinnell.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://udspartans.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1452.4,
+      "pregame_elo_away": 1488.7,
+      "pred_home_pct": 54.1
     },
     {
       "id": "women-6669516",
@@ -125712,9 +125771,9 @@
       "date": "2026-12-30",
       "away": "westcliff",
       "home": "california-lutheran-university",
-      "status": "live",
-      "away_score": 51,
-      "home_score": 83,
+      "status": "final",
+      "away_score": 52,
+      "home_score": 85,
       "start_time": "8:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6679103",
       "source_provider": "NCAA GraphQL",
