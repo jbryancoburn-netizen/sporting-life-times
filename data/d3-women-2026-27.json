@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2026-12-31T06:01:01.900Z",
+  "as_of": "2026-12-31T08:40:25.523Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 415,
     "published_games": 2886,
     "valid_fixtures": 2886,
-    "eligible_finals": 1947,
+    "eligible_finals": 1948,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
-    "duplicate_scorecards_collapsed": 780,
+    "duplicate_scorecards_collapsed": 781,
     "competing_same_day_results": 2,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -614,10 +614,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1592.3,
-      "w": 10,
+      "elo": 1599.9,
+      "w": 11,
       "l": 1,
-      "games_rated": 11,
+      "games_rated": 12,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10451,10 +10451,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1523.1,
+      "elo": 1515.5,
       "w": 6,
-      "l": 3,
-      "games_rated": 9,
+      "l": 4,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -122977,9 +122977,9 @@
       "date": "2026-12-30",
       "away": "life-pacific",
       "home": "azusa-pacific-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 45,
+      "home_score": 65,
       "start_time": "5:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6666875",
       "source_provider": "NCAA GraphQL",
@@ -124548,7 +124548,35 @@
       },
       "pregame_elo_home": 1562.2,
       "pregame_elo_away": 1440,
-      "pred_home_pct": 74.6
+      "pred_home_pct": 74.6,
+      "superseded_results": [
+        {
+          "id": "women-official-2026-12-30-53-759",
+          "date": "2026-12-30",
+          "away": "beloit-college",
+          "home": "webster-university",
+          "away_score": 54,
+          "home_score": 87,
+          "neutral": false,
+          "source_url": "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+          "official_result_sources": [
+            "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+            "https://websterathletics.com/sports/womens-basketball/schedule?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "women-6671267",
+        "women-official-2026-12-30-53-759"
+      ],
+      "result_source_urls": [
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://www.ncaa.com/game/6671267"
+      ],
+      "official_result_sources": [
+        "https://beloitcollegeathletics.com/sports/womens-basketball/schedule/2026-2027?grid=true",
+        "https://websterathletics.com/sports/womens-basketball/schedule?grid=true"
+      ]
     },
     {
       "id": "women-6671279",
@@ -124893,9 +124921,9 @@
       "date": "2026-12-30",
       "away": "wesleyan-university-connecticut",
       "home": "babson-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 48,
+      "home_score": 74,
       "start_time": "2:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672833",
       "source_provider": "NCAA GraphQL",
@@ -124919,7 +124947,10 @@
       "venue_location": "Babson Park, MA",
       "venue_source_urls": [
         "https://athletics.wesleyan.edu/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1592.3,
+      "pregame_elo_away": 1523.1,
+      "pred_home_pct": 68.4
     },
     {
       "id": "women-6672956",
