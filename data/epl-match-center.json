@@ -3,32 +3,6 @@
   "fixtures": [
     {
       "away": {
-        "elo": 1470.044814009555,
-        "expected_goals": 1.0890903555192626,
-        "id": "368",
-        "name": "Everton"
-      },
-      "fixture_id": "401879182",
-      "home": {
-        "elo": 1535.727047370108,
-        "expected_goals": 1.6109096444807374,
-        "id": "357",
-        "name": "Leeds United"
-      },
-      "kickoff_utc": "2027-01-01T20:00:00+00:00",
-      "probabilities": {
-        "away": 0.2079877345044815,
-        "draw": 0.25,
-        "home": 0.5420122654955185
-      },
-      "projected_score": {
-        "away": 1,
-        "home": 2,
-        "method": "heuristic_unvalidated_goal_rates"
-      }
-    },
-    {
-      "away": {
         "elo": 1461.5614504376404,
         "expected_goals": 1.0585450933655163,
         "id": "360",
@@ -316,22 +290,22 @@
     {
       "away": {
         "elo": 1525.5471151118215,
-        "expected_goals": 1.250669734803022,
+        "expected_goals": 1.2595494077231415,
         "id": "362",
         "name": "Aston Villa"
       },
       "fixture_id": "401879174",
       "home": {
-        "elo": 1470.044814009555,
-        "expected_goals": 1.449330265196978,
+        "elo": 1463.3850593194654,
+        "expected_goals": 1.4404505922768585,
         "id": "368",
         "name": "Everton"
       },
       "kickoff_utc": "2027-01-05T19:30:00+00:00",
       "probabilities": {
-        "away": 0.3757228688902836,
+        "away": 0.3853055671090162,
         "draw": 0.25,
-        "home": 0.37427713110971633
+        "home": 0.36469443289098386
       },
       "projected_score": {
         "away": 1,
@@ -472,26 +446,26 @@
     {
       "away": {
         "elo": 1554.5091339227681,
-        "expected_goals": 1.20170944873688,
+        "expected_goals": 1.1928297758167608,
         "id": "382",
         "name": "Manchester City"
       },
       "fixture_id": "401879171",
       "home": {
-        "elo": 1535.727047370108,
-        "expected_goals": 1.49829055126312,
+        "elo": 1542.3868020601976,
+        "expected_goals": 1.5071702241832392,
         "id": "357",
         "name": "Leeds United"
       },
       "kickoff_utc": "2027-01-06T20:15:00+00:00",
       "probabilities": {
-        "away": 0.3230662131529185,
+        "away": 0.3136054488947514,
         "draw": 0.25,
-        "home": 0.4269337868470815
+        "home": 0.4363945511052486
       },
       "projected_score": {
         "away": 1,
-        "home": 1,
+        "home": 2,
         "method": "heuristic_unvalidated_goal_rates"
       }
     },
@@ -523,23 +497,23 @@
     },
     {
       "away": {
-        "elo": 1470.044814009555,
-        "expected_goals": 1.219467689269597,
+        "elo": 1463.3850593194654,
+        "expected_goals": 1.2105880163494775,
         "id": "368",
         "name": "Everton"
       },
       "fixture_id": "401878724",
       "home": {
         "elo": 1437.9440470573572,
-        "expected_goals": 1.480532310730403,
+        "expected_goals": 1.4894119836505224,
         "id": "388",
         "name": "Coventry"
       },
       "kickoff_utc": "2027-01-16T12:30:00+00:00",
       "probabilities": {
-        "away": 0.3420929905251223,
+        "away": 0.33256353565405206,
         "draw": 0.25,
-        "home": 0.4079070094748777
+        "home": 0.41743646434594794
       },
       "projected_score": {
         "away": 1,
@@ -731,23 +705,23 @@
     },
     {
       "away": {
-        "elo": 1535.727047370108,
-        "expected_goals": 1.2220527134762718,
+        "elo": 1542.3868020601976,
+        "expected_goals": 1.2309323863963912,
         "id": "357",
         "name": "Leeds United"
       },
       "fixture_id": "401879165",
       "home": {
         "elo": 1501.6875122629042,
-        "expected_goals": 1.4779472865237282,
+        "expected_goals": 1.4690676136036087,
         "id": "367",
         "name": "Tottenham"
       },
       "kickoff_utc": "2027-01-17T16:30:00+00:00",
       "probabilities": {
-        "away": 0.34487200862439593,
+        "away": 0.35443123827294476,
         "draw": 0.25,
-        "home": 0.40512799137560407
+        "home": 0.39556876172705524
       },
       "projected_score": {
         "away": 1,
@@ -782,8 +756,16 @@
       }
     }
   ],
-  "issued_at_utc": "2027-01-01T17:47:43.201836+00:00",
+  "issued_at_utc": "2027-01-01T22:56:53.166974+00:00",
   "recent_results": [
+    {
+      "away": "Everton",
+      "away_score": 1,
+      "fixture_id": "401879182",
+      "home": "Leeds United",
+      "home_score": 3,
+      "kickoff_utc": "2027-01-01T20:00:00+00:00"
+    },
     {
       "away": "Liverpool",
       "away_score": 5,
@@ -917,14 +899,6 @@
       "away_score": 0,
       "fixture_id": "401879196",
       "home": "Ipswich",
-      "home_score": 0,
-      "kickoff_utc": "2026-12-26T15:00:00+00:00"
-    },
-    {
-      "away": "Brighton",
-      "away_score": 4,
-      "fixture_id": "401878734",
-      "home": "Fulham",
       "home_score": 0,
       "kickoff_utc": "2026-12-26T15:00:00+00:00"
     }
