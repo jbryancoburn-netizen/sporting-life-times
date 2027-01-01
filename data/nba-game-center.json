@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T06:41:15.610295+00:00",
+  "updated_at": "2027-01-01T15:24:21.761658+00:00",
   "source": "Attribution per game; NBA.com official LiveData or ESPN completed-game box scores",
   "games": [
     {
@@ -548,7 +548,65 @@
           "fta": 0
         }
       ],
-      "source": "ESPN completed-game box score"
+      "source": "ESPN completed-game box score",
+      "period_scores": {
+        "home": [
+          33,
+          38,
+          23,
+          27
+        ],
+        "away": [
+          25,
+          27,
+          29,
+          21
+        ]
+      },
+      "team_comparison": {
+        "away": {
+          "FG%": 44.0,
+          "3PT%": 35.0,
+          "FT%": 77.0,
+          "REB": 35.0,
+          "AST": 18.0,
+          "TO": 13.0,
+          "FAST BREAK": 11.0,
+          "PAINT": 44.0
+        },
+        "home": {
+          "FG%": 49.0,
+          "3PT%": 35.0,
+          "FT%": 78.0,
+          "REB": 48.0,
+          "AST": 28.0,
+          "TO": 12.0,
+          "FAST BREAK": 10.0,
+          "PAINT": 44.0
+        }
+      },
+      "possession_stats": {
+        "source": "ESPN completed-game team box score",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910234",
+        "regular_season": true,
+        "season": "2026-27",
+        "away": {
+          "code": "NYK",
+          "points": 102,
+          "fga": 77,
+          "oreb": 11,
+          "tov": 13,
+          "fta": 30
+        },
+        "home": {
+          "code": "PHX",
+          "points": 121,
+          "fga": 89,
+          "oreb": 18,
+          "tov": 12,
+          "fta": 23
+        }
+      }
     },
     {
       "id": "espn-nba-401910233",
@@ -1006,7 +1064,65 @@
           "fta": 1
         }
       ],
-      "source": "ESPN completed-game box score"
+      "source": "ESPN completed-game box score",
+      "period_scores": {
+        "home": [
+          23,
+          33,
+          30,
+          28
+        ],
+        "away": [
+          24,
+          30,
+          33,
+          22
+        ]
+      },
+      "team_comparison": {
+        "away": {
+          "FG%": 49.0,
+          "3PT%": 45.0,
+          "FT%": 67.0,
+          "REB": 40.0,
+          "AST": 24.0,
+          "TO": 16.0,
+          "FAST BREAK": 17.0,
+          "PAINT": 28.0
+        },
+        "home": {
+          "FG%": 44.0,
+          "3PT%": 46.0,
+          "FT%": 79.0,
+          "REB": 37.0,
+          "AST": 24.0,
+          "TO": 10.0,
+          "FAST BREAK": 15.0,
+          "PAINT": 34.0
+        }
+      },
+      "possession_stats": {
+        "source": "ESPN completed-game team box score",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910233",
+        "regular_season": true,
+        "season": "2026-27",
+        "away": {
+          "code": "MIA",
+          "points": 109,
+          "fga": 75,
+          "oreb": 7,
+          "tov": 16,
+          "fta": 30
+        },
+        "home": {
+          "code": "OKC",
+          "points": 114,
+          "fga": 84,
+          "oreb": 7,
+          "tov": 10,
+          "fta": 28
+        }
+      }
     },
     {
       "id": "espn-nba-401910232",
@@ -1518,7 +1634,65 @@
           "fta": 4
         }
       ],
-      "source": "ESPN completed-game box score"
+      "source": "ESPN completed-game box score",
+      "period_scores": {
+        "home": [
+          28,
+          31,
+          19,
+          33
+        ],
+        "away": [
+          32,
+          37,
+          21,
+          26
+        ]
+      },
+      "team_comparison": {
+        "away": {
+          "FG%": 48.0,
+          "3PT%": 33.0,
+          "FT%": 79.0,
+          "REB": 35.0,
+          "AST": 26.0,
+          "TO": 18.0,
+          "FAST BREAK": 23.0,
+          "PAINT": 46.0
+        },
+        "home": {
+          "FG%": 48.0,
+          "3PT%": 20.0,
+          "FT%": 79.0,
+          "REB": 44.0,
+          "AST": 17.0,
+          "TO": 17.0,
+          "FAST BREAK": 7.0,
+          "PAINT": 68.0
+        }
+      },
+      "possession_stats": {
+        "source": "ESPN completed-game team box score",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910232",
+        "regular_season": true,
+        "season": "2026-27",
+        "away": {
+          "code": "LAL",
+          "points": 116,
+          "fga": 83,
+          "oreb": 10,
+          "tov": 18,
+          "fta": 29
+        },
+        "home": {
+          "code": "NOP",
+          "points": 111,
+          "fga": 88,
+          "oreb": 15,
+          "tov": 17,
+          "fta": 28
+        }
+      }
     },
     {
       "id": "espn-nba-401910231",
@@ -2120,7 +2294,65 @@
           "fta": 2
         }
       ],
-      "source": "ESPN completed-game box score"
+      "source": "ESPN completed-game box score",
+      "period_scores": {
+        "home": [
+          31,
+          21,
+          24,
+          29
+        ],
+        "away": [
+          25,
+          41,
+          31,
+          32
+        ]
+      },
+      "team_comparison": {
+        "away": {
+          "FG%": 49.0,
+          "3PT%": 42.0,
+          "FT%": 75.0,
+          "REB": 34.0,
+          "AST": 30.0,
+          "TO": 8.0,
+          "FAST BREAK": 19.0,
+          "PAINT": 42.0
+        },
+        "home": {
+          "FG%": 46.0,
+          "3PT%": 26.0,
+          "FT%": 89.0,
+          "REB": 47.0,
+          "AST": 20.0,
+          "TO": 16.0,
+          "FAST BREAK": 14.0,
+          "PAINT": 52.0
+        }
+      },
+      "possession_stats": {
+        "source": "ESPN completed-game team box score",
+        "source_url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910231",
+        "regular_season": true,
+        "season": "2026-27",
+        "away": {
+          "code": "BKN",
+          "points": 129,
+          "fga": 94,
+          "oreb": 8,
+          "tov": 8,
+          "fta": 20
+        },
+        "home": {
+          "code": "SAC",
+          "points": 105,
+          "fga": 89,
+          "oreb": 15,
+          "tov": 16,
+          "fta": 18
+        }
+      }
     },
     {
       "id": "espn-nba-401910230",
@@ -288720,5 +288952,6 @@
     "boxscores_with_players": 506,
     "first_game_date": "2026-10-20T19:00Z",
     "last_game_date": "2027-01-01T02:00Z"
-  }
+  },
+  "enriched_at": "2027-01-01T15:24:28.056774+00:00"
 }
