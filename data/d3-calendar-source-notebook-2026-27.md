@@ -7,9 +7,9 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Measure | Men | Women |
 |---|---:|---:|
 | NCAA-listed teams | 406 | 415 |
-| University schedules | 375 | 383 |
+| University schedules | 376 | 384 |
 | Official conference calendars | 30 | 31 |
-| School and conference calendars unresolved | 1 | 1 |
+| School and conference calendars unresolved | 0 | 0 |
 
 ## Men — verified calendar source URLs
 
@@ -135,7 +135,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Grove City College (265) | verified_university | [Exact verified URL](https://athletics.gcc.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Guilford College (1112) | verified_university | [Exact verified URL](https://guilfordquakers.com/sports/mens-basketball/schedule/2026-27?grid=true) | 23 |
 | Gustavus Adolphus College (266) | verified_university | [Exact verified URL](https://gogusties.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
-| Gwynedd Mercy University (12399) | verified_university | [Exact verified URL](https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true) | 22 |
+| Gwynedd Mercy University (12399) | verified_university | [Exact verified URL](https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true) | 23 |
 | Hamilton College (267) | verified_university | [Exact verified URL](https://athletics.hamilton.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 15 |
 | Hamline University (268) | verified_university | [Exact verified URL](https://www.hamlineathletics.com/sports/mens-basketball/schedule?grid=true) | 15 |
 | Hampden-Sydney College (269) | verified_university | [Exact verified URL](https://www.hscathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
@@ -229,7 +229,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Nebraska Wesleyan University (462) | verified_university | [Exact verified URL](https://www.nwusports.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Neumann University (1254) | verified_university | [Exact verified URL](https://www.neumannathletics.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 21 |
 | New England College (467) | verified_university | [Exact verified URL](https://athletics.nec.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
-| New York University (479) | verified_university | [Exact verified URL](https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
+| New York University (479) | verified_university | [Exact verified URL](https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | Nichols College (484) | verified_university | [Exact verified URL](https://www.nicholsathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 20 |
 | North Carolina Wesleyan University (491) | verified_university | [Exact verified URL](https://ncwsports.com/sports/mens-basketball/schedule?grid=true) | 21 |
 | North Central College (492) | verified_university | [Exact verified URL](https://northcentralcardinals.com/sports/mens-basketball/schedule/2026-2027?grid=true) | 17 |
@@ -270,6 +270,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Rhodes College (573) | verified_university | [Exact verified URL](https://www.rhodeslynx.com/sports/mens-basketball/schedule/2026-27?grid=true) | 14 |
 | Ripon College (577) | verified_university | [Exact verified URL](https://riponredhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 22 |
 | Rivier University (18422) | verified_university | [Exact verified URL](https://www.rivierathletics.com/sports/mens-basketball/schedule?grid=true) | 16 |
+| Roanoke College (578) | verified_university | [Exact verified URL](https://maroons.roanoke.edu/sports/mens-basketball/schedule/2026-27?grid=true) | 21 |
 | Rochester Institute of Technology (580) | verified_university | [Exact verified URL](https://www.ritathletics.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
 | Rockford University (582) | verified_university | [Exact verified URL](https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true) | 18 |
 | Roger Williams University (583) | verified_university | [Exact verified URL](https://www.rwuhawks.com/sports/mens-basketball/schedule/2026-27?grid=true) | 19 |
@@ -425,7 +426,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
-| Roanoke College (578) | [NCAA athletics](https://maroons.roanoke.edu/) | temporary_network_failure; Retry prior official published schedule without deleting verified entries; 9 URLs checked | 5 |
 
 ## Women — verified calendar source URLs
 
@@ -693,6 +693,7 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 | Rhodes College (573) | verified_university | [Exact verified URL](https://www.rhodeslynx.com/sports/womens-basketball/schedule/2026-27?grid=true) | 15 |
 | Ripon College (577) | verified_university | [Exact verified URL](https://riponredhawks.com/sports/womens-basketball/schedule?grid=true) | 21 |
 | Rivier University (18422) | verified_university | [Exact verified URL](https://www.rivierathletics.com/sports/womens-basketball/schedule?grid=true) | 15 |
+| Roanoke College (578) | verified_university | [Exact verified URL](https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true) | 20 |
 | Rochester Institute of Technology (580) | verified_university | [Exact verified URL](https://www.ritathletics.com/sports/womens-basketball/schedule/2026-27?grid=true) | 17 |
 | Rockford University (582) | verified_university | [Exact verified URL](https://www.rockfordregents.com/sports/womens-basketball/schedule/2026-27?grid=true) | 18 |
 | Roger Williams University (583) | verified_university | [Exact verified URL](https://www.rwuhawks.com/sports/womens-basketball/schedule/2026-27?grid=true) | 17 |
@@ -850,7 +851,6 @@ No schedule row is evidence of a final score. Access restrictions must not be by
 
 | School / NCAA ID | Starting official school site | Failure / exact next action | Games confirmed by opponents |
 |---|---|---|---:|
-| Roanoke College (578) | [NCAA athletics](https://maroons.roanoke.edu/) | temporary_network_failure; Retry prior official published schedule without deleting verified entries; 9 URLs checked | 5 |
 
 ## Ongoing refresh procedure
 

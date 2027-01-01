@@ -3,19 +3,18 @@
   "division": "d3",
   "gender": "women",
   "season": "2026-27",
-  "generated_utc": "2026-12-31T16:31:08.529469+00:00",
+  "generated_utc": "2027-01-01T01:27:32.864289+00:00",
   "source": "NCAA 2026-27 member directory + year/gender-validated official school athletics calendars",
   "scope": "NCAA membership-wide first pass; sources without independently validated 2026-27 schedules excluded",
   "ncaa_confirmed_programs": 415,
-  "verified_source_calendars": 383,
+  "verified_source_calendars": 384,
   "official_conference_calendar_fallbacks": 31,
   "school_calendars_checked": 415,
-  "school_calendars_missing": 32,
-  "school_calendars_unresolved": 1,
+  "school_calendars_missing": 31,
+  "school_calendars_unresolved": 0,
   "source_status_counts": {
-    "parsed": 383,
-    "parsed_conference": 31,
-    "failed": 1
+    "parsed": 384,
+    "parsed_conference": 31
   },
   "last_verified_school_source": {
     "4": "https://adrianbulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true",
@@ -439,32 +438,12 @@
     "30081": "https://gounitedeast.com/schedule.aspx?schedule=3833",
     "30189": "https://gounitedeast.com/schedule.aspx?schedule=3832"
   },
-  "unverified_school_review": [
-    {
-      "ncaa_org_id": 578,
-      "school": "Roanoke College",
-      "conference": "Old Dominion Athletic Conf.",
-      "category": "temporary_network_failure",
-      "failed_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "last_successful_school_schedule_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
-      "discovered_schedule_links": [],
-      "checked_schedule_candidates": 9,
-      "next_action": "Retry prior official published schedule without deleting verified entries",
-      "opponent_published_fixtures": 5,
-      "opponent_source_examples": [
-        "https://charlotte.jwuathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.marymountsaints.com/sports/womens-basketball/schedule/2026-27?grid=true",
-        "https://www.fdudevils.com/sports/womens-basketball/schedule?grid=true"
-      ]
-    }
-  ],
+  "unverified_school_review": [],
   "unverified_school_summary": {
-    "remaining_unverified_school_calendars": 1,
+    "remaining_unverified_school_calendars": 0,
     "missing_schools_with_at_least_10_opponent_sourced_games": 0,
     "missing_schools_with_zero_opponent_sourced_games": 0,
-    "recovery_reason_counts": {
-      "temporary_network_failure": 1
-    }
+    "recovery_reason_counts": {}
   },
   "no_athletics_host": 0,
   "source_audit": [
@@ -923,7 +902,7 @@
         "identity_or_conditional_opponent_unresolved": 5,
         "both_teams_verified_site_unknown": 10
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 0,
       "candidate_urls_tried": 1
     },
     {
@@ -1251,7 +1230,7 @@
         "identity_or_conditional_opponent_unresolved": 13,
         "both_teams_verified_site_unknown": 6
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 0,
       "candidate_urls_tried": 1
     },
     {
@@ -1881,7 +1860,7 @@
         "identity_or_conditional_opponent_unresolved": 3,
         "both_teams_verified_site_unknown": 10
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 0,
       "candidate_urls_tried": 1
     },
     {
@@ -1990,7 +1969,7 @@
         "both_teams_verified_site_unknown": 9,
         "identity_or_conditional_opponent_unresolved": 5
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 0,
       "candidate_urls_tried": 1
     },
     {
@@ -2528,7 +2507,7 @@
         "identity_or_conditional_opponent_unresolved": 16,
         "both_teams_verified_site_unknown": 6
       },
-      "official_print_schedule_verification_error": "HTTP Error 405: Not Allowed",
+      "site_rows_correlated_by_exact_presto_uid": 0,
       "candidate_urls_tried": 1
     },
     {
@@ -3610,7 +3589,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "status": "parsed",
@@ -3917,7 +3896,7 @@
         "bye_or_missing_opponent": 10
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 570,
@@ -3981,16 +3960,18 @@
     },
     {
       "owner_org_id": 578,
-      "source_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule/2026-27?grid=true",
-      "status": "failed",
-      "error": "<urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out> | <urlopen error timed out>",
-      "candidate_urls_tried": 9,
-      "rejected_page_evidence": [],
-      "conference_page_evidence": [],
-      "discovered_schedule_links": [],
+      "source_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+      "readable_rows": 30,
+      "verified_member_opponents": 20,
+      "excluded_rows": {
+        "identity_not_d3_matched_but_posted": 7,
+        "conditional_or_ambiguous_opponent": 3
+      },
+      "status": "parsed",
       "calendar_origin": "NCAA_directory_athletics_hostname",
-      "retained_previous_fixtures": 20,
-      "retained_verified_fixtures": 20
+      "candidate_urls_tried": 1,
+      "verified_direct_url": "https://maroons.roanoke.edu/sports/womens-basketball/schedule?grid=true",
+      "discovery_method": "previously_verified_source"
     },
     {
       "owner_org_id": 580,
@@ -6676,7 +6657,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 2810,
@@ -6736,7 +6717,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 8490,
@@ -6824,7 +6805,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 8688,
@@ -7693,7 +7674,7 @@
         "bye_or_missing_opponent": 9
       },
       "coverage_note": "Conference games only; school must verify nonconference dates and game times",
-      "failed_school_calendar_urls": 15
+      "failed_school_calendar_urls": 9
     },
     {
       "owner_org_id": 30044,
@@ -82216,7 +82197,7 @@
       "venue_location": "Alumni Gymnasium",
       "network_as_posted": "",
       "radio_as_posted": "",
-      "tournament": "",
+      "tournament": "W, 66-44",
       "neutral_home_designation_unconfirmed": false
     },
     {
