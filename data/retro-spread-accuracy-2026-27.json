@@ -2,9 +2,9 @@
   "season": "2026-27",
   "sport": "NCAA men's Division I basketball",
   "method": "Immutable prior-day and independently verified pretipoff forecasts versus verified in-season D-I finals",
-  "updated_at_utc": "2027-01-01T21:52:48+00:00",
+  "updated_at_utc": "2027-01-01T23:55:00+00:00",
   "archived_predictions": 1887,
-  "pending_finals": 183,
+  "pending_finals": 182,
   "excluded_orientation_mismatches": [
     "espn:401918053",
     "espn:401919029",
@@ -42,11 +42,11 @@
     "espn:401932058"
   ],
   "summary": {
-    "games": 1670,
-    "correct_winners": 1213,
-    "winner_accuracy": 0.72635,
-    "margin_mae": 11.5617,
-    "brier": 0.180491
+    "games": 1671,
+    "correct_winners": 1214,
+    "winner_accuracy": 0.72651,
+    "margin_mae": 11.556,
+    "brier": 0.180459
   },
   "by_date": {
     "2026-11-06": {
@@ -365,11 +365,11 @@
       "brier": 0.253059
     },
     "2027-01-01": {
-      "games": 7,
-      "correct_winners": 6,
-      "winner_accuracy": 0.85714,
-      "margin_mae": 9.9286,
-      "brier": 0.154725
+      "games": 8,
+      "correct_winners": 7,
+      "winner_accuracy": 0.875,
+      "margin_mae": 8.9375,
+      "brier": 0.151285
     }
   },
   "coverage_by_date": {
@@ -716,8 +716,8 @@
       "coverage": 1.0
     },
     "2027-01-01": {
-      "verified_finals": 7,
-      "scored": 7,
+      "verified_finals": 8,
+      "scored": 8,
       "missing": 0,
       "coverage": 1.0
     }
@@ -30709,6 +30709,24 @@
       "ratings_as_of": "2026-12-28",
       "venue_verification": "verified_home",
       "venue_arena": "Winthrop Coliseum",
+      "home_court_elo_applied": 100
+    },
+    {
+      "date": "2027-01-01",
+      "id": "espn:401924033",
+      "home_id": "ncaa:609840",
+      "away_id": "ncaa:609598",
+      "predicted_home_margin": 6.0,
+      "actual_home_margin": 8,
+      "absolute_margin_error": 2.0,
+      "predicted_home_win_probability": 0.643346,
+      "winner_correct": true,
+      "brier": 0.12720208,
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "captured_at_utc": "2026-12-29T11:33:30.713392+00:00",
+      "ratings_as_of": "2026-12-28",
+      "venue_verification": "verified_home",
+      "venue_arena": "Carilion Clinic Court at the Dedmon Center",
       "home_court_elo_applied": 100
     },
     {
