@@ -1,23 +1,23 @@
 {
-  "checked_at": "2026-12-31T19:03:07.773088+00:00",
+  "checked_at": "2027-01-01T00:38:57.684588+00:00",
   "elo": {
     "teams": 30,
-    "completed_games": 497,
-    "games_played": 497,
+    "completed_games": 502,
+    "games_played": 502,
     "missing_final_ids": [],
     "conflicting_final_ids": [],
     "invalid_final_ids": []
   },
   "box_scores": {
-    "completed_games": 497,
-    "player_lines": 10957,
-    "updated_at": "2026-12-31T18:59:26.795158+00:00",
-    "age_hours": 0.06,
+    "completed_games": 502,
+    "player_lines": 11067,
+    "updated_at": "2027-01-01T00:08:07.234826+00:00",
+    "age_hours": 0.51,
     "fixtures_missing_player_boxes": 0
   },
   "scoreboard": {
-    "updated_at": "2026-12-31T18:59:26.427994+00:00",
-    "age_hours": 0.06,
+    "updated_at": "2027-01-01T00:08:06.579618+00:00",
+    "age_hours": 0.51,
     "games": 30,
     "live_games": 1,
     "overdue_scheduled_ids": []
@@ -25,20 +25,22 @@
   "player_stats": {
     "players": 522,
     "leader_rows": 120,
-    "updated_at": "2026-12-31T18:59:33.504453+00:00",
-    "age_hours": 0.06
+    "updated_at": "2027-01-01T00:08:19.583895+00:00",
+    "age_hours": 0.51
   },
   "news": {
     "stories": 100,
-    "updated_at": "2026-12-31T18:57:33.251731+00:00",
-    "age_hours": 0.09
+    "updated_at": "2027-01-01T00:14:52.638662+00:00",
+    "age_hours": 0.4
   },
   "roster": {
-    "injuries": 116,
+    "injuries": 120,
     "transactions": 10,
-    "injury_age_hours": 3.32,
+    "injury_age_hours": 2.8,
     "transaction_age_hours": null
   },
-  "issues": [],
-  "status": "healthy"
+  "issues": [
+    "scoreboard_stale"
+  ],
+  "status": "attention"
 }
