@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2027-01-01T22:15:11.651Z",
+  "as_of": "2027-01-01T23:41:21.134Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -16,11 +16,11 @@
     "confirmed_d3_teams": 406,
     "published_games": 3108,
     "valid_fixtures": 3108,
-    "eligible_finals": 1942,
+    "eligible_finals": 1944,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
-    "duplicate_scorecards_collapsed": 762,
+    "duplicate_scorecards_collapsed": 763,
     "competing_same_day_results": 0,
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
@@ -1108,10 +1108,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1501,
+      "elo": 1490.7,
       "w": 5,
-      "l": 5,
-      "games_rated": 10,
+      "l": 6,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -3286,10 +3286,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1555.1,
-      "w": 8,
+      "elo": 1561.9,
+      "w": 9,
       "l": 2,
-      "games_rated": 10,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -7375,10 +7375,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1458.7,
+      "elo": 1451.9,
       "w": 3,
-      "l": 7,
-      "games_rated": 10,
+      "l": 8,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -8126,10 +8126,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1487.4,
-      "w": 4,
+      "elo": 1497.6,
+      "w": 5,
       "l": 5,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -127911,9 +127911,9 @@
       "date": "2027-01-01",
       "away": "clarkson-university",
       "home": "washington-st-louis",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 30,
+      "home_score": 49,
       "start_time": "6:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664425",
       "source_provider": "NCAA GraphQL",
@@ -128016,9 +128016,9 @@
       "date": "2027-01-01",
       "away": "rockford-university",
       "home": "grinnell-college",
-      "status": "live",
-      "away_score": 46,
-      "home_score": 65,
+      "status": "final",
+      "away_score": 95,
+      "home_score": 126,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667594",
       "source_provider": "NCAA GraphQL",
@@ -128044,16 +128044,47 @@
       "venue_source_urls": [
         "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "superseded_results": [
+        {
+          "id": "men-official-2027-01-01-582-264",
+          "date": "2027-01-01",
+          "away": "rockford-university",
+          "home": "grinnell-college",
+          "away_score": 95,
+          "home_score": 126,
+          "neutral": false,
+          "source_url": "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+          "official_result_sources": [
+            "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+            "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
+          ]
+        }
+      ],
+      "result_source_game_ids": [
+        "men-6667594",
+        "men-official-2027-01-01-582-264"
+      ],
+      "result_source_urls": [
+        "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.ncaa.com/game/6667594"
+      ],
+      "official_result_sources": [
+        "https://pioneers.grinnell.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+        "https://www.rockfordregents.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "pregame_elo_home": 1555.1,
+      "pregame_elo_away": 1458.7,
+      "pred_home_pct": 71.7
     },
     {
       "id": "men-6669073",
       "date": "2027-01-01",
       "away": "bridgewater-state-university",
       "home": "springfield-college",
-      "status": "live",
-      "away_score": 29,
-      "home_score": 24,
+      "status": "final",
+      "away_score": 77,
+      "home_score": 90,
       "start_time": "5:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669073",
       "source_provider": "NCAA GraphQL",
@@ -128079,7 +128110,10 @@
       "venue_source_urls": [
         "https://springfieldcollegepride.com/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.bsubears.com/sports/mbkb/2026-27/schedule?print=ical"
-      ]
+      ],
+      "pregame_elo_home": 1487.4,
+      "pregame_elo_away": 1501,
+      "pred_home_pct": 57.3
     },
     {
       "id": "men-6670895",
@@ -128646,7 +128680,7 @@
     {
       "id": "men-6664553",
       "date": "2027-01-02",
-      "away": "tba",
+      "away": "hardin-simmons-university",
       "home": "williams-college",
       "status": "scheduled",
       "away_score": null,
@@ -128656,8 +128690,14 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "hardin-simmons",
+          "source_slug": "hardin-simmons",
+          "ncaa_org_id": 271,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "williams",
           "source_slug": "williams",
@@ -128783,7 +128823,7 @@
     {
       "id": "men-6667234",
       "date": "2027-01-02",
-      "away": "tba",
+      "away": "johns-hopkins-university",
       "home": "wheaton-college-illinois",
       "status": "scheduled",
       "away_score": null,
@@ -128793,8 +128833,14 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": false,
+      "elo_eligible": true,
       "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "johns-hopkins",
+          "source_slug": "johns-hopkins",
+          "ncaa_org_id": 322,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
         "home": {
           "source_id": "wheaton-il",
           "source_slug": "wheaton-il",
