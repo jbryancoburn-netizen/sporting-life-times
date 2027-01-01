@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2027-01-01T00:17:31.687Z",
+  "as_of": "2027-01-01T21:53:47.012Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,9 +14,9 @@
   "coverage": {
     "discovered_teams": 648,
     "confirmed_d3_teams": 415,
-    "published_games": 3067,
-    "valid_fixtures": 3067,
-    "eligible_finals": 1960,
+    "published_games": 3068,
+    "valid_fixtures": 3068,
+    "eligible_finals": 1962,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
     "reviewed_fixture_duplicates": 8,
@@ -7843,10 +7843,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1494.7,
+      "elo": 1481,
       "w": 5,
-      "l": 6,
-      "games_rated": 11,
+      "l": 7,
+      "games_rated": 12,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -8428,10 +8428,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1428.5,
+      "elo": 1418.9,
       "w": 2,
-      "l": 9,
-      "games_rated": 11,
+      "l": 10,
+      "games_rated": 12,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -8927,10 +8927,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1512.7,
-      "w": 6,
+      "elo": 1526.3,
+      "w": 7,
       "l": 4,
-      "games_rated": 10,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -9429,10 +9429,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1499.1,
-      "w": 5,
+      "elo": 1508.7,
+      "w": 6,
       "l": 5,
-      "games_rated": 10
+      "games_rated": 11
     },
     {
       "id": "university-of-minnesota-morris",
@@ -126629,9 +126629,9 @@
       "date": "2026-12-31",
       "away": "suny-cortland",
       "home": "babson-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 63,
+      "home_score": 74,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6672826",
       "source_provider": "NCAA GraphQL",
@@ -126978,9 +126978,9 @@
       "date": "2027-01-01",
       "away": "umass-dartmouth",
       "home": "stockton-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 67,
+      "home_score": 53,
       "start_time": "12:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6669825",
       "source_provider": "NCAA GraphQL",
@@ -127001,9 +127001,9 @@
       "date": "2027-01-01",
       "away": "trinity-college-connecticut",
       "home": "springfield-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 68,
+      "home_score": 44,
       "start_time": "2:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6669857",
       "source_provider": "NCAA GraphQL",
@@ -127027,7 +127027,10 @@
       "venue_location": "Springfield, MA",
       "venue_source_urls": [
         "https://bantamsports.com/sports/womens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1494.7,
+      "pregame_elo_away": 1512.7,
+      "pred_home_pct": 56.7
     },
     {
       "id": "women-6675262",
@@ -127096,6 +127099,31 @@
       "venue_source_urls": [
         "https://tlubulldogs.com/sports/womens-basketball/schedule/2026-27?grid=true"
       ]
+    },
+    {
+      "id": "women-official-2027-01-01-656-681",
+      "date": "2027-01-01",
+      "away": "university-of-massachusetts-dartmouth",
+      "home": "stockton-university",
+      "status": "final",
+      "away_score": 67,
+      "home_score": 53,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "Springfield, Mass.",
+      "source_url": "https://www.corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+      "official_result_sources": [
+        "https://www.corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.stocktonathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "elo_eligible": true,
+      "venue_source_urls": [
+        "https://www.corsairathletics.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.stocktonathletics.com/sports/womens-basketball/schedule?grid=true"
+      ],
+      "pregame_elo_home": 1428.5,
+      "pregame_elo_away": 1499.1,
+      "pred_home_pct": 40
     },
     {
       "id": "women-6657910",

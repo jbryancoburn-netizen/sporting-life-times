@@ -4,7 +4,7 @@
   "gender": "men",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2027-01-01T00:17:24.339Z",
+  "as_of": "2027-01-01T21:53:37.608Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,9 +14,9 @@
   "coverage": {
     "discovered_teams": 690,
     "confirmed_d3_teams": 406,
-    "published_games": 3106,
-    "valid_fixtures": 3106,
-    "eligible_finals": 1941,
+    "published_games": 3108,
+    "valid_fixtures": 3108,
+    "eligible_finals": 1942,
     "reviewed_external_finals": 5,
     "reviewed_postponements": 0,
     "reviewed_fixture_duplicates": 10,
@@ -3366,10 +3366,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1485.1,
+      "elo": 1492.2,
       "w": 6,
-      "l": 7,
-      "games_rated": 13
+      "l": 6,
+      "games_rated": 12
     },
     {
       "id": "hamilton-college",
@@ -3477,10 +3477,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1521.1,
+      "elo": 1509.7,
       "w": 8,
-      "l": 5,
-      "games_rated": 13,
+      "l": 6,
+      "games_rated": 14,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -4130,10 +4130,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1538,
-      "w": 6,
+      "elo": 1549.4,
+      "w": 7,
       "l": 3,
-      "games_rated": 9,
+      "games_rated": 10,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -5986,10 +5986,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1584.1,
-      "w": 9,
+      "elo": 1576.9,
+      "w": 8,
       "l": 0,
-      "games_rated": 9,
+      "games_rated": 8,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -10981,10 +10981,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1602,
-      "w": 10,
+      "elo": 1609.8,
+      "w": 11,
       "l": 0,
-      "games_rated": 10,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -11228,10 +11228,10 @@
       "membership_year": 2027,
       "provisional_member": false,
       "identity_source": "NCAA official 2026–27 Division III basketball sport sponsorship",
-      "elo": 1541.2,
+      "elo": 1533.3,
       "w": 7,
-      "l": 3,
-      "games_rated": 10,
+      "l": 4,
+      "games_rated": 11,
       "logo_source": "NCAA school index · exact organization ID"
     },
     {
@@ -37638,6 +37638,7 @@
       "venue_source_urls": [
         "https://roanokemaroons.com/sports/mens-basketball/stats/2026-27/salisbury-university/boxscore/10117",
         "https://suseagulls.com/news/2026/11/14/mens-basketball-falls-to-roanoke-in-frankie-allen-tip-off-classic-final.aspx",
+        "https://maroons.roanoke.edu/sports/mens-basketball/schedule/2026-27?grid=true",
         "https://www.suseagulls.com/sports/mens-basketball/schedule/2026-27?grid=true"
       ]
     },
@@ -127754,7 +127755,7 @@
       "source_provider": "NCAA GraphQL",
       "network": "",
       "neutral": false,
-      "elo_eligible": true,
+      "elo_eligible": false,
       "scoreboard_team_aliases": {
         "home": {
           "source_id": "new-york-u",
@@ -127765,7 +127766,9 @@
       },
       "pregame_elo_home": 1576.9,
       "pregame_elo_away": 1492.2,
-      "pred_home_pct": 70.3
+      "pred_home_pct": 70.3,
+      "result_disputed": true,
+      "result_dispute_kind": "independent"
     },
     {
       "id": "men-6679915",
@@ -127931,9 +127934,9 @@
       "date": "2027-01-01",
       "away": "williams-college",
       "home": "wheaton-college-illinois",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 56,
+      "home_score": 77,
       "start_time": "1:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6664552",
       "source_provider": "NCAA GraphQL",
@@ -127960,16 +127963,19 @@
         "home_org_id": 789,
         "neutral": true,
         "source_url": "https://athletics.wheaton.edu/sports/mens-basketball/schedule/2026-27?grid=true"
-      }
+      },
+      "pregame_elo_home": 1602,
+      "pregame_elo_away": 1541.2,
+      "pred_home_pct": 67.4
     },
     {
       "id": "men-6666029",
       "date": "2027-01-01",
       "away": "johns-hopkins-university",
       "home": "hardin-simmons-university",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "final",
+      "away_score": 100,
+      "home_score": 74,
       "start_time": "3:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6666029",
       "source_provider": "NCAA GraphQL",
@@ -128000,16 +128006,19 @@
       "venue_source_urls": [
         "https://hsuathletics.com/sports/mens-basketball/schedule?grid=true",
         "https://www.hopkinssports.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ]
+      ],
+      "pregame_elo_home": 1521.1,
+      "pregame_elo_away": 1538,
+      "pred_home_pct": 47.6
     },
     {
       "id": "men-6667594",
       "date": "2027-01-01",
       "away": "rockford-university",
       "home": "grinnell-college",
-      "status": "scheduled",
-      "away_score": null,
-      "home_score": null,
+      "status": "live",
+      "away_score": 43,
+      "home_score": 53,
       "start_time": "4:00 PM ET",
       "source_url": "https://www.ncaa.com/game/6667594",
       "source_provider": "NCAA GraphQL",
@@ -128635,6 +128644,29 @@
       }
     },
     {
+      "id": "men-6664553",
+      "date": "2027-01-02",
+      "away": "tba",
+      "home": "williams-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6664553",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "williams",
+          "source_slug": "williams",
+          "ncaa_org_id": 789,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
       "id": "men-6664897",
       "date": "2027-01-02",
       "away": "cal-prestige",
@@ -128747,6 +128779,29 @@
       "venue_source_urls": [
         "https://athletics.bethel.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ]
+    },
+    {
+      "id": "men-6667234",
+      "date": "2027-01-02",
+      "away": "tba",
+      "home": "wheaton-college-illinois",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "8:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6667234",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "wheaton-il",
+          "source_slug": "wheaton-il",
+          "ncaa_org_id": 778,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
     },
     {
       "id": "men-6667579",

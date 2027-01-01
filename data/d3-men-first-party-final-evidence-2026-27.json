@@ -20957,6 +20957,18 @@
       "owner_org_id": 778
     },
     {
+      "date": "2027-01-01",
+      "away_org_id": 778,
+      "home_org_id": 789,
+      "away_score": 77,
+      "home_score": 56,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "San Antonio, Texas",
+      "source_url": "https://athletics.wheaton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 778
+    },
+    {
       "date": "2026-11-06",
       "away_org_id": 779,
       "home_org_id": 18422,
@@ -28018,6 +28030,18 @@
       "home_org_id": 12399,
       "away_score": 64,
       "home_score": 67,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "New York, N.Y. (New York University - John A. Paulson Center)",
+      "source_url": "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+      "owner_org_id": 12399
+    },
+    {
+      "date": "2026-12-31",
+      "away_org_id": 479,
+      "home_org_id": 12399,
+      "away_score": 105,
+      "home_score": 95,
       "neutral": true,
       "venue": "",
       "venue_location": "New York, N.Y. (New York University - John A. Paulson Center)",
@@ -66317,22 +66341,6 @@
     },
     {
       "date": "2026-12-31",
-      "away_org_id": 12399,
-      "home_org_id": 479,
-      "away_score": 95,
-      "home_score": 105,
-      "neutral": false,
-      "venue": "John A. Paulson Center",
-      "venue_location": "New York, NY",
-      "source_url": "https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
-      "owner_org_id": 479,
-      "sources": [
-        "https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
-      ],
-      "independent_school_count": 1
-    },
-    {
-      "date": "2026-12-31",
       "away_org_id": 480,
       "home_org_id": 530,
       "away_score": 41,
@@ -66411,6 +66419,22 @@
       "owner_org_id": 23260,
       "sources": [
         "https://www.spaldingathletics.com/sports/mens-basketball/schedule/2026-27?grid=true"
+      ],
+      "independent_school_count": 1
+    },
+    {
+      "date": "2027-01-01",
+      "away_org_id": 778,
+      "home_org_id": 789,
+      "away_score": 77,
+      "home_score": 56,
+      "neutral": true,
+      "venue": "",
+      "venue_location": "San Antonio, Texas",
+      "source_url": "https://athletics.wheaton.edu/sports/mens-basketball/schedule/2026-27?grid=true",
+      "owner_org_id": 778,
+      "sources": [
+        "https://athletics.wheaton.edu/sports/mens-basketball/schedule/2026-27?grid=true"
       ],
       "independent_school_count": 1
     }
@@ -66548,6 +66572,40 @@
           "venue_location": "Atlanta, Ga.",
           "source_url": "https://www.iwusports.com/sports/mens-basketball/schedule/2026-27?grid=true",
           "owner_org_id": 300
+        }
+      ],
+      "reason": "site evidence insufficient or contradictory"
+    },
+    {
+      "key": [
+        "2026-12-31",
+        479,
+        12399
+      ],
+      "evidence": [
+        {
+          "date": "2026-12-31",
+          "away_org_id": 12399,
+          "home_org_id": 479,
+          "away_score": 95,
+          "home_score": 105,
+          "neutral": false,
+          "venue": "John A. Paulson Center",
+          "venue_location": "New York, NY",
+          "source_url": "https://www.gonyuathletics.com/sports/mens-basketball/schedule/2026-27?grid=true",
+          "owner_org_id": 479
+        },
+        {
+          "date": "2026-12-31",
+          "away_org_id": 479,
+          "home_org_id": 12399,
+          "away_score": 105,
+          "home_score": 95,
+          "neutral": true,
+          "venue": "",
+          "venue_location": "New York, N.Y. (New York University - John A. Paulson Center)",
+          "source_url": "https://gwyneddathletics.com/sports/mens-basketball/schedule?grid=true",
+          "owner_org_id": 12399
         }
       ],
       "reason": "site evidence insufficient or contradictory"
@@ -67806,7 +67864,7 @@
     },
     {
       "org_id": 778,
-      "new_results": 8,
+      "new_results": 9,
       "error": null
     },
     {
@@ -68286,7 +68344,7 @@
     },
     {
       "org_id": 12399,
-      "new_results": 12,
+      "new_results": 13,
       "error": null
     },
     {
