@@ -4,23 +4,23 @@
   "model": "retro-wider-margin-120-140-v1",
   "status": "SHADOW_ONLY",
   "summary": {
-    "games": 1385,
+    "games": 1386,
     "baseline": {
-      "spread_mae": 11.1123,
-      "home_score_mae": 9.0361,
-      "away_score_mae": 9.0087,
-      "team_score_mae": 9.0224,
-      "total_mae": 13.8484
+      "spread_mae": 11.1126,
+      "home_score_mae": 9.0303,
+      "away_score_mae": 9.0108,
+      "team_score_mae": 9.0206,
+      "total_mae": 13.8478
     },
     "wider_margin": {
-      "spread_mae": 12.0523,
-      "home_score_mae": 9.3394,
-      "away_score_mae": 9.3603,
-      "team_score_mae": 9.3498,
-      "total_mae": 13.8361
+      "spread_mae": 12.0509,
+      "home_score_mae": 9.3333,
+      "away_score_mae": 9.3615,
+      "team_score_mae": 9.3474,
+      "total_mae": 13.8348
     }
   },
-  "pending": 3,
+  "pending": 2,
   "excluded": 48,
   "by_date": {
     "2026-11-17": {
@@ -670,20 +670,20 @@
       }
     },
     "2027-01-01": {
-      "games": 11,
+      "games": 12,
       "baseline": {
-        "spread_mae": 9.1818,
-        "home_score_mae": 5.9091,
-        "away_score_mae": 4.3636,
-        "team_score_mae": 5.1364,
-        "total_mae": 5
+        "spread_mae": 9.375,
+        "home_score_mae": 5.5,
+        "away_score_mae": 5,
+        "team_score_mae": 5.25,
+        "total_mae": 5.6667
       },
       "wider_margin": {
-        "spread_mae": 10.3182,
-        "home_score_mae": 6.2727,
-        "away_score_mae": 4.8182,
-        "team_score_mae": 5.5455,
-        "total_mae": 5.0909
+        "spread_mae": 10.2917,
+        "home_score_mae": 5.8333,
+        "away_score_mae": 5.3333,
+        "team_score_mae": 5.5833,
+        "total_mae": 5.6667
       }
     }
   },
@@ -56995,6 +56995,27 @@
       },
       "actual_home": 76,
       "actual_away": 68
+    },
+    {
+      "id": "espn:401924768",
+      "date": "2027-01-01",
+      "home_id": "ncaa:609848",
+      "away_id": "ncaa:609728",
+      "captured_at_utc": "2027-01-01T12:42:42.695Z",
+      "tipoff_at_utc": "2027-01-02T00:00Z",
+      "forecast_model": "retro-central-elo-uncapped-v2",
+      "baseline": {
+        "margin": -8.5,
+        "home": 66,
+        "away": 75
+      },
+      "wider_margin": {
+        "margin": -10,
+        "home": 66,
+        "away": 76
+      },
+      "actual_home": 67,
+      "actual_away": 87
     },
     {
       "id": "espn:401924783",
