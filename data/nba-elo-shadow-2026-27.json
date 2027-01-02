@@ -4,7 +4,7 @@
   "status": "primary_live_earned_elo",
   "model": "team_only_reset1500_home40_k24_sqrt_mov",
   "source": "data/nba-2026-27-current-provisional.json",
-  "games_played": 506,
+  "games_played": 507,
   "parameters": {
     "season_start_elo": 1500,
     "home_elo": 40,
@@ -15,11 +15,11 @@
   "rankings": [
     {
       "team": "SAS",
-      "elo": 1697.32,
-      "games": 37,
+      "elo": 1703.17,
+      "games": 38,
       "forecast_prior": 1686.2685,
-      "live_elo": 1723.392,
-      "difference_from_live": -26.072
+      "live_elo": 1727.669,
+      "difference_from_live": -24.499
     },
     {
       "team": "BOS",
@@ -215,11 +215,11 @@
     },
     {
       "team": "WAS",
-      "elo": 1390.159,
-      "games": 34,
+      "elo": 1384.309,
+      "games": 35,
       "forecast_prior": 1275.612,
-      "live_elo": 1363.99,
-      "difference_from_live": 26.169
+      "live_elo": 1359.713,
+      "difference_from_live": 24.596
     },
     {
       "team": "LAC",
@@ -8856,6 +8856,23 @@
       "home_elo_change": 14.385819584370205,
       "home_after": 1517.2267072348875,
       "away_after": 1482.9303852203052
+    },
+    {
+      "id": "espn-nba-401910235",
+      "date": "2027-01-01T22:00:00.000Z",
+      "home": "WAS",
+      "away": "SAS",
+      "home_score": 101,
+      "away_score": 120,
+      "home_before": 1390.1590250337895,
+      "away_before": 1697.3196951136247,
+      "home_win_probability": 0.17684069619507528,
+      "forecast_home_win_probability": 0.1624454325459998,
+      "forecast_prior_weight_home": 0.17045454545454544,
+      "forecast_prior_weight_away": 0.1595744680851064,
+      "home_elo_change": -5.850193866495584,
+      "home_after": 1384.3088311672939,
+      "away_after": 1703.1698889801203
     }
   ]
 }
