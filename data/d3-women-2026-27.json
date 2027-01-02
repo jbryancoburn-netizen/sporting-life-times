@@ -4,7 +4,7 @@
   "gender": "women",
   "season": "2026-27",
   "starting_elo": 1500,
-  "as_of": "2027-01-01T23:41:29.281Z",
+  "as_of": "2027-01-02T00:33:26.324Z",
   "source": "NCAA DIII official scoreboard; mirror only if official unavailable",
   "model": {
     "k": 24,
@@ -14,8 +14,8 @@
   "coverage": {
     "discovered_teams": 648,
     "confirmed_d3_teams": 415,
-    "published_games": 3068,
-    "valid_fixtures": 3068,
+    "published_games": 3079,
+    "valid_fixtures": 3079,
     "eligible_finals": 1962,
     "reviewed_external_finals": 7,
     "reviewed_postponements": 4,
@@ -25,12 +25,8 @@
     "scoreboard_identity_review_required": 0,
     "neutral_site_scorecard_disputes_resolved": 0,
     "historical_neutral_scorecard_disputes_resolved": 0,
-    "scanned_days": 16,
+    "scanned_days": 17,
     "failed_days": [
-      {
-        "date": "2026-12-25",
-        "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
-      },
       {
         "date": "2026-12-26",
         "error": "NCAA GraphQL: empty scoreboard | NCAA scoreboard mirror: empty scoreboard"
@@ -127038,8 +127034,8 @@
       "away": "concordia-university-texas",
       "home": "letourneau-university",
       "status": "live",
-      "away_score": 0,
-      "home_score": 3,
+      "away_score": 22,
+      "home_score": 43,
       "start_time": "6:30 PM ET",
       "source_url": "https://www.ncaa.com/game/6675262",
       "source_provider": "NCAA GraphQL",
@@ -142973,6 +142969,356 @@
       "network": "",
       "neutral": false,
       "elo_eligible": false
+    },
+    {
+      "id": "women-6660737",
+      "date": "2027-01-10",
+      "away": "lyndon-st",
+      "home": "lesley-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "12:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6660737",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "lesley",
+          "source_slug": "lesley",
+          "ncaa_org_id": 24317,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "women-6661547",
+      "date": "2027-01-10",
+      "away": "husson-university",
+      "home": "university-of-maine-farmington",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "3:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6661547",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "husson",
+          "source_slug": "husson",
+          "ncaa_org_id": 1133,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "me-farmington",
+          "source_slug": "me-farmington",
+          "ncaa_org_id": 379,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue_location": "Farmington, ME",
+      "venue_source_urls": [
+        "https://www.goumfbeavers.com/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.hussoneagles.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "women-6668696",
+      "date": "2027-01-10",
+      "away": "oglethorpe-university",
+      "home": "berry-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "12:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6668696",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "oglethorpe",
+          "source_slug": "oglethorpe",
+          "ncaa_org_id": 2713,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "berry",
+          "source_slug": "berry",
+          "ncaa_org_id": 973,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Cage Center",
+      "venue_location": "Mt. Berry, GA",
+      "venue_source_urls": [
+        "https://www.berryvikings.com/sports/womens-basketball/schedule/2026-2027?grid=true"
+      ]
+    },
+    {
+      "id": "women-6670265",
+      "date": "2027-01-10",
+      "away": "alverno-college",
+      "home": "eureka-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "3:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6670265",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "alverno",
+          "source_slug": "alverno",
+          "ncaa_org_id": 28746,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "eureka",
+          "source_slug": "eureka",
+          "ncaa_org_id": 218,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Christine Bonati Bollwinkle Arena and Convocation Center",
+      "venue_location": "Eureka, Ill.",
+      "venue_source_urls": [
+        "https://athletics.alverno.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://sliac.org/schedule.aspx?schedule=2038"
+      ]
+    },
+    {
+      "id": "women-6671723",
+      "date": "2027-01-10",
+      "away": "st-josephs-li",
+      "home": "yeshiva-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6671723",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "yeshiva",
+          "source_slug": "yeshiva",
+          "ncaa_org_id": 814,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "women-6672067",
+      "date": "2027-01-10",
+      "away": "catholic-university",
+      "home": "drew-university",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "12:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672067",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": true,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "catholic",
+          "source_slug": "catholic",
+          "ncaa_org_id": 124,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "drew",
+          "source_slug": "drew",
+          "ncaa_org_id": 190,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "original_scoreboard_neutral": false,
+      "site_resolution": "Neutral site explicitly corroborated by both official program calendars",
+      "site_source_urls": [
+        "https://www.catholicathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ],
+      "venue": "Palestra",
+      "venue_location": "Philadelphia, Pa.",
+      "venue_source_urls": [
+        "https://www.catholicathletics.com/sports/womens-basketball/schedule?grid=true",
+        "https://www.drewrangers.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "women-6672965",
+      "date": "2027-01-10",
+      "away": "university-of-maine-at-presque-isle",
+      "home": "maine-maritime-academy",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6672965",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "me-presque-isle",
+          "source_slug": "me-presque-isle",
+          "ncaa_org_id": 30040,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "maine-maritime",
+          "source_slug": "maine-maritime",
+          "ncaa_org_id": 378,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Margaret Chase Smith Gymnasium",
+      "venue_location": "Castine, Maine",
+      "venue_source_urls": [
+        "https://owls.umpi.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://www.marinersports.org/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "women-6673023",
+      "date": "2027-01-10",
+      "away": "johnson-st",
+      "home": "thomas-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6673023",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": false,
+      "scoreboard_team_aliases": {
+        "home": {
+          "source_id": "thomas-me",
+          "source_slug": "thomas-me",
+          "ncaa_org_id": 2758,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      }
+    },
+    {
+      "id": "women-6673988",
+      "date": "2027-01-10",
+      "away": "trinity-university-texas",
+      "home": "rhodes-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6673988",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "trinity-tx",
+          "source_slug": "trinity-tx",
+          "ncaa_org_id": 715,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "rhodes",
+          "source_slug": "rhodes",
+          "ncaa_org_id": 573,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "Rhodes College",
+      "venue_location": "Memphis, TN",
+      "venue_source_urls": [
+        "https://www.trinitytigers.com/sports/womens-basketball/schedule?grid=true"
+      ]
+    },
+    {
+      "id": "women-6675225",
+      "date": "2027-01-10",
+      "away": "southwestern-university-texas",
+      "home": "millsaps-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6675225",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "southwestern-tx",
+          "source_slug": "southwestern-tx",
+          "ncaa_org_id": 8746,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "millsaps",
+          "source_slug": "millsaps",
+          "ncaa_org_id": 426,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue_location": "Jackson, Miss.",
+      "venue_source_urls": [
+        "https://www.southwesternpirates.com/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
+    },
+    {
+      "id": "women-6678134",
+      "date": "2027-01-10",
+      "away": "bowdoin-college",
+      "home": "amherst-college",
+      "status": "scheduled",
+      "away_score": null,
+      "home_score": null,
+      "start_time": "1:00 PM ET",
+      "source_url": "https://www.ncaa.com/game/6678134",
+      "source_provider": "NCAA GraphQL",
+      "network": "",
+      "neutral": false,
+      "elo_eligible": true,
+      "scoreboard_team_aliases": {
+        "away": {
+          "source_id": "bowdoin",
+          "source_slug": "bowdoin",
+          "ncaa_org_id": 69,
+          "source_url": "https://www.ncaa.com/json/schools"
+        },
+        "home": {
+          "source_id": "amherst",
+          "source_slug": "amherst",
+          "ncaa_org_id": 24,
+          "source_url": "https://www.ncaa.com/json/schools"
+        }
+      },
+      "venue": "LeFrak Gymnasium",
+      "venue_location": "Amherst, MA",
+      "venue_source_urls": [
+        "https://athletics.amherst.edu/sports/womens-basketball/schedule/2026-27?grid=true",
+        "https://athletics.bowdoin.edu/sports/womens-basketball/schedule/2026-27?grid=true"
+      ]
     }
   ]
 }
