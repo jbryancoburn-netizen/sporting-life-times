@@ -1,7 +1,7 @@
 {
   "player_snapshot": {
     "scope": "published_match_reports_only",
-    "matches_covered": 180,
+    "matches_covered": 181,
     "goals": [
       {
         "player": "Erling Haaland",
@@ -11,7 +11,7 @@
       {
         "player": "Dominic Calvert-Lewin",
         "team": "Leeds United",
-        "count": 10
+        "count": 11
       },
       {
         "player": "Nicolas Jackson",
@@ -119,6 +119,11 @@
         "count": 5
       },
       {
+        "player": "Noah Okafor",
+        "team": "Leeds United",
+        "count": 5
+      },
+      {
         "player": "Pascal Groß",
         "team": "Brighton and Hove Albion",
         "count": 5
@@ -181,11 +186,6 @@
       {
         "player": "Morgan Gibbs-White",
         "team": "Nottingham Forest",
-        "count": 4
-      },
-      {
-        "player": "Noah Okafor",
-        "team": "Leeds United",
         "count": 4
       },
       {
@@ -286,6 +286,11 @@
       {
         "player": "Pedro Neto",
         "team": "Chelsea",
+        "count": 3
+      },
+      {
+        "player": "Sean Longstaff",
+        "team": "Leeds United",
         "count": 3
       },
       {
@@ -484,11 +489,6 @@
         "count": 2
       },
       {
-        "player": "Sean Longstaff",
-        "team": "Leeds United",
-        "count": 2
-      },
-      {
         "player": "Taiwo Awoniyi",
         "team": "Coventry City",
         "count": 2
@@ -591,6 +591,11 @@
       {
         "player": "Calvin Bassey",
         "team": "Fulham",
+        "count": 1
+      },
+      {
+        "player": "Charly Alcaraz",
+        "team": "Everton",
         "count": 1
       },
       {
@@ -1176,6 +1181,11 @@
         "count": 3
       },
       {
+        "player": "Dominic Calvert-Lewin",
+        "team": "Leeds United",
+        "count": 3
+      },
+      {
         "player": "Harry Wilson",
         "team": "Leeds United",
         "count": 3
@@ -1251,6 +1261,11 @@
         "count": 2
       },
       {
+        "player": "Ao Tanaka",
+        "team": "Leeds United",
+        "count": 2
+      },
+      {
         "player": "Bryan Mbeumo",
         "team": "Manchester United",
         "count": 2
@@ -1273,11 +1288,6 @@
       {
         "player": "Daniel Muñoz",
         "team": "Nottingham Forest",
-        "count": 2
-      },
-      {
-        "player": "Dominic Calvert-Lewin",
-        "team": "Leeds United",
         "count": 2
       },
       {
@@ -1448,11 +1458,6 @@
       {
         "player": "Antonee Robinson",
         "team": "Fulham",
-        "count": 1
-      },
-      {
-        "player": "Ao Tanaka",
-        "team": "Leeds United",
         "count": 1
       },
       {
@@ -1919,7 +1924,7 @@
     "own_goals_not_counted": 19,
     "note": "Event-derived from the published match-report window, not official season leaderboards; unresolved player names are excluded."
   },
-  "updated_at": "2027-01-01T22:55:17.220003+00:00",
+  "updated_at": "2027-01-02T03:29:25.666439+00:00",
   "source": "ESPN event summary; third-party match facts only, not Elo",
   "matches": {
     "401878768": {
@@ -85771,13 +85776,466 @@
         }
       ],
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401879194"
+    },
+    "401879182": {
+      "home": "Leeds United",
+      "away": "Everton",
+      "home_score": 3,
+      "away_score": 1,
+      "kickoff_utc": "2027-01-01T20:00:00+00:00",
+      "teams": [
+        {
+          "team": "Leeds United",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "8",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "1",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "2",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "9",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "1",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "54.9",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "14",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "6",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.4",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "392",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "465",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "4",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "18",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.2",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "66",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "34",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.5",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "3",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "11",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "13",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.8",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "12",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "24",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "24",
+              "label": "Clearances"
+            }
+          ]
+        },
+        {
+          "team": "Everton",
+          "statistics": [
+            {
+              "name": "foulsCommitted",
+              "displayValue": "7",
+              "label": "Fouls"
+            },
+            {
+              "name": "yellowCards",
+              "displayValue": "3",
+              "label": "Yellow Cards"
+            },
+            {
+              "name": "redCards",
+              "displayValue": "0",
+              "label": "Red Cards"
+            },
+            {
+              "name": "offsides",
+              "displayValue": "4",
+              "label": "Offsides"
+            },
+            {
+              "name": "wonCorners",
+              "displayValue": "1",
+              "label": "Corner Kicks"
+            },
+            {
+              "name": "saves",
+              "displayValue": "3",
+              "label": "Saves"
+            },
+            {
+              "name": "possessionPct",
+              "displayValue": "45.1",
+              "label": "Possession"
+            },
+            {
+              "name": "totalShots",
+              "displayValue": "9",
+              "label": "SHOTS"
+            },
+            {
+              "name": "shotsOnTarget",
+              "displayValue": "2",
+              "label": "ON GOAL"
+            },
+            {
+              "name": "shotPct",
+              "displayValue": "0.2",
+              "label": "On Target %"
+            },
+            {
+              "name": "penaltyKickGoals",
+              "displayValue": "0",
+              "label": "Penalty Goals"
+            },
+            {
+              "name": "penaltyKickShots",
+              "displayValue": "0",
+              "label": "Penalty Kicks Taken"
+            },
+            {
+              "name": "accuratePasses",
+              "displayValue": "302",
+              "label": "Accurate Passes"
+            },
+            {
+              "name": "totalPasses",
+              "displayValue": "391",
+              "label": "Passes"
+            },
+            {
+              "name": "passPct",
+              "displayValue": "0.8",
+              "label": "Pass Completion %"
+            },
+            {
+              "name": "accurateCrosses",
+              "displayValue": "2",
+              "label": "Accurate Crosses"
+            },
+            {
+              "name": "totalCrosses",
+              "displayValue": "6",
+              "label": "Crosses"
+            },
+            {
+              "name": "crossPct",
+              "displayValue": "0.3",
+              "label": "Cross %"
+            },
+            {
+              "name": "totalLongBalls",
+              "displayValue": "51",
+              "label": "Long Balls"
+            },
+            {
+              "name": "accurateLongBalls",
+              "displayValue": "10",
+              "label": "Accurate Long Balls"
+            },
+            {
+              "name": "longballPct",
+              "displayValue": "0.2",
+              "label": "Long Balls %"
+            },
+            {
+              "name": "blockedShots",
+              "displayValue": "2",
+              "label": "Blocked Shots"
+            },
+            {
+              "name": "effectiveTackles",
+              "displayValue": "11",
+              "label": "Effective Tackles"
+            },
+            {
+              "name": "totalTackles",
+              "displayValue": "14",
+              "label": "Tackles"
+            },
+            {
+              "name": "tacklePct",
+              "displayValue": "0.8",
+              "label": "Tackle %"
+            },
+            {
+              "name": "interceptions",
+              "displayValue": "12",
+              "label": "Interceptions"
+            },
+            {
+              "name": "effectiveClearance",
+              "displayValue": "22",
+              "label": "Effective Clearances"
+            },
+            {
+              "name": "totalClearance",
+              "displayValue": "22",
+              "label": "Clearances"
+            }
+          ]
+        }
+      ],
+      "players": [],
+      "events": [
+        {
+          "clock": "",
+          "text": null,
+          "type": "Kickoff",
+          "team": null
+        },
+        {
+          "clock": "9'",
+          "text": "Goal! Leeds United 1, Everton 0. Noah Okafor (Leeds United) left footed shot from the centre of the box to the bottom left corner. Assisted by Dominic Calvert-Lewin following a fast break.",
+          "type": "Goal",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "24'",
+          "text": "Goal! Leeds United 2, Everton 0. Sean Longstaff (Leeds United) left footed shot from outside the box to the bottom left corner. Assisted by Ao Tanaka.",
+          "type": "Goal",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "43'",
+          "text": "Delay in match because of an injury Jarrad Branthwaite (Everton).",
+          "type": "Start Delay",
+          "team": "Everton"
+        },
+        {
+          "clock": "43'",
+          "text": null,
+          "type": "Start Delay",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "44'",
+          "text": "Delay over. They are ready to continue.",
+          "type": "End Delay",
+          "team": "Everton"
+        },
+        {
+          "clock": "44'",
+          "text": null,
+          "type": "End Delay",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "45'",
+          "text": "Goal! Leeds United 3, Everton 0. Dominic Calvert-Lewin (Leeds United) right footed shot from the centre of the box to the top left corner.",
+          "type": "Goal",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "45'+4'",
+          "text": "First Half ends, Leeds United 3, Everton 0.",
+          "type": "Halftime",
+          "team": null
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Everton. Thierno Barry replaces Brennan Johnson.",
+          "type": "Substitution",
+          "team": "Everton"
+        },
+        {
+          "clock": "45'",
+          "text": "Substitution, Everton. Jack Grealish replaces Merlin Röhl.",
+          "type": "Substitution",
+          "team": "Everton"
+        },
+        {
+          "clock": "45'",
+          "text": null,
+          "type": "Start 2nd Half",
+          "team": null
+        },
+        {
+          "clock": "46'",
+          "text": "Vitalii Mykolenko (Everton) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Everton"
+        },
+        {
+          "clock": "57'",
+          "text": "Substitution, Everton. Michael Keane replaces Jarrad Branthwaite because of an injury.",
+          "type": "Substitution",
+          "team": "Everton"
+        },
+        {
+          "clock": "70'",
+          "text": "Substitution, Leeds United. Harry Wilson replaces Noah Okafor.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "70'",
+          "text": "Substitution, Leeds United. Anton Stach replaces Sean Longstaff.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "76'",
+          "text": "Jayden Bogle (Leeds United) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "78'",
+          "text": "Substitution, Everton. Tyrique George replaces Kiernan Dewsbury-Hall.",
+          "type": "Substitution",
+          "team": "Everton"
+        },
+        {
+          "clock": "80'",
+          "text": "Goal! Leeds United 3, Everton 1. Charly Alcaraz (Everton) right footed shot from outside the box to the bottom left corner.",
+          "type": "Goal - Volley",
+          "team": "Everton"
+        },
+        {
+          "clock": "83'",
+          "text": "Substitution, Leeds United. Daniel James replaces Ao Tanaka.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "83'",
+          "text": "Substitution, Leeds United. Joe Rodon replaces Gabriel Gudmundsson.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "88'",
+          "text": "Harrison Armstrong (Everton) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Everton"
+        },
+        {
+          "clock": "90'",
+          "text": "James Garner (Everton) is shown the yellow card for a bad foul.",
+          "type": "Yellow Card",
+          "team": "Everton"
+        },
+        {
+          "clock": "90'+1'",
+          "text": "Substitution, Leeds United. Lukas Nmecha replaces Jayden Bogle.",
+          "type": "Substitution",
+          "team": "Leeds United"
+        },
+        {
+          "clock": "90'+4'",
+          "text": "Second Half ends, Leeds United 3, Everton 1.",
+          "type": "End Regular Time",
+          "team": null
+        }
+      ],
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879182"
     }
   },
   "fetch_status": {
-    "successful": 0,
+    "successful": 1,
     "failed": {},
-    "attempted": 0,
-    "season_finals": 180,
-    "detailed_reports": 180
+    "attempted": 1,
+    "season_finals": 181,
+    "detailed_reports": 181
   }
 }
